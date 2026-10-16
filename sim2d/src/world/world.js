@@ -21,12 +21,13 @@ import { makeDispositions } from '../dispositions.js';
 export const WORLD = {
   on: false,
   kinds: {
-    boar: { one: 'wild hog', many: 'wild hogs', hp: 12, speed: 0.1, damage: [1, 4], reach: 1.3,   // (hp 8: four hunters killed 2 in minutes, w2)
+    boar: { one: 'wild hog', many: 'wild hogs', hp: 12, speed: 0.2, damage: [1, 4], reach: 1.3,   // (hp 8: four hunters killed 2 in minutes, w2)
       temper: { surrounded: 3, cornered: true },   // also always: attacked
       rouse: 8,            // tiles: attacking (or angering) one brings the others this near
       calm: 90,            // minutes an angry one stays angry without being struck
       flee: 0.3,           // runs at this share of health
       hitAndRun: 0.3,      // after landing a blow, the chance it breaks off and makes for the trees (a boar charges, gores, runs)
+      // speed 0.2 tiles a minute: at 0.1, setting off home in time left no time to forage (1 raid in 6 days, w7); 0.2 ≈ 2 raids a day
       forage: 'fields', forageHours: [20, 5],   // by night (home before the farmers come out at 6) it goes for the crops; by day it beds down at the trees
       wary: 3,             // tiles: keeps away from people unless angry (it takes a hunt, or bad luck, to corner one)
       spoil: 120,          // minutes in the fields before it's a ruined patch (news)

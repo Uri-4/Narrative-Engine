@@ -1,0 +1,1927 @@
+seed 5, 29 villagers, voicing 3.4000000000000004% of adult talks, lens "evidence"
+
+── day 0 02:21 · Osric Marsh & Aelfwynn Marsh · open · BORN
+   Osric: I'm still trying to make sense of that strange taste in the old well - must be something wrong with the water supply.
+   Aelfwynn: I had the midwife check it too, and she said her son could drink from it without ill effect.
+   Osric: That's curious, then. Midwife Wynflaed knows all the villagers' illnesses, maybe there's something I've missed about my own family that's making me think it's bad.
+   Aelfwynn: You've got a good mind for farming, and I'm sure you'll figure out what's going on with the well water if anyone will.
+   ⇒ born      Aelfwynn Marsh: "Aelfwynn's son drank from the well"
+   ⇒ born      Osric Marsh: "Himself has been missing something about his own family's illnesses."
+   ⇒ born      Aelfwynn Marsh: "Aelfwynn is asserting that Osric has a good mind for farming."
+   ⇒ vague     Osric Marsh: "Osric is accusing that something is wrong with the water supply."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 0 11:08 · Tostig Brook & Cuthbert Ashby · t3 · BORN
+   Tostig: I don't know what's being said about Osric, but I've seen him out by the stream on his farm before dawn, when most folk are still abed.
+   Cuthbert: You'd think he'd be up there till nightfall if he's planning some early crop rotation or whatever farming trick is being whispered about.
+   Tostig: You must have seen him out there for a reason, and it wasn't just to admire the crops.
+   Cuthbert: You know Osric well enough by now, you should be able to tell me what's on your mind when someone's making such claims. What are they saying? Is it just idle gossip or is there something in it?
+   ⇒ born      Tostig Brook: "Osric rises before dawn"
+   ⇒ born      Cuthbert Ashby: "Osric's fate is sealed"
+   ⇒ born      Cuthbert Ashby: "Osric rotates crops early"
+   ⇒ duplicate Tostig Brook: "Osric has something on his mind"  ≈ n3 (shares 67% of its words)
+
+── day 0 11:39 · Osric Marsh & Eadmund Reeve · t3 · BORN
+   Osric: The talk of my farming skills is all about what Aelfwynn wants for me, not what I can do myself.
+   Eadmund: Aelfwynn's motives are always suspect, aren't they?
+   Osric: People like you are quick to believe anything the priest says.
+   Eadmund: People who talk behind others' backs don't usually get an invite to the harvest feast.
+   ⇒ born      Eadmund Reeve: "Aelfwynn's motives are suspect"
+   ⇒ born      Osric Marsh: "Aelfwynn's farming skills are false"
+   ⇒ vague     Osric Marsh: "People like Eadmund think the priest is a gossip."  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Eadmund Reeve: "Eadmund warns that people who talk behind others' backs will not be invited to the harvest feast."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 0 14:15 · Osric Marsh & Sigeric Fenn · t3 · BORN
+   Osric: I don't know how much sense Aelfwynn's going on about me, but it's not like she'd be talking if I didn't actually know something useful for once.
+   Sigeric: You look at Eadburh Reeve, who's just walked by, and notice her eyeing you warily before hurrying off; it makes me think someone else might be suspect in the rumors.
+   Osric: That Eadburh's warning is a bit too slow for my taste, don't you think?
+   Sigeric: You look at your own wife Werburh, and how she always seems to know exactly what you've been up to before you do, her hand on the plough like it's a part of her body that already knows what to do.
+   ⇒ born      Sigeric Fenn: "Eadburh Reeve suspects Sigeric"
+   ⇒ born      Osric Marsh: "Eadburh's warning is slow and unnecessary"
+   ⇒ born      Sigeric Fenn: "Werburh knows Osric"
+   ⇒ born      Osric Marsh: "Aelfwynn accuses Osric of knowing something useful"
+
+── day 0 22:03 · Aelfwynn Marsh & Osric Marsh · t3 · BORN
+   Aelfwynn: People have been saying that Wulfrun's new husband Tostig has a good head for farmwork, not you.
+   Osric: They're just trying to protect their own reputations, I reckon.
+   Aelfwynn: They might be right to worry about their own futures if the harvests are indeed failing.
+   Osric: If they think Tostig has a good head for farmwork, then where's his land that actually suffered from blight this year?
+   ⇒ born      Osric Marsh: "Tostig's land suffered from blight"
+   ⇒ born      Aelfwynn Marsh: "Harvests may fail"
+   ⇒ born      Aelfwynn Marsh: "Tostig has a good head for farmwork"
+   ⇒ vague     Osric Marsh: "People are trying to protect their own reputations."  [not a claim: a general saying, not news about anyone in particular]
+
+═ day 1 · 0 plotlines: none
+═   people 29 (0 born, 0 died, 0 driven out, 0 raids, 0 sicknesses) · 4 wild hogs · load 0 calls
+═   goals 0 · ended 0 (0 met) · ledger 0 · secrets 0 · communal 0 · live beliefs 15
+── day 1 03:04 · Wulfstan Hale & Wynflaed Hale · t3 · BORN
+   Wulfstan: I've not seen Osric out in the fields all day, that's what's worrying me.
+   Wynflaed: You seem quite sure about this, but have you noticed anyone else absent from their usual work, or is it just Osric that's caught your attention?
+   Wulfstan: I've noticed Godwin Thatch has been complaining a lot about his crop failing too. It seems like bad luck, but sometimes I think there might be more to it than just the weather.
+   Wynflaed: You seem almost relieved that you're not the only one with concerns - Godwin's been having trouble for some time now, hasn't he?
+   ⇒ born      Wulfstan Hale: "Godwin Thatch's crop failure, bad luck"
+   ⇒ born      Wynflaed Hale: "Wynflaed has not noticed Osric absent"
+   ⇒ born      Wynflaed Hale: "Godwin's crops are failing"
+   ⇒ vague     Wulfstan Hale: "Wulfstan is worried about Osric's absence from the fields."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 1 05:08 · Aelfwynn Marsh & Osric Marsh · t3 · BORN
+   Aelfwynn: I've seen Wulfstan Hale working the fields down by the river, his mind on it even when he's walking back to the house at dusk.
+   Osric: You seem to think that just because one person puts in a lot of effort doesn't mean they're suited for farming. I've seen Godwin Thatch working his land day and night, but he's always complaining about something or other.
+   Aelfwynn: It seems to me that maybe Wulfstan's work ethic isn't a reflection of his aptitude for farming, just like Godwin's constant grumbling might not mean he's inherently bad at it.
+   Osric: You're saying people can put in effort without necessarily knowing what they're doing, but that doesn't explain the blight on our fields this year.
+   ⇒ born      Aelfwynn Marsh: "Wulfstan Hale works fields"
+   ⇒ born      Osric Marsh: "Godwin Thatch complains about land"
+   ⇒ born      Osric Marsh: "Blight on fields will continue"
+   ⇒ born      Aelfwynn Marsh: "Wulfstan's work ethic may not be a reflection of his aptitude for farming."
+
+── day 1 06:05 · Wulfstan Hale & Eadmund Reeve · t3 · BORN
+   Wulfstan: I've seen Osric working in the fields, but I don't know what use his hands are in a garden, and that Aelfwynn's words have got me wondering if it's true he's not suited for farming at all.
+   Eadmund: I've seen Osric working in the fields too, but I think what Aelfwynn's saying is that people are judging him by what they want to see, not by what he's truly capable of.
+   Wulfstan: I don't know if it matters what we think Osric can do with a garden, but has anyone thought about why Aelfwynn is saying that now?
+   Eadmund: It's not like she hasn't been saying it for weeks, and still nothing's changed: Osric keeps on farming the same land with the same results. I've even wondered if there's more to it than just Osric's ability, that perhaps someone or something is... nudging her towards a different opinion.
+   ⇒ born      Eadmund Reeve: "Eadmund: Osric judged by appearance, not ability"
+   ⇒ born      Wulfstan Hale: "Wulfstan: Osric's hands are not suited for farming in a garden."
+   ⇒ born      Eadmund Reeve: "Eadmund: Aelfwynn doubts Osric's abilities"
+   ⇒ restated  Wulfstan Hale: "Osric is unsuited for farming"  ≈ n3 (shares 67% of its words)
+
+── day 1 08:22 · Godwin Thatch & Godgifu Thatch · t4 · BORN
+   Godwin: I've seen the traders from the east come and go, and I don't trust them to know what's best for our land, you seem to think Osric's doing something wrong with his crops, but what if he is just struggling like we all are?
+   Godgifu: You're saying the traders might not be so bad, and maybe we should give Osric a chance, but I've seen some of those traders talking with Wulfrun's husband Tostig, about something that didn't seem right to me.
+   Godwin: You're not seeing the traders in the best light, are you? Now that I think on it, if they can trust them enough to sell us salt...
+   Godgifu: You'd think the traders would know better than to sell us salt, especially after what happened with Aldred's cart never arriving.
+   ⇒ born      Godgifu Thatch: "Godgifu remembers Aldred's cart never arriving."
+   ⇒ born      Godgifu Thatch: "Godgifu says Tostig is suspicious"
+   ⇒ born      Godwin Thatch: "Traders sell salt"
+   ⇒ duplicate Godwin Thatch: "Osric struggles with crops"  ≈ n6 (shares 67% of its words)
+
+── day 1 08:32 · Godwin Thatch & Werburh Fenn · t4 · BORN
+   Godwin: I've seen Tostig's fields before the dawn sun when he thinks no one's looking; not like Osric is doing that.
+   Werburh: You think you have an eye on your own affairs, but we all know what the bandits did last month - they took crops from our fields at night, and it's no wonder if some of us are starting to wonder about Osric.
+   Godwin: You think you'd be so quick to suspect someone who may actually have a problem, if there is one. Why would the bandits take your crops but leave ours untouched?
+   Werburh: You'd do better to look at Leofrun's countenances, the ones that say a landlady knows a thing or two about the state of our crops when she sends her collectors out.
+   ⇒ born      Werburh Fenn: "Werburh's crops were stolen at night"
+   ⇒ born      Werburh Fenn: "The collectors will take our crops"
+   ⇒ born      Godwin Thatch: "Tostig's fields were seen before dawn sun by Godwin."
+   ⇒ born      Godwin Thatch: "Osric takes no crops from his fields"
+
+── day 1 08:50 · Wynflaed Hale & Wulfrun Brook · t3 · BORN
+   Wynflaed: I'm not sure what's being said about Osric, but some folks around here seem a bit nervous when it comes to the subject.
+   Wulfrun: I think it might be because of Aelfwynn. She's been spreading those whispers for days, and they always seem to carry her name with them.
+   Wynflaed: You do seem to know a lot about what's going on in our village, I've noticed.
+   Wulfrun: I get the feeling it's because Aelfwynn's been saying something specific. What is it she thinks Osric knows that we should be worried about?
+   ⇒ born      Wulfrun Brook: "Aelfwynn whispers evil intentions"
+   ⇒ born      Wynflaed Hale: "Wynflaed: Some folks around here seem a bit nervous when it comes to Osric."
+   ⇒ born      Wynflaed Hale: "Wynflaed: You do know a lot about what's going on in our village, I've noticed."
+   ⇒ born      Wulfrun Brook: "Aelfwynn thinks Osric knows hidden spring"
+
+── day 1 16:39 · Godgifu Thatch & Werburh Fenn · t4 · BORN
+   Godgifu: I think maybe Osric does rise before dawn after all, but that doesn't sound right, and I haven't seen him myself this morning.
+   Werburh: I saw some of Tostig's fields yesterday evening, and he said it was dark enough for the sun to rise, not yet.
+   Godgifu: It must have been a new moon still, or perhaps Tostig did take some early advantage of his tillage.
+   Werburh: I wonder why Tostig would take such an early start if the moon was still new. Maybe he's just eager to get his fields done before we all have to deal with Lord Wulfhere's tax.
+   ⇒ born      Godgifu Thatch: "The moon was new"
+   ⇒ born      Werburh Fenn: "Lord Wulfhere will tax us"
+   ⇒ born      Werburh Fenn: "Tostig's fields were visible yesterday evening."
+   ⇒ restated  Godgifu Thatch: "Osric rises before dawn."  ≈ n4 (shares 100% of its words)
+
+── day 1 17:09 · Wulfstan Hale & Eadmund Reeve · t3 · BORN
+   Wulfstan: What business is this about Osric's hands?
+   Eadmund: Aelfwynn says he has a good mind for farming, but I've seen him miss the best times to sow and reap.
+   Wulfstan: A good mind for farming is not just about knowing when to plant, it's also about having the hands to make it work.
+   Eadmund: You seem to know a thing or two about what makes a farmer, but did you ever see Aelfwynn farming?
+   ⇒ born      Eadmund Reeve: "Wulfstan has not farmed Aelfwynn"
+   ⇒ born      Wulfstan Hale: "Strong hands are needed for farming"
+   ⇒ restated  Wulfstan Hale: "Aelfwynn fails at farming"  ≈ n3 (shares 67% of its words)
+   ⇒ vague     Eadmund Reeve: "To have seen Aelfwynn miss the best times to sow and reap."  [not a claim: a fragment, not a whole statement]
+
+── day 1 18:33 · Hild Cotter & Wilfrith Wanderer · t3 · BORN
+   Hild: You think Aelfwynn would speak so kind about Osric? That priestess is known for her fairness.
+   Wilfrith: Maybe not kindness, exactly - I've seen how she looks at the reeve's troubles with the tax. Could be she wants to help him find a solution, not that he needs much more trouble than usual.
+   Hild: I don't trust the steward's methods enough for her to genuinely care about Osric; Aelfwynn might be using him as an example of someone who could succeed with a little guidance.
+   Wilfrith: But that would suggest Eadburh is getting wise on the steward's ways already. And if so, why hasn't she said anything about Osric's troubles before now?
+   ⇒ born      Hild Cotter: "Eadburh is getting wise on the steward's ways already."
+   ⇒ born      Wilfrith Wanderer: "Aelfwynn looks at reeve's tax troubles"
+   ⇒ restated  Hild Cotter: "Aelfwynn cares not for Osric"  ≈ n3 (shares 67% of its words)
+   ⇒ vague     Wilfrith Wanderer: "Wilfrith wonders why Eadburh hasn't said anything about Osric's troubles before now."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 1 20:50 · Aelfwynn Marsh & Osric Marsh · t3 · BORN
+   Aelfwynn: I've seen the way Leofrun Ashby talks about you when she thinks no one's listening, and I think there's something in her praise that doesn't quite feel right.
+   Osric: That sounds like a lot of suspicion coming from someone who usually preaches virtue. What makes you think Leofrun would speak ill of me?
+   Aelfwynn: You seem surprised by her words, but what I'm trying to say is that perhaps she's saying more than she intends to, and it might be wise to investigate where your land lies in relation to hers. The eastern road has been a troublesome place of late.
+   Osric: I've noticed Leofrun can be quick with words when she's worried about something or someone, and if she's talking behind my back it's probably because there's a reason to be. But what are you insinuating - that I might be encroaching on her land? That doesn't seem right, given our family's farm is north of the stream, not east like hers would be.
+   ⇒ born      Aelfwynn Marsh: "Leofrun Ashby, Osric's land boundaries unclear"
+   ⇒ born      Osric Marsh: "Osric's farm north of stream, Leofrun Ashby's east"
+   ⇒ restated  Aelfwynn Marsh: "Osric, Leofrun Ashby"  ≈ n44 (shares 67% of its words)
+   ⇒ vague     Osric Marsh: "Osric is surprised by suspicion coming from someone who usually preaches virtue."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 1 21:13 · Wulfstan Hale & Sigeric Fenn · t3 · BORN
+   Wulfstan: I don't trust that Aelfwynn's words, seem like just another way of saying Osric's got a good mind for farming, but I've seen his hands and they're not suited for the work.
+   Sigeric: I don't think that's fair, your hands weren't always so worn out when you were younger. What changed?
+   Wulfstan: You know just as well as I do what changed - a winter of sickness and hard labor on the land, but that's not the point, it's the fact that Osric's been out there trying his hand at it for years now and still can't seem to get it right.
+   Sigeric: You look a bit tired yourself, you've worked hard this harvest season. Maybe we should be looking at the reasons behind Osric's struggles rather than just saying he doesn't have what it takes.
+   ⇒ born      Sigeric Fenn: "Wulfstan's hands are worn out"
+   ⇒ born      Wulfstan Hale: "A winter of sickness and hard labor on the land changed his hands."
+   ⇒ restated  Wulfstan Hale: "Osric has no hands for farming"  ≈ n3 (shares 67% of its words)
+   ⇒ vague     Sigeric Fenn: "They should be looking at the reasons behind Osric's struggles rather than judging him."  [not a claim: opens on a pronoun, so it names no one]
+
+   ◇ day 2 00:00 A child, Aelfric, was born to Aldred Cotter and Hild Cotter  [birth; 5 know]
+═ day 2 · 0 plotlines: none
+═   people 30 (1 born, 0 died, 0 driven out, 0 raids, 0 sicknesses) · 5 wild hogs · load 167 calls
+═   goals 0 · ended 0 (0 met) · ledger 1 · secrets 0 · communal 0 · live beliefs 47
+── day 2 05:56 · Hild Cotter & Aldred Cotter · t2 · BORN
+   Hild: I've been trying to get the chapel well worked on again, but Aelfwynn says it's too much for just her brother Osric to fix and that someone else should take responsibility.
+   Aldred: I don't trust that Aelfwynn is looking out for our needs, not even when it comes to something like the well. Who's getting paid for her labor anyway?
+   Hild: You've been paying attention to the steward's arrival and his hasty departure with that stranger - I wonder what they were arguing about in private?
+   Aldred: You seem too much at ease with all this talk of the stranger and the well. Is it just coincidence that Aelfwynn happens to be near whenever something's happening?
+   ✦ Aldred Cotter is angry
+   ⇒ born      Aldred Cotter: "Steward argues with stranger over taxes"
+   ⇒ born      Hild Cotter: "Hild talks of stranger and well"
+   ⇒ born      Aldred Cotter: "Aelfwynn happens near when something happens"
+   ⇒ born      Hild Cotter: "Aelfwynn is not fixing the chapel well"
+
+── day 2 07:02 · Godgifu Thatch & Werburh Fenn · t6 · BORN
+   Godgifu: I've seen Aldred's cart never arrive and the wheat blighted in Osric's fields - doesn't that sound like bad luck?
+   Werburh: I've heard it said that Aldred's always done business on credit, what if he hasn't paid back yet?
+   Godgifu: I think you're thinking of the cart thing too much - it could be something else entirely. I've been meaning to ask Osric if his rotation patterns have changed this year.
+   Werburh: I saw a cart with the lord's colours on the eastern road that night and it felt strange, like someone was waiting for something.
+   ⇒ born      Werburh Fenn: "A cart with Werburh colours seen"
+   ⇒ born      Werburh Fenn: "Aldred does business on credit"
+   ⇒ born      Godgifu Thatch: "Aldred's cart failed, wheat blighted"
+   ⇒ restated  Godgifu Thatch: "Osric rotates at dawn"  ≈ n4 (shares 67% of its words)
+
+── day 2 07:18 · Wynflaed Hale & Cuthbert Ashby · t5 · BORN
+   Wynflaed: It sounds like trouble's brewing in Osric's life; we'd do well to offer what comfort we can.
+   Cuthbert: There must be some cause for that, or Aelfwynn wouldn't have started spreading such talk. What could he possibly have done wrong?
+   Wynflaed: Maybe if some folks would speak out against it, then perhaps we might know the truth behind Aelfwynn's words?
+   Cuthbert: People in our village are not keen on speaking out when Aelfwynn speaks, but I suspect she's stirring up trouble where none exists.
+   ⇒ born      Wynflaed Hale: "Osric troubles, offer comfort"
+   ⇒ born      Cuthbert Ashby: "Cuthbert: There must be some cause for that, or Aelfwynn wouldn't have started spreading such talk."
+   ⇒ born      Cuthbert Ashby: "Aelfwynn stirs trouble where none exists"
+   ⇒ vague     Wynflaed Hale: "Wynflaed: Maybe if some folks would speak out against it, then perhaps we might know the truth behind Aelfwynn's words?"  [not a claim: only a question]
+
+── day 2 07:46 · Godwin Thatch & Werburh Fenn · t4 · BORN
+   Godwin: I saw Tostig walking past my fields before dawn sun yesterday.
+   Werburh: I don't know about that, was it after the salt cart vanished?
+   Godwin: I don't think what happened to the salt cart has nothing to do with Osric's crops. If he's getting help from somewhere, or selling some sort of grain to traders...
+   Werburh: But it's odd that Tostig was walking in your fields so early...
+   ⇒ born      Werburh Fenn: "Tostig walks in Godwin's fields early"
+   ⇒ born      Godwin Thatch: "Osric sells grain"
+   ⇒ born      Godwin Thatch: "Godwin knows Tostig walked past fields yesterday"
+   ⇒ vague     Werburh Fenn: "Werburh does not know about the incident involving the salt cart."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 12:44 · Godgifu Thatch & Werburh Fenn · t13 · BORN
+   Godgifu: I don't rightly recall when the last cart came, but I do know it's been a poor harvest for us all.
+   Werburh: I think it might be Aldred who's worried most about that cart. He's always talking about how bad off we are this year...
+   Godgifu: It seems like his talk is more about himself than the truth of our situation, if you ask me...
+   Werburh: I don't know if it's about him or not, but he does seem to be saying that Aldred's cart was always expected to arrive and now no one has heard from it...
+   ⇒ born      Godgifu Thatch: "Aldred talks more than himself"
+   ⇒ born      Werburh Fenn: "Aldred's cart was always expected"
+   ⇒ duplicate Werburh Fenn: "Aldred's cart has not moved"  ≈ n26 (shares 67% of its words)
+   ⇒ vague     Godgifu Thatch: "Godgifu: It is a poor harvest for the village."  [not a claim: only repeats the setting, which everyone already knows]
+
+── day 2 12:54 · Aelfwynn Marsh & Eadmund Reeve · t10 · BORN
+   Aelfwynn: The crops are looking poor this year, aren't they?
+   Eadmund: They're worse than I've seen in years, and the land's getting drier by the day.
+   Aelfwynn: You seem to think it's just a bad harvest this year. But perhaps we should consider if there's something more going on that we're missing. Have you noticed anything strange in your own fields lately?
+   Eadmund: You've had the chance to visit Osric's farm by now and see what he's doing right. His crops aren't half as bad off as some of ours.
+   ⇒ born      Eadmund Reeve: "Osric's farm yields better crops"
+   ⇒ born      Eadmund Reeve: "Osric farms well"
+   ⇒ vague     Aelfwynn Marsh: "Aelfwynn accuses Eadmund that He seems to think it's just a bad harvest this year."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Aelfwynn Marsh: "Aelfwynn accuses Eadmund that The crops are looking poor this year."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 14:53 · Werburh Fenn & Tostig Brook · t4 · BORN
+   Werburh: I've seen Aldred's cart pass through here before, but not recently - when was the last time you heard it?
+   Tostig: I don't know that for sure, but Godwin's been saying they should have arrived weeks ago with salt for our winter stores.
+   Werburh: You've seen Osric walking into Godwin's fields before dawn, haven't you?
+   Tostig: I don't know about that. I've heard some folks say it's nothing, but I saw Osric working late one night, his torch flapping in the wind, and wondered if he was doing something we shouldn't be knowing about.
+   ⇒ born      Tostig Brook: "Tostig saw Osric working late"
+   ⇒ born      Tostig Brook: "Aldred's cart should have arrived weeks ago with salt for their winter stores."
+   ⇒ born      Werburh Fenn: "Osric works late at night"
+   ⇒ restated  Werburh Fenn: "Werburh has seen Aldred's cart pass"  ≈ n52 (shares 60% of its words)
+
+── day 2 15:00 · Osric Marsh & Sigeric Fenn · t3 · BORN
+   Osric: I've seen Aelfwynn's eyes on me more than once when we talk about farming, like she's trying to tell me something important.
+   Sigeric: It sounds like you think she's trying to help. Maybe it's just because of the way Hild talks about how much work Aldred does on credit - is that what Aelfwynn means by "a good mind"?
+   Osric: It sounds like she's trying to help, but it might be because of something more than just Hild's words.
+   Sigeric: But isn't that what we all want - someone who truly understands the land and can guide us? Maybe you're reading too much into it.
+   ⇒ born      Osric Marsh: "Aelfwynn talks of Osric's farming"
+   ⇒ born      Sigeric Fenn: "Hild talks of Aldred on credit"
+   ⇒ born      Osric Marsh: "Hild's words, Aelfwynn's message"
+   ⇒ vague     Sigeric Fenn: "Someone who truly understands the land and can guide them is what everyone wants."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 16:40 · Osric Marsh & Sigeric Fenn · t3 · BORN
+   Osric: I've seen Aelfwynn's eyes on me after I failed to bring in a full harvest last year; what makes her think I'd be better suited this time round?
+   Sigeric: Maybe it's because she's seen Wulfstan's fields blight again and you're the one who gets up before dawn, you're trying to turn something over that doesn't seem to be turning.
+   Osric: It sounds like a lot of people are looking for reasons not to blame themselves.
+   Sigeric: I've noticed Eadburh Reeve watching me with an eye that's always on the lookout for something I might be forgetting - and she knows better than anyone how thin our fields are.
+   ⇒ born      Osric Marsh: "Osric has seen Aelfwynn's eyes on him after failing to bring in a full harvest last year."
+   ⇒ born      Sigeric Fenn: "Eadburh watches Wulfstan's thin fields"
+   ⇒ born      Sigeric Fenn: "Eadburh Reeve forgets his duties"
+
+── day 2 17:24 · Wynflaed Hale & Werburh Fenn · t7 · BORN
+   Wynflaed: I think it's just the state of our own lands that's troubling us, not some far-off kingdom. Hasn't been a good harvest this year, I've seen.
+   Werburh: I do worry about the land myself, but what's going on with Osric's crops is different from my own failing harvests - his used to flourish.
+   Wynflaed: You have a good eye for that, your crops aren't the only ones struggling this year. I've been noticing Godwin's fields are looking bare too.
+   Werburh: You do think it's our own lands that are failing, but sometimes I wonder if there's something more... going on.
+   ⇒ born      Wynflaed Hale: "Wynflaed: The land troubles us"
+   ⇒ born      Werburh Fenn: "Werburh: The priest has a secret"
+   ⇒ duplicate Wynflaed Hale: "Godwin's fields are bare"  ≈ n58 (shares 67% of its words)
+   ⇒ duplicate Werburh Fenn: "Osric's crops are flourishing"  ≈ n63 (shares 67% of its words)
+
+── day 2 19:03 · Eadmund Reeve & Wilfrith Wanderer · t5 · BORN
+   Eadmund: I've seen Osric's hands, hard as stone and weathered, can't think of him failing at farming, you look like someone who's heard similar rumors.
+   Wilfrith: You seem to be looking for a scapegoat; has the wheat really blighted that badly this year?
+   Eadmund: The wheat may have been bad, but the village store just found half a bushel missing. I've been tallying grain all season, and someone's taken more than they should have.
+   Wilfrith: You're not looking at the obvious when it comes to blame - someone taking grain from the store is just theft, but half a bushel of grain going missing all season sounds like an excuse to me.
+   ⇒ born      Eadmund Reeve: "Wilfrith seeks an excuse"
+   ⇒ born      Wilfrith Wanderer: "Half a bushel grain missing all season"
+   ⇒ born      Wilfrith Wanderer: "The store has lost grain"
+   ⇒ born      Eadmund Reeve: "Eadmund saw Osric's hands"
+
+── day 2 20:10 · Wilfrith Wanderer & Werburh Fenn · t7 · BORN
+   Wilfrith: Something about Sigeric's kingdom that don't sit right, if you ask me.
+   Werburh: People say his kingdom is too good, like a gift from the gods.
+   Wilfrith: A gift that seems too easy to claim, don't it?
+   Werburh: Too many coins and fine clothes are often just borrowed trouble.
+   ⇒ born      Wilfrith Wanderer: "Sigeric's kingdom is an easy conquest"
+   ⇒ born      Wilfrith Wanderer: "Sigeric's kingdom is too good."
+   ⇒ born      Werburh Fenn: "Sigeric's kingdom is a gift from gods"
+   ⇒ vague     Werburh Fenn: "Werburh warns that Sigeric's kingdom may be borrowed trouble."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 20:29 · Eadmund Reeve & Hild Cotter · t3 · BORN
+   Eadmund: It's strange talk about Osric's abilities. What makes Aelfwynn think he has a good mind for farming?
+   Hild: What business is it of ours what Aelfwynn thinks? She's always been keen on the priest's words, if that's why she's spouting this.
+   Eadmund: The priest's words have been quiet for a while now, has he been getting less and less popular? Maybe that's what Aelfwynn is getting at, his influence waning.
+   Hild: Perhaps the priest's troubles are the cause of her meddling in Osric's life, but I think there's more to it. We've had a poor harvest, and our lands aren't thriving like they used to. Some of us are starting to wonder if we're doing something wrong.
+   ⇒ born      Hild Cotter: "Poor harvests are a sign of sin"
+   ⇒ born      Eadmund Reeve: "The priest's influence wanes"
+   ⇒ restated  Eadmund Reeve: "Osric has a good mind"  ≈ n3 (shares 100% of its words)
+   ⇒ vague     Hild Cotter: "It is none of their business what Aelfwynn thinks."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 21:04 · Hild Cotter & Aelfwynn Marsh · t3 · BORN
+   Hild: I've been noticing the well by the chapel's tasted of iron lately, and I fear this poor harvest is a sign of something more, not just the land's infidelity to us.
+   Aelfwynn: You seem troubled, but perhaps you've let your own worries cloud your mind, like the well itself. Has anyone else complained about its taste?
+   Hild: You don't usually pay attention to such things yourself, do you? Your eyes are always on us, making sure we're not straying from God's path.
+   Aelfwynn: You seem worried about the well itself. Have you or anyone else noticed if anything is amiss with the chapel's upkeep lately?
+   ✦ Hild Cotter is afraid
+   ⇒ born      Aelfwynn Marsh: "Chapel upkeep neglected, Aelfwynn notices"
+   ⇒ born      Hild Cotter: "Land is unfaithful to them"
+   ⇒ born      Aelfwynn Marsh: "Hild's mind may be clouded by her own worries."
+   ⇒ born      Hild Cotter: "Hild is overly concerned with the well"
+
+── day 2 21:36 · Leofrun Ashby & Cuthbert Ashby · t2 · BORN
+   Leofrun: I've been asking the midwife, Wynflaed, if anyone's noticed any change in their drinking water lately, but I haven't gotten a straight answer from her yet.
+   Cuthbert: You seem more interested in knowing what Wynflaed thinks of your stewardship than in hearing about the village's troubles. What's wrong with that?
+   Leofrun: I'm just doing my duty, making sure everything is run smoothly around here. It doesn't concern me what others think of it one way or another, unless it affects the tax I have to collect for Lord Wulfhere's manor.
+   Cuthbert: You're not just worried about the tax, you've been asking a lot of questions lately and seem more concerned with hiding something than actually helping us.
+   ⇒ born      Cuthbert Ashby: "Wynflaed's opinions matter more than troubles"
+   ⇒ born      Leofrun Ashby: "Leofrun collects taxes for Wulfhere"
+   ⇒ born      Cuthbert Ashby: "Leofrun hides something, not helps"
+   ⇒ born      Leofrun Ashby: "Leofrun asks Wynflaed about water changes"
+
+── day 2 22:15 · Sigeric Fenn & Werburh Fenn · t5 · BORN
+   Sigeric: I don't like the way that sounds. If Aelfwynn's involved, I've got a bad feeling about it.
+   Werburh: But if not Aelfwynn, who is whispering this? I've been noticing Godwin seems particularly keen on stirring up trouble lately.
+   Sigeric: I don't think Godwin's got the ear of anyone important around here, but maybe if he does, it's because he's looking for an excuse to pin some blame on Wulfrun.
+   Werburh: That sounds like a good point about Godwin and his quick tongue - I've heard him shout at the reeve, Eadmund, more than once for not owing him enough gold.
+   ⇒ born      Sigeric Fenn: "Godwin blames Wulfrun"
+   ⇒ born      Werburh Fenn: "Godwin shouts at Eadmund for gold"
+   ⇒ born      Sigeric Fenn: "Aelfwynn is involved in something bad."
+   ⇒ duplicate Werburh Fenn: "Godwin stirs trouble"  ≈ n57 (shares 67% of its words)
+
+═ day 3 · 0 plotlines: none
+═   people 30 (1 born, 0 died, 0 driven out, 0 raids, 0 sicknesses) · 5 wild hogs · load 248 calls
+═   goals 0 · ended 0 (0 met) · ledger 1 · secrets 0 · communal 0 · live beliefs 95
+── day 3 04:37 · Aelfwynn Marsh & Osric Marsh · t3 · BORN
+   Aelfwynn: I've seen the way you tend to that stream by our house, and it's not just the fish that benefit from your care.
+   Osric: You're too kind, but what about my own land? What does my steward think of it these days?
+   Aelfwynn: I've noticed Leofrun Ashby has been asking questions about the boundaries of your fields.
+   Osric: That's not just curiosity, is it? She'd better watch what she asks.
+   ⇒ born      Aelfwynn Marsh: "Aelfwynn says Osric tends stream"
+   ⇒ born      Aelfwynn Marsh: "Osric is not trustworthy"
+   ⇒ restated  Osric Marsh: "Leofrun Ashby will be warned"  ≈ n44 (shares 67% of its words)
+   ⇒ restated  Osric Marsh: "Leofrun inquires about Osric's land"  ≈ n44 (shares 75% of its words)
+
+── day 3 05:50 · Cuthbert Ashby & Leofrun Ashby · t2 · BORN
+   Cuthbert: I've heard Wynflaed say that the well tastes like iron because of someone not taking care to keep it clean.
+   Leofrun: That sounds like a load of old wives' tales, most folks know their way around a well by now.
+   Cuthbert: You seem to think you're the only one who takes care of things, and that's just not true. I've seen you and Wynflaed arguing about some sort of water change last week. You were saying something about it affecting Godgifu's crops.
+   Leofrun: I remember now, and yes, we did have that discussion, didn't we? I recall we were discussing possible sources for the change in water quality. We spoke with Osric about his land use patterns and how they might affect the surrounding wells, but he seemed rather evasive on the subject.
+   ⇒ born      Leofrun Ashby: "Leofrun recalls that they spoke with Osric about land use patterns and possible sources for the change in water quality."
+   ⇒ born      Cuthbert Ashby: "Leofrun and Wynflaed argued about Godgifu's crops"
+   ⇒ vague     Cuthbert Ashby: "Cuthbert accuses Wynflaed that someone is not taking care to keep the well clean."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Leofrun Ashby: "Most folks know their way around a well by now."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 3 09:52 · Godgifu Thatch & Cuthbert Ashby · t7 · BORN
+   Godgifu: I don't trust strangers who just appear on the eastern road.
+   Cuthbert: You seem right suspicious of Wilfrith Wanderer. What's he doing here, anyway?
+   Godgifu: I'm worried about our steward, Leofrun, taking on so much with the harvest tax coming up; there's been talk that Lord Wulfhere won't be pleased if we don't meet it.
+   Cuthbert: You seem like one who doesn't mind speaking truth in the tavern, but when it comes to your own family, you get quiet. What's really going on with Leofrun?
+   ⇒ born      Cuthbert Ashby: "Godgifu keeps quiet about her family's problems."
+   ⇒ born      Cuthbert Ashby: "Wilfrith Wanderer is suspicious on eastern road"
+   ⇒ born      Godgifu Thatch: "Leofrun will not meet deadline"
+   ⇒ vague     Godgifu Thatch: "Godgifu is worried about strangers on the eastern road."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 11:06 · Godgifu Thatch & Werburh Fenn · t13 · BORN
+   Godgifu: I saw the colours of your family on that cart, but I didn't think much of it at the time, yet now that you mention it, they seemed... odd.
+   Werburh: You don't seem to know what you're talking about, just saying Aldred's cart was late and thinking maybe his business had something to do with it.
+   Godgifu: I think perhaps we both saw more than we thought at the time. Your colours seemed... peculiar too.
+   Werburh: You're saying that? But if you did see my colours on that cart, it was just the same colour as anyone else's. I'm sure it was Aldred's cart that was late, not mine or ours.
+   ⇒ born      Godgifu Thatch: "Werburh's colours are odd"
+   ⇒ restated  Werburh Fenn: "Aldred's cart was late."  ≈ n26 (shares 67% of its words)
+   ⇒ restated  Godgifu Thatch: "Godgifu has seen colours on Aldred's cart."  ≈ n26 (shares 60% of its words)
+   ⇒ vague     Werburh Fenn: "His colours were the same as anyone else's."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 12:01 · Godwin Thatch & Godgifu Thatch · t4 · BORN
+   Godwin: You can't be sure what's happening in Osric's fields.
+   Godgifu: That is a truth we both know, but still, it troubles me that our brother Tostig says he saw him out there before dawn. It seems like someone must be watching over his land, even if Osric does not seem very happy about it.
+   Godwin: Watching is one thing, but why would our brother Tostig do that without us knowing? We've shared fields for years, we share news and troubles, what's different now?
+   Godgifu: We used to rely on each other when the harvest was failing or when one of our children fell ill. Now it seems like Tostig is keeping his own counsel, even with me, and that's making me wonder if everything is alright with him, too.
+   ⇒ born      Godgifu Thatch: "Godgifu: We relied on each other"
+   ⇒ born      Godgifu Thatch: "Godgifu: Tostig saw him out there"
+   ⇒ born      Godwin Thatch: "Godwin: Osric's fields are cursed"
+   ⇒ vague     Godwin Thatch: "Godwin: Watching is one thing, but why would our brother Tostig do that without us knowing?"  [not a claim: only a question]
+
+── day 3 12:14 · Eadburh Reeve & Wulfrun Brook · t3 · BORN
+   Eadburh: I saw Aelfwynn saying that Osric's farm is looking better than usual.
+   Wulfrun: I don't know why anyone would say that, what makes you think she means it?
+   Eadburh: I'm not sure, but Aelfwynn's been acting a bit strange lately, spreading all sorts of talk about Osric's farm, and I did see her looking at him with an odd look in her eyes.
+   Wulfrun: You think she's just trying to stir up trouble?
+   ⇒ born      Eadburh Reeve: "Aelfwynn has been acting a bit strange lately."
+   ⇒ duplicate Wulfrun Brook: "Aelfwynn stirs trouble"  ≈ n57 (shares 100% of its words)
+   ⇒ restated  Eadburh Reeve: "Eadburh: Osric's farm looks better"  ≈ n63 (shares 60% of its words)
+   ⇒ vague     Wulfrun Brook: "Wulfrun does not know why anyone would say that, what makes you think she means it?"  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 13:51 · Godwin Thatch & Tostig Brook · t6 · BORN
+   Godwin: I've been seeing more of Osric lately than I care to admit.
+   Tostig: I saw you in Osric's fields early this morning, and it seemed like you were watching him work the land.
+   Godwin: You're making a big deal out of something that might be no more than my curiosity about how the fields are faring.
+   Tostig: I've been noticing your crops haven't done well this season.
+   ✦ Tostig Brook is angry
+   ⇒ born      Tostig Brook: "Godwin neglects farm"
+   ⇒ born      Godwin Thatch: "Godwin admires Osric's land management"
+   ⇒ born      Tostig Brook: "Godwin watches Osric work early morning"
+   ⇒ duplicate Godwin Thatch: "Godwin's crops are struggling"  ≈ n18 (shares 67% of its words)
+
+── day 3 14:16 · Godwin Thatch & Godgifu Thatch · t4 · BORN
+   Godwin: I've seen Osric up by the stream early myself, before dawn, and I don't know if it's just him getting a head start on his day.
+   Godgifu: I've noticed you both rise very early yourselves, you're always so quiet in the mornings.
+   Godwin: We do, but Osric rises even before we do. And Tostig saw him out there yesterday, just before dawn sun.
+   Godgifu: It's strange that Osric is getting a head start like that, when you and your wife are always so... busy in the mornings.
+   ✦ Godgifu Thatch is angry
+   ⇒ born      Godgifu Thatch: "Osric is getting a head start on his day."
+   ⇒ born      Godgifu Thatch: "Godwin and his wife rise early"
+   ⇒ born      Godwin Thatch: "Osric is seen up by the stream early."
+   ⇒ duplicate Godwin Thatch: "Tostig saw Osric out by stream"  ≈ n65 (shares 60% of its words)
+
+── day 3 17:03 · Godwin Thatch & Werburh Fenn · t6 · BORN
+   Godwin: Hasn't the autumn tax been due for weeks now?
+   Werburh: I've been thinking that maybe it's not just our crops, you know who else is struggling with their harvest this year...
+   Godwin: That's true, and I think the miller has taken advantage of it, doubling his tolls on us already.
+   Werburh: It seems to me that Aldred's cart never arrived with salt for our stores, did you see anything unusual on the eastern road that night?
+   ⇒ born      Godwin Thatch: "Godwin: The miller has taken advantage of our struggling harvest."
+   ⇒ born      Godwin Thatch: "Godwin: The miller doubles tolls"
+   ⇒ born      Werburh Fenn: "Werburh: Something unusual on eastern road"
+   ⇒ restated  Werburh Fenn: "Aldred's cart never arrived with salt"  ≈ n66 (shares 80% of its words)
+
+── day 3 17:41 · Werburh Fenn & Tostig Brook · t5 · BORN
+   Werburh: I've been thinking that maybe Osric's hands aren't suited for farming work. I've seen him out there every morning before dawn.
+   Tostig: That's not the first time I've heard someone say that, but I saw Godwin out in his fields yesterday and he didn't seem to be watching Osric, just working on his own land.
+   Werburh: You're right, I shouldn't have said that. Maybe it's the weather or something, but Osric's hands are worn out, and he looks like he's struggling with even simple tasks.
+   Tostig: I've seen Godwin working hard on his land for years, and if there's trouble with the crops, it's not from lack of effort.
+   ✦ Tostig Brook is angry
+   ⇒ born      Werburh Fenn: "Osric struggles with simple tasks"
+   ⇒ born      Tostig Brook: "Godwin works hard on land"
+   ⇒ duplicate Tostig Brook: "Godwin labors on his land"  ≈ n20 (shares 67% of its words)
+   ⇒ restated  Werburh Fenn: "Osric's hands are worn out."  ≈ n46 (shares 75% of its words)
+
+── day 3 18:05 · Eadburh Reeve & Wulfrun Brook · t3 · BORN
+   Eadburh: I've been thinking about that talk Aelfwynn started, and I'm not sure why Osric's farm is suddenly getting all the attention, if his land isn't producing better than mine.
+   Wulfrun: You seem to think it's just about crop yields, but have you noticed how quiet some folks are when talking about Osric's farming?
+   Eadburh: It sounds like there's more going on than just the crops, doesn't it? I've heard Godwin Thatch saying that Osric is always absent at village meetings, and people seem a bit nervous when talking about him. Is that part of what's behind Aelfwynn's talk?
+   Wulfrun: You're starting to sound like you think Godwin might have something to do with Osric being judged unfairly - I've seen him talking about it at the tavern.
+   ⇒ born      Eadburh Reeve: "Godwin Thatch is involved in Osric being judged unfairly."
+   ⇒ born      Eadburh Reeve: "Osric's farm has been receiving unfair attention."
+   ⇒ duplicate Wulfrun Brook: "Osric's farm fails"  ≈ n45 (shares 67% of its words)
+   ⇒ duplicate Wulfrun Brook: "Godwin talks of Osric"  ≈ n110 (shares 67% of its words)
+
+── day 3 18:10 · Aelfwynn Marsh & Leofrun Ashby · t5 · BORN
+   Aelfwynn: I have been seeing Wulfstan Hale's fields, and the blight is severe, but I do not know what to make of it, does he tell you all that knows about it?
+   Leofrun: You've been helping people with their troubles, as always. You seem a bit worried, though - is it just Wulfstan's fields or something else?
+   Aelfwynn: I think it may be more than that, actually - I've also noticed that Widow Thorne's cow died in the night, and some of the crops are failing in other places too. It feels like a harsh winter is coming.
+   Leofrun: You look troubled by what you're seeing, but I've just been trying to make sure everyone's taxes are paid on time - Lord Wulfhere's orders were clear about that.
+   ⇒ born      Leofrun Ashby: "Leofrun ensures taxes are paid on time"
+   ⇒ duplicate Leofrun Ashby: "Aelfwynn worries about Wulfstan"  ≈ n40 (shares 67% of its words)
+   ⇒ duplicate Aelfwynn Marsh: "Wulfstan's fields are blighted"  ≈ n72 (shares 67% of its words)
+   ⇒ vague     Aelfwynn Marsh: "A harsh winter is coming to the village."  [not a claim: only repeats the setting, which everyone already knows]
+
+── day 3 19:58 · Eadmund Reeve & Wynflaed Hale · t2 · BORN
+   Eadmund: I've seen the well by the chapel taste of iron myself, and it's been getting worse all year.
+   Wynflaed: I saw Leofrun Ashby pouring something into that well at dawn yesterday.
+   Eadmund: That's an odd thing to do.
+   Wynflaed: I'm wondering if the trouble with the water might be connected to whatever Leofrun was doing with it.
+   ⇒ born      Wynflaed Hale: "Leofrun Ashby poured something into well"
+   ⇒ born      Eadmund Reeve: "Leofrun's actions are suspicious."
+   ⇒ born      Wynflaed Hale: "Leofrun troubles water supply"
+   ⇒ vague     Eadmund Reeve: "Eadmund has seen the well by the chapel taste of iron."  [not a claim: only repeats the setting, which everyone already knows]
+
+── day 3 23:23 · Wynflaed Hale & Wulfstan Hale · t3 · RESTATED
+   Wynflaed: It seems a bit odd for the priest to be spreading such talk about Osric's farming skills. Aelfwynn's always been one for stirring up trouble, if you ask me.
+   Wulfstan: Trouble, indeed - though I wonder what's got the priest so riled up this time, and what business is he having with Osric that's making him so keen to settle it.
+   Wynflaed: Maybe if Aelfwynn knew some folk around here were a bit nervous when it comes to Osric, she'd keep her trap shut for once.
+   Wulfstan: Nervous, eh? I wonder what's got people so spooked about Osric - is it really just his hands?
+   ⇒ restated  Wynflaed Hale: "Aelfwynn stirs trouble"  ≈ n57 (shares 100% of its words)
+   ⇒ vague     Wulfstan Hale: "Wulfstan wonders what's got the priest so riled up with Osric."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Wulfstan Hale: "People are spooked about Osric's hands."  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Wynflaed Hale: "Some folk are nervous around Osric."  [not a claim: a general saying, not news about anyone in particular]
+
+═ day 4 · 0 plotlines: none
+═   people 30 (1 born, 0 died, 0 driven out, 0 raids, 0 sicknesses) · 6 wild hogs · load 182 calls
+═   goals 0 · ended 0 (0 met) · ledger 1 · secrets 0 · communal 0 · live beliefs 124
+── day 4 06:00 · Wulfrun Brook & Tostig Brook · t25 · BORN
+   Wulfrun: I've seen Leofrun talking about the fields by the stream and how well Osric's doing out there.
+   Tostig: You're just repeating what she said, not saying it's true.
+   Wulfrun: You seem worried that no one would doubt Osric's good luck with the land, you wouldn't normally speak so bluntly about someone else's success.
+   Tostig: You're saying I have a reason to be concerned about it, not that you're surprised I'm speaking up.
+   ⇒ born      Wulfrun Brook: "Tostig speaks bluntly about someone else's success."
+   ⇒ born      Wulfrun Brook: "Wulfrun: Leofrun talks of fields by stream"
+   ⇒ born      Tostig Brook: "Tostig has reason to be concerned about it"
+   ⇒ duplicate Tostig Brook: "Osric's land fails"  ≈ n44 (shares 67% of its words)
+
+   ✦ day 4 06:00 Godgifu Thatch resolves to find Osric's true fate
+   ✎ day 4 06:00 Godgifu Thatch now works toward: Godgifu Thatch continues to seek information about Osric's true fate
+   ✎ day 4 06:00 Godgifu Thatch plans (new goal): convince · get Hild to join in search
+── day 4 06:01 · Werburh Fenn & Sigeric Fenn · t7 · BORN
+   Werburh: I don't know what's happening in that land, but I do know we've got our own troubles here, and Godwin seems to think he can just shout at Eadmund for a bit of gold without making it right.
+   Sigeric: Godwin's always been quick with his tongue when the ale is flowing, but I've seen him calm down when he thinks someone will stand up to him. It's what Eadmund should be doing instead of just caving in for a bit of gold.
+   Werburh: It seems like Eadmund's wife is not as easy to rouse as he thinks she'll be when it comes to defending him.
+   Sigeric: You'd think so too, if you looked at Eadburh the way I do - a quiet one, but she's been watching our steward for years, and she knows exactly when he's been playing both sides.
+   ⇒ born      Werburh Fenn: "Eadburh knows steward plays both sides"
+   ⇒ born      Werburh Fenn: "Godwin speaks too much ale"
+   ⇒ restated  Sigeric Fenn: "Eadmund should stand up to Godwin"  ≈ n94 (shares 67% of its words)
+
+── day 4 06:12 · Godgifu Thatch & Hild Cotter · t5 · BORN
+   Godgifu: I've been thinking about this since the harvest failed, and I want to know what's really going on with Osric - I'll need your help to find out, will you join me in asking around?
+   Hild: I'm not sure why we have to pry into it, but if it'll calm the village down, I suppose I can listen to what people say.
+   Godgifu: I think we should start by asking Aldred, he's always knowing things before they happen, and he was the one who said Osric's fields were blighted in the first place.
+   Hild: You're probably right about that. I've been noticing how hard it is for Aldred to get loans lately, and if he says something about Osric's troubles... maybe there's more to it than we think.
+   ✶ news: "Godgifu Thatch tried to get Hild Cotter to find Osric's true fate" (seen by Aldred Cotter, Edric Cotter, Eadgyth Cotter, Wulfstan Hale, Godwin Thatch, Oswin Thatch, Cyneburh Thatch, Aelfric Cotter)
+   ✦ Godgifu Thatch said they mean to need your help to find out
+   ✦ Godgifu Thatch did their step (convince Hild Cotter): undecided
+   ✦ Godwin Thatch saw Godgifu Thatch trying to win over Hild Cotter: joins → find Osric's true fate
+   ⇒ born      Hild Cotter: "Prying into it calms the village"
+   ⇒ born      Godgifu Thatch: "Osric's troubles before they happened"
+   ⇒ born      Hild Cotter: "Aldred has trouble getting loans"
+   ⇒ restated  Godgifu Thatch: "Osric's fields are failing"  ≈ n106 (shares 67% of its words)
+
+── day 4 06:51 · Godwin Thatch & Werburh Fenn · t6 · BORN
+   Godwin: I've noticed some odd things about the miller's business lately - the tolls have been higher than usual and I'm starting to think he's taking advantage of our struggling harvest.
+   Werburh: You're getting worried because you rely on that ale for your livelihood. Is it really worth suspecting the miller of cheating us?
+   Godwin: It's not just about ale, but our ability to store salt for winter. If Aldred's cart didn't arrive on time, and I'm starting to think it was more than just a delay...
+   Werburh: You've seen Tostig in his fields early this morning, but you can't say for certain if he's been out there before dawn. What do you know about what happened to the salt cart, and when did that happen again?
+   ⇒ born      Godwin Thatch: "The miller takes advantage of villagers"
+   ⇒ restated  Godwin Thatch: "Aldred's cart was stolen"  ≈ n26 (shares 67% of its words)
+   ⇒ vague     Werburh Fenn: "Werburh is worried about Godwin's livelihood being affected by the ale prices."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Werburh Fenn: "Werburh does not know what happened to the salt cart, but Tostig may have been out in his fields before dawn."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 4 08:51 · Werburh Fenn & Tostig Brook · t5 · BORN
+   Werburh: You're saying that Osric's fate is sealed, but what if he just needs a bit of help with his fields?
+   Tostig: But who's been watching him, making sure he doesn't get the right help?
+   Werburh: That's an easy one, you'd think it was Godwin or Eadmund checking on him, but I've seen Osric out in his fields before dawn when no one else is around.
+   Tostig: But what if Godwin's always watching, making sure we don't notice anything? Maybe he's the one who's been holding back some of that land for his own family.
+   ⇒ born      Tostig Brook: "Godwin holds back land for his family."
+   ⇒ restated  Tostig Brook: "Godwin watches him"  ≈ n110 (shares 67% of its words)
+   ⇒ restated  Werburh Fenn: "Eadmund checks on Osric before dawn."  ≈ n4 (shares 60% of its words)
+   ⇒ restated  Werburh Fenn: "Osric's fate is sealed."  ≈ n5 (shares 100% of its words)
+
+   ✦ day 4 12:00 Tostig Brook resolves to find Osric's true fate
+   ✦ day 4 12:00 Aldred Cotter resolves to find Osric's true fate
+   ✦ day 4 12:00 Wulfstan Hale resolves to find Osric's true fate
+   ✦ day 4 12:00 Godwin Thatch resolves to find Osric's true fate
+   ✎ day 4 12:00 Godgifu Thatch plans (Wulfstan Hale joined): ask · ask Hild about Osric’s fate at the tavern
+── day 4 12:08 · Godgifu Thatch & Cuthbert Ashby · t46 · BORN
+   Godgifu: If you think I'm just poking my nose in where it doesn't belong, perhaps someone else should know what really happened to Osric's farm.
+   Cuthbert: Maybe Aldred Cotter is too busy making extra money from everyone else's work.
+   Godgifu: Maybe the miller is making a profit without telling us why his cart never came. I'm starting with him because he was in Osric's fields on the day... something happened.
+   Cuthbert: I don't know if it's true about Aldred, but it's not like you're poking around where no one else cares. You seem more concerned than just a nosy soul.
+   ⇒ born      Cuthbert Ashby: "Godgifu seems more concerned than just a nosy soul."
+   ⇒ born      Cuthbert Ashby: "The miller hides grain"
+   ⇒ born      Godgifu Thatch: "Aldred Cotter makes money from others"
+   ⇒ restated  Godgifu Thatch: "Osric's fields will be reaped"  ≈ n106 (shares 67% of its words)
+
+── day 4 13:05 · Godgifu Thatch & Hild Cotter · t46 · BORN
+   Godgifu: I'll have the truth about Osric's fate, and I'm not leaving this tavern until you tell me what people are whispering in the chapel, because it's clear that god Aelfwynn has been talking to someone who knows.
+   Hild: You're probably just looking for trouble with the priest again.
+   Godgifu: I'm telling you, I've heard the villagers say they think there's something wrong about Osric's disappearance, and if Aelfwynn knows who's behind it, she should know.
+   Hild: You're using the chapel well again for your own business, as usual.
+   ✶ news: "Godgifu Thatch has been asking Hild Cotter about Osric's true fate" (seen by no one else)
+   ✦ Godgifu Thatch said they mean to have the truth
+   ✦ Hild Cotter is angry
+   ✦ Godgifu Thatch did their step (ask Hild Cotter)
+   ⇒ born      Godgifu Thatch: "Godgifu whispers about Osric"
+   ⇒ born      Hild Cotter: "Godgifu uses chapel for own business"
+   ⇒ born      Hild Cotter: "Godgifu seeks trouble with priest"
+   ⇒ restated  Godgifu Thatch: "Osric's fate is unknown."  ≈ n5 (shares 67% of its words)
+
+── day 4 14:14 · Godwin Thatch & Godgifu Thatch · t46 · BORN
+   Godwin: It doesn't seem wise to go poking around for Osric's fate when our own fields are struggling and we have nothing to spare.
+   Godgifu: You talk about needing food, but I think that's what's wrong with the land: people forgetting how to care for it.
+   Godwin: The fields may need more than just tending - they need someone to blame when things go wrong.
+   Godgifu: But sometimes blaming one person won't fix the problem, and I think we're all forgetting what really needs fixing.
+   ⇒ born      Godgifu Thatch: "Blaming one person won't fix problem"
+   ⇒ born      Godwin Thatch: "Fields need someone to blame"
+   ⇒ vague     Godwin Thatch: "Godwin accuses that someone needs to be blamed when things go wrong."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Godgifu Thatch: "People are forgetting how to care for the land."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 4 15:04 · Godgifu Thatch & Werburh Fenn · t46 · RESTATED
+   Godgifu: I don't know what's going around the village about me and Osric, but I'm only trying to get to the truth, for his sake.
+   Werburh: You think it's just about helping Osric? Is that really all it is?
+   Godgifu: I am not blind to what's being said about me and my motives. If it will bring the truth out for his sake, I'll take whatever scrutiny comes with it.
+   Werburh: You say you want the truth, but a lot of people in this village know what's going on, and yet they still keep talking.
+   ⇒ restated  Godgifu Thatch: "Godgifu has an affair with Osric"  ≈ n140 (shares 67% of its words)
+   ⇒ vague     Werburh Fenn: "Some people in the village are keeping quiet about what they know about Godgifu's alleged affair with Osric."  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Werburh Fenn: "Many villagers are talking about the rumors surrounding Godgifu and Osric."  [not a claim: only says people are talking, not what is true]
+   ⇒ vague     Godgifu Thatch: "Godgifu wants to uncover the truth about her relationship with Osric."  [not a claim: a wish or feeling, not a claim about the world]
+
+── day 4 15:43 · Wynflaed Hale & Eadburh Reeve · t3 · BORN
+   Wynflaed: I've wondered if Osric might be having trouble finding work elsewhere, what's causing Godwin Thatch to complain so much about land?
+   Eadburh: That doesn't quite sound right; the land has been in the Thatch family for years. It's hard to blame them now if Godwin is still having trouble making ends meet, but I don't think Osric's not finding work elsewhere is it.
+   Wynflaed: It sounds to me like someone is using the Thatch family troubles as a way to deflect attention from Osric.
+   Eadburh: That sounds to me like Aelfwynn trying to stir up trouble. She's been asking questions about Osric's farming skills, and I think she might be looking for someone to blame.
+   ⇒ born      Wynflaed Hale: "Osric finds no work elsewhere"
+   ⇒ born      Eadburh Reeve: "Thatch family owns land"
+   ⇒ born      Eadburh Reeve: "Aelfwynn blames Osric's lack of farming skills"
+   ⇒ vague     Wynflaed Hale: "Someone is using the Thatch family troubles to deflect attention from Osric."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 4 16:01 · Werburh Fenn & Cuthbert Ashby · t4 · BORN
+   Werburh: I saw him rise before dawn yesterday when I was out checking on Tostig's fields.
+   Cuthbert: Is there really that much difference between early morning and late? Can't anyone see they're just trying to get a head start on their work before the sun is high?
+   Werburh: But if you go out at dawn, you can also hear how much hard work Osric's done by then; his feet are sore, and he looks tired.
+   Cuthbert: Maybe you think there's something unusual about it, but I've been out in those fields before dawn myself, and my father used to till the soil at that hour too. You're not seeing anything suspicious.
+   ⇒ born      Werburh Fenn: "Werburh heard how much hard work Osric had done by then; his feet were sore, and he looked tired."
+   ⇒ born      Cuthbert Ashby: "Werburh is not seeing anything suspicious."
+   ⇒ restated  Werburh Fenn: "Osric rises before dawn"  ≈ n4 (shares 100% of its words)
+   ⇒ vague     Cuthbert Ashby: "There is no real difference between early morning and late."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 4 17:38 · Werburh Fenn & Tostig Brook · t6 · BORN
+   Werburh: It's too early to know for sure what's causing the failure, but I did hear Leofrun Ashby saying that Wulfstan Hale's fields were particularly affected, wasn't that right?
+   Tostig: Wulfstan wouldn't be farming well if his own land was failing - it sounds like someone else's doing the hard work.
+   Werburh: It's probably just bad luck with the weather or something. But speaking of luck, I did see a cart on the eastern road the other night that didn't belong to anyone around here...
+   Tostig: Is it not strange that some folks seem nervous when talking about Osric Marsh?
+   ⇒ born      Werburh Fenn: "A cart was seen on the eastern road that night."
+   ⇒ born      Tostig Brook: "Osric Marsh seems nervous when talking about something."
+   ⇒ born      Werburh Fenn: "Wulfstan's fields were particularly affected."
+   ⇒ vague     Tostig Brook: "Someone is doing the hard work on Wulfstan's land."  [not a claim: opens on a pronoun, so it names no one]
+
+   ✎ day 4 18:00 Godgifu Thatch plans (step done): confront · confront Aelfwynn at the chapel about Osric’s fate
+── day 4 18:23 · Werburh Fenn & Sigeric Fenn · t7 · BORN
+   Werburh: What do you know about Godwin shouting at Eadmund? I've heard his fields were in good condition this time of year.
+   Sigeric: That's what Godwin says himself, doesn't stop him from blaming someone else for not paying their taxes.
+   Werburh: But does he pay Eadmund anyway? I've heard that much too.
+   Sigeric: Godwin's word is like a farmer's crop - it may seem good on the surface but you can't be sure how well it will grow.
+   ⇒ born      Werburh Fenn: "Godwin blames others, pays taxes"
+   ⇒ born      Sigeric Fenn: "Godwin's words are like a farmer's crop - unpredictable."
+   ⇒ born      Sigeric Fenn: "Godwin's word is unreliable."
+   ⇒ born      Werburh Fenn: "Godwin blamed Eadmund for not paying taxes."
+
+── day 4 18:44 · Hild Cotter & Wilfrith Wanderer · t3 · BORN
+   Hild: You seem quite certain about Osric's farming skills, I've seen him arguing with his brother Godwin over the poor harvest this year, must be a problem with his land or his mind.
+   Wilfrith: The argument seems more like a dispute than a solution, does it?
+   Hild: The dispute is likely just that - and I'll wager the real issue lies elsewhere.
+   Wilfrith: That's a lot of blame going around; do we know if Osric has even had a chance to farm his own land before helping out on other people's fields?
+   ⇒ born      Wilfrith Wanderer: "Osric disputes Wilfrith"
+   ⇒ born      Hild Cotter: "Osric hides land problem"
+   ⇒ restated  Hild Cotter: "Osric fails at farming"  ≈ n3 (shares 67% of its words)
+   ⇒ vague     Wilfrith Wanderer: "Wilfrith doubts Osric's experience in farming before helping others."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 4 19:09 · Godgifu Thatch & Aelfwynn Marsh · t46 · BORN
+   Godgifu: I mean to know what the truth is about Osric's fate, and if you're aware of it.
+   Aelfwynn: You seem troubled by what others are saying, but perhaps there's more to worry about than just someone's intentions?
+   Godgifu: I've heard people talking about Osric's troubles before his death, and it seems like they're not just rumors. You said something about the old well tasting of iron - I remember that myself, and some folks say it's a sign of bad luck.
+   Aelfwynn: It sounds like you might be looking for someone who knows Osric better than I do. Do you think Wulfstan Hale or Wynflaed Hale might know something about what was troubling him?
+   ✶ news: "Godgifu Thatch confronted Aelfwynn Marsh about Osric's fate" (seen by Hild Cotter, Godwin Thatch, Werburh Fenn, Wilfrith Wanderer)
+   ✦ Godgifu Thatch did their step (confront Aelfwynn Marsh)
+   ⇒ born      Godgifu Thatch: "The old well tastes of iron"
+   ⇒ born      Aelfwynn Marsh: "Wulfstan Hale or Wynflaed Hale may know something about what troubled Osric."
+   ⇒ born      Aelfwynn Marsh: "Godgifu might be worried about more than just someone's intentions."
+   ⇒ vague     Godgifu Thatch: "Godgifu is concerned about Osric's fate."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 4 19:27 · Hild Cotter & Werburh Fenn · t3 · BORN
+   Hild: What's the point of wondering if Osric can farm? He's had those poor crops fail for years already.
+   Werburh: But that doesn't mean he'll just stop working at it. His brother would know his mind, though; what did Godgifu say?
+   Hild: I've heard the Thatch's wife muttering about Osric's fate, how some people think he should just leave it all behind and find a new life somewhere else.
+   Werburh: You're saying Godgifu knows something she's not telling us, but why would Osric want to leave when this land has given him so little already?
+   ⇒ born      Werburh Fenn: "Something she is not telling them."
+   ⇒ born      Werburh Fenn: "Osric wants to leave land"
+   ⇒ born      Hild Cotter: "Osric's crops have failed for years already."
+   ⇒ born      Hild Cotter: "Thatch's wife mutters Osric's fate"
+
+── day 4 19:46 · Aelfwynn Marsh & Godwin Thatch · t46 · BORN
+   Aelfwynn: It seems some folks are reading too much into her conversation with me about Osric's farm, wondering what ails her daughter.
+   Godwin: Some folk don't know when they should speak of someone's child. What ails Wilfrith Wanderer on the eastern road? He's been asking questions about this Osric for days now.
+   Aelfwynn: That sounds like trouble, coming from a stranger; what is it that you've heard him ask?
+   Godwin: Is it anything more than curiosity, wondering how one man can have such power over others?
+   ⇒ born      Godwin Thatch: "Osric's power is suspicious"
+   ⇒ vague     Godwin Thatch: "Someone might be plotting against Osric."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Aelfwynn Marsh: "Aelfwynn is worried about her daughter's well-being."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+   ◇ day 4 23:12 Wild hogs rooted up Hereward Hale's strip of the fields  [spoil; 1 know]
+── day 4 23:21 · Wulfrun Brook & Tostig Brook · t4 · BORN
+   Wulfrun: I don't know what's happening to Osric's crops, I've not seen him do anything different.
+   Tostig: Godwin must be hiding something if he watches Osric work every morning.
+   Wulfrun: But have you talked to Godwin about it, or are you just saying what the others say?
+   Tostig: Godwin's always talking too much, maybe he knows more than he's letting on.
+   ⇒ born      Tostig Brook: "More than he's letting on."
+   ⇒ duplicate Wulfrun Brook: "Godwin talks too much."  ≈ n129 (shares 75% of its words)
+   ⇒ restated  Wulfrun Brook: "Osric's crops are failing."  ≈ n18 (shares 67% of its words)
+   ⇒ restated  Tostig Brook: "Godwin watches Osric"  ≈ n110 (shares 100% of its words)
+
+── day 4 23:30 · Aelfwynn Marsh & Osric Marsh · t3 · BORN
+   Aelfwynn: I've seen the way Wynflaed looks at Wulfstan's fields, and I wonder if perhaps she might be offering some advice on how to improve their yield.
+   Osric: That's a possibility, but sometimes Wynflaed is just looking for work, and it doesn't mean she has experience in the fields. I've seen her take credit for things that aren't hers before.
+   Aelfwynn: I think you might be overprotective of Wynflaed's good name, but perhaps it's wise not to judge someone too quickly?
+   Osric: I've seen her talk up others' work before the harvest is in, and then expect to get paid for it afterwards.
+   ⇒ born      Osric Marsh: "Wynflaed takes credit for Osric's work"
+   ⇒ born      Aelfwynn Marsh: "Wynflaed looks at Wulfstan's fields"
+   ⇒ born      Osric Marsh: "Wynflaed talks others' work"
+   ⇒ duplicate Aelfwynn Marsh: "Osric overprotects Wynflaed"  ≈ n17 (shares 67% of its words)
+
+═ day 5 · 1 plotlines: find Osric's true fate (5)
+═   people 30 (1 born, 0 died, 0 driven out, 0 raids, 0 sicknesses) · 6 wild hogs · load 278 calls
+═   goals 5 · ended 0 (0 met) · ledger 5 · secrets 3 · communal 0 · live beliefs 172
+   ✎ day 5 00:00 Aldred Cotter doubts Godgifu Thatch's way
+   ✎ day 5 00:00 Godgifu Thatch plans (step done): confront · confront Hild about Osric’s fate at the tavern
+── day 5 04:02 · Hild Cotter & Aldred Cotter · t46 · BORN
+   Hild: The one who speaks most of the rumors around here is always the first to jump to conclusions about Godgifu Thatch's intentions.
+   Aldred: Maybe we should ask Godgifu herself what she's after.
+   Hild: We shouldn't be spreading such talk; perhaps we're just looking for someone to blame instead of helping each other.
+   Aldred: But have you heard her trying to get you to look into Osric's situation? I think it's time we had a chat with her about what she really wants.
+   ⇒ born      Hild Cotter: "The villagers are looking for someone to blame instead of helping each other."
+   ⇒ born      Hild Cotter: "Godgifu Thatch has been spreading rumors."
+   ⇒ duplicate Aldred Cotter: "Godgifu Osric"  ≈ n140 (shares 100% of its words)
+   ⇒ duplicate Aldred Cotter: "Asking Godgifu about her intentions."  ≈ n139 (shares 67% of its words)
+
+── day 5 07:24 · Godgifu Thatch & Hild Cotter · t46 · DUPLICATE
+   Godgifu: I've been thinking about the way people are talking when they say I'm after something - what if it's not me I am trying to calm down, but the village itself?
+   Hild: Maybe we're all just looking for someone to blame instead of facing our own troubles together.
+   Godgifu: Maybe we are. But what if it's not about blaming anyone in particular, but about figuring out why Osric left his fields and who might have... taken them from him?
+   Hild: We should be talking about the miller, then - that man takes advantage of us all, and now he's raising his toll? That seems a more likely target for our troubles.
+   ✶ news: "Godgifu Thatch confronted Hild Cotter about Osric's fate" (seen by no one else)
+   ✦ Hild Cotter is angry
+   ✦ Godgifu Thatch did their step (confront Hild Cotter)
+   ⇒ duplicate Hild Cotter: "The miller raises tolls"  ≈ n115 (shares 67% of its words)
+   ⇒ restated  Godgifu Thatch: "Osric leaves his fields"  ≈ n32 (shares 67% of its words)
+   ⇒ restated  Hild Cotter: "Blame shifts from troubles to each other"  ≈ n173 (shares 60% of its words)
+   ⇒ vague     Godgifu Thatch: "Someone took Osric's fields from him."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 5 08:17 · Godwin Thatch & Werburh Fenn · t46 · BORN
+   Godwin: I think Godgifu Thatch is after something, and I'm not sure it's about Osric at all, but that the villagers are too afraid to say what they know.
+   Werburh: You've been having a lot of trouble with your crops lately, haven't you? Your hands look sore. Is it true you're working longer hours than usual?
+   Godwin: My wife's got the fever too, and our stores are running low, so I'm not thinking about what I'm doing out here in the fields right now.
+   Werburh: You seem worried about your family, but that doesn't mean you're unaware of what's going on around here. Your wife says she saw you up early one morning, walking through Osric's fields before dawn. What were you doing out there?
+   ✦ Godwin Thatch is afraid
+   ⇒ born      Godwin Thatch: "Godwin's wife has fever, stores low"
+   ⇒ duplicate Godwin Thatch: "Osric has been something."  ≈ n12 (shares 100% of its words)
+   ⇒ restated  Werburh Fenn: "Godwin in Osric's fields before dawn"  ≈ n31 (shares 80% of its words)
+   ⇒ vague     Werburh Fenn: "Werburh is asking if Godwin's hands are sore due to working longer hours than usual."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 5 08:33 · Godgifu Thatch & Tostig Brook · t46 · BORN
+   Godgifu: It's not about Godgifu at all, is it? It's about what's happening to Osric, and why he had to leave his fields without a word.
+   Tostig: It seems like you think someone might know more than they're letting on.
+   Godgifu: It's not just that - I think there's something we've been overlooking in all the blame-shifting and finger-pointing. Everyone's so quick to look for someone else to fault when it comes to Osric's troubles.
+   Tostig: I'm not sure if you're saying that we should be looking at ourselves first, or if there's something more going on with our own farms and lives that's making us overlook the bigger picture.
+   ⇒ born      Godgifu Thatch: "Osric abandons fields without word"
+   ⇒ vague     Tostig Brook: "Their own farms and lives are distracting them from the bigger picture of Osric's situation."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Tostig Brook: "Someone might know more than they're letting on about Osric's troubles."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Godgifu Thatch: "Everyone is quick to blame others for Osric's problems."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 5 08:44 · Wulfrun Brook & Cuthbert Ashby · t4 · BORN
+   Wulfrun: I've been noticing Osric's farm seems a bit neglected lately, especially with Godwin watching him work early morning.
+   Cuthbert: It sounds like there's something going on that's making the farm look that way, but I'm not sure what.
+   Wulfrun: It seems like Godwin is taking an interest in Osric's farm.
+   Cuthbert: It doesn't take much notice of Osric's work ethic, does it?
+   ⇒ born      Cuthbert Ashby: "Godwin does not notice Osric"
+   ⇒ born      Wulfrun Brook: "Godwin takes an interest in Osric's farm."
+   ⇒ duplicate Cuthbert Ashby: "Godwin watches Osric work early morning."  ≈ n110 (shares 100% of its words)
+   ⇒ restated  Wulfrun Brook: "Osric's farm is neglected."  ≈ n45 (shares 67% of its words)
+
+── day 5 10:30 · Wynflaed Hale & Eadburh Reeve · t6 · BORN
+   Wynflaed: Is Godwin's land being properly worked after his troubles with the lord?
+   Eadburh: People have been saying that, and it looks like Godwin Thatch is doing all right, at least when it comes to talking about crops.
+   Wynflaed: The land troubles us, doesn't it? What has been going on with Tostig's fields lately?
+   Eadburh: Have you noticed that Wulfrun Brook and Tostig just arrived this season, they're not exactly seasoned farmers, are they?
+   ⇒ born      Eadburh Reeve: "Wulfrun Brook and Tostig lack experience as farmers."
+   ⇒ born      Wynflaed Hale: "Godwin's land is poorly worked"
+   ⇒ born      Eadburh Reeve: "Godwin Thatch talks crops"
+   ⇒ duplicate Wynflaed Hale: "Tostig's fields are troubled"  ≈ n31 (shares 67% of its words)
+
+   ✎ day 5 12:00 Godgifu Thatch ✓ got: Godgifu Thatch continues to seek information about Osric's true fate
+   ✎ day 5 12:00 Godgifu Thatch now works toward: Godgifu must find someone who knows Osric’s fate
+   ✎ day 5 12:00 Godgifu Thatch plans (step done): confront · confront Aelfwynn about Osric’s fate at the chapel
+   ◆ day 5 12:00 Aelfwynn warned Godgifu not to trust Hild  [objective got; 5 know]
+── day 5 12:55 · Hild Cotter & Leofrun Ashby · t5 · BORN
+   Hild: What's the point of all these whispers and half-truths? Is someone going to admit what's really happening in Osric's fields?
+   Leofrun: You've been trying to get Aldred Cotter to make his goods again without paying back the debt he owes us for months now. I wonder if that might be a distraction from what's really going on with Osric's farm.
+   Hild: That's just what we need - Aldred trying to bail himself out by pretending his goods are in demand when they're not.
+   Leofrun: You've been pouring ale for those who claim the worst about Osric, I notice. Are you more interested in selling drinks than uncovering truth?
+   ✦ Hild Cotter is angry
+   ⇒ born      Leofrun Ashby: "Aldred Cotter owes debt"
+   ⇒ born      Hild Cotter: "Aldred Cotter's goods are in demand when they're not."
+   ⇒ born      Leofrun Ashby: "Hild sells ale, Osric's farm hidden"
+   ⇒ restated  Hild Cotter: "Aldred Cotter owes a debt"  ≈ n184 (shares 100% of its words)
+
+── day 5 13:15 · Godgifu Thatch & Aelfwynn Marsh · t46 · BORN
+   Godgifu: I've been trying to listen to what others are saying and gather information, but I fear we're just poking at a problem without really knowing its cause.
+   Aelfwynn: It's hard to know what's truly being said when people are more interested in airing their own concerns. Are they sure it's not something about the land that's failing?
+   Godgifu: Maybe they're right, maybe we should be talking about the land itself, but I think our minds are trying to tell us something different: if Osric had failed because of a bad crop, wouldn't that have been reported and dealt with already?
+   Aelfwynn: Maybe someone is hiding something or the problem is not what it seems.
+   ✶ news: "Godgifu Thatch confronted Aelfwynn Marsh about Osric's fate" (seen by no one else)
+   ✦ Godgifu Thatch did their step (confront Aelfwynn Marsh)
+   ⇒ born      Godgifu Thatch: "The lord's taxes are being ignored"
+   ⇒ born      Godgifu Thatch: "Osric fails, crops are cursed"
+   ⇒ vague     Aelfwynn Marsh: "People are airing their own concerns."  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Aelfwynn Marsh: "Someone is hiding something."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 5 14:09 · Wulfstan Hale & Eadmund Reeve · t2 · BORN
+   Wulfstan: Something's off about the iron taste in the well water.
+   Eadmund: I've been thinking that maybe Leofrun Ashby might be responsible for some kind of tampering.
+   Wulfstan: That doesn't sound right, if anyone's doing something, it'd be more likely to affect the salt shipment that never arrived.
+   Eadmund: You seem to think someone is deliberately messing with the water supply, but I'm not sure why that would be. What makes you think the salt shipment's problem has something to do with it?
+   ⇒ born      Wulfstan Hale: "The salt shipment will spoil"
+   ⇒ restated  Eadmund Reeve: "Leofrun Ashby tampered with something"  ≈ n122 (shares 75% of its words)
+   ⇒ vague     Wulfstan Hale: "Wulfstan accuses someone is tampering with the well water."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Eadmund Reeve: "Eadmund wonders why that would be a reason for tampering with the water supply."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 5 15:21 · Godgifu Thatch & Werburh Fenn · t46 · BORN
+   Godgifu: It's just that we all have our own troubles and worries, but somehow everyone keeps looking for someone to blame instead of helping each other.
+   Werburh: But what if it's not about blaming, but about knowing? Knowing who's been taking things from the well, or who's been sneaking into Osric's fields under cover of darkness. You can see the look on Leofrun's face when she talks about collecting the tithe, all that secrecy and worry behind her eyes...
+   Godgifu: You're saying we need to pay attention to those who are hiding something, but isn't it also possible that what seems like secrets and worries might just be people being honest about their fears for the village's future? I've seen Wulfrun Brook looking worried about her husband Tostig, she says he hasn't been taking good care of his fields.
+   Werburh: But what if it is both, you know? What if there's something going on that's worth knowing, but it's not clear which way the blame lies? Maybe it's just that with everyone talking about Osric, we're missing something else entirely.
+   ⇒ born      Werburh Fenn: "Osric is at fault"
+   ⇒ born      Werburh Fenn: "Knowing who's taking from well or Osric's fields"
+   ⇒ born      Godgifu Thatch: "Godgifu: It's just that we all have our own troubles and worries, but somehow everyone keeps looking for someone to blame instead of helping each other."
+   ⇒ vague     Godgifu Thatch: "Godgifu: You're saying we need to pay attention to those who are hiding something, but isn't it also possible that what seems like secrets and worries might just be people being honest about their fears for the village's future?"  [not a claim: only a question]
+
+── day 5 16:18 · Wynflaed Hale & Eadburh Reeve · t6 · BORN
+   Wynflaed: I've been meaning to ask, do you think Osric's early morning habits are worth exploring?
+   Eadburh: I've seen Tostig walking through Godwin's fields before dawn sun, so that might not be a mystery to him.
+   Wynflaed: I'm not sure if Godwin has been keeping good records of his fields, I've seen him complain about poor yield lately.
+   Eadburh: I think it's possible Osric's farm is being given more attention than the rest. His land is always well-maintained.
+   ⇒ born      Wynflaed Hale: "Godwin complains poor yield"
+   ⇒ born      Wynflaed Hale: "Osric's early morning habits are worth exploring."
+   ⇒ born      Eadburh Reeve: "Osric's farm is being given more attention than the rest."
+   ⇒ restated  Eadburh Reeve: "Tostig walks Godwin's fields before dawn"  ≈ n58 (shares 67% of its words)
+
+   ✎ day 5 18:00 Wulfstan Hale ⚡ broke away from Godgifu Thatch's plotline
+   ✎ day 5 18:00 Godgifu Thatch plans (step done): confront · ask Aelfwynn about Osric's fate directly at the chapel
+   ✎ day 5 18:00 Wulfstan Hale now works toward: Aelfwynn believes Hild refused Godgifu
+   ✎ day 5 18:00 Wulfstan Hale plans (broke away): confront · find out Aelfwynn's stance on Hild
+   ◆ day 5 18:00 Wulfstan Hale broke with Godgifu Thatch over how to find Osric's true fate  [split; 5 know]
+── day 5 18:45 · Wulfstan Hale & Godgifu Thatch · t46 · BORN
+   Wulfstan: It's just that the conversation's gone on for a long time without saying much about it - what did you really want from Hild, I asked her once why she wouldn't take on the task.
+   Godgifu: Perhaps if people were less prone to blaming and more willing to face their own troubles, we might not need to pry so deeply into someone's affairs.
+   Wulfstan: If only that were true, it's a rare person who is brave enough to look at the troubles they themselves have brought. I think most are trying to cover their own tracks with words and accusations.
+   Godgifu: That's not fair; there's someone in this village I'd follow anywhere, who knows something that could bring peace and relief - even if others think I'm looking for trouble.
+   ⇒ born      Wulfstan Hale: "Most villagers are trying to cover their own tracks with words and accusations."
+   ⇒ born      Wulfstan Hale: "Hild refuses task"
+   ⇒ born      Godgifu Thatch: "Godgifu follows someone who knows something"
+   ⇒ vague     Godgifu Thatch: "People are less prone to blaming and more willing to face their own troubles."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 5 18:53 · Wulfstan Hale & Aelfwynn Marsh · t46 · BORN
+   Wulfstan: I think I know why Godgifu Thatch is so keen on this, because she must have had a reason to stop Hild from finding out the truth about Osric's fate.
+   Aelfwynn: That sounds like a hard burden for her to bear, and one that might stir up old wounds.
+   Wulfstan: You seem troubled by it yourself, priest. What do you make of Godgifu's words, were she not trying to deflect attention?
+   Aelfwynn: I think Hild may be more concerned than we give her credit for. She does seem preoccupied lately...
+   ✶ news: "Wulfstan Hale confronted Aelfwynn Marsh about Hild and Godgifu's intentions" (seen by Mildrith Marsh)
+   ✦ Wulfstan Hale did their step (confront Aelfwynn Marsh)
+   ⇒ born      Aelfwynn Marsh: "Hild has old wounds"
+   ⇒ born      Aelfwynn Marsh: "Hild seems preoccupied with concerns that may not be acknowledged."
+   ⇒ born      Wulfstan Hale: "Godgifu's words are a deflection"
+   ⇒ restated  Wulfstan Hale: "Godgifu Thatch hides Osric's fate"  ≈ n130 (shares 80% of its words)
+
+── day 5 19:01 · Godgifu Thatch & Aelfwynn Marsh · t46 · BORN
+   Godgifu: We're all searching for the same truth about Osric's fate, but maybe we've been going around each other's business instead of listening to what's really being said.
+   Aelfwynn: You seem to be hinting that Hild may know more than she's letting on. Have you spoken with her recently?
+   Godgifu: You're right; I did talk to Hild just the other day at the tavern. She seemed evasive when I asked if there was anything going on that she wasn't sharing, but then she said something that made me wonder...
+   Aelfwynn: It sounds like Hild may be trying to shield someone from concern. Has Wulfstan been acting strangely lately?
+   ✶ news: "Godgifu Thatch confronted Aelfwynn Marsh about Osric's fate" (seen by Mildrith Marsh)
+   ✦ Godgifu Thatch did their step (confront Aelfwynn Marsh)
+   ⇒ born      Aelfwynn Marsh: "Wulfstan shielded from Hild's concern"
+   ⇒ born      Godgifu Thatch: "Godgifu says Hild was evasive"
+   ⇒ born      Godgifu Thatch: "Hild knows more than she lets on"
+   ⇒ vague     Aelfwynn Marsh: "Aelfwynn is asking if Wulfstan has been acting strangely lately."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 5 19:01 · Cuthbert Ashby & Hild Cotter · t4 · BORN
+   Cuthbert: I don't see what's so bad about Osric's fields being a bit less productive than usual.
+   Hild: But someone's making sure everyone knows it.
+   Cuthbert: That must be Aelfwynn. She's always been good at stirring up trouble where there's none.
+   Hild: You don't think a bit of bad luck with crops is enough for that priest to start spreading false rumors and turning villagers against each other?
+   ⇒ born      Hild Cotter: "Aelfwynn spreads false rumors"
+   ⇒ duplicate Hild Cotter: "Hild knows it"  ≈ n206 (shares 100% of its words)
+   ⇒ restated  Cuthbert Ashby: "Aelfwynn stirs trouble where none exists"  ≈ n57 (shares 100% of its words)
+   ⇒ vague     Cuthbert Ashby: "Cuthbert accuses Osric's fields being less productive than usual."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 5 19:25 · Wynflaed Hale & Werburh Fenn · t4 · BORN
+   Wynflaed: I've noticed Tostig's fields seem a bit more well-tended than usual, and I wonder if that might be because Godwin's been helping him out.
+   Werburh: I don't see Godwin working those hours; it looks like someone with more experience is doing the work.
+   Wynflaed: I've seen Tostig up and about before dawn a few times, actually.
+   Werburh: That's suspicious, you never said that before; maybe he is getting some extra help.
+   ⇒ born      Werburh Fenn: "Tostig may be getting help"
+   ⇒ born      Werburh Fenn: "Someone with more experience works Tostig's fields"
+   ⇒ duplicate Wynflaed Hale: "Tostig rises before dawn"  ≈ n4 (shares 75% of its words)
+   ⇒ duplicate Wynflaed Hale: "Godwin helps Tostig with fields"  ≈ n60 (shares 75% of its words)
+
+── day 5 19:29 · Wilfrith Wanderer & Osric Marsh · t4 · BORN
+   Wilfrith: Did Tostig's fields look better before dawn?
+   Osric: You look almost certain about that, don't you?
+   Wilfrith: You've only seen them at dawn for a few days now, but I have heard Godwin say it was like that the last time he walked Tostig's fields.
+   Osric: Godwin wouldn't notice if his own fields were failing.
+   ⇒ born      Osric Marsh: "Wilfrith is certain about that"
+   ⇒ duplicate Osric Marsh: "Godwin's fields are failing"  ≈ n18 (shares 67% of its words)
+   ⇒ duplicate Wilfrith Wanderer: "Tostig's fields are better at dawn"  ≈ n31 (shares 75% of its words)
+   ⇒ vague     Wilfrith Wanderer: "It was like that the last time he walked Tostig's fields."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 5 19:33 · Leofrun Ashby & Wynflaed Hale · t7 · BORN
+   Leofrun: I've heard some of the traders who passed through before harvest talk about Sigeric's lands being troubled by bandits.
+   Wynflaed: I recall those traders mentioning that too. Has anything been done to help them or deal with the problem?
+   Leofrun: The lord has ordered me to collect the autumn tax and ensure everything is paid on time, whatever the harvest may be, so I'm not surprised he hasn't intervened yet.
+   Wynflaed: I've seen some of our own goods and supplies taken from travelers, too. Do you think that's part of what's going on?
+   ⇒ born      Wynflaed Hale: "Bandits in Sigeric's lands"
+   ⇒ born      Wynflaed Hale: "Bandits take goods from travelers"
+   ⇒ born      Leofrun Ashby: "Leofrun must collect autumn tax"
+   ⇒ restated  Leofrun Ashby: "Sigeric's lands are troubled by bandits."  ≈ n211 (shares 75% of its words)
+
+── day 5 19:54 · Eadburh Reeve & Cuthbert Ashby · t6 · BORN
+   Eadburh: You think Osric's early rotation is the cause of our troubles?
+   Cuthbert: That's not what I'm saying, I was just wondering if Godwin's crops are struggling this year.
+   Eadburh: That sounds like a plausible explanation, but Wynflaed said Osric doesn't rotate his crops at all, so it can't be that.
+   Cuthbert: Maybe Godwin's too careful with the land; he's always been one for saving and storing.
+   ⇒ born      Eadburh Reeve: "Osric doesn't rotate his crops"
+   ⇒ duplicate Cuthbert Ashby: "Godwin holds land too tightly"  ≈ n135 (shares 60% of its words)
+   ⇒ duplicate Eadburh Reeve: "Osric troubles"  ≈ n55 (shares 100% of its words)
+   ⇒ vague     Cuthbert Ashby: "Cuthbert wonders about Godwin's crops struggling this year."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 5 20:18 · Cuthbert Ashby & Osric Marsh · t4 · BORN
+   Cuthbert: Osric's fields haven't been yielding like yours do, you're rising before dawn and working hard, but even so, the blight on your land seems worse than the others'.
+   Osric: What business is it of mine how well another man's crops are doing?
+   Cuthbert: Your diligence doesn't seem like a blessing; someone must be watching you.
+   Osric: The well by my house has been fouling up since the autumn tax was due.
+   ⇒ born      Osric Marsh: "Autumn tax fouls the well"
+   ⇒ duplicate Cuthbert Ashby: "Osric's fields are not yielding well."  ≈ n191 (shares 75% of its words)
+   ⇒ vague     Cuthbert Ashby: "Someone is watching Osric."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 5 21:04 · Wynflaed Hale & Eadburh Reeve · t12 · BORN
+   Wynflaed: Does Osric's land ever seem particularly fertile?
+   Eadburh: Not that I've seen it.
+   Wynflaed: Maybe the fields were a bit blighted this year and we didn't notice.
+   Eadburh: But some folks are saying that was just an excuse for not doing things right.
+   ⇒ born      Eadburh Reeve: "Eadburh: Some folks say Eadburh was lazy"
+   ⇒ born      Eadburh Reeve: "Eadburh: Not seen it"
+   ⇒ duplicate Wynflaed Hale: "Wynflaed: The fields are blighted"  ≈ n171 (shares 67% of its words)
+   ⇒ vague     Wynflaed Hale: "Wynflaed: Does Osric's land ever seem particularly fertile?"  [not a claim: only a question]
+
+── day 5 21:12 · Leofrun Ashby & Cuthbert Ashby · t5 · BORN
+   Leofrun: I don't see what's the harm in the land boundaries being a bit unclear.
+   Cuthbert: I think you know better than that; otherwise, Godgifu wouldn't have been trying to stir up trouble.
+   Leofrun: It doesn't seem wise to jump to conclusions like that, especially when there's still harvest work to be done.
+   Cuthbert: There are times I think you might not know what's best for the village as much as you think you do.
+   ⇒ born      Cuthbert Ashby: "Harvest work done despite unclear land boundaries"
+   ⇒ born      Leofrun Ashby: "Trouble stir"
+   ⇒ vague     Cuthbert Ashby: "What's best for the village as much as she thinks she does."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Leofrun Ashby: "There are times Leofrun might not know what's best for the village."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 5 22:57 · Sigeric Fenn & Werburh Fenn · t7 · BORN
+   Sigeric: I don't know what the traders are doing out east, but I'd wager they've got some tricks up their sleeves that won't help a poor farmer like me make ends meet this winter.
+   Werburh: I'm not sure I trust these traders so far; someone's bound to profit off the hard times.
+   Sigeric: They'll be lucky if they get out alive.
+   Werburh: You look at them with a serious gaze, your eyes narrowing slightly. "I'd rather think you're right to be worried, but I've seen those traders before - they're always looking for an easy mark.
+   ⇒ born      Sigeric Fenn: "Traders have tricks for poor farmers"
+   ⇒ born      Werburh Fenn: "Traders are always looking for easy marks."
+   ⇒ born      Werburh Fenn: "Traders profiteer off hard times"
+   ⇒ vague     Sigeric Fenn: "Sigeric warns that traders will be lucky if they survive."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 5 23:20 · Aldred Cotter & Hild Cotter · t46 · BORN
+   Aldred: People are saying Godgifu Thatch tried to get you to find Osric's true fate, and now she's been asking you about it again.
+   Hild: You're spreading that gossip around the village again, aren't you?
+   Aldred: What business is it of yours how I choose to spread news?
+   Hild: That's not what I mean - you know as well as I do that Godgifu Thatch always has an angle. And now she's getting more and more agitated about this...
+   ✦ Aldred Cotter is angry
+   ✦ Hild Cotter is angry
+   ⇒ born      Hild Cotter: "Godgifu Thatch is getting more and more agitated about this."
+   ⇒ born      Hild Cotter: "Godgifu Thatch always has an angle."
+   ⇒ restated  Aldred Cotter: "Godgifu Thatch knows Osric's fate"  ≈ n130 (shares 80% of its words)
+
+═ day 6 · 2 plotlines: find Osric's true fate (4); find Osric's true fate (1, split)
+═   people 30 (1 born, 0 died, 0 driven out, 0 raids, 0 sicknesses) · 7 wild hogs · load 334 calls
+═   goals 5 · ended 0 (0 met) · ledger 11 · secrets 5 · communal 0 · live beliefs 224
+   ✎ day 6 00:00 Wulfstan Hale ✗ lost: Aelfwynn believes Hild refused Godgifu
+   ✎ day 6 00:00 Wulfstan Hale now works toward: Determine if Hild has indeed refused Godgifu's request
+   ✎ day 6 00:00 Wulfstan Hale plans (step done): convince · get Aelfwynn to confirm Hild's stance
+   ✎ day 6 00:00 Godgifu Thatch plans (step done): setback · going to Aelfwynn Marsh again got nowhere
+   ✎ day 6 00:00 Godgifu Thatch ✗ lost: Godgifu must find someone who knows Osric’s fate
+
+════ CATALOGUE ════  holders per model: dominant+latent  (gbp / ra / mog / evidence)
+n1           [Did Aelfwynn's son drink from the well?] Aelfwynn's son drank from the well
+             from: day 0 02:21, Aelfwynn Marsh talking with Osric Marsh
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 13+0 / 8+0 / 13+0 / 8+1
+n2           [What is wrong with the village's water supply?] Himself has been missing something about his own family's illnesses.
+             from: day 0 02:21, Osric Marsh talking with Aelfwynn Marsh
+             inventor: strongly doubts the Church
+             held: 29+0 / 10+0 / 29+0 / 6+10
+n3           [Is Osric suited for farming work?] Aelfwynn is asserting that Osric has a good mind for farming.
+             from: day 0 02:21, Aelfwynn Marsh talking with Osric Marsh · reinvented ×1
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 30+0 / 20+0 / 30+0 / 14+13
+n4           [What is happening to Osric's crops?] Osric rises before dawn
+             from: day 0 11:08, Tostig Brook talking with Cuthbert Ashby · grew from n3 · reinvented ×1
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 30+0 / 11+0 / 30+0 / 12+14
+n5           [What is happening to Osric's life situation?] Osric's fate is sealed
+             from: day 0 11:08, Cuthbert Ashby talking with Tostig Brook
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 29+0 / 14+0 / 29+0 / 15+7
+n6           [What is the cause of crop failure?] Osric rotates crops early
+             from: day 0 11:08, Cuthbert Ashby talking with Tostig Brook · grew from n3 · reinvented ×1
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 30+0 / 13+0 / 30+0 / 9+12
+n7           [What is happening to Osric's life situation?] Aelfwynn's motives are suspect
+             from: day 0 11:39, Eadmund Reeve talking with Osric Marsh · grew from n1
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 8+17
+n8           [Is Osric suited for farming work?] Aelfwynn's farming skills are false
+             from: day 0 11:39, Osric Marsh talking with Eadmund Reeve · grew from n1
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 2+5
+n9           [What is happening to Sigeric's kingdom?] Eadburh Reeve suspects Sigeric
+             from: day 0 14:15, Sigeric Fenn talking with Osric Marsh
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 30+0 / 13+0 / 30+0 / 7+13
+n10          [What is happening to Eadburh's warning system?] Eadburh's warning is slow and unnecessary
+             from: day 0 14:15, Osric Marsh talking with Sigeric Fenn
+             inventor: strongly doubts the Church
+             held: 11+0 / 0+0 / 12+0 / 9+2
+n11          [What is happening to Sigeric's kingdom?] Werburh knows Osric
+             from: day 0 14:15, Sigeric Fenn talking with Osric Marsh · grew from n3
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+9
+n12          [Is Osric suited for farming work?] Aelfwynn accuses Osric of knowing something useful
+             from: day 0 14:15, Osric Marsh talking with Sigeric Fenn · grew from n3 · reinvented ×1
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 1+4
+n13          [What happened to Tostig's land recently?] Tostig's land suffered from blight
+             from: day 0 22:03, Osric Marsh talking with Aelfwynn Marsh
+             inventor: strongly doubts the Church
+             held: 26+0 / 7+0 / 26+0 / 0+3
+n14          [What is causing the recent crop failure?] Harvests may fail
+             from: day 0 22:03, Aelfwynn Marsh talking with Osric Marsh
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 20+0 / 7+0 / 20+0 / 4+0
+n15          [Is Osric suited for farming work?] Tostig has a good head for farmwork
+             from: day 0 22:03, Aelfwynn Marsh talking with Osric Marsh · grew from n3
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 3+8
+n16          [What is the cause of crop failure?] Godwin Thatch's crop failure, bad luck
+             from: day 1 03:04, Wulfstan Hale talking with Wynflaed Hale · grew from n6
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n17          [What is happening to Sigeric's kingdom?] Wynflaed has not noticed Osric absent
+             from: day 1 03:04, Wynflaed Hale talking with Wulfstan Hale · grew from n3 · reinvented ×1
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 7+8
+n18          [What is the cause of crop failure?] Godwin's crops are failing
+             from: day 1 03:04, Wynflaed Hale talking with Wulfstan Hale · grew from n6 · reinvented ×2
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 5+8
+n19          [What is Wulfstan Hale's occupation?] Wulfstan Hale works fields
+             from: day 1 05:08, Aelfwynn Marsh talking with Osric Marsh
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 29+0 / 15+0 / 29+0 / 0+2
+n20          [What happened to Tostig's land recently?] Godwin Thatch complains about land
+             from: day 1 05:08, Osric Marsh talking with Aelfwynn Marsh · grew from n13 · reinvented ×1
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 9+4
+n21          [What is Wulfstan Hale's occupation?] Blight on fields will continue
+             from: day 1 05:08, Osric Marsh talking with Aelfwynn Marsh · grew from n13
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 4+10
+n22          [Is Osric suited for farming work?] Wulfstan's work ethic may not be a reflection of his aptitude for farming.
+             from: day 1 05:08, Aelfwynn Marsh talking with Osric Marsh · grew from n3
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n23          [Was Osric unfairly judged by villagers?] Eadmund: Osric judged by appearance, not ability
+             from: day 1 06:05, Eadmund Reeve talking with Wulfstan Hale
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 12+0 / 6+0 / 12+0 / 5+2
+n24          [Is Osric suited for farming work?] Wulfstan: Osric's hands are not suited for farming in a garden.
+             from: day 1 06:05, Wulfstan Hale talking with Eadmund Reeve · grew from n3
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n25          [Was Osric unfairly judged by villagers?] Eadmund: Aelfwynn doubts Osric's abilities
+             from: day 1 06:05, Eadmund Reeve talking with Wulfstan Hale
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 2+2
+n26          [Did Aldred's cart arrive on time?] Godgifu remembers Aldred's cart never arriving.
+             from: day 1 08:22, Godgifu Thatch talking with Godwin Thatch · reinvented ×1
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 13+0 / 7+0 / 13+0 / 1+4
+n27          [What is happening to Sigeric's kingdom?] Godgifu says Tostig is suspicious
+             from: day 1 08:22, Godgifu Thatch talking with Godwin Thatch · grew from n15
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 5+5
+n28          [Are traders selling salt a fair practice?] Traders sell salt
+             from: day 1 08:22, Godwin Thatch talking with Godgifu Thatch
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 9+0 / 3+0 / 9+0 / 1+1
+n29          [What happened to Tostig's land recently?] Werburh's crops were stolen at night
+             from: day 1 08:32, Werburh Fenn talking with Godwin Thatch · grew from n6
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 5+4
+n30          [What is happening to the village crops?] The collectors will take our crops
+             from: day 1 08:32, Werburh Fenn talking with Godwin Thatch · grew from n6
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 15+0 / 7+0 / 16+0 / 0+1
+n31          [What is happening to Osric's crops?] Tostig's fields were seen before dawn sun by Godwin.
+             from: day 1 08:32, Godwin Thatch talking with Werburh Fenn · grew from n4 · reinvented ×2
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+5
+n32          [What is happening to the village crops?] Osric takes no crops from his fields
+             from: day 1 08:32, Godwin Thatch talking with Werburh Fenn · grew from n6
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+2
+n33          [What is happening to the village's food supply?] Aelfwynn whispers evil intentions
+             from: day 1 08:50, Wulfrun Brook talking with Wynflaed Hale · grew from n3
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 21+0 / 7+0 / 22+0 / 4+1
+n34          [What is Osric's role in village affairs?] Wynflaed: Some folks around here seem a bit nervous when it comes to Osric.
+             from: day 1 08:50, Wynflaed Hale talking with Wulfrun Brook
+             inventor: welcomes strangers, content with their lot, steady
+             held: 19+0 / 8+0 / 19+0 / 7+1
+n35          [What is happening with the village's water supply?] Wynflaed: You do know a lot about what's going on in our village, I've noticed.
+             from: day 1 08:50, Wynflaed Hale talking with Wulfrun Brook · grew from n17
+             inventor: welcomes strangers, content with their lot, steady
+             held: 12+0 / 8+0 / 12+0 / 5+0
+n36          [Does Osric have access to hidden spring water?] Aelfwynn thinks Osric knows hidden spring
+             from: day 1 08:50, Wulfrun Brook talking with Wynflaed Hale · grew from n3
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 9+0 / 4+0 / 9+0 / 3+2
+n37          [Is the village's water supply safe to drink?] The moon was new
+             from: day 1 16:39, Godgifu Thatch talking with Werburh Fenn
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 3+0 / 0+0 / 3+0 / 3+0
+n38          [What is happening to the village crops?] Lord Wulfhere will tax us
+             from: day 1 16:39, Werburh Fenn talking with Godgifu Thatch · grew from n30
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n39          [What is Wulfstan Hale's occupation?] Tostig's fields were visible yesterday evening.
+             from: day 1 16:39, Werburh Fenn talking with Godgifu Thatch · grew from n31
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n40          [Is Osric suited for farming work?] Wulfstan has not farmed Aelfwynn
+             from: day 1 17:09, Eadmund Reeve talking with Wulfstan Hale · grew from n3 · reinvented ×1
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n41          [What is the best way to farm crops?] Strong hands are needed for farming
+             from: day 1 17:09, Wulfstan Hale talking with Eadmund Reeve · grew from n24
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 11+0 / 5+0 / 11+0 / 0+2
+n42          [What is Eadburh's role in village governance?] Eadburh is getting wise on the steward's ways already.
+             from: day 1 18:33, Hild Cotter talking with Wilfrith Wanderer
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 7+0 / 3+0 / 8+0 / 0+1
+n43          [Are taxes fair and collected correctly?] Aelfwynn looks at reeve's tax troubles
+             from: day 1 18:33, Wilfrith Wanderer talking with Hild Cotter
+             inventor: believes what they hear, steady
+             held: 22+0 / 11+0 / 23+0 / 1+1
+n44          [Are Osric's land boundaries clearly defined?] Leofrun Ashby, Osric's land boundaries unclear
+             from: day 1 20:50, Aelfwynn Marsh talking with Osric Marsh · reinvented ×1
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 20+0 / 12+0 / 20+0 / 5+4
+n45          [What is the location of the village?] Osric's farm north of stream, Leofrun Ashby's east
+             from: day 1 20:50, Osric Marsh talking with Aelfwynn Marsh · grew from n44 · reinvented ×1
+             inventor: strongly doubts the Church
+             held: 17+0 / 9+0 / 17+0 / 5+3
+n46          [What is the best way to farm crops?] Wulfstan's hands are worn out
+             from: day 1 21:13, Sigeric Fenn talking with Wulfstan Hale · grew from n22
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 3+4
+n47          [What happened to the village's grain stores recently?] A winter of sickness and hard labor on the land changed his hands.
+             from: day 1 21:13, Wulfstan Hale talking with Sigeric Fenn
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 8+0 / 3+0 / 8+0 / 3+2
+n48          [Are taxes fair and collected correctly?] Steward argues with stranger over taxes
+             from: day 2 05:56, Aldred Cotter talking with Hild Cotter · grew from n43
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 6+3
+n49          [What is happening to Hild's well?] Hild talks of stranger and well
+             from: day 2 05:56, Hild Cotter talking with Aldred Cotter · grew from n1
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 8+0 / 2+0 / 9+0 / 4+0
+n50          [What is happening to the village's crops now?] Aelfwynn happens near when something happens
+             from: day 2 05:56, Aldred Cotter talking with Hild Cotter · grew from n12
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 2+0 / 0+0 / 2+0 / 0+0
+n51          [Is Aelfwynn doing a good job fixing chapel?] Aelfwynn is not fixing the chapel well
+             from: day 2 05:56, Hild Cotter talking with Aldred Cotter · grew from n1
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 8+0 / 3+0 / 8+0 / 4+1
+n52          [Did Aldred's cart arrive on time?] A cart with Werburh colours seen
+             from: day 2 07:02, Werburh Fenn talking with Godgifu Thatch · grew from n11
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 6+1
+n53          [Does Aldred's business practice benefit the village?] Aldred does business on credit
+             from: day 2 07:02, Werburh Fenn talking with Godgifu Thatch
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 8+0 / 7+0 / 8+0 / 0+2
+n54          [Did Aldred's cart arrive on time?] Aldred's cart failed, wheat blighted
+             from: day 2 07:02, Godgifu Thatch talking with Werburh Fenn · grew from n26
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n55          [What is causing trouble for Osric?] Osric troubles, offer comfort
+             from: day 2 07:18, Wynflaed Hale talking with Cuthbert Ashby · grew from n3 · reinvented ×1
+             inventor: welcomes strangers, content with their lot, steady
+             held: 22+0 / 12+0 / 22+0 / 2+1
+n56          [What is wrong with the village's water supply?] Cuthbert: There must be some cause for that, or Aelfwynn wouldn't have started spreading such talk.
+             from: day 2 07:18, Cuthbert Ashby talking with Wynflaed Hale · grew from n2
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 6+8
+n57          [What is causing trouble for Osric?] Aelfwynn stirs trouble where none exists
+             from: day 2 07:18, Cuthbert Ashby talking with Wynflaed Hale · reinvented ×2
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 9+7
+n58          [What is Wulfstan Hale's occupation?] Tostig walks in Godwin's fields early
+             from: day 2 07:46, Werburh Fenn talking with Godwin Thatch · grew from n21 · reinvented ×1
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 11+5
+n59          [Are traders selling salt a fair practice?] Osric sells grain
+             from: day 2 07:46, Godwin Thatch talking with Werburh Fenn · grew from n3
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 3+1
+n60          [What is Wulfstan Hale's occupation?] Godwin knows Tostig walked past fields yesterday
+             from: day 2 07:46, Godwin Thatch talking with Werburh Fenn · grew from n31 · reinvented ×1
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n61          [What is happening to Hild's well?] Aldred talks more than himself
+             from: day 2 12:44, Godgifu Thatch talking with Werburh Fenn · grew from n2
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n62          [Did Aldred's cart arrive on time?] Aldred's cart was always expected
+             from: day 2 12:44, Werburh Fenn talking with Godgifu Thatch · grew from n26
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+3
+n63          [What is the cause of crop failure?] Osric's farm yields better crops
+             from: day 2 12:54, Eadmund Reeve talking with Aelfwynn Marsh · grew from n45 · reinvented ×1
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 3+2
+n64          [What is the location of the village?] Osric farms well
+             from: day 2 12:54, Eadmund Reeve talking with Aelfwynn Marsh · grew from n1
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n65          [What is happening to Osric's crops?] Tostig saw Osric working late
+             from: day 2 14:53, Tostig Brook talking with Werburh Fenn · grew from n4 · reinvented ×1
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n66          [Are traders selling salt a fair practice?] Aldred's cart should have arrived weeks ago with salt for their winter stores.
+             from: day 2 14:53, Tostig Brook talking with Werburh Fenn · grew from n26
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n67          [What is happening to Osric's crops?] Osric works late at night
+             from: day 2 14:53, Werburh Fenn talking with Tostig Brook · grew from n65
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n68          [Is Osric suited for farming work?] Aelfwynn talks of Osric's farming
+             from: day 2 15:00, Osric Marsh talking with Sigeric Fenn · grew from n3
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n69          [Does Aldred's business practice benefit the village?] Hild talks of Aldred on credit
+             from: day 2 15:00, Sigeric Fenn talking with Osric Marsh · grew from n49
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n70          [What is happening to Osric's life situation?] Hild's words, Aelfwynn's message
+             from: day 2 15:00, Osric Marsh talking with Sigeric Fenn · grew from n1
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n71          [Is Osric suited for farming work?] Osric has seen Aelfwynn's eyes on him after failing to bring in a full harvest last year.
+             from: day 2 16:40, Osric Marsh talking with Sigeric Fenn · grew from n3
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n72          [What is Wulfstan Hale's occupation?] Eadburh watches Wulfstan's thin fields
+             from: day 2 16:40, Sigeric Fenn talking with Osric Marsh · grew from n21 · reinvented ×1
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 5+5
+n73          [Is Eadburh Reeve neglecting his village duties?] Eadburh Reeve forgets his duties
+             from: day 2 16:40, Sigeric Fenn talking with Osric Marsh · grew from n9
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 4+0 / 4+0 / 4+0 / 2+0
+n74          [Are Osric's land boundaries clearly defined?] Wynflaed: The land troubles us
+             from: day 2 17:24, Wynflaed Hale talking with Werburh Fenn · grew from n13
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n75          [What is happening to the village's food supply?] Werburh: The priest has a secret
+             from: day 2 17:24, Werburh Fenn talking with Wynflaed Hale · grew from n11
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n76          [What is causing trouble for Osric?] Wilfrith seeks an excuse
+             from: day 2 19:03, Eadmund Reeve talking with Wilfrith Wanderer · grew from n55
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 2+3
+n77          [What happened to the grain supply recently?] Half a bushel grain missing all season
+             from: day 2 19:03, Wilfrith Wanderer talking with Eadmund Reeve
+             inventor: believes what they hear, steady
+             held: 4+0 / 4+0 / 4+0 / 2+0
+n78          [What happened to the grain supply recently?] The store has lost grain
+             from: day 2 19:03, Wilfrith Wanderer talking with Eadmund Reeve · grew from n59
+             inventor: believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n79          [What is the best way to farm crops?] Eadmund saw Osric's hands
+             from: day 2 19:03, Eadmund Reeve talking with Wilfrith Wanderer · grew from n24
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 3+3
+n80          [What is Sigeric's military preparedness like now?] Sigeric's kingdom is an easy conquest
+             from: day 2 20:10, Wilfrith Wanderer talking with Werburh Fenn
+             inventor: believes what they hear, steady
+             held: 3+0 / 0+0 / 3+0 / 2+0
+n81          [What is Sigeric's military preparedness like now?] Sigeric's kingdom is too good.
+             from: day 2 20:10, Wilfrith Wanderer talking with Werburh Fenn · grew from n80
+             inventor: believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n82          [What is Sigeric's military preparedness like now?] Sigeric's kingdom is a gift from gods
+             from: day 2 20:10, Werburh Fenn talking with Wilfrith Wanderer · grew from n80
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n83          [What is happening to the village crops?] Poor harvests are a sign of sin
+             from: day 2 20:29, Hild Cotter talking with Eadmund Reeve · grew from n14
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 4+1
+n84          [What is happening to the village priest's power?] The priest's influence wanes
+             from: day 2 20:29, Eadmund Reeve talking with Hild Cotter
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 3+0 / 3+0 / 3+0 / 1+1
+n85          [What is happening with chapel upkeep now?] Chapel upkeep neglected, Aelfwynn notices
+             from: day 2 21:04, Aelfwynn Marsh talking with Hild Cotter · grew from n51
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 10+0 / 2+0 / 10+0 / 7+2
+n86          [What is happening to the village's food supply?] Land is unfaithful to them
+             from: day 2 21:04, Hild Cotter talking with Aelfwynn Marsh · grew from n13
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 1+4
+n87          [What is happening to Osric's life situation?] Hild's mind may be clouded by her own worries.
+             from: day 2 21:04, Aelfwynn Marsh talking with Hild Cotter · grew from n5
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+8
+n88          [Did Aelfwynn's son drink from the well?] Hild is overly concerned with the well
+             from: day 2 21:04, Hild Cotter talking with Aelfwynn Marsh · grew from n49
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n89          [What is causing trouble for Osric?] Wynflaed's opinions matter more than troubles
+             from: day 2 21:36, Cuthbert Ashby talking with Leofrun Ashby · grew from n76
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n90          [Are taxes fair and collected correctly?] Leofrun collects taxes for Wulfhere
+             from: day 2 21:36, Leofrun Ashby talking with Cuthbert Ashby · grew from n38
+             inventor: loyal to those above them, strongly content with their lot, strongly hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n91          [Does Osric have access to hidden spring water?] Leofrun hides something, not helps
+             from: day 2 21:36, Cuthbert Ashby talking with Leofrun Ashby · grew from n2
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n92          [What is Leofrun's concern about water changes?] Leofrun asks Wynflaed about water changes
+             from: day 2 21:36, Leofrun Ashby talking with Cuthbert Ashby
+             inventor: loyal to those above them, strongly content with their lot, strongly hard to convince
+             held: 8+0 / 3+0 / 8+0 / 1+1
+n93          [What is happening to Sigeric's kingdom?] Godwin blames Wulfrun
+             from: day 2 22:15, Sigeric Fenn talking with Werburh Fenn · grew from n16
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n94          [What is happening with Godwin and Eadmund?] Godwin shouts at Eadmund for gold
+             from: day 2 22:15, Werburh Fenn talking with Sigeric Fenn · grew from n16
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n95          [What is wrong with the village's water supply?] Aelfwynn is involved in something bad.
+             from: day 2 22:15, Sigeric Fenn talking with Werburh Fenn · grew from n12
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 5+5
+n96          [What is the location of the village?] Aelfwynn says Osric tends stream
+             from: day 3 04:37, Aelfwynn Marsh talking with Osric Marsh · grew from n3
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n97          [What is Osric's role in village affairs?] Osric is not trustworthy
+             from: day 3 04:37, Aelfwynn Marsh talking with Osric Marsh · grew from n3
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 3+1
+n98          [What is Leofrun's concern about water changes?] Leofrun recalls that they spoke with Osric about land use patterns and possible sources for the change in water quality.
+             from: day 3 05:50, Leofrun Ashby talking with Cuthbert Ashby · grew from n92
+             inventor: loyal to those above them, strongly content with their lot, strongly hard to convince
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n99          [Is Osric suited for farming work?] Leofrun and Wynflaed argued about Godgifu's crops
+             from: day 3 05:50, Cuthbert Ashby talking with Leofrun Ashby · grew from n92
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n100         [What is wrong with the village's water supply?] Godgifu keeps quiet about her family's problems.
+             from: day 3 09:52, Cuthbert Ashby talking with Godgifu Thatch · grew from n2
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n101         [What is happening to Sigeric's kingdom?] Wilfrith Wanderer is suspicious on eastern road
+             from: day 3 09:52, Cuthbert Ashby talking with Godgifu Thatch · grew from n9
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n102         [What is causing the recent crop failure?] Leofrun will not meet deadline
+             from: day 3 09:52, Godgifu Thatch talking with Cuthbert Ashby · grew from n44
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 8+5
+n103         [Are Werburh's colours a good choice for village?] Werburh's colours are odd
+             from: day 3 11:06, Godgifu Thatch talking with Werburh Fenn · grew from n29
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n104         [What happened to the village's food supply?] Godgifu: We relied on each other
+             from: day 3 12:01, Godgifu Thatch talking with Godwin Thatch · grew from n26
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 5+0 / 1+0 / 5+0 / 3+1
+n105         [What happened to Tostig's son Godgifu?] Godgifu: Tostig saw him out there
+             from: day 3 12:01, Godgifu Thatch talking with Godwin Thatch · grew from n27
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 7+0 / 6+0 / 7+0 / 2+1
+n106         [What is Wulfstan Hale's occupation?] Godwin: Osric's fields are cursed
+             from: day 3 12:01, Godwin Thatch talking with Godgifu Thatch · grew from n31
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 4+7
+n107         [What is wrong with the village's water supply?] Aelfwynn has been acting a bit strange lately.
+             from: day 3 12:14, Eadburh Reeve talking with Wulfrun Brook · grew from n2
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n108         [What is the location of the village?] Godwin neglects farm
+             from: day 3 13:51, Tostig Brook talking with Godwin Thatch · grew from n16
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 4+2
+n109         [Are Osric's land boundaries clearly defined?] Godwin admires Osric's land management
+             from: day 3 13:51, Godwin Thatch talking with Tostig Brook · grew from n20
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+2
+n110         [What is happening to Osric's crops?] Godwin watches Osric work early morning
+             from: day 3 13:51, Tostig Brook talking with Godwin Thatch · grew from n6 · reinvented ×2
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+6
+n111         [What is Osric's role in village affairs?] Osric is getting a head start on his day.
+             from: day 3 14:16, Godgifu Thatch talking with Godwin Thatch · grew from n34
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n112         [What is happening to Osric's crops?] Godwin and his wife rise early
+             from: day 3 14:16, Godgifu Thatch talking with Godwin Thatch · grew from n110
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n113         [What is happening to Osric's crops?] Osric is seen up by the stream early.
+             from: day 3 14:16, Godwin Thatch talking with Godgifu Thatch · grew from n6
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n114         [What is happening to the village crops?] Godwin: The miller has taken advantage of our struggling harvest.
+             from: day 3 17:03, Godwin Thatch talking with Werburh Fenn · grew from n32
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+3
+n115         [Is Godwin's toll fair to villagers?] Godwin: The miller doubles tolls
+             from: day 3 17:03, Godwin Thatch talking with Werburh Fenn · grew from n114 · reinvented ×1
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 5+0 / 4+0 / 5+0 / 4+0
+n116         [What is happening on eastern road now?] Werburh: Something unusual on eastern road
+             from: day 3 17:03, Werburh Fenn talking with Godwin Thatch · grew from n101
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 3+0 / 3+0 / 4+0 / 3+0
+n117         [What is causing trouble for Osric?] Osric struggles with simple tasks
+             from: day 3 17:41, Werburh Fenn talking with Tostig Brook · grew from n3
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n118         [What is Wulfstan Hale's occupation?] Godwin works hard on land
+             from: day 3 17:41, Tostig Brook talking with Werburh Fenn · grew from n20
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n119         [Was Osric unfairly judged by villagers?] Godwin Thatch is involved in Osric being judged unfairly.
+             from: day 3 18:05, Eadburh Reeve talking with Wulfrun Brook · grew from n20
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n120         [What is the location of the village?] Osric's farm has been receiving unfair attention.
+             from: day 3 18:05, Eadburh Reeve talking with Wulfrun Brook · grew from n45
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n121         [Are taxes fair and collected correctly?] Leofrun ensures taxes are paid on time
+             from: day 3 18:10, Leofrun Ashby talking with Aelfwynn Marsh · grew from n90
+             inventor: loyal to those above them, strongly content with their lot, strongly hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n122         [Did Aelfwynn's son drink from the well?] Leofrun Ashby poured something into well
+             from: day 3 19:58, Wynflaed Hale talking with Eadmund Reeve · grew from n44
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 2+2
+n123         [What is happening to the village's food supply?] Leofrun's actions are suspicious.
+             from: day 3 19:58, Eadmund Reeve talking with Wynflaed Hale · grew from n27
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n124         [What is Leofrun's concern about water changes?] Leofrun troubles water supply
+             from: day 3 19:58, Wynflaed Hale talking with Eadmund Reeve · grew from n92
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 3+1
+n125         [What is Tostig's relationship with Eadwold?] Tostig speaks bluntly about someone else's success.
+             from: day 4 06:00, Wulfrun Brook talking with Tostig Brook
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 7+0 / 4+0 / 7+0 / 2+0
+n126         [What is Wulfstan Hale's occupation?] Wulfrun: Leofrun talks of fields by stream
+             from: day 4 06:00, Wulfrun Brook talking with Tostig Brook · grew from n45
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 0+0 / 0+0 / 0+0 / 1+4
+n127         [What is Osric's role in village affairs?] Tostig has reason to be concerned about it
+             from: day 4 06:00, Tostig Brook talking with Wulfrun Brook · grew from n15
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n128         [What is Eadburh's role in village governance?] Eadburh knows steward plays both sides
+             from: day 4 06:01, Werburh Fenn talking with Sigeric Fenn · grew from n42
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 5+0
+n129         [Is Godwin's ale business failing or succeeding?] Godwin speaks too much ale
+             from: day 4 06:01, Werburh Fenn talking with Sigeric Fenn · reinvented ×1
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 4+0 / 2+0 / 4+0 / 4+0
+n130         [What is Godgifu after?] Godgifu Thatch tried to get Hild Cotter to find Osric's true fate
+             from: day 4 06:12, Godgifu Thatch talking with Hild Cotter · grew from n5
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 19+0 / 12+0 / 19+0 / 19+0
+n131         [What is happening with the village's water supply?] Prying into it calms the village
+             from: day 4 06:12, Hild Cotter talking with Godgifu Thatch · grew from n35
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n132         [What is causing trouble for Osric?] Osric's troubles before they happened
+             from: day 4 06:12, Godgifu Thatch talking with Hild Cotter · grew from n4
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n133         [Does Aldred's business practice benefit the village?] Aldred has trouble getting loans
+             from: day 4 06:12, Hild Cotter talking with Godgifu Thatch · grew from n42
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n134         [Is Godwin's toll fair to villagers?] The miller takes advantage of villagers
+             from: day 4 06:51, Godwin Thatch talking with Werburh Fenn · grew from n114
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+3
+n135         [Are Osric's land boundaries clearly defined?] Godwin holds back land for his family.
+             from: day 4 08:51, Tostig Brook talking with Werburh Fenn · grew from n20 · reinvented ×1
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+2
+n136         [What is Osric's role in village affairs?] Godgifu seems more concerned than just a nosy soul.
+             from: day 4 12:08, Cuthbert Ashby talking with Godgifu Thatch · grew from n34
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n137         [What happened to the grain supply recently?] The miller hides grain
+             from: day 4 12:08, Cuthbert Ashby talking with Godgifu Thatch · grew from n59
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n138         [Does Aldred's business practice benefit the village?] Aldred Cotter makes money from others
+             from: day 4 12:08, Godgifu Thatch talking with Cuthbert Ashby · grew from n69
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n139         [Why is Godgifu asking about Osric's true fate?] Godgifu Thatch has been asking Hild Cotter about Osric's true fate
+             from: day 4 13:05, Godgifu Thatch talking with Hild Cotter · grew from n130 · reinvented ×1
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 5+0 / 4+0 / 5+0 / 4+0
+n140         [What is happening to the village's food supply?] Godgifu whispers about Osric
+             from: day 4 13:05, Godgifu Thatch talking with Hild Cotter · grew from n3 · reinvented ×1
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 5+1
+n141         [Is Aelfwynn doing a good job fixing chapel?] Godgifu uses chapel for own business
+             from: day 4 13:05, Hild Cotter talking with Godgifu Thatch · grew from n51
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n142         [What is happening to the village priest's power?] Godgifu seeks trouble with priest
+             from: day 4 13:05, Hild Cotter talking with Godgifu Thatch · grew from n26
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n143         [Is the village's water supply safe to drink?] Blaming one person won't fix problem
+             from: day 4 14:14, Godgifu Thatch talking with Godwin Thatch
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 3+0 / 3+0 / 3+0 / 0+2
+n144         [Is the village's water supply safe to drink?] Fields need someone to blame
+             from: day 4 14:14, Godwin Thatch talking with Godgifu Thatch · grew from n19
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n145         [What is Wulfstan Hale's occupation?] Osric finds no work elsewhere
+             from: day 4 15:43, Wynflaed Hale talking with Eadburh Reeve · grew from n110
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n146         [Are Osric's land boundaries clearly defined?] Thatch family owns land
+             from: day 4 15:43, Eadburh Reeve talking with Wynflaed Hale · grew from n20
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n147         [Is Osric suited for farming work?] Aelfwynn blames Osric's lack of farming skills
+             from: day 4 15:43, Eadburh Reeve talking with Wynflaed Hale · grew from n68
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n148         [What happened to the village's grain stores recently?] Werburh heard how much hard work Osric had done by then; his feet were sore, and he looked tired.
+             from: day 4 16:01, Werburh Fenn talking with Cuthbert Ashby · grew from n47
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n149         [What is happening to Sigeric's kingdom?] Werburh is not seeing anything suspicious.
+             from: day 4 16:01, Cuthbert Ashby talking with Werburh Fenn · grew from n11
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n150         [What is happening on eastern road now?] A cart was seen on the eastern road that night.
+             from: day 4 17:38, Werburh Fenn talking with Tostig Brook · grew from n52
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n151         [What is Osric's role in village affairs?] Osric Marsh seems nervous when talking about something.
+             from: day 4 17:38, Tostig Brook talking with Werburh Fenn · grew from n34
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n152         [What happened to Tostig's land recently?] Wulfstan's fields were particularly affected.
+             from: day 4 17:38, Werburh Fenn talking with Tostig Brook · grew from n72
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n153         [Are taxes fair and collected correctly?] Godwin blames others, pays taxes
+             from: day 4 18:23, Werburh Fenn talking with Sigeric Fenn · grew from n93
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n154         [Is Osric suited for farming work?] Godwin's words are like a farmer's crop - unpredictable.
+             from: day 4 18:23, Sigeric Fenn talking with Werburh Fenn · grew from n3
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n155         [What is causing the recent crop failure?] Godwin's word is unreliable.
+             from: day 4 18:23, Sigeric Fenn talking with Werburh Fenn · grew from n18
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n156         [Are taxes fair and collected correctly?] Godwin blamed Eadmund for not paying taxes.
+             from: day 4 18:23, Werburh Fenn talking with Sigeric Fenn · grew from n94
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n157         [Is Osric's claim against Wilfrith valid?] Osric disputes Wilfrith
+             from: day 4 18:44, Wilfrith Wanderer talking with Hild Cotter · grew from n3
+             inventor: believes what they hear, steady
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n158         [Are Osric's land boundaries clearly defined?] Osric hides land problem
+             from: day 4 18:44, Hild Cotter talking with Wilfrith Wanderer · grew from n98
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n159         [Why did Godgifu confront Aelfwynn?] Godgifu Thatch confronted Aelfwynn Marsh about Osric's fate
+             from: day 4 19:09, Godgifu Thatch talking with Aelfwynn Marsh · grew from n130
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 9+0 / 8+0 / 9+0 / 8+0
+n160         [Did Aelfwynn's son drink from the well?] The old well tastes of iron
+             from: day 4 19:09, Godgifu Thatch talking with Aelfwynn Marsh · grew from n1
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n161         [Why did Godgifu confront Aelfwynn?] Wulfstan Hale or Wynflaed Hale may know something about what troubled Osric.
+             from: day 4 19:09, Aelfwynn Marsh talking with Godgifu Thatch · grew from n12
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n162         [What is Osric's role in village affairs?] Godgifu might be worried about more than just someone's intentions.
+             from: day 4 19:09, Aelfwynn Marsh talking with Godgifu Thatch · grew from n136
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 3+3
+n163         [What is happening to the village's food supply?] Something she is not telling them.
+             from: day 4 19:27, Werburh Fenn talking with Hild Cotter · grew from n2
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 8+0 / 7+0 / 8+0 / 1+1
+n164         [Are Osric's land boundaries clearly defined?] Osric wants to leave land
+             from: day 4 19:27, Werburh Fenn talking with Hild Cotter · grew from n98
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n165         [What happened to Tostig's land recently?] Osric's crops have failed for years already.
+             from: day 4 19:27, Hild Cotter talking with Werburh Fenn · grew from n63
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n166         [Why is Godgifu asking about Osric's true fate?] Thatch's wife mutters Osric's fate
+             from: day 4 19:27, Hild Cotter talking with Werburh Fenn · grew from n5
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n167         [What is happening to Osric's life situation?] Osric's power is suspicious
+             from: day 4 19:46, Godwin Thatch talking with Aelfwynn Marsh · grew from n5
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n168         [What is to be done about the wild hogs?] Wild hogs rooted up Hereward Hale's strip of the fields
+             from: day 4 23:12, Hereward Hale talking with Hereward Hale
+             inventor: devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 1+0 / 1+0 / 1+0 / 1+0
+n169         [What is happening to the village's food supply?] More than he's letting on.
+             from: day 4 23:21, Tostig Brook talking with Wulfrun Brook · grew from n61
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n170         [Does Aldred's business practice benefit the village?] Wynflaed takes credit for Osric's work
+             from: day 4 23:30, Osric Marsh talking with Aelfwynn Marsh · grew from n69
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n171         [What is Wulfstan Hale's occupation?] Wynflaed looks at Wulfstan's fields
+             from: day 4 23:30, Aelfwynn Marsh talking with Osric Marsh · grew from n72 · reinvented ×1
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+4
+n172         [What is Tostig's relationship with Eadwold?] Wynflaed talks others' work
+             from: day 4 23:30, Osric Marsh talking with Aelfwynn Marsh · grew from n170
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 3+1
+n173         [What is happening with the village's water supply?] The villagers are looking for someone to blame instead of helping each other.
+             from: day 5 04:02, Hild Cotter talking with Aldred Cotter · grew from n104
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n174         [Why is Godgifu asking about Osric's true fate?] Godgifu Thatch has been spreading rumors.
+             from: day 5 04:02, Hild Cotter talking with Aldred Cotter · grew from n130
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n175         [Why did Godgifu confront Hild?] Godgifu Thatch confronted Hild Cotter about Osric's fate
+             from: day 5 07:24, Godgifu Thatch talking with Hild Cotter · grew from n130
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 3+0 / 2+0 / 3+0 / 3+0
+n176         [What is happening to Godwin's grain stores?] Godwin's wife has fever, stores low
+             from: day 5 08:17, Godwin Thatch talking with Werburh Fenn
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n177         [What is Wulfstan Hale's occupation?] Osric abandons fields without word
+             from: day 5 08:33, Godgifu Thatch talking with Tostig Brook · grew from n32
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n178         [What happened to Tostig's son Godgifu?] Godwin does not notice Osric
+             from: day 5 08:44, Cuthbert Ashby talking with Wulfrun Brook · grew from n110
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n179         [Is Osric suited for farming work?] Godwin takes an interest in Osric's farm.
+             from: day 5 08:44, Wulfrun Brook talking with Cuthbert Ashby · grew from n45
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n180         [Is Osric suited for farming work?] Wulfrun Brook and Tostig lack experience as farmers.
+             from: day 5 10:30, Eadburh Reeve talking with Wynflaed Hale · grew from n3
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n181         [Are Osric's land boundaries clearly defined?] Godwin's land is poorly worked
+             from: day 5 10:30, Wynflaed Hale talking with Eadburh Reeve · grew from n13
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n182         [What is the cause of crop failure?] Godwin Thatch talks crops
+             from: day 5 10:30, Eadburh Reeve talking with Wynflaed Hale · grew from n20
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n183         [How did Godgifu come to it?] Aelfwynn warned Godgifu not to trust Hild
+             from: day 5 12:00, Godgifu Thatch talking with Godgifu Thatch · grew from n130
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 6+0 / 5+0 / 6+0 / 6+0
+n184         [Does Aldred's business practice benefit the village?] Aldred Cotter owes debt
+             from: day 5 12:55, Leofrun Ashby talking with Hild Cotter · grew from n138
+             inventor: loyal to those above them, strongly content with their lot, strongly hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n185         [Did Aldred's cart arrive on time?] Aldred Cotter's goods are in demand when they're not.
+             from: day 5 12:55, Hild Cotter talking with Leofrun Ashby · grew from n52
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n186         [What is the location of the village?] Hild sells ale, Osric's farm hidden
+             from: day 5 12:55, Leofrun Ashby talking with Hild Cotter · grew from n45
+             inventor: loyal to those above them, strongly content with their lot, strongly hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n187         [Are taxes fair and collected correctly?] The lord's taxes are being ignored
+             from: day 5 13:15, Godgifu Thatch talking with Aelfwynn Marsh · grew from n48
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n188         [What is the cause of crop failure?] Osric fails, crops are cursed
+             from: day 5 13:15, Godgifu Thatch talking with Aelfwynn Marsh · grew from n6
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n189         [Are traders selling salt a fair practice?] The salt shipment will spoil
+             from: day 5 14:09, Wulfstan Hale talking with Eadmund Reeve · grew from n28
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n190         [Is the village's water supply safe to drink?] Osric is at fault
+             from: day 5 15:21, Werburh Fenn talking with Godgifu Thatch · grew from n3
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n191         [What is Wulfstan Hale's occupation?] Knowing who's taking from well or Osric's fields
+             from: day 5 15:21, Werburh Fenn talking with Godgifu Thatch · grew from n106 · reinvented ×1
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+3
+n192         [Is the village's water supply safe to drink?] Godgifu: It's just that we all have our own troubles and worries, but somehow everyone keeps looking for someone to blame instead of helping each other.
+             from: day 5 15:21, Godgifu Thatch talking with Werburh Fenn · grew from n173
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n193         [What is happening with Godwin's farm yield?] Godwin complains poor yield
+             from: day 5 16:18, Wynflaed Hale talking with Eadburh Reeve · grew from n20
+             inventor: welcomes strangers, content with their lot, steady
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n194         [What is happening to Osric's crops?] Osric's early morning habits are worth exploring.
+             from: day 5 16:18, Wynflaed Hale talking with Eadburh Reeve · grew from n110
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n195         [What is the location of the village?] Osric's farm is being given more attention than the rest.
+             from: day 5 16:18, Eadburh Reeve talking with Wynflaed Hale · grew from n120
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n196         [Why did Wulfstan break with Godgifu?] Wulfstan Hale broke with Godgifu Thatch over how to find Osric's true fate
+             from: day 5 18:00, Wulfstan Hale talking with Wulfstan Hale · grew from n130
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 5+0 / 5+0 / 5+0 / 5+0
+n197         [What is happening with the village's water supply?] Most villagers are trying to cover their own tracks with words and accusations.
+             from: day 5 18:45, Wulfstan Hale talking with Godgifu Thatch · grew from n35
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n198         [What is causing the recent crop failure?] Hild refuses task
+             from: day 5 18:45, Wulfstan Hale talking with Godgifu Thatch · grew from n49
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n199         [What is Godgifu's relationship with her companion?] Godgifu follows someone who knows something
+             from: day 5 18:45, Godgifu Thatch talking with Wulfstan Hale · grew from n192
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n200         [Why did Wulfstan confront Aelfwynn?] Wulfstan Hale confronted Aelfwynn Marsh about Hild and Godgifu's intentions
+             from: day 5 18:53, Wulfstan Hale talking with Aelfwynn Marsh · grew from n130
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 4+0 / 4+0 / 4+0 / 3+0
+n201         [What happened to Hild's past injuries?] Hild has old wounds
+             from: day 5 18:53, Aelfwynn Marsh talking with Wulfstan Hale · grew from n49
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n202         [What is wrong with the village's water supply?] Hild seems preoccupied with concerns that may not be acknowledged.
+             from: day 5 18:53, Aelfwynn Marsh talking with Wulfstan Hale · grew from n2
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n203         [Why did Wulfstan confront Aelfwynn?] Godgifu's words are a deflection
+             from: day 5 18:53, Wulfstan Hale talking with Aelfwynn Marsh · grew from n70
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n204         [Why did Godgifu confront Aelfwynn?] Wulfstan shielded from Hild's concern
+             from: day 5 19:01, Aelfwynn Marsh talking with Godgifu Thatch · grew from n19
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n205         [Why did Wulfstan confront Aelfwynn?] Godgifu says Hild was evasive
+             from: day 5 19:01, Godgifu Thatch talking with Aelfwynn Marsh · grew from n27
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n206         [What is happening to the village's food supply?] Hild knows more than she lets on
+             from: day 5 19:01, Godgifu Thatch talking with Aelfwynn Marsh · grew from n11 · reinvented ×1
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 4+1
+n207         [What is happening to the village's food supply?] Aelfwynn spreads false rumors
+             from: day 5 19:01, Hild Cotter talking with Cuthbert Ashby · grew from n3
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n208         [What is causing trouble for Osric?] Tostig may be getting help
+             from: day 5 19:25, Werburh Fenn talking with Wynflaed Hale · grew from n15
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n209         [What is Wulfstan Hale's occupation?] Someone with more experience works Tostig's fields
+             from: day 5 19:25, Werburh Fenn talking with Wynflaed Hale · grew from n19
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n210         [What is happening to Osric's life situation?] Wilfrith is certain about that
+             from: day 5 19:29, Osric Marsh talking with Wilfrith Wanderer · grew from n76
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n211         [Are Osric's land boundaries clearly defined?] Bandits in Sigeric's lands
+             from: day 5 19:33, Wynflaed Hale talking with Leofrun Ashby · grew from n80
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n212         [What is happening to the village crops?] Bandits take goods from travelers
+             from: day 5 19:33, Wynflaed Hale talking with Leofrun Ashby · grew from n30
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n213         [Are taxes fair and collected correctly?] Leofrun must collect autumn tax
+             from: day 5 19:33, Leofrun Ashby talking with Wynflaed Hale · grew from n48
+             inventor: loyal to those above them, strongly content with their lot, strongly hard to convince
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n214         [What is the cause of crop failure?] Osric doesn't rotate his crops
+             from: day 5 19:54, Eadburh Reeve talking with Cuthbert Ashby · grew from n6
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n215         [Are taxes fair and collected correctly?] Autumn tax fouls the well
+             from: day 5 20:18, Osric Marsh talking with Cuthbert Ashby · grew from n213
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n216         [Is Eadburh Reeve neglecting his village duties?] Eadburh: Some folks say Eadburh was lazy
+             from: day 5 21:04, Eadburh Reeve talking with Wynflaed Hale · grew from n9
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n217         [What happened to Tostig's son Godgifu?] Eadburh: Not seen it
+             from: day 5 21:04, Eadburh Reeve talking with Wynflaed Hale · grew from n9
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n218         [Are Osric's land boundaries clearly defined?] Harvest work done despite unclear land boundaries
+             from: day 5 21:12, Cuthbert Ashby talking with Leofrun Ashby · grew from n44
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n219         [Is the village's new water source safe?] Trouble stir
+             from: day 5 21:12, Leofrun Ashby talking with Cuthbert Ashby · grew from n57
+             inventor: loyal to those above them, strongly content with their lot, strongly hard to convince
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n220         [What is the best way to farm crops?] Traders have tricks for poor farmers
+             from: day 5 22:57, Sigeric Fenn talking with Werburh Fenn · grew from n28
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n221         [Was Osric unfairly judged by villagers?] Traders are always looking for easy marks.
+             from: day 5 22:57, Werburh Fenn talking with Sigeric Fenn · grew from n23
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n222         [Are traders exploiting villagers during economic hardship?] Traders profiteer off hard times
+             from: day 5 22:57, Werburh Fenn talking with Sigeric Fenn
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n223         [Why did Godgifu confront Aelfwynn?] Godgifu Thatch is getting more and more agitated about this.
+             from: day 5 23:20, Hild Cotter talking with Aldred Cotter · grew from n130
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n224         [Is Godgifu Thatch's business practice fair and honest?] Godgifu Thatch always has an angle.
+             from: day 5 23:20, Hild Cotter talking with Aldred Cotter · grew from n130
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n225         [How did Wulfstan come to fail?] Aelfwynn believed Hild refused Godgifu
+             from: day 6 00:00, Wulfstan Hale talking with Wulfstan Hale · grew from n130
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 1+0 / 1+0 / 1+0 / 1+0
+
+════ REJECTED ════
+Osric Marsh: "Osric is accusing that something is wrong with the water supply." — not a claim: about the speaker's feelings or part in the talk, not the world
+Osric Marsh: "People like Eadmund think the priest is a gossip." — not a claim: a general saying, not news about anyone in particular
+Eadmund Reeve: "Eadmund warns that people who talk behind others' backs will not be invited to the harvest feast." — not a claim: about the speaker's feelings or part in the talk, not the world
+Osric Marsh: "People are trying to protect their own reputations." — not a claim: a general saying, not news about anyone in particular
+Wulfstan Hale: "Wulfstan is worried about Osric's absence from the fields." — not a claim: about the speaker's feelings or part in the talk, not the world
+Eadmund Reeve: "To have seen Aelfwynn miss the best times to sow and reap." — not a claim: a fragment, not a whole statement
+Wilfrith Wanderer: "Wilfrith wonders why Eadburh hasn't said anything about Osric's troubles before now." — not a claim: about the speaker's feelings or part in the talk, not the world
+Osric Marsh: "Osric is surprised by suspicion coming from someone who usually preaches virtue." — not a claim: about the speaker's feelings or part in the talk, not the world
+Sigeric Fenn: "They should be looking at the reasons behind Osric's struggles rather than judging him." — not a claim: opens on a pronoun, so it names no one
+Wynflaed Hale: "Wynflaed: Maybe if some folks would speak out against it, then perhaps we might know the truth behind Aelfwynn's words?" — not a claim: only a question
+Werburh Fenn: "Werburh does not know about the incident involving the salt cart." — not a claim: about the speaker's feelings or part in the talk, not the world
+Godgifu Thatch: "Godgifu: It is a poor harvest for the village." — not a claim: only repeats the setting, which everyone already knows
+Aelfwynn Marsh: "Aelfwynn accuses Eadmund that He seems to think it's just a bad harvest this year." — not a claim: about the speaker's feelings or part in the talk, not the world
+Aelfwynn Marsh: "Aelfwynn accuses Eadmund that The crops are looking poor this year." — not a claim: about the speaker's feelings or part in the talk, not the world
+Sigeric Fenn: "Someone who truly understands the land and can guide them is what everyone wants." — not a claim: opens on a pronoun, so it names no one
+Werburh Fenn: "Werburh warns that Sigeric's kingdom may be borrowed trouble." — not a claim: about the speaker's feelings or part in the talk, not the world
+Hild Cotter: "It is none of their business what Aelfwynn thinks." — not a claim: opens on a pronoun, so it names no one
+Cuthbert Ashby: "Cuthbert accuses Wynflaed that someone is not taking care to keep the well clean." — not a claim: about the speaker's feelings or part in the talk, not the world
+Leofrun Ashby: "Most folks know their way around a well by now." — not a claim: a general saying, not news about anyone in particular
+Godgifu Thatch: "Godgifu is worried about strangers on the eastern road." — not a claim: about the speaker's feelings or part in the talk, not the world
+Werburh Fenn: "His colours were the same as anyone else's." — not a claim: opens on a pronoun, so it names no one
+Godwin Thatch: "Godwin: Watching is one thing, but why would our brother Tostig do that without us knowing?" — not a claim: only a question
+Wulfrun Brook: "Wulfrun does not know why anyone would say that, what makes you think she means it?" — not a claim: about the speaker's feelings or part in the talk, not the world
+Aelfwynn Marsh: "A harsh winter is coming to the village." — not a claim: only repeats the setting, which everyone already knows
+Eadmund Reeve: "Eadmund has seen the well by the chapel taste of iron." — not a claim: only repeats the setting, which everyone already knows
+Wulfstan Hale: "Wulfstan wonders what's got the priest so riled up with Osric." — not a claim: about the speaker's feelings or part in the talk, not the world
+Wulfstan Hale: "People are spooked about Osric's hands." — not a claim: a general saying, not news about anyone in particular
+Wynflaed Hale: "Some folk are nervous around Osric." — not a claim: a general saying, not news about anyone in particular
+Werburh Fenn: "Werburh is worried about Godwin's livelihood being affected by the ale prices." — not a claim: about the speaker's feelings or part in the talk, not the world
+Werburh Fenn: "Werburh does not know what happened to the salt cart, but Tostig may have been out in his fields before dawn." — not a claim: about the speaker's feelings or part in the talk, not the world
+Godwin Thatch: "Godwin accuses that someone needs to be blamed when things go wrong." — not a claim: about the speaker's feelings or part in the talk, not the world
+Godgifu Thatch: "People are forgetting how to care for the land." — not a claim: a general saying, not news about anyone in particular
+Werburh Fenn: "Some people in the village are keeping quiet about what they know about Godgifu's alleged affair with Osric." — not a claim: a general saying, not news about anyone in particular
+Werburh Fenn: "Many villagers are talking about the rumors surrounding Godgifu and Osric." — not a claim: only says people are talking, not what is true
+Godgifu Thatch: "Godgifu wants to uncover the truth about her relationship with Osric." — not a claim: a wish or feeling, not a claim about the world
+Wynflaed Hale: "Someone is using the Thatch family troubles to deflect attention from Osric." — not a claim: opens on a pronoun, so it names no one
+Cuthbert Ashby: "There is no real difference between early morning and late." — not a claim: opens on a pronoun, so it names no one
+Tostig Brook: "Someone is doing the hard work on Wulfstan's land." — not a claim: opens on a pronoun, so it names no one
+Wilfrith Wanderer: "Wilfrith doubts Osric's experience in farming before helping others." — not a claim: about the speaker's feelings or part in the talk, not the world
+Godgifu Thatch: "Godgifu is concerned about Osric's fate." — not a claim: about the speaker's feelings or part in the talk, not the world
+Godwin Thatch: "Someone might be plotting against Osric." — not a claim: opens on a pronoun, so it names no one
+Aelfwynn Marsh: "Aelfwynn is worried about her daughter's well-being." — not a claim: about the speaker's feelings or part in the talk, not the world
+Godgifu Thatch: "Someone took Osric's fields from him." — not a claim: opens on a pronoun, so it names no one
+Werburh Fenn: "Werburh is asking if Godwin's hands are sore due to working longer hours than usual." — not a claim: about the speaker's feelings or part in the talk, not the world
+Tostig Brook: "Their own farms and lives are distracting them from the bigger picture of Osric's situation." — not a claim: opens on a pronoun, so it names no one
+Tostig Brook: "Someone might know more than they're letting on about Osric's troubles." — not a claim: opens on a pronoun, so it names no one
+Godgifu Thatch: "Everyone is quick to blame others for Osric's problems." — not a claim: a general saying, not news about anyone in particular
+Aelfwynn Marsh: "People are airing their own concerns." — not a claim: a general saying, not news about anyone in particular
+Aelfwynn Marsh: "Someone is hiding something." — not a claim: opens on a pronoun, so it names no one
+Wulfstan Hale: "Wulfstan accuses someone is tampering with the well water." — not a claim: about the speaker's feelings or part in the talk, not the world
+Eadmund Reeve: "Eadmund wonders why that would be a reason for tampering with the water supply." — not a claim: about the speaker's feelings or part in the talk, not the world
+Godgifu Thatch: "Godgifu: You're saying we need to pay attention to those who are hiding something, but isn't it also possible that what seems like secrets and worries might just be people being honest about their fears for the village's future?" — not a claim: only a question
+Godgifu Thatch: "People are less prone to blaming and more willing to face their own troubles." — not a claim: a general saying, not news about anyone in particular
+Aelfwynn Marsh: "Aelfwynn is asking if Wulfstan has been acting strangely lately." — not a claim: about the speaker's feelings or part in the talk, not the world
+Cuthbert Ashby: "Cuthbert accuses Osric's fields being less productive than usual." — not a claim: about the speaker's feelings or part in the talk, not the world
+Wilfrith Wanderer: "It was like that the last time he walked Tostig's fields." — not a claim: opens on a pronoun, so it names no one
+Cuthbert Ashby: "Cuthbert wonders about Godwin's crops struggling this year." — not a claim: about the speaker's feelings or part in the talk, not the world
+Cuthbert Ashby: "Someone is watching Osric." — not a claim: opens on a pronoun, so it names no one
+Wynflaed Hale: "Wynflaed: Does Osric's land ever seem particularly fertile?" — not a claim: only a question
+Cuthbert Ashby: "What's best for the village as much as she thinks she does." — not a claim: opens on a pronoun, so it names no one
+Leofrun Ashby: "There are times Leofrun might not know what's best for the village." — not a claim: opens on a pronoun, so it names no one
+Sigeric Fenn: "Sigeric warns that traders will be lucky if they survive." — not a claim: about the speaker's feelings or part in the talk, not the world
+→ runs/w7.json  (3535s, 89 voiced, 225 born)

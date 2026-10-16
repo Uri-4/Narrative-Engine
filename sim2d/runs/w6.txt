@@ -682,3 +682,14 @@ seed 5, 29 villagers, voicing 3.4000000000000004% of adult talks, lens "evidence
    ⇒ restated  Osric Marsh: "Aldred Cotter is dishonest."  ≈ n2 (shares 67% of its words)
    ⇒ vague     Godgifu Thatch: "People's convenient alibis for being near the well are suspicious."  [not a claim: a general saying, not news about anyone in particular]
 
+── day 3 13:35 · Osric Marsh & Aldred Cotter · t2 · BORN
+   Osric: I'm asking the truth, what did you do when the water started tasting of iron?
+   Aldred: I went thirsty for a night or two before someone noticed and mentioned it.
+   Osric: Did you ask about this well in particular, or just go around wondering if anyone's been drinking from it?
+   Aldred: You didn't find out from the villagers who did drink from the old well, but I did see Hild Cotter arguing with you about something the day before, so maybe she should be asked instead.
+   ✶ news: "Osric Marsh questioned Aldred Cotter hard about your whereabouts on the day of the incident" (seen by no one else)
+   ✦ Osric Marsh did their step (question Aldred Cotter): gave nothing away
+   ⇒ born      Aldred Cotter: "Hild Cotter knows tainted water"
+   ⇒ born      Osric Marsh: "Hild Cotter argues with Osric"
+   ⇒ restated  Osric Marsh: "Aldred drinks from old well"  ≈ n2 (shares 75% of its words)
+
