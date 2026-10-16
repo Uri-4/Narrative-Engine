@@ -71,7 +71,7 @@ export function createWorld(sim, opts = {}) {
   // together "surrounded" a hog at 7:28 on day 0)
   const doors = map.buildings.map(b => xy(b.door));
   const treeEdge = [...map.tiles].map((c, i) => i).filter(i => { const p = xy(i);
-    return map.passable(i) && !map.fieldTiles.includes(i) && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => map.at(p.x + dx, p.y + dy) === 'T') && doors.every(d => dist(d, p) >= 6) && map.fieldTiles.every(f => dist(xy(f), p) >= 3); });   // (nor right by the crops, where the farmers work all day)
+    return map.passable(i) && !map.fieldTiles.includes(i) && map.tiles[i] !== '=' && p.x > 0 && p.y > 0 && p.x < W - 1 && p.y < map.H - 1 && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => map.at(p.x + dx, p.y + dy) === 'T') && doors.every(d => dist(d, p) >= 6) && map.fieldTiles.every(f => dist(xy(f), p) >= 3); });   // (nor right by the crops, where the farmers work all day)
   if (!treeEdge.length) throw new Error('world: nowhere for creatures to bed down on this map');
   sim.creatures = [];
   sim.population = { load: [], over: 0, sick: {}, lastRaid: -1e9, born: 0 };
@@ -224,7 +224,8 @@ export function createWorld(sim, opts = {}) {
       if (close) {   // edge away: the passable tile nearby farthest from them
         const away = map.near(tileOf(c), 2).sort((p, q) => dist(xy(q), close) - dist(xy(p), close))[0];
         if (away != null) c.goal = away;
-      } else if (tileOf(c) === c.goal || rng.chance(0.01)) c.goal = foraging && k.forage === 'fields' ? rng.pick(map.fieldTiles) : c.home;
+      } else if (tileOf(c) === c.goal || rng.chance(0.01) || (!foraging && c.goal !== c.home)) c.goal = foraging && k.forage === 'fields' ? rng.pick(map.fieldTiles) : c.home;
+      // (out of its hours it makes for home at once: hogs still walking to a field picked at night were among the farmers at noon, w4)
       stepTo(c, c.goal, close ? k.speed * 1.5 : k.speed);
       if (foraging && map.fieldTiles.includes(tileOf(c)) && ++c.spoiled % k.spoil === 0) spoil(c);
     }
