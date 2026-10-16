@@ -1,0 +1,1188 @@
+seed 5, 29 villagers, voicing 3.4000000000000004% of adult talks, lens "evidence"
+
+── day 0 02:21 · Osric Marsh & Aelfwynn Marsh · open · BORN
+   Osric: I'm still puzzled by the state of that old well; how could it change so suddenly?
+   Aelfwynn: It does not make sense for the water to taste of iron - must be something wrong with the bucket or the surrounding earth.
+   Osric: I don't know about the bucket, but I've been noticing a lot of people's wells have been behaving strangely this year, like Thorne's cow dying in the night.
+   Aelfwynn: You are always so quick to point fingers at others, isn't it? Maybe you should look closer to your own farm for answers. Have you checked your wells recently?
+   ⇒ born      Osric Marsh: "Osric is puzzled by well"
+   ⇒ born      Aelfwynn Marsh: "Bucket or earth is wrong"
+   ⇒ born      Aelfwynn Marsh: "Osric points fingers at others"
+   ⇒ vague     Osric Marsh: "Thorne's cow died in the night."  [not a claim: only repeats the setting, which everyone already knows]
+
+   ◇ day 0 04:47 Wild hogs rooted up Aldred Cotter's strip of the fields  [spoil; 1 know]
+── day 0 11:08 · Tostig Brook & Cuthbert Ashby · t4 · BORN
+   Tostig: I don't know what's more of a problem, the hogs or Godwin Thatch's exaggeration of it - I saw him saying it was all Aldred Cotter's land that got rooted up.
+   Cuthbert: You can't trust Godwin to tell the truth, always spinning tales to get attention or avoid trouble.
+   Tostig: You should be careful what you say about Godwin, it's easy for him to spin your words around back at you.
+   Cuthbert: I'm not afraid of Godwin's tongue, I've heard him lie more times than hogs have devoured his own crops.
+   ⇒ born      Tostig Brook: "Godwin Thatch owns land"
+   ⇒ born      Cuthbert Ashby: "Godwin Thatch lies often"
+   ⇒ born      Cuthbert Ashby: "Godwin Thatch devours his crops"
+   ⇒ vague     Tostig Brook: "Tostig should be careful what he says about Godwin Thatch."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 0 14:15 · Osric Marsh & Sigeric Fenn · t2 · BORN
+   Osric: What's all this fuss about the well? I've had it checked myself, and I don't see anything out of the ordinary.
+   Sigeric: It seems you're not seeing what the rest of us are, then. The iron taste is unmistakable, isn't it?
+   Osric: Maybe we are looking at it from different sides of the well? I've been wondering if perhaps the bucket or earth around it needs cleaning out, that's all. It wouldn't take much to cause a taste like that.
+   Sigeric: Perhaps you should ask your brother Aelfwynn about it then, he's always fussing over his own water and has a keen eye for these things.
+   ⇒ born      Sigeric Fenn: "Iron in water tastes bitter"
+   ⇒ born      Sigeric Fenn: "Sigeric has a leaky well"
+   ⇒ born      Osric Marsh: "The bucket or earth around the well may need cleaning out."
+   ⇒ born      Osric Marsh: "Osric has seen no issue with well"
+
+═ day 1 · 0 plotlines: none
+═   people 29 (0 born, 0 died, 0 driven out, 0 raids, 0 sicknesses) · 4 wild hogs · load 0 calls
+═   goals 0 · ended 0 (0 met) · ledger 1 · secrets 0 · communal 0 · live beliefs 11
+   ◇ day 1 00:10 Wild hogs rooted up Hild Cotter's strip of the fields  [spoil; 1 know]
+── day 1 04:45 · Godgifu Thatch & Godwin Thatch · t4 · BORN
+   Godgifu: I saw Aldred's fields the other day and a good part of them were uprooted, it looked like someone or something had been through there, didn't they?
+   Godwin: You'd think anyone with a bit of livestock would know when their animals are getting into other people's fields, wouldn't you?
+   Godgifu: You should be watching your own fields more closely instead of spreading suspicion among us.
+   Godwin: You think I don't have enough on my hands what with the harvest and the winter coming?
+   ⇒ born      Godwin Thatch: "Godwin has enough on his hands"
+   ⇒ born      Godgifu Thatch: "Godwin spreads suspicion"
+   ⇒ born      Godgifu Thatch: "Aldred's fields were uprooted."
+   ⇒ vague     Godwin Thatch: "Someone or something had been through Godgifu's neighbor's fields."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 06:08 · Hild Cotter & Godgifu Thatch · t4 · BORN
+   Hild: You think the wild hogs could have just... taken Aldred's field by themselves? There was talk of him borrowing a plow from Osric, I wonder if that had something to do with it.
+   Godgifu: No, I don't think he borrowed a plow from Osric; he's always been good for his word and has lent us tools in the past. It seems like... someone else might have had something to do with it, maybe even intentionally trying to cause trouble.
+   Hild: Someone who would lend us a plow? I don't recall him ever lending to Osric before, that's what bothers me.
+   Godgifu: Maybe someone was borrowing it from him without his knowledge or permission. That could explain why Aldred says he lent a plow and we all think he's being honest.
+   ⇒ born      Godgifu Thatch: "Godgifu: Someone intentionally tried to cause trouble."
+   ⇒ born      Hild Cotter: "A plow lender to Aldred is untrustworthy"
+   ⇒ born      Hild Cotter: "Aldred borrowed plow from Osric"
+   ⇒ born      Godgifu Thatch: "Godgifu: The wild hogs took Aldred's field"
+
+── day 1 08:22 · Godwin Thatch & Godgifu Thatch · t4 · BORN
+   Godwin: I've heard the traders from the east passed through before harvest, what if they knew something we don't and are just keeping quiet?
+   Godgifu: You seem distracted by the traders' visit, but aren't you more concerned about the state of our fields? We can talk about trade another time.
+   Godwin: The traders didn't come through empty-handed, that's for certain. I've been meaning to ask Aldred about his new toll, and what I heard from him... it doesn't sound very generous.
+   Godgifu: You're just making excuses, you know the traders come when they want something - why should we trust that they've got nothing better to do than gossip?
+   ⇒ born      Godgifu Thatch: "Godwin makes excuses"
+   ⇒ born      Godwin Thatch: "Godwin is distracted by traders"
+   ⇒ vague     Godwin Thatch: "Godwin: The traders from the east passed through before harvest."  [not a claim: only repeats the setting, which everyone already knows]
+   ⇒ vague     Godgifu Thatch: "Godgifu: None"  [not a claim: too short to say anything]
+
+── day 1 08:32 · Godwin Thatch & Werburh Fenn · t4 · BORN
+   Godwin: I've been wondering why Aldred's fields look the way they do now, you must have seen something too, what were you doing out there today?
+   Werburh: I was out collecting some firewood near the stream. I didn't see anything unusual, but I did hear Aldred's wife talking about her cow dying in the night, and that made me think maybe it's not just wild hogs that are causing trouble around here.
+   Godwin: I've been hearing a lot of people blaming Aldred for how his fields look, like he must be doing something wrong or not working hard enough. It's not fair, it's always someone else's fault when things go wrong.
+   Werburh: You're right, though - if there are hogs at work here, they'd be just as much your problem as mine.
+   ⇒ born      Werburh Fenn: "Werburh heard Aldred's wife talking about her cow dying in the night."
+   ⇒ born      Werburh Fenn: "Hogs are causing trouble around Aldred's fields"
+   ⇒ born      Godwin Thatch: "Aldred has done wrong with fields"
+   ⇒ vague     Godwin Thatch: "It's not fair to blame someone else for problems when things go wrong."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 09:53 · Osric Marsh & Sigeric Fenn · t1 · BORN
+   Osric: I've been noticing the taste of iron in my own well water lately and wondered if it's just an old well that needs cleaning out, but at least I know what's causing the problem, unlike some folks who are too busy blaming others.
+   Sigeric: You've been thinking about this for a while, then. Have you considered maybe not cleaning it out properly last season?
+   Osric: I don't know what I'd have done if I had, that well's been in good condition all my life and I've never had any issues with it until recently.
+   Sigeric: You must be getting old and forgetful, then. If you've taken care of that well for all these years, shouldn't the bucket or earth around it be in good condition too?
+   ⇒ born      Sigeric Fenn: "Osric forgets well cleaning"
+   ⇒ born      Osric Marsh: "Osric has taken care of it"
+   ⇒ restated  Osric Marsh: "Iron in well water"  ≈ n8 (shares 67% of its words)
+
+   ◆ day 1 11:43 Godwin Thatch was killed by the wild hogs  [death; 8 know]
+   ◆ day 1 11:47 Godgifu Thatch was killed by the wild hogs  [death; 6 know]
+   ✦ day 1 18:00 Aldred Cotter resolves to drive wild hogs away
+   ✦ day 1 18:00 Wynflaed Hale resolves to find out the truth about Godgifu Thatch
+   ✦ day 1 18:00 Werburh Fenn resolves to find out the truth about Godgifu Thatch
+   ✦ day 1 18:00 Tostig Brook resolves to find out the truth about Godgifu Thatch
+   ✦ day 1 18:00 Cuthbert Ashby resolves to find out the truth about Godgifu Thatch
+   ✎ day 1 18:00 Aldred Cotter now works toward: Aldred Cotter must find a way to drive the wild hogs away from his fields
+   ✎ day 1 18:00 Aldred Cotter plans (new goal): convince · get Eadmund to join me in facing the hogs
+   ✎ day 1 18:00 Wynflaed Hale now works toward: Wynflaed must speak with villagers who knew Godgifu Thatch
+   ✎ day 1 18:00 Wynflaed Hale plans (Cuthbert Ashby joined): ask · get Aldred to share any info he might have
+── day 1 18:23 · Hild Cotter & Wilfrith Wanderer · t4 · BORN
+   Hild: What business do we have here, anyway?
+   Wilfrith: I'm just looking for someone who can tell me what's been happening on this road, what with the bandits and the miller raising his toll. I've heard some folks mention wild hogs in connection with Aldred Cotter's fields.
+   Hild: That's just idle gossip, nothing to do with me or mine. You'd think that if there were a problem with the land, the lord would be more interested than some stranger who comes in off the road and starts asking questions.
+   Wilfrith: You seem to think the lord's interest is what determines the village's problems. But don't you think it's also about getting things done?
+   ⇒ born      Wilfrith Wanderer: "Bandits on the road"
+   ⇒ born      Hild Cotter: "Lord's interest determines village problems"
+   ⇒ born      Wilfrith Wanderer: "Getting things done is important"
+   ⇒ vague     Hild Cotter: "Hild accuses that gossip is idle."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+   ◆ day 1 18:25 Osric Marsh was killed by the wild hogs  [death; 16 know]
+── day 1 18:44 · Wilfrith Wanderer & Sigeric Fenn · t13 · BORN
+   Wilfrith: I've seen farmers who couldn't grow a decent crop after losing an animal, you'd be more likely to suspect the hogs than some night death from natural causes.
+   Sigeric: You think it's just coincidence then?
+   Wilfrith: I don't know much about farming, but I do know that if those hogs were rooting up Aldred's fields all around, it doesn't sound like a natural event.
+   Sigeric: You seem to trust the farmers more than the animals; that's one thing, but I know Werburh's cow had been acting strange before she died, always lingering by the edge of the field like it was searching for something.
+   ⇒ born      Sigeric Fenn: "Werburh's cow died"
+   ⇒ born      Sigeric Fenn: "Coincidence in death of animal"
+   ⇒ born      Wilfrith Wanderer: "Hogs rooting fields is unnatural event"
+   ⇒ born      Wilfrith Wanderer: "Hogs cause crop failure"
+
+── day 1 18:54 · Aldred Cotter & Eadmund Reeve · t4 · BORN
+   Aldred: I see the low fields are looking worse than ever, and it's clear to me that wild hogs must be part of the problem.
+   Eadmund: I don't know about the hogs being the only issue.
+   Aldred: You think there's more to it than just the hogs, do you? Someone might know what's going on out here in the fields that night.
+   Eadmund: You always were one for jumping to conclusions, Aldred.
+   ✶ news: "Aldred Cotter tried to get Eadmund Reeve to drive wild hogs away" (seen by Eadburh Reeve, Wigmund Reeve)
+   ✦ Aldred Cotter did their step (convince Eadmund Reeve): undecided
+   ⇒ born      Aldred Cotter: "Aldred has seen the low fields looking worse than ever."
+   ⇒ born      Eadmund Reeve: "Aldred jumps conclusions"
+   ⇒ vague     Aldred Cotter: "Someone might know what's going on out in the fields that night."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Eadmund Reeve: "Eadmund does not know about the hogs being the only issue."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 1 19:02 · Wynflaed Hale & Aldred Cotter · t17 · BORN
+   Wynflaed: I think some of the folk around here are getting their stories mixed up again, about Godgifu Thatch's death; what do you make of all these claims that wild hogs did it?
+   Aldred: I'm not sure what else could've done the damage that wild hogs are supposed to have. What I do know is they've been seen rooting up crops around here for months now.
+   Wynflaed: I'll take your word on that, you've made those things happen with your hammer and anvil before - I'm more concerned about who might have been trying to cover it up.
+   Aldred: It seems some folks would rather focus on whose hand was holding the knife instead of doing something about the real problem - those hogs. Can we not at least agree that they need to be dealt with?
+   ✶ news: "Wynflaed Hale has been asking Aldred Cotter about what he knows about Godgifu Thatch" (seen by Edric Cotter)
+   ✦ Wynflaed Hale did their step (ask Aldred Cotter)
+   ⇒ born      Aldred Cotter: "Wild hogs are rooting crops"
+   ⇒ vague     Aldred Cotter: "Some people would rather focus on covering up the truth about Godgifu Thatch's death than dealing with the real problem of the wild hogs."  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Wynflaed Hale: "Wynflaed accuses Godgifu Thatch's death was not caused by wild hogs."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 1 19:52 · Hild Cotter & Wulfstan Hale · t4 · BORN
+   Hild: They must have been rooting up more than just the Cotter's land, if they're now coming to our fields too, and I've seen some of that iron-tasting water near the chapel well where it shouldn't be.
+   Wulfstan: Those hogs must have been getting bolder by the day, and Aldred's land was supposed to be closest to their burrow. You don't think Leofrun Ashby would notice if the Cotter's land got rooted up, do you?
+   Hild: Maybe Leofrun's too busy counting our taxes and making sure we pay her tithe on time to notice who's messing with whose fields.
+   Wulfstan: The ash tree near the chapel well is supposed to be sacred, then. If it's not been kept in good order... I've seen Leofrun's hands are strong and steady enough for that task, why doesn't she see if her own lands have been affected?
+   ⇒ born      Hild Cotter: "Leofrun Ashby counts taxes, pays tithe"
+   ⇒ born      Wulfstan Hale: "Ash tree near chapel well neglected"
+   ⇒ born      Wulfstan Hale: "Aldred's land near hogs' burrow"
+   ⇒ restated  Hild Cotter: "Cotter's land has been rooted up"  ≈ n4 (shares 67% of its words)
+
+── day 1 19:54 · Tostig Brook & Wilfrith Wanderer · t17 · BORN
+   Tostig: What's this talk about Godgifu Thatch? I'm not sure she'd be dead if her husband hadn't let those wild hogs roam free on his land.
+   Wilfrith: It sounds like a reckless move, letting them run free. What makes you think Aldred would be the one to blame?
+   Tostig: If Godgifu's dead and I don't know anyone who'd want to kill her so bad, it might not have been a wild hog at all.
+   Wilfrith: That's a point to consider, isn't it?
+   ⇒ born      Wilfrith Wanderer: "Wilfrith considered the point."
+   ⇒ born      Tostig Brook: "Godgifu's death might not have been by a wild hog."
+   ⇒ born      Wilfrith Wanderer: "Aldred is reckless"
+   ⇒ restated  Tostig Brook: "Godgifu Thatch was dead."  ≈ n28 (shares 67% of its words)
+
+── day 1 20:29 · Wilfrith Wanderer & Sigeric Fenn · t3 · BORN
+   Wilfrith: I've seen some damage on fields I passed by on the road before, but this looks like something a lot of animals could do in one night, not just a few wild hogs.
+   Sigeric: It's strange that you mention damage on fields, because I've been noticing my own crops are withered and dying, almost like they were bitten by something.
+   Wilfrith: You're not the only one who's noticed this. I've heard it was Aldred Cotter who had his strip of fields rooted up, but I'm not sure that's entirely his fault - is he reckless for planting in a spot like that?
+   Sigeric: You seem to think that maybe there's more to it than just wild hogs. Have you considered what might be eating those crops? I've been noticing the well water's got a funny taste to it lately, almost bitter...
+   ⇒ born      Sigeric Fenn: "Well water tastes funny now"
+   ⇒ born      Sigeric Fenn: "Sigeric's crops are withering and dying"
+   ⇒ born      Wilfrith Wanderer: "Aldred Cotter plants recklessly"
+   ⇒ born      Wilfrith Wanderer: "Wilfrith has seen damage on fields."
+
+── day 1 21:41 · Cuthbert Ashby & Leofrun Ashby · t4 · BORN
+   Cuthbert: I'm worried the hogs will come for what's left of Aldred's fields next, and we'll be stuck with nothing but scraps for winter.
+   Leofrun: You'd do best to speak with Wulfrith about that, he's always been sharp-eyed and knows the eastern road.
+   Cuthbert: I'm not sure what good it'll do, but I might ask him if he's seen any other signs of trouble on the road.
+   Leofrun: You've got more pressing concerns than wild hogs for now, what with your own fields looking a bit scrawny this year.
+   ⇒ born      Leofrun Ashby: "Wulfrith knows eastern road"
+   ⇒ born      Cuthbert Ashby: "Eastern road useful for hogs"
+   ⇒ born      Leofrun Ashby: "Cuthbert has more pressing concerns than wild hogs."
+   ⇒ vague     Cuthbert Ashby: "Cuthbert is worried about the hogs coming for what's left of Aldred's fields."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+   ◇ day 1 23:44 Wild hogs rooted up Hereward Hale's strip of the fields  [spoil; 1 know]
+═ day 2 · 2 plotlines: drive wild hogs away (1); find out the truth about Godgifu Thatch (4)
+═   people 26 (0 born, 3 died, 0 driven out, 0 raids, 0 sicknesses) · 2 wild hogs · load 204 calls
+═   goals 5 · ended 0 (0 met) · ledger 8 · secrets 4 · communal 0 · live beliefs 55
+   ✦ day 2 00:00 Godgifu Thatch resolves to find out the truth about Godwin Thatch
+   ✦ day 2 00:00 Werburh Fenn resolves to find out the truth about Godwin Thatch
+   ✦ day 2 00:00 Wulfrun Brook resolves to find out the truth about Godwin Thatch
+   ✦ day 2 00:00 Aldred Cotter resolves to drive out the wild hogs about Osric Marsh
+   ✦ day 2 00:00 Wulfstan Hale resolves to drive out the wild hogs about Osric Marsh
+   ✦ day 2 00:00 Aelfwynn Marsh resolves to drive out the wild hogs about Osric Marsh
+   ✦ day 2 00:00 Eadburh Reeve resolves to drive out the wild hogs about Osric Marsh
+   ✎ day 2 00:00 Aldred Cotter now works toward: Eadmund must be convinced to help drive out the wild hogs
+   ✎ day 2 00:00 Wulfrun Brook doubts Wynflaed Hale's way
+   ✎ day 2 00:00 Wynflaed Hale plans (Wulfrun Brook joined): confront · find out Aldred’s knowledge on wild hogs and Godgifu
+   ◇ day 2 00:48 Wild hogs rooted up Hild Cotter's strip of the fields  [spoil; 1 know]
+── day 2 02:32 · Wulfstan Hale & Wynflaed Hale · t21 · BORN
+   Wulfstan: I've seen them myself, ravaging the land around Osric's home, and I'm certain it was those wild hogs that took his life, not any evil deed of Osric's own doing.
+   Wynflaed: I don't know why we're so quick to accept it was the hogs. Have you ever seen a hog with an axe around its neck?
+   Wulfstan: I've never known any hog that could swing such a thing, but I have seen those beasts rooting out the fields like they're hunting something, and now Osric is dead.
+   Wynflaed: You must be talking about Godgifu Thatch - wasn't she found with an axe around her neck?
+   ⇒ born      Wulfstan Hale: "Hogs hunt fields, Osric is dead"
+   ⇒ born      Wynflaed Hale: "Wynflaed: I don't know why we're so quick to accept it was the hogs."
+   ⇒ born      Wynflaed Hale: "Godgifu Thatch found with axe"
+   ⇒ restated  Wulfstan Hale: "Wild hogs killed Osric"  ≈ n32 (shares 100% of its words)
+
+   ◇ day 2 03:39 Wild hogs rooted up Edric Cotter's strip of the fields  [spoil; 1 know]
+   ✦ day 2 06:00 Wynflaed Hale resolves to drive out the wild hogs about Osric Marsh
+── day 2 06:07 · Wulfstan Hale & Eadmund Reeve · t21 · BORN
+   Wulfstan: I've seen the wild hogs myself, ravaging our fields near Osric's place, and I reckon they're a deadly business.
+   Eadmund: They must have been. But what about your farm, you said the hogs had eaten all your winter stores? That's not from wild hunting alone, is it?
+   Wulfstan: It's likely they were in our fields more than once, and perhaps even set fire to some of my own grain, I've had to waste what little food I have on tending the burned areas.
+   Eadmund: You're saying that hogs are a problem everywhere, not just near Osric's place. But is it just coincidence, or is there something else at work here?
+   ⇒ born      Wulfstan Hale: "Hogs set fire to his grain."
+   ⇒ born      Eadmund Reeve: "Wulfstan's farm was targeted by hogs"
+   ⇒ born      Wulfstan Hale: "Wulfstan has seen wild hogs."
+   ⇒ vague     Eadmund Reeve: "There is a larger problem with the hogs."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 06:27 · Aelfwynn Marsh & Leofrun Ashby · t16 · BORN
+   Aelfwynn: If they are killed by the hogs, then we need to get rid of the hogs themselves, not just blame them.
+   Leofrun: Most of us don't dare leave our homes after dark with a spear in hand,
+   Aelfwynn: That sounds a hard truth. It's better for safety, perhaps, but we can't let fear keep us from acting either.
+   Leofrun: If they don't have to do it themselves, I'd rather not assign someone else's task to them.
+   ⇒ born      Leofrun Ashby: "Most villagers are afraid to venture out at night with a spear."
+   ⇒ born      Leofrun Ashby: "Assigning someone else's task to others is undesirable."
+   ⇒ born      Aelfwynn Marsh: "Hogs are a threat to human safety"
+   ⇒ vague     Aelfwynn Marsh: "Fear should not prevent villagers from taking action against the hogs."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 2 09:01 · Wulfstan Hale & Eadmund Reeve · t21 · BORN
+   Wulfstan: It's not like them to hunt so near the chapel, what do you think is drawing them there?
+   Eadmund: You've been looking out for hogs in your own fields, and I know it's been a bad season, what makes you think they're not just looking for food?
+   Wulfstan: Food's scarce now, but hogs don't behave like that. They seem to have a purpose here.
+   Eadmund: Food is scarce all right, and if I had hogs in my fields I'd be eating my own salted meat by now instead of what I can scrounge from the common store.
+   ⇒ born      Eadmund Reeve: "Food is scarce in village"
+   ⇒ born      Wulfstan Hale: "Hogs have not behaved normally"
+   ⇒ born      Wulfstan Hale: "Hogs have a purpose at chapel"
+   ⇒ vague     Eadmund Reeve: "He would be eating his own salted meat if he had hogs in his fields."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 09:29 · Tostig Brook & Cuthbert Ashby · t17 · BORN
+   Tostig: It doesn't make sense that both Godgifu and Osric were killed by the same wild hogs; someone's hiding something.
+   Cuthbert: You've heard from many about the wild hogs causing trouble, but what if it was just a ruse to distract us?
+   Tostig: Wild hogs are notorious for leaving little behind, you think they'd be so sloppy as to leave two bodies in one field.
+   Cuthbert: What makes you think I'd put stock in that excuse?
+   ⇒ born      Cuthbert Ashby: "Cuthbert does not put stock in excuses."
+   ⇒ born      Tostig Brook: "Wild hogs leave little behind"
+   ⇒ restated  Cuthbert Ashby: "Godgifu and Osric were killed by wild hogs."  ≈ n28 (shares 80% of its words)
+   ⇒ vague     Tostig Brook: "Someone is hiding something."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 09:56 · Wynflaed Hale & Eadburh Reeve · t21 · BORN
+   Wynflaed: It's a wonder we're not seeing more of these hogs around now that Osric's gone.
+   Eadburh: You seem too quick to blame the wild hogs for his death. What's your interest in this?
+   Wynflaed: I've just seen them rooting up Hild Cotter's strip of fields myself, yesterday morning - it looks like they're not just a problem for others, but us too.
+   Eadburh: They must be hungry and desperate, that's why they're appearing now - what's really happening is someone's failing to chase them off.
+   ⇒ born      Eadburh Reeve: "Wild hogs are appearing now because they're hungry and desperate."
+   ⇒ restated  Wynflaed Hale: "Hild Cotter's strip of fields has been seen being rooted up by wild hogs."  ≈ n12 (shares 78% of its words)
+   ⇒ vague     Eadburh Reeve: "Eadburh is asking what Wynflaed's interest is in the death of Osric."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Wynflaed Hale: "Someone has been failing to chase off wild hogs."  [not a claim: opens on a pronoun, so it names no one]
+
+   ✦ day 2 12:00 Werburh Fenn resolves to drive out the wild hogs about Osric Marsh
+   ✎ day 2 12:00 Aldred Cotter plans (Werburh Fenn joined): confront · explain the urgency to Eadmund at the smithy
+── day 2 12:32 · Aldred Cotter & Eadmund Reeve · t21 · BORN
+   Aldred: I mean to drive the wild hogs out of our fields, and I'll do it myself if need be, because we can't let them kill again like they did Osric.
+   Eadmund: You seem more bent on blaming yourself for not doing something about it sooner than on finding out who really killed Osric.
+   Aldred: I'm trying the blame, but my mind's still with what we'll do when they kill again.
+   Eadmund: You're more likely to scare yourself sick chasing after wild hogs than doing something real about it.
+   ✶ news: "Aldred Cotter confronted Eadmund Reeve about Osric Marsh and the hogs" (seen by Eadgyth Cotter, Sigeric Fenn)
+   ✦ Aldred Cotter did their step (confront Eadmund Reeve)
+   ⇒ born      Eadmund Reeve: "Osric was murdered"
+   ⇒ born      Eadmund Reeve: "Aldred will scare himself sick"
+   ⇒ born      Aldred Cotter: "Wild hogs kill again"
+   ⇒ restated  Aldred Cotter: "Aldred drives wild hogs out"  ≈ n4 (shares 60% of its words)
+
+── day 2 18:08 · Wynflaed Hale & Werburh Fenn · t21 · BORN
+   Wynflaed: It's hard to think of the wild hogs as just an animal, isn't it?
+   Werburh: It's not just that, I've seen how they tear up a field in one night. Aldred Cotter's got fields to restore already.
+   Wynflaed: That sounds like a lot of work for one night, and not much food left for them afterwards. Do you think they're becoming more desperate because the harvest is poor?
+   Werburh: You think it's desperation that drives them? I've heard Eadmund Reeve say there are traders coming in from the east, taking up all sorts of goods. Maybe they're getting richer and don't need to be desperate no more.
+   ⇒ born      Werburh Fenn: "Traders coming from east make hogs richer"
+   ⇒ duplicate Werburh Fenn: "Wild hogs tear a field"  ≈ n19 (shares 75% of its words)
+   ⇒ restated  Wynflaed Hale: "Wild hogs are desperate"  ≈ n72 (shares 100% of its words)
+   ⇒ vague     Wynflaed Hale: "Wynflaed accuses that wild hogs are not just an animal."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 18:55 · Hild Cotter & Eadburh Reeve · t4 · BORN
+   Hild: This talk of wild hogs is just a way to shift blame for the poor harvest.
+   Eadburh: You're saying that's what I want too? That we should be talking about who's responsible for this poor harvest instead?
+   Hild: The harvest is a disaster, no matter who's fault it is. But do tell me, have you been paying your tithe on time?
+   Eadburh: It seems to me that if we were in a better state, we wouldn't even be worrying about the wild hogs, because our crops would be strong enough to support us through the winter.
+   ⇒ born      Hild Cotter: "Harvest fails; lord's crops fail too"
+   ⇒ vague     Eadburh Reeve: "Hild wants to shift blame for the poor harvest."  [not a claim: a wish or feeling, not a claim about the world]
+   ⇒ vague     Hild Cotter: "That the poor harvest is a result has been someone's fault."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Eadburh Reeve: "If their crops were strong, they wouldn't be worrying about wild hogs."  [not a claim: only a what-if]
+
+── day 2 19:54 · Wulfrun Brook & Wilfrith Wanderer · t16 · BORN
+   Wulfrun: I'm still trying to make sense of the timing - Godwin died just a few days after Osric Marsh. It feels like more than just coincidence that the wild hogs are attacking again now.
+   Wilfrith: I did see some damage on fields around here before Godwin was killed, and I wondered if there might have been a connection.
+   Wulfrun: That makes me think of Godgifu too - she died just as suddenly, and I've been wondering what could be driving those wild hogs' attacks now.
+   Wilfrith: You've been saying that these aren't coincidences, but what makes you think the timing is so important - is there something specific about Godwin's death that's caught your attention?
+   ⇒ born      Wulfrun Brook: "Godgifu died suddenly like Osric Marsh and Godwin"
+   ⇒ restated  Wilfrith Wanderer: "Godwin was killed"  ≈ n27 (shares 100% of its words)
+   ⇒ vague     Wilfrith Wanderer: "Wilfrith wonders what specific thing about Godwin's death caught Wulfrun's attention."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Wulfrun Brook: "Wulfrun accuses Godwin's death is not a coincidence."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 20:01 · Wynflaed Hale & Leofrun Ashby · t21 · DUPLICATE
+   Wynflaed: I've been thinking about the wild hogs myself, and I fear it's more than just coincidence that they seem to be targeting our crops, especially after Osric was killed.
+   Leofrun: I've seen Aldred Cotter's strip of fields ravaged too, like there's some kind of warning sign for the hogs to leave their mark.
+   Wynflaed: It sounds like we're both thinking there's more going on than just hungry animals.
+   Leofrun: You think it might be something more like that, rather than wild hogs acting randomly. But who would want that, I wonder?
+   ⇒ duplicate Wynflaed Hale: "Wild hogs are destroying crops"  ≈ n41 (shares 75% of its words)
+   ⇒ restated  Leofrun Ashby: "Aldred Cotter's fields ravaged by hogs"  ≈ n4 (shares 80% of its words)
+   ⇒ vague     Wynflaed Hale: "There is more going on than just hungry animals."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Leofrun Ashby: "Leofrun wonders who would want the wild hogs to leave their mark."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 23:22 · Eadburh Reeve & Eadmund Reeve · t4 · BORN
+   Eadburh: My household has been struggling to find food, and I fear if the wild hogs are not brought under control soon, we will be the ones to suffer most.
+   Eadmund: If it were that simple, just catching the hogs would solve our problems. But I've been talking to some of the farmers, and it seems like they're not just causing damage to our fields, but also eating away at people's livelihoods, one by one.
+   Eadburh: That sounds too easy. I think we need someone with a good eye for tracking to tell us where they're coming from and what's driving them to do this.
+   Eadmund: But who is it that you would put in charge of doing that? I've seen Werburh Fenn with an eye for detail, but I'm not sure even he could track down the hogs when they're not just eating our crops, but also taking from our stores.
+   ⇒ born      Eadmund Reeve: "Werburh Fenn has an eye for detail."
+   ⇒ born      Eadmund Reeve: "Catching hogs solves their problems"
+   ⇒ vague     Eadburh Reeve: "Someone with a good eye for tracking is needed."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Eadburh Reeve: "Eadburh accuses that her household is struggling to find food."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+   ◇ day 3 00:00 A child, Eadwynn, was born to Sigeric Fenn and Werburh Fenn  [birth; 5 know]
+═ day 3 · 2 plotlines: drive wild hogs away (6); find out the truth about Godgifu Thatch (6)
+═   people 27 (1 born, 3 died, 0 driven out, 0 raids, 0 sicknesses) · 2 wild hogs · load 167 calls
+═   goals 10 · ended 0 (0 met) · ledger 12 · secrets 4 · communal 0 · live beliefs 81
+═   setting: Osric Marsh was killed by the wild hogs
+   ◇ day 3 02:06 Wild hogs rooted up Wulfstan Hale's strip of the fields  [spoil; 1 know]
+   ◇ day 3 02:18 Wild hogs rooted up Edric Cotter's strip of the fields  [spoil; 1 know]
+── day 3 02:52 · Tostig Brook & Wulfrun Brook · t17 · BORN
+   Tostig: You think Godgifu was just a lucky target for the wild hogs? That's not right, I saw Osric go down too, and it looks like that pig didn't even flinch.
+   Wulfrun: Maybe we're looking at this from the wrong side of the fence. What if someone - or something - was stirring up those hogs to attack us?
+   Tostig: If that's true, then I think Osric's farm would be a better place to start looking than just our farms. I've been seeing him and Godwin Thatch talking about crop rot and how it's affecting their harvests...
+   Wulfrun: If they were indeed arguing about crop problems, that might be where the wild hogs are coming from. But still, what if someone was trying to cause more harm?
+   ⇒ born      Tostig Brook: "Osric's farm will fail"
+   ⇒ born      Tostig Brook: "Godgifu was a lucky target"
+   ⇒ vague     Wulfrun Brook: "Someone - or something - was stirring up those hogs to attack us."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Wulfrun Brook: "Someone was trying to cause more harm."  [not a claim: opens on a pronoun, so it names no one]
+
+   ◇ day 3 04:06 Wild hogs rooted up Hereward Hale's strip of the fields  [spoil; 1 know]
+── day 3 06:02 · Wulfstan Hale & Wynflaed Hale · t21 · BORN
+   Wulfstan: I've been thinking about that night by Osric's well and I'm not convinced wild hogs were the ones who killed him, you know we saw them rooting around in our own fields that day but they didn't seem too interested in what was inside his house.
+   Wynflaed: I've been thinking about it some more and I keep coming back to the fact that the well's water has started tasting of iron, which makes me wonder if there's something strange going on in our village that we're not aware of.
+   Wulfstan: You think maybe it's just God's own way of warning us about the state of our souls?
+   Wynflaed: I'm not sure I'd trust any warning from the well right now, you don't know what might be causing that taste of iron, and if there's something going on in our village that we don't know about...
+   ⇒ born      Wynflaed Hale: "Something strange is going on in the village."
+   ⇒ born      Wulfstan Hale: "God warns them about their souls"
+   ⇒ duplicate Wynflaed Hale: "The well's water tastes of iron"  ≈ n8 (shares 75% of its words)
+   ⇒ restated  Wulfstan Hale: "Wild hogs kill Osric"  ≈ n32 (shares 75% of its words)
+
+── day 3 08:00 · Werburh Fenn & Cuthbert Ashby · t17 · BORN
+   Werburh: I've been thinking, and I don't see how Godgifu's death is our concern when the real problem are those wild hogs devouring Osric's well water supply.
+   Cuthbert: But that's what troubles me - we're so quick to blame the hogs and move on. What if it wasn't just accident?
+   Werburh: You seem to think someone might have done it on purpose, but why would anyone target Godgifu? She was no one, after all.
+   Cuthbert: You're right, she wasn't just anyone, but what if that's exactly why they did it - because being no one doesn't mean you're not seen or noticed? I've been thinking about Aldred Cotter's fields and the ones that got rooted up...
+   ⇒ born      Werburh Fenn: "Godgifu was no one."
+   ⇒ restated  Cuthbert Ashby: "Aldred Cotter's fields got rooted up."  ≈ n4 (shares 80% of its words)
+   ⇒ vague     Cuthbert Ashby: "Someone might have done it on purpose."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Werburh Fenn: "Werburh accuses Godgifu's death is not our concern."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 08:55 · Wynflaed Hale & Tostig Brook · t21 · RESTATED
+   Wynflaed: I don't think we'll ever know the truth about Osric's death, what with everyone so quick to believe it was just wild hogs.
+   Tostig: You've said that before, but if most folks are ready to accept it at face value without asking questions, doesn't that seem a bit... hasty?
+   Wynflaed: Maybe so. But what choice do we have? The folk around here love their wild hogs just fine, and blaming them for Osric's death is easier than thinking about other things that might've led to it.
+   Tostig: It doesn't take much imagination to think of some things that might've driven someone to slaughter his own neighbor. And yet we just swallow that explanation without bothering to ask why anyone would bother killing Osric in the first place?
+   ⇒ restated  Wynflaed Hale: "Wild hogs killed Osric"  ≈ n32 (shares 100% of its words)
+   ⇒ vague     Tostig Brook: "It takes little imagination to think of alternative motives for killing Osric."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Tostig Brook: "Most people are accepting of the explanation too quickly."  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Wynflaed Hale: "Wynflaed accuses Osric's death was not caused by wild hogs."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 10:55 · Wulfstan Hale & Eadmund Reeve · t32 · BORN
+   Wulfstan: I've seen the hogs rooting up my own strip of fields, it's like they're searching for something to destroy.
+   Eadmund: It sounds like they're looking for a way in, can't think of what else they'd be after.
+   Wulfstan: You should have looked into your own fields first, it's possible Godgifu wouldn't be dead if you'd taken more care.
+   Eadmund: I've checked my fields a dozen times since Osric Marsh died, I didn't see anything suspicious, and besides, that wasn't the only field to get hit.
+   ✦ Wulfstan Hale is angry
+   ⇒ born      Eadmund Reeve: "Hogs are looking for a way in"
+   ⇒ duplicate Wulfstan Hale: "Hogs has been rooting up his fields."  ≈ n35 (shares 100% of its words)
+   ⇒ vague     Eadmund Reeve: "He has checked his own fields multiple times since Osric Marsh died and found nothing suspicious."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Wulfstan Hale: "Wulfstan accuses Godgifu's death on Osric Marsh's land was preventable if Eadmund had taken better care."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 11:53 · Werburh Fenn & Tostig Brook · t17 · BORN
+   Werburh: I've been thinking, wild hogs are always around now, but there's never any salt when they're needed most, what's the connection?
+   Tostig: It doesn't add up, you'd think the salt would turn up when we really need it, but not always.
+   Werburh: You should ask Lord Wulfhere if he knows anything about that salt cart that never showed.
+   Tostig: I've already talked to Aldred about it, but there's nothing. It just doesn't seem worth paying attention to at the moment with everyone struggling like this. Still, I'd rather find out what really happened with Godgifu Thatch than leave that loose.
+   ⇒ born      Tostig Brook: "Tostig: The salt cart fails"
+   ⇒ born      Werburh Fenn: "Lord Wulfhere knows about missing salt cart"
+   ⇒ born      Tostig Brook: "Thatch hides something"
+   ⇒ restated  Werburh Fenn: "Wild hogs are around now"  ≈ n72 (shares 75% of its words)
+
+── day 3 12:23 · Aelfwynn Marsh & Wilfrith Wanderer · t3 · BORN
+   Aelfwynn: I think we need to focus on more pressing matters than who might be behind Osric's troubles, don't you?
+   Wilfrith: But the crops failing and some of our own kin killed by wild hogs is a sign that something is indeed amiss.
+   Aelfwynn: The hogs have been a plague on us already; surely we can't blame this one misfortune for all the troubles in the village?
+   Wilfrith: I think if someone's own land is ravaged like Hereward Hale's fields were, it suggests that whatever is driving those hogs might be more widespread than we're letting on.
+   ⇒ born      Aelfwynn Marsh: "The hogs have been a plague on them already."
+   ⇒ restated  Wilfrith Wanderer: "Wild hogs killed kin"  ≈ n27 (shares 75% of its words)
+   ⇒ vague     Aelfwynn Marsh: "Aelfwynn accuses that crops are failing."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Wilfrith Wanderer: "Someone's land was ravaged like Hereward Hale's fields."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 12:55 · Wulfstan Hale & Eadburh Reeve · t21 · BORN
+   Wulfstan: I've been thinking the wild hogs are to blame for Osric's death, but I don't see why we should just leave them in our fields if they're going to harm someone else too.
+   Eadburh: But what choice do we have, really? If they're already causing problems for Hild Cotter's strip...
+   Wulfstan: We can't just sit by and let them destroy our crops too. What if it was Godgifu's own field that was ravaged first?
+   Eadburh: You'd have to pay the tithe and the autumn tax, and what would happen when you can't give Lord Wulfhere a decent harvest?
+   ⇒ born      Wulfstan Hale: "Godgifu's field will be ravaged"
+   ⇒ duplicate Eadburh Reeve: "Leaving wild hogs in fields"  ≈ n4 (shares 75% of its words)
+   ⇒ restated  Wulfstan Hale: "Wild hogs killed Osric"  ≈ n32 (shares 100% of its words)
+   ⇒ vague     Eadburh Reeve: "Eadburh warns that not paying the tithe and autumn tax would result in Lord Wulfhere's discontent."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 13:59 · Wynflaed Hale & Eadburh Reeve · t21 · BORN
+   Wynflaed: If they didn't do that, who did?
+   Eadburh: Wild hogs might've done it, but I'd be lying if I said it's the only thing on my mind.
+   Wynflaed: I'll be honest, then - what is troubling you, and what are we missing?
+   Eadburh: There's just this feeling of something not right here. And with all the talk about wild hogs, it feels like someone's trying to cover it up.
+   ✦ Wynflaed Hale said they mean to be honest, then - what is troubling you, and what are we missing
+   ⇒ born      Wynflaed Hale: "Eadburh troubles Wynflaed"
+   ⇒ restated  Eadburh Reeve: "Wild hogs are a cause"  ≈ n4 (shares 67% of its words)
+   ⇒ vague     Eadburh Reeve: "Someone is trying to cover up the truth."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Wynflaed Hale: "Someone has been doing something."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 14:46 · Tostig Brook & Cuthbert Ashby · t17 · BORN
+   Tostig: I saw the wild hogs myself, and I'm still trying to figure out why someone would say Godgifu was killed by them when we all know she wasn't.
+   Cuthbert: You were saying. I've been thinking about Godwin Thatch's lands, and I'm not sure what damage the wild hogs did there, but it seems like a good place to start looking for answers.
+   Tostig: You should be focusing on finding out who really killed her, not just where.
+   Cuthbert: You've got no business telling me what I should or shouldn't be doing. If you'd been paying attention to Godwin's lands lately, you might know a thing or two about the state of those fields.
+   ✦ Cuthbert Ashby is angry
+   ⇒ born      Cuthbert Ashby: "Godwin's lands are in disarray"
+   ⇒ born      Tostig Brook: "Tostig accused Cuthbert of not finding Godgifu's killer"
+   ⇒ duplicate Cuthbert Ashby: "Godwin Thatch owns lands"  ≈ n5 (shares 75% of its words)
+   ⇒ duplicate Tostig Brook: "Tostig has seen wild hogs."  ≈ n63 (shares 75% of its words)
+
+── day 3 16:42 · Wynflaed Hale & Eadburh Reeve · t21 · BORN
+   Wynflaed: It's clear the wild hogs are getting more desperate by the day, it's a wonder anyone's fields are still left intact.
+   Eadburh: But what about Aldred Cotter? His whole strip was ruined. The wild hogs must be hungry now and won't care who they hurt.
+   Wynflaed: But perhaps that's exactly why we need to figure out where their hunger is coming from, so we can help them rather than just try to chase them away.
+   Eadburh: We should start by asking ourselves if anyone's crops are truly safe, or if the wild hogs are going to come after us all eventually.
+   ⇒ born      Eadburh Reeve: "Aldred Cotter's land was ruined"
+   ⇒ duplicate Eadburh Reeve: "Wild hogs threaten village crops"  ≈ n41 (shares 60% of its words)
+   ⇒ restated  Wynflaed Hale: "Wynflaed: The hogs are desperate"  ≈ n58 (shares 67% of its words)
+   ⇒ restated  Wynflaed Hale: "Wynflaed: The wild hogs are hungry"  ≈ n72 (shares 75% of its words)
+
+   ✦ day 3 18:00 Sigeric Fenn resolves to confront Eadmund Reeve directly
+   ✎ day 3 18:00 Sigeric Fenn now works toward: Sigeric Fenn confronts Eadmund Reeve directly
+   ✎ day 3 18:00 Sigeric Fenn plans (new goal): confront · confront Eadmund about hogs and Osric
+── day 3 18:01 · Sigeric Fenn & Eadmund Reeve · t35 · BORN
+   Sigeric: I mean to know what happened with Aldred Cotter's fields and Osric Marsh, that you're not hiding something.
+   Eadmund: You've heard about my troubles too - a grain store gone missing, for one.
+   Sigeric: What grain store? You expect me to believe that's what's eating at Aldred Cotter right now.
+   Eadmund: You're not here about my troubles, I think - you're just trying to deflect attention from your own wife's missing well water supply.
+   ✶ news: "Sigeric Fenn confronted Eadmund Reeve about Osric Marsh and the hogs" (seen by no one else)
+   ✦ Sigeric Fenn is angry
+   ✦ Eadmund Reeve is angry
+   ✦ Sigeric Fenn did their step (confront Eadmund Reeve)
+   ⇒ born      Eadmund Reeve: "Sigeric's wife water supply gone"
+   ⇒ born      Sigeric Fenn: "Eadmund hides his wife's water"
+   ⇒ born      Eadmund Reeve: "Sigeric troubles grain store gone missing"
+   ⇒ born      Sigeric Fenn: "Eadmund has been hiding something about Aldred Cotter's fields and Osric Marsh."
+
+── day 3 18:53 · Leofrun Ashby & Cuthbert Ashby · t17 · BORN
+   Leofrun: Does anyone really know what's going on out in the fields? Wild hogs are certainly causing trouble.
+   Cuthbert: What's going on is that people don't want to talk about it. I'm not even sure why you're saying that now, it's been weeks since Godwin was found dead and everyone just agreed he was killed by the wild hogs.
+   Leofrun: We all say what we think is expected of us.
+   Cuthbert: Expected of us? You mean expected to believe whatever story we're given, and not question it further.
+   ⇒ born      Cuthbert Ashby: "Cuthbert lies about his thoughts"
+   ⇒ duplicate Leofrun Ashby: "Wild hogs are causing trouble in fields"  ≈ n23 (shares 80% of its words)
+   ⇒ restated  Cuthbert Ashby: "Godwin was killed by wild hogs."  ≈ n27 (shares 100% of its words)
+   ⇒ vague     Leofrun Ashby: "People don't want to talk about what's going on."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 3 21:02 · Hild Cotter & Werburh Fenn · t16 · BORN
+   Hild: It's just what happens when wild things run free, don't they? Godwin Thatch was killed by the hogs, I've heard.
+   Werburh: But it seems like it happened twice, doesn't it?
+   Hild: That's a strange thing, isn't it? Twice in one season. And what was Godwin doing out there, anyway?
+   Werburh: It sounds like someone didn't want him working the land that badly. I've seen the fields where he grew his own grain, and they're in good shape this time of year. It would be a lot of work for them not to.
+   ⇒ born      Werburh Fenn: "Hog killings happen twice this season"
+   ⇒ duplicate Hild Cotter: "Godwin Thatch works his own land"  ≈ n5 (shares 60% of its words)
+   ⇒ restated  Hild Cotter: "Godwin Thatch was killed by hogs"  ≈ n27 (shares 100% of its words)
+   ⇒ vague     Werburh Fenn: "Someone did not want Godwin to work those fields."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 22:36 · Eadmund Reeve & Eadburh Reeve · t21 · BORN
+   Eadmund: I don't know what's more troubling, that Osric was killed or that nobody seems willing to say who did it.
+   Eadburh: You're not even sure if you want me to talk about it.
+   Eadmund: It's not that I don't trust you, but my mind keeps wandering back to the grain store and how the tallies don't add up.
+   Eadburh: It seems like your mind is more preoccupied with the accounting than with helping us figure out what happened to Osric.
+   ⇒ born      Eadburh Reeve: "Eadmund avoids accounting"
+   ⇒ born      Eadburh Reeve: "Eadburh is being cautious about discussing the matter."
+   ⇒ restated  Eadmund Reeve: "Grain store thief"  ≈ n103 (shares 67% of its words)
+   ⇒ vague     Eadmund Reeve: "Eadmund accuses Osric's killer."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+═ day 4 · 2 plotlines: drive wild hogs away (6); find out the truth about Godgifu Thatch (6)
+═   people 27 (1 born, 3 died, 0 driven out, 0 raids, 0 sicknesses) · 2 wild hogs · load 197 calls
+═   goals 11 · ended 0 (0 met) · ledger 16 · secrets 5 · communal 1 · live beliefs 108
+═   setting: Osric Marsh was killed by the wild hogs
+   ✎ day 4 00:00 Sigeric Fenn ★ got what they wanted: confront Eadmund Reeve directly
+   ◆ day 4 00:00 Sigeric confronted Eadmund Reeve regarding the hogs and Osric  [outcome; 1 know]
+── day 4 00:08 · Eadburh Reeve & Eadmund Reeve · t21 · BORN
+   Eadburh: It's not wild hogs I'm worried about, but the ones in our own fields that we've been neglecting to address.
+   Eadmund: But if we let the hogs have their way, it'll just make things worse, and what's the point of having fields if they're not producing?
+   Eadburh: But surely that means the wild ones are already doing our job for us. Is it any wonder they're rooting up more than just Osric's fields?
+   Eadmund: We can't afford not to tend to our own fields, we'll starve before those wild hogs finish off what's left.
+   ⇒ born      Eadmund Reeve: "Hogs will make things worse"
+   ⇒ born      Eadburh Reeve: "Wild hogs are doing her job"
+   ⇒ vague     Eadmund Reeve: "Eadmund warns that they will starve if they don't tend to their own fields."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Eadburh Reeve: "Eadburh accuses that wild hogs are in their own fields."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+   ◇ day 4 01:43 Wild hogs rooted up Hereward Hale's strip of the fields  [spoil; 1 know]
+   ◇ day 4 01:49 Wild hogs rooted up Edric Cotter's strip of the fields  [spoil; 1 know]
+   ◇ day 4 03:49 Wild hogs rooted up Hild Cotter's strip of the fields  [spoil; 1 know]
+── day 4 06:42 · Wynflaed Hale & Eadburh Reeve · t21 · BORN
+   Wynflaed: I'm worried about Osric's death, and I think we should focus on figuring out how the wild hogs are getting into our fields before they hurt someone else.
+   Eadburh: I don't want to lose a single head of cattle this winter, but if there's anything Aldred can do to fix his land, I wish he'd get on with it.
+   Wynflaed: I think you're right about that. If we can just make sure the fields are secure, then maybe we don't have to worry so much about what Aldred's doing.
+   Eadburh: I'm afraid it sounds like someone else is trying to shift blame. If Wilfrith had considered the point of fixing Osric's well water supply, he might have thought twice about letting his own fields get overrun by hogs in the first place.
+   ✦ Eadburh Reeve is angry
+   ⇒ born      Eadburh Reeve: "Wilfrith shifts blame for hogs"
+   ⇒ born      Wynflaed Hale: "Fields can be secured"
+   ⇒ born      Eadburh Reeve: "Losing a single head of cattle this winter."
+   ⇒ vague     Wynflaed Hale: "Wynflaed is worried about Osric's death."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 4 11:26 · Wynflaed Hale & Eadburh Reeve · t21 · BORN
+   Wynflaed: Can't say what really happened to Osric, but if I had to guess it was those wild hogs that took his life.
+   Eadburh: That sounds right to me too, they've been causing trouble for a while now.
+   Wynflaed: Does it make sense though that they'd be attacking in the dead of night? I was out working in the low fields yesterday and I didn't see or hear anything unusual, just the usual sounds at dusk.
+   Eadburh: Maybe the hogs are waiting till dark when most people are indoors, then they can sneak up on someone without anyone noticing.
+   ⇒ born      Eadburh Reeve: "Wild hogs wait till dark"
+   ⇒ born      Wynflaed Hale: "Wynflaed questions timing of wild hog attack"
+   ⇒ born      Eadburh Reeve: "Wild hogs cause trouble"
+   ⇒ vague     Wynflaed Hale: "Wynflaed accuses Osric's death was caused by wild hogs."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 4 11:38 · Eadburh Reeve & Wulfrun Brook · t21 · BORN
+   Eadburh: I've heard the hogs are getting bolder by the day, rooting up crops and leaving nothing for those of us who actually work hard.
+   Wulfrun: You think that's a reason to be suspicious about what really happened to Osric, don't you? If he was killed by wild hogs, it seems like that's the sort of thing we should be worrying about.
+   Eadburh: It doesn't mean they couldn't have done something else too, though. Maybe they did cause some trouble, but is that really what killed him?
+   Wulfrun: You're not saying you think the hogs were responsible, of course... but I do find it hard to see how else he could have died.
+   ⇒ born      Eadburh Reeve: "Hogs are getting bolder"
+   ⇒ born      Wulfrun Brook: "Osric died under suspicious circumstances"
+   ⇒ restated  Wulfrun Brook: "Osric was killed in village"  ≈ n32 (shares 67% of its words)
+   ⇒ restated  Eadburh Reeve: "Wild hogs cause trouble"  ≈ n119 (shares 100% of its words)
+
+── day 4 12:18 · Wynflaed Hale & Tostig Brook · t21 · BORN
+   Wynflaed: I think we should be looking at the land ourselves, not just speculating about wild hogs.
+   Tostig: I don't know what's out there in the fields at night, but I do know that Cuthbert Ashby hasn't been too keen on helping us look for answers.
+   Wynflaed: It doesn't sound like he'd be willing to share much, does it?
+   Tostig: I'm not saying that's his fault entirely. He seems worried about something, and I think maybe it's connected to why Osric Marsh was killed. His lands near the chapel haven't been bothered by the hogs either...
+   ⇒ born      Tostig Brook: "Cuthbert Ashby refuses aid"
+   ⇒ born      Wynflaed Hale: "Cuthbert Ashby worries about his lands"
+   ⇒ born      Tostig Brook: "Osric Marsh died over Cuthbert Ashby lands"
+   ⇒ born      Wynflaed Hale: "Wynflaed thinks wild hogs threaten land"
+
+── day 4 16:08 · Tostig Brook & Cuthbert Ashby · t17 · BORN
+   Tostig: I've been thinking, it seems like wild hogs are getting bolder, and I'm starting to wonder if they're the ones that killed Godgifu Thatch in the first place.
+   Cuthbert: I don't think so. Those wild hogs can't be smart enough to take someone out with an axe.
+   Tostig: You seem certain about that, but what if they're not alone? What if there's something else at work here?
+   Cuthbert: You're just trying to shift the blame because you think I might have missed a clue. If it wasn't wild hogs, then who was it?
+   ⇒ born      Cuthbert Ashby: "Wild hogs cannot be smart enough to take someone out with an axe."
+   ⇒ duplicate Tostig Brook: "Wild hogs are getting bolder."  ≈ n120 (shares 75% of its words)
+   ⇒ restated  Cuthbert Ashby: "Godgifu Thatch was killed by someone else"  ≈ n28 (shares 60% of its words)
+   ⇒ vague     Tostig Brook: "There may be something else at work here."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 4 17:15 · Wulfrun Brook & Cuthbert Ashby · t17 · BORN
+   Wulfrun: I've seen the state of Godgifu's land, and I don't think it's just wild hogs that can ruin a farm like that.
+   Cuthbert: It sounds to me like someone else might be behind this, though. I've seen Godgifu Thatch's body myself, and I don't think she was just torn up by the hogs alone.
+   Wulfrun: You look almost certain, like you know something about it, but what?
+   Cuthbert: I've got a gut feeling that's been nagging at me since the day she was found dead. There's something Lord Wulfhere doesn't want us to know, and I aim to find out what it is.
+   ⇒ born      Cuthbert Ashby: "Godgifu's death, Lord Wulfhere's secret"
+   ⇒ vague     Wulfrun Brook: "To have a gut feeling that suggests Lord Wulfhere is hiding something."  [not a claim: a fragment, not a whole statement]
+   ⇒ vague     Cuthbert Ashby: "He saw Godgifu Thatch's body and believes she was not killed just by the hogs alone."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Wulfrun Brook: "Wulfrun accuses Godgifu's land being ruined by someone other than wild hogs."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 4 20:05 · Wynflaed Hale & Wulfstan Hale · t21 · BORN
+   Wynflaed: It's hard not to wonder if Godwin Thatch might have had something to do with it, what with his lands failing and all.
+   Wulfstan: You think Godwin is behind Osric's death, but I've seen him out in the fields since my own land failed, working hard to keep everything afloat.
+   Wynflaed: Maybe that's what they want you to think, but if Godwin is so hard at work, why did his farm just get hit like this too?
+   Wulfstan: That's a suspicious coincidence, and I've been thinking maybe we're being told one thing while the others are doing things by themselves.
+   ⇒ born      Wulfstan Hale: "Different people are being told different things about what is happening."
+   ⇒ born      Wulfstan Hale: "Godwin failed land Wulfstan saw him"
+   ⇒ born      Wynflaed Hale: "Godwin's farm attacked like Osric's"
+   ⇒ restated  Wynflaed Hale: "Godwin Thatch killed Osric"  ≈ n27 (shares 75% of its words)
+
+── day 4 23:38 · Eadmund Reeve & Eadburh Reeve · t21 · BORN
+   Eadmund: I'm not sure why Osric's accusations have to come out now, after the harvest and just before Martinmas when we're already struggling to make ends meet.
+   Eadburh: You think it's about timing, don't you? But if there's truth in what he said, that wild hogs are eating crops and animals all around here, I'd rather know now than wait until our own stores run dry.
+   Eadmund: If there's something wrong with the well water supply near Osric's place it could just as easily affect us too.
+   Eadburh: If there's trouble with the well water supply, perhaps we should check Aldred Cotter's field before we think about yours. I recall him having a good strip of land this year.
+   ⇒ born      Eadmund Reeve: "Osric's well water supply fails"
+   ⇒ born      Eadburh Reeve: "Eadburh, Aldred Cotter's field trouble"
+   ⇒ born      Eadmund Reeve: "Osric accuses poorly"
+   ⇒ born      Eadburh Reeve: "Wild hogs are eating crops and animals around the village."
+
+═ day 5 · 2 plotlines: drive wild hogs away (6); find out the truth about Godgifu Thatch (6)
+═   people 27 (1 born, 3 died, 0 driven out, 0 raids, 0 sicknesses) · 2 wild hogs · load 139 calls
+═   goals 10 · ended 1 (1 met) · ledger 20 · secrets 5 · communal 2 · live beliefs 134
+═   setting: Osric Marsh was killed by the wild hogs
+
+════ CATALOGUE ════  holders per model: dominant+latent  (gbp / ra / mog / evidence)
+n1           [What is happening to Osric's well water supply?] Osric is puzzled by well
+             from: day 0 02:21, Osric Marsh talking with Aelfwynn Marsh
+             inventor: strongly doubts the Church
+             held: 23+0 / 3+0 / 23+0 / 0+2
+n2           [Is the village's water supply safe to drink?] Bucket or earth is wrong
+             from: day 0 02:21, Aelfwynn Marsh talking with Osric Marsh
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 6+0 / 1+0 / 6+0 / 4+0
+n3           [Is Osric's accusation of wrongdoing justified?] Osric points fingers at others
+             from: day 0 02:21, Aelfwynn Marsh talking with Osric Marsh · grew from n1
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 20+0 / 2+0 / 20+0 / 1+1
+n4           [What is to be done about the wild hogs?] Wild hogs rooted up Aldred Cotter's strip of the fields
+             from: day 0 04:47, Aldred Cotter talking with Aldred Cotter · reinvented ×1
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 30+0 / 16+0 / 30+0 / 13+13
+n5           [What is to be done about the wild hogs?] Godwin Thatch owns land
+             from: day 0 11:08, Tostig Brook talking with Cuthbert Ashby · grew from n4 · reinvented ×2
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+6
+n6           [Is Godwin Thatch a trustworthy farmer?] Godwin Thatch lies often
+             from: day 0 11:08, Cuthbert Ashby talking with Tostig Brook · grew from n5
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 26+0 / 4+0 / 26+0 / 2+12
+n7           [What is to be done about the wild hogs?] Godwin Thatch devours his crops
+             from: day 0 11:08, Cuthbert Ashby talking with Tostig Brook · grew from n5
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 2+14
+n8           [Does iron in water affect its taste quality?] Iron in water tastes bitter
+             from: day 0 14:15, Sigeric Fenn talking with Osric Marsh · reinvented ×1
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 7+0 / 3+0 / 9+0 / 6+1
+n9           [What is happening to Osric's well water supply?] Sigeric has a leaky well
+             from: day 0 14:15, Sigeric Fenn talking with Osric Marsh · grew from n1
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 4+2
+n10          [Is the well's water supply safe to drink?] The bucket or earth around the well may need cleaning out.
+             from: day 0 14:15, Osric Marsh talking with Sigeric Fenn · grew from n2
+             inventor: strongly doubts the Church
+             held: 3+0 / 2+0 / 4+0 / 1+0
+n11          [What is happening to Osric's well water supply?] Osric has seen no issue with well
+             from: day 0 14:15, Osric Marsh talking with Sigeric Fenn · grew from n1
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n12          [What is to be done about the wild hogs?] Wild hogs rooted up Hild Cotter's strip of the fields
+             from: day 1 00:10, Hild Cotter talking with Hild Cotter
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 24+0 / 2+0 / 23+1 / 9+6
+n13          [Is Godwin's leadership causing problems for villagers?] Godwin has enough on his hands
+             from: day 1 04:45, Godwin Thatch talking with Godgifu Thatch · grew from n5
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 12+0 / 7+0 / 12+0 / 3+1
+n14          [Is Godwin Thatch a trustworthy farmer?] Godwin spreads suspicion
+             from: day 1 04:45, Godgifu Thatch talking with Godwin Thatch · grew from n5
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n15          [What is to be done about the wild hogs?] Aldred's fields were uprooted.
+             from: day 1 04:45, Godgifu Thatch talking with Godwin Thatch · grew from n4
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+4
+n16          [Did a grain store be stolen recently?] Godgifu: Someone intentionally tried to cause trouble.
+             from: day 1 06:08, Godgifu Thatch talking with Hild Cotter
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 22+0 / 3+0 / 23+0 / 1+2
+n17          [Is Aldred's plow loan being handled fairly?] A plow lender to Aldred is untrustworthy
+             from: day 1 06:08, Hild Cotter talking with Godgifu Thatch · grew from n4
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 2+0 / 1+0 / 2+0 / 1+0
+n18          [Is Aldred's plow loan being handled fairly?] Aldred borrowed plow from Osric
+             from: day 1 06:08, Hild Cotter talking with Godgifu Thatch · grew from n17
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n19          [What is to be done about the wild hogs?] Godgifu: The wild hogs took Aldred's field
+             from: day 1 06:08, Godgifu Thatch talking with Hild Cotter · grew from n4 · reinvented ×1
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n20          [Is Godwin Thatch a trustworthy farmer?] Godwin makes excuses
+             from: day 1 08:22, Godgifu Thatch talking with Godwin Thatch · grew from n5
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n21          [Is Godwin's attention divided between traders and duties?] Godwin is distracted by traders
+             from: day 1 08:22, Godwin Thatch talking with Godgifu Thatch · grew from n5
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 6+0 / 0+0 / 4+0 / 1+1
+n22          [Did Aldred's cow die in the night naturally?] Werburh heard Aldred's wife talking about her cow dying in the night.
+             from: day 1 08:32, Werburh Fenn talking with Godwin Thatch
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 8+0 / 7+0 / 8+0 / 1+0
+n23          [What is to be done about the wild hogs?] Hogs are causing trouble around Aldred's fields
+             from: day 1 08:32, Werburh Fenn talking with Godwin Thatch · grew from n4 · reinvented ×1
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n24          [What happened to Aldred's fields recently?] Aldred has done wrong with fields
+             from: day 1 08:32, Godwin Thatch talking with Werburh Fenn · grew from n4
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 24+0 / 7+0 / 24+0 / 6+1
+n25          [What happened to Osric's cleaning duties recently?] Osric forgets well cleaning
+             from: day 1 09:53, Sigeric Fenn talking with Osric Marsh · grew from n1
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 4+0 / 1+0 / 4+0 / 2+1
+n26          [Is Godwin's leadership causing problems for villagers?] Osric has taken care of it
+             from: day 1 09:53, Osric Marsh talking with Sigeric Fenn · grew from n1
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 3+1
+n27          [Why was Godwin killed?] Godwin Thatch was killed by the wild hogs
+             from: day 1 11:43, Wynflaed Hale talking with Godwin Thatch
+             inventor: welcomes strangers, content with their lot, steady
+             held: 30+0 / 28+0 / 30+0 / 22+4
+n28          [Why was Godgifu killed?] Godgifu Thatch was killed by the wild hogs
+             from: day 1 11:47, Wynflaed Hale talking with Godgifu Thatch
+             inventor: welcomes strangers, content with their lot, steady
+             held: 30+0 / 20+0 / 29+0 / 27+2
+n29          [Are bandits a threat to travelers?] Bandits on the road
+             from: day 1 18:23, Wilfrith Wanderer talking with Hild Cotter
+             inventor: believes what they hear, steady
+             held: 9+0 / 2+0 / 10+0 / 7+0
+n30          [What is causing the village's economic decline?] Lord's interest determines village problems
+             from: day 1 18:23, Hild Cotter talking with Wilfrith Wanderer
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 10+0 / 2+0 / 13+0 / 6+0
+n31          [Is progress in the village being hindered by lack of planning?] Getting things done is important
+             from: day 1 18:23, Wilfrith Wanderer talking with Hild Cotter · grew from n24
+             inventor: believes what they hear, steady
+             held: 9+0 / 0+0 / 12+0 / 3+2
+n32          [Why was Osric killed?] Osric Marsh was killed by the wild hogs
+             from: day 1 18:25, Aldred Cotter talking with Osric Marsh
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 30+0 / 28+0 / 30+0 / 29+1
+n33          [Did Aldred's cow die in the night naturally?] Werburh's cow died
+             from: day 1 18:44, Sigeric Fenn talking with Wilfrith Wanderer · grew from n22
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n34          [Why was Godwin killed?] Coincidence in death of animal
+             from: day 1 18:44, Sigeric Fenn talking with Wilfrith Wanderer · grew from n27
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+4
+n35          [What happened to Aldred's fields recently?] Hogs rooting fields is unnatural event
+             from: day 1 18:44, Wilfrith Wanderer talking with Sigeric Fenn · grew from n4 · reinvented ×1
+             inventor: believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+3
+n36          [What is causing crop failure in village?] Hogs cause crop failure
+             from: day 1 18:44, Wilfrith Wanderer talking with Sigeric Fenn · grew from n4
+             inventor: believes what they hear, steady
+             held: 14+0 / 7+0 / 14+0 / 3+2
+n37          [What is Aldred after?] Aldred Cotter tried to get Eadmund Reeve to drive wild hogs away
+             from: day 1 18:54, Aldred Cotter talking with Eadmund Reeve · grew from n4
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 21+0 / 9+0 / 22+0 / 7+1
+n38          [What happened to Aldred's fields recently?] Aldred has seen the low fields looking worse than ever.
+             from: day 1 18:54, Aldred Cotter talking with Eadmund Reeve · grew from n4
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 2+3
+n39          [Is Aldred's conclusion based on sufficient evidence?] Aldred jumps conclusions
+             from: day 1 18:54, Eadmund Reeve talking with Aldred Cotter · grew from n4
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 6+0 / 0+0 / 9+0 / 7+0
+n40          [Why is Wynflaed asking about what he knows about Godgifu Thatch?] Wynflaed Hale has been asking Aldred Cotter about what he knows about Godgifu Thatch
+             from: day 1 19:02, Wynflaed Hale talking with Aldred Cotter · grew from n28
+             inventor: welcomes strangers, content with their lot, steady
+             held: 14+0 / 7+0 / 14+0 / 3+2
+n41          [What is to be done about the wild hogs?] Wild hogs are rooting crops
+             from: day 1 19:02, Aldred Cotter talking with Wynflaed Hale · grew from n4 · reinvented ×2
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 2+3
+n42          [Does Leofrun Ashby accurately count taxes and tithe?] Leofrun Ashby counts taxes, pays tithe
+             from: day 1 19:52, Hild Cotter talking with Wulfstan Hale
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 4+0 / 2+0 / 4+0 / 0+0
+n43          [Is the village's water supply safe to drink?] Ash tree near chapel well neglected
+             from: day 1 19:52, Wulfstan Hale talking with Hild Cotter
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 3+0 / 2+0 / 3+0 / 2+0
+n44          [What is to be done about the wild hogs?] Aldred's land near hogs' burrow
+             from: day 1 19:52, Wulfstan Hale talking with Hild Cotter · grew from n4
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n45          [Is Osric's accusation of wrongdoing justified?] Wilfrith considered the point.
+             from: day 1 19:54, Wilfrith Wanderer talking with Tostig Brook · grew from n3
+             inventor: believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 10+2
+n46          [Why was Godwin killed?] Godgifu's death might not have been by a wild hog.
+             from: day 1 19:54, Tostig Brook talking with Wilfrith Wanderer · grew from n4
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n47          [Did a grain store be stolen recently?] Aldred is reckless
+             from: day 1 19:54, Wilfrith Wanderer talking with Tostig Brook · grew from n4
+             inventor: believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 9+3
+n48          [Does iron in water affect its taste quality?] Well water tastes funny now
+             from: day 1 20:29, Sigeric Fenn talking with Wilfrith Wanderer · grew from n8
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n49          [What is causing crop failure in village?] Sigeric's crops are withering and dying
+             from: day 1 20:29, Sigeric Fenn talking with Wilfrith Wanderer · grew from n7
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n50          [What is happening to Aldred Cotter's crops?] Aldred Cotter plants recklessly
+             from: day 1 20:29, Wilfrith Wanderer talking with Sigeric Fenn · grew from n37
+             inventor: believes what they hear, steady
+             held: 2+0 / 0+0 / 2+0 / 0+0
+n51          [What happened to Aldred's fields recently?] Wilfrith has seen damage on fields.
+             from: day 1 20:29, Wilfrith Wanderer talking with Sigeric Fenn · grew from n38
+             inventor: believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 3+3
+n52          [Are bandits a threat to travelers?] Wulfrith knows eastern road
+             from: day 1 21:41, Leofrun Ashby talking with Cuthbert Ashby · grew from n29
+             inventor: loyal to those above them, strongly content with their lot, strongly hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n53          [What is to be done about the wild hogs?] Eastern road useful for hogs
+             from: day 1 21:41, Cuthbert Ashby talking with Leofrun Ashby · grew from n52
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n54          [Why was Godwin killed?] Cuthbert has more pressing concerns than wild hogs.
+             from: day 1 21:41, Leofrun Ashby talking with Cuthbert Ashby · grew from n4
+             inventor: loyal to those above them, strongly content with their lot, strongly hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n55          [What is to be done about the wild hogs?] Wild hogs rooted up Hereward Hale's strip of the fields
+             from: day 1 23:44, Hereward Hale talking with Hereward Hale
+             inventor: devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 7+0 / 1+0 / 7+0 / 4+0
+n56          [What is to be done about the wild hogs?] Wild hogs rooted up Hild Cotter's strip of the fields
+             from: day 2 00:48, Hild Cotter talking with Hild Cotter
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 2+0 / 1+0 / 2+0 / 2+0
+n57          [What happened to Aldred's fields recently?] Hogs hunt fields, Osric is dead
+             from: day 2 02:32, Wulfstan Hale talking with Wynflaed Hale · grew from n4
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 3+7
+n58          [Why was Godwin killed?] Wynflaed: I don't know why we're so quick to accept it was the hogs.
+             from: day 2 02:32, Wynflaed Hale talking with Wulfstan Hale · grew from n27
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+4
+n59          [What happened to Godgifu Thatch's body?] Godgifu Thatch found with axe
+             from: day 2 02:32, Wynflaed Hale talking with Wulfstan Hale · grew from n28
+             inventor: welcomes strangers, content with their lot, steady
+             held: 4+0 / 2+0 / 4+0 / 4+0
+n60          [What is to be done about the wild hogs?] Wild hogs rooted up Edric Cotter's strip of the fields
+             from: day 2 03:39, Edric Cotter talking with Edric Cotter
+             inventor: doubts the Church, distrusts outsiders, strongly believes what they hear
+             held: 9+0 / 1+0 / 9+0 / 7+1
+n61          [What happened to Giles' grain recently?] Hogs set fire to his grain.
+             from: day 2 06:07, Wulfstan Hale talking with Eadmund Reeve · grew from n4
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n62          [Why was Godwin killed?] Wulfstan's farm was targeted by hogs
+             from: day 2 06:07, Eadmund Reeve talking with Wulfstan Hale · grew from n4
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n63          [Why was Godwin killed?] Wulfstan has seen wild hogs.
+             from: day 2 06:07, Wulfstan Hale talking with Eadmund Reeve · grew from n4 · reinvented ×1
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+11
+n64          [Are villagers safe at night with spears?] Most villagers are afraid to venture out at night with a spear.
+             from: day 2 06:27, Leofrun Ashby talking with Aelfwynn Marsh
+             inventor: loyal to those above them, strongly content with their lot, strongly hard to convince
+             held: 6+0 / 2+0 / 6+0 / 2+0
+n65          [Is progress in the village being hindered by lack of planning?] Assigning someone else's task to others is undesirable.
+             from: day 2 06:27, Leofrun Ashby talking with Aelfwynn Marsh · grew from n31
+             inventor: loyal to those above them, strongly content with their lot, strongly hard to convince
+             held: 0+0 / 0+0 / 0+0 / 7+1
+n66          [Did a grain store be stolen recently?] Hogs are a threat to human safety
+             from: day 2 06:27, Aelfwynn Marsh talking with Leofrun Ashby · grew from n4
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n67          [What is causing the village's economic decline?] Food is scarce in village
+             from: day 2 09:01, Eadmund Reeve talking with Wulfstan Hale · grew from n30
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 3+2
+n68          [Did a grain store be stolen recently?] Hogs have not behaved normally
+             from: day 2 09:01, Wulfstan Hale talking with Eadmund Reeve · grew from n4
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 4+1
+n69          [Is the village's water supply safe to drink?] Hogs have a purpose at chapel
+             from: day 2 09:01, Wulfstan Hale talking with Eadmund Reeve · grew from n4
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n70          [Is Godwin Thatch a trustworthy farmer?] Cuthbert does not put stock in excuses.
+             from: day 2 09:29, Cuthbert Ashby talking with Tostig Brook · grew from n6
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n71          [What is to be done about the wild hogs?] Wild hogs leave little behind
+             from: day 2 09:29, Tostig Brook talking with Cuthbert Ashby · grew from n4
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n72          [What is Aldred after?] Wild hogs are appearing now because they're hungry and desperate.
+             from: day 2 09:56, Eadburh Reeve talking with Wynflaed Hale · grew from n4
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 6+2
+n73          [Why did Aldred confront Eadmund?] Aldred Cotter confronted Eadmund Reeve about Osric Marsh and the hogs
+             from: day 2 12:32, Aldred Cotter talking with Eadmund Reeve · grew from n32
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 19+0 / 8+0 / 19+0 / 13+1
+n74          [Why was Godwin killed?] Osric was murdered
+             from: day 2 12:32, Eadmund Reeve talking with Aldred Cotter · grew from n1
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n75          [Is Godwin's leadership causing problems for villagers?] Aldred will scare himself sick
+             from: day 2 12:32, Eadmund Reeve talking with Aldred Cotter · grew from n4
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n76          [Why was Godwin killed?] Wild hogs kill again
+             from: day 2 12:32, Aldred Cotter talking with Eadmund Reeve · grew from n4
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n77          [What is to be done about the wild hogs?] Traders coming from east make hogs richer
+             from: day 2 18:08, Werburh Fenn talking with Wynflaed Hale · grew from n4
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n78          [What is causing crop failure in village?] Harvest fails; lord's crops fail too
+             from: day 2 18:55, Hild Cotter talking with Eadburh Reeve · grew from n36
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n79          [What happened to Godgifu and Osric Marsh?] Godgifu died suddenly like Osric Marsh and Godwin
+             from: day 2 19:54, Wulfrun Brook talking with Wilfrith Wanderer · grew from n32
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 7+0 / 6+0 / 7+0 / 1+1
+n80          [Why is Wynflaed asking about what he knows about Godgifu Thatch?] Werburh Fenn has an eye for detail.
+             from: day 2 23:22, Eadmund Reeve talking with Eadburh Reeve · grew from n22
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n81          [Why did Aldred confront Eadmund?] Catching hogs solves their problems
+             from: day 2 23:22, Eadmund Reeve talking with Eadburh Reeve · grew from n4
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n82          [What is to be done about the wild hogs?] Wild hogs rooted up Wulfstan Hale's strip of the fields
+             from: day 3 02:06, Wulfstan Hale talking with Wulfstan Hale
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 1+0 / 1+0 / 1+0 / 1+0
+n83          [What is to be done about the wild hogs?] Wild hogs rooted up Edric Cotter's strip of the fields
+             from: day 3 02:18, Edric Cotter talking with Edric Cotter
+             inventor: doubts the Church, distrusts outsiders, strongly believes what they hear
+             held: 6+0 / 2+0 / 6+0 / 6+0
+n84          [What is causing crop failure in village?] Osric's farm will fail
+             from: day 3 02:52, Tostig Brook talking with Wulfrun Brook · grew from n62
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n85          [What happened to Godgifu's village after attack?] Godgifu was a lucky target
+             from: day 3 02:52, Tostig Brook talking with Wulfrun Brook · grew from n16
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n86          [What is to be done about the wild hogs?] Wild hogs rooted up Hereward Hale's strip of the fields
+             from: day 3 04:06, Hereward Hale talking with Hereward Hale
+             inventor: devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 1+0 / 1+0 / 1+0 / 1+0
+n87          [Are villagers safe at night with spears?] Something strange is going on in the village.
+             from: day 3 06:02, Wynflaed Hale talking with Wulfstan Hale · grew from n30
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n88          [What is the meaning of God's warnings to villagers?] God warns them about their souls
+             from: day 3 06:02, Wulfstan Hale talking with Wynflaed Hale
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 4+0 / 2+0 / 4+0 / 4+0
+n89          [What happened to Godgifu and Osric Marsh?] Godgifu was no one.
+             from: day 3 08:00, Werburh Fenn talking with Cuthbert Ashby · grew from n16
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n90          [What is happening to the village's food supply?] Hogs are looking for a way in
+             from: day 3 10:55, Eadmund Reeve talking with Wulfstan Hale · grew from n4
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 4+0 / 2+0 / 4+0 / 2+0
+n91          [What happened to Tostig's salt cart shipment?] Tostig: The salt cart fails
+             from: day 3 11:53, Tostig Brook talking with Werburh Fenn · grew from n78
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 2+0 / 2+0 / 2+0 / 1+1
+n92          [What happened to Tostig's salt cart shipment?] Lord Wulfhere knows about missing salt cart
+             from: day 3 11:53, Werburh Fenn talking with Tostig Brook · grew from n91
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n93          [What is hidden in the thatched roof?] Thatch hides something
+             from: day 3 11:53, Tostig Brook talking with Werburh Fenn · grew from n5
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 7+0 / 4+0 / 7+0 / 2+0
+n94          [Why was Godwin killed?] The hogs have been a plague on them already.
+             from: day 3 12:23, Aelfwynn Marsh talking with Wilfrith Wanderer · grew from n4
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+4
+n95          [What happened to Aldred's fields recently?] Godgifu's field will be ravaged
+             from: day 3 12:55, Wulfstan Hale talking with Eadburh Reeve · grew from n19
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n96          [Is Godwin's leadership causing problems for villagers?] Eadburh troubles Wynflaed
+             from: day 3 13:59, Wynflaed Hale talking with Eadburh Reeve · grew from n40
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n97          [What is happening to Godwin's lands now?] Godwin's lands are in disarray
+             from: day 3 14:46, Cuthbert Ashby talking with Tostig Brook
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 8+0 / 6+0 / 8+0 / 1+1
+n98          [What happened to Godgifu and Osric Marsh?] Tostig accused Cuthbert of not finding Godgifu's killer
+             from: day 3 14:46, Tostig Brook talking with Cuthbert Ashby · grew from n79
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n99          [What is happening to Godwin's lands now?] Aldred Cotter's land was ruined
+             from: day 3 16:42, Eadburh Reeve talking with Wynflaed Hale · grew from n4
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n100         [Why did Sigeric confront Eadmund?] Sigeric Fenn confronted Eadmund Reeve about Osric Marsh and the hogs
+             from: day 3 18:01, Sigeric Fenn talking with Eadmund Reeve · grew from n73
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n101         [Did Aldred's cow die in the night naturally?] Sigeric's wife water supply gone
+             from: day 3 18:01, Eadmund Reeve talking with Sigeric Fenn · grew from n33
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n102         [What is hidden in the thatched roof?] Eadmund hides his wife's water
+             from: day 3 18:01, Sigeric Fenn talking with Eadmund Reeve · grew from n8
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n103         [What happened to grain store in Sigeric's village?] Sigeric troubles grain store gone missing
+             from: day 3 18:01, Eadmund Reeve talking with Sigeric Fenn
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 3+0 / 3+0 / 3+0 / 3+0
+n104         [What happened to Aldred's fields recently?] Eadmund has been hiding something about Aldred Cotter's fields and Osric Marsh.
+             from: day 3 18:01, Sigeric Fenn talking with Eadmund Reeve · grew from n73
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n105         [Is Godwin Thatch a trustworthy farmer?] Cuthbert lies about his thoughts
+             from: day 3 18:53, Cuthbert Ashby talking with Leofrun Ashby · grew from n6
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n106         [What is happening to the hog population?] Hog killings happen twice this season
+             from: day 3 21:02, Werburh Fenn talking with Hild Cotter
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 3+0 / 2+0 / 3+0 / 3+0
+n107         [Does Leofrun Ashby accurately count taxes and tithe?] Eadmund avoids accounting
+             from: day 3 22:36, Eadburh Reeve talking with Eadmund Reeve · grew from n37
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n108         [Why is Wynflaed asking about what he knows about Godgifu Thatch?] Eadburh is being cautious about discussing the matter.
+             from: day 3 22:36, Eadburh Reeve talking with Eadmund Reeve · grew from n40
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n109         [What is happening to the village's food supply?] Hogs will make things worse
+             from: day 4 00:08, Eadmund Reeve talking with Eadburh Reeve · grew from n77
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 6+0 / 2+0 / 6+0 / 1+1
+n110         [What is to be done about the wild hogs?] Wild hogs are doing her job
+             from: day 4 00:08, Eadburh Reeve talking with Eadmund Reeve · grew from n4
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n111         [What is to be done about the wild hogs?] Wild hogs rooted up Hereward Hale's strip of the fields
+             from: day 4 01:43, Hereward Hale talking with Hereward Hale
+             inventor: devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n112         [What is to be done about the wild hogs?] Wild hogs rooted up Edric Cotter's strip of the fields
+             from: day 4 01:49, Edric Cotter talking with Edric Cotter
+             inventor: doubts the Church, distrusts outsiders, strongly believes what they hear
+             held: 1+0 / 1+0 / 1+0 / 1+0
+n113         [What is to be done about the wild hogs?] Wild hogs rooted up Hild Cotter's strip of the fields
+             from: day 4 03:49, Hild Cotter talking with Hild Cotter
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 2+0 / 1+0 / 2+0 / 2+0
+n114         [Why did Aldred confront Eadmund?] Wilfrith shifts blame for hogs
+             from: day 4 06:42, Eadburh Reeve talking with Wynflaed Hale · grew from n4
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n115         [What is hidden in the thatched roof?] Fields can be secured
+             from: day 4 06:42, Wynflaed Hale talking with Eadburh Reeve · grew from n4
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n116         [Did Aldred's cow die in the night naturally?] Losing a single head of cattle this winter.
+             from: day 4 06:42, Eadburh Reeve talking with Wynflaed Hale · grew from n33
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n117         [What is to be done about the wild hogs?] Wild hogs wait till dark
+             from: day 4 11:26, Eadburh Reeve talking with Wynflaed Hale · grew from n4
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n118         [Why was Godwin killed?] Wynflaed questions timing of wild hog attack
+             from: day 4 11:26, Wynflaed Hale talking with Eadburh Reeve · grew from n46
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n119         [Why did Aldred confront Eadmund?] Wild hogs cause trouble
+             from: day 4 11:26, Eadburh Reeve talking with Wynflaed Hale · grew from n4
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+4
+n120         [What is happening to the village's food supply?] Hogs are getting bolder
+             from: day 4 11:38, Eadburh Reeve talking with Wulfrun Brook · grew from n4 · reinvented ×1
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 4+0
+n121         [What happened to Godgifu and Osric Marsh?] Osric died under suspicious circumstances
+             from: day 4 11:38, Wulfrun Brook talking with Eadburh Reeve · grew from n79
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n122         [What is happening to the village's food supply?] Cuthbert Ashby refuses aid
+             from: day 4 12:18, Tostig Brook talking with Wynflaed Hale · grew from n42
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n123         [What is happening to Godwin's lands now?] Cuthbert Ashby worries about his lands
+             from: day 4 12:18, Wynflaed Hale talking with Tostig Brook · grew from n122
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n124         [What is happening to Godwin's lands now?] Osric Marsh died over Cuthbert Ashby lands
+             from: day 4 12:18, Tostig Brook talking with Wynflaed Hale · grew from n79
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n125         [What is Aldred after?] Wynflaed thinks wild hogs threaten land
+             from: day 4 12:18, Wynflaed Hale talking with Tostig Brook · grew from n4
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n126         [Why was Godwin killed?] Wild hogs cannot be smart enough to take someone out with an axe.
+             from: day 4 16:08, Cuthbert Ashby talking with Tostig Brook · grew from n27
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n127         [What happened to Godgifu and Osric Marsh?] Godgifu's death, Lord Wulfhere's secret
+             from: day 4 17:15, Cuthbert Ashby talking with Wulfrun Brook · grew from n46
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n128         [Why is Wynflaed asking about what he knows about Godgifu Thatch?] Different people are being told different things about what is happening.
+             from: day 4 20:05, Wulfstan Hale talking with Wynflaed Hale · grew from n40
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n129         [What is happening to Godwin's lands now?] Godwin failed land Wulfstan saw him
+             from: day 4 20:05, Wulfstan Hale talking with Wynflaed Hale · grew from n5
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n130         [What happened to Osric's farm recently?] Godwin's farm attacked like Osric's
+             from: day 4 20:05, Wynflaed Hale talking with Wulfstan Hale · grew from n84
+             inventor: welcomes strangers, content with their lot, steady
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n131         [Is the well's water supply safe to drink?] Osric's well water supply fails
+             from: day 4 23:38, Eadmund Reeve talking with Eadburh Reeve · grew from n48
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n132         [What happened to Aldred's fields recently?] Eadburh, Aldred Cotter's field trouble
+             from: day 4 23:38, Eadburh Reeve talking with Eadmund Reeve · grew from n4
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n133         [Is Godwin Thatch a trustworthy farmer?] Osric accuses poorly
+             from: day 4 23:38, Eadmund Reeve talking with Eadburh Reeve · grew from n1
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n134         [What is to be done about the wild hogs?] Wild hogs are eating crops and animals around the village.
+             from: day 4 23:38, Eadburh Reeve talking with Eadmund Reeve · grew from n41
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+0
+
+════ REJECTED ════
+Osric Marsh: "Thorne's cow died in the night." — not a claim: only repeats the setting, which everyone already knows
+Tostig Brook: "Tostig should be careful what he says about Godwin Thatch." — not a claim: about the speaker's feelings or part in the talk, not the world
+Godwin Thatch: "Someone or something had been through Godgifu's neighbor's fields." — not a claim: opens on a pronoun, so it names no one
+Godwin Thatch: "Godwin: The traders from the east passed through before harvest." — not a claim: only repeats the setting, which everyone already knows
+Godgifu Thatch: "Godgifu: None" — not a claim: too short to say anything
+Godwin Thatch: "It's not fair to blame someone else for problems when things go wrong." — not a claim: opens on a pronoun, so it names no one
+Hild Cotter: "Hild accuses that gossip is idle." — not a claim: about the speaker's feelings or part in the talk, not the world
+Aldred Cotter: "Someone might know what's going on out in the fields that night." — not a claim: opens on a pronoun, so it names no one
+Eadmund Reeve: "Eadmund does not know about the hogs being the only issue." — not a claim: about the speaker's feelings or part in the talk, not the world
+Aldred Cotter: "Some people would rather focus on covering up the truth about Godgifu Thatch's death than dealing with the real problem of the wild hogs." — not a claim: a general saying, not news about anyone in particular
+Wynflaed Hale: "Wynflaed accuses Godgifu Thatch's death was not caused by wild hogs." — not a claim: about the speaker's feelings or part in the talk, not the world
+Cuthbert Ashby: "Cuthbert is worried about the hogs coming for what's left of Aldred's fields." — not a claim: about the speaker's feelings or part in the talk, not the world
+Eadmund Reeve: "There is a larger problem with the hogs." — not a claim: opens on a pronoun, so it names no one
+Aelfwynn Marsh: "Fear should not prevent villagers from taking action against the hogs." — not a claim: a general saying, not news about anyone in particular
+Eadmund Reeve: "He would be eating his own salted meat if he had hogs in his fields." — not a claim: opens on a pronoun, so it names no one
+Tostig Brook: "Someone is hiding something." — not a claim: opens on a pronoun, so it names no one
+Eadburh Reeve: "Eadburh is asking what Wynflaed's interest is in the death of Osric." — not a claim: about the speaker's feelings or part in the talk, not the world
+Wynflaed Hale: "Someone has been failing to chase off wild hogs." — not a claim: opens on a pronoun, so it names no one
+Wynflaed Hale: "Wynflaed accuses that wild hogs are not just an animal." — not a claim: about the speaker's feelings or part in the talk, not the world
+Eadburh Reeve: "Hild wants to shift blame for the poor harvest." — not a claim: a wish or feeling, not a claim about the world
+Hild Cotter: "That the poor harvest is a result has been someone's fault." — not a claim: opens on a pronoun, so it names no one
+Eadburh Reeve: "If their crops were strong, they wouldn't be worrying about wild hogs." — not a claim: only a what-if
+Wilfrith Wanderer: "Wilfrith wonders what specific thing about Godwin's death caught Wulfrun's attention." — not a claim: about the speaker's feelings or part in the talk, not the world
+Wulfrun Brook: "Wulfrun accuses Godwin's death is not a coincidence." — not a claim: about the speaker's feelings or part in the talk, not the world
+Wynflaed Hale: "There is more going on than just hungry animals." — not a claim: opens on a pronoun, so it names no one
+Leofrun Ashby: "Leofrun wonders who would want the wild hogs to leave their mark." — not a claim: about the speaker's feelings or part in the talk, not the world
+Eadburh Reeve: "Someone with a good eye for tracking is needed." — not a claim: opens on a pronoun, so it names no one
+Eadburh Reeve: "Eadburh accuses that her household is struggling to find food." — not a claim: about the speaker's feelings or part in the talk, not the world
+Wulfrun Brook: "Someone - or something - was stirring up those hogs to attack us." — not a claim: opens on a pronoun, so it names no one
+Wulfrun Brook: "Someone was trying to cause more harm." — not a claim: opens on a pronoun, so it names no one
+Cuthbert Ashby: "Someone might have done it on purpose." — not a claim: opens on a pronoun, so it names no one
+Werburh Fenn: "Werburh accuses Godgifu's death is not our concern." — not a claim: about the speaker's feelings or part in the talk, not the world
+Tostig Brook: "It takes little imagination to think of alternative motives for killing Osric." — not a claim: opens on a pronoun, so it names no one
+Tostig Brook: "Most people are accepting of the explanation too quickly." — not a claim: a general saying, not news about anyone in particular
+Wynflaed Hale: "Wynflaed accuses Osric's death was not caused by wild hogs." — not a claim: about the speaker's feelings or part in the talk, not the world
+Eadmund Reeve: "He has checked his own fields multiple times since Osric Marsh died and found nothing suspicious." — not a claim: opens on a pronoun, so it names no one
+Wulfstan Hale: "Wulfstan accuses Godgifu's death on Osric Marsh's land was preventable if Eadmund had taken better care." — not a claim: about the speaker's feelings or part in the talk, not the world
+Aelfwynn Marsh: "Aelfwynn accuses that crops are failing." — not a claim: about the speaker's feelings or part in the talk, not the world
+Wilfrith Wanderer: "Someone's land was ravaged like Hereward Hale's fields." — not a claim: opens on a pronoun, so it names no one
+Eadburh Reeve: "Eadburh warns that not paying the tithe and autumn tax would result in Lord Wulfhere's discontent." — not a claim: about the speaker's feelings or part in the talk, not the world
+Eadburh Reeve: "Someone is trying to cover up the truth." — not a claim: opens on a pronoun, so it names no one
+Wynflaed Hale: "Someone has been doing something." — not a claim: opens on a pronoun, so it names no one
+Leofrun Ashby: "People don't want to talk about what's going on." — not a claim: a general saying, not news about anyone in particular
+Werburh Fenn: "Someone did not want Godwin to work those fields." — not a claim: opens on a pronoun, so it names no one
+Eadmund Reeve: "Eadmund accuses Osric's killer." — not a claim: about the speaker's feelings or part in the talk, not the world
+Eadmund Reeve: "Eadmund warns that they will starve if they don't tend to their own fields." — not a claim: about the speaker's feelings or part in the talk, not the world
+Eadburh Reeve: "Eadburh accuses that wild hogs are in their own fields." — not a claim: about the speaker's feelings or part in the talk, not the world
+Wynflaed Hale: "Wynflaed is worried about Osric's death." — not a claim: about the speaker's feelings or part in the talk, not the world
+Wynflaed Hale: "Wynflaed accuses Osric's death was caused by wild hogs." — not a claim: about the speaker's feelings or part in the talk, not the world
+Tostig Brook: "There may be something else at work here." — not a claim: opens on a pronoun, so it names no one
+Wulfrun Brook: "To have a gut feeling that suggests Lord Wulfhere is hiding something." — not a claim: a fragment, not a whole statement
+Cuthbert Ashby: "He saw Godgifu Thatch's body and believes she was not killed just by the hogs alone." — not a claim: opens on a pronoun, so it names no one
+Wulfrun Brook: "Wulfrun accuses Godgifu's land being ruined by someone other than wild hogs." — not a claim: about the speaker's feelings or part in the talk, not the world
+→ runs/w3.json  (2020s, 52 voiced, 134 born)

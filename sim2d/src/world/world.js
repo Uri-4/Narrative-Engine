@@ -26,6 +26,7 @@ export const WORLD = {
       rouse: 8,            // tiles: attacking (or angering) one brings the others this near
       calm: 90,            // minutes an angry one stays angry without being struck
       flee: 0.3,           // runs at this share of health
+      hitAndRun: 0.5,      // after landing a blow, the chance it breaks off and makes for the trees (a boar charges, gores, runs)
       forage: 'fields', forageHours: [20, 5],   // by night (home before the farmers come out at 6) it goes for the crops; by day it beds down at the trees
       wary: 3,             // tiles: keeps away from people unless angry (it takes a hunt, or bad luck, to corner one)
       spoil: 120,          // minutes in the fields before it's a ruined patch (news)
@@ -33,7 +34,7 @@ export const WORLD = {
       comeBack: { afterDays: 4, count: 3 } },   // gone from these parts, more come out of the woods after a while (w2: hunted out on day 1, never back)
   },
   start: { boar: 4 },
-  people: { hp: 10, damage: [1, 3], reach: 1.3, flee: 0.35, rally: 7 },   // rally: tiles from which kin and plot-mates come
+  people: { hp: 10, damage: [1, 3], reach: 1.3, flee: 0.5, rally: 7 },   // flee: run at half health (0.35: hogs killed 3 on day 1 of w3)   // rally: tiles from which kin and plot-mates come
   deeds: {
     hunt:      { text: 'hunt {kind} with whoever will come', target: 'kind', party: 4, hours: 5 },
     attack:    { text: 'attack {person}, with whoever is with you', target: 'person', party: 3, hours: 4 },
@@ -212,7 +213,8 @@ export function createWorld(sim, opts = {}) {
         const foe = c.foe;
         if (!foe || foe.gone || foe.dead || foe.inside || t > c.calmAt || dist(foe, c) > 14) { c.state = 'roam'; c.foe = null; continue; }
         stepTo(c, tileOf(foe), k.speed * 1.6);
-        if (strike(c, foe, k.reach, k.damage)) c.calmAt = t + k.calm;
+        const hp0 = foe.hp;
+        if (strike(c, foe, k.reach, k.damage)) { c.calmAt = t + k.calm; if (foe.hp < hp0 && k.hitAndRun && rng.chance(k.hitAndRun)) { c.state = 'flee'; c.foe = null; } }
         continue;
       }
       if (c.state === 'flee') { stepTo(c, c.home, k.speed * 1.8); if (tileOf(c) === c.home) c.state = 'roam'; continue; }

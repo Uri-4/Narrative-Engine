@@ -282,7 +282,8 @@ export async function threadAim(label, opts = {}) {
     if (aim === was) aim = aim.replace(/\b(them|him|her|she|he|they)\b/i, who);
     // ...unless it already names a villager ("find Piers' whereabouts" with who = Isolde became "... about Isolde Thatch", run v25)
     const namesSomeone = (opts.names || []).some(n => new RegExp(`\\b${n}\\b`).test(aim));
-    if (aim === was && !namesSomeone && aim.split(/\s+/).length <= 5 && !/\babout\b/i.test(aim)) aim = `${aim} about ${who}`;
+    // (and only to a bare aim: "drive out the wild hogs" got "about Osric Marsh", run w3)
+    if (aim === was && !namesSomeone && aim.split(/\s+/).length <= 3 && !/\babout\b/i.test(aim)) aim = `${aim} about ${who}`;
   }
   // aims that say nothing: no goal from them ("confrontation resolved", "resolve the dispute", "find out the truth": run w2)
   if (/^(resolve|settle|address|handle|deal with|sort out) the (\w+ )?(issue|dispute|matter|problem|situation|question)$|^find out the truth$|^\w+(tion|ment|ness)\b/i.test(aim.trim())) return null;
@@ -433,7 +434,8 @@ export async function planObjective(sim, id, opts = {}) {
     `would tell it, saying what came about and who brought it about or stood in the way, by name. Otherwise "".\n` +
     ((g.objectives || []).length ? `Already done or failed: ${g.objectives.map(o => `${o.text} (${o.status === 'got' ? 'got' : 'failed'})`).join('; ')}.\n` : '') +
     `next_objective: the one thing that must come true next to bring it closer, and a step further than what is already got (not the same thing in other words): a state of affairs, not an action (who knows ` +
-    `something, who believes it, who has taken a side, who has been made to answer, what has been found out), at most 12 words. ` +
+    `something, who believes it, who has taken a side, who has been made to answer, what has been found out, what has been done), at most 12 words. ` +
+    (Object.keys((sim.plots || []).find(p => p.id === g.plot)?.members || {}).length >= 3 ? `There are already enough with ${first(a)}: not another person won over.` : '') +
     (g.objective ? `If objective_now is "still open", repeat the objective.` : '') }],
     { format: OBJ, temperature: 0.3, seed: opts.seed, model: MIND.planModel || undefined });
   if (!r) return null;
@@ -586,7 +588,9 @@ export async function runPlans(sim, opts = {}) {
     if (o?.met) { out.push({ who: id, why, outcome: g.aim }); endGoal(sim, id, 'it came about', true, opts.cat, { news: o.news }); continue; }
     if (o && (o.status === 'got' || o.status === 'lost') && settle(sim, id, o.status, o.news, opts.cat, out, why)) continue;
     if (o?.next && (!g.objective || o.status !== 'open')) { g.objective = o.next; out.push({ who: id, why, newObjective: o.next }); }
-    const st = await planStep(sim, id, opts);
+    // an unusable answer is asked again once, then left for the next look (w3: three goals sat a day after one)
+    const st = (await planStep(sim, id, opts)) || (await planStep(sim, id, { ...opts, seed: (opts.seed || 0) + 7 }));
+    if (!st) later.push(id);
     (sim.planLog ||= []).push({ t: sim.t, who: id, why, aim: g.aim, objective: g.objective, judged: o, step: st, ms: Date.now() - t0 });
     // the planner saying "done", or the same step again getting nowhere, is a setback: given up only past their patience
     if (st?.move === 'done' || st?.move === 'setback') {
