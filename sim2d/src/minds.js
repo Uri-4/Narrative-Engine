@@ -112,6 +112,30 @@ export function mindText(sim, a) {
   return out.join(' ');
 }
 const starterOf = plot => Number(Object.keys(plot.members).find(k => plot.members[k].part === 'started it') ?? Object.keys(plot.members)[0]);
+// leaving a plotline (another goal took over, or a member gave up): off the list; the lead passes to the one most set on
+// it; with no one left it is over, and came to nothing (long-a, day 25: of 13 "open" plotlines 10 had no one still on them,
+// their member lists only grew, and none had ever ended)
+function leavePlot(sim, id, plotId, why) {
+  const plot = sim.plots?.find(p => p.id === plotId && p.status !== 'over');
+  if (!plot || !plot.members[id]) return;
+  const led = plot.members[id].part === 'started it';
+  plot.left ||= {};
+  for (const k of Object.keys(plot.members).map(Number))   // this one, and any who moved on before
+    if (k === id || mindOf(sim, k).goal?.plot !== plot.id) { plot.left[k] = { t: sim.t, why: k === id ? why : 'moved on' }; delete plot.members[k]; delete plot.doubts?.[k]; }
+  const rest = Object.keys(plot.members).map(Number);
+  if (!rest.length) {
+    plot.status = 'over'; plot.ended = { t: sim.t, how: 'came to nothing', met: false };
+    record(sim, { kind: 'came to nothing', level: 'goal', text: `The plan to ${plot.aim} came to nothing`, who: [id],
+      known: Object.fromEntries(Object.keys(plot.left).map(k => [k, 'with them'])), cause: { by: id, aim: plot.aim, plot: plot.id } });
+    return;
+  }
+  if (led) {
+    const next = rest.sort((x, y) => mindOf(sim, y).goal.strength - mindOf(sim, x).goal.strength)[0];
+    plot.members[next].part = 'started it';
+    remember(sim, next, `On ${when(sim.t)} ${sim.agents[id].name} left off, and you took the lead in the plan to ${plot.aim}.`);
+    needPlan(sim, next, 'took the lead');
+  }
+}
 // what to tell a speaker who is meeting the very person their step names
 export function stepNow(sim, a, other) {
   const st = MIND.on && sim.mind?.[a.id]?.goal?.step;
@@ -214,6 +238,7 @@ async function setGoal(sim, id, g) {
   // a refresh keeps what the goal has been through (step, repeats, said): rebuilt bare every 6 hours, its repeat count
   // never reached the limit and Isolde asked Wat the same thing 6 times (run v21-seek-g)
   const same = m.goal?.aim === g.aim;
+  if (!same && m.goal?.plot) leavePlot(sim, id, m.goal.plot, `took up: ${g.aim}`);
   m.goal = same ? { ...m.goal, ...g, t: m.goal.t, plot: m.goal.plot } : { ...g, t: sim.t, plot: null, step: null };
   if (!same) remember(sim, id, `On ${when(sim.t)} you resolved to ${g.aim}${g.why === 'said it' ? ', and said so' : ''}.`);
   if (g.group && !m.goal.plot) {
@@ -301,9 +326,10 @@ const GOAL = { type: 'object', properties: { who: { type: 'string' }, outcome: {
 export async function updateMinds(sim, opts = {}) {
   if (!MIND.on) return [];
   const k = MIND.every / 1440;
-  for (const m of Object.values(sim.mind || {})) {
+  for (const [id, m] of Object.entries(sim.mind || {})) {
     if (m.mood && (m.mood.strength *= MIND.moodFade ** k) < 0.15) m.mood = null;
-    if (m.goal && (m.goal.strength *= MIND.goalFade ** k) < MIND.goalFloor) m.goal = null;
+    // (ended, not dropped: dropped, its plotline never heard of it)
+    if (m.goal && (m.goal.strength *= MIND.goalFade ** k) < MIND.goalFloor) endGoal(sim, +id, 'it faded', false, opts.cat, { passOn: true });
   }
   const lens = lensOf(sim), snap = sim.history.at(-1)?.snap?.[lens.def.id] || {};
   sim.threadGoals ||= {};
@@ -516,7 +542,8 @@ function endGoal(sim, id, how, met = false, cat = null, opts = {}) {
   (sim.goalsDone ||= []).push({ t: sim.t, who: id, aim: g.aim, how, met, plot: g.plot, objectives: g.objectives });
   // a plotline met by any of its members is met for all (run w5: Hild, Godwin and Godgifu each recorded "Aldred drove
   // Hild out" as their own outcome, at 06:00, 12:00 and 18:00)
-  const plot = g.plot && sim.plots.find(p => p.id === g.plot && p.status !== 'over'), starts = plot && (plot.members[id]?.part === 'started it' || met);
+  const plot = g.plot && sim.plots.find(p => p.id === g.plot && p.status !== 'over'), starts = plot && (met || plot.members[id]?.part === 'started it' &&
+    !(opts.passOn && Object.keys(plot.members).some(k => +k !== id && mindOf(sim, +k).goal?.plot === plot.id)));   // a lead that fades passes on
   // in the ledger: a plotline's end is news (it spreads); a lone villager's end, or a member leaving, stays with them
   const X = sim.agents[id].name, text = met ? (opts.news || `${X} got what they wanted: to ${g.aim}`) : `${X} gave up trying to ${g.aim}`;
   const known = starts ? circle(sim, id) : { [id]: 'did it' };
@@ -529,6 +556,7 @@ function endGoal(sim, id, how, met = false, cat = null, opts = {}) {
       if (mindOf(sim, k).goal?.plot === plot.id) mindOf(sim, k).goal = null;
     }
   }
+  if (plot && !starts) leavePlot(sim, id, plot.id, how);
   m.goal = null; sim.agents[id].seek = null;
   // the thread that gave it isn't handed out again to them
   if (g.from) ((sim.goalOver ||= {})[g.from] ||= {})[id] = sim.t;

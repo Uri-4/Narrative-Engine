@@ -1,7 +1,7 @@
 // Mechanical checks of standing (leaders of strong plans) and of pushback / fracturing (no LLM): node tests/minds/standing.mjs
 import { Sim } from '../../src/sim.js';
 import { LORE_RICH } from '../../src/scenario.js';
-import { MIND, mindOf, standingOf, fractureCheck } from '../../src/minds.js';
+import { MIND, mindOf, standingOf, fractureCheck, giveGoal, updateMinds } from '../../src/minds.js';
 let fails = 0;
 const check = (name, ok, got) => { if (!ok) fails++; console.log(`${ok ? '  ok ' : '  ✗  '} ${name}${got !== undefined ? `: ${got}` : ''}`); };
 MIND.on = true;
@@ -52,5 +52,23 @@ check('temperamental ones sometimes do, but not always', hot.splits > 0.02 && ho
 check('setbacks make it likelier', hotHurt.splits > hot.splits);
 check('a leader with standing holds them better', hotStrong.splits < hotHurt.splits);
 check('pushback comes more often than a break', hot.doubts > hot.splits);
+console.log('leaving a plotline');
+{ const s = fresh(), [a, b, c] = s.agents.filter(x => x.role !== 'child');
+  MIND.news = false;   // (no claims born: no catalogue here)
+  s.plots = [{ id: 'p1', aim: 'see the mill rent lowered', status: 'gathering', t: s.t, members: { [a.id]: { part: 'started it' }, [b.id]: { part: 'joined' }, [c.id]: { part: 'joined' } } }];
+  for (const x of [a, b, c]) mindOf(s, x.id).goal = { aim: 'see the mill rent lowered', strength: 0.6, plot: 'p1', t: s.t, group: true };
+  await giveGoal(s, b.id, { aim: 'find who fouled the well', strength: 0.65 });
+  check('a goal only a little stronger does not take over', mindOf(s, b.id).goal.aim === 'see the mill rent lowered');
+  await giveGoal(s, b.id, { aim: 'find who fouled the well', strength: 0.9, group: false });
+  check('a much stronger one does, and they are off the plotline', mindOf(s, b.id).goal.aim === 'find who fouled the well' && !s.plots[0].members[b.id]);
+  mindOf(s, a.id).goal.strength = 0.01; mindOf(s, c.id).goal.strength = 0.5;
+  await updateMinds(s, {});
+  check('a leader whose goal fades hands the lead on', s.plots[0].status !== 'over' && s.plots[0].members[c.id]?.part === 'started it', JSON.stringify(s.plots[0].members));
+  mindOf(s, c.id).goal.strength = 0.01; await updateMinds(s, {});
+  check('the last one giving up ends it', s.plots[0].status === 'over' && s.ledger?.at(-1)?.kind === 'gave up', s.ledger?.at(-1)?.text);
+  s.plots.push({ id: 'p2', aim: 'drain the low field', status: 'gathering', t: s.t, members: { [a.id]: { part: 'started it' } } });
+  mindOf(s, a.id).goal = { aim: 'drain the low field', strength: 0.5, plot: 'p2', t: s.t, group: true };
+  await giveGoal(s, a.id, { aim: 'find who fouled the well', strength: 0.9, group: false });
+  check('a plotline its last member leaves for another goal came to nothing', s.plots[1].status === 'over' && s.ledger.at(-1).kind === 'came to nothing', s.ledger.at(-1).text); }
 console.log(fails ? `\n${fails} failed` : '\nall passed');
 process.exit(fails ? 1 : 0);
