@@ -129,8 +129,9 @@ for (let i = 0; i < days * 1440; i++) {
   if (sim.t % 1440 === 0) record(sim.t / 1440);
   if (MIND.on && !replay && sim.t % MIND.every === 0) {
     sim._told ||= new Set();
-    for (const x of await updateMinds(sim, { seed })) if (!sim._told.has(x.who + x.aim)) { sim._told.add(x.who + x.aim); log(`   ✦ ${cat.when(sim.t)} ${name(x.who)} resolves to ${x.aim}${x.how ? ` (${x.how}; ${x.side})` : ''}`); }
-    for (const x of await runPlans(sim, { seed })) log(`   ✎ ${cat.when(sim.t)} ${name(x.who)} plans (${x.why}): ${x.step.move} · ${x.step.text}`);
+    for (const x of await updateMinds(sim, { seed, cat })) if (!sim._told.has(x.who + x.aim)) { sim._told.add(x.who + x.aim); log(`   ✦ ${cat.when(sim.t)} ${name(x.who)} resolves to ${x.aim}${x.how ? ` (${x.how}; ${x.side})` : ''}`); }
+    for (const x of await runPlans(sim, { seed, cat })) log(`   ✎ ${cat.when(sim.t)} ${name(x.who)} ` + (x.outcome ? `★ got what they wanted: ${x.outcome}`
+      : x.objective ? `${x.status === 'got' ? '✓ got' : '✗ lost'}: ${x.objective}` : x.newObjective ? `now works toward: ${x.newObjective}` : `plans (${x.why}): ${x.step.move} · ${x.step.text}`));
   }
 }
 
@@ -161,7 +162,7 @@ const out = `runs/${args.out || `births-seed${seed}-${days}d`}.json`;
 writeFileSync(out, JSON.stringify({
   seed, days, args, BIRTH, secs: (Date.now() - t0) / 1000, topics: sim.topics,
   communal: sim.communal, catalogue: cat.list(), goneEntries: cat.goneEntries || [], rejected: cat.rejected, talks: cat.talks, holders: H, daily,
-  minds: sim.mind || null, plots: sim.plots || [], threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [],
+  minds: sim.mind || null, plots: sim.plots || [], threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [], ledger: sim.ledger || [],
   dispositions: sim.dispositions, agents: sim.agents.map(a => ({ id: a.id, name: a.name, role: a.role, family: a.family })),
 }, null, 1));
 console.log(`→ ${out}  (${((Date.now() - t0) / 1000).toFixed(0)}s, ${cat.talks.length} voiced, ` +

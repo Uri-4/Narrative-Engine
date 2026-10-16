@@ -8,7 +8,7 @@
 // act:     can each aim be pursued with talk moves (actionable, the planner model)
 // drive:   who takes up a thread's goal, by conviction and temperament (driveOf, no LLM); 0.45 is the bar
 import { readFileSync } from 'fs';
-import { readMind, threadAim, driveOf, planStep, mindOf, MIND, joinVerdict, actionable } from '../../src/minds.js';
+import { readMind, threadAim, driveOf, planStep, planObjective, mindOf, MIND, joinVerdict, actionable } from '../../src/minds.js';
 import { Sim } from '../../src/sim.js';
 import { LORE_RICH } from '../../src/scenario.js';
 const C = JSON.parse(readFileSync(new URL('./cases.json', import.meta.url)));
@@ -47,19 +47,20 @@ if (!only || only === 'plan') {
     { who: 'Osric', aim: 'see Wat Hale punished for taking oats', why: 'Wat Hale takes oats from his fields', with: [], memory: [] },
     { who: 'Osric', aim: 'see Wat Hale punished for taking oats', why: 'Wat Hale takes oats from his fields', with: ['Simon'], memory: ['On day 2 you asked Simon Fenn about the oats, and he joined you.'] },
     { who: 'Piers', aim: 'make Lettice Ashby answer for the missing grain', why: 'Lettice Ashby moves grain to the manor at night', with: ['Isolde', 'Tom'], memory: ['On day 2 Giles Ashby refused to join you.'], refused: ['Giles'] },
-    { who: 'Beatrix', aim: 'find out who took the salt cart', intents: ['find out who was on the eastern road that day', 'get the one who took it to own up'], at: 0, why: 'The salt cart was taken on the eastern road', with: [], memory: [], solo: true },
+    { who: 'Beatrix', aim: 'find out who took the salt cart', objective: 'know who was on the eastern road that day', memory: ['On day 2 Alice Marsh told you she saw Tom Brook on the eastern road with a cart that night.'], why: 'The salt cart was taken on the eastern road', with: [], solo: true },
   ];
-  for (const [mname, model] of [['small', null], ['plan', MIND.planModel]]) {
+  for (const [mname, model] of [['plan', MIND.planModel]]) {
     console.log(`\nplan with ${model || 'the default model'}:`);
     for (const c of cases) {
       sim.mind = {}; sim.plots = [];
       const id = by(c.who), m = mindOf(sim, id);
       const plot = c.solo ? null : { id: 'p1', aim: c.aim, members: { [id]: { part: 'started it' }, ...Object.fromEntries(c.with.map(n => [by(n), { part: 'joined' }])) }, refused: Object.fromEntries((c.refused || []).map(n => [by(n), 0])), status: 'gathering' };
       if (plot) sim.plots.push(plot);
-      m.goal = { aim: c.aim, why: c.why, group: !c.solo, topic: null, strength: 0.8, plot: plot?.id || null, intents: c.intents, at: c.at }; m.memory = c.memory.map(text => ({ t: 0, text }));
+      m.goal = { aim: c.aim, why: c.why, group: !c.solo, topic: null, strength: 0.8, plot: plot?.id || null, objective: c.objective }; m.memory = c.memory.map(text => ({ t: 0, text }));
       const keep = MIND.planModel; MIND.planModel = model; const t0 = Date.now();
+      const o = await planObjective(sim, id, { seed }); if (o?.next && o.status !== 'open') m.goal.objective = o.next;
       const st = await planStep(sim, id, { seed }); MIND.planModel = keep;
-      console.log(`  ${c.who}: ${c.aim}${c.with.length ? ` (with ${c.with.join(', ')})` : ''}${m.goal.intents ? `\n     plan: ${m.goal.intents.map((x, i) => (i === m.goal.at ? '▸ ' : '') + x).join(' | ')}` : ''}\n     → ${st ? `${st.move} ${st.person != null ? sim.agents[st.person].name : ''}${st.place ? ' @ ' + st.place : ''}: ${st.text}` : '(none)'}  [${((Date.now() - t0) / 1000).toFixed(1)} s]`);
+      console.log(`  ${c.who}: ${c.aim}${c.with.length ? ` (with ${c.with.join(', ')})` : ''}\n     objective: ${o ? `[${o.status}${o.met ? ', outcome met' : ''}] ${m.goal.objective}` : '(failed)'}\n     → ${st ? `${st.move} ${st.person != null ? sim.agents[st.person].name : ''}${st.place ? ' @ ' + st.place : ''}: ${st.text}` : '(none)'}  [${((Date.now() - t0) / 1000).toFixed(1)} s]`);
     }
   }
 }

@@ -14,7 +14,8 @@ import { describeDisposition } from './dispositions.js';
 import { overlap, closestTopic, stems, Meaning } from './catalogue.js';
 import { embed } from './llm.js';
 import { loreOf, peopleText } from './lore.js';
-import { MIND, mindText, hearMinds, mindOf, stepNow, stepMeeting, plotsText } from './minds.js';
+import { MIND, mindText, hearMinds, mindOf, stepNow, stepMeeting } from './minds.js';
+import { commonText } from './ledger.js';
 
 // What's going round: on a question, its answers by how many hold them; in open talk, the village's most-held new stories
 // (born full strength). From the last hourly snapshot, under the watched rule.
@@ -274,7 +275,8 @@ const topicWords = t => t.open ? 'whatever is on your minds: news, worries, some
 // the setting: the scenario's own (with what everyone takes for granted), or the one-line default
 // the setting (facts) and, apart from it, what the whole village says (sim.promoteCommunal): framed as talk, not truth
 export const world = sim => (sim.scenario.world || WORLD) + (sim.scenario.lore ? `\nPeople: ${peopleText(sim.agents)}.` : '') + (sim.communal.length ? `\nWhat everyone in Ashwick says: ${sim.communal.map(f => f.label).join('; ')}.` : '') +
-  (plotsText(sim) ? `\nWhat some in Ashwick are after: ${plotsText(sim)}.` : '');
+  // what has happened that nearly everyone knows (the ledger, ledger.js); the rest only those who know it are told
+  (commonText(sim) ? `\nWhat everyone knows has happened: ${commonText(sim)}.` : '');
 const PLACE = { sought: 'where the first of them sought the other out', street: 'in the lane', family: 'at home', tavern: 'in the tavern', manor: 'at the manor', smithy: 'at the smithy', sermon: 'after the sermon' };
 
 // Freeze both people's temperament + beliefs at the moment they meet, so the sim can keep running
