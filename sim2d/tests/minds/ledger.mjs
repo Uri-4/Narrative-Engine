@@ -45,5 +45,20 @@ check('a goal-level entry everyone knows is in the setting', commonText(sim).inc
 const few = record(sim, { kind: 'outcome', level: 'goal', text: 'Wat cleared his name', who: [B.id], known: { [B.id]: 'did it' } });
 check('one few know is not', !commonText(sim).includes('Wat cleared'));
 check('...and is told only to those who know it', knownText(sim, C.id).includes('Wat cleared') === false);
+console.log('secrets: a kept secret is not passed on in talk');
+{
+  const s2 = new Sim({ seed: 5, scenario: LORE_RICH }); while (s2.t < 600) s2.step();
+  const [P, Q] = s2.agents.filter(a => a.role !== 'child');
+  s2.addTopic({ id: 'tz', label: 'What happened at the mill?', axis: ['doubts it', 'x'], born: true, doubt: 'tz-no' });
+  s2.addClaim({ id: 'tz-no', topic: 'tz', value: -0.7, label: "There's nothing to it", doubt: true });
+  s2.addClaim({ id: 'tz1', topic: 'tz', value: 0.7, label: 'Someone broke the mill wheel' });
+  s2.whisper(P.id, 'tz1', 4, 'saw it');
+  const talk = () => { const tick = s2.village.tick.bind(s2.village); s2.village.tick = () => [{ speaker: P.id, listener: Q.id, topic: 'tz', mutual: false, kind: 'chat' }]; for (let i = 0; i < 20; i++) s2.step(); s2.village.tick = tick; };
+  const heldBy = () => s2.models.some(m => (m.inst.view(Q.id, 'tz').held.find(h => h.root === 'tz1')?.w || 0) > 0);
+  s2.secrets = { [P.id]: { tz: { claim: 'tz1', text: 'x' } } };
+  talk(); check('the keeper talks with someone 20 times: they learn nothing', !heldBy());
+  s2.secrets = {};
+  talk(); check('without the secret, the same talk passes it on', heldBy());
+}
 console.log(fails ? `\n${fails} failed` : '\nall passed');
 process.exit(fails ? 1 : 0);

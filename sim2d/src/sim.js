@@ -2,7 +2,7 @@
 // All models consume the identical encounters, so differences between them are the model, not luck.
 import { makeRng, hashSeed } from './rng.js';
 import { parseMap } from './map.js';
-import { createVillage, MIN_PER_DAY } from './village.js';
+import { createVillage, MIN_PER_DAY, oeScenario } from './village.js';
 import { Claims } from './claims.js';
 import { MODELS } from './models/index.js';
 import { makeDispositions } from './dispositions.js';
@@ -18,6 +18,7 @@ export class Sim {
   // only: list of rule ids to run (default all four, for side-by-side comparison)
   constructor({ seed = 1, scenario, params = defaultParams(), rngSalt = '', only = null, pop = {} }) {
     this.seed = seed;
+    scenario = oeScenario(scenario);   // the setting in the village's names (village.js NAMES)
     this.scenario = scenario;
     this.params = params;
     this.map = parseMap();
@@ -119,8 +120,9 @@ export class Sim {
     const events = this.village.tick(this.t, this.topics, this.salience ? this.chooseTopic : null);
     for (const e of events) {
       for (const m of this.models) {
-        m.inst.exchange(e.speaker, e.listener, e.topic);
-        if (e.mutual) m.inst.exchange(e.listener, e.speaker, e.topic);
+        // a secret (minds.js keepSecret) is never passed on: its keeper doesn't speak their view on its question
+        if (!this.secrets?.[e.speaker]?.[e.topic]) m.inst.exchange(e.speaker, e.listener, e.topic);
+        if (e.mutual && !this.secrets?.[e.listener]?.[e.topic]) m.inst.exchange(e.listener, e.speaker, e.topic);
       }
       this.pushLog(e);
       this.onEncounter?.(e);

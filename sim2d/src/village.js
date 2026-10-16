@@ -22,6 +22,19 @@ const FAMILY_NAMES = ['Cotter', 'Hale', 'Marsh', 'Thatch', 'Reeve', 'Fenn', 'Bro
 const GIVEN = ['Aldous', 'Mary', 'Edric', 'Agnes', 'Wat', 'Joan', 'Hugh', 'Alice', 'Osric', 'Maud', 'Piers', 'Isolde',
   'Robin', 'Cecily', 'Geoffrey', 'Emma', 'Ralph', 'Beatrix', 'Simon', 'Edith', 'Walter', 'Rose', 'Tom', 'Margery',
   'Hamon', 'Lettice', 'Giles', 'Avice', 'Nicholas', 'Sabine', 'Warin', 'Juliana', 'Adam', 'Elena', 'Roger', 'Sibyl'];
+// Old English names (16 Oct, the user's call; the picks are PLACEHOLDERS for the designer): same order and sex as GIVEN, so
+// the lore and setting written for the old names carry over through oe(). NAMES.style 'old' keeps the old names, for the
+// benches whose recorded conversations use them (tests/extractor, tests/minds).
+export const NAMES = { style: 'oe' };
+const OE = ['Aldred', 'Hild', 'Edric', 'Eadgyth', 'Wulfstan', 'Wynflaed', 'Hereward', 'Aelfwynn', 'Osric', 'Mildrith', 'Godwin', 'Godgifu',
+  'Oswin', 'Cyneburh', 'Eadmund', 'Eadburh', 'Wigmund', 'Werburh', 'Sigeric', 'Saethryth', 'Wulfric', 'Wulfrun', 'Tostig', 'Osgyth',
+  'Beorn', 'Leofrun', 'Cuthbert', 'Hereswith', 'Dunstan', 'Bebba', 'Ordgar', 'Tova', 'Ceolwulf', 'Frideswide', 'Brihtric', 'Ealhswith'];
+const RENAME = { ...Object.fromEntries(GIVEN.map((n, i) => [n, OE[i]])), Garen: 'Wulfhere' };
+const RENAME_RE = new RegExp(`\\b(${Object.keys(RENAME).join('|')})\\b`, 'g');
+// the old names in a text, as the current style has them
+export const oe = text => NAMES.style === 'oe' && typeof text === 'string' ? text.replace(RENAME_RE, m => RENAME[m]) : text;
+// a whole scenario (setting, questions, claims), renamed
+export const oeScenario = sc => NAMES.style === 'oe' ? JSON.parse(JSON.stringify(sc), (k, v) => typeof v === 'string' && k !== 'id' && k !== 'topic' ? oe(v) : v) : sc;
 const SHIRTS = ['#6b8fd6', '#c9703a', '#5aa36a', '#a45bb0', '#3fb0b0', '#c9485b', '#8a6a3a', '#b3a13a', '#6d6d9e', '#4f8a8a'];
 const HAIR = ['#3a2a1a', '#6b4a2a', '#b88a4a', '#2a2a2a', '#8a3a1a', '#d8c08a'];
 const SKIN = ['#f0c8a0', '#e0b088', '#c89070', '#a87050'];
@@ -46,7 +59,7 @@ export function createVillage(map, seed, pop = {}) {
       const x = house.door % map.W, y = (house.door / map.W) | 0;
       agents.push({
         id: agents.length,
-        name: `${GIVEN[agents.length % GIVEN.length]} ${family}`,
+        name: `${(NAMES.style === 'oe' ? OE : GIVEN)[agents.length % GIVEN.length]} ${family}`,
         family, role, home: house,
         workTile: rng.pick(map.fieldTiles),
         shirt, hair: rng.pick(HAIR), skin: rng.pick(SKIN),

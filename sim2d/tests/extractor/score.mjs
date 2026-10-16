@@ -1,4 +1,5 @@
 // Score extractor variants on hand-marked conversations: recall of interesting items, junk, LLM calls, time.
+import { NAMES } from '../../src/village.js'; NAMES.style = 'old';   // recorded conversations use the old names
 import { Sim } from '../../src/sim.js';
 import { SCENARIO } from '../../src/scenario.js';
 import { Catalogue } from '../../src/catalogue.js';

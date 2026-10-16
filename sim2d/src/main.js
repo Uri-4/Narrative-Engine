@@ -388,6 +388,7 @@ function mindBio(a) {
   return `<p><b>Mind</b>${m.mood ? ` <span class="muted">· ${esc(m.mood.kind)}</span>` : ''}</p>` +
     (m.goal ? `<div class="small" style="margin-left:1em">${goalHtml(a.id, m.goal)}</div>` : '<p class="muted small">No goal.</p>') +
     (m.memory.length ? `<details class="small"><summary class="muted">Remembers (${m.memory.length})</summary><ul>${m.memory.map(x => `<li>${esc(x.text)}</li>`).join('')}</ul></details>` : '') +
+    (Object.keys(sim.secrets?.[a.id] || {}).length ? `<p class="small"><b>Keeps secret:</b> ${Object.values(sim.secrets[a.id]).map(x => esc(x.text)).join('; ')}</p>` : '') +
     (known.length ? `<details class="small"><summary class="muted">Knows of ${known.length} thing${known.length > 1 ? 's' : ''} that happened</summary><ul>${known.slice(-8).reverse().map(e =>
       `<li><span class="t">${fmtTime(e.t)}</span> ${esc(e.text)} <span class="muted">(${esc(HOW[e.known[a.id].how] || e.known[a.id].how)})</span></li>`).join('')}</ul></details>` : '');
 }

@@ -22,6 +22,10 @@ export const LORE = {
   'Giles Ashby': { public: "a farmer; the steward's brother", private: 'People stop talking when you walk in because of your sister. You think she is hiding something for Lord Garen and want to know what.' },
 };
 
-export const loreOf = a => LORE[a.name] || null;
+// lore is written with the old names; with Old English names (village.js NAMES) it is renamed once, keys and text
+import { NAMES, oe } from './village.js';
+let oeLore = null;
+const lore = () => NAMES.style === 'oe' ? (oeLore ||= Object.fromEntries(Object.entries(LORE).map(([k, v]) => [oe(k), { public: oe(v.public), private: oe(v.private) }]))) : LORE;
+export const loreOf = a => lore()[a.name] || null;
 // the "People" paragraph for the setting: what everyone knows about each other
-export const peopleText = agents => agents.filter(a => LORE[a.name]).map(a => `${a.name}: ${LORE[a.name].public}`).join('; ');
+export const peopleText = agents => agents.filter(a => lore()[a.name]).map(a => `${a.name}: ${lore()[a.name].public}`).join('; ');

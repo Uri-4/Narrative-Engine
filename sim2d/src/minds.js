@@ -13,6 +13,7 @@
 // thoughts() adds to their private lore); only a plotline's overall points will go into the setting, once it acts.
 // PLACEHOLDER thresholds and words: what counts as strong, how fast things fade, the mood words, are the designer's call.
 import { generate, embed } from './llm.js';
+import { makeRng, hashSeed } from './rng.js';
 import { record, know, hearLedger, knownText } from './ledger.js';
 
 export const MIND = {
@@ -38,9 +39,10 @@ export const MIND = {
   convinceGain: 0.15,  // a yes to "join me" strengthens the asker's goal by this; a no weakens it by the same
   convinceLoss: 0.15,  // (the user's rule, 16 Oct); no answer weakens it by a third of that
   news: true,          // a step that happens is news: a belief born into the two who were there and anyone nearby
-  newsWitness: 1.2,    // ...at this strength for bystanders; the two in it hold it at newsSelf
-  newsSelf: 1.5,
+  newsWitness: 4,      // ...at this strength for bystanders; the two in it hold it at newsSelf. What you saw or did is held as
+  newsSelf: 4,         // firmly as a belief about yourself (BIRTH.selfStrength), the user's rule, 16 Oct (was 1.2 / 1.5)
   witnessRadius: 5,    // tiles, in the open; indoors, everyone in the same building
+  secretBase: 0.1,     // chance someone who did or saw a step keeps it to themselves, before what's at stake for them (keepSecret)
   urge: true,          // plot starters are told to say plainly what they mean to do and ask others to join
   react: true,         // learning of someone's goal (being there, seeing it, hearing it told, or hearing them say it) can make
                        // you join it or set yourself against it: one rule however you learned it (the user's rule, 16 Oct)
@@ -83,6 +85,8 @@ export function mindText(sim, a) {
   if (m.memory.length) out.push(`Lately: ${m.memory.map(x => x.text).join(' ')}`);
   const known = knownText(sim, a.id);
   if (known) out.push(`What you know has happened: ${known}.`);
+  const kept = secretsText(sim, a.id);
+  if (kept) out.push(`You keep this to yourself and won't speak of it: ${kept}.`);
   return out.join(' ');
 }
 const starterOf = plot => Number(Object.keys(plot.members).find(k => plot.members[k].part === 'started it') ?? Object.keys(plot.members)[0]);
@@ -600,10 +604,30 @@ function news(sim, cat, rec, x, y, st, result, goal) {
   const le = record(sim, { kind: st.move, level: 'step', text: label, who: [x, y], claim: e.id, goal: goalShot(sim, x, goal), cause: causeOf(sim, x), after: goal.last || null,
     known: { [x]: 'did it', [y]: 'was there', ...Object.fromEntries(seen.map(w => [w, 'saw it'])) } });
   goal.last = le.id;
+  for (const k of [x, y, ...seen]) keepSecret(sim, k, le, x, y, goal);
   (rec.news ||= []).push({ claim: e.id, label: e.label, again: !!known, witnesses: seen });
   return [y, ...seen];
 }
 
+// ── secrets: someone who did or saw a step may keep it to themselves (the user's rule, 16 Oct). Likelier the more it costs
+// them or theirs to have it known: it was done to them, or by or to their kin; they're in on the scheme it served (plotters
+// keep their recruiting quiet); a stand against is risky. Scaled by how wary they are. A kept secret is never passed on
+// (sim.js skips their side of talk on its question), and their prompt says they keep it to themselves.
+// PLACEHOLDER weights
+function keepSecret(sim, k, e, x, y, goal) {
+  const a = sim.agents[k], d = sim.dispositions[k], kin = o => sim.agents[o].family === a.family && o !== k;
+  const plot = goal.plot && sim.plots?.find(p => p.id === goal.plot);
+  let p = MIND.secretBase + (k === y ? 0.35 : 0) + (kin(x) || kin(y) ? 0.25 : 0) + ((k === x || plot?.members[k]) && e.kind === 'convince' ? 0.3 : 0) + (goal.vs ? 0.15 : 0);
+  p *= 0.5 + d.wariness;
+  if (!e.claim || !makeRng(hashSeed(sim.seed, `secret ${e.id} ${k}`)).chance(Math.min(0.9, p))) return false;
+  const topic = sim.baseClaims.get(e.claim)?.topic;
+  if (!topic) return false;
+  ((sim.secrets ||= {})[k] ||= {})[topic] = { entry: e.id, claim: e.claim, text: e.text, t: sim.t };
+  e.known[k].secret = true;
+  remember(sim, k, `On ${when(sim.t)} you resolved to keep quiet that ${e.text.replace(/^./, c => c.toLowerCase())}.`);
+  return true;
+}
+export const secretsText = (sim, id) => Object.values(sim.secrets?.[id] || {}).map(s => s.text).slice(-3).join('; ');
 // ── reacting to someone else's goal. However you learn of it (you were there, you saw it, someone told you, or they
 // said it to you), the same rule: if you share their view of its question (or are kin to them) and are driven enough,
 // you take it up and join them; if you hold the other view, are kin to the one it's aimed at, or are that one, you set

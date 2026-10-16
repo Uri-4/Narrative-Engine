@@ -1,6 +1,7 @@
 // Topic + side test: does a claim land on the right topic, on the right side of its scale?
 // 37 claims from real runs (15 Oct), hand-marked. ok: acceptable topics; side: expected sign on a scenario topic.
 //   node tests/topic/topic.mjs [old|new]
+import { NAMES } from '../../src/village.js'; NAMES.style = 'old';   // recorded conversations use the old names
 import { SCENARIO } from '../../src/scenario.js';
 import { generate } from '../../src/llm.js';
 import { PROMPTS, TOPIC, leanOn } from '../../src/births.js';

@@ -7,6 +7,7 @@
 // joins:   after a recruiting talk, did the one asked say yes (joinVerdict); scored against cases.json
 // act:     can each aim be pursued with talk moves (actionable, the planner model)
 // drive:   who takes up a thread's goal, by conviction and temperament (driveOf, no LLM); 0.45 is the bar
+import { NAMES } from '../../src/village.js'; NAMES.style = 'old';   // recorded conversations use the old names
 import { readFileSync } from 'fs';
 import { readMind, threadAim, driveOf, planStep, planObjective, mindOf, MIND, joinVerdict, actionable } from '../../src/minds.js';
 import { Sim } from '../../src/sim.js';
