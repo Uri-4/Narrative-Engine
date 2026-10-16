@@ -10,7 +10,7 @@ import { LLM, villagerReply } from './llm.js';
 import { chatSystem, toneNote } from './chat.js';
 import { Catalogue } from './catalogue.js';
 import { BIRTH, voice, wantsVoice, capture, hearChat } from './births.js';
-import { MIND, mindOf, goalPull, updateMinds, runPlans } from './minds.js';
+import { MIND, mindOf, goalPull, updateMinds, runPlans, standingOf } from './minds.js';
 import { isCommon } from './ledger.js';
 import { describeDisposition } from './dispositions.js';
 import { makeRng, hashSeed } from './rng.js';
@@ -855,7 +855,8 @@ const pct = x => `${Math.round(x * 100)}%`;
 const HOW = { 'did it': 'did it', 'was there': 'was there', 'saw it': 'saw it', 'with them': 'were with them', heard: 'heard it told' };
 function goalHtml(id, g) {
   const st = g.step, plot = g.plot && sim.plots?.find(p => p.id === g.plot);
-  return `<b>${esc(g.aim)}</b> <span class="muted">· ${pct(g.strength)} set on it${plot ? ` · in plotline ${esc(plot.id)}` : ''}${g.vs ? ' · a stand against' : ''}</span>` +
+  const sd = standingOf(sim, id);
+  return `<b>${esc(g.aim)}</b> <span class="muted">· ${pct(g.strength)} set on it${sd ? ` · standing ${pct(sd)}` : ''}${plot ? ` · in plotline ${esc(plot.id)}` : ''}${g.vs ? ' · a stand against' : ''}</span>` +
     (g.objective ? `<div><span class="muted">Working toward:</span> ${esc(g.objective)}</div>` : '') +
     (st ? `<div><span class="muted">${st.status === 'open' ? 'Next step' : 'Last step'}:</span> ${esc(st.text)}${st.person != null ? ` <span class="muted">(${esc(st.move)} ${who(st.person)})</span>` : ''}${st.status === 'done' ? ' <span class="muted">· done</span>' : ''}</div>` : '') +
     ((g.objectives || []).length ? `<div class="muted small">Before: ${g.objectives.map(o => `${o.status === 'got' ? '✓' : '✗'} ${esc(o.text)}`).join(' · ')}</div>` : '');
@@ -882,6 +883,8 @@ function renderMinds() {
   $('#minds-plots').innerHTML = (sim.plots || []).length ? [...sim.plots].reverse().map(p =>
     `<li data-k="${esc(p.id)}"><b>${esc(p.id)}</b> ${esc(p.aim)} <span class="muted">· ${esc(p.status)}${p.vs ? ' · a stand against' : ''}${p.ended ? ` · ${p.ended.met ? 'came about' : 'ended: ' + esc(p.ended.how)}` : ''}</span>
       <div class="small">${Object.entries(p.members).map(([i, x]) => `${who(+i)} <span class="muted">(${esc(x.part)})</span>`).join(', ')}` +
+      `${Object.keys(p.doubts || {}).length ? ` <span class="muted">· doubting the leader:</span> ${Object.keys(p.doubts).map(i => who(+i)).join(', ')}` : ''}` +
+      `${p.splitFrom ? ` <span class="muted">· broke away from ${esc(p.splitFrom)}</span>` : ''}` +
       `${Object.keys(p.refused || {}).length ? ` <span class="muted">· refused:</span> ${Object.keys(p.refused).map(i => who(+i)).join(', ')}` : ''}</div></li>`).join('')
     : '<li class="muted">None yet. A goal that needs others becomes a plotline once someone joins.</li>';
   $('#ledger').innerHTML = (sim.ledger || []).length ? [...sim.ledger].reverse().map(ledgerHtml).join('') : '<li class="muted">Nothing has happened yet.</li>';

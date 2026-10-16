@@ -193,8 +193,10 @@ export class Sim {
         this.pushLog({ t: this.t, kind: 'belief', ev: 'uncommunal', claim: c.id });
       } else {
         topic.communal = c.id;
-        this.communal.push({ id: c.id, label: c.label, t: this.t });
-        this.pushLog({ t: this.t, kind: 'belief', ev: 'communal', claim: c.id });
+        // who started it is noted, and gains influence (minds.js standingOf); the user's rule, 16 Oct
+        this.communal.push({ id: c.id, label: c.label, t: this.t, by: c.by ?? null });
+        if (c.by != null) (this.influence ||= {})[c.by] = (this.influence[c.by] || 0) + 0.15;
+        this.pushLog({ t: this.t, kind: 'belief', ev: 'communal', claim: c.id, by: c.by ?? null });
       }
     }
   }

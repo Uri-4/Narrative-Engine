@@ -10,6 +10,7 @@ import { SCENARIO, BLANK, EMPTY, EMPTY_RICH, LORE_RICH } from './src/scenario.js
 import { Catalogue } from './src/catalogue.js';
 import { BIRTH, aboutSelf, voice, wantsVoice } from './src/births.js';
 import { MIND, updateMinds, goalPull, runPlans } from './src/minds.js';
+import { commonText } from './src/ledger.js';
 import { describeDisposition } from './src/dispositions.js';
 import { makeRng, hashSeed } from './src/rng.js';
 import { LLM } from './src/llm.js';
@@ -126,11 +127,23 @@ for (let i = 0; i < days * 1440; i++) {
     log();
     if (args.cool) await new Promise(r => setTimeout(r, Number(args.cool)));
   }
-  if (sim.t % 1440 === 0) record(sim.t / 1440);
+  if (sim.t % 1440 === 0) {
+    record(sim.t / 1440);
+    // the day's story, in one block (for long runs: do storylines last, change, or start anew?)
+    if (MIND.on) {
+      const live = (sim.plots || []).filter(p => p.status !== 'over');
+      log(`═ day ${sim.t / 1440} · ${live.length} plotlines: ${live.map(p => `${p.aim} (${Object.keys(p.members).length}${p.vs ? ', against' : ''}${p.splitFrom ? ', split' : ''})`).join('; ') || 'none'}`);
+      log(`═   goals ${Object.values(sim.mind || {}).filter(m => m.goal).length} · ended ${(sim.goalsDone || []).length} (${(sim.goalsDone || []).filter(g => g.met).length} met) · ` +
+        `ledger ${(sim.ledger || []).length} · secrets ${Object.values(sim.secrets || {}).reduce((n, x) => n + Object.keys(x).length, 0)} · ` +
+        `communal ${sim.communal.length} · live beliefs ${cat.list().filter(c => !sim.baseClaims.get(c.id)?.gone).length}`);
+      const common = commonText(sim); if (common) log(`═   setting: ${common}`);
+    }
+    if ('checkpoint' in args) save();   // a long run loses at most a day if it stops
+  }
   if (MIND.on && !replay && sim.t % MIND.every === 0) {
     sim._told ||= new Set();
     for (const x of await updateMinds(sim, { seed, cat })) if (!sim._told.has(x.who + x.aim)) { sim._told.add(x.who + x.aim); log(`   ✦ ${cat.when(sim.t)} ${name(x.who)} resolves to ${x.aim}${x.how ? ` (${x.how}; ${x.side})` : ''}`); }
-    for (const x of await runPlans(sim, { seed, cat })) log(`   ✎ ${cat.when(sim.t)} ${name(x.who)} ` + (x.outcome ? `★ got what they wanted: ${x.outcome}`
+    for (const x of await runPlans(sim, { seed, cat })) log(`   ✎ ${cat.when(sim.t)} ${name(x.who)} ` + (x.split ? `⚡ broke away from ${name(x.from)}'s plotline` : x.follows != null ? `⚡ follows ${name(x.follows)}` : x.doubts != null ? `doubts ${name(x.doubts)}'s way` : x.outcome ? `★ got what they wanted: ${x.outcome}`
       : x.objective ? `${x.status === 'got' ? '✓ got' : '✗ lost'}: ${x.objective}` : x.newObjective ? `now works toward: ${x.newObjective}` : `plans (${x.why}): ${x.step.move} · ${x.step.text}`));
   }
 }
@@ -157,13 +170,19 @@ if (cat.rejected.length) {
   log('\n════ REJECTED ════');
   for (const r of cat.rejected) log(`${name(r.by)}: "${r.label}" — ${r.reason}`);
 }
+save();
+function save() {
 mkdirSync('runs', { recursive: true });
 const out = `runs/${args.out || `births-seed${seed}-${days}d`}.json`;
+const H = cat.holders();
 writeFileSync(out, JSON.stringify({
   seed, days, args, BIRTH, secs: (Date.now() - t0) / 1000, topics: sim.topics,
   communal: sim.communal, catalogue: cat.list(), goneEntries: cat.goneEntries || [], rejected: cat.rejected, talks: cat.talks, holders: H, daily,
-  minds: sim.mind || null, plots: sim.plots || [], threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [], ledger: sim.ledger || [],
+  minds: sim.mind || null, plots: sim.plots || [], threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [], ledger: sim.ledger || [], secrets: sim.secrets || {}, influence: sim.influence || {},
   dispositions: sim.dispositions, agents: sim.agents.map(a => ({ id: a.id, name: a.name, role: a.role, family: a.family })),
 }, null, 1));
+return out;
+}
+const out = `runs/${args.out || `births-seed${seed}-${days}d`}.json`;
 console.log(`→ ${out}  (${((Date.now() - t0) / 1000).toFixed(0)}s, ${cat.talks.length} voiced, ` +
   `${cat.list().filter(c => c.origin.kind !== 'scenario').length} born)`);

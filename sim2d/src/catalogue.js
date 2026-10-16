@@ -182,7 +182,7 @@ export class Catalogue {
       this.sim.addClaim({ id: `${topic}-no`, topic, value: -0.7, label: "There's nothing to it", doubt: true });
     }
     const id = `n${this.nextClaim++}`;
-    this.sim.addClaim({ id, topic, value, label, about, appeal: this.sim.dispositions[origin.by] ? appealFromPeople([this.sim.dispositions[origin.by]]) : null });
+    this.sim.addClaim({ id, topic, value, label, about, by: origin.by, appeal: this.sim.dispositions[origin.by] ? appealFromPeople([this.sim.dispositions[origin.by]]) : null });
     // bornAt: when it entered the catalogue (a queued conversation can be voiced well after it happened)
     const e = { id, label, topic, value, origin, from, reinventions: 0, bornAt: this.sim.t };
     this.entries.set(id, e);

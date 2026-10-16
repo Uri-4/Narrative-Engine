@@ -14,7 +14,7 @@ import { describeDisposition } from './dispositions.js';
 import { overlap, closestTopic, stems, Meaning } from './catalogue.js';
 import { embed } from './llm.js';
 import { loreOf, peopleText } from './lore.js';
-import { MIND, mindText, hearMinds, mindOf, stepNow, stepMeeting } from './minds.js';
+import { MIND, mindText, hearMinds, mindOf, stepNow, stepMeeting, standingOf } from './minds.js';
 import { commonText } from './ledger.js';
 
 // What's going round: on a question, its answers by how many hold them; in open talk, the village's most-held new stories
@@ -297,9 +297,10 @@ export function wantsVoice(sim, e, rng) {
     // a step that names the other person: this meeting is the chance to do it
     const sm = stepMeeting(sim, e);
     if (sm && e.kind === 'sought') { if (sm.by !== e.speaker) [e.speaker, e.listener] = [e.listener, e.speaker]; e.topic = mindOf(sim, sm.by).goal.topic || e.topic; e.step = true; return true; }
-    if (sm) { if (sm.by !== e.speaker) [e.speaker, e.listener] = [e.listener, e.speaker]; e.topic = mindOf(sim, sm.by).goal.topic || e.topic; e.step = true; return rng.chance(MIND.stepChance); }
-    const g = [e.speaker, e.listener].map(i => mindOf(sim, i).goal).find(g => g && g.strength >= 0.5 && sim.topics.some(t => t.id === g.topic));
-    if (g) { e.topic = g.topic; e.goal = true; return rng.chance(Math.min(1, BIRTH.chance * BIRTH.directorBoost)); }
+    // (a leader with standing gets more of the LLM's time: their step meetings are always voiced, their talk more often)
+    if (sm) { if (sm.by !== e.speaker) [e.speaker, e.listener] = [e.listener, e.speaker]; e.topic = mindOf(sim, sm.by).goal.topic || e.topic; e.step = true; return rng.chance(Math.max(MIND.stepChance, standingOf(sim, sm.by) >= 0.4 ? 1 : 0)); }
+    const gi = [e.speaker, e.listener].find(i => { const g = mindOf(sim, i).goal; return g && g.strength >= 0.5 && sim.topics.some(t => t.id === g.topic); });
+    if (gi != null) { e.topic = mindOf(sim, gi).goal.topic; e.goal = true; return rng.chance(Math.min(1, BIRTH.chance * BIRTH.directorBoost * (1 + 2 * standingOf(sim, gi)))); }
   }
   if (BIRTH.director) {
     const lensM = sim.models.find(m => m.def.id === BIRTH.lens) || sim.models[0];
