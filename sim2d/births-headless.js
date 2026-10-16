@@ -11,6 +11,7 @@ import { Catalogue } from './src/catalogue.js';
 import { BIRTH, aboutSelf, voice, wantsVoice } from './src/births.js';
 import { MIND, updateMinds, goalPull, runPlans } from './src/minds.js';
 import { commonText } from './src/ledger.js';
+import { WORLD, createWorld } from './src/world/world.js';
 import { describeDisposition } from './src/dispositions.js';
 import { makeRng, hashSeed } from './src/rng.js';
 import { LLM } from './src/llm.js';
@@ -54,6 +55,11 @@ if (args.salience) sim.salience = Number(args.salience);   // talk about what's 
 const rng = makeRng(hashSeed(seed, 'births'));
 // --minds: moods, goals and plotlines (src/minds.js)
 if ('minds' in args) { MIND.on = true; sim.extraPull = (a, t) => goalPull(sim, a, t); }
+// --world: bodies, creatures, deeds, births and deaths (src/world/world.js); needs --minds for deeds to be planned
+if ('world' in args) { WORLD.on = true; sim.world = createWorld(sim); }
+sim.cat = cat;   // (deeds and deaths are news: minds.js deedDone, world.js)
+let ledgerSeen = 0;
+const TALKS = new Set(['convince', 'ask', 'confront', 'tell', 'question']);
 const name = i => sim.agents[i].name;
 const log = (...a) => { if (!quiet) console.log(...a); };
 const queue = [];
@@ -111,6 +117,8 @@ const t0 = Date.now(), callsBefore = 0;
 for (let i = 0; i < days * 1440; i++) {
   sim.step();
   if (replay) replayAt(sim.t);
+  // what happened in the world, as it happens (talk steps are logged with their conversation)
+  for (; ledgerSeen < (sim.ledger?.length || 0); ledgerSeen++) { const e = sim.ledger[ledgerSeen]; if (!TALKS.has(e.kind)) log(`   ${e.level === 'goal' ? '◆' : '◇'} ${cat.when(e.t)} ${e.text}  [${e.kind}; ${Object.keys(e.known).length} know]`); }
   while (queue.length) {   // the clock holds while a conversation is voiced
     const enc = queue.shift(), t1 = Date.now();
     const r = await voice(sim, cat, enc);
@@ -133,6 +141,8 @@ for (let i = 0; i < days * 1440; i++) {
     if (MIND.on) {
       const live = (sim.plots || []).filter(p => p.status !== 'over');
       log(`═ day ${sim.t / 1440} · ${live.length} plotlines: ${live.map(p => `${p.aim} (${Object.keys(p.members).length}${p.vs ? ', against' : ''}${p.splitFrom ? ', split' : ''})`).join('; ') || 'none'}`);
+      if (sim.world) log(`═   people ${sim.agents.filter(a => !a.gone).length} (${sim.population.born} born, ${sim.deaths || 0} died, ${sim.agents.filter(a => a.gone === 'driven out').length} driven out, ${sim.population.raids || 0} raids, ${sim.population.plagues || 0} sicknesses) · ` +
+        `${Object.keys(WORLD.kinds).map(k => `${sim.creatures.filter(c => c.kind === k && !c.dead).length} ${WORLD.kinds[k].many}`).join(', ')} · load ${sim.population.load.at(-1) ?? '-'} calls`);
       log(`═   goals ${Object.values(sim.mind || {}).filter(m => m.goal).length} · ended ${(sim.goalsDone || []).length} (${(sim.goalsDone || []).filter(g => g.met).length} met) · ` +
         `ledger ${(sim.ledger || []).length} · secrets ${Object.values(sim.secrets || {}).reduce((n, x) => n + Object.keys(x).length, 0)} · ` +
         `communal ${sim.communal.length} · live beliefs ${cat.list().filter(c => !sim.baseClaims.get(c.id)?.gone).length}`);
@@ -179,7 +189,8 @@ writeFileSync(out, JSON.stringify({
   seed, days, args, BIRTH, secs: (Date.now() - t0) / 1000, topics: sim.topics,
   communal: sim.communal, catalogue: cat.list(), goneEntries: cat.goneEntries || [], rejected: cat.rejected, talks: cat.talks, holders: H, daily,
   minds: sim.mind || null, plots: sim.plots || [], threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [], ledger: sim.ledger || [], secrets: sim.secrets || {}, influence: sim.influence || {},
-  dispositions: sim.dispositions, agents: sim.agents.map(a => ({ id: a.id, name: a.name, role: a.role, family: a.family })),
+  dispositions: sim.dispositions, agents: sim.agents.map(a => ({ id: a.id, name: a.name, role: a.role, family: a.family, gone: a.gone || null, goneAt: a.goneAt ?? null, hp: a.hp })),
+  creatures: (sim.creatures || []).map(({ foe, ...c }) => ({ ...c, foe: foe ? foe.id : null })), population: sim.population ? { ...sim.population, sick: Object.keys(sim.population.sick) } : null,
 }, null, 1));
 return out;
 }

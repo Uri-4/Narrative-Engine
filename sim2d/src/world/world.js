@@ -166,7 +166,7 @@ export function createWorld(sim, opts = {}) {
       giveGoal(sim, k, { aim: `make ${killer.name} answer for killing ${b.name}`, target: killer.name, why: text, strength: 0.85 });
     if (sim.cat && MIND.news) {
       const c = sim.cat.birth({ label: text, topic: null, newTopic: by ? `Why was ${b.name.split(' ')[0]} killed?` : `Who will the sickness take next?`, value: 0.7, from: null,
-        origin: { kind: 'event', t: sim.t, by: killer?.id ?? b.id, with: b.id, move: 'death' } });
+        origin: { kind: 'event', t: sim.t, by: killer?.id ?? saw.find(k => k !== b.id) ?? kin[0] ?? b.id, with: b.id, move: 'death' } });   // (told first by whoever saw it)
       e.claim = c.id;
       for (const k of Object.keys(e.known)) sim.whisper(+k, c.id, MIND.newsSelf, e.known[k].how);
     }

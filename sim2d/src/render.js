@@ -103,7 +103,15 @@ export function drawFrame(g, bg, sim, lens, alpha) {
     });
   }
 
-  const outdoor = sim.agents.filter(a => !a.inside).sort((a, b) => a.y - b.y);
+  // creatures (world version): a body by kind, a red mark when angry
+  for (const c of sim.creatures || []) {
+    if (c.dead) continue;
+    const x = (c.px + (c.x - c.px) * alpha) * TILE + TILE / 2, y = (c.py + (c.y - c.py) * alpha) * TILE + TILE / 2;
+    px(x - 3, y + 2, 'rgba(0,0,0,0.25)', 7, 1);
+    px(x - 3, y - 1, '#4a3424', 6, 3); px(x + 3, y, '#5e4430', 1, 2); px(x - 2, y + 2, '#2e2016', 1, 1); px(x + 1, y + 2, '#2e2016', 1, 1);
+    if (c.state === 'angry') px(x, y - 4, '#e03030', 2, 2);
+  }
+  const outdoor = sim.agents.filter(a => !a.inside && !a.gone).sort((a, b) => a.y - b.y);
   for (const a of outdoor) {
     const { cx, cy } = agentScreenPos(a, alpha);
     const step = a.busy ? 0 : (a.walkPhase >> 1) % 2;
@@ -126,6 +134,8 @@ export function drawFrame(g, bg, sim, lens, alpha) {
       const latent = v.held.find(h => h.root !== v.dominant && h.w >= 0.1);
       if (latent) px(cx + 3, top - 3, claimColor(sim, lens.topic, latent.root), 1, 1);
     }
+    if (a.fight) px(cx - 4, top - 4, '#e03030', 2, 2);   // fighting (world version)
+    if (sim.population?.sick[a.id]) px(cx + 3, top + 1, '#8fbf4f', 2, 2);   // sick
     if (a.busy) { px(cx + 3, top - 6, '#fff', 4, 3); px(cx + 3, top - 3, '#fff', 1, 1); px(cx + 4, top - 5, '#555', 2, 1); }
     if (a.id === lens.selected || lens.pinned.has(a.id)) {
       g.strokeStyle = a.id === lens.selected ? '#ffe066' : '#ffffff'; g.lineWidth = 1;
@@ -199,7 +209,7 @@ export function drawNames(g, sim, lens, alpha, scale) {
   g.strokeStyle = 'rgba(0,0,0,0.85)';
   // selected first, then pinned, then everyone else; a name that would overlap one already drawn is skipped
   const rank = a => a.id === lens.selected ? 0 : lens.pinned.has(a.id) ? 1 : 2;
-  const outdoor = sim.agents.filter(a => !a.inside).sort((a, b) => rank(a) - rank(b));
+  const outdoor = sim.agents.filter(a => !a.inside && !a.gone).sort((a, b) => rank(a) - rank(b));
   const drawn = [], pad = size * 0.15;
   for (const a of outdoor) {
     const { cx, cy } = agentScreenPos(a, alpha);

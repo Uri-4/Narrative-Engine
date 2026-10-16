@@ -12,6 +12,7 @@ import { Catalogue } from './catalogue.js';
 import { BIRTH, voice, wantsVoice, capture, hearChat } from './births.js';
 import { MIND, mindOf, goalPull, updateMinds, runPlans, standingOf } from './minds.js';
 import { isCommon } from './ledger.js';
+import { WORLD, createWorld } from './world/world.js';
 import { describeDisposition } from './dispositions.js';
 import { makeRng, hashSeed } from './rng.js';
 
@@ -106,6 +107,8 @@ function reset(days = 390 / 1440) {
   talkQueue = []; epoch++; catDirty = true;
   mindsDue = false; nextMinds = Math.ceil((sim.t + 1) / MIND.every) * MIND.every; mindsSig = '';
   sim.extraPull = (a, t) => goalPull(sim, a, t);
+  sim.cat = cat;   // (deeds and deaths are news)
+  if (WORLD.on) sim.world = createWorld(sim);   // creatures, the stranger, bodies: placed at the start
   // with nothing to start from, nothing happens unless conversations can make beliefs
   if (!scenario.claims.length && !$('#births-on').checked) { $('#births-on').checked = true; $('#births-on').dispatchEvent(new Event('change')); }
   // at most 3 waiting: at high speed the village talks faster than the LLM can listen, so extras are skipped
@@ -873,6 +876,9 @@ function ledgerHtml(e) {
 }
 function renderMinds() {
   $('#minds-off').hidden = MIND.on;
+  $('#world-line').textContent = WORLD.on && sim.population ? `${sim.agents.filter(a => !a.gone).length} people (${sim.population.born} born, ${sim.deaths || 0} died, ` +
+    `${sim.agents.filter(a => a.gone === 'driven out').length} driven out) · ${Object.keys(WORLD.kinds).map(k => `${sim.creatures.filter(c => c.kind === k && !c.dead).length} ${WORLD.kinds[k].many}`).join(', ')}` +
+    `${Object.keys(sim.population.sick).length ? ` · ${Object.keys(sim.population.sick).length} sick` : ''} · LLM load yesterday ${sim.population.load.at(-1) ?? '–'} calls (budget ${WORLD.population.budget})` : '';
   const goals = Object.entries(sim.mind || {}).filter(([, m]) => m.goal);
   const sig = [sim.ledger?.length, sim.planLog?.length, sim.plots?.length, goals.map(([i, m]) => i + m.goal.aim + m.goal.objective + m.goal.step?.status + Math.round(m.goal.strength * 20)).join()].join('|');
   if (sig === mindsSig) return;
@@ -1046,13 +1052,14 @@ if (q.get('seed')) $('#seed').value = q.get('seed');
 $('#queue-cap').value = store.get('queueCap') || 3;
 $('#turns').value = BIRTH.turns = store.get('turns') || BIRTH.turns;
 // storyline engine switches (remembered in this browser). Defaults = the overnight version (16 Oct): everything on.
-const STORY_DEFAULTS = { salience: true, hearsay: true, thoughts: true, hearSaid: true, director: true, gossipCheck: true, gistStyle: 'plain', minds: false };
+const STORY_DEFAULTS = { salience: true, hearsay: true, thoughts: true, hearSaid: true, director: true, gossipCheck: true, gistStyle: 'plain', minds: false, world: false };
 { const read = () => { try { return JSON.parse(localStorage.getItem('storyOpts') || '{}'); } catch { return {}; } };
   const apply = o => {
     o = { ...STORY_DEFAULTS, ...o };
     BIRTH.hearsay = !!o.hearsay; BIRTH.thoughts = !!o.thoughts; BIRTH.hearSaid = !!o.hearSaid; BIRTH.director = !!o.director;
     BIRTH.gossipCheck = o.gossipCheck ?? true;
     MIND.on = !!o.minds; mindsSig = '';
+    WORLD.on = !!o.world;   // (takes hold on Restart: the world is set up at the start)
     if (MIND.on && sim) nextMinds = Math.max(nextMinds, Math.ceil((sim.t + 1) / MIND.every) * MIND.every);
     BIRTH.gist = (o.gistStyle ?? 'plain') !== 'off'; BIRTH.gistStyle = o.gistStyle && o.gistStyle !== 'off' ? o.gistStyle : 'plain';
     LLM.judgeModel = o.judgeModel?.trim() || null;
