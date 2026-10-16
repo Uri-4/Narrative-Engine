@@ -21,7 +21,7 @@ import { makeDispositions } from '../dispositions.js';
 export const WORLD = {
   on: false,
   kinds: {
-    boar: { one: 'wild hog', many: 'wild hogs', hp: 8, speed: 0.1, damage: [1, 3], reach: 1.3,
+    boar: { one: 'wild hog', many: 'wild hogs', hp: 12, speed: 0.1, damage: [1, 4], reach: 1.3,   // (hp 8: four hunters killed 2 in minutes, w2)
       temper: { surrounded: 3, cornered: true },   // also always: attacked
       rouse: 8,            // tiles: attacking (or angering) one brings the others this near
       calm: 90,            // minutes an angry one stays angry without being struck
@@ -29,7 +29,8 @@ export const WORLD = {
       forage: 'fields', forageHours: [20, 5],   // by night (home before the farmers come out at 6) it goes for the crops; by day it beds down at the trees
       wary: 3,             // tiles: keeps away from people unless angry (it takes a hunt, or bad luck, to corner one)
       spoil: 120,          // minutes in the fields before it's a ruined patch (news)
-      breed: { everyDays: 5, max: 9 } },
+      breed: { everyDays: 5, max: 9 },
+      comeBack: { afterDays: 4, count: 3 } },   // gone from these parts, more come out of the woods after a while (w2: hunted out on day 1, never back)
   },
   start: { boar: 4 },
   people: { hp: 10, damage: [1, 3], reach: 1.3, flee: 0.35, rally: 7 },   // rally: tiles from which kin and plot-mates come
@@ -225,9 +226,17 @@ export function createWorld(sim, opts = {}) {
       stepTo(c, c.goal, close ? k.speed * 1.5 : k.speed);
       if (foraging && map.fieldTiles.includes(tileOf(c)) && ++c.spoiled % k.spoil === 0) spoil(c);
     }
-    // breeding
+    // breeding, and coming back once gone
     if (t % MIN_PER_DAY === 0) for (const [kind, k] of Object.entries(WORLD.kinds)) {
       const live = sim.creatures.filter(c => c.kind === kind && !c.dead);
+      if (live.length < 2 && k.comeBack) {
+        const lastDeath = Math.max(-1e9, ...sim.creatures.filter(c => c.kind === kind && c.dead).map(c => c.diedAt));
+        if (t - lastDeath >= k.comeBack.afterDays * MIN_PER_DAY) {
+          for (let i = 0; i < k.comeBack.count; i++) spawn(kind, rng.pick(treeEdge));
+          record(sim, { kind: 'came back', level: 'goal', text: `${k.many[0].toUpperCase() + k.many.slice(1)} have been seen at the edge of the woods again`,
+            who: [], known: Object.fromEntries(present().filter(a => a.role !== 'child').slice(0, 4).map(a => [a.id, 'saw it'])) });
+        }
+      }
       if (live.length >= 2 && live.length < k.breed.max && rng.chance(1 / k.breed.everyDays)) spawn(kind, rng.pick(live).home);
     }
   }

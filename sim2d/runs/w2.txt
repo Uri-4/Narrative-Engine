@@ -1,0 +1,1660 @@
+seed 5, 29 villagers, voicing 3.4000000000000004% of adult talks, lens "evidence"
+
+── day 0 02:21 · Osric Marsh & Aelfwynn Marsh · open · BORN
+   Osric: I don't see how the Lord's steward can be trusted, especially now that the harvest is poor and a hungry winter looms.
+   Aelfwynn: You are taking it out on Leofren, he does have to deal with difficult news from time to time.
+   Osric: News doesn't necessarily come from the steward's lips. What about the bandits and the cart of salt that never arrived? Some say it was a warning sign, others just bad luck.
+   Aelfwynn: You worry a lot, but sometimes I think you jump to conclusions, blaming everyone except yourself.
+   ⇒ born      Osric Marsh: "Leofren is untrustworthy."
+   ⇒ born      Aelfwynn Marsh: "Aelfwynn defends Leofren"
+   ⇒ born      Osric Marsh: "Bandits and missing salt cart"
+   ⇒ born      Aelfwynn Marsh: "Osric jumps to conclusions"
+
+   ◇ day 0 04:47 Wild hogs rooted up Aldred Cotter's strip of the fields  [spoil; 1 know]
+── day 0 11:08 · Tostig Brook & Cuthbert Ashby · t3 · BORN
+   Tostig: I saw Godwin talking to Leofrun Ashby by the well this morning, and he was shaking his head a lot.
+   Cuthbert: That doesn't sound right. Godwin's always got some excuse for why the crops didn't come through. I wouldn't put it past him to be taking advantage of Leofrun too.
+   Tostig: You don't think Godwin would do that, but he's always been quick with words when someone asks for help.
+   Cuthbert: You know how much Godwin loves to talk about his troubles. I reckon if he'd really had a problem with the harvest, Leofrun would be looking worried, not just chatting with him like they're old friends.
+   ⇒ born      Tostig Brook: "Godwin talks to Leofrun Ashby"
+   ⇒ born      Cuthbert Ashby: "Godwin takes advantage of Leofrun"
+   ⇒ born      Cuthbert Ashby: "Godwin has a problem with harvest"
+   ⇒ restated  Tostig Brook: "Godwin talks of his troubles"  ≈ n6 (shares 67% of its words)
+
+── day 0 14:15 · Osric Marsh & Sigeric Fenn · t2 · BORN
+   Osric: You're the one who's been asking so many questions about that missing salt shipment, you think there's something fishy going on?
+   Sigeric: No, I was just wondering what happened to it. But now that you mention it, how would the traders explain why they couldn't deliver the salt? They passed through last harvest and were talking about their profits...
+   Osric: What's their profit if they can't even move a cartload of salt? That doesn't sound like a trade gone sour.
+   Sigeric: They're used to taking risks, you'd think. But it seems the risk is on us, the ones who buy their goods. I saw Leofrun collecting tithe this morning, and she seemed... anxious about something.
+   ⇒ born      Osric Marsh: "Traders' profit, trade gone sour"
+   ⇒ born      Sigeric Fenn: "Traders explain salt delivery issue"
+   ⇒ born      Sigeric Fenn: "Leofrun seems anxious about something."
+   ⇒ vague     Osric Marsh: "Osric accuses that something fishy is going on."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+═ day 1 · 0 plotlines: none
+═   people 29 (0 born, 0 died, 0 driven out, 0 raids, 0 sicknesses) · 4 wild hogs · load 0 calls
+═   goals 0 · ended 0 (0 met) · ledger 1 · secrets 0 · communal 0 · live beliefs 11
+   ◇ day 1 00:10 Wild hogs rooted up Hild Cotter's strip of the fields  [spoil; 1 know]
+── day 1 07:16 · Eadmund Reeve & Sigeric Fenn · t2 · BORN
+   Eadmund: I don't see the point in all this fuss, the traders should know how their goods are delivered.
+   Sigeric: You must be talking about those eastern traders, what with them saying they were delayed by bad roads and what. I've heard 'em, got in here before harvest, full of empty words.
+   Eadmund: You think the traders have all the answers, do you? That's just it, they're not from around here, so how can we trust their tale.
+   Sigeric: You don't know nothing about them traders, but your wife Godgifu said she had a word with one of them, and he seemed mighty worried. What did you say she told him?
+   ⇒ born      Sigeric Fenn: "Sigeric: Eastern traders are empty words"
+   ⇒ born      Sigeric Fenn: "Godgifu told Sigeric about eastern trader worries"
+   ⇒ born      Eadmund Reeve: "Eadmund: The traders are not from around here, so we cannot trust their tale."
+   ⇒ born      Eadmund Reeve: "Eadmund: The traders should know how their goods are delivered."
+
+── day 1 08:32 · Godwin Thatch & Werburh Fenn · t6 · BORN
+   Godwin: If the wild hogs are to be blamed for Aldred's misfortune, then perhaps we should direct our anger at those who've been buying up grain from him, or at least paying fair prices.
+   Werburh: The grain buyers? What business is that of ours, just because Aldred's work wasn't done properly?
+   Godwin: Fairness in buying isn't a local matter, if it means we have less food to keep our families warm, then I'd rather see the grain buyers brought to account than the wild hogs, at least that's something tangible.
+   Werburh: If you're going after the grain buyers, how will you be sure they're doing right by Aldred, and what if it means we lose our own customers who buy from him?
+   ⇒ born      Godwin Thatch: "Grain buyers have been buying up grain from Aldred at unfair prices."
+   ⇒ restated  Godwin Thatch: "Wild hogs are to blame"  ≈ n5 (shares 67% of its words)
+   ⇒ vague     Werburh Fenn: "If Godwin pursues the grain buyers, he may lose customers who buy from Aldred."  [not a claim: only a what-if]
+
+── day 1 09:53 · Osric Marsh & Sigeric Fenn · t5 · BORN
+   Osric: I've not seen any of the eastern traders since they passed through before harvest, it's a wonder they still have anything left on their carts, especially after what happened to our own caravan last year.
+   Sigeric: You don't really think that's all there is to it, do you?
+   Osric: You're talking about the salt shipment that never arrived, and I've been thinking maybe that's what happened - not just that the traders are empty words.
+   Sigeric: You think too much of it, perhaps. The bandits on the road would explain a fair share of that missing salt.
+   ⇒ born      Osric Marsh: "Bandits stole salt shipment"
+   ⇒ restated  Sigeric Fenn: "Bandits on the road stole salt"  ≈ n18 (shares 75% of its words)
+   ⇒ vague     Osric Marsh: "The eastern traders have not passed through the village since before harvest."  [not a claim: only repeats the setting, which everyone already knows]
+   ⇒ vague     Sigeric Fenn: "There is more to the situation than just the traders' empty carts."  [not a claim: opens on a pronoun, so it names no one]
+
+   ◆ day 1 11:46 Godgifu Thatch was killed by the wild hogs  [death; 7 know]
+── day 1 15:58 · Osric Marsh & Sigeric Fenn · t2 · BORN
+   Osric: I've been watching the road and I've not seen a single bandit yet, you seem like someone who's always out there, what makes you think it was them?
+   Sigeric: I've heard tales from travelers who passed through here on their way to the market town, and now that the salt hasn't arrived, I reckon something's amiss with the traders, not the road itself.
+   Osric: You're giving the traders too much credit, if they'd been so honest about their business, there wouldn't be a dispute over it.
+   Sigeric: You seem like someone who's seen your share of disputes between folk and the land, I wonder what you think is driving Godwin Thatch to say he had such a poor harvest this year.
+   ⇒ born      Osric Marsh: "Disputes over land are common"
+   ⇒ born      Sigeric Fenn: "Godwin Thatch has been dishonesty about his harvest."
+   ⇒ born      Sigeric Fenn: "Traders involved in dispute over goods"
+   ⇒ vague     Osric Marsh: "Osric accuses bandits."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+   ✦ day 1 18:00 Wynflaed Hale resolves to find out the truth about Godgifu Thatch
+   ✦ day 1 18:00 Godwin Thatch resolves to find out the truth about Godgifu Thatch
+   ✦ day 1 18:00 Werburh Fenn resolves to find out the truth about Godgifu Thatch
+   ✦ day 1 18:00 Tostig Brook resolves to find out the truth about Godgifu Thatch
+   ✦ day 1 18:00 Cuthbert Ashby resolves to find out the truth about Godgifu Thatch
+   ✎ day 1 18:00 Wynflaed Hale now works toward: Wynflaed must investigate the claims about the wild hogs
+   ✎ day 1 18:00 Wynflaed Hale plans (Cuthbert Ashby joined): hunt · find clues from the wild hogs' tracks
+   ◆ day 1 18:37 The last of the wild hogs near Ashwick was killed by Tostig Brook  [end of a kind; 13 know]
+   ◇ day 1 18:38 Wynflaed Hale and 3 others hunted the wild hogs and killed 2  [hunt; 11 know]
+── day 1 19:00 · Osric Marsh & Aelfwynn Marsh · t1 · BORN
+   Osric: I've seen Leofren collecting tithe from the villagers and I know what it's like to rely on those sums for my own farm, if he's taking more than his fair share I suspect Godwin Thatch is getting shortchanged.
+   Aelfwynn: You seem troubled by the situation, but perhaps we should be looking closer at Godwin himself, rather than blaming him. Has he not always been careful with his own accounts?
+   Osric: You think Godwin's honesty is beyond question, but I've seen him quietly boasting about a fine harvest this autumn, when I know the land was poor and the rains failed - it seems he's more concerned with his own reputation than the well-being of our community.
+   Aelfwynn: You've been noticing Godwin's boasting, have you? That does sound suspiciously like someone trying too hard to present a better face. What makes you think Leofren might be taking more than his due from us?
+   ⇒ born      Aelfwynn Marsh: "Godwin's honesty is not beyond question."
+   ⇒ born      Osric Marsh: "Godwin Thatch is dishonest with accounts"
+   ⇒ restated  Osric Marsh: "Godwin Thatch has boasted about a fine harvest"  ≈ n21 (shares 60% of its words)
+   ⇒ vague     Aelfwynn Marsh: "Aelfwynn wonders what makes Osric think Leofren might be taking more than his due from the villagers."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 1 19:45 · Hild Cotter & Tostig Brook · t9 · BORN
+   Hild: I've heard that Godgifu was out in the fields just after dawn and found dead - must have been something or someone she saw.
+   Tostig: You think it was one of the hogs, don't you?
+   Hild: I've seen some tracks near my own land that looked like they were made by big pigs, but I've also seen what those hogs can do when they're hungry.
+   Tostig: You think Godgifu just wandered out into the fields alone, expecting them not to be there.
+   ⇒ born      Hild Cotter: "Hild has seen big pig tracks near her land."
+   ⇒ born      Tostig Brook: "Godgifu wandered out alone into fields"
+   ⇒ born      Hild Cotter: "Godgifu was found dead."
+   ⇒ vague     Tostig Brook: "It was one of the hogs."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 20:21 · Tostig Brook & Wulfrun Brook · t9 · BORN
+   Tostig: I've been looking at the fields and I could have sworn I saw Werburh Fenn with a gun at dawn yesterday morning.
+   Wulfrun: You look like you've seen something you didn't want to see, what were you thinking to bring it up now?
+   Tostig: I just don't want Godgifu's death left unsaid any longer. It doesn't feel right.
+   Wulfrun: You seem troubled about this, and the fields have been dry enough that we can see anyone moving around easily - what makes you think Werburh had a gun?
+   ⇒ born      Wulfrun Brook: "Godgifu's death is unsaid and Tostig is troubled by it."
+   ⇒ born      Wulfrun Brook: "Werburh had a gun"
+   ⇒ born      Tostig Brook: "The fields are dry, anyone visible"
+   ⇒ born      Tostig Brook: "Werburh Fenn was seen with gun"
+
+═ day 2 · 1 plotlines: find out the truth about Godgifu Thatch (5)
+═   people 28 (0 born, 1 died, 0 driven out, 0 raids, 0 sicknesses) · 0 wild hogs · load 99 calls
+═   goals 5 · ended 0 (0 met) · ledger 5 · secrets 0 · communal 0 · live beliefs 32
+   ✦ day 2 00:00 Aldred Cotter resolves to stop the hunters
+   ✦ day 2 00:00 Wynflaed Hale resolves to stop the hunters
+   ✦ day 2 00:00 Wulfrun Brook resolves to stop the hunters
+   ✦ day 2 00:00 Tostig Brook resolves to stop the hunters
+   ✎ day 2 00:00 Wynflaed Hale now works toward: Wynflaed Hale must gather more evidence about Godgifu Thatch
+   ✎ day 2 00:00 Wulfrun Brook doubts Wynflaed Hale's way
+   ✎ day 2 00:00 Wynflaed Hale plans (deed done (killed 2)): confront · find out if Godwin knows more about the hunters
+   ✎ day 2 00:00 Aldred Cotter now works toward: Aldred Cotter believes Tostig Brook is the last hunter
+   ✎ day 2 00:00 Aldred Cotter plans (Tostig Brook joined): confront · find out if he hunted alone or with others
+── day 2 00:13 · Wulfstan Hale & Wynflaed Hale · t12 · BORN
+   Wulfstan: I'm not sure I believe that story about hunting those wild hogs myself; it sounds like someone trying to cover up the truth about Godgifu's death.
+   Wynflaed: It sounds like there's more to it than we're being told, doesn't it?
+   Wulfstan: You know how Aldred Cotter is always talking, maybe someone found out his business dealings aren't so wholesome and that's what people are trying to spin.
+   Wynflaed: You'd think Godgifu was just a victim of bad luck with those wild hogs, but I've been noticing you've been looking rather... eager to believe that story about hunting them.
+   ⇒ born      Wulfstan Hale: "Aldred Cotter has questionable business dealings"
+   ⇒ born      Wynflaed Hale: "Wulfstan hunts wild hogs"
+   ⇒ duplicate Wynflaed Hale: "Godgifu's death was not as told"  ≈ n29 (shares 67% of its words)
+   ⇒ vague     Wulfstan Hale: "Someone found out about Aldred Cotter's shady business dealings."  [not a claim: opens on a pronoun, so it names no one]
+
+   ✦ day 2 06:00 Godwin Thatch resolves to stop the hunters
+   ✎ day 2 06:00 Aldred Cotter ✗ lost: Aldred Cotter believes Tostig Brook is the last hunter
+   ✎ day 2 06:00 Aldred Cotter now works toward: Aldred Cotter believes Tostig Brook is the last hunter
+   ✎ day 2 06:00 Aldred Cotter plans (Godwin Thatch joined): confront · confront Tostig Brook at the smithy about your involvement with the hunters
+   ◆ day 2 06:00 Tostig Brook hunted and killed the last wild hog, refuting Aldred's belief  [setback; 5 know]
+── day 2 06:12 · Wynflaed Hale & Godwin Thatch · t12 · BORN
+   Wynflaed: I saw the way Aldred's eyes were on Tostig when we brought back those wild hogs. It seems he suspects something more than just coincidence.
+   Godwin: That eye looks like a fish hooked by its own hook, I reckon it's got nothing to do with his farming troubles, now that the crops are blighted anyway.
+   Wynflaed: You're missing something there. What caught my eye was the way Aldred spoke about the crop damage, like he was trying to deflect attention from what really happened to Godgifu Thatch.
+   Godwin: It's been said she was killed by the wild hogs, but it seemed to me like that's a story Aldred tells everyone. I wonder if he's using that as an excuse for his own failures in the fields this year.
+   ✶ news: "Wynflaed Hale confronted Godwin Thatch about the wild hogs and hunters" (seen by Aldred Cotter, Hild Cotter, Edric Cotter, Eadgyth Cotter, Wulfstan Hale, Oswin Thatch, Cyneburh Thatch, Eadmund Reeve)
+   ✦ Wynflaed Hale did their step (confront Godwin Thatch)
+   ⇒ born      Wynflaed Hale: "Aldred suspects something more than just coincidence."
+   ⇒ born      Godwin Thatch: "Aldred has nothing to do with his farming troubles."
+   ⇒ restated  Wynflaed Hale: "Thatch Godgifu"  ≈ n19 (shares 100% of its words)
+   ⇒ restated  Godwin Thatch: "Aldred killed Godgifu Thatch"  ≈ n19 (shares 75% of its words)
+
+── day 2 06:25 · Aldred Cotter & Tostig Brook · t12 · BORN
+   Aldred: You know Wynflaed Hale and three others went after those hogs, and you're the last one left I've heard of. What are you waiting for?
+   Tostig: It's not about being the last one left, it's about making sure those hogs don't come back out here after dark. You and Wynflaed know that already, so I'm just waiting to see if you two will take some responsibility for what they did.
+   Aldred: It's not your place to question my actions, you're the one who said you killed the last hog after Wynflaed took care of the first pair. What makes you think I'm going to just step up and claim responsibility like a fool?
+   Tostig: You know Godgifu Thatch was killed by those hogs, and it's not something we can just forget, is it?
+   ✶ news: "Aldred Cotter confronted Tostig Brook about your involvement with the hunters" (seen by Edric Cotter, Osric Marsh, Wigmund Reeve, Sigeric Fenn, Wulfrun Brook, Beorn Brook)
+   ✦ Aldred Cotter is angry
+   ✦ Aldred Cotter did their step (confront Tostig Brook)
+   ⇒ born      Tostig Brook: "Hogs will come out after dark"
+   ⇒ born      Aldred Cotter: "Aldred is not taking responsibility"
+   ⇒ restated  Aldred Cotter: "Wynflaed hunted hogs"  ≈ n23 (shares 100% of its words)
+   ⇒ restated  Tostig Brook: "Godgifu Thatch was killed by hogs"  ≈ n19 (shares 100% of its words)
+
+── day 2 08:00 · Werburh Fenn & Tostig Brook · t12 · BORN
+   Werburh: You seem to know these wild hogs all too well, do you?
+   Tostig: It's just what happens when your crops are already failing, I reckon.
+   Werburh: Failing crops can bring out a lot of desperation. Is that why I've been seeing some folks around here talking about trading grain at lower prices?
+   Tostig: People like Godwin Thatch would be more worried about finding ways to get rid of those hogs than thinking about the price of grain.
+   ⇒ born      Werburh Fenn: "Failing crops bring desperation"
+   ⇒ born      Tostig Brook: "Tostig talks of grain prices falling"
+   ⇒ duplicate Werburh Fenn: "Godwin Thatch worries about hogs"  ≈ n36 (shares 75% of its words)
+   ⇒ vague     Tostig Brook: "People like Godwin Thatch are more concerned with getting rid of wild hogs than worrying about grain prices."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 2 08:39 · Wulfstan Hale & Eadmund Reeve · t15 · BORN
+   Wulfstan: I've seen Wynflaed arguing with Godwin himself not long after the hogs were killed, seemed like a right old fuss over nothing.
+   Eadmund: That's odd, you say? Usually Godwin'd be more careful who he talks to about such things.
+   Wulfstan: You seem to think Godwin might know more than we do, but I've heard him talk about his own troubles with the wild hogs on the stream side, not like that.
+   Eadmund: You're right, it's a shame that neither of you are telling us what really happened. If Wynflaed had just talked to her husband about the hunters, why did she have to go and have an argument with Godwin too?
+   ⇒ born      Eadmund Reeve: "Wynflaed should have talked husband instead Godwin"
+   ⇒ born      Wulfstan Hale: "Wulfstan: Wynflaed argues with Godwin"
+   ⇒ born      Eadmund Reeve: "Wild hogs are a bigger problem"
+   ⇒ restated  Wulfstan Hale: "Godwin has troubles with wild hogs"  ≈ n36 (shares 75% of its words)
+
+── day 2 11:10 · Wynflaed Hale & Wulfrun Brook · t12 · BORN
+   Wynflaed: I don't know about the wild hogs being a disaster for our crops yet, but it's clear they're not going away on their own.
+   Wulfrun: I saw what you and three others did last week. Two wild hogs dead, that's good news, but I'm worried about the other ones still out there.
+   Wynflaed: I should be glad someone is thinking of something more than just blaming Aldred for his troubles.
+   Wulfrun: You can't avoid blame that easily. What do you think would happen if we didn't take care of the problem?
+   ⇒ born      Wynflaed Hale: "Wynflaed: The wild hogs are not going away on their own."
+   ⇒ duplicate Wulfrun Brook: "Wild hogs will overrun"  ≈ n5 (shares 67% of its words)
+   ⇒ restated  Wynflaed Hale: "Aldred troubles Wynflaed"  ≈ n38 (shares 67% of its words)
+   ⇒ restated  Wulfrun Brook: "Wulfrun: Wynflaed killed 5 hogs"  ≈ n23 (shares 75% of its words)
+
+── day 2 11:25 · Werburh Fenn & Cuthbert Ashby · t1 · BORN
+   Werburh: I've seen the way Godwin Thatch looks at Leofrun, like he's got a hand in her purse, if you ask me.
+   Cuthbert: That's just a look, not much of one. You know how men can be, always looking after business dealings with the ladies around them.
+   Werburh: You've been selling your grain at those higher prices then? I recall Tostig saying something about that too, and you were all smiles when he did.
+   Cuthbert: You're one to talk, with your sharp eye always watching everyone's business. What makes you think Godwin is up to no good? Is it because he's selling grain at a profit? That's just common sense for a reeve, not suspicious at all.
+   ⇒ born      Cuthbert Ashby: "Werburh watches everyone's business"
+   ⇒ born      Cuthbert Ashby: "Godwin's look"
+   ⇒ born      Werburh Fenn: "Godwin Thatch gazes at Leofrun suspiciously"
+   ⇒ born      Werburh Fenn: "Cuthbert sells grain at higher prices"
+
+── day 2 11:45 · Godwin Thatch & Werburh Fenn · t12 · BORN
+   Godwin: I don't think the wild hogs are just a one-time problem, I've seen them getting bolder by the day.
+   Werburh: I'm not sure I trust your word that they're just getting bolder, you've always been quick to blame others for our troubles, what's it got to do with your farm?
+   Godwin: My own trouble is none of the wild hogs' doing, I can tell you that much.
+   Werburh: You seem to be getting defensive about something that doesn't involve the wild hogs. What's going on with your farm that's got you so agitated?
+   ✦ Werburh Fenn is angry
+   ⇒ born      Werburh Fenn: "Godwin blames others for troubles"
+   ⇒ born      Godwin Thatch: "Godwin's farm fails"
+   ⇒ restated  Werburh Fenn: "Godwin's farm troubles"  ≈ n53 (shares 67% of its words)
+   ⇒ restated  Godwin Thatch: "Godwin: The wild hogs are becoming aggressive"  ≈ n36 (shares 60% of its words)
+
+   ✦ day 2 12:00 Hild Cotter resolves to resolve the wild hog issue
+   ✦ day 2 12:00 Wulfstan Hale resolves to resolve the wild hog issue
+   ✦ day 2 12:00 Eadmund Reeve resolves to resolve the wild hog issue
+   ✦ day 2 12:00 Osric Marsh resolves to confrontation resolved
+   ✦ day 2 12:00 Sigeric Fenn resolves to confrontation resolved
+   ✎ day 2 12:00 Wynflaed Hale plans (step done): confront · find out if Godwin knows more about the hunters
+   ✎ day 2 12:00 Aldred Cotter plans (step done): confront · get Tostig to admit or deny his involvement
+   ✎ day 2 12:00 Hild Cotter now works toward: Hild learns more about Wynflaed's confrontation
+   ✎ day 2 12:00 Hild Cotter plans (Eadmund Reeve joined): confront · find out his side of the story
+   ✎ day 2 12:00 Osric Marsh now works toward: Aldred Cotter must provide evidence of Tostig Brook's involvement with the hunters
+   ✎ day 2 12:00 Osric Marsh plans (Sigeric Fenn joined): confront · Find proof from Aldred to show Tostig's guilt
+── day 2 12:05 · Wynflaed Hale & Godwin Thatch · t12 · BORN
+   Wynflaed: The blighted fields won't take care of themselves; we need a plan if the crops are going to survive the winter, not just rely on the hunters and their... luck.
+   Godwin: Luck isn't always what it seems when there's grain left to buy at inflated prices from Aldred Cotter.
+   Wynflaed: If there was something more behind that salt shipment, which apparently didn't make its way here despite the talk of bandits on the road... perhaps we should look into why it's not arriving.
+   Godwin: There are many hands reaching for the grain from those blighted fields. Maybe the real problem isn't what's happening out in the countryside, but who's getting rich off of it.
+   ✶ news: "Wynflaed Hale confronted Godwin Thatch about the wild hogs and hunters" (seen by Godgifu Thatch, Werburh Fenn, Tostig Brook, Cuthbert Ashby)
+   ✦ Wynflaed Hale did their step (confront Godwin Thatch)
+   ⇒ born      Godwin Thatch: "Godwin: Grain profiteers are the real problem"
+   ⇒ born      Wynflaed Hale: "Wynflaed: The blighted fields won't survive winter"
+   ⇒ born      Wynflaed Hale: "Wynflaed: If there was something more behind that salt shipment, which apparently didn't make its way here despite the talk of bandits on the road... perhaps we should look into why it's not arriving."
+   ⇒ born      Godwin Thatch: "Godwin: Grain prices are a scam"
+
+── day 2 12:24 · Osric Marsh & Aldred Cotter · t17 · BORN
+   Osric: You must have told Sigeric Fenn I was involved with the hunters, didn't you?
+   Aldred: What makes you think that's what happened?
+   Osric: It would be your own fault for not telling him about it in the first place. If you had just kept quiet when Sigeric mentioned it, I wouldn't even be having this conversation with you right now.
+   Aldred: It's not something that can be hidden so easily, and besides, Sigeric is the one who was drinking at the tavern most nights. That would have been a pretty easy thing for him to mention, if he had noticed anything.
+   ✶ news: "Osric Marsh confronted Aldred Cotter about evidence of Tostig Brook's involvement with hunters" (seen by Sigeric Fenn)
+   ✦ Osric Marsh is angry
+   ✦ Osric Marsh did their step (confront Aldred Cotter)
+   ⇒ born      Osric Marsh: "Aldred wouldn't be here if quiet"
+   ⇒ born      Aldred Cotter: "Sigeric drank at tavern most nights"
+   ⇒ born      Aldred Cotter: "Osric wondered what happened"
+   ⇒ born      Osric Marsh: "Osric accused Sigeric Fenn of telling Aldred"
+
+── day 2 12:59 · Hild Cotter & Godwin Thatch · t15 · BORN
+   Hild: What could Wynflaed have hoped to accomplish by confronting you about the wild hogs?
+   Godwin: I reckon he just wanted us to know what really happened.
+   Hild: It sounds like there's more to it than that. You were farming near my strip of land, and I've lost half the crops to those blasted hogs already - is there a connection between Wynflaed's talk and your own troubles with them?
+   Godwin: It sounds like our problems with wild hogs are more connected than I thought.
+   ✶ news: "Hild Cotter confronted Godwin Thatch about wild hogs and hunters" (seen by Wynflaed Hale, Godgifu Thatch, Werburh Fenn, Tostig Brook)
+   ✦ Hild Cotter did their step (confront Godwin Thatch)
+   ✦ Godwin Thatch Hild Cotter came to you to resolve the wild hog issue: joins → resolve the wild hog issue
+   ✦ Wynflaed Hale saw Hild Cotter confront Godwin Thatch: joins → resolve the wild hog issue
+   ✦ Godgifu Thatch saw Hild Cotter confront Godwin Thatch: joins → resolve the wild hog issue
+   ✦ Werburh Fenn saw Hild Cotter confront Godwin Thatch: joins → resolve the wild hog issue
+   ⇒ born      Hild Cotter: "Godwin's farm is plagued by hogs"
+   ⇒ born      Godwin Thatch: "Godwin acknowledges wild hogs problem link"
+   ⇒ restated  Hild Cotter: "Godwin is wary of Wynflaed"  ≈ n36 (shares 67% of its words)
+   ⇒ restated  Godwin Thatch: "Wynflaed knows the wild hogs truth"  ≈ n23 (shares 60% of its words)
+
+── day 2 13:03 · Aldred Cotter & Tostig Brook · t12 · BORN
+   Aldred: We both know the hogs won't be the problem, you say that because you're still here, and I'll keep hunting them until there's nothing left.
+   Tostig: But what if we don't need to hunt them all down, just a few of them? Maybe they're the ones that are causing most of the damage.
+   Aldred: What makes you think we can control which hogs are hunting and which are being hunted, when we don't even know what's driving them out in the first place?
+   Tostig: Maybe if we stopped trying to kill every last hog, we'd be more likely to figure out why they're causing so much trouble.
+   ✶ news: "Aldred Cotter confronted Tostig Brook about your involvement with the hunters" (seen by Hild Cotter, Wynflaed Hale)
+   ✦ Aldred Cotter did their step (confront Tostig Brook)
+   ⇒ born      Tostig Brook: "Hogs cause trouble, Tostig predicts stopping hunting"
+   ⇒ born      Aldred Cotter: "Controlling hogs is impossible."
+   ⇒ duplicate Tostig Brook: "A few hogs might be the problem."  ≈ n46 (shares 67% of its words)
+   ⇒ vague     Aldred Cotter: "Aldred accuses hogs are causing damage."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 13:33 · Hild Cotter & Eadmund Reeve · t15 · BORN
+   Hild: I don't trust him enough to believe he's doing this out of the goodness of his heart; I think there's more to it than Wynflaed letting loose with Godwin like that.
+   Eadmund: You seem to have a personal stake in how this plays out. What's it for you?
+   Hild: My fields are nearly ruined because of those hogs, and I won't be able to make ends meet without someone taking responsibility.
+   Eadmund: You're worried that Wynflaed's words might not do much good if it means he has to start paying more for the hunters' protection; if Godwin is already paying more than you are.
+   ✦ Hild Cotter is angry
+   ⇒ born      Hild Cotter: "Wynflaed has ulterior motives"
+   ⇒ born      Eadmund Reeve: "Hild has a stake in outcome"
+   ⇒ vague     Eadmund Reeve: "Hild is worried about increased costs for hunters' protection."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Hild Cotter: "Her fields are ruined due to the hogs."  [not a claim: opens on a pronoun, so it names no one]
+
+   ✦ day 2 18:00 Wynflaed Hale resolves to resolve the wild hog issue
+   ✦ day 2 18:00 Godwin Thatch resolves to resolve the wild hog issue
+   ✦ day 2 18:00 Godgifu Thatch resolves to resolve the wild hog issue
+   ✦ day 2 18:00 Werburh Fenn resolves to resolve the wild hog issue
+   ✦ day 2 18:00 Aldred Cotter resolves to confrontation resolved
+   ✦ day 2 18:00 Hild Cotter resolves to confrontation resolved
+   ✦ day 2 18:00 Tostig Brook resolves to confrontation resolved
+   ✎ day 2 18:00 Wynflaed Hale now works toward: Hild Cotter believes Godwin Thatch knows more about the hunters
+   ✎ day 2 18:00 Wynflaed Hale plans (step done): confront · find out more from Godwin
+   ✎ day 2 18:00 Osric Marsh ✓ got: Aldred Cotter must provide evidence of Tostig Brook's involvement with the hunters
+   ✎ day 2 18:00 Osric Marsh now works toward: Aldred Cotter must present the evidence to the village
+   ✎ day 2 18:00 Tostig Brook doubts Osric Marsh's way
+   ✎ day 2 18:00 Osric Marsh plans (Tostig Brook joined): confront · gather more proof from Sigeric Fenn at the tavern
+   ✎ day 2 18:00 Hild Cotter now works toward: Aldred and Osric must prove Tostig's involvement with hunters
+   ✎ day 2 18:00 Tostig Brook ⚡ broke away from Hild Cotter's plotline
+   ✎ day 2 18:00 Aldred Cotter ⚡ follows Tostig Brook
+   ✎ day 2 18:00 Sigeric Fenn ⚡ follows Tostig Brook
+   ✎ day 2 18:00 Hild Cotter plans (step done): confront · get Tostig to admit or deny hunting involvement
+   ✎ day 2 18:00 Aldred Cotter now works toward: Aldred Cotter must find conclusive proof of Tostig Brook's involvement
+   ✎ day 2 18:00 Aldred Cotter plans (step done): confront · question Tostig hard about his true intentions
+   ✎ day 2 18:00 Tostig Brook now works toward: Tostig must ensure all confrontations are fully resolved
+   ✎ day 2 18:00 Tostig Brook plans (broke away): confront · clear things up with Aldred in his own domain
+   ◆ day 2 18:00 Tostig Brook's involvement with hunters was proven by Osric and Aldred  [objective got; 5 know]
+   ◆ day 2 18:00 Tostig Brook broke with Hild Cotter over how to confrontation resolved  [split; 5 know]
+── day 2 18:02 · Osric Marsh & Sigeric Fenn · t17 · BORN
+   Osric: If Aldred's got proof, then maybe he's finally telling the truth about what really happened to that salt cart.
+   Sigeric: But if Aldred's just trying to cover his own tracks with Godwin Thatch, that's not much of a comfort for us.
+   Osric: Maybe it's better if we don't assume he's just spinning tales, then we'll know what really happened.
+   Sigeric: But if Aldred's got proof, that means there is something to the talk about the salt cart and who might've taken it.
+   ✦ Osric Marsh said they mean to know what really happened
+   ⇒ born      Osric Marsh: "Aldred's guilt questioned"
+   ⇒ born      Osric Marsh: "The truth about the salt cart may be revealed if proof exists."
+   ⇒ born      Sigeric Fenn: "Godwin Thatch is involved in a cover-up."
+   ⇒ restated  Sigeric Fenn: "Salt cart will be revealed"  ≈ n73 (shares 100% of its words)
+
+── day 2 18:23 · Hild Cotter & Tostig Brook · t17 · BORN
+   Hild: You're the one Aldred was talking about when he said you broke with me.
+   Tostig: That's what I've been told.
+   Hild: I think that's a misunderstanding - what I heard from Osric and Aldred is that they saw you coming into the tavern after it happened, not that you broke with me.
+   Tostig: It sounds like we both know what really went on.
+   ✶ news: "Hild Cotter confronted Tostig Brook about your involvement with hunters" (seen by Cyneburh Thatch, Eadburh Reeve, Wigmund Reeve, Sigeric Fenn, Saethryth Fenn, Wulfric Fenn, Wulfrun Brook)
+   ✦ Hild Cotter is angry
+   ✦ Hild Cotter did their step (confront Tostig Brook)
+   ⇒ born      Tostig Brook: "Tostig knows what happened at tavern"
+   ⇒ duplicate Hild Cotter: "Hild disputes Tostig, Osric and Aldred"  ≈ n58 (shares 60% of its words)
+   ⇒ restated  Hild Cotter: "Tostig breaks with Hild"  ≈ n71 (shares 67% of its words)
+   ⇒ vague     Tostig Brook: "To being told about the incident."  [not a claim: a fragment, not a whole statement]
+
+── day 2 18:33 · Aldred Cotter & Tostig Brook · t17 · BORN
+   Aldred: I saw Wynflaed and the others after they killed those hogs, what's that got to do with you?
+   Tostig: That looks like a lot of extra information just to say nothing, doesn't it?
+   Aldred: You know Wynflaed and the others already told me about it, what's left unsaid is why they didn't think you needed to be made aware?
+   Tostig: You should have asked me that directly from the start instead of letting someone else fill in the gaps.
+   ✶ news: "Aldred Cotter confronted Tostig Brook about your involvement with the hunters" (seen by Hild Cotter, Edric Cotter, Osric Marsh, Cyneburh Thatch, Eadburh Reeve, Wigmund Reeve, Werburh Fenn, Sigeric Fenn, Wulfrun Brook, Osgyth Brook, Cuthbert Ashby)
+   ✶ news: "Tostig Brook confronted Aldred Cotter about your involvement with hunters" (seen by Hild Cotter, Edric Cotter, Osric Marsh, Cyneburh Thatch, Wigmund Reeve, Werburh Fenn, Sigeric Fenn, Wulfrun Brook, Osgyth Brook, Cuthbert Ashby)
+   ✦ Aldred Cotter is angry
+   ✦ Aldred Cotter did their step (confront Tostig Brook)
+   ✦ Eadburh Reeve saw Aldred Cotter confront Tostig Brook: joins → confrontation resolved
+   ✦ Wulfrun Brook saw Aldred Cotter confront Tostig Brook: joins → confrontation resolved
+   ✦ Tostig Brook did their step (confront Aldred Cotter)
+   ✦ Cuthbert Ashby saw Tostig Brook confront Aldred Cotter: joins → confrontation resolved
+   ⇒ born      Tostig Brook: "Aldred avoids Tostig directly"
+   ⇒ born      Aldred Cotter: "Wynflaed and others spoke of him"
+   ⇒ born      Aldred Cotter: "Aldred saw Wynflaed and others"
+   ⇒ vague     Tostig Brook: "That's a lot of extra information just to say nothing."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 18:33 · Wynflaed Hale & Godwin Thatch · t15 · BORN
+   Wynflaed: I mean to know what's behind the talk that I had a row with you about wild hogs and hunters - was it just Aldred being protective of his own interests?
+   Godwin: I don't think Aldred's motives are my business, but it does seem odd that both of us would end up on the same side about this wild hog issue, if it was just about personal protection.
+   Wynflaed: You seem to be saying that Aldred might know more than you think about why I confronted him.
+   Godwin: It's possible he does. He knows his farm fails if they don't keep the wild hogs under control, and the others who've been hunting them are struggling with the grain prices, so maybe Aldred thinks it's in his own interest to keep people from finding out about it.
+   ✶ news: "Wynflaed Hale confronted Godwin Thatch about the wild hogs and hunters" (seen by Oswin Thatch)
+   ✦ Wynflaed Hale did their step (confront Godwin Thatch)
+   ⇒ born      Godwin Thatch: "Farm fails if hogs aren't controlled"
+   ⇒ born      Wynflaed Hale: "Aldred protects his own interests"
+   ⇒ born      Wynflaed Hale: "Wynflaed confronted Aldred about something"
+   ⇒ restated  Godwin Thatch: "Wynflaed and Aldred on hogs"  ≈ n5 (shares 67% of its words)
+
+── day 2 18:41 · Osric Marsh & Tostig Brook · t17 · BORN
+   Osric: What's there to hide?
+   Tostig: Maybe not about me, but who would be more likely to know what Aldred wants?
+   Osric: It was my brother who came here seeking answers from you.
+   Tostig: But I only talked to him a little while ago. He didn't seem like the one who'd take it that far.
+   ✶ news: "Osric Marsh confronted Tostig Brook about evidence of wild hog involvement" (seen by Aldred Cotter, Hild Cotter, Edric Cotter, Sigeric Fenn)
+   ✦ Osric Marsh did their step (confront Tostig Brook)
+   ⇒ born      Tostig Brook: "Aldred knows his brother's mind"
+   ⇒ born      Osric Marsh: "Tostig hides information about the king"
+   ⇒ vague     Tostig Brook: "His brother did not seem like someone who would take action."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Osric Marsh: "His brother came to Tostig seeking answers."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 18:44 · Wilfrith Wanderer & Wulfstan Hale · t15 · BORN
+   Wilfrith: What's the truth behind Wynflaed and Godwin? I've heard they don't get along.
+   Wulfstan: Don't know what's between them, but I do know that Godwin Thatch was acting strange about those wild hogs; wondered if he was hiding something.
+   Wilfrith: Seems like Godwin might be trying to keep people from talking about the way the hogs ruined our harvests.
+   Wulfstan: What's your take on that?
+   ⇒ born      Wulfstan Hale: "Godwin Thatch might be trying to keep people from talking about that."
+   ⇒ born      Wilfrith Wanderer: "Wild hogs ruined our harvests"
+   ⇒ restated  Wulfstan Hale: "Godwin Thatch was acting strange about wild hogs"  ≈ n36 (shares 67% of its words)
+   ⇒ restated  Wilfrith Wanderer: "Godwin Thatch hides wild hogs"  ≈ n36 (shares 80% of its words)
+
+── day 2 18:55 · Eadburh Reeve & Wilfrith Wanderer · t17 · DUPLICATE
+   Eadburh: I've seen Hild Cotter's look, a mix of worry and warning, when she sees Tostig Brook sitting here at the tavern; what do you think that means?
+   Wilfrith: It sounds like Hild might be trying to send some sort of message through her looks, but if I had to guess, it seems like Tostig is the one getting a warning - he's been drinking here a lot lately.
+   Eadburh: That doesn't seem right. If she were just sending him a warning, wouldn't she look at him with more concern than anger?
+   Wilfrith: You might be thinking that, but I've noticed Tostig's been sitting here most nights after sunset, and Hild's been serving him a bit too much ale if he is.
+   ⇒ duplicate Wilfrith Wanderer: "Hild Cotter fears Tostig Brook"  ≈ n71 (shares 80% of its words)
+   ⇒ restated  Eadburh Reeve: "Hild Cotter looks at Tostig Brook"  ≈ n71 (shares 80% of its words)
+   ⇒ restated  Wilfrith Wanderer: "Tostig, Hild Cotter"  ≈ n71 (shares 100% of its words)
+   ⇒ restated  Eadburh Reeve: "Hild Cotter serves ale to Tostig Brook"  ≈ n71 (shares 67% of its words)
+
+── day 2 19:34 · Aelfwynn Marsh & Osric Marsh · t17 · BORN
+   Aelfwynn: I've heard Godwin Thatch has been complaining about the salt shortage, what does he hope to gain from that?
+   Osric: Godwin's just trying to cover his own tracks, maybe looking for an excuse to blame the village for his poor harvest.
+   Aelfwynn: You seem troubled by his words, and I've seen you speaking with Godwin Thatch before; perhaps we should give him a chance to explain himself?
+   Osric: I think he's hiding something, but what could be worth risking my wrath over?
+   ⇒ born      Aelfwynn Marsh: "Aelfwynn says Osric spoke with Godwin"
+   ⇒ born      Osric Marsh: "Godwin Thatch will risk his wrath over something."
+   ⇒ born      Osric Marsh: "Godwin Thatch hides his tracks"
+   ⇒ restated  Aelfwynn Marsh: "Godwin Thatch has salt"  ≈ n21 (shares 67% of its words)
+
+── day 2 19:46 · Hild Cotter & Wulfstan Hale · t17 · BORN
+   Hild: That Aldred is always looking for trouble.
+   Wulfstan: You're surprised he would go after Tostig? I think that's just a bunch of gossip.
+   Hild: It seems some people can't stop talking about other people's problems.
+   Wulfstan: Trouble or not, it'll only add fuel to the fire if Aldred doesn't give Tostig a hard time about what happened to Godgifu.
+   ✦ Hild Cotter is angry
+   ⇒ born      Hild Cotter: "Aldred seeks conflict"
+   ⇒ born      Wulfstan Hale: "Tostig is being gossiped about."
+   ⇒ born      Wulfstan Hale: "Aldred will give Tostig a hard time about Godgifu."
+   ⇒ vague     Hild Cotter: "Some people can't stop talking about other people's problems."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 2 21:05 · Hild Cotter & Osric Marsh · t17 · BORN
+   Hild: I'm not sure why anyone's making such a fuss over what happened between Aldred and Tostig.
+   Osric: It's because people are getting their stories mixed up. If Sigeric's been drinking at the tavern most nights that's a good place to start looking for the truth.
+   Hild: You're right, of course - it's not fair to Tostig if everyone's jumping on his back without knowing what really went on.
+   Osric: You should be talking to me about how Sigeric fits into all this, but I think the truth is that Aldred knows something we don't.
+   ⇒ born      Osric Marsh: "Sigeric drinks, Aldred and Tostig fought"
+   ⇒ born      Hild Cotter: "Tostig is unfairly maligned."
+   ⇒ born      Hild Cotter: "Something that others do not."
+   ⇒ born      Osric Marsh: "Sigeric drinks at the tavern nightly"
+
+═ day 3 · 5 plotlines: find out the truth about Godgifu Thatch (5); stop the hunters (5); resolve the wild hog issue (7); confrontation resolved (2); confrontation resolved (6, split)
+═   people 28 (0 born, 1 died, 0 driven out, 0 raids, 0 sicknesses) · 0 wild hogs · load 393 calls
+═   goals 14 · ended 0 (0 met) · ledger 19 · secrets 20 · communal 0 · live beliefs 98
+   ✦ day 3 00:00 Eadburh Reeve resolves to confrontation resolved
+   ✦ day 3 00:00 Wulfrun Brook resolves to confrontation resolved
+   ✎ day 3 00:00 Hild Cotter now works toward: Determine if Tostig's admission clarifies the situation
+   ✎ day 3 00:00 Hild Cotter plans (new goal): confront · Get Tostig to clarify his admission
+   ✎ day 3 00:00 Tostig Brook plans (step done): confront · clear Osric's misunderstanding and gather support from Aldred
+   ✎ day 3 00:00 Aldred Cotter ✓ got: Aldred Cotter must find conclusive proof of Tostig Brook's involvement
+   ✎ day 3 00:00 Aldred Cotter now works toward: Confrontation resolved between Aldred and Tostig
+   ✎ day 3 00:00 Aldred Cotter plans (step done): confront · question Tostig hard about his hunters' activities
+   ✎ day 3 00:00 Wynflaed Hale ✗ lost: Hild Cotter believes Godwin Thatch knows more about the hunters
+   ✎ day 3 00:00 Wynflaed Hale now works toward: Find out if Aldred Cotter knows anything about the hunters
+   ✎ day 3 00:00 Godwin Thatch doubts Wynflaed Hale's way
+   ✎ day 3 00:00 Wynflaed Hale plans (step done): confront · find out Aldred's true intentions
+   ✎ day 3 00:00 Osric Marsh plans (step done): confront · gather Hild and find proof in front of Tostig
+   ◆ day 3 00:00 Aldred Cotter proved Tostig Brook's involvement  [objective got; 6 know]
+   ◆ day 3 00:00 Wynflaed Hale kept quiet and resolved to resolve the wild hog issue  [setback; 7 know]
+── day 3 00:31 · Eadburh Reeve & Eadmund Reeve · t17 · BORN
+   Eadburh: I'm not sure why Aldred felt the need to bring Tostig's hunting by wild hogs into this - it seems like a matter between him and Tostig.
+   Eadmund: I think Aldred might be trying to shift attention away from the fact that Godgifu died suddenly, and that's what everyone else is worried about.
+   Eadburh: It doesn't seem like much of a distraction when everyone was talking about how strange Godgifu's death was. That's the real concern right now, not some dispute between two hunters.
+   Eadmund: I've seen Aldred getting restless lately, like there's more to his concern than just Godgifu's passing.
+   ⇒ born      Eadmund Reeve: "Aldred is getting restless lately."
+   ⇒ born      Eadburh Reeve: "Aldred shifts attention from Godgifu"
+   ⇒ born      Eadmund Reeve: "Aldred has more concern than Godgifu"
+   ⇒ duplicate Eadburh Reeve: "Tostig hunts hogs"  ≈ n34 (shares 67% of its words)
+
+── day 3 01:42 · Wynflaed Hale & Wulfstan Hale · t15 · BORN
+   Wynflaed: I've seen Hild talking to Godwin about this before; seems like she's been poking around his farm lately.
+   Wulfstan: That's suspicious. Has Eadmund said anything to anyone?
+   Wynflaed: You haven't told Aldred that Godgifu died of a wild hog attack, and you think it's possible he might have been hiding something about the hunters.
+   Wulfstan: I should check in with Aldred again, make sure his tale matches the truth.
+   ⇒ born      Wulfstan Hale: "Eadmund has not told anyone anything."
+   ⇒ born      Wulfstan Hale: "Wulfstan checks in with Aldred"
+   ⇒ born      Wynflaed Hale: "Wynflaed has seen Hild talking to Godwin about this before."
+   ⇒ born      Wynflaed Hale: "Aldred hides something about hunters"
+
+── day 3 06:01 · Aelfwynn Marsh & Osric Marsh · t17 · BORN
+   Aelfwynn: I think Godwin Thatch's harvest might be more troubled than he lets on, you hear?
+   Osric: I've seen Godwin with a suspicious batch of grain in his storehouse. He's been quiet about it since the last market day.
+   Aelfwynn: You might want to think twice before accusing him, especially if he's been acting so strangely after his own harvest went poorly this year.
+   Osric: I've seen Godwin trying to sell off some of that grain at the market, and I could swear I saw Hild Cotter arguing with him over the price.
+   ⇒ born      Aelfwynn Marsh: "Godwin has been acting strangely after his own harvest went poorly this year."
+   ⇒ born      Aelfwynn Marsh: "Godwin Thatch's harvest is troubled."
+   ⇒ duplicate Osric Marsh: "Godwin has grain"  ≈ n54 (shares 100% of its words)
+   ⇒ duplicate Osric Marsh: "Hild Cotter and Godwin quarrel over grain"  ≈ n63 (shares 60% of its words)
+
+── day 3 06:11 · Wynflaed Hale & Aldred Cotter · t15 · BORN
+   Wynflaed: There's more to that grain shortage than just traders taking advantage of farmers' bad luck. I've seen you talking to Godwin Thatch about how the prices are inflated, and now you're saying it's probably a scam on us?
+   Aldred: What if those traders took advantage of Godwin just as they did us?
+   Wynflaed: Maybe you think that's what happened, but you were here all along, buying grain from me at inflated prices when the harvest was bad.
+   Aldred: If traders were taking advantage of us, why did you say you've seen me talking to Godwin about price inflation? What business is that of yours?
+   ✶ news: "Wynflaed Hale confronted Aldred Cotter about the hunters and wild hogs" (seen by Hild Cotter, Edric Cotter, Eadgyth Cotter, Wulfstan Hale, Hereward Hale, Godwin Thatch, Oswin Thatch, Cyneburh Thatch, Eadburh Reeve, Wigmund Reeve)
+   ✦ Wynflaed Hale is angry
+   ✦ Wynflaed Hale did their step (confront Aldred Cotter)
+   ⇒ born      Wynflaed Hale: "Godwin Thatch has bad luck"
+   ⇒ duplicate Aldred Cotter: "Godwin Thatch has been cheated"  ≈ n21 (shares 67% of its words)
+   ⇒ restated  Wynflaed Hale: "Godwin Thatch was cheated"  ≈ n21 (shares 67% of its words)
+   ⇒ restated  Aldred Cotter: "Wynflaed and Godwin Thatch are discussing prices"  ≈ n36 (shares 60% of its words)
+
+── day 3 06:12 · Osric Marsh & Tostig Brook · t17 · BORN
+   Osric: I've seen you and Aldred talking at the tavern, late into the night, after my own talk with him about this very thing. You seem like a man who wouldn't have anything to hide, but I've also seen your brother Sigeric drinking at that same tavern nearly every night.
+   Tostig: I'll make sure Aldred knows his business is fair and honest. There's nothing to hide when it comes to our dealings.
+   Osric: You know more than you're letting on, and that's the problem - there is something to hide, or at least, someone doesn't want it out in the open.
+   Tostig: You'd do well to focus on what's real and what's not instead of jumping to conclusions about me.
+   ✶ news: "Osric Marsh confronted Tostig Brook about evidence of wild hog involvement" (seen by Hereward Hale, Aelfwynn Marsh, Werburh Fenn, Sigeric Fenn, Saethryth Fenn, Wulfric Fenn, Wulfrun Brook)
+   ✶ news: "Tostig Brook confronted Osric Marsh about evidence of your involvement with hunters" (seen by Hereward Hale, Werburh Fenn, Sigeric Fenn, Saethryth Fenn, Wulfric Fenn, Wulfrun Brook)
+   ✦ Tostig Brook said they mean to confronts Aldred about dealings
+   ✦ Osric Marsh did their step (confront Tostig Brook)
+   ✦ Tostig Brook did their step (confront Osric Marsh)
+   ⇒ born      Osric Marsh: "Tostig hides Sigeric's drinking habits"
+   ⇒ restated  Osric Marsh: "Tostig and Aldred conspire"  ≈ n39 (shares 67% of its words)
+   ⇒ vague     Tostig Brook: "Tostig advises Osric to focus on what is real instead of jumping to conclusions."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Tostig Brook: "His business dealings with Aldred are fair and honest."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 06:29 · Aldred Cotter & Tostig Brook · t17 · BORN
+   Aldred: You're one of the ones who started this talk about Aldred confronting me, aren't you? What makes you think that's something worth investigating further?
+   Tostig: You seem more concerned with clearing your own name than addressing the real issue: why Godwin Thatch is still hiding in plain sight about his harvest.
+   Aldred: You're deflecting from the question, which is what I'd expect from someone trying to muddy the waters. What makes you think my involvement with those hunters has nothing to do with Godwin's harvest, and everything to do with this sudden interest of yours?
+   Tostig: It seems like you're not as surprised by my investigation into your involvement as I was. I've seen how Godwin Thatch talks about his own troubles, but you keep avoiding those and instead point fingers at me and the others. It's suspicious that you'd be so quick to blame us for what's really going on.
+   ✶ news: "Aldred Cotter confronted Tostig Brook about your involvement with the hunters" (seen by Hild Cotter, Edric Cotter, Eadgyth Cotter, Oswin Thatch, Cyneburh Thatch, Wigmund Reeve, Wulfrun Brook)
+   ✦ Aldred Cotter is angry
+   ✦ Tostig Brook is angry
+   ✦ Aldred Cotter did their step (confront Tostig Brook)
+   ⇒ born      Tostig Brook: "Tostig investigates him, points fingers elsewhere"
+   ⇒ born      Aldred Cotter: "Tostig muddies waters"
+   ⇒ duplicate Tostig Brook: "Godwin Thatch hides his harvest"  ≈ n21 (shares 75% of its words)
+   ⇒ restated  Aldred Cotter: "Tostig investigates hunters"  ≈ n39 (shares 67% of its words)
+
+── day 3 06:37 · Hild Cotter & Tostig Brook · t17 · BORN
+   Hild: What's this business Aldred has about hunters, is it true he had a word with you?
+   Tostig: It seems like the tale has gotten ahead of itself, but I suppose if people are saying that, then maybe there was some truth to what Aldred said - or at least, what he wants everyone to think.
+   Hild: People don't usually talk out of turn without having something to back it up, what makes you think that's the case here?
+   Tostig: I've seen Godwin Thatch, I know his tongue is sharp enough to cut down a tree with words.
+   ✶ news: "Hild Cotter confronted Tostig Brook about your involvement with hunters" (seen by Aldred Cotter, Eadgyth Cotter, Oswin Thatch, Cyneburh Thatch, Wigmund Reeve)
+   ✦ Hild Cotter is angry
+   ✦ Hild Cotter did their step (confront Tostig Brook)
+   ⇒ born      Tostig Brook: "Godwin Thatch has a sharp tongue"
+   ⇒ born      Tostig Brook: "Aldred's words are truth"
+   ⇒ restated  Hild Cotter: "Tostig and Aldred talk hunters"  ≈ n39 (shares 75% of its words)
+   ⇒ vague     Hild Cotter: "People don't usually talk out of turn without having something to back it up."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 3 06:39 · Godwin Thatch & Werburh Fenn · t15 · BORN
+   Godwin: What's to be done about the wild hogs? I've lost count of how many we're losing out there.
+   Werburh: What's being said is that Wynflaed Hale confronted you about it, what's left unsaid is why.
+   Godwin: You seem a bit tight-lipped on the matter. Is it just because Wynflaed is one who's usually keen to see things done quickly?
+   Werburh: I'm more concerned about what might be left unsaid than the words themselves; it seems like there's a lot of trouble brewing that hasn't been faced yet.
+   ⇒ born      Werburh Fenn: "Trouble brews at the lord's manor"
+   ⇒ born      Godwin Thatch: "Wynflaed Hale takes swift action"
+   ⇒ born      Godwin Thatch: "Godwin loses livestock to hogs"
+   ⇒ restated  Werburh Fenn: "Wynflaed Hale confronted Godwin about the issue."  ≈ n36 (shares 80% of its words)
+
+── day 3 07:26 · Godwin Thatch & Tostig Brook · t15 · BORN
+   Godwin: I don't see why Wynflaed would need to confront me about wild hogs.
+   Tostig: It's not just that, it's the way you've been acting this past harvest, always making sure we know the fields are infested with hogs.
+   Godwin: That's a lot of pointing fingers at me.
+   Tostig: You're quick to defend yourself when it suits you, but I've seen the way you look at Wynflaed and Osric, like you're waiting for them to slip up so you can pounce.
+   ✦ Tostig Brook is angry
+   ⇒ born      Godwin Thatch: "Godwin defends himself quickly"
+   ⇒ born      Tostig Brook: "Godwin waits for Wynflaed and Osric"
+   ⇒ born      Tostig Brook: "Godwin defends infested fields"
+   ⇒ born      Godwin Thatch: "Godwin is suspicious"
+
+── day 3 09:08 · Osric Marsh & Eadmund Reeve · t17 · BORN
+   Osric: It's clear Aldred knows something, and now he's looking for someone else to share it with.
+   Eadmund: It seems like he's trying to deflect attention from himself.
+   Osric: Maybe he's just trying to cover his own tracks.
+   Eadmund: You're right, if Aldred was so worried about covering his own tracks, why would he be confronting Tostig in the first place?
+   ⇒ born      Eadmund Reeve: "Tostig deflects attention from himself"
+   ⇒ duplicate Eadmund Reeve: "Tostig hides something from Aldred"  ≈ n107 (shares 75% of its words)
+   ⇒ restated  Osric Marsh: "Aldred hides his tracks"  ≈ n91 (shares 67% of its words)
+   ⇒ vague     Osric Marsh: "Something."  [not a claim: too short to say anything]
+
+── day 3 10:20 · Wynflaed Hale & Wulfrun Brook · t15 · BORN
+   Wynflaed: I don't know if it's right for me to have confronted Godwin, but I'm starting to think he might be hiding something from us.
+   Wulfrun: You've seen Godwin arguing with Osric over the harvest numbers, maybe that was just a misunderstanding?
+   Wynflaed: That could be true, but it seems too convenient that both of them were upset about something just before I had to tell Godwin what I'd found.
+   Wulfrun: You've been worried sick about those wild hogs, and now you think there's a bigger issue with the harvest?
+   ⇒ born      Wulfrun Brook: "Osric was upset about harvest numbers"
+   ⇒ born      Wynflaed Hale: "Godwin and Osric are upset about hogs"
+   ⇒ duplicate Wynflaed Hale: "Godwin hides something"  ≈ n90 (shares 67% of its words)
+   ⇒ vague     Wulfrun Brook: "Wynflaed is worried sick about the wild hogs."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 10:55 · Osric Marsh & Eadmund Reeve · t17 · BORN
+   Osric: I don't see why I need to tell anyone what's in Aldred's mind. You're not one to go around poking into other folk's affairs, are you?
+   Eadmund: I've found that someone's business is always better left untold than uninvestigated - and sometimes it's the ones with the most secrets who are the least likely to notice what's going on.
+   Osric: You seem a man for action, not words. What do you think is driving this talk about Aldred? Is it something more than just idle gossip?
+   Eadmund: I've heard Hild mentioning that Godgifu's death was a mystery - some folks thinking the wild hogs were to blame, while others suspect foul play. It seems someone is trying to shift attention away from what really happened.
+   ⇒ born      Osric Marsh: "Eadmund is a man for action."
+   ⇒ born      Eadmund Reeve: "Godgifu died, a mystery"
+   ⇒ born      Osric Marsh: "Aldred has secrets"
+   ⇒ vague     Eadmund Reeve: "Someone is trying to shift attention away from Godgifu's death being foul play."  [not a claim: opens on a pronoun, so it names no one]
+
+   ✦ day 3 12:00 Hild Cotter resolves to find out the truth
+   ✦ day 3 12:00 Tostig Brook resolves to find out the truth
+   ✦ day 3 12:00 Aldred Cotter resolves to resolve the dispute
+   ✦ day 3 12:00 Hild Cotter resolves to resolve the dispute
+   ✦ day 3 12:00 Eadburh Reeve resolves to resolve the dispute
+   ✎ day 3 12:00 Wynflaed Hale plans (Hild Cotter joined): confront · find out Aldred's true motives regarding wild hogs
+   ✎ day 3 12:00 Osric Marsh plans (Tostig Brook joined): setback · going to Tostig Brook again got nowhere
+   ✎ day 3 12:00 Osric Marsh ✗ lost: Aldred Cotter must present the evidence to the village
+   ✎ day 3 12:00 Tostig Brook now works toward: Tostig Brook must gather concrete evidence of his own innocence
+   ✎ day 3 12:00 Tostig Brook plans (new goal): confront · find proof and show Osric
+   ✎ day 3 12:00 Aldred Cotter now works toward: Aldred must gather evidence proving Tostig's involvement
+   ✎ day 3 12:00 Aldred Cotter plans (new goal): question · find out if Wynflaed has more information
+   ✎ day 3 12:00 Hild Cotter now works toward: Hild learns the truth about Hild's involvement with hunters
+   ✎ day 3 12:00 Hild Cotter plans (new goal): confront · find out the truth about your hunters' involvement
+   ✎ day 3 12:00 Eadburh Reeve now works toward: Eadburh needs to resolve disputes between confrontations
+   ✎ day 3 12:00 Eadburh Reeve plans (new goal): confront · find out why Wynflaed confronts Aldred
+   ◆ day 3 12:00 Osric Marsh failed to bring about: Aldred Cotter must present the evidence to the village (going to Tostig Brook again got nowhere)  [setback; 3 know]
+── day 3 12:09 · Hild Cotter & Aldred Cotter · t43 · BORN
+   Hild: You don't think Wynflaed knows about the salt cart's troubles?
+   Aldred: Wynflaed does seem too much invested in this to be just gossip, but what if it is?
+   Hild: That stranger was asking too many questions when he came through last week, and Leofren's farm's been having trouble for a while now - maybe the bandits were stealing salt carts.
+   Aldred: It would explain why people around here are so hungry. But I'm not sure that stranger was asking about this sort of thing. He seemed more interested in where he was from and what brought him here.
+   ✶ news: "Hild Cotter confronted Aldred Cotter about your involvement with hunters" (seen by Hereward Hale, Mildrith Marsh, Hereswith Ashby)
+   ✦ Hild Cotter did their step (confront Aldred Cotter)
+   ⇒ born      Hild Cotter: "Stranger, bandits steal salt carts"
+   ⇒ born      Aldred Cotter: "Aldred: It would explain why people around here are so hungry. But I'm not sure that stranger was asking about this sort of thing. He seemed more interested in where he was from and what brought him here."
+   ⇒ born      Hild Cotter: "Wynflaed knows about salt cart troubles"
+   ⇒ vague     Aldred Cotter: "Aldred: Wynflaed does seem too much invested in this to be just gossip, but what if it is?"  [not a claim: only a question]
+
+── day 3 12:27 · Tostig Brook & Osric Marsh · t35 · BORN
+   Tostig: I've been thinking we need proof, not just guesses about what's going on around here, you should come with me to the tavern and I'll start asking questions that might actually get some answers.
+   Osric: You're willing to take your case to Hild now? I've been talking to her, too, about getting to the bottom of this.
+   Tostig: I'm not looking for a side or an ally at Hild's tavern right now, my work is with Aldred and Godwin.
+   Osric: I think you're letting your temper cloud your judgment, because if we were just starting this, I'd be the one asking you for proof.
+   ✶ news: "Tostig Brook confronted Osric Marsh about evidence of your involvement with hunters" (seen by Wulfstan Hale)
+   ✦ Tostig Brook said they mean to start asking questions
+   ✦ Tostig Brook did their step (confront Osric Marsh)
+   ⇒ born      Osric Marsh: "Tostig lets temper cloud judgment"
+   ⇒ born      Tostig Brook: "Aldred is involved in something suspicious."
+   ⇒ born      Osric Marsh: "Hild talks of investigating Osric"
+   ⇒ born      Tostig Brook: "Tostig won't seek Hild's support"
+
+── day 3 12:33 · Aldred Cotter & Wynflaed Hale · t43 · VAGUE
+   Aldred: I'll tell you what I want to know - where did you get the idea that I was involved with Tostig's hunting?
+   Wynflaed: You seemed more concerned about stopping those hunters than asking questions yourself.
+   Aldred: That may be true, but it doesn't mean I've done anything wrong.
+   Wynflaed: I'll tell you where I got that idea - from people around here who seem more interested in knowing what's going on behind closed doors than asking their neighbors the truth.
+   ✶ news: "Aldred Cotter questioned Wynflaed Hale hard about Tostig's involvement with hunters and wild hogs" (seen by Hild Cotter, Eadgyth Cotter, Hereward Hale, Aelfwynn Marsh, Mildrith Marsh, Oswin Thatch, Cyneburh Thatch, Eadburh Reeve, Wigmund Reeve, Sigeric Fenn, Wulfric Fenn, Wulfrun Brook, Hereswith Ashby, Wilfrith Wanderer)
+   ✶ news: "Wynflaed Hale confronted Aldred Cotter about the hunters and wild hogs" (seen by Hild Cotter, Eadgyth Cotter, Hereward Hale, Aelfwynn Marsh, Mildrith Marsh, Oswin Thatch, Cyneburh Thatch, Eadburh Reeve, Wigmund Reeve, Sigeric Fenn, Wulfric Fenn, Wulfrun Brook, Hereswith Ashby, Wilfrith Wanderer)
+   ✦ Aldred Cotter did their step (question Wynflaed Hale): gave nothing away
+   ✦ Wynflaed Hale did their step (confront Aldred Cotter)
+   ⇒ vague     Wynflaed Hale: "She got her idea from villagers who prefer to gossip behind closed doors."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Wynflaed Hale: "People around the village are suspicious of Aldred's actions."  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Aldred Cotter: "Aldred accuses Wynflaed that she is spreading false information."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Aldred Cotter: "He has done nothing wrong and is innocent."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 12:41 · Eadburh Reeve & Wynflaed Hale · t43 · BORN
+   Eadburh: I've heard the village saying that Aldred confronted Tostig about it and now you're saying you confronted him. What's going on here?
+   Wynflaed: I think someone might be spreading things they don't know themselves.
+   Eadburh: You seem quite certain that wasn't your doing, but if Aldred thinks you were involved in hunting the wild hogs and confronted him about it, I wonder how much of this village gossip is true.
+   Wynflaed: It's just a lot of noise, I think. Someone seems to be stirring up trouble with these stories, and Aldred's not the one doing it, at least.
+   ✶ news: "Eadburh Reeve confronted Wynflaed Hale about wild hogs and hunters" (seen by Aldred Cotter, Hild Cotter, Eadgyth Cotter, Hereward Hale, Aelfwynn Marsh, Mildrith Marsh, Oswin Thatch, Cyneburh Thatch, Wigmund Reeve, Werburh Fenn, Sigeric Fenn, Saethryth Fenn, Wulfric Fenn, Wulfrun Brook, Hereswith Ashby, Wilfrith Wanderer)
+   ✦ Eadburh Reeve did their step (confront Wynflaed Hale)
+   ✦ Aelfwynn Marsh saw Eadburh Reeve confront Wynflaed Hale: joins → resolve the dispute
+   ✦ Wilfrith Wanderer saw Eadburh Reeve confront Wynflaed Hale: joins → resolve the dispute
+   ⇒ born      Eadburh Reeve: "The village is saying that someone is spreading things they don't know themselves."
+   ⇒ born      Eadburh Reeve: "Aldred spreads false about Wynflaed"
+   ⇒ restated  Wynflaed Hale: "Wynflaed was confronted about hunting hogs"  ≈ n36 (shares 75% of its words)
+
+── day 3 12:41 · Hild Cotter & Wilfrith Wanderer · t43 · BORN
+   Hild: What business does Wynflaed have trying to fix a problem he can't even admit exists?
+   Wilfrith: It seems Wynflaed is worried about the harvest and its impact on the village.
+   Hild: That's an easy one to explain, but you'd think it would be hard for someone like Aldred Cotter to admit he was asking questions.
+   Wilfrith: It seems you might have a better understanding of the village than Wynflaed does.
+   ✦ Hild Cotter is angry
+   ⇒ born      Wilfrith Wanderer: "Wynflaed worries about harvest failure"
+   ⇒ born      Hild Cotter: "Wynflaed fixes problem he won't admit"
+   ⇒ born      Wilfrith Wanderer: "Hild knows more about village than Wynflaed"
+   ⇒ born      Hild Cotter: "Aldred Cotter asks questions"
+
+── day 3 12:56 · Eadburh Reeve & Wulfrun Brook · t43 · BORN
+   Eadburh: I think Wynflaed might be trying to hide something.
+   Wulfrun: But what could Wynflaed possibly be hiding? He's always been a good man, honest with us.
+   Eadburh: That's what makes it suspicious, you've never known him to hide anything before.
+   Wulfrun: That doesn't sit right with me. Someone must know something, and I'd rather think it's just a misunderstanding than Wynflaed trying to deceive us all again.
+   ⇒ born      Wulfrun Brook: "Wynflaed is honest"
+   ⇒ born      Eadburh Reeve: "Wynflaed hides nothing"
+   ⇒ duplicate Eadburh Reeve: "Wynflaed hides something"  ≈ n56 (shares 67% of its words)
+   ⇒ vague     Wulfrun Brook: "Someone must know what's going on and it's not a misunderstanding."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 12:57 · Aldred Cotter & Werburh Fenn · t43 · BORN
+   Aldred: You'd think that was the point - finding out what really happened here.
+   Werburh: Maybe someone's just looking for trouble.
+   Aldred: I don't trust those who seem more interested in stirring up strife than uncovering the truth.
+   Werburh: I'd rather look at people's motives than make wild accusations.
+   ⇒ born      Werburh Fenn: "Werburh looks at motives, accuses wildly"
+   ⇒ born      Aldred Cotter: "Aldred does not trust those who seem more interested in stirring up strife than uncovering the truth."
+   ⇒ vague     Aldred Cotter: "Someone is looking for trouble."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Werburh Fenn: "Some people are interested in stirring up strife."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 3 13:07 · Eadburh Reeve & Werburh Fenn · t43 · DUPLICATE
+   Eadburh: I think they're just trying to cover their own tracks, and Aldred is too eager to turn the blame onto someone else.
+   Werburh: I've noticed Godwin Thatch seems a bit agitated whenever Wynflaed talks about the hunters, like there's something he doesn't want brought up.
+   Eadburh: That sounds very suspicious, and if Aldred is indeed trying to deflect attention, then someone must be getting defensive on their behalf.
+   Werburh: You seem certain that Aldred's motives are pure, but I think there's a chance he might just genuinely believe the other farmers are involved with the hunters.
+   ⇒ duplicate Eadburh Reeve: "Aldred hides his tracks"  ≈ n91 (shares 67% of its words)
+   ⇒ restated  Werburh Fenn: "Godwin Thatch agitates over Wynflaed hunters"  ≈ n36 (shares 80% of its words)
+   ⇒ restated  Eadburh Reeve: "Aldred deflects attention"  ≈ n102 (shares 67% of its words)
+   ⇒ vague     Werburh Fenn: "There might be a chance that Aldred genuinely believes the other farmers are involved with the hunters."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 13:18 · Aldred Cotter & Wilfrith Wanderer · t43 · DUPLICATE
+   Aldred: It sounds like people think I'm more interested in clearing my own name than figuring out why Godwin Thatch is still hiding his harvest from us.
+   Wilfrith: It might be about that, but I think there's more to it. If Godwin's hiding something, he must have a reason for it.
+   Aldred: Maybe some people around here just want to shift the blame from their own problems onto someone else's.
+   Wilfrith: But someone who knew you before this harvest and saw how hard you worked should know that wasn't true about you.
+   ⇒ duplicate Wilfrith Wanderer: "Godwin Thatch hides something"  ≈ n90 (shares 75% of its words)
+   ⇒ restated  Wilfrith Wanderer: "Godwin Thatch hides his harvest"  ≈ n21 (shares 75% of its words)
+   ⇒ restated  Aldred Cotter: "Godwin Thatch hides his harvest"  ≈ n21 (shares 75% of its words)
+   ⇒ vague     Aldred Cotter: "Some people are blaming others for their own problems."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 3 14:39 · Wulfrun Brook & Cuthbert Ashby · t35 · BORN
+   Wulfrun: I'm not sure I believe there's much truth in that Osric confronted Tostig about evidence of wild hog involvement - what makes you think that is something we should be worried about?
+   Cuthbert: I saw Aldred Cotter and Tostig Brook confronting each other about it. If Osric's got evidence, they wouldn't need to do that if there was nothing to hide.
+   Wulfrun: You don't think the wild hogs have been around this whole time and nobody's bothered with it until now? That doesn't add up.
+   Cuthbert: It looks like Osric's got himself a reputation for being thorough, but sometimes that just means stirring up trouble.
+   ⇒ born      Wulfrun Brook: "Osric stirs trouble"
+   ⇒ born      Cuthbert Ashby: "Osric is thorough."
+   ⇒ born      Cuthbert Ashby: "Cuthbert says Cotter and Tostig are at odds"
+   ⇒ vague     Wulfrun Brook: "Wulfrun doubts the existence of wild hogs in the village."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 16:39 · Wulfstan Hale & Eadmund Reeve · t15 · BORN
+   Wulfstan: Must've been Godwin and Wynflaed's fault for not keepin' those wild hogs under control.
+   Eadmund: But if you'd been keepin' the hogs under control, they wouldn't have gotten loose in the first place.
+   Wulfstan: But someone knows better how many hogs are needed for the stream's fishery than you do.
+   Eadmund: It's about more than just keepin' a few extra hogs in check; it's about who's got an interest in makin' sure they don't escape at all.
+   ✦ Wulfstan Hale is angry
+   ⇒ born      Wulfstan Hale: "Wulfstan's fishery management failed due Eadmund's doubts"
+   ⇒ born      Eadmund Reeve: "Wynflaed's interests were likely compromised by her husband's failure to control the hogs."
+   ⇒ born      Eadmund Reeve: "Eadmund's lack of experience with stream management contributed to the problem."
+   ⇒ born      Wulfstan Hale: "Godwin's negligence led to hogs escape"
+
+── day 3 17:21 · Osric Marsh & Sigeric Fenn · t35 · BORN
+   Osric: The salt cart is another thing that's gone missing, and the village can't seem to focus on anything else.
+   Sigeric: The salt seems important for the harvest, but I don't trust these eastern traders with our coin.
+   Osric: What would the theft of a whole cart of salt have in common with Tostig's hunting party?
+   Sigeric: They might not. But if I had to guess, I think there's something bigger going on here that we're not seeing. This bandit business, the missing salt... it all points to someone trying to distract us from their own wrongdoing.
+   ⇒ born      Sigeric Fenn: "A larger conspiracy involving banditry and theft is unfolding in the village."
+   ⇒ born      Osric Marsh: "Tostig's hunting party was robbed of their spoils."
+   ⇒ born      Sigeric Fenn: "Eastern traders are not trustworthy with village coin"
+   ⇒ restated  Osric Marsh: "Salt cart has vanished"  ≈ n3 (shares 67% of its words)
+
+   ✦ day 3 18:00 Wynflaed Hale resolves to resolve the dispute
+   ✦ day 3 18:00 Wulfrun Brook resolves to resolve the dispute
+   ✦ day 3 18:00 Wilfrith Wanderer resolves to resolve the dispute
+   ✦ day 3 18:00 Tostig Brook resolves to find out the truth about Osric Marsh
+   ✦ day 3 18:00 Wulfrun Brook resolves to stop hunting wild hogs about Tostig
+   ✎ day 3 18:00 Osric Marsh now works toward: Osric must clear his name with the village
+   ✎ day 3 18:00 Osric Marsh plans (Wulfrun Brook joined): confront · confront Tostig Brook at the tavern with proof of my innocence
+   ✎ day 3 18:00 Hild Cotter now works toward: Wynflaed Hale's wild hog issue resolved
+   ✎ day 3 18:00 Hild Cotter plans (Wulfrun Brook joined): confront · find out Eadburh’s stance on wild hog issue
+   ✎ day 3 18:00 Tostig Brook now works toward: Tostig must discover proof of Osric's involvement
+   ✎ day 3 18:00 Tostig Brook plans (step done): confront · find proof and show Osric
+   ✎ day 3 18:00 Aldred Cotter now works toward: Aldred learns the full extent of Hild's and Wynflaed's concerns
+   ✎ day 3 18:00 Aldred Cotter plans (Wulfrun Brook joined): confront · confront Eadburh about wild hogs and hunters at the smithy
+   ✎ day 3 18:00 Wynflaed Hale now works toward: Wynflaed Hale must uncover Aldred Cotter's true intentions regarding the wild hogs
+   ✎ day 3 18:00 Wynflaed Hale plans (new goal): confront · find out Aldred’s true intentions in person
+   ✎ day 3 18:00 Eadburh Reeve plans (step done): confront · find out Aldred’s true intentions
+   ✎ day 3 18:00 Wulfrun Brook now works toward: The dispute between Wynflaed Hale and Aldred Cotter has been resolved
+   ✎ day 3 18:00 Wulfrun Brook plans (new goal): confront · find out Eadburh’s stance on wild hogs
+── day 3 18:04 · Wulfrun Brook & Eadburh Reeve · t53 · BORN
+   Wulfrun: Was something specific about those wild hogs that made you think they needed talkin' about?
+   Eadburh: You were telling me, we both heard Wynflaed say that it was just a lot of noise and someone seems to be stirring up trouble.
+   Wulfrun: You're trying to deflect the issue, but I think Aldred's accusations are more than just rumors – what did you hear him say exactly?
+   Eadburh: It was Hild who told me he'd heard Osric arguing with Tostig over something to do with the wild hogs. Now Aldred's going around saying it's all about Wynflaed and where her hunting parties are at?
+   ✶ news: "Wulfrun Brook confronted Eadburh Reeve about wild hogs and hunters dispute" (seen by Wynflaed Hale, Werburh Fenn, Cuthbert Ashby)
+   ✦ Wulfrun Brook is angry
+   ✦ Wulfrun Brook did their step (confront Eadburh Reeve)
+   ⇒ born      Eadburh Reeve: "Wynflaed's hunting parties"
+   ⇒ born      Eadburh Reeve: "Osric and Tostig quarrel over hogs"
+   ⇒ born      Wulfrun Brook: "Wulfrun: Wynflaed is spreading false accusations"
+   ⇒ duplicate Wulfrun Brook: "Wulfrun: The hogs destroy crops"  ≈ n88 (judge (close in meaning, 0.83): Yes)
+
+── day 3 18:13 · Osric Marsh & Tostig Brook · t35 · BORN
+   Osric: You expect me to deny helping those hunters because you didn't? You think they're the only ones who'd hunt a wild hog?
+   Tostig: No one said I didn't help; but no one can prove it yet.
+   Osric: If people can say so with such certainty, what makes them think it's not true?
+   Tostig: They've been asking too many questions, looking for someone to pin it on.
+   ✶ news: "Osric Marsh confronted Tostig Brook about evidence of wild hog involvement" (seen by Eadmund Reeve)
+   ✶ news: "Tostig Brook confronted Osric Marsh about evidence of your involvement with hunters" (seen by Eadmund Reeve)
+   ✦ Osric Marsh did their step (confront Tostig Brook)
+   ✦ Tostig Brook did their step (confront Osric Marsh)
+   ⇒ born      Tostig Brook: "Tostig denies being proven guilty."
+   ⇒ restated  Osric Marsh: "Tostig helps hunters"  ≈ n39 (shares 67% of its words)
+   ⇒ vague     Tostig Brook: "Tostig warns that people are looking for someone to blame."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Osric Marsh: "People are suspicious of Tostig's involvement."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 3 18:15 · Werburh Fenn & Wulfrun Brook · t15 · BORN
+   Werburh: What's this I hear about Godwin saying the wild hogs are eating all his grain?
+   Wulfrun: You seem a bit surprised that he'd claim such things, given how Osric's been acting lately.
+   Werburh: It sounds like someone's trying to shift blame away from the fact that Godgifu Thatch is dead.
+   Wulfrun: Maybe it's just that people are willing to point fingers when they think it'll get them what they want.
+   ⇒ born      Wulfrun Brook: "Osric has been acting suspiciously lately."
+   ⇒ born      Werburh Fenn: "Wild hogs are eating grain"
+   ⇒ restated  Werburh Fenn: "Godgifu Thatch is dead."  ≈ n19 (shares 67% of its words)
+   ⇒ vague     Wulfrun Brook: "People will point fingers to get what they want."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 3 18:31 · Hild Cotter & Eadburh Reeve · t53 · BORN
+   Hild: I'm wondering what I missed in the conversation between us and Wynflaed about this wild hog issue.
+   Eadburh: It was just that there's been a lot of talk going on lately, and sometimes it's hard to tell what's true and what's not.
+   Hild: You're not fooling me with that. I've lived in this village long enough to know when you're hiding something. What really went on between you and Wynflaed?
+   Eadburh: You think I'd keep secrets from you?
+   ✶ news: "Hild Cotter confronted Eadburh Reeve about wild hogs and hunters dispute" (seen by Aldred Cotter, Wynflaed Hale, Aelfwynn Marsh, Cyneburh Thatch, Cuthbert Ashby)
+   ✦ Hild Cotter is angry
+   ✦ Hild Cotter did their step (confront Eadburh Reeve)
+   ⇒ born      Hild Cotter: "Eadburh hides something, her reputation tarnished"
+   ⇒ born      Hild Cotter: "Eadburh keeps secrets"
+   ⇒ vague     Eadburh Reeve: "There has been a lot of talk going on lately in the village."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Eadburh Reeve: "She wouldn't be kept as a secret by Hild."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 18:32 · Wynflaed Hale & Aldred Cotter · t53 · BORN
+   Wynflaed: I'm not so sure about Eadburh's motivations. She seems like she'd rather stir up trouble than calm it down.
+   Aldred: But what if the villagers were right and there is indeed something wrong with Godwin Thatch's harvest?
+   Wynflaed: I think we both know why you brought your farm into this, but you're using it to deflect attention from yourself: what really goes on in that field of yours when the harvest numbers are so low?
+   Aldred: I'm not doing that, I swear - I just want to know the truth about those wild hogs and who's behind them. The real question is what Eadburh knows and why she hasn't said anything yet.
+   ✶ news: "Wynflaed Hale confronted Aldred Cotter about the hunters and wild hogs" (seen by Hild Cotter, Aelfwynn Marsh, Eadburh Reeve, Cuthbert Ashby)
+   ✦ Wynflaed Hale did their step (confront Aldred Cotter)
+   ⇒ born      Aldred Cotter: "Eadburh knows something, not speaking"
+   ⇒ duplicate Aldred Cotter: "Godwin Thatch's harvest is wrong"  ≈ n109 (shares 75% of its words)
+   ⇒ duplicate Wynflaed Hale: "Aldred deflects Wynflaed"  ≈ n80 (shares 67% of its words)
+   ⇒ duplicate Wynflaed Hale: "Eadburh stirs trouble"  ≈ n151 (shares 67% of its words)
+
+── day 3 18:37 · Wilfrith Wanderer & Sigeric Fenn · t35 · BORN
+   Wilfrith: You're the one who's heard Osric arguing with Tostig?
+   Sigeric: That's true, I saw it with my own eyes - Aldred was there too. He looks like he'd know a thing or two about how things are done in this village.
+   Wilfrith: That sounds suspiciously like trouble between people who usually get along - what's been said since the confrontation?
+   Sigeric: Trouble, and not just any kind. Word is, Wynflaed Hale confronted Godwin Thatch about something. Now everyone's saying Godgifu was killed because she knew too much about the traders' business with Lord Wulfhere.
+   ⇒ born      Sigeric Fenn: "Sigeric saw Aldred argue"
+   ⇒ born      Sigeric Fenn: "Godwin Thatch was accused of murder"
+   ⇒ duplicate Wilfrith Wanderer: "Osric and Tostig are at odds"  ≈ n58 (shares 67% of its words)
+   ⇒ restated  Wilfrith Wanderer: "Osric argues with Tostig"  ≈ n58 (shares 67% of its words)
+
+── day 3 18:40 · Aldred Cotter & Eadburh Reeve · t53 · BORN
+   Aldred: What are you hiding from us, not just Wynflaed Hale?
+   Eadburh: Maybe it's because some of us don't like being caught in the middle of someone else's business.
+   Aldred: We both know what that's about; you've been trying to avoid Wynflaed Hale for days, and I'm not buying that some of us are caught in the middle.
+   Eadburh: I've seen how you've been going after Wynflaed, accusing him of spreading false accusations, and it seems like every time he denies something, you jump right back on it like a dog with a bone.
+   ✶ news: "Aldred Cotter confronted Eadburh Reeve about wild hogs and hunters" (seen by Hild Cotter, Wynflaed Hale, Aelfwynn Marsh, Cuthbert Ashby)
+   ✶ news: "Eadburh Reeve confronted Aldred Cotter about wild hogs and hunters" (seen by Hild Cotter, Wynflaed Hale, Aelfwynn Marsh, Cuthbert Ashby)
+   ✦ Aldred Cotter is angry
+   ✦ Eadburh Reeve is angry
+   ✦ Aldred Cotter did their step (confront Eadburh Reeve)
+   ✦ Eadburh Reeve did their step (confront Aldred Cotter)
+   ⇒ born      Eadburh Reeve: "Eadburh has seen that some villagers are caught in the middle of someone else's business."
+   ⇒ duplicate Aldred Cotter: "Wynflaed Hale has false accusations"  ≈ n164 (shares 75% of its words)
+   ⇒ restated  Aldred Cotter: "Eadburh avoids Wynflaed"  ≈ n140 (shares 67% of its words)
+   ⇒ vague     Eadburh Reeve: "Aldred accuses Wynflaed Hale every time he denies something."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 19:02 · Wilfrith Wanderer & Tostig Brook · t44 · BORN
+   Wilfrith: I've heard that you broke things off with Osric Marsh over evidence of my involvement in the hunting business, but I don't see why you'd need to confront him about it if there's nothing to tell.
+   Tostig: You're not seeing that this wasn't just about clearing your own name, but about finding out what you're really involved in.
+   Wilfrith: You think I'd have walked over there and started asking questions if it was just about me, not about what's really going on.
+   Tostig: You seem to know a bit more about the situation than you're letting on. What do you think is really going on?
+   ⇒ born      Wilfrith Wanderer: "Wilfrith involved, not Osric"
+   ⇒ born      Tostig Brook: "More about the situation than he is letting on."
+   ⇒ born      Tostig Brook: "Wilfrith clears his name, but also"
+   ⇒ born      Wilfrith Wanderer: "Osric Marsh breaks with Wilfrith"
+
+── day 3 22:27 · Wulfrun Brook & Tostig Brook · t53 · BORN
+   Wulfrun: That was Eadburh's claim, but who is she to decide what Wynflaed says or doesn't say?
+   Tostig: If the village wants answers about those wild hogs, I think we should be looking at Godwin first, not just his farm.
+   Wulfrun: Godwin might have had reason to keep an eye out for them, but that doesn't mean he was behind the hunting.
+   Tostig: Godwin can talk about why he keeps watching for wild hogs all day long, but has his farm been ravaged like mine?
+   ✦ Tostig Brook is angry
+   ⇒ born      Wulfrun Brook: "Eadburh's claim is being questioned."
+   ⇒ duplicate Wulfrun Brook: "Godwin's farm has been ravaged by wild hogs."  ≈ n64 (shares 60% of its words)
+   ⇒ restated  Tostig Brook: "Godwin hunted wild hogs"  ≈ n23 (shares 75% of its words)
+   ⇒ vague     Tostig Brook: "His own farm was also affected by the wild hogs."  [not a claim: opens on a pronoun, so it names no one]
+
+   ◆ day 4 00:00 A sickness came to Ashwick, Wigmund Reeve among the first to take it  [sickness; 28 know]
+   ◇ day 4 00:00 A child, Eadwynn, was born to Cuthbert Ashby and Leofrun Ashby  [birth; 4 know]
+═ day 4 · 6 plotlines: find out the truth about Godgifu Thatch (6); stop the hunters (5); resolve the wild hog issue (8); confrontation resolved (5); confrontation resolved (6, split); resolve the dispute (7)
+═   people 29 (1 born, 1 died, 0 driven out, 0 raids, 1 sicknesses) · 0 wild hogs · load 532 calls
+═   goals 16 · ended 0 (0 met) · ledger 41 · secrets 56 · communal 0 · live beliefs 181
+═   setting: A sickness came to Ashwick, Wigmund Reeve among the first to take it
+   ✦ day 4 00:00 Eadburh Reeve resolves to resolve the wild hog issue
+   ✦ day 4 00:00 Eadburh Reeve resolves to find out the truth
+   ✦ day 4 00:00 Aelfwynn Marsh resolves to resolve the dispute
+   ✎ day 4 00:00 Wulfrun Brook now works toward: Wynflaed Hale and Aldred Cotter must settle their confrontation
+   ✎ day 4 00:00 Wulfrun Brook plans (step done): confront · find out Eadburh’s full stance on wild hogs
+   ✎ day 4 00:00 Osric Marsh plans (Eadburh Reeve joined): setback · going to Tostig Brook again got nowhere
+   ✎ day 4 00:00 Osric Marsh ✗ lost: Osric must clear his name with the village
+   ✎ day 4 00:00 Tostig Brook now works toward: Osric Marsh must clear his name in the village
+   ✎ day 4 00:00 Tostig Brook plans (new goal): confront · find out Osric's true intentions and gather more proof
+   ✎ day 4 00:00 Hild Cotter now works toward: Eadburh Reeve and Aldred Cotter have aligned in their goals
+   ✎ day 4 00:00 Hild Cotter plans (new goal): confront · find out her true intentions
+   ✎ day 4 00:00 Wynflaed Hale now works toward: Eadburh Reeve and Aldred Cotter must reach an agreement on the wild hogs and hunters
+   ✎ day 4 00:00 Wynflaed Hale plans (new goal): confront · find out her true stance on resolving the issue
+   ✎ day 4 00:00 Aldred Cotter now works toward: Eadburh Reeve and Hild Cotter must reach an agreement
+   ✎ day 4 00:00 Aldred Cotter plans (new goal): confront · get Eadburh to support a resolution with Hild
+   ✎ day 4 00:00 Eadburh Reeve now works toward: Osric must clear his name with the village
+   ✎ day 4 00:00 Eadburh Reeve plans (new goal): confront · clear your name by confronting Aldred about his suspicions
+
+════ CATALOGUE ════  holders per model: dominant+latent  (gbp / ra / mog / evidence)
+n1           [Is Leofren's business practices fair and honest?] Leofren is untrustworthy.
+             from: day 0 02:21, Osric Marsh talking with Aelfwynn Marsh
+             inventor: strongly doubts the Church
+             held: 29+0 / 17+0 / 29+0 / 0+0
+n2           [Is Leofren's business practices fair and honest?] Aelfwynn defends Leofren
+             from: day 0 02:21, Aelfwynn Marsh talking with Osric Marsh · grew from n1
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n3           [What happened to the missing salt shipment?] Bandits and missing salt cart
+             from: day 0 02:21, Osric Marsh talking with Aelfwynn Marsh
+             inventor: strongly doubts the Church
+             held: 29+0 / 11+0 / 29+0 / 3+12
+n4           [Is Leofren's business practices fair and honest?] Osric jumps to conclusions
+             from: day 0 02:21, Aelfwynn Marsh talking with Osric Marsh
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 4+9
+n5           [What is to be done about the wild hogs?] Wild hogs rooted up Aldred Cotter's strip of the fields
+             from: day 0 04:47, Aldred Cotter talking with Aldred Cotter · reinvented ×1
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 23+0 / 10+0 / 23+0 / 1+5
+n6           [Is Leofren's business practices fair and honest?] Godwin talks to Leofrun Ashby
+             from: day 0 11:08, Tostig Brook talking with Cuthbert Ashby · grew from n1
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+4
+n7           [Is Leofren's business practices fair and honest?] Godwin takes advantage of Leofrun
+             from: day 0 11:08, Cuthbert Ashby talking with Tostig Brook · grew from n6
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 4+16
+n8           [What is wrong with Godwin's harvest situation?] Godwin has a problem with harvest
+             from: day 0 11:08, Cuthbert Ashby talking with Tostig Brook · grew from n6
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 28+0 / 14+0 / 28+0 / 16+7
+n9           [What happened to the failed trade caravan?] Traders' profit, trade gone sour
+             from: day 0 14:15, Osric Marsh talking with Sigeric Fenn
+             inventor: strongly doubts the Church
+             held: 20+0 / 8+0 / 20+0 / 3+3
+n10          [What happened to the missing salt shipment?] Traders explain salt delivery issue
+             from: day 0 14:15, Sigeric Fenn talking with Osric Marsh · grew from n3
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 14+6
+n11          [Is Leofren's business practices fair and honest?] Leofrun seems anxious about something.
+             from: day 0 14:15, Sigeric Fenn talking with Osric Marsh · grew from n6
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n12          [What is to be done about the wild hogs?] Wild hogs rooted up Hild Cotter's strip of the fields
+             from: day 1 00:10, Hild Cotter talking with Hild Cotter
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 19+0 / 1+0 / 19+0 / 3+6
+n13          [What happened to the failed trade caravan?] Sigeric: Eastern traders are empty words
+             from: day 1 07:16, Sigeric Fenn talking with Eadmund Reeve · grew from n9
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n14          [What is happening with eastern traders?] Godgifu told Sigeric about eastern trader worries
+             from: day 1 07:16, Sigeric Fenn talking with Eadmund Reeve · grew from n13
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 3+0 / 2+0 / 3+0 / 2+1
+n15          [What is happening with eastern traders?] Eadmund: The traders are not from around here, so we cannot trust their tale.
+             from: day 1 07:16, Eadmund Reeve talking with Sigeric Fenn
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n16          [What happened to the failed trade caravan?] Eadmund: The traders should know how their goods are delivered.
+             from: day 1 07:16, Eadmund Reeve talking with Sigeric Fenn · grew from n15
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 7+0
+n17          [Are grain buyers treating farmers fairly?] Grain buyers have been buying up grain from Aldred at unfair prices.
+             from: day 1 08:32, Godwin Thatch talking with Werburh Fenn
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 6+0 / 5+0 / 6+0 / 1+1
+n18          [What happened to the missing salt shipment?] Bandits stole salt shipment
+             from: day 1 09:53, Osric Marsh talking with Sigeric Fenn · grew from n3
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+4
+n19          [Why was Godgifu killed?] Godgifu Thatch was killed by the wild hogs
+             from: day 1 11:46, Wynflaed Hale talking with Godgifu Thatch
+             inventor: welcomes strangers, content with their lot, steady
+             held: 25+0 / 20+0 / 25+0 / 14+8
+n20          [Is land ownership fair among villagers?] Disputes over land are common
+             from: day 1 15:58, Osric Marsh talking with Sigeric Fenn
+             inventor: strongly doubts the Church
+             held: 3+0 / 2+0 / 3+0 / 3+0
+n21          [What is wrong with Godwin's harvest situation?] Godwin Thatch has been dishonesty about his harvest.
+             from: day 1 15:58, Sigeric Fenn talking with Osric Marsh · grew from n8 · reinvented ×2
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 4+6
+n22          [What is at stake in dispute between traders?] Traders involved in dispute over goods
+             from: day 1 15:58, Sigeric Fenn talking with Osric Marsh · grew from n16
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n23          [Will the wild hogs be the end of the crops?] Wynflaed Hale and 3 others hunted the wild hogs and killed 2
+             from: day 1 18:38, Wynflaed Hale talking with Wynflaed Hale · grew from n19
+             inventor: welcomes strangers, content with their lot, steady
+             held: 28+0 / 20+0 / 28+0 / 22+4
+n24          [Is Leofren's business practices fair and honest?] Godwin's honesty is not beyond question.
+             from: day 1 19:00, Aelfwynn Marsh talking with Osric Marsh · grew from n7
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n25          [Is Leofren's business practices fair and honest?] Godwin Thatch is dishonest with accounts
+             from: day 1 19:00, Osric Marsh talking with Aelfwynn Marsh · grew from n21
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n26          [What is to be done about the wild hogs?] Hild has seen big pig tracks near her land.
+             from: day 1 19:45, Hild Cotter talking with Tostig Brook · grew from n5
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n27          [What is to be done about the wild hogs?] Godgifu wandered out alone into fields
+             from: day 1 19:45, Tostig Brook talking with Hild Cotter · grew from n5
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n28          [Why was Godgifu killed?] Godgifu was found dead.
+             from: day 1 19:45, Hild Cotter talking with Tostig Brook · grew from n14
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 2+6
+n29          [Is Leofren's business practices fair and honest?] Godgifu's death is unsaid and Tostig is troubled by it.
+             from: day 1 20:21, Wulfrun Brook talking with Tostig Brook · grew from n7 · reinvented ×1
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 0+0 / 0+0 / 0+0 / 2+3
+n30          [Was Werburh involved in a gun incident?] Werburh had a gun
+             from: day 1 20:21, Wulfrun Brook talking with Tostig Brook
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 4+0 / 2+0 / 4+0 / 1+1
+n31          [What is to be done about the wild hogs?] The fields are dry, anyone visible
+             from: day 1 20:21, Tostig Brook talking with Wulfrun Brook · grew from n5
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n32          [Was Werburh involved in a gun incident?] Werburh Fenn was seen with gun
+             from: day 1 20:21, Tostig Brook talking with Wulfrun Brook · grew from n30
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 3+1
+n33          [Is Leofren's business practices fair and honest?] Aldred Cotter has questionable business dealings
+             from: day 2 00:13, Wulfstan Hale talking with Wynflaed Hale · grew from n7
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n34          [Will the wild hogs be the end of the crops?] Wulfstan hunts wild hogs
+             from: day 2 00:13, Wynflaed Hale talking with Wulfstan Hale · grew from n5 · reinvented ×1
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 2+2
+n35          [How did Aldred come to fail?] Tostig Brook hunted and killed the last wild hog, refuting Aldred's belief
+             from: day 2 06:00, Aldred Cotter talking with Aldred Cotter · grew from n23
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 11+0 / 8+0 / 11+0 / 8+1
+n36          [Why did Wynflaed confront Godwin?] Wynflaed Hale confronted Godwin Thatch about the wild hogs and hunters
+             from: day 2 06:12, Wynflaed Hale talking with Godwin Thatch · grew from n23 · reinvented ×1
+             inventor: welcomes strangers, content with their lot, steady
+             held: 24+0 / 23+0 / 24+0 / 22+1
+n37          [What is happening to the village's grain stores?] Aldred suspects something more than just coincidence.
+             from: day 2 06:12, Wynflaed Hale talking with Godwin Thatch
+             inventor: welcomes strangers, content with their lot, steady
+             held: 5+0 / 4+0 / 5+0 / 2+0
+n38          [What is wrong with Godwin's harvest situation?] Aldred has nothing to do with his farming troubles.
+             from: day 2 06:12, Godwin Thatch talking with Wynflaed Hale · grew from n5
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n39          [Why did Aldred confront Tostig?] Aldred Cotter confronted Tostig Brook about your involvement with the hunters
+             from: day 2 06:25, Aldred Cotter talking with Tostig Brook · grew from n23
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 28+0 / 19+0 / 28+0 / 27+1
+n40          [What is happening to the village's food supply?] Hogs will come out after dark
+             from: day 2 06:25, Tostig Brook talking with Aldred Cotter
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 3+0 / 2+0 / 3+0 / 1+1
+n41          [Is Leofren's business practices fair and honest?] Aldred is not taking responsibility
+             from: day 2 06:25, Aldred Cotter talking with Tostig Brook · grew from n5
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 1+3
+n42          [What is wrong with Godwin's harvest situation?] Failing crops bring desperation
+             from: day 2 08:00, Werburh Fenn talking with Tostig Brook · grew from n8
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n43          [Are grain buyers treating farmers fairly?] Tostig talks of grain prices falling
+             from: day 2 08:00, Tostig Brook talking with Werburh Fenn · grew from n17
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n44          [What happened to Wynflaed's husband Godwin recently?] Wynflaed should have talked husband instead Godwin
+             from: day 2 08:39, Eadmund Reeve talking with Wulfstan Hale · grew from n36
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n45          [Is Godwin's claim against Wulfstan valid?] Wulfstan: Wynflaed argues with Godwin
+             from: day 2 08:39, Wulfstan Hale talking with Eadmund Reeve · grew from n36
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 13+0 / 12+0 / 13+0 / 3+0
+n46          [What is to be done about the wild hogs?] Wild hogs are a bigger problem
+             from: day 2 08:39, Eadmund Reeve talking with Wulfstan Hale · grew from n5 · reinvented ×1
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 2+2
+n47          [Why was Godgifu killed?] Wynflaed: The wild hogs are not going away on their own.
+             from: day 2 11:10, Wynflaed Hale talking with Wulfrun Brook · grew from n23
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 2+2
+n48          [Is Werburh's behavior fair to villagers?] Werburh watches everyone's business
+             from: day 2 11:25, Cuthbert Ashby talking with Werburh Fenn · grew from n30
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n49          [Is Godwin's look a sign of impending doom?] Godwin's look
+             from: day 2 11:25, Cuthbert Ashby talking with Werburh Fenn · grew from n24
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 5+0 / 4+0 / 5+0 / 2+1
+n50          [Is Godwin's look a sign of impending doom?] Godwin Thatch gazes at Leofrun suspiciously
+             from: day 2 11:25, Werburh Fenn talking with Cuthbert Ashby · grew from n6
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n51          [Are grain buyers treating farmers fairly?] Cuthbert sells grain at higher prices
+             from: day 2 11:25, Werburh Fenn talking with Cuthbert Ashby · grew from n17
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n52          [Is Godwin's leadership causing trouble in village?] Godwin blames others for troubles
+             from: day 2 11:45, Werburh Fenn talking with Godwin Thatch · grew from n6
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 6+0 / 6+0 / 6+0 / 2+0
+n53          [What is wrong with Godwin's harvest situation?] Godwin's farm fails
+             from: day 2 11:45, Godwin Thatch talking with Werburh Fenn · grew from n24
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n54          [What happened to the failed trade caravan?] Godwin: Grain profiteers are the real problem
+             from: day 2 12:05, Godwin Thatch talking with Wynflaed Hale · grew from n8 · reinvented ×1
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 7+1
+n55          [What is to be done about the wild hogs?] Wynflaed: The blighted fields won't survive winter
+             from: day 2 12:05, Wynflaed Hale talking with Godwin Thatch · grew from n5
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n56          [What happened to the missing salt shipment?] Wynflaed: If there was something more behind that salt shipment, which apparently didn't make its way here despite the talk of bandits on the road... perhaps we should look into why it's not arriving.
+             from: day 2 12:05, Wynflaed Hale talking with Godwin Thatch · grew from n10 · reinvented ×1
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 3+2
+n57          [Are grain buyers treating farmers fairly?] Godwin: Grain prices are a scam
+             from: day 2 12:05, Godwin Thatch talking with Wynflaed Hale · grew from n17
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n58          [Why did Osric confront Aldred?] Osric Marsh confronted Aldred Cotter about evidence of Tostig Brook's involvement with hunters
+             from: day 2 12:24, Osric Marsh talking with Aldred Cotter · grew from n39 · reinvented ×2
+             inventor: strongly doubts the Church
+             held: 9+0 / 7+0 / 9+0 / 6+2
+n59          [What happened to the village's grain stores recently?] Aldred wouldn't be here if quiet
+             from: day 2 12:24, Osric Marsh talking with Aldred Cotter · grew from n5
+             inventor: strongly doubts the Church
+             held: 6+0 / 2+0 / 6+0 / 6+0
+n60          [What happened to Sigeric's tavern drinking habits?] Sigeric drank at tavern most nights
+             from: day 2 12:24, Aldred Cotter talking with Osric Marsh
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 6+0 / 5+0 / 6+0 / 1+1
+n61          [What happened to Osric's missing child?] Osric wondered what happened
+             from: day 2 12:24, Aldred Cotter talking with Osric Marsh · grew from n4
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 3+0 / 2+0 / 3+0 / 1+1
+n62          [Why did Osric confront Aldred?] Osric accused Sigeric Fenn of telling Aldred
+             from: day 2 12:24, Osric Marsh talking with Aldred Cotter · grew from n58
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n63          [Why did Hild confront Godwin?] Hild Cotter confronted Godwin Thatch about wild hogs and hunters
+             from: day 2 12:59, Hild Cotter talking with Godwin Thatch · grew from n36 · reinvented ×1
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 11+0 / 8+0 / 11+0 / 7+1
+n64          [What is to be done about the wild hogs?] Godwin's farm is plagued by hogs
+             from: day 2 12:59, Hild Cotter talking with Godwin Thatch · grew from n53 · reinvented ×1
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 1+3
+n65          [Why did Hild confront Godwin?] Godwin acknowledges wild hogs problem link
+             from: day 2 12:59, Godwin Thatch talking with Hild Cotter · grew from n36
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+3
+n66          [Why did Hild confront Godwin?] Hogs cause trouble, Tostig predicts stopping hunting
+             from: day 2 13:03, Tostig Brook talking with Aldred Cotter · grew from n63
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n67          [What is to be done about the wild hogs?] Controlling hogs is impossible.
+             from: day 2 13:03, Aldred Cotter talking with Tostig Brook · grew from n5
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n68          [What is happening to the village's grain stores?] Wynflaed has ulterior motives
+             from: day 2 13:33, Hild Cotter talking with Eadmund Reeve · grew from n23
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n69          [What is Hild's stake in outcome?] Hild has a stake in outcome
+             from: day 2 13:33, Eadmund Reeve talking with Hild Cotter · grew from n12
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 9+0 / 6+0 / 9+0 / 2+0
+n70          [How did Osric come to it?] Tostig Brook's involvement with hunters was proven by Osric and Aldred
+             from: day 2 18:00, Osric Marsh talking with Osric Marsh · grew from n39
+             inventor: strongly doubts the Church
+             held: 8+0 / 6+0 / 8+0 / 8+0
+n71          [Why did Tostig break with Hild?] Tostig Brook broke with Hild Cotter over how to confrontation resolved
+             from: day 2 18:00, Tostig Brook talking with Tostig Brook · grew from n39 · reinvented ×1
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 13+0 / 11+0 / 13+0 / 7+0
+n72          [Is Godwin's leadership causing trouble in village?] Aldred's guilt questioned
+             from: day 2 18:02, Osric Marsh talking with Sigeric Fenn · grew from n35
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n73          [What happened to the missing salt shipment?] The truth about the salt cart may be revealed if proof exists.
+             from: day 2 18:02, Osric Marsh talking with Sigeric Fenn · grew from n3
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n74          [How did Osric come to it?] Godwin Thatch is involved in a cover-up.
+             from: day 2 18:02, Sigeric Fenn talking with Osric Marsh · grew from n21
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n75          [Why did Hild confront Tostig?] Hild Cotter confronted Tostig Brook about your involvement with hunters
+             from: day 2 18:23, Hild Cotter talking with Tostig Brook · grew from n39
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 23+0 / 17+0 / 23+0 / 19+1
+n76          [What happened to Sigeric's tavern drinking habits?] Tostig knows what happened at tavern
+             from: day 2 18:23, Tostig Brook talking with Hild Cotter · grew from n29
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n77          [Why did Tostig confront Aldred?] Tostig Brook confronted Aldred Cotter about your involvement with hunters
+             from: day 2 18:33, Tostig Brook talking with Aldred Cotter · grew from n39
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 13+0 / 12+0 / 13+0 / 13+0
+n78          [Is Godwin's claim against Wulfstan valid?] Aldred avoids Tostig directly
+             from: day 2 18:33, Tostig Brook talking with Aldred Cotter · grew from n39
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n79          [Is Wynflaed a suitable leader for village?] Wynflaed and others spoke of him
+             from: day 2 18:33, Aldred Cotter talking with Tostig Brook · grew from n23
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 4+0 / 4+0 / 4+0 / 1+1
+n80          [Is Wynflaed a suitable leader for village?] Aldred saw Wynflaed and others
+             from: day 2 18:33, Aldred Cotter talking with Tostig Brook · grew from n23 · reinvented ×1
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n81          [Why was Godgifu killed?] Farm fails if hogs aren't controlled
+             from: day 2 18:33, Godwin Thatch talking with Wynflaed Hale · grew from n53
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n82          [Is Leofren's business practices fair and honest?] Aldred protects his own interests
+             from: day 2 18:33, Wynflaed Hale talking with Godwin Thatch · grew from n5
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n83          [Why did Tostig break with Hild?] Wynflaed confronted Aldred about something
+             from: day 2 18:33, Wynflaed Hale talking with Godwin Thatch · grew from n36
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n84          [Why did Osric confront Tostig?] Osric Marsh confronted Tostig Brook about evidence of wild hog involvement
+             from: day 2 18:41, Osric Marsh talking with Tostig Brook · grew from n39
+             inventor: strongly doubts the Church
+             held: 20+0 / 14+0 / 20+0 / 17+1
+n85          [What is the meaning of 'Aldred knows his brother's mind'}] Aldred knows his brother's mind
+             from: day 2 18:41, Tostig Brook talking with Osric Marsh · grew from n5
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 5+0 / 4+0 / 5+0 / 1+1
+n86          [What is going on with Tostig and King Garen?] Tostig hides information about the king
+             from: day 2 18:41, Osric Marsh talking with Tostig Brook · grew from n29
+             inventor: strongly doubts the Church
+             held: 8+0 / 8+0 / 8+0 / 1+1
+n87          [What happened to the missing grain shipment?] Godwin Thatch might be trying to keep people from talking about that.
+             from: day 2 18:44, Wulfstan Hale talking with Wilfrith Wanderer · grew from n21
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 4+0 / 4+0 / 4+0 / 1+1
+n88          [What is to be done about the wild hogs?] Wild hogs ruined our harvests
+             from: day 2 18:44, Wilfrith Wanderer talking with Wulfstan Hale · grew from n5 · reinvented ×1
+             inventor: believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+3
+n89          [Is Godwin's claim against Wulfstan valid?] Aelfwynn says Osric spoke with Godwin
+             from: day 2 19:34, Aelfwynn Marsh talking with Osric Marsh · grew from n45
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n90          [What is Hild's stake in outcome?] Godwin Thatch will risk his wrath over something.
+             from: day 2 19:34, Osric Marsh talking with Aelfwynn Marsh · grew from n21 · reinvented ×2
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 7+0
+n91          [What is going on with Tostig and King Garen?] Godwin Thatch hides his tracks
+             from: day 2 19:34, Osric Marsh talking with Aelfwynn Marsh · grew from n21 · reinvented ×1
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 3+2
+n92          [Why did Tostig break with Hild?] Aldred seeks conflict
+             from: day 2 19:46, Hild Cotter talking with Wulfstan Hale · grew from n5
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n93          [What happened to the missing grain shipment?] Tostig is being gossiped about.
+             from: day 2 19:46, Wulfstan Hale talking with Hild Cotter · grew from n29
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n94          [Why did Tostig break with Hild?] Aldred will give Tostig a hard time about Godgifu.
+             from: day 2 19:46, Wulfstan Hale talking with Hild Cotter · grew from n39
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n95          [Why did Tostig break with Hild?] Sigeric drinks, Aldred and Tostig fought
+             from: day 2 21:05, Osric Marsh talking with Hild Cotter · grew from n39
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n96          [Is Leofren's business practices fair and honest?] Tostig is unfairly maligned.
+             from: day 2 21:05, Hild Cotter talking with Osric Marsh · grew from n29
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n97          [Does Giles cheat on his taxes?] Something that others do not.
+             from: day 2 21:05, Hild Cotter talking with Osric Marsh · grew from n11
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 4+0 / 2+0 / 4+0 / 4+0
+n98          [What happened to Sigeric's tavern drinking habits?] Sigeric drinks at the tavern nightly
+             from: day 2 21:05, Osric Marsh talking with Hild Cotter · grew from n60
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n99          [How did Aldred come to it?] Aldred Cotter proved Tostig Brook's involvement
+             from: day 3 00:00, Aldred Cotter talking with Aldred Cotter · grew from n39
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 9+0 / 8+0 / 9+0 / 6+1
+n100         [How did Wynflaed come to fail?] Wynflaed Hale kept quiet and resolved to resolve the wild hog issue
+             from: day 3 00:00, Wynflaed Hale talking with Wynflaed Hale · grew from n36
+             inventor: welcomes strangers, content with their lot, steady
+             held: 8+0 / 6+0 / 8+0 / 8+0
+n101         [What is happening with Aldred's situation now?] Aldred is getting restless lately.
+             from: day 3 00:31, Eadmund Reeve talking with Eadburh Reeve · grew from n5
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 8+0 / 7+0 / 8+0 / 2+0
+n102         [Is Godwin's look a sign of impending doom?] Aldred shifts attention from Godgifu
+             from: day 3 00:31, Eadburh Reeve talking with Eadmund Reeve · grew from n94
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n103         [Is Leofren's business practices fair and honest?] Aldred has more concern than Godgifu
+             from: day 3 00:31, Eadmund Reeve talking with Eadburh Reeve · grew from n37
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n104         [What happened to the missing grain shipment?] Eadmund has not told anyone anything.
+             from: day 3 01:42, Wulfstan Hale talking with Wynflaed Hale · grew from n14
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n105         [Is Godwin's claim against Wulfstan valid?] Wulfstan checks in with Aldred
+             from: day 3 01:42, Wulfstan Hale talking with Wynflaed Hale · grew from n5
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n106         [Why did Tostig break with Hild?] Wynflaed has seen Hild talking to Godwin about this before.
+             from: day 3 01:42, Wynflaed Hale talking with Wulfstan Hale · grew from n26
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n107         [Why did Hild confront Tostig?] Aldred hides something about hunters
+             from: day 3 01:42, Wynflaed Hale talking with Wulfstan Hale · grew from n37 · reinvented ×1
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 4+1
+n108         [What is wrong with Godwin's harvest situation?] Godwin has been acting strangely after his own harvest went poorly this year.
+             from: day 3 06:01, Aelfwynn Marsh talking with Osric Marsh · grew from n8
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n109         [What is wrong with Godwin's harvest situation?] Godwin Thatch's harvest is troubled.
+             from: day 3 06:01, Aelfwynn Marsh talking with Osric Marsh · grew from n8 · reinvented ×1
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+3
+n110         [Why did Wynflaed confront Aldred?] Wynflaed Hale confronted Aldred Cotter about the hunters and wild hogs
+             from: day 3 06:11, Wynflaed Hale talking with Aldred Cotter · grew from n36
+             inventor: welcomes strangers, content with their lot, steady
+             held: 22+0 / 21+0 / 22+0 / 22+0
+n111         [Is Godwin's leadership causing trouble in village?] Godwin Thatch has bad luck
+             from: day 3 06:11, Wynflaed Hale talking with Aldred Cotter · grew from n21
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n112         [Why did Tostig confront Osric?] Tostig Brook confronted Osric Marsh about evidence of your involvement with hunters
+             from: day 3 06:12, Tostig Brook talking with Osric Marsh · grew from n39
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 14+0 / 10+0 / 14+0 / 14+0
+n113         [What happened to Sigeric's tavern drinking habits?] Tostig hides Sigeric's drinking habits
+             from: day 3 06:12, Osric Marsh talking with Tostig Brook · grew from n86
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n114         [Why did Osric confront Aldred?] Tostig investigates him, points fingers elsewhere
+             from: day 3 06:29, Tostig Brook talking with Aldred Cotter · grew from n58
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n115         [What happened to Tostig's Viking army?] Tostig muddies waters
+             from: day 3 06:29, Aldred Cotter talking with Tostig Brook · grew from n29
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n116         [Is Godwin Thatch's reputation fair to villagers?] Godwin Thatch has a sharp tongue
+             from: day 3 06:37, Tostig Brook talking with Hild Cotter · grew from n21
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n117         [Is Aldred's claim to be a healer true?] Aldred's words are truth
+             from: day 3 06:37, Tostig Brook talking with Hild Cotter · grew from n13
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 5+0 / 2+0 / 5+0 / 2+0
+n118         [What happened to Sigeric's tavern drinking habits?] Trouble brews at the lord's manor
+             from: day 3 06:39, Werburh Fenn talking with Godwin Thatch · grew from n66
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n119         [Why did Tostig break with Hild?] Wynflaed Hale takes swift action
+             from: day 3 06:39, Godwin Thatch talking with Werburh Fenn · grew from n23
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 4+0
+n120         [Why was Godgifu killed?] Godwin loses livestock to hogs
+             from: day 3 06:39, Godwin Thatch talking with Werburh Fenn · grew from n36
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+5
+n121         [Is Godwin's claim against Wulfstan valid?] Godwin defends himself quickly
+             from: day 3 07:26, Godwin Thatch talking with Tostig Brook · grew from n2
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n122         [What is happening to the village's food supply?] Godwin waits for Wynflaed and Osric
+             from: day 3 07:26, Tostig Brook talking with Godwin Thatch · grew from n36
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n123         [What is to be done about the wild hogs?] Godwin defends infested fields
+             from: day 3 07:26, Tostig Brook talking with Godwin Thatch · grew from n121
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n124         [Is Leofren's business practices fair and honest?] Godwin is suspicious
+             from: day 3 07:26, Godwin Thatch talking with Tostig Brook · grew from n6
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n125         [What is the meaning of 'Aldred knows his brother's mind'}] Tostig deflects attention from himself
+             from: day 3 09:08, Eadmund Reeve talking with Osric Marsh · grew from n29
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n126         [What is wrong with Godwin's harvest situation?] Osric was upset about harvest numbers
+             from: day 3 10:20, Wulfrun Brook talking with Wynflaed Hale · grew from n4
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n127         [Why did Wynflaed confront Godwin?] Godwin and Osric are upset about hogs
+             from: day 3 10:20, Wynflaed Hale talking with Wulfrun Brook · grew from n36
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n128         [Is Edmund's leadership fair to all villagers?] Eadmund is a man for action.
+             from: day 3 10:55, Osric Marsh talking with Eadmund Reeve · grew from n15
+             inventor: strongly doubts the Church
+             held: 2+0 / 0+0 / 2+0 / 2+0
+n129         [What happened to Osric's missing child?] Godgifu died, a mystery
+             from: day 3 10:55, Eadmund Reeve talking with Osric Marsh · grew from n14
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n130         [What is going on with Tostig and King Garen?] Aldred has secrets
+             from: day 3 10:55, Osric Marsh talking with Eadmund Reeve · grew from n5
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n131         [Why did Hild confront Aldred?] Hild Cotter confronted Aldred Cotter about your involvement with hunters
+             from: day 3 12:09, Hild Cotter talking with Aldred Cotter · grew from n110
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 6+0 / 5+0 / 6+0 / 6+0
+n132         [What happened to the missing salt shipment?] Stranger, bandits steal salt carts
+             from: day 3 12:09, Hild Cotter talking with Aldred Cotter · grew from n3
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n133         [What is causing the villagers' hunger problem?] Aldred: It would explain why people around here are so hungry. But I'm not sure that stranger was asking about this sort of thing. He seemed more interested in where he was from and what brought him here.
+             from: day 3 12:09, Aldred Cotter talking with Hild Cotter
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 3+0 / 1+0 / 3+0 / 3+0
+n134         [What happened to the missing salt shipment?] Wynflaed knows about salt cart troubles
+             from: day 3 12:09, Hild Cotter talking with Aldred Cotter · grew from n3
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n135         [What is Tostig's role in the kingdom?] Tostig lets temper cloud judgment
+             from: day 3 12:27, Osric Marsh talking with Tostig Brook
+             inventor: strongly doubts the Church
+             held: 2+0 / 0+0 / 2+0 / 2+0
+n136         [How did Aldred come to it?] Aldred is involved in something suspicious.
+             from: day 3 12:27, Tostig Brook talking with Osric Marsh · grew from n37
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n137         [Why did Osric confront Aldred?] Hild talks of investigating Osric
+             from: day 3 12:27, Osric Marsh talking with Tostig Brook · grew from n4
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 2+2
+n138         [Is Godwin's claim against Wulfstan valid?] Tostig won't seek Hild's support
+             from: day 3 12:27, Tostig Brook talking with Osric Marsh · grew from n45
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n139         [What did Aldred want out of Wynflaed?] Aldred Cotter questioned Wynflaed Hale hard about Tostig's involvement with hunters and wild hogs
+             from: day 3 12:33, Aldred Cotter talking with Wynflaed Hale · grew from n110
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 18+0 / 17+0 / 18+0 / 18+0
+n140         [Why did Eadburh confront Wynflaed?] Eadburh Reeve confronted Wynflaed Hale about wild hogs and hunters
+             from: day 3 12:41, Eadburh Reeve talking with Wynflaed Hale · grew from n110
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 19+0 / 19+0 / 19+0 / 19+0
+n141         [Is the village's food supply secure for winter?] The village is saying that someone is spreading things they don't know themselves.
+             from: day 3 12:41, Eadburh Reeve talking with Wynflaed Hale
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 7+0 / 5+0 / 7+0 / 1+1
+n142         [Is Aldred's claim to be a healer true?] Aldred spreads false about Wynflaed
+             from: day 3 12:41, Eadburh Reeve talking with Wynflaed Hale · grew from n80
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n143         [What is wrong with Godwin's harvest situation?] Wynflaed worries about harvest failure
+             from: day 3 12:41, Wilfrith Wanderer talking with Hild Cotter · grew from n8
+             inventor: believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n144         [Is Wynflaed responsible for recent village troubles?] Wynflaed fixes problem he won't admit
+             from: day 3 12:41, Hild Cotter talking with Wilfrith Wanderer · grew from n55
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 3+0 / 3+0 / 3+0 / 1+1
+n145         [Is the village's food supply secure for winter?] Hild knows more about village than Wynflaed
+             from: day 3 12:41, Wilfrith Wanderer talking with Hild Cotter · grew from n56
+             inventor: believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n146         [What did Aldred want out of Wynflaed?] Aldred Cotter asks questions
+             from: day 3 12:41, Hild Cotter talking with Wilfrith Wanderer · grew from n33
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n147         [Is Aldred's claim to be a healer true?] Wynflaed is honest
+             from: day 3 12:56, Wulfrun Brook talking with Eadburh Reeve · grew from n23
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n148         [What is going on with Tostig and King Garen?] Wynflaed hides nothing
+             from: day 3 12:56, Eadburh Reeve talking with Wulfrun Brook · grew from n23
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n149         [Is Werburh's behavior suspicious of deceit?] Werburh looks at motives, accuses wildly
+             from: day 3 12:57, Werburh Fenn talking with Aldred Cotter
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 5+0 / 4+0 / 5+0 / 1+1
+n150         [Is Werburh's behavior suspicious of deceit?] Aldred does not trust those who seem more interested in stirring up strife than uncovering the truth.
+             from: day 3 12:57, Aldred Cotter talking with Werburh Fenn · grew from n133
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n151         [What is happening with Aldred's situation now?] Osric stirs trouble
+             from: day 3 14:39, Wulfrun Brook talking with Cuthbert Ashby · grew from n4 · reinvented ×1
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 0+0 / 0+0 / 0+0 / 4+1
+n152         [How did Aldred come to it?] Osric is thorough.
+             from: day 3 14:39, Cuthbert Ashby talking with Wulfrun Brook · grew from n4
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n153         [Is Godwin's claim against Wulfstan valid?] Cuthbert says Cotter and Tostig are at odds
+             from: day 3 14:39, Cuthbert Ashby talking with Wulfrun Brook · grew from n39
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n154         [Did Wulfstan's fishery management succeed?] Wulfstan's fishery management failed due Eadmund's doubts
+             from: day 3 16:39, Wulfstan Hale talking with Eadmund Reeve
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 2+0 / 2+0 / 2+0 / 1+1
+n155         [How did Aldred come to fail?] Wynflaed's interests were likely compromised by her husband's failure to control the hogs.
+             from: day 3 16:39, Eadmund Reeve talking with Wulfstan Hale · grew from n35
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n156         [Did Wulfstan's fishery management succeed?] Eadmund's lack of experience with stream management contributed to the problem.
+             from: day 3 16:39, Eadmund Reeve talking with Wulfstan Hale · grew from n154
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n157         [Why was Godgifu killed?] Godwin's negligence led to hogs escape
+             from: day 3 16:39, Wulfstan Hale talking with Eadmund Reeve · grew from n64
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n158         [Is the village's food supply secure for winter?] A larger conspiracy involving banditry and theft is unfolding in the village.
+             from: day 3 17:21, Sigeric Fenn talking with Osric Marsh · grew from n141
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n159         [Will the wild hogs be the end of the crops?] Tostig's hunting party was robbed of their spoils.
+             from: day 3 17:21, Osric Marsh talking with Sigeric Fenn · grew from n23
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n160         [What happened to the failed trade caravan?] Eastern traders are not trustworthy with village coin
+             from: day 3 17:21, Sigeric Fenn talking with Osric Marsh · grew from n13
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n161         [Why did Wulfrun confront Eadburh?] Wulfrun Brook confronted Eadburh Reeve about wild hogs and hunters dispute
+             from: day 3 18:04, Wulfrun Brook talking with Eadburh Reeve · grew from n140
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 5+0 / 5+0 / 5+0 / 5+0
+n162         [Why did Wynflaed confront Aldred?] Wynflaed's hunting parties
+             from: day 3 18:04, Eadburh Reeve talking with Wulfrun Brook · grew from n66
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n163         [Why did Wulfrun confront Eadburh?] Osric and Tostig quarrel over hogs
+             from: day 3 18:04, Eadburh Reeve talking with Wulfrun Brook · grew from n58
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n164         [Is Werburh's behavior suspicious of deceit?] Wulfrun: Wynflaed is spreading false accusations
+             from: day 3 18:04, Wulfrun Brook talking with Eadburh Reeve · grew from n142 · reinvented ×1
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 0+0 / 0+0 / 0+0 / 3+1
+n165         [How did Aldred come to it?] Tostig denies being proven guilty.
+             from: day 3 18:13, Tostig Brook talking with Osric Marsh · grew from n70
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n166         [What is happening with Aldred's situation now?] Osric has been acting suspiciously lately.
+             from: day 3 18:15, Wulfrun Brook talking with Werburh Fenn · grew from n4
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n167         [What is to be done about the wild hogs?] Wild hogs are eating grain
+             from: day 3 18:15, Werburh Fenn talking with Wulfrun Brook · grew from n5
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n168         [Why did Hild confront Eadburh?] Hild Cotter confronted Eadburh Reeve about wild hogs and hunters dispute
+             from: day 3 18:31, Hild Cotter talking with Eadburh Reeve · grew from n140
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 8+0 / 7+0 / 8+0 / 8+0
+n169         [What is going on with Tostig and King Garen?] Eadburh hides something, her reputation tarnished
+             from: day 3 18:31, Hild Cotter talking with Eadburh Reeve · grew from n107
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n170         [What is going on with Tostig and King Garen?] Eadburh keeps secrets
+             from: day 3 18:31, Hild Cotter talking with Eadburh Reeve · grew from n130
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n171         [What is the meaning of 'Aldred knows his brother's mind'}] Eadburh knows something, not speaking
+             from: day 3 18:32, Aldred Cotter talking with Wynflaed Hale · grew from n169
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n172         [Is Godwin's claim against Wulfstan valid?] Sigeric saw Aldred argue
+             from: day 3 18:37, Sigeric Fenn talking with Wilfrith Wanderer · grew from n62
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n173         [How did Aldred come to it?] Godwin Thatch was accused of murder
+             from: day 3 18:37, Sigeric Fenn talking with Wilfrith Wanderer · grew from n21
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n174         [Why did Aldred confront Eadburh?] Aldred Cotter confronted Eadburh Reeve about wild hogs and hunters
+             from: day 3 18:40, Aldred Cotter talking with Eadburh Reeve · grew from n140
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 6+0 / 6+0 / 6+0 / 6+0
+n175         [Why did Eadburh confront Aldred?] Eadburh Reeve confronted Aldred Cotter about wild hogs and hunters
+             from: day 3 18:40, Eadburh Reeve talking with Aldred Cotter · grew from n140
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 6+0 / 6+0 / 6+0 / 6+0
+n176         [Is the village's food supply secure for winter?] Eadburh has seen that some villagers are caught in the middle of someone else's business.
+             from: day 3 18:40, Eadburh Reeve talking with Aldred Cotter · grew from n141
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n177         [How did Aldred come to it?] Wilfrith involved, not Osric
+             from: day 3 19:02, Wilfrith Wanderer talking with Tostig Brook · grew from n4
+             inventor: believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n178         [Is Wynflaed responsible for recent village troubles?] More about the situation than he is letting on.
+             from: day 3 19:02, Tostig Brook talking with Wilfrith Wanderer · grew from n37
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n179         [Is Wynflaed a suitable leader for village?] Wilfrith clears his name, but also
+             from: day 3 19:02, Tostig Brook talking with Wilfrith Wanderer · grew from n177
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n180         [Why did Tostig break with Hild?] Osric Marsh breaks with Wilfrith
+             from: day 3 19:02, Wilfrith Wanderer talking with Tostig Brook · grew from n58
+             inventor: believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n181         [Is Godwin's claim against Wulfstan valid?] Eadburh's claim is being questioned.
+             from: day 3 22:27, Wulfrun Brook talking with Tostig Brook · grew from n72
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 0+0 / 0+0 / 0+0 / 1+1
+
+════ REJECTED ════
+Osric Marsh: "Osric accuses that something fishy is going on." — not a claim: about the speaker's feelings or part in the talk, not the world
+Werburh Fenn: "If Godwin pursues the grain buyers, he may lose customers who buy from Aldred." — not a claim: only a what-if
+Osric Marsh: "The eastern traders have not passed through the village since before harvest." — not a claim: only repeats the setting, which everyone already knows
+Sigeric Fenn: "There is more to the situation than just the traders' empty carts." — not a claim: opens on a pronoun, so it names no one
+Osric Marsh: "Osric accuses bandits." — not a claim: about the speaker's feelings or part in the talk, not the world
+Aelfwynn Marsh: "Aelfwynn wonders what makes Osric think Leofren might be taking more than his due from the villagers." — not a claim: about the speaker's feelings or part in the talk, not the world
+Tostig Brook: "It was one of the hogs." — not a claim: opens on a pronoun, so it names no one
+Wulfstan Hale: "Someone found out about Aldred Cotter's shady business dealings." — not a claim: opens on a pronoun, so it names no one
+Tostig Brook: "People like Godwin Thatch are more concerned with getting rid of wild hogs than worrying about grain prices." — not a claim: a general saying, not news about anyone in particular
+Aldred Cotter: "Aldred accuses hogs are causing damage." — not a claim: about the speaker's feelings or part in the talk, not the world
+Eadmund Reeve: "Hild is worried about increased costs for hunters' protection." — not a claim: about the speaker's feelings or part in the talk, not the world
+Hild Cotter: "Her fields are ruined due to the hogs." — not a claim: opens on a pronoun, so it names no one
+Tostig Brook: "To being told about the incident." — not a claim: a fragment, not a whole statement
+Tostig Brook: "That's a lot of extra information just to say nothing." — not a claim: opens on a pronoun, so it names no one
+Tostig Brook: "His brother did not seem like someone who would take action." — not a claim: opens on a pronoun, so it names no one
+Osric Marsh: "His brother came to Tostig seeking answers." — not a claim: opens on a pronoun, so it names no one
+Hild Cotter: "Some people can't stop talking about other people's problems." — not a claim: a general saying, not news about anyone in particular
+Tostig Brook: "Tostig advises Osric to focus on what is real instead of jumping to conclusions." — not a claim: about the speaker's feelings or part in the talk, not the world
+Tostig Brook: "His business dealings with Aldred are fair and honest." — not a claim: opens on a pronoun, so it names no one
+Hild Cotter: "People don't usually talk out of turn without having something to back it up." — not a claim: a general saying, not news about anyone in particular
+Osric Marsh: "Something." — not a claim: too short to say anything
+Wulfrun Brook: "Wynflaed is worried sick about the wild hogs." — not a claim: about the speaker's feelings or part in the talk, not the world
+Eadmund Reeve: "Someone is trying to shift attention away from Godgifu's death being foul play." — not a claim: opens on a pronoun, so it names no one
+Aldred Cotter: "Aldred: Wynflaed does seem too much invested in this to be just gossip, but what if it is?" — not a claim: only a question
+Wynflaed Hale: "She got her idea from villagers who prefer to gossip behind closed doors." — not a claim: opens on a pronoun, so it names no one
+Wynflaed Hale: "People around the village are suspicious of Aldred's actions." — not a claim: a general saying, not news about anyone in particular
+Aldred Cotter: "Aldred accuses Wynflaed that she is spreading false information." — not a claim: about the speaker's feelings or part in the talk, not the world
+Aldred Cotter: "He has done nothing wrong and is innocent." — not a claim: opens on a pronoun, so it names no one
+Wulfrun Brook: "Someone must know what's going on and it's not a misunderstanding." — not a claim: opens on a pronoun, so it names no one
+Aldred Cotter: "Someone is looking for trouble." — not a claim: opens on a pronoun, so it names no one
+Werburh Fenn: "Some people are interested in stirring up strife." — not a claim: a general saying, not news about anyone in particular
+Werburh Fenn: "There might be a chance that Aldred genuinely believes the other farmers are involved with the hunters." — not a claim: opens on a pronoun, so it names no one
+Aldred Cotter: "Some people are blaming others for their own problems." — not a claim: a general saying, not news about anyone in particular
+Wulfrun Brook: "Wulfrun doubts the existence of wild hogs in the village." — not a claim: about the speaker's feelings or part in the talk, not the world
+Tostig Brook: "Tostig warns that people are looking for someone to blame." — not a claim: about the speaker's feelings or part in the talk, not the world
+Osric Marsh: "People are suspicious of Tostig's involvement." — not a claim: a general saying, not news about anyone in particular
+Wulfrun Brook: "People will point fingers to get what they want." — not a claim: a general saying, not news about anyone in particular
+Eadburh Reeve: "There has been a lot of talk going on lately in the village." — not a claim: opens on a pronoun, so it names no one
+Eadburh Reeve: "She wouldn't be kept as a secret by Hild." — not a claim: opens on a pronoun, so it names no one
+Eadburh Reeve: "Aldred accuses Wynflaed Hale every time he denies something." — not a claim: about the speaker's feelings or part in the talk, not the world
+Tostig Brook: "His own farm was also affected by the wild hogs." — not a claim: opens on a pronoun, so it names no one
+→ runs/w2.json  (3027s, 66 voiced, 181 born)

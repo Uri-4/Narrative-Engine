@@ -284,6 +284,8 @@ export async function threadAim(label, opts = {}) {
     const namesSomeone = (opts.names || []).some(n => new RegExp(`\\b${n}\\b`).test(aim));
     if (aim === was && !namesSomeone && aim.split(/\s+/).length <= 5 && !/\babout\b/i.test(aim)) aim = `${aim} about ${who}`;
   }
+  // aims that say nothing: no goal from them ("confrontation resolved", "resolve the dispute", "find out the truth": run w2)
+  if (/^(resolve|settle|address|handle|deal with|sort out) the (\w+ )?(issue|dispute|matter|problem|situation|question)$|^find out the truth$|^\w+(tion|ment|ness)\b/i.test(aim.trim())) return null;
   // a verb starts lower case; a name doesn't ("aldous faces justice")
   if (!(opts.names || []).some(n => aim.startsWith(n))) aim = aim.charAt(0).toLowerCase() + aim.slice(1);
   return { aim, target: who, group: !!r.needs_others };
@@ -389,6 +391,7 @@ export function planPrompt(sim, id) {
     (asked.length ? `Asked lately, no answer yet (leave them a while): ${asked.join(', ')}.\n` : '') +
     (other.length ? `Think otherwise: ${other.join(', ')}.\n` : '') +
     (m.memory.length ? `What has happened so far: ${m.memory.map(x => x.text).join(' ')}\n` : '') +
+    ((m.moves || []).slice(-2).length === 2 && m.moves.at(-1) === m.moves.at(-2) ? `Your last two steps were both "${m.moves.at(-1)}": unless it is plainly working, try another way.\n` : '') +
     (knownText(sim, id) ? `What else you know has happened: ${knownText(sim, id)}.\n` : '') +
     `Villagers: ${people}.\n\n` +
     // (alone only: with the push at fewer than 3, the planner chose "convince" every time, even with a deed to hand)
@@ -596,6 +599,7 @@ export async function runPlans(sim, opts = {}) {
     if (st) out.push(...(await fractureCheck(sim, id, opts)));
     if (st) {
       m.goal.step = st; out.push({ who: id, why, step: st });
+      (m.moves ||= []).push(st.move); if (m.moves.length > 6) m.moves.shift();   // (34 of 38 steps were "confront" on run w2)
       // a talk step: go and find them (village.js), for up to a day
       if (TALK_MOVES.has(st.move)) sim.agents[id].seek = { target: st.person, until: sim.t + 1440 };
       else if (st.deed) DEEDS[st.move].begin(sim, id, st);   // the world carries it out, and calls deedDone
@@ -754,7 +758,9 @@ function news(sim, cat, rec, x, y, st, result, goal) {
 function keepSecret(sim, k, e, x, y, goal) {
   const a = sim.agents[k], d = sim.dispositions[k], kin = o => sim.agents[o].family === a.family && o !== k;
   const plot = goal.plot && sim.plots?.find(p => p.id === goal.plot);
-  let p = MIND.secretBase + (k === y ? 0.35 : 0) + (kin(x) || kin(y) ? 0.25 : 0) + ((k === x || plot?.members[k]) && e.kind === 'convince' ? 0.3 : 0) + (goal.vs ? 0.15 : 0);
+  // a bystander with no stake rarely keeps quiet (56 secrets by day 4 of run w2, most of them onlookers', choked the news)
+  const stake = k === x || k === y || kin(x) || kin(y) || !!plot?.members[k];
+  let p = (stake ? MIND.secretBase : MIND.secretBase / 4) + (k === y ? 0.35 : 0) + (kin(x) || kin(y) ? 0.25 : 0) + ((k === x || plot?.members[k]) && e.kind === 'convince' ? 0.3 : 0) + (goal.vs ? 0.15 : 0);
   p *= 0.5 + d.wariness;
   if (!e.claim || !makeRng(hashSeed(sim.seed, `secret ${e.id} ${k}`)).chance(Math.min(0.9, p))) return false;
   const topic = sim.baseClaims.get(e.claim)?.topic;
