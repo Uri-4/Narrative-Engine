@@ -1,0 +1,1156 @@
+seed 5, 28 villagers, voicing 3.4000000000000004% of adult talks, lens "evidence"
+
+── day 0 02:21 · Osric Marsh & Alice Marsh · open · BORN
+   Osric: I'm troubled by the state of Wat's fields, their crops so blighted this year it's a wonder he'll make ends meet come winter.
+   Alice: I did notice Wat's cow was dead last night, must be a sign of hard times coming for him, perhaps we should offer some help.
+   Osric: I'd like to know who might have taken the animal in the first place, if it wasn't just eaten by wolves.
+   Alice: You look concerned about Wat's fields and his livelihood; that poor man is struggling enough without losing his only cow.
+   ⇒ born      Alice Marsh: "Wat's cow was dead last night."
+   ⇒ vague     Osric Marsh: "Wat's fields are blighted this year."  [not a claim: only repeats the setting, which everyone already knows]
+   ⇒ vague     Osric Marsh: "Someone took the animal before it died from wolves."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Alice Marsh: "Alice is concerned about Wat's struggles."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 0 11:55 · Tom Brook & Giles Ashby · t1 · BORN
+   Tom: I don't know what's going on with that cow, but I did see Piers Thatch's dogs barking loud near the Ashby place last night, and Wat Hale was already out by the well this morning before it died.
+   Giles: That sounds like trouble. You're sure those dogs weren't just chasing a stray rabbit?
+   Tom: I don't know about rabbits, but I've seen Piers's dogs around here for weeks now; they always seem to be looking for something.
+   Giles: You can't be sure what those dogs were after, but if they're always sneaking onto my land, it's likely they found out why the well is tasting of iron.
+   ⇒ born      Tom Brook: "Tom knows Piers has lost dogs"
+   ⇒ born      Giles Ashby: "Wat Hale found out why the well is tasting of iron."
+   ⇒ born      Tom Brook: "Piers Thatch's dogs were barking loud"
+
+── day 0 14:40 · Beatrix Fenn & Giles Ashby · open · BORN
+   Beatrix: What's that business about Tom saying Piers has lost dogs, you think there's truth in it?
+   Giles: Don't know much about what Tom says, always been a gossipmonger.
+   Beatrix: It sounds like a bit of spiteful talk to me. What would make Piers lose dogs anyway?
+   Giles: Maybe it's not the only reason, though; I did see Piers and Tom talking near the stream yesterday, and Wat Hale was there too, whispering to Piers by himself.
+   ⇒ born      Beatrix Fenn: "Wat Hale was with Piers near stream"
+   ⇒ born      Giles Ashby: "Tom is a gossipmonger."
+   ⇒ born      Giles Ashby: "Piers and Tom talk alone"
+   ⇒ duplicate Beatrix Fenn: "Piers has lost dogs."  ≈ n2 (shares 100% of its words)
+
+── day 1 03:06 · Simon Fenn & Beatrix Fenn · t1 · BORN
+   Simon: I saw Wat down by the well this morning, and his wife was right there too, looking like she hadn't slept in days, you can't say you weren't noticing that for yourself.
+   Beatrix: You don't think Piers would be out near Wat's farm without telling him first, do you?
+   Simon: You've got no reason to doubt it either way, but I've seen Piers talking with some of the traders from last week. Some folks say those easterners cheat at everything they deal in, might be a few extra coppers that would help Wat's farm right now when he needs them most.
+   Beatrix: You don't know nothing about Piers' dealings with anyone else, do you?
+   ⇒ born      Simon Fenn: "Eastern traders cheat at everything"
+   ⇒ born      Simon Fenn: "Wat's wife looked like she hadn't slept in days."
+   ⇒ born      Beatrix Fenn: "Piers would not be out near Wat's farm without telling him first."
+
+── day 1 06:00 · Lettice Ashby & Giles Ashby · t2 · BORN
+   Lettice: Can't say I've noticed anything different about the well myself, just heard some folks saying it's always been a bit murky in there.
+   Giles: Murky, is it? Some folks say Wat Hale was with Piers Thatch near the stream last week, right before this happened.
+   Lettice: Some people might be trying to stir up trouble where none exists, don't you think?
+   Giles: It's hard to keep a straight head when people are talking about something like this, and the more they say it, the less I believe them.
+   ⇒ born      Giles Ashby: "Has a hard head"
+   ⇒ born      Lettice Ashby: "The well is murky."
+   ⇒ restated  Giles Ashby: "Wat Hale was near the stream last week."  ≈ n5 (shares 67% of its words)
+   ⇒ vague     Lettice Ashby: "Some people are trying to stir up trouble."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 1 07:00 · Piers Thatch & Beatrix Fenn · t1 · BORN
+   Piers: I've asked Wat Hale about his fields and he just shook his head, said the crops were too far gone to save anyway.
+   Beatrix: You look troubled, what's eating at you?
+   Piers: It's my family that's eating at me, not some blighted crop. We've got hardly enough for ourselves this winter.
+   Beatrix: You seem pretty sure it had nothing to do with the fields, and I'm wondering what Wat might know about your dogs, then?
+   ⇒ born      Piers Thatch: "Piers' family struggles to survive winter"
+   ⇒ born      Piers Thatch: "Wat Hale's fields are blighted."
+   ⇒ born      Beatrix Fenn: "Wat Hale knows Piers' dogs"
+   ⇒ vague     Beatrix Fenn: "Beatrix is concerned about Piers."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 1 07:13 · Piers Thatch & Tom Brook · t3 · BORN
+   Piers: I don't know what all this is about, but Wat said he was near the stream yesterday and I can vouch for that.
+   Tom: You seem a bit on edge, and it's got nothing to do with some lost dogs, has it?
+   Piers: I'm just trying to keep my head down at a time when everyone's pointing fingers.
+   Tom: You're not fooling anyone with that.
+   ⇒ born      Piers Thatch: "Piers' emotions are not genuine"
+   ⇒ born      Tom Brook: "Piers has been lying about his intentions."
+   ⇒ born      Tom Brook: "Piers is on edge about Piers"
+   ⇒ restated  Piers Thatch: "Wat near stream yesterday"  ≈ n5 (shares 75% of its words)
+
+── day 1 10:18 · Piers Thatch & Isolde Thatch · t1 · BORN
+   Piers: I don't know what's been said about Widow Thorne's cow, but I think there's been too much talking about it already, and not enough about the real problem: our stores running dry.
+   Isolde: You seem more concerned with the salt shortage than with the well's strange taste that's been bothering Alice Marsh all week.
+   Piers: I am concerned about the store of salt, yes, but that does not mean I do not also think of our livestock. I have heard that some of Wat Hale's own beasts were seen wandering near the stream last night.
+   Isolde: You seem more concerned with stirring up trouble about Wat than with actually helping anyone. Did you know his own cows could be causing problems in the stream?
+   ✦ Isolde Thatch is angry
+   ⇒ born      Piers Thatch: "Wat's cows have caused problems in stream"
+   ⇒ born      Isolde Thatch: "Piers stirs trouble about Wat"
+   ⇒ restated  Piers Thatch: "Wat Hale has livestock near stream"  ≈ n5 (shares 80% of its words)
+
+── day 1 11:15 · Piers Thatch & Beatrix Fenn · t1 · RESTATED
+   Piers: I've been asking myself the same thing, what's the point of a dead cow in the middle of harvest time?
+   Beatrix: You must have noticed Wat Hale's fields are looking particularly blighted this year; it's strange he didn't say anything about it.
+   Piers: I did notice that, and I've been thinking maybe someone should've said something sooner, but it seems like no one's talking about it.
+   Beatrix: You seem more worried than most; what makes you think there's a connection between the cow and Wat's fields?
+   ⇒ restated  Beatrix Fenn: "Wat Hale's fields are blighted"  ≈ n14 (shares 100% of its words)
+   ⇒ vague     Piers Thatch: "Someone should've said something sooner about the dead cow and Wat's fields."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Beatrix Fenn: "There's a connection between the dead cow and Wat Hale's blighted fields."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Piers Thatch: "Piers is worried about a dead cow in Wat Hale's fields."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 1 11:28 · Piers Thatch & Tom Brook · t3 · BORN
+   Piers: I don't know what they're talking about, must be just small talk, my dogs are fine.
+   Tom: You seem a bit tight-lipped about your dogs, like you'd rather not discuss it. Is that the truth?
+   Piers: You think I'd be worried about talking about my dogs when there's talk of...other things that aren't as easy to talk about?
+   Tom: You seem a bit on edge, like there's more to this than you're letting on. What do you think they would do if they knew?
+   ⇒ born      Piers Thatch: "The conversation is about something difficult to discuss."
+   ⇒ born      Tom Brook: "Piers is tight-lipped."
+   ⇒ vague     Tom Brook: "What would happen if Piers' dogs knew the truth."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Piers Thatch: "Piers is worried about his dogs."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+   ✦ day 1 12:00 Emma Reeve resolves to investigate Piers' claim about stream
+   ✎ day 1 12:00 Emma Reeve plans (new goal): convince · get Wat to join investigation
+── day 1 12:09 · Wat Hale & Osric Marsh · t1 · BORN
+   Wat: I reckon it's just the usual gossip, some folks trying to cause trouble for us.
+   Osric: Trouble for us? You think that's what's driving these idle claims about our cow being dead when we're both here in sight of her grazing away?
+   Wat: You don't know anything about it, do you, just hear bits and bits from others, spreading things like fire spreads on a cold day.
+   Osric: I'm not hearing rumors, I'm seeing people's faces filled with worry, their eyes watching us both like we might do something wrong.
+   ⇒ born      Osric Marsh: "Osric has seen people's faces filled with worry about their actions."
+   ⇒ born      Osric Marsh: "Cow grazed by both oxen"
+   ⇒ vague     Wat Hale: "People are spreading rumors like fire spreads on a cold day."  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Wat Hale: "That some folks are trying to cause trouble has been them."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 12:25 · Emma Reeve & Wat Hale · t3 · BORN
+   Emma: I think that's just gossip, I mean, what makes you think Piers was near the stream lately?
+   Wat: I don't know, it just seems like everyone's been asking about it, and some of my neighbors have mentioned hearing dogs barking loud by the stream.
+   Emma: You'd probably be a good witness to see if Piers' story checks out, you've always had a good view from your fields. Can I count on you to keep an eye out and let me know if anything unusual is going on by the stream?
+   Wat: I'm happy to help keep an eye out, but I think Piers Thatch's dogs are more likely just getting restless from not being able to go for a walk with him. He's been talking about how his livestock is doing poorly and he needs to get them some new water, so maybe they're barking at nothing in particular.
+   ✦ Emma Reeve did their step (convince Wat Hale): agreed
+   ⇒ born      Emma Reeve: "Piers' story at the stream"
+   ⇒ born      Wat Hale: "Wat observes dogs barking loud by stream"
+   ⇒ duplicate Wat Hale: "Piers' dogs are restless"  ≈ n15 (shares 67% of its words)
+   ⇒ restated  Emma Reeve: "Piers lies near stream"  ≈ n5 (shares 75% of its words)
+
+── day 1 13:00 · Beatrix Fenn & Simon Fenn · t1 · BORN
+   Beatrix: If Wat's cow was dead last night, that doesn't explain the one that died in our barn yesterday evening.
+   Simon: We should be looking at who might have moved or killed both of them, not just assuming Wat did something.
+   Beatrix: But it's a start, and I'd rather not point fingers without any proof.
+   Simon: Maybe we're looking for someone with an axe to grind against the family.
+   ⇒ born      Simon Fenn: "The killer wields an axe"
+   ⇒ duplicate Beatrix Fenn: "Wat's cow was dead last night."  ≈ n1 (shares 100% of its words)
+   ⇒ vague     Beatrix Fenn: "There is no proof yet."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Simon Fenn: "Someone moved or killed both cows."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 14:38 · Joan Hale & Tom Brook · t3 · BORN
+   Joan: I don't know what all the fuss is about, Wat's gone missing dogs before now and they turned up just fine.
+   Tom: It doesn't sound right, though - the last time it happened, she was all bent out of shape about it.
+   Joan: That sounds like Wat making a big deal out of something that's not too serious. Maybe he's just been working late one night and forgot his dogs were loose?
+   Tom: I don't think it had anything to do with Wat forgetting them. He was usually much more on top of things when the dogs got lost before, and besides, there's been talk that Piers' farm wasn't looking its best lately...
+   ⇒ born      Joan Hale: "Wat is usually much more on top of things when the dogs got lost before."
+   ⇒ born      Tom Brook: "Piers' farm is in disrepair"
+   ⇒ restated  Joan Hale: "Wat has gone missing dogs before."  ≈ n28 (shares 60% of its words)
+   ⇒ vague     Tom Brook: "There has been talk that Piers' farm wasn't looking its best lately."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 15:09 · Piers Thatch & Isolde Thatch · t3 · BORN
+   Piers: I've been meaning to ask you, did you hear anything unusual on the eastern road yesterday?
+   Isolde: You seem troubled, is that what brought you to talk about your dogs?
+   Piers: Troubled? No, it's just been a poor harvest. I've got mouths to feed and debts to pay.
+   Isolde: You're not telling me the whole truth about that poor harvest of yours. Your dogs were barking loud last night, and Wat Hale was by your side near the stream this morning - what's going on?
+   ✦ Isolde Thatch is angry
+   ⇒ born      Piers Thatch: "Piers heard something unusual on eastern road yesterday"
+   ⇒ born      Isolde Thatch: "Piers troubles Isolde"
+   ⇒ born      Piers Thatch: "Piers hides truth about poor harvest"
+   ⇒ born      Isolde Thatch: "Wat Hale was seen by Isolde near the stream this morning."
+
+── day 1 17:28 · Joan Hale & Emma Reeve · t1 · BORN
+   Joan: I did hear that Wat's cow was dead last night, but I'm not sure what happened to it, and it doesn't seem like a big deal compared to all the other problems we're having this year.
+   Emma: I'm surprised you think it's no big deal, really. It's one less cow for us to worry about, but still...
+   Joan: You can't say that out loud, especially with Wat's temper like he has.
+   Emma: I just seem to be thinking of it a bit too much, I suppose.
+   ⇒ born      Joan Hale: "Wat has a temper like a stormy sea."
+   ⇒ born      Emma Reeve: "Emma overthinks it"
+   ⇒ restated  Joan Hale: "Wat's cow was dead last night."  ≈ n1 (shares 100% of its words)
+   ⇒ vague     Emma Reeve: "It is a big deal for the village to lose one of its cows."  [not a claim: opens on a pronoun, so it names no one]
+
+   ✎ day 1 18:00 Emma Reeve plans (step done (agreed)): convince · get Geoffrey to join investigating Piers
+── day 1 18:13 · Piers Thatch & Isolde Thatch · t3 · BORN
+   Piers: I don't know what the fuss is about, my dogs were barking all night, must have been some wild animal or stray that caught their attention.
+   Isolde: You seem a bit tight-lipped about it, even if they did bark at a wild animal.
+   Piers: I'm just saying what happened, you know we've had problems with stray dogs around here before.
+   Isolde: You're not making much sense, especially when I could swear I saw Wat Hale near the stream this morning, and it's hard to imagine your barking dogs causing a disturbance that far down by the water.
+   ⇒ born      Isolde Thatch: "A stray animal caused the disturbance"
+   ⇒ born      Piers Thatch: "Stray dogs cause problems in village"
+   ⇒ born      Piers Thatch: "Piers' dogs were barking all night."
+   ⇒ restated  Isolde Thatch: "Wat Hale near stream"  ≈ n5 (shares 100% of its words)
+
+── day 1 18:56 · Joan Hale & Alice Marsh · t1 · BORN
+   Joan: I'm more worried about the cow than I was when the dog went missing last week.
+   Alice: It's been a poor harvest, and this cow might have just fallen ill like many of our animals.
+   Joan: I've seen Wat's farm in better order after his cows got sick before; something's not right.
+   Alice: You seem to think that Wat's farm isn't running properly, but we can't expect the same success from our own farms every year - it's hard work and the weather doesn't always cooperate.
+   ⇒ born      Alice Marsh: "Farm success varies with weather"
+   ⇒ born      Joan Hale: "Wat's cows are healthy again"
+   ⇒ born      Alice Marsh: "Poor harvests are common in their farms"
+   ⇒ duplicate Joan Hale: "Wat's farm fails"  ≈ n10 (shares 67% of its words)
+
+── day 1 19:13 · Emma Reeve & Geoffrey Reeve · t3 · BORN
+   Emma: Come now, you know we've been meaning to get a hold of the truth about Piers' dogs, and this news just confirms my suspicions.
+   Geoffrey: It doesn't feel like a wild story to me. Wat was at Piers's farm near the stream last week, I heard them talking by the well.
+   Emma: Wat might not have seen the whole conversation, though; he said Piers' dogs were barking loudly that day, and I was only there for a bit. What did Wat actually see?
+   Geoffrey: It didn't take much to piece together what was being discussed by the well, I think - if Wat saw them having a heated conversation about his dogs, it might be worth knowing why Piers is suddenly claiming they were barking loudly that day.
+   ✦ Emma Reeve did their step (convince Geoffrey Reeve): agreed
+   ⇒ born      Emma Reeve: "Piers is quarrelsome"
+   ⇒ born      Geoffrey Reeve: "Piers hides something about his dogs"
+   ⇒ born      Geoffrey Reeve: "Piers's farm near stream collapsed"
+   ⇒ restated  Emma Reeve: "Piers has been lying about his dogs."  ≈ n2 (shares 67% of its words)
+
+── day 1 19:46 · Giles Ashby & Mary Cotter · t1 · RESTATED
+   Giles: You've heard people saying Wat was out near the stream last night, that's a bit curious if he is indeed taking care of his farm.
+   Mary: It seems like people are making things up, don't they?
+   Giles: Some folk do.
+   Mary: Some people seem too eager to believe whatever's convenient.
+   ⇒ restated  Giles Ashby: "Wat was near the stream last night."  ≈ n5 (shares 60% of its words)
+   ⇒ vague     Giles Ashby: "Some folk do."  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Mary Cotter: "Some people seem too eager to believe whatever's convenient."  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Mary Cotter: "People are making things up."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 1 20:23 · Piers Thatch & Isolde Thatch · t1 · BORN
+   Piers: I'm sure it was just the usual trouble that's been plaguing us all this year.
+   Isolde: It sounds like Wat would be the one to blame for not keeping a closer eye on his farm.
+   Piers: It can't be much about his cows, he'd have told me by now if it was something wrong with them.
+   Isolde: But I think it's about that. His cows must be the ones eating away at the stream, causing all that mess, and you wouldn't want us to have that trouble too.
+   ⇒ born      Isolde Thatch: "Isolde predicts trouble at the mill"
+   ⇒ born      Piers Thatch: "Wat would have told him by now if it was something wrong with his cows."
+   ⇒ born      Piers Thatch: "Wat has been not keeping a closer eye on his farm."
+   ⇒ born      Isolde Thatch: "Cows are eating away at the stream"
+
+── day 1 20:41 · Alice Marsh & Geoffrey Reeve · t3 · BORN
+   Alice: It's an odd thing, isn't it? First Piers Thatch said his dogs were lost, then suddenly they're barking loud again... I reckon Wat Hale must know something about it, but I haven't seen him near the stream all harvest.
+   Geoffrey: Wat's farm has been struggling this year, and I remember seeing some of his cattle loose in the field near the stream before the harvest; maybe his dogs wandered off with them.
+   Alice: It sounds like the animals on Wat's farm are getting a bit out of hand; perhaps someone should talk to him about it and make sure they're not causing any trouble?
+   Geoffrey: It seems more likely that Piers Thatch is keeping an eye on Wat Hale if his dogs went missing, doesn't it?
+   ⇒ born      Alice Marsh: "Wat Hale's farm struggles"
+   ⇒ born      Geoffrey Reeve: "Dogs' disappearance is about the witch"
+   ⇒ restated  Alice Marsh: "Wat's farm animals are out of hand"  ≈ n10 (shares 60% of its words)
+   ⇒ restated  Geoffrey Reeve: "Piers Thatch watches Wat Hale"  ≈ n5 (shares 60% of its words)
+
+── day 1 21:13 · Mary Cotter & Geoffrey Reeve · t3 · BORN
+   Mary: I've heard people saying they were barking loud near the stream, but I didn't see anyone around to cause a commotion, did you?
+   Geoffrey: I saw Piers walking down towards Wat's farm just before dawn, but that doesn't mean his dogs started barking about something specific.
+   Mary: You seem like one who knows the way to Wat's farm by night. What business was your walk there, and did you hear any talk on the road?
+   Geoffrey: I was just walking back from a meeting with some of the other farmers to discuss our harvest losses, and I happened to be in that area so it made more sense to take the most direct route.
+   ⇒ born      Mary Cotter: "Geoffrey knows Wat's farm path"
+   ⇒ born      Geoffrey Reeve: "Piers walks down Wat's farm before dawn"
+   ⇒ vague     Geoffrey Reeve: "He heard no talk on the road during his walk back from a meeting with other farmers."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Mary Cotter: "People were barking loud near the stream."  [not a claim: a general saying, not news about anyone in particular]
+
+   ✎ day 2 00:00 Emma Reeve plans (step done (agreed)): convince · get Beatrix to join investigation
+── day 2 06:11 · Emma Reeve & Beatrix Fenn · t3 · BORN
+   Emma: I've been thinking about Piers' claim that his dogs were barking loudly before the stream collapsed, and I'm not convinced it's a coincidence - there are people around here who have more than one reason to want to make us look bad. Will you help me figure out what really happened?
+   Beatrix: You seem to be looking for someone to blame again. I've been noticing Wat Hale's fields are blighted too, and maybe we should start asking questions about the harvest instead of spreading rumors about his neighbors.
+   Emma: You're right that the harvest has been poor this year, but isn't it a bit suspicious that Wat's fields are blighted too, and yet we still managed to bring in enough for our households? It doesn't add up. Let's not jump off at half a dozen straw dogs just yet, even if it's convenient to think of someone else as the culprit.
+   Beatrix: Maybe we should be looking closer at who benefits from Wat and Piers' troubles, rather than jumping to conclusions about what might have caused their problems.
+   ✦ Emma Reeve means to not jump off at half a dozen straw dogs yet (with others)
+   ⇒ born      Beatrix Fenn: "Beatrix denies Emma's accusation about looking for someone to blame again."
+   ⇒ born      Emma Reeve: "Piers' dogs barked loudly"
+   ⇒ born      Emma Reeve: "Wat Hale's fields are blighted, still yield grain"
+   ⇒ vague     Beatrix Fenn: "Someone benefits from Wat and Piers' troubles."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 08:41 · Beatrix Fenn & Giles Ashby · t1 · BORN
+   Beatrix: It's hard to believe Wat would keep such a big secret from his wife and the rest of us; she looks like she hasn't slept in days already.
+   Giles: I've seen her looking tired before, but I reckon it's just being a widow again, not some big scandal.
+   Beatrix: That's what everyone says, but someone should have noticed the cow was dead for days before that.
+   Giles: I've seen Wat working late hours on his farm lately, and I didn't think much of it at the time, but now I'm wondering if there's more to it.
+   ⇒ born      Beatrix Fenn: "Wat is keeping a big secret from his wife and the rest of them."
+   ⇒ born      Giles Ashby: "Wat has been working late hours on his farm lately."
+   ⇒ duplicate Giles Ashby: "Wat's wife looks like she hasn't slept in days again."  ≈ n9 (shares 63% of its words)
+   ⇒ vague     Beatrix Fenn: "Someone should have noticed the cow was dead for days before that."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 09:04 · Joan Hale & Giles Ashby · t1 · BORN
+   Joan: I did see Lettice Ashby pouring something in the old well at dawn yesterday, and now I'm wondering if that's what killed poor Thorne's cow.
+   Giles: That would be a strange thing for Lettice to do. What business could she have with an old well?
+   Joan: It seemed like just a bucket of water at first, but if someone was pouring something in there to kill cows...
+   Giles: It would be more likely she's been trying to fix the problem, not cause it.
+   ⇒ born      Giles Ashby: "Lettice fixes, not causes trouble"
+   ⇒ born      Giles Ashby: "Lettice would not intentionally harm an animal."
+   ⇒ born      Joan Hale: "Lettice Ashby pours something in well"
+   ⇒ vague     Joan Hale: "Someone poured a substance into the old well to kill cows."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 11:12 · Osric Marsh & Geoffrey Reeve · t3 · BORN
+   Osric: I've seen Piers Thatch's face the last few times I passed his field, and it looked like he'd rather not talk about his dogs.
+   Geoffrey: You seem a bit troubled by that. You wouldn't happen to know what you saw when you passed his field, would you?
+   Osric: I've seen him talking to Wat Hale near the stream; Wat's not exactly one for quiet conversations either.
+   Geoffrey: You seem like someone who'd notice things like that, what were they about?
+   ⇒ born      Geoffrey Reeve: "Osric troubles Geoffrey"
+   ⇒ born      Osric Marsh: "Piers Thatch has a face"
+   ⇒ restated  Geoffrey Reeve: "Wat and Piers quarrel"  ≈ n5 (shares 67% of its words)
+   ⇒ restated  Osric Marsh: "Wat Hale talks to Piers Thatch"  ≈ n5 (shares 60% of its words)
+
+── day 2 11:38 · Isolde Thatch & Beatrix Fenn · t4 · BORN
+   Isolde: The village miller's been raising his toll for weeks now, but I've seen the look in Mary's eyes when she collects from our farm - it's not just the increase that troubles her, is it?
+   Beatrix: You seem troubled by more than just the extra copper we have to hand over.
+   Isolde: I think about Wat Hale, who can hardly feed his own family now, and how he's had to be so tight-lipped about it.
+   Beatrix: It seems someone's been spreading stories, then - I've heard Wat's fields are the worst affected by that blight. Does he really know more than he's letting on?
+   ⇒ born      Isolde Thatch: "The miller hides his true affliction"
+   ⇒ duplicate Isolde Thatch: "Wat Hale's fields are worst affected"  ≈ n14 (shares 60% of its words)
+   ⇒ vague     Beatrix Fenn: "Someone has been spreading stories about Wat's situation."  [not a claim: opens on a pronoun, so it names no one]
+
+   ✦ day 2 12:00 Geoffrey Reeve resolves to investigate Piers' claim about stream
+   ✎ day 2 12:00 Emma Reeve plans (new goal): convince · get Wat to join stream investigation
+── day 2 13:04 · Emma Reeve & Wat Hale · t3 · DUPLICATE
+   Emma: I mean to get to the bottom of Piers' story about his dogs and see if it's really connected to what happened with my cow last night.
+   Wat: But what makes you think that Piers' claim is connected to your cow, I ask.
+   Emma: That's the thing - some people are saying that Piers was near stream around the time his dogs went missing, and I just happen to have a farm right near that area too.
+   Wat: People can be prone to jumping to conclusions, it seems. Is it possible Piers' dogs were taken by someone with ulterior motives?
+   ✦ Emma Reeve means to get to the bottom (with others)
+   ⇒ duplicate Wat Hale: "Piers hides something"  ≈ n43 (shares 100% of its words)
+   ⇒ restated  Emma Reeve: "Piers was near stream"  ≈ n5 (shares 100% of its words)
+   ⇒ restated  Emma Reeve: "Piers has dogs"  ≈ n2 (shares 100% of its words)
+   ⇒ vague     Wat Hale: "Wat wonders if Piers' dogs were taken by someone with ulterior motives."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 17:11 · Emma Reeve & Rose Brook · t3 · BORN
+   Emma: I've been thinking about Piers and how long his dogs have been missing - some folks say they were barking loud the night before Wat Hale's cow died, and I'm not buying that he didn't know anything.
+   Rose: I don't see what it has to do with him being knowledgeable or not. If his dogs were causing a ruckus, maybe they got spooked by something.
+   Emma: That's an easy excuse for some folk around here, and I'm not sure it accounts for Wat's cow dying in the night with no sign of predators.
+   Rose: You seem troubled by this, more so than you're letting on - is there something that makes you doubt Piers' involvement?
+   ⇒ born      Rose Brook: "Rose implies Emma hides true feelings about Piers"
+   ⇒ born      Emma Reeve: "Piers knows Wat's cow died"
+   ⇒ born      Rose Brook: "Piers' dogs spooked by giest"
+   ⇒ born      Emma Reeve: "Cow died with no sign of predators"
+
+   ✎ day 2 18:00 Emma Reeve plans (new goal): convince · get Geoffrey to join stream investigation
+── day 2 18:18 · Emma Reeve & Geoffrey Reeve · t3 · BORN
+   Emma: I've been hearing the same story about Piers' dogs twice already today, and I don't believe it's just a coincidence. You can help me get to the bottom of this, especially since you know more about Wat Hale than most people do. Will you join me in investigating what really happened?
+   Geoffrey: I'm not sure I want to stir up trouble if there's nothing to it, but my farm is losing grain and the steward seems too sly for his own good - maybe Piers' dogs were more than just coincidence.
+   Emma: I'll tell you this, I've been thinking that trouble might not be as much a problem as people thinking it is - we can't afford the luxury of just taking others' words at face value when there's something fishy about this whole thing. Can I count on your help to find out what's really going on?
+   Geoffrey: I've seen Wat Hale working late hours and making excuses for being near Piers' farm, and that suspicious wellwater from the chapel has got me thinking something isn't right in this village.
+   ✦ Emma Reeve did their step (convince Geoffrey Reeve): agreed
+   ⇒ born      Emma Reeve: "Trouble might not be as much of a problem as people thinking it is."
+   ⇒ born      Geoffrey Reeve: "Piers' dogs were more than just coincidence."
+   ⇒ restated  Geoffrey Reeve: "Wat Hale near Piers' farm"  ≈ n5 (shares 60% of its words)
+   ⇒ vague     Emma Reeve: "Emma accuses Piers' dogs are not just a coincidence."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 19:02 · Alice Marsh & Mary Cotter · t3 · BORN
+   Alice: It's Piers Thatch I'm thinking about, his dogs disappearing like that - you've heard the tales of witches and curses, but I was thinking maybe someone could be looking for trouble?
+   Mary: Trouble's often found where there's profit in it, and whoever took those dogs must think they can get a good price from Piers Thatch.
+   Alice: I'm not sure that's a lot of comfort for Piers and Isolde, he could be selling them at any moment.
+   Mary: You've said it yourself, trouble can turn up on your doorstep whenever you least expect it. Sometimes I think the miller's been taking advantage of Lord Garen too much - if Piers Thatch wants someone to blame for his dogs gone missing, maybe that's where he should start looking.
+   ⇒ born      Mary Cotter: "The miller takes advantage of Lord Garen"
+   ⇒ born      Mary Cotter: "Profit is often found where there's trouble."
+   ⇒ born      Alice Marsh: "Piers Thatch may be selling dogs"
+   ⇒ vague     Alice Marsh: "Someone is looking for trouble."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 19:41 · Joan Hale & Mary Cotter · t18 · BORN
+   Joan: I've heard the dogs have gone missing again and Isolde's been talking about how she'll leave if they don't come back.
+   Mary: You look like you're worried sick about Piers - is it that hard for him to take care of his own dogs?
+   Joan: You've heard Wat say he's been checking on Piers' farm all morning and never found any sign of the dogs; maybe he should do more than just say they're missing?
+   Mary: Wat's always been one for words over deeds. I reckon it's easier to let someone else do the worrying when you've got a job to do on your own land.
+   ⇒ born      Joan Hale: "Dogs have gone missing again"
+   ⇒ born      Mary Cotter: "Wat tends to be more talkative than action-oriented."
+   ⇒ duplicate Joan Hale: "Piers' dogs have not been found"  ≈ n15 (shares 67% of its words)
+   ⇒ duplicate Mary Cotter: "Piers' dogs are a worry"  ≈ n15 (shares 67% of its words)
+
+── day 2 20:27 · Emma Reeve & Mary Cotter · t3 · BORN
+   Emma: I don't know what Piers is talking about, a storm has been blowing out of the east and I'm sure it must have blown his dogs' scent away.
+   Mary: That's probably true, but storms can last days. What really happened, was the wind strong enough to knock over his dog pen?
+   Emma: I'd rather not jump to conclusions about Piers just yet. But I did notice that Wat Hale told me he saw Piers near the stream earlier today.
+   Mary: You seem to be holding Wat's word to an account, which makes me wonder why he didn't tell anyone here at the tavern about it. Did he not want us to know?
+   ⇒ born      Mary Cotter: "Piers' dog pen was knocked over"
+   ⇒ born      Emma Reeve: "A storm from the east"
+   ⇒ born      Mary Cotter: "Wat Hale did not tell anyone at the tavern about seeing Piers near the stream."
+   ⇒ restated  Emma Reeve: "Wat Hale told Emma Piers near stream"  ≈ n5 (shares 71% of its words)
+
+── day 2 21:18 · Mary Cotter & Joan Hale · t3 · BORN
+   Mary: I don't trust anyone who starts spreading rumors like that. What's Piers trying to hide?
+   Joan: I've lived on this road for years, I've seen Piers out working before dawn, long before the sun rises over Wat's farm.
+   Mary: You know the value of a quiet morning's work. Does Piers usually have some sort of reason to be up so early?
+   Joan: You'd think so, wouldn't you, but I've noticed that Piers often goes out to check his farm just before dawn, not because he's got a specific task to do, but because it's... quieter. Like when people are too busy or exhausted to be seen. It doesn't sit right with me that he'd be up at such an hour without some good reason for it.
+   ✦ Joan Hale is angry
+   ⇒ born      Mary Cotter: "Piers usually has a reason for being up early."
+   ⇒ born      Mary Cotter: "Piers spreads false rumors"
+   ⇒ duplicate Joan Hale: "Piers rises before dawn"  ≈ n52 (shares 75% of its words)
+   ⇒ restated  Joan Hale: "Piers works at Wat's farm"  ≈ n10 (shares 75% of its words)
+
+── day 2 23:00 · Alice Marsh & Osric Marsh · t1 · BORN
+   Alice: I've seen Widow Thorne crying about her cow, and now the whole village is talking about it, but what's there to talk about?
+   Osric: You seem too calm on this matter, considering how much the villagers are already worried.
+   Alice: I'm trying not to add fuel to the fire, that's all.
+   Osric: You're keeping your thoughts to yourself now, but I think there's more than just Widow Thorne's loss going on here. Someone's telling stories about Wat Hale and Piers Thatch being near the stream last night...
+   ⇒ born      Osric Marsh: "Osric worries about the situation"
+   ⇒ vague     Alice Marsh: "Alice is trying not to add fuel to the fire."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Osric Marsh: "Someone is telling stories about Wat Hale and Piers Thatch near the stream last night."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Alice Marsh: "Widow Thorne's cow is dead."  [not a claim: only repeats the setting, which everyone already knows]
+
+   ✎ day 3 00:00 Emma Reeve plans (step done (agreed)): convince · get Isolde to join stream investigation
+── day 3 01:19 · Lettice Ashby & Giles Ashby · t1 · BORN
+   Lettice: You must be one of the ones who's heard some noise from Wat's place at night?
+   Giles: We both hear that sound at night, I suppose; what does it matter?
+   Lettice: We have grain to deliver to the manor tonight and Lord Garen won't accept excuses, you know.
+   Giles: If we've got nothing to hide, why not ask Wat Hale himself? He's been farming those low fields for years.
+   ⇒ born      Giles Ashby: "Giles hears sound at night"
+   ⇒ born      Lettice Ashby: "Lord Garen won't accept excuses for grain delivery"
+   ⇒ born      Giles Ashby: "Wat Hale is farming those low fields for years."
+   ⇒ born      Lettice Ashby: "Wat has noise at night"
+
+── day 3 02:29 · Tom Brook & Rose Brook · t1 · BORN
+   Tom: I'm not buying the story that Wat's cow was dead last night, do you think he'd be honest about something like that if it wasn't?
+   Rose: You're right, I don't know what Wat would do in such a situation, and I'm not sure I believe him anyway.
+   Tom: I wonder if we should ask Wat again, but only if he'll tell us the truth this time.
+   Rose: You'd think someone with his farm struggling like this would be honest with us, wouldn't you?
+   ⇒ born      Rose Brook: "Wat needs their help"
+   ⇒ born      Tom Brook: "Wat has been lying about his cow's death."
+   ⇒ vague     Rose Brook: "Rose doubts Wat's honesty about the cow's death."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Tom Brook: "Tom wonders if Wat will tell the truth again."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 06:05 · Beatrix Fenn & Simon Fenn · t1 · RESTATED
+   Beatrix: I've been thinking that Wat's farm is looking worse by the day, and I'm surprised nobody's mentioned his fields yet.
+   Simon: It seems like a sign of bad luck for someone who hasn't had a good harvest yet, but it doesn't necessarily mean anything.
+   Beatrix: It's hard not to think that when he's been so tight-lipped about his farm lately.
+   Simon: It sounds like people are trying to read more into things than there probably is, if you ask me.
+   ⇒ restated  Beatrix Fenn: "Wat's farm will fail"  ≈ n10 (shares 67% of its words)
+   ⇒ vague     Simon Fenn: "It seems like a sign of bad luck for someone who hasn't had a good harvest yet."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Simon Fenn: "People are trying to read more into things than there probably is, if Simon asks him."  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Beatrix Fenn: "It's hard not to think that when Wat has been so tight-lipped about his farm lately."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 06:14 · Osric Marsh & Rose Brook · t1 · BORN
+   Osric: It's Wat Hale I suspect is involved in his cow dying - poor man's been struggling this season already.
+   Rose: You seem to think someone from a neighboring farm is the one who's made things worse for our neighbor, but have you seen anything yourself that would make it clear?
+   Osric: I did see Wat coming over here this morning, his oxen in tow. He didn't say a word about taking his own cow's milk from the well first, but I reckon he wouldn't have bothered if he hadn't known I'd be getting some myself later.
+   Rose: I've seen Wat and Tom together by the stream on more than one occasion, they talk for a long time. You're saying that's suspicious?
+   ⇒ born      Rose Brook: "Wat and Tom talk long by stream"
+   ⇒ duplicate Osric Marsh: "Wat Hale dies"  ≈ n3 (shares 67% of its words)
+   ⇒ vague     Rose Brook: "Rose asks if Osric has seen anything that would make it clear."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Osric Marsh: "He saw Wat coming over with his oxen this morning."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 06:16 · Simon Fenn & Tom Brook · t1 · BORN
+   Simon: If Wat's cow was dead last night, that's a sign of hard times for the poor soul who lost her, and I hope they're taken care of.
+   Tom: Wat's been on top of things before, he'd know if there were any signs of trouble with his own animals.
+   Simon: It's still a mystery how that cow just died in the dead of night, what kind of darkness is out there?
+   Tom: That's what worries me, it's not like Wat to be caught off guard by something like this.
+   ⇒ born      Tom Brook: "Wat will be caught off guard by something like this."
+   ⇒ born      Simon Fenn: "Darkness is out there."
+   ⇒ restated  Tom Brook: "Wat is someone who has been on top of things before."  ≈ n28 (shares 80% of its words)
+   ⇒ restated  Simon Fenn: "Wat's cow was dead last night."  ≈ n1 (shares 100% of its words)
+
+── day 3 06:36 · Osric Marsh & Simon Fenn · t1 · BORN
+   Osric: It's Wat Hale I think should be looking into the well, his farm is near it and he'd know what's going on with the water anyway.
+   Simon: I don't see why Wat needs to investigate the well, he's already lost enough with the blighted harvest.
+   Osric: Wat's got a right to be worried about his own land, and besides, it's not like he can just ignore something that's affecting everyone else in the village.
+   Simon: But what if it's nothing? What if there's really no cause for alarm and we're all just getting worked up over nothing? I've seen people get too anxious about things before and end up making more of a fuss than they needed to.
+   ⇒ born      Simon Fenn: "Wat Hale has lost a blighted harvest."
+   ⇒ duplicate Osric Marsh: "Wat Hale's farm is affected by water"  ≈ n49 (shares 60% of its words)
+   ⇒ restated  Osric Marsh: "Wat Hale collapses"  ≈ n3 (shares 67% of its words)
+   ⇒ vague     Simon Fenn: "People in the village are getting worked up over nothing."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 3 06:55 · Emma Reeve & Isolde Thatch · t3 · BORN
+   Emma: I've been thinking about Piers' story by the stream, and I don't see how Wat could have known what happened to his dogs if they were really just a stray or something came after them at night.
+   Isolde: You seem troubled by it, and I worry that Piers' troubles might be more serious than we think.
+   Emma: I'm not sure what's more troubling - the idea that Wat might know something he's not telling us, or that Piers is struggling to take care of his own livestock.
+   Isolde: You're starting to sound like some folks in this village are always looking for trouble with their neighbors. I'm more concerned about the state of Wat's fields than who might be hiding what from us, but it does seem strange that his cows died just last night, and he's not giving any details.
+   ✦ Emma Reeve did their step (convince Isolde Thatch): agreed
+   ⇒ born      Emma Reeve: "Piers struggles with livestock"
+   ⇒ born      Isolde Thatch: "Wat's fields are failing; his cows died"
+   ⇒ born      Isolde Thatch: "Piers' troubles are more serious"
+   ⇒ born      Emma Reeve: "Wat has been knowing more than he's telling about Piers' dogs."
+
+── day 3 07:23 · Beatrix Fenn & Giles Ashby · t4 · BORN
+   Beatrix: I don't trust Wat saying he was just out fixing fences; his wife looks like she hasn't slept in days.
+   Giles: Wat's been farming those low fields for years, it seems. Maybe he's working harder than ever now.
+   Beatrix: Maybe Wat is covering up something with all that extra work. I've seen him arguing with his wife a lot lately too.
+   Giles: Wat Hale's arguments seem more like farm troubles than anything suspicious; his fields are still blighted from last year.
+   ⇒ born      Giles Ashby: "Farm troubles, not suspicious"
+   ⇒ duplicate Beatrix Fenn: "Wat has not told truth"  ≈ n46 (shares 67% of its words)
+   ⇒ restated  Beatrix Fenn: "Wat is hiding something from her."  ≈ n46 (shares 67% of its words)
+   ⇒ restated  Giles Ashby: "Wat has farmed low fields"  ≈ n83 (shares 75% of its words)
+
+── day 3 09:22 · Beatrix Fenn & Giles Ashby · t1 · BORN
+   Beatrix: I don't see how any of us can trust what Wat says about his farm.
+   Giles: Wat's usually reliable about such things, and if he's noticed something unusual, that's worth investigating.
+   Beatrix: You've seen Wat this morning, you said he looked like he hadn't slept in days, his eyes were sunken and tired. That doesn't sound very reliable to me.
+   Giles: I was watching him too, and I didn't see anything out of the ordinary, just that his face looked a bit pale.
+   ⇒ born      Beatrix Fenn: "Wat has not being trustworthy about his farm"
+   ⇒ duplicate Giles Ashby: "Wat is usually reliable about such things."  ≈ n28 (shares 60% of its words)
+   ⇒ vague     Giles Ashby: "He did not see anything unusual with Wat's appearance this morning."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Beatrix Fenn: "To have seen Wat looking tired and pale this morning."  [not a claim: a fragment, not a whole statement]
+
+── day 3 10:12 · Joan Hale & Emma Reeve · t3 · BORN
+   Joan: You were talking to Geoffrey, weren't you?
+   Emma: That's what I needed to do, but now that we're standing here, can we just focus on what might have happened to Piers' dogs?
+   Joan: That Geoffrey and Wat together? It seems like a good reason for him to be with Wat near the stream.
+   Emma: Does it sound like Geoffrey is trying to cover something up by bringing me along, or do you think he genuinely wanted my help on this?
+   ⇒ born      Emma Reeve: "Piers' dogs went missing"
+   ⇒ born      Joan Hale: "Geoffrey and Wat were standing together by the stream."
+   ⇒ restated  Emma Reeve: "Geoffrey hides something"  ≈ n43 (shares 67% of its words)
+   ⇒ restated  Joan Hale: "Geoffrey talks to Wat near stream"  ≈ n5 (shares 60% of its words)
+
+── day 3 10:40 · Emma Reeve & Rose Brook · t3 · BORN
+   Emma: I've been wondering who might have told Wat that Piers was by the stream recently - do you think it's someone we should be looking at?
+   Rose: I think Lettice would notice if anyone had been sneaking off around her taxes. Maybe she saw something or knows more than she's letting on?
+   Emma: I've always thought Piers would know someone like Wat for that - they're farmers near each other, it wouldn't be hard for him to drop by and have a look.
+   Rose: You seem quite sure Piers would tell Wat about his dogs, but isn't he always good at keeping secrets?
+   ⇒ born      Rose Brook: "Lettice notices taxes are unpaid"
+   ⇒ born      Rose Brook: "Piers keeps secrets"
+   ⇒ restated  Emma Reeve: "Wat would know Piers for that"  ≈ n5 (shares 67% of its words)
+   ⇒ restated  Emma Reeve: "Piers talks of his dogs"  ≈ n2 (shares 67% of its words)
+
+── day 3 11:13 · Joan Hale & Giles Ashby · t1 · BORN
+   Joan: I don't know Wat's side of the story, and that cow could have died from anything - illness, accident... it doesn't matter much now, but I did see someone lurking around my farm last night.
+   Giles: That's a lot to take in. You don't strike me as the type to jump to conclusions, so what makes you think that whoever was lurking around could have had something to do with your cow?
+   Joan: You're right, I'm not one for making unfounded accusations. But I did see Lettice Ashby at the old well this morning, and she seemed... concerned. And Wat's been acting strange ever since the cow died, almost like he's trying to cover something up. That doesn't mean it was her fault or anything, but it does make me wonder if there's more going on here than we're letting on.
+   Giles: Wat Hale is always been a bit of a secretive one, and now that you mention it, I have heard he's been keeping to himself even before the cow died. Maybe it's just the usual farming business, but there's something about the way he's been acting that makes me wonder if everything is alright on his end.
+   ⇒ born      Joan Hale: "Joan has seen someone lurking around her farm last night."
+   ⇒ born      Joan Hale: "Wat Hale has been acting strange since the cow died."
+   ⇒ restated  Giles Ashby: "Lettice Ashby is troubled at well"  ≈ n60 (shares 75% of its words)
+   ⇒ vague     Giles Ashby: "Giles wonders if everything is alright on Wat's end."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+   ✎ day 3 12:00 Emma Reeve plans (step done (agreed)): convince · get Beatrix to join stream investigation
+── day 3 12:08 · Emma Reeve & Beatrix Fenn · t3 · BORN
+   Emma: I've been wondering what could have caused Piers' dogs to be barking so loud the other day, and I think we should get to the bottom of it.
+   Beatrix: I don't know much about that myself, but Wat Hale's fields seemed particularly bad off this year.
+   Emma: I've been thinking about your husband's farm too, and that's one thing that's been bothering me - are his fields really as blighted as everyone says they are?
+   Beatrix: I don't know what you mean by a good harvest year for Simon now. The crops we planted were supposed to do well, but...
+   ✦ Emma Reeve did their step (convince Beatrix Fenn): agreed
+   ⇒ born      Emma Reeve: "Simon's crops are blighted and failing to thrive."
+   ⇒ born      Beatrix Fenn: "Crops failed; farmer's luck ran out"
+   ⇒ duplicate Emma Reeve: "Piers' dogs were barking loudly."  ≈ n38 (shares 75% of its words)
+   ⇒ restated  Beatrix Fenn: "Wat Hale's fields are failing"  ≈ n14 (shares 75% of its words)
+
+── day 3 12:38 · Mary Cotter & Osric Marsh · t3 · BORN
+   Mary: I've not seen his dogs around here since Piers left for the stream this morning, and I find that hard to believe if they were just barking loud.
+   Osric: You're worried about their safety? Who do you think would be responsible for taking them, then?
+   Mary: I'd think Piers' own brother might have had a hand in it, if he's been spreading such false rumors and causing trouble around here.
+   Osric: You're pointing fingers left and right now.
+   ⇒ born      Osric Marsh: "Osric points at Mary"
+   ⇒ born      Mary Cotter: "Piers' dogs are no longer in village"
+   ⇒ restated  Mary Cotter: "Piers' brother spreads false rumors"  ≈ n79 (shares 60% of its words)
+   ⇒ vague     Osric Marsh: "Someone took Piers' dogs from the village."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 12:51 · Piers Thatch & Emma Reeve · t3 · BORN
+   Piers: I've been up since dawn and I haven't seen any sign of my dogs.
+   Emma: Maybe Wat Hale has seen something while out working in the fields.
+   Piers: It's a wonder Wat wouldn't have told me if he had seen them, don't you think?
+   Emma: That's true, but sometimes I've noticed Wat doesn't tell me everything right away.
+   ⇒ born      Emma Reeve: "Wat Hale doesn't tell Emma everything"
+   ⇒ born      Emma Reeve: "Wat Hale may have seen something while working in the fields."
+   ⇒ duplicate Piers Thatch: "Piers' dogs are not seen"  ≈ n15 (shares 67% of its words)
+   ⇒ restated  Piers Thatch: "Wat Hale does not tell Emma everything"  ≈ n107 (shares 83% of its words)
+
+── day 3 14:46 · Isolde Thatch & Beatrix Fenn · t3 · DUPLICATE
+   Isolde: I think Wat must have seen something yesterday on the eastern road that's got Piers spooked, he was telling me just now about some dogs he lost".
+   Beatrix: That would be suspicious for Wat to suddenly be worried about his farm when our fields haven't even blighted.
+   Isolde: I find it strange that Piers is getting worked up over a few stray dogs while we've had nothing but failure in the low fields this harvest season.
+   Beatrix: I do think the dog business is more of an excuse than anything else, I mean our fields are what's really failing, not some stray animals wandering into Wat's farm.
+   ⇒ duplicate Beatrix Fenn: "Wat is suspicious about his farm."  ≈ n47 (shares 67% of its words)
+   ⇒ restated  Isolde Thatch: "Piers lost dogs on eastern road"  ≈ n2 (shares 60% of its words)
+   ⇒ restated  Isolde Thatch: "Wat saw something on eastern road"  ≈ n30 (shares 60% of its words)
+   ⇒ vague     Beatrix Fenn: "Their fields are failing."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 15:11 · Beatrix Fenn & Giles Ashby · t3 · BORN
+   Beatrix: I've heard some folks say Piers' dogs were barking loud last night and it's raising questions about Wat Hale being near the stream, which doesn't seem right at all.
+   Giles: You're right, that does sound suspicious. I've seen Piers around his own farm a lot lately, especially since he said his dogs were acting strange...
+   Beatrix: I'm still not sure what's going on with those dogs of his - if Wat was near the stream, it seems like there'd be more to it than just Piers being out for a walk.
+   Giles: You seem concerned about this, but have you considered that maybe Wat wasn't at the stream? People can make up all sorts of stories in these small villages.
+   ⇒ born      Giles Ashby: "People make up stories in villages"
+   ⇒ born      Beatrix Fenn: "Piers' dogs are acting strange"
+   ⇒ duplicate Beatrix Fenn: "Piers' dogs were barking loud"  ≈ n4 (shares 75% of its words)
+   ⇒ restated  Giles Ashby: "Wat Hale was near stream"  ≈ n5 (shares 100% of its words)
+
+── day 3 15:25 · Piers Thatch & Isolde Thatch · t3 · BORN
+   Piers: It must be an animal, something's been eating my dogs, I've had them barking all night for the last three nights.
+   Isolde: Wat's fields must be failing, that's what's causing trouble around here.
+   Piers: I can think of several animals that might eat dogs, but if it's not one of those... I just wish Wat would tell me what's going on with his own farm, I've had him barking at me every time I pass by his place lately.
+   Isolde: I wish you could find out what's eating your dogs, but if Wat's fields are blighted... does that mean he can't even keep track of his own animals?
+   ⇒ born      Isolde Thatch: "Wat's fields blight, his animals stray"
+   ⇒ restated  Isolde Thatch: "Wat's fields are failing"  ≈ n92 (shares 100% of its words)
+   ⇒ restated  Piers Thatch: "Wat is not telling him about his farm"  ≈ n10 (shares 75% of its words)
+   ⇒ vague     Piers Thatch: "Piers accuses that his dogs are being eaten by an animal."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 15:27 · Emma Reeve & Giles Ashby · t3 · BORN
+   Emma: I saw Piers' farm near Wat's fields, he wouldn't have gone there without telling his wife if it was a problem with his dogs.
+   Giles: You don't know that for sure; maybe he went out and forgot to tell her.
+   Emma: That might be true, but I've lived near Wat's farm long enough to know when someone is coming over here. And besides, if Piers' dogs were in trouble, wouldn't he have been out here checking on them yesterday instead of just now?
+   Giles: You'd think so, but people can go about their days with a lot of things going wrong and still manage to put off fixing it till tomorrow.
+   ⇒ born      Emma Reeve: "The stranger comes over here"
+   ⇒ born      Emma Reeve: "Emma saw Piers' farm near Wat"
+   ⇒ vague     Giles Ashby: "People can go about their days with a lot of things going wrong and still manage to put off fixing it till tomorrow."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 3 16:51 · Osric Marsh & Simon Fenn · t3 · BORN
+   Osric: I don't believe those dogs are gone for good, that's what I think.
+   Simon: I've been talking to Piers at the stream and he said something about it being an accident, but it sounds like a mistake to me.
+   Osric: I've talked to Wat Hale and his wife Joan, they're not looking for their dogs either, but that doesn't mean the truth is with them.
+   Simon: I wonder why Wat wouldn't look for his own dogs if it was an accident.
+   ⇒ born      Simon Fenn: "Wat would not look for his own dogs if it was an accident."
+   ⇒ born      Osric Marsh: "Wat Hale and his wife Joan do not look for their dogs."
+   ⇒ duplicate Osric Marsh: "Dogs are not gone for good."  ≈ n73 (shares 67% of its words)
+   ⇒ duplicate Simon Fenn: "Piers at the stream was an accident"  ≈ n5 (shares 67% of its words)
+
+── day 3 17:00 · Piers Thatch & Isolde Thatch · t3 · BORN
+   Piers: You know just well enough that the dogs were barking all night and it wasn't a typical bark, was it?
+   Isolde: They must have seen or heard something, then, that's got you worried.
+   Piers: The barks could be from a stray animal, perhaps someone who's been trespassing on my land.
+   Isolde: Wat would certainly keep an eye out for any strangers, but the fields are already failing and his cows died in one night. You're not telling me you haven't seen or heard anything unusual near your farm.
+   ⇒ born      Isolde Thatch: "Something unusual must have been seen or heard by the dogs."
+   ⇒ born      Isolde Thatch: "Piers has not told her everything about what happened near his farm."
+   ⇒ restated  Piers Thatch: "Wat's farm is watched over"  ≈ n10 (shares 67% of its words)
+   ⇒ vague     Piers Thatch: "Someone has been trespassing on his land."  [not a claim: opens on a pronoun, so it names no one]
+
+   ✎ day 3 18:00 Emma Reeve plans (step done (agreed)): watch · watch well for clues tonight
+── day 3 19:17 · Aldous Cotter & Piers Thatch · t4 · BORN
+   Aldous: You think you know more than the rest of us just because Tom talks alone at night?
+   Piers: No, that's not it - he doesn't talk to me.
+   Aldous: It's interesting how Wat finds out about some things before we do, and now you're wondering if there's something going on between Tom and the rest of us.
+   Piers: I don't care what Wat hears or when, it's just common sense that someone would want to talk to Tom at night - he's always been good for information.
+   ⇒ born      Aldous Cotter: "Tom is superior"
+   ⇒ born      Aldous Cotter: "Wat has access to information"
+   ⇒ born      Piers Thatch: "Tom gathers information"
+   ⇒ born      Piers Thatch: "Tom does not talk to him."
+
+── day 3 21:21 · Mary Cotter & Geoffrey Reeve · t3 · BORN
+   Mary: That Piers Thatch was saying his dogs went missing after some stranger came looking for them yesterday, and I did notice the stranger was asking all sorts of questions about Wat Hale's farm, too.
+   Geoffrey: Did he really think Wat would help a dog go missing? That doesn't sound like Piers' style at all.
+   Mary: It seems to me Piers has been stretching the truth about those dogs being stolen from him. And what's with all these strangers coming around here looking for something?
+   Geoffrey: That's not a surprise, it is after all just another excuse to get out and cause trouble on his farm.
+   ⇒ born      Geoffrey Reeve: "Strangers are coming around here to cause trouble on his farm."
+   ⇒ duplicate Mary Cotter: "Piers has been stretching the truth"  ≈ n32 (shares 67% of its words)
+   ⇒ restated  Mary Cotter: "Piers Thatch's dogs went missing"  ≈ n4 (shares 60% of its words)
+   ⇒ restated  Geoffrey Reeve: "Wat Hale's farm is being queried"  ≈ n49 (shares 60% of its words)
+
+
+timing: 59 talks, 10.4 s each
+  line N                   3.7 s/talk  4.0 calls/talk  0.93 s/call
+  gist                     1.7 s/talk  3.1 calls/talk  0.54 s/call
+  same claim?              1.3 s/talk  1.6 calls/talk  0.77 s/call
+  extract claims           1.1 s/talk  1.0 calls/talk  1.07 s/call
+  gossip?                  1.0 s/talk  2.1 calls/talk  0.48 s/call
+  new question             0.3 s/talk  0.5 calls/talk  0.55 s/call
+  (embeddings, other)      1.4 s/talk
+
+════ CATALOGUE ════  holders per model: dominant+latent  (gbp / ra / mog / evidence)
+n1           [What happened to the dead cow?] Wat's cow was dead last night.
+             from: day 0 02:21, Alice Marsh talking with Osric Marsh · reinvented ×1
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 28+0 / 15+0 / 28+0 / 10+12
+n2           [What happened to the dead cow?] Tom knows Piers has lost dogs
+             from: day 0 11:55, Tom Brook talking with Giles Ashby · grew from n1 · reinvented ×1
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 8+16
+n3           [What is causing the well's iron taste issue?] Wat Hale found out why the well is tasting of iron.
+             from: day 0 11:55, Giles Ashby talking with Tom Brook · reinvented ×1
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 26+0 / 7+0 / 26+0 / 11+8
+n4           [What happened to Piers Thatch's dogs recently?] Piers Thatch's dogs were barking loud
+             from: day 0 11:55, Tom Brook talking with Giles Ashby · grew from n2 · reinvented ×1
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 28+0 / 19+0 / 28+0 / 8+12
+n5           [What happened to Piers Thatch's dogs recently?] Wat Hale was with Piers near stream
+             from: day 0 14:40, Beatrix Fenn talking with Giles Ashby · grew from n3 · reinvented ×1
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 8+14
+n6           [What is Tom's role in village gossip?] Tom is a gossipmonger.
+             from: day 0 14:40, Giles Ashby talking with Beatrix Fenn · grew from n2
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 28+0 / 11+0 / 28+0 / 1+1
+n7           [What is Tom's role in village gossip?] Piers and Tom talk alone
+             from: day 0 14:40, Giles Ashby talking with Beatrix Fenn · grew from n2
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 10+10
+n8           [Are eastern traders generally trustworthy in trade?] Eastern traders cheat at everything
+             from: day 1 03:06, Simon Fenn talking with Beatrix Fenn
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 13+0 / 2+0 / 13+0 / 3+4
+n9           [What happened to Giles' wife, is she ill?] Wat's wife looked like she hadn't slept in days.
+             from: day 1 03:06, Simon Fenn talking with Beatrix Fenn · reinvented ×1
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 7+0 / 2+0 / 7+0 / 4+0
+n10          [What happened to Piers near Wat's farm?] Piers would not be out near Wat's farm without telling him first.
+             from: day 1 03:06, Beatrix Fenn talking with Simon Fenn · reinvented ×1
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 28+0 / 11+0 / 28+0 / 16+9
+n11          [Is the village's new water source safe to drink?] Has a hard head
+             from: day 1 06:00, Giles Ashby talking with Lettice Ashby
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 10+0 / 2+0 / 12+0 / 5+0
+n12          [Is the village's water supply safe to drink?] The well is murky.
+             from: day 1 06:00, Lettice Ashby talking with Giles Ashby · grew from n3
+             inventor: loyal to those above them, strongly content with their lot, strongly hard to convince
+             held: 2+0 / 0+0 / 2+0 / 2+0
+n13          [What is happening to Piers' family now?] Piers' family struggles to survive winter
+             from: day 1 07:00, Piers Thatch talking with Beatrix Fenn
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 23+0 / 3+0 / 24+0 / 10+5
+n14          [What is happening to Hale's fields now?] Wat Hale's fields are blighted.
+             from: day 1 07:00, Piers Thatch talking with Beatrix Fenn · grew from n3 · reinvented ×1
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 9+0 / 4+0 / 9+0 / 3+1
+n15          [What happened to Piers Thatch's dogs recently?] Wat Hale knows Piers' dogs
+             from: day 1 07:00, Beatrix Fenn talking with Piers Thatch · grew from n2 · reinvented ×4
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+10
+n16          [Is Piers' behavior a sign of genuine emotions?] Piers' emotions are not genuine
+             from: day 1 07:13, Piers Thatch talking with Tom Brook · grew from n13
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 15+0 / 3+0 / 16+0 / 4+1
+n17          [What is Tom's role in village gossip?] Piers has been lying about his intentions.
+             from: day 1 07:13, Tom Brook talking with Piers Thatch · grew from n2
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 7+9
+n18          [What is Tom's role in village gossip?] Piers is on edge about Piers
+             from: day 1 07:13, Tom Brook talking with Piers Thatch · grew from n2
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n19          [What happened to the dead cow?] Wat's cows have caused problems in stream
+             from: day 1 10:18, Piers Thatch talking with Isolde Thatch · grew from n2
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n20          [What is Tom's role in village gossip?] Piers stirs trouble about Wat
+             from: day 1 10:18, Isolde Thatch talking with Piers Thatch · grew from n5
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n21          [Is the village's water supply safe to drink?] The conversation is about something difficult to discuss.
+             from: day 1 11:28, Piers Thatch talking with Tom Brook
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 10+0 / 5+0 / 12+0 / 3+1
+n22          [What is Tom's role in village gossip?] Piers is tight-lipped.
+             from: day 1 11:28, Tom Brook talking with Piers Thatch · grew from n2
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n23          [Is Piers' behavior a sign of genuine emotions?] Osric has seen people's faces filled with worry about their actions.
+             from: day 1 12:09, Osric Marsh talking with Wat Hale · grew from n16
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 2+4
+n24          [What happened to the village's cattle herd recently?] Cow grazed by both oxen
+             from: day 1 12:09, Osric Marsh talking with Wat Hale · grew from n1
+             inventor: strongly doubts the Church
+             held: 12+0 / 0+0 / 14+0 / 3+3
+n25          [What happened to Piers at the stream?] Piers' story at the stream
+             from: day 1 12:25, Emma Reeve talking with Wat Hale · grew from n5
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 14+0 / 8+0 / 14+0 / 4+2
+n26          [What happened to Piers Thatch's dogs recently?] Wat observes dogs barking loud by stream
+             from: day 1 12:25, Wat Hale talking with Emma Reeve · grew from n4
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+3
+n27          [What happened to the missing traveler?] The killer wields an axe
+             from: day 1 13:00, Simon Fenn talking with Beatrix Fenn
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 3+0 / 2+0 / 3+0 / 3+0
+n28          [What happened to Piers Thatch's dogs recently?] Wat is usually much more on top of things when the dogs got lost before.
+             from: day 1 14:38, Joan Hale talking with Tom Brook · grew from n5 · reinvented ×1
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n29          [What is happening to Hale's fields now?] Piers' farm is in disrepair
+             from: day 1 14:38, Tom Brook talking with Joan Hale · grew from n10
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 4+0
+n30          [What happened on eastern road yesterday?] Piers heard something unusual on eastern road yesterday
+             from: day 1 15:09, Piers Thatch talking with Isolde Thatch
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 8+0 / 7+0 / 8+0 / 3+0
+n31          [What is happening with Piers and Isolde?] Piers troubles Isolde
+             from: day 1 15:09, Isolde Thatch talking with Piers Thatch · grew from n2
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 17+0 / 8+0 / 17+0 / 4+1
+n32          [What happened to the poor village harvest?] Piers hides truth about poor harvest
+             from: day 1 15:09, Piers Thatch talking with Isolde Thatch · reinvented ×1
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 12+0 / 6+0 / 13+0 / 7+0
+n33          [What happened to Piers at the stream?] Wat Hale was seen by Isolde near the stream this morning.
+             from: day 1 15:09, Isolde Thatch talking with Piers Thatch · grew from n5
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n34          [What is the cause of the stormy weather?] Wat has a temper like a stormy sea.
+             from: day 1 17:28, Joan Hale talking with Emma Reeve
+             inventor: welcomes strangers, content with their lot, steady
+             held: 2+0 / 0+0 / 2+0 / 2+0
+n35          [Is Emma's decision to leave the village wise?] Emma overthinks it
+             from: day 1 17:28, Emma Reeve talking with Joan Hale
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 5+0 / 1+0 / 7+0 / 5+0
+n36          [What happened to Piers Thatch's dogs recently?] A stray animal caused the disturbance
+             from: day 1 18:13, Isolde Thatch talking with Piers Thatch · grew from n19
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n37          [What happened to Piers Thatch's dogs recently?] Stray dogs cause problems in village
+             from: day 1 18:13, Piers Thatch talking with Isolde Thatch · grew from n5
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n38          [What happened to Piers Thatch's dogs recently?] Piers' dogs were barking all night.
+             from: day 1 18:13, Piers Thatch talking with Isolde Thatch · grew from n4 · reinvented ×1
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n39          [What is happening to Piers' family now?] Farm success varies with weather
+             from: day 1 18:56, Alice Marsh talking with Joan Hale · grew from n10
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 3+3
+n40          [What happened to the dead cow?] Wat's cows are healthy again
+             from: day 1 18:56, Joan Hale talking with Alice Marsh · grew from n19
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n41          [What happened to the poor village harvest?] Poor harvests are common in their farms
+             from: day 1 18:56, Alice Marsh talking with Joan Hale · grew from n32
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 5+0
+n42          [Is the village's water supply safe to drink?] Piers is quarrelsome
+             from: day 1 19:13, Emma Reeve talking with Geoffrey Reeve · grew from n2
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 3+1
+n43          [What happened to Piers Thatch's dogs recently?] Piers hides something about his dogs
+             from: day 1 19:13, Geoffrey Reeve talking with Emma Reeve · grew from n2 · reinvented ×1
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 0+4
+n44          [What happened to Piers near Wat's farm?] Piers's farm near stream collapsed
+             from: day 1 19:13, Geoffrey Reeve talking with Emma Reeve · grew from n5
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 0+4
+n45          [What is happening at the mill now?] Isolde predicts trouble at the mill
+             from: day 1 20:23, Isolde Thatch talking with Piers Thatch · grew from n20
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 4+0 / 3+0 / 4+0 / 4+0
+n46          [What happened to the dead cow?] Wat would have told him by now if it was something wrong with his cows.
+             from: day 1 20:23, Piers Thatch talking with Isolde Thatch · grew from n1 · reinvented ×1
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+4
+n47          [What happened to Piers near Wat's farm?] Wat has been not keeping a closer eye on his farm.
+             from: day 1 20:23, Piers Thatch talking with Isolde Thatch · grew from n10 · reinvented ×1
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+10
+n48          [What happened to Piers at the stream?] Cows are eating away at the stream
+             from: day 1 20:23, Isolde Thatch talking with Piers Thatch · grew from n19
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n49          [What happened to Piers near Wat's farm?] Wat Hale's farm struggles
+             from: day 1 20:41, Alice Marsh talking with Geoffrey Reeve · grew from n14 · reinvented ×1
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+7
+n50          [What happened to the village dogs recently?] Dogs' disappearance is about the witch
+             from: day 1 20:41, Geoffrey Reeve talking with Alice Marsh
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 10+0 / 6+0 / 10+0 / 3+0
+n51          [What happened to Piers near Wat's farm?] Geoffrey knows Wat's farm path
+             from: day 1 21:13, Mary Cotter talking with Geoffrey Reeve · grew from n10
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n52          [What happened to Piers near Wat's farm?] Piers walks down Wat's farm before dawn
+             from: day 1 21:13, Geoffrey Reeve talking with Mary Cotter · grew from n10 · reinvented ×1
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n53          [What is Tom's role in village gossip?] Beatrix denies Emma's accusation about looking for someone to blame again.
+             from: day 2 06:11, Beatrix Fenn talking with Emma Reeve · grew from n7
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 3+1
+n54          [What happened to Piers Thatch's dogs recently?] Piers' dogs barked loudly
+             from: day 2 06:11, Emma Reeve talking with Beatrix Fenn · grew from n15
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n55          [What is happening to Hale's fields now?] Wat Hale's fields are blighted, still yield grain
+             from: day 2 06:11, Emma Reeve talking with Beatrix Fenn · grew from n14
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n56          [What is Tom's role in village gossip?] Wat is keeping a big secret from his wife and the rest of them.
+             from: day 2 08:41, Beatrix Fenn talking with Giles Ashby · grew from n47
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n57          [What happened to Piers near Wat's farm?] Wat has been working late hours on his farm lately.
+             from: day 2 08:41, Giles Ashby talking with Beatrix Fenn · grew from n47
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n58          [What is happening with Piers and Isolde?] Lettice fixes, not causes trouble
+             from: day 2 09:04, Giles Ashby talking with Joan Hale · grew from n20
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 5+3
+n59          [What happened to the village's cattle herd recently?] Lettice would not intentionally harm an animal.
+             from: day 2 09:04, Giles Ashby talking with Joan Hale · grew from n36
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 6+3
+n60          [What is causing the well's iron taste issue?] Lettice Ashby pours something in well
+             from: day 2 09:04, Joan Hale talking with Giles Ashby · grew from n3
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n61          [What is happening with Piers and Isolde?] Osric troubles Geoffrey
+             from: day 2 11:12, Geoffrey Reeve talking with Osric Marsh · grew from n23
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n62          [Is the village's new water source safe to drink?] Piers Thatch has a face
+             from: day 2 11:12, Osric Marsh talking with Geoffrey Reeve · grew from n2
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 4+1
+n63          [Is the miller's business legitimate and honest?] The miller hides his true affliction
+             from: day 2 11:38, Isolde Thatch talking with Beatrix Fenn · grew from n32
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 5+0 / 4+0 / 5+0 / 2+0
+n64          [Is Piers' behavior a sign of genuine emotions?] Rose implies Emma hides true feelings about Piers
+             from: day 2 17:11, Rose Brook talking with Emma Reeve · grew from n32
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 0+0 / 0+0 / 0+0 / 5+1
+n65          [What happened to the dead cow?] Piers knows Wat's cow died
+             from: day 2 17:11, Emma Reeve talking with Rose Brook · grew from n1
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n66          [What happened to Piers Thatch's dogs recently?] Piers' dogs spooked by giest
+             from: day 2 17:11, Rose Brook talking with Emma Reeve · grew from n15
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 0+0 / 0+0 / 0+0 / 1+3
+n67          [What happened to the dead cow?] Cow died with no sign of predators
+             from: day 2 17:11, Emma Reeve talking with Rose Brook · grew from n65
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 1+3
+n68          [What is happening with Piers and Isolde?] Trouble might not be as much of a problem as people thinking it is.
+             from: day 2 18:18, Emma Reeve talking with Geoffrey Reeve · grew from n31
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n69          [What happened to Piers Thatch's dogs recently?] Piers' dogs were more than just coincidence.
+             from: day 2 18:18, Geoffrey Reeve talking with Emma Reeve · grew from n15
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n70          [Is the miller's business legitimate and honest?] The miller takes advantage of Lord Garen
+             from: day 2 19:02, Mary Cotter talking with Alice Marsh · grew from n63
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n71          [What is happening with Piers and Isolde?] Profit is often found where there's trouble.
+             from: day 2 19:02, Mary Cotter talking with Alice Marsh · grew from n58
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 2+2
+n72          [What happened to Piers Thatch's dogs recently?] Piers Thatch may be selling dogs
+             from: day 2 19:02, Alice Marsh talking with Mary Cotter · grew from n2
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n73          [What happened to the village dogs recently?] Dogs have gone missing again
+             from: day 2 19:41, Joan Hale talking with Mary Cotter · grew from n2 · reinvented ×1
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 7+0
+n74          [Is the village's water supply safe to drink?] Wat tends to be more talkative than action-oriented.
+             from: day 2 19:41, Mary Cotter talking with Joan Hale · grew from n28
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n75          [What happened to Piers' dog pen recently?] Piers' dog pen was knocked over
+             from: day 2 20:27, Mary Cotter talking with Emma Reeve · grew from n13
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 4+0 / 2+0 / 4+0 / 2+0
+n76          [What happened on eastern road yesterday?] A storm from the east
+             from: day 2 20:27, Emma Reeve talking with Mary Cotter · grew from n30
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n77          [What happened to Piers at the stream?] Wat Hale did not tell anyone at the tavern about seeing Piers near the stream.
+             from: day 2 20:27, Mary Cotter talking with Emma Reeve · grew from n5
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n78          [Is Piers' early rising justified or suspicious behavior?] Piers usually has a reason for being up early.
+             from: day 2 21:18, Mary Cotter talking with Joan Hale
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 5+0 / 0+0 / 7+0 / 5+0
+n79          [What is Tom's role in village gossip?] Piers spreads false rumors
+             from: day 2 21:18, Mary Cotter talking with Joan Hale · grew from n2
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 2+2
+n80          [What is happening with Piers and Isolde?] Osric worries about the situation
+             from: day 2 23:00, Osric Marsh talking with Alice Marsh · grew from n23
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n81          [What happened on eastern road yesterday?] Giles hears sound at night
+             from: day 3 01:19, Giles Ashby talking with Lettice Ashby · grew from n1
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n82          [Is grain delivery to Lord Garen on schedule?] Lord Garen won't accept excuses for grain delivery
+             from: day 3 01:19, Lettice Ashby talking with Giles Ashby · grew from n70
+             inventor: loyal to those above them, strongly content with their lot, strongly hard to convince
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n83          [What is happening to Hale's fields now?] Wat Hale is farming those low fields for years.
+             from: day 3 01:19, Giles Ashby talking with Lettice Ashby · grew from n3
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n84          [Is Piers' early rising justified or suspicious behavior?] Wat has noise at night
+             from: day 3 01:19, Lettice Ashby talking with Giles Ashby · grew from n1
+             inventor: loyal to those above them, strongly content with their lot, strongly hard to convince
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n85          [What is happening with Piers and Isolde?] Wat needs their help
+             from: day 3 02:29, Rose Brook talking with Tom Brook · grew from n3
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n86          [What happened to the dead cow?] Wat has been lying about his cow's death.
+             from: day 3 02:29, Tom Brook talking with Rose Brook · grew from n3
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n87          [What happened to Piers at the stream?] Wat and Tom talk long by stream
+             from: day 3 06:14, Rose Brook talking with Osric Marsh · grew from n5
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n88          [Is Emma's decision to leave the village wise?] Wat will be caught off guard by something like this.
+             from: day 3 06:16, Tom Brook talking with Simon Fenn · grew from n34
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n89          [What is happening to the village's crops?] Darkness is out there.
+             from: day 3 06:16, Simon Fenn talking with Tom Brook · grew from n3
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 6+0 / 6+0 / 6+0 / 2+0
+n90          [What happened to the poor village harvest?] Wat Hale has lost a blighted harvest.
+             from: day 3 06:36, Simon Fenn talking with Osric Marsh · grew from n3
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n91          [What happened to the village's cattle herd recently?] Piers struggles with livestock
+             from: day 3 06:55, Emma Reeve talking with Isolde Thatch · grew from n2
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n92          [What happened to the dead cow?] Wat's fields are failing; his cows died
+             from: day 3 06:55, Isolde Thatch talking with Emma Reeve · grew from n19
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n93          [What is happening with Piers and Isolde?] Piers' troubles are more serious
+             from: day 3 06:55, Isolde Thatch talking with Emma Reeve · grew from n69
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n94          [What is going on with Piers' dogs?] Wat has been knowing more than he's telling about Piers' dogs.
+             from: day 3 06:55, Emma Reeve talking with Isolde Thatch · grew from n15
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 8+0 / 3+0 / 8+0 / 2+3
+n95          [What is happening with Piers and Isolde?] Farm troubles, not suspicious
+             from: day 3 07:23, Giles Ashby talking with Beatrix Fenn · grew from n10
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n96          [What happened to Piers near Wat's farm?] Wat has not being trustworthy about his farm
+             from: day 3 09:22, Beatrix Fenn talking with Giles Ashby · grew from n47
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n97          [What happened to Piers Thatch's dogs recently?] Piers' dogs went missing
+             from: day 3 10:12, Emma Reeve talking with Joan Hale · grew from n15
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n98          [What happened to Piers at the stream?] Geoffrey and Wat were standing together by the stream.
+             from: day 3 10:12, Joan Hale talking with Emma Reeve · grew from n5
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n99          [Are taxes being collected fairly by the lord?] Lettice notices taxes are unpaid
+             from: day 3 10:40, Rose Brook talking with Emma Reeve · grew from n58
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 3+0 / 2+0 / 3+0 / 3+0
+n100         [What is Tom's role in village gossip?] Piers keeps secrets
+             from: day 3 10:40, Rose Brook talking with Emma Reeve · grew from n2
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n101         [What happened to Piers near Wat's farm?] Joan has seen someone lurking around her farm last night.
+             from: day 3 11:13, Joan Hale talking with Giles Ashby · grew from n1
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n102         [What happened to the dead cow?] Wat Hale has been acting strange since the cow died.
+             from: day 3 11:13, Joan Hale talking with Giles Ashby · grew from n3
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n103         [What is happening to Hale's fields now?] Simon's crops are blighted and failing to thrive.
+             from: day 3 12:08, Emma Reeve talking with Beatrix Fenn · grew from n14
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n104         [What happened to the poor village harvest?] Crops failed; farmer's luck ran out
+             from: day 3 12:08, Beatrix Fenn talking with Emma Reeve · grew from n32
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n105         [What is happening to the village's crops?] Osric points at Mary
+             from: day 3 12:38, Osric Marsh talking with Mary Cotter · grew from n23
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n106         [What happened to Piers Thatch's dogs recently?] Piers' dogs are no longer in village
+             from: day 3 12:38, Mary Cotter talking with Osric Marsh · grew from n15
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n107         [What is going on with Piers' dogs?] Wat Hale doesn't tell Emma everything
+             from: day 3 12:51, Emma Reeve talking with Piers Thatch · grew from n77
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n108         [What is happening to Hale's fields now?] Wat Hale may have seen something while working in the fields.
+             from: day 3 12:51, Emma Reeve talking with Piers Thatch · grew from n33
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n109         [What is the truth about village gossip?] People make up stories in villages
+             from: day 3 15:11, Giles Ashby talking with Beatrix Fenn · grew from n68
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 2+0 / 0+0 / 2+0 / 2+0
+n110         [What happened to Piers Thatch's dogs recently?] Piers' dogs are acting strange
+             from: day 3 15:11, Beatrix Fenn talking with Giles Ashby · grew from n15
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n111         [What is happening to Hale's fields now?] Wat's fields blight, his animals stray
+             from: day 3 15:25, Isolde Thatch talking with Piers Thatch · grew from n92
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n112         [Is stranger's presence a threat to village safety?] The stranger comes over here
+             from: day 3 15:27, Emma Reeve talking with Giles Ashby
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n113         [What happened to Piers near Wat's farm?] Emma saw Piers' farm near Wat
+             from: day 3 15:27, Emma Reeve talking with Giles Ashby · grew from n5
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n114         [What happened to Piers' dog pen recently?] Wat would not look for his own dogs if it was an accident.
+             from: day 3 16:51, Simon Fenn talking with Osric Marsh · grew from n15
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n115         [What is going on with Piers' dogs?] Wat Hale and his wife Joan do not look for their dogs.
+             from: day 3 16:51, Osric Marsh talking with Simon Fenn · grew from n15
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n116         [What happened to Piers Thatch's dogs recently?] Something unusual must have been seen or heard by the dogs.
+             from: day 3 17:00, Isolde Thatch talking with Piers Thatch · grew from n30
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n117         [What happened to Piers near Wat's farm?] Piers has not told her everything about what happened near his farm.
+             from: day 3 17:00, Isolde Thatch talking with Piers Thatch · grew from n10
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n118         [What is happening to the village's crops?] Tom is superior
+             from: day 3 19:17, Aldous Cotter talking with Piers Thatch · grew from n2
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n119         [What is going on with Piers' dogs?] Wat has access to information
+             from: day 3 19:17, Aldous Cotter talking with Piers Thatch · grew from n3
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n120         [What is Tom's role in village gossip?] Tom gathers information
+             from: day 3 19:17, Piers Thatch talking with Aldous Cotter · grew from n2
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n121         [Is the village's water supply safe to drink?] Tom does not talk to him.
+             from: day 3 19:17, Piers Thatch talking with Aldous Cotter · grew from n7
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n122         [What happened to Piers near Wat's farm?] Strangers are coming around here to cause trouble on his farm.
+             from: day 3 21:21, Geoffrey Reeve talking with Mary Cotter · grew from n101
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+
+════ REJECTED ════
+Osric Marsh: "Wat's fields are blighted this year." — not a claim: only repeats the setting, which everyone already knows
+Osric Marsh: "Someone took the animal before it died from wolves." — not a claim: opens on a pronoun, so it names no one
+Alice Marsh: "Alice is concerned about Wat's struggles." — not a claim: about the speaker's feelings or part in the talk, not the world
+Lettice Ashby: "Some people are trying to stir up trouble." — not a claim: a general saying, not news about anyone in particular
+Beatrix Fenn: "Beatrix is concerned about Piers." — not a claim: about the speaker's feelings or part in the talk, not the world
+Piers Thatch: "Someone should've said something sooner about the dead cow and Wat's fields." — not a claim: opens on a pronoun, so it names no one
+Beatrix Fenn: "There's a connection between the dead cow and Wat Hale's blighted fields." — not a claim: opens on a pronoun, so it names no one
+Piers Thatch: "Piers is worried about a dead cow in Wat Hale's fields." — not a claim: about the speaker's feelings or part in the talk, not the world
+Tom Brook: "What would happen if Piers' dogs knew the truth." — not a claim: opens on a pronoun, so it names no one
+Piers Thatch: "Piers is worried about his dogs." — not a claim: about the speaker's feelings or part in the talk, not the world
+Wat Hale: "People are spreading rumors like fire spreads on a cold day." — not a claim: a general saying, not news about anyone in particular
+Wat Hale: "That some folks are trying to cause trouble has been them." — not a claim: opens on a pronoun, so it names no one
+Beatrix Fenn: "There is no proof yet." — not a claim: opens on a pronoun, so it names no one
+Simon Fenn: "Someone moved or killed both cows." — not a claim: opens on a pronoun, so it names no one
+Tom Brook: "There has been talk that Piers' farm wasn't looking its best lately." — not a claim: opens on a pronoun, so it names no one
+Emma Reeve: "It is a big deal for the village to lose one of its cows." — not a claim: opens on a pronoun, so it names no one
+Giles Ashby: "Some folk do." — not a claim: a general saying, not news about anyone in particular
+Mary Cotter: "Some people seem too eager to believe whatever's convenient." — not a claim: a general saying, not news about anyone in particular
+Mary Cotter: "People are making things up." — not a claim: a general saying, not news about anyone in particular
+Geoffrey Reeve: "He heard no talk on the road during his walk back from a meeting with other farmers." — not a claim: opens on a pronoun, so it names no one
+Mary Cotter: "People were barking loud near the stream." — not a claim: a general saying, not news about anyone in particular
+Beatrix Fenn: "Someone benefits from Wat and Piers' troubles." — not a claim: opens on a pronoun, so it names no one
+Beatrix Fenn: "Someone should have noticed the cow was dead for days before that." — not a claim: opens on a pronoun, so it names no one
+Joan Hale: "Someone poured a substance into the old well to kill cows." — not a claim: opens on a pronoun, so it names no one
+Beatrix Fenn: "Someone has been spreading stories about Wat's situation." — not a claim: opens on a pronoun, so it names no one
+Wat Hale: "Wat wonders if Piers' dogs were taken by someone with ulterior motives." — not a claim: about the speaker's feelings or part in the talk, not the world
+Emma Reeve: "Emma accuses Piers' dogs are not just a coincidence." — not a claim: about the speaker's feelings or part in the talk, not the world
+Alice Marsh: "Someone is looking for trouble." — not a claim: opens on a pronoun, so it names no one
+Alice Marsh: "Alice is trying not to add fuel to the fire." — not a claim: about the speaker's feelings or part in the talk, not the world
+Osric Marsh: "Someone is telling stories about Wat Hale and Piers Thatch near the stream last night." — not a claim: opens on a pronoun, so it names no one
+Alice Marsh: "Widow Thorne's cow is dead." — not a claim: only repeats the setting, which everyone already knows
+Rose Brook: "Rose doubts Wat's honesty about the cow's death." — not a claim: about the speaker's feelings or part in the talk, not the world
+Tom Brook: "Tom wonders if Wat will tell the truth again." — not a claim: about the speaker's feelings or part in the talk, not the world
+Simon Fenn: "It seems like a sign of bad luck for someone who hasn't had a good harvest yet." — not a claim: opens on a pronoun, so it names no one
+Simon Fenn: "People are trying to read more into things than there probably is, if Simon asks him." — not a claim: a general saying, not news about anyone in particular
+Beatrix Fenn: "It's hard not to think that when Wat has been so tight-lipped about his farm lately." — not a claim: opens on a pronoun, so it names no one
+Rose Brook: "Rose asks if Osric has seen anything that would make it clear." — not a claim: about the speaker's feelings or part in the talk, not the world
+Osric Marsh: "He saw Wat coming over with his oxen this morning." — not a claim: opens on a pronoun, so it names no one
+Simon Fenn: "People in the village are getting worked up over nothing." — not a claim: a general saying, not news about anyone in particular
+Giles Ashby: "He did not see anything unusual with Wat's appearance this morning." — not a claim: opens on a pronoun, so it names no one
+Beatrix Fenn: "To have seen Wat looking tired and pale this morning." — not a claim: a fragment, not a whole statement
+Giles Ashby: "Giles wonders if everything is alright on Wat's end." — not a claim: about the speaker's feelings or part in the talk, not the world
+Osric Marsh: "Someone took Piers' dogs from the village." — not a claim: opens on a pronoun, so it names no one
+Beatrix Fenn: "Their fields are failing." — not a claim: opens on a pronoun, so it names no one
+Piers Thatch: "Piers accuses that his dogs are being eaten by an animal." — not a claim: about the speaker's feelings or part in the talk, not the world
+Giles Ashby: "People can go about their days with a lot of things going wrong and still manage to put off fixing it till tomorrow." — not a claim: a general saying, not news about anyone in particular
+Piers Thatch: "Someone has been trespassing on his land." — not a claim: opens on a pronoun, so it names no one
+→ runs/v21-seek-a.json  (705s, 59 voiced, 122 born)

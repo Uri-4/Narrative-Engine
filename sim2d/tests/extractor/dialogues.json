@@ -1,0 +1,146 @@
+[
+ {
+  "id": "s1d3k0",
+  "seed": 1,
+  "day": 3,
+  "a": 1,
+  "b": 8,
+  "topic": "garen",
+  "dialogue": "Mary: Lord Garen's men would know better than to take from us when we need it most, especially not during the harvest season.\nOsric: Garin himself must be watching them, keeping his word as always, but I'll tell you what, it don't sit right with me that he'd let a bit o' thievin' happen on his own lands.\nMary: I've seen the way Lord Garen looks at his men when they do something wrong, like Father used to look at Brother Edwin when he got careless in the fields - it's not a forgiving gaze.\nOsric: That don't sound like no man who cares for his people, if he's savagin' them instead.\nMary: I fear Lord Garen may have lost sight of what truly matters, and that darkness gathers in his heart.\nOsric: I think the folk on the east road might know something about the grain, maybe they saw some strangers lurking around the harvest stores."
+ },
+ {
+  "id": "s1d3k1",
+  "seed": 1,
+  "day": 3,
+  "a": 11,
+  "b": 19,
+  "topic": "blight",
+  "dialogue": "Isolde: Garen's men must be hiding something in those warehouses of his, that grain just vanished into thin air.\nEdith: I know it was his men who took the seed, I saw them myself, lurking around our fields last night.\nIsolde: Those men were always suspicious, why should we believe a word they say?\nEdith: They're as useful as the wind, taking from one and leaving another to starve.\nIsolde: The blight was a sign, a warning from above that Garen's greed would bring ruin to us all.\nEdith: Garen's greed is nothing new, but that east road traveller said it started with them coming through, just before the blight arrived."
+ },
+ {
+  "id": "s1d3k2",
+  "seed": 1,
+  "day": 3,
+  "a": 19,
+  "b": 4,
+  "topic": "garen",
+  "dialogue": "Edith: I saw the look in their eyes, and I know those men wouldn't be here for a simple truce.\nWat: It don't mean they're not here for that either, just that there's more to it than meets the eye.\nEdith: Those eyes said they'd lost someone dear, I'd wager.\nWat: Lost someone dear? That sounds like a tale from the city, not what we hear 'round these parts.\nEdith: I reckon they're hiding something.\nWat: Folks don't hide nothin' 'round here, Edith. If they're hidin', it's because they're scared, and I reckon the seed grain's gone missin'."
+ },
+ {
+  "id": "s1d3k3",
+  "seed": 1,
+  "day": 3,
+  "a": 0,
+  "b": 15,
+  "topic": "blight",
+  "dialogue": "Aldous: May the harvest of the past year not have been a test for our village's faith in Lord Garen's protection, but...\nEmma: ...I think it was just as much a test for his men to take some of our seed grain.\nAldous: Lord Garen's men would do no such thing, he is a just and fair lord, the hand of heaven itself must have smitten us.\nEmma: I wonder how many people know what's truly going on in that man's mind when he gives orders.\nAldous: I'll wager it's been travelers on the east road who brought this blight upon us, strangers with their dark ways and foreign magic.\nEmma: I've seen some of those travellers myself, they looked as sickly as any one of our own villagers after a few days' journey. Can it be they did bring the sickness? Or was it just the wind that carried the blight to us?"
+ },
+ {
+  "id": "s2d5k0",
+  "seed": 2,
+  "day": 5,
+  "a": 3,
+  "b": 10,
+  "topic": "garen",
+  "dialogue": "Agnes: Lord Garen's men would do well to check their pockets more often, for I swear they took the seed grain from me!\nPiers: That'd be a good idea, but them same men are also the ones keepin' us safe from the bandits on the eastern road.\nAgnes: But Lord Garen's word is as empty as the promise of rain this summer.\nPiers: I reckon that if he'd been a true lord, we wouldn't be standin' in our fields with nothin', talkin' about him takin' his word for it.\nAgnes: What good is he to us if he's more concerned with fillin' his own stores than ours?\nPiers: I've seen Garen's men helpin' out the widows and orphans from the village that got raided last spring, they may be graspin' at silver, but we need 'em now."
+ },
+ {
+  "id": "s2d5k1",
+  "seed": 2,
+  "day": 5,
+  "a": 10,
+  "b": 24,
+  "topic": "blight",
+  "dialogue": "Piers: It's all the Lord's doing, isn't it? Blight and poor harvest, a punishment from above for our sins.\nHamon: That's easy enough to believe if you're blind to how I've been treated by him, but I'd rather think it's just a bad year.\nPiers: I've seen Lord Garen's men come and go from his manor, and they always seem to have full bellies, not empty sacks like ours do.\nHamon: Those men are always sipping ale by the fire at night, while we're struggling to feed our own families.\nPiers: But perhaps that's because Lord Garen's men know where the grain is hidden.\nHamon: I've seen those men, their eyes watching for anyone. I'm certain they took some of our seed, not just a few careless sacks full."
+ },
+ {
+  "id": "s2d5k2",
+  "seed": 2,
+  "day": 5,
+  "a": 21,
+  "b": 7,
+  "topic": "garen",
+  "dialogue": "Rose: I think Lord Garen's men must've taken the grain, they're the only ones who knew when and where we'd be delivering it to market.\nAlice: I'm certain that's what happened, they've been acting suspiciously for weeks, always asking questions about our business.\nRose: I don't trust 'em, got a bad feeling in my gut about their curiosity. Maybe they're not doing Lord Garen's job just like he says.\nAlice: That's no surprise, they've been too eager to know every detail of our farm work. Mark my words, they were snoopin' for reasons that had nothing to do with Lord Garen's business.\nRose: They're probably lookin' for ways to sell the grain themselves, or perhaps to smuggle it across the border to those bandits who've been raidin' our road.\nAlice: That's what I'd wager on - they're in cahoots with the bandits, and this blight's just a sign from heaven that we should be grateful Lord Garen still has us under his protection."
+ },
+ {
+  "id": "s2d5k3",
+  "seed": 2,
+  "day": 5,
+  "a": 1,
+  "b": 21,
+  "topic": "blight",
+  "dialogue": "Mary: I'm tellin' ye, the Lord's justice be on us, a poor harvest be no surprise after what happened to that village last year.\nRose: But I think it was those bandits that were sent by the devil himself, they're just makin' their own work easier for him.\nMary: They must've been sent by Lord Garen's men, lookin' to punish us fer his own failures.\nRose: I'll wager it's just Lord Garen tryin' to pin blame on us so we don't ask questions about the seed grain that went missin'.\nMary: That seed grain was never sown, only stolen from me and the others, and now it's too late to sow again this autumn.\nRose: They'd take everything if they had the chance, not just our crops."
+ },
+ {
+  "id": "s3d2k0",
+  "seed": 3,
+  "day": 2,
+  "a": 4,
+  "b": 17,
+  "topic": "garen",
+  "dialogue": "Wat: Lord Garen's men took our seed grain and I aim to find out why, they say he brings us protection but I see it in the blight that's ravaged our fields this year.\nBeatrix: I've told you myself, it was a punishment from the Lord for your disobedience, not Lord Garen's fault.\nWat: I'm not disobedient, and what lord is he to decide what we can grow?\nBeatrix: You're as stubborn as ever, Wat. You'd do well to remember that the Lord is a just God, but sometimes His ways are hard for mortals to understand.\nWat: That's easy for you to say, Beatrix, your own crops are thriving this year, while mine are half-gone due to some mysterious curse.\nBeatrix: I know the Lord takes care of his own, Wat, and as long as he's watching over us, there's nothing to fear."
+ },
+ {
+  "id": "s3d2k1",
+  "seed": 3,
+  "day": 2,
+  "a": 13,
+  "b": 1,
+  "topic": "blight",
+  "dialogue": "Cecily: Those Garen men are as thieve-like as the day is long, always taking more than their share and leaving us to struggle.\nMary: I'll wager it's not just the grain that's missing, but the blessing too.\nCecily: Blessing? What do you mean by that? Maybe 'twas the blight from those strangers who came through last spring.\nMary: That's what they'd have us think, but I've seen the signs of heaven's wrath, I have. The withered crops and the failed harvests speak of a curse, not some stranger's mischief.\nCecily: Some folk hear what they want to, take it for the truth. We don't know their motives, nor if there be any.\nMary: But I've seen those Garen men, taken grain from my own stores, and I'll not think a curse until I see proof of wrongdoing from His own hand."
+ },
+ {
+  "id": "s3d2k2",
+  "seed": 3,
+  "day": 2,
+  "a": 21,
+  "b": 13,
+  "topic": "garen",
+  "dialogue": "Rose: The Lord's men have been actin' strange, I swear, snoopin' around our fields and grain stores, it's as if they're lookin' for somethin'.\nCecily: They were always watchin', that lot, but this year with the harvest so poor, I reckon Lord Garen's after more than just the taxes.\nRose: It don't matter what you think of Lord Garen, what matters is them grain stores was full last week and now they're empty, like a thief in the night.\nCecily: I've seen some suspicious travellers passin' through Ashwick on their way east, always keepin' to themselves, and we all know what's happened out that way with the blight.\nRose: I'll wager them grain stores were raided by bandits or worse, someone with Lord Garen's own hand.\nCecily: It must've been the east road men, those ones who've been causin' trouble for all of us."
+ },
+ {
+  "id": "s3d2k3",
+  "seed": 3,
+  "day": 2,
+  "a": 3,
+  "b": 25,
+  "topic": "blight",
+  "dialogue": "Agnes: The Lord takes care of us, He's the one who's seen fit to bless our fields this year, isn't it?\nLettice: I think a plague took hold in the east field, near the old oak.\nAgnes: A plague? That's heresy, girl! It was God's wrath, a judgment for some unknown sin, not some sickness spreading like a weed.\nLettice: I've seen it myself, with my own two eyes, a strange blight that seemed to come from nowhere and took most of the crop.\nAgnes: We mustn't speak of such things out in the open, what's said on this lane stays on this lane.\nLettice: But it's hard not to wonder if Lord Garen's men might have taken some of that seed grain for themselves, leaving us with not enough to see us through the winter."
+ },
+ {
+  "id": "s4d8k0",
+  "seed": 4,
+  "day": 8,
+  "a": 8,
+  "b": 22,
+  "topic": "garen",
+  "dialogue": "Osric: Don't know why the Lord's men had to take all the seed grain for themselves, that's not right at all.\nTom: It was bound to happen when we can't even feed ourselves without his help, and now we'll starve.\nOsric: It's a hard winter ahead, I fear, but I've no doubt the Lord will see us through.\nTom: They're not even doing their part with that blight on the east road, just leaving the dead fields to rot.\nOsric: I told you, them travellers that came through last spring brought it, the east road's been cursed ever since.\nTom: I'll believe that when I see some action taken. It seems Lord Garen is more worried about his own table than our empty bellies."
+ },
+ {
+  "id": "s4d8k1",
+  "seed": 4,
+  "day": 8,
+  "a": 16,
+  "b": 8,
+  "topic": "blight",
+  "dialogue": "Ralph: The harvest's failed us again, and I'm starting to think them men of Lord Garen are more interested in takin' our grain than keepin' it safe from the bandits on the east road.\nOsric: Foolishness, 'tis just a season's curse, not the fault of His Lordship or his men, we've had bad years before and they'd never lift a hand.\nRalph: I've seen some suspicious happenin's with them grain stores, and I know I'd swear it was one of their lads who snuck in under the cover of night.\nOsric: You're graspin' at straws, good fellow, that's what you are, tryin' to shift blame where none exists. If anyone's been pilferin', it's them travellers from the east road, not Lord Garen's men, I'll wager on that.\nRalph: I know what they brought with 'em from the east road - blight and sickness that's already started to show.\nOsric: Mayhap we should pray for a turnin' of fortune, but mark my words, it's not our harvest that needs blessin', but them strangers who rode in just as the crops were beginnin' to ripen."
+ },
+ {
+  "id": "s4d8k2",
+  "seed": 4,
+  "day": 8,
+  "a": 24,
+  "b": 19,
+  "topic": "garen",
+  "dialogue": "Hamon: Garen's men took some of our seed grain, I'm sure of it.\nEdith: I'll believe that when the master himself tells me he don't know a thing about it.\nHamon: That's just what they'd say, isn't it? \"I don't know nothing\" before a bandit raid comes knockin' on our door.\nEdith: We should check the eastern road ourselves, see if we can catch one of them in the act.\nHamon: We'll not be doin' that, girl. Them bandits are no ordinary thieves, they're Lord Garen's business to deal with, and I'd rather not stir up trouble that doesn't need stirrin'.\nEdith: Trouble we don't need? Trouble's what brought the blight to our fields this year."
+ },
+ {
+  "id": "s4d8k3",
+  "seed": 4,
+  "day": 8,
+  "a": 5,
+  "b": 4,
+  "topic": "blight",
+  "dialogue": "Joan: I don't rightly know why the harvest's been so bad this year, Wat, I've been tending my own land and it's failed too.\nWat: Perhaps it's a sign from the good lord that we need to adjust our ways, but I fear Lord Garen's men may be the cause of some troubles.\nJoan: I think those men took some of our seed grain for themselves, Wat. The travelling merchants who came in before the blight said they were fine, had brought a good harvest from their own lands.\nWat: But we should not be accusing Lord Garen's men without proof, and besides, I still believe those merchants might have been hiding some of their own troubles. The way they spoke about their lands being fine, it seemed too smooth, too easy.\nJoan: I've seen what happens when a lord is too willing to help his subjects, but then takes more for himself than he should.\nWat: The good lord works in mysterious ways, perhaps the merchant's tale was just one of many threads in a tapestry of trials and tribulations, but I will pray for guidance on what course to take."
+ }
+]

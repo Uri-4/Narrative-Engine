@@ -1,0 +1,234 @@
+// Ties the village (encounter stream) to every belief model at once.
+// All models consume the identical encounters, so differences between them are the model, not luck.
+import { makeRng, hashSeed } from './rng.js';
+import { parseMap } from './map.js';
+import { createVillage, MIN_PER_DAY } from './village.js';
+import { Claims } from './claims.js';
+import { MODELS } from './models/index.js';
+import { makeDispositions } from './dispositions.js';
+
+const AWARE = 0.1;   // a claim with ≥10% of someone's belief mass counts as "held"
+
+export function defaultParams() {
+  return Object.fromEntries(MODELS.map(M => [M.id, structuredClone(M.params)]));
+}
+
+export class Sim {
+  // rngSalt reshuffles only the belief models' dice (same village, same encounters) — for sensitivity tests
+  // only: list of rule ids to run (default all four, for side-by-side comparison)
+  constructor({ seed = 1, scenario, params = defaultParams(), rngSalt = '', only = null, pop = {} }) {
+    this.seed = seed;
+    this.scenario = scenario;
+    this.params = params;
+    this.map = parseMap();
+    this.village = createVillage(this.map, hashSeed(seed, 'village'), pop);
+    this.agents = this.village.agents;
+    this.dispositions = makeDispositions(this.agents, seed);
+    this.topics = [...scenario.topics];   // grows when a conversation opens a new topic
+    this.baseClaims = new Claims(scenario.claims);
+    this.models = MODELS.filter(M => !only || only.includes(M.id)).map(M => {
+      const claims = this.baseClaims.clone();
+      return {
+        def: M, claims,
+        inst: M.create({ n: this.agents.length, topics: this.topics, claims, rng: makeRng(rngSalt ? hashSeed(seed, M.id, rngSalt) : hashSeed(seed, M.id)), p: params[M.id], disp: this.dispositions }),
+      };
+    });
+    // Salience (15 Oct, overnight): people talk about what's on their minds. With salience > 0 a conversation's topic is
+    // weighted by how strongly the speaker holds a view on it and how much of the village holds a real answer to it
+    // (heat), instead of any topic at random; with many questions, random topics scattered talk over dead ones.
+    this.salience = 0; this.openWeight = 0.5;
+    this.topicRng = makeRng(hashSeed(seed, 'topics'));
+    this.chooseTopic = (a) => {
+      const m = this.models.find(x => x.def.id === this.lens) || this.models[0];
+      const snap = this.history.at(-1)?.snap?.[m.def.id] || {};
+      const w = this.topics.map(t => {
+        if (t.open) return this.openWeight;
+        const v = m.inst.view(a, t.id);
+        const heat = Object.entries(snap[t.id]?.dom || {}).filter(([id]) => id !== t.doubt).reduce((s, [, x]) => s + x, 0);
+        return 0.1 + this.salience * ((v.dominant ? v.conviction : 0) + 2 * heat) + (this.extraPull?.(a, t.id) || 0);   // extraPull: a goal's question (minds.js)
+      });
+      return this.topics[this.topicRng.weighted(w)].id;
+    };
+    this.t = 0;
+    this.log = [];
+    this.history = [];
+    this.marks = [];     // injections after day 0, drawn on the charts
+    // Beliefs leave the sim after exitDays sim days in a row held by at most one villager under every running
+    // rule (0 = never). A claim marked keep (the UI's "Keep visible") never leaves. This replaces the brief's
+    // "losing never equals gone" rule: the designer's call, 2026-10-14.
+    this.exitDays = 7;
+    this.lowDays = new Map();
+    this.gone = [];
+    // Three layers: the setting (facts: real events only, never beliefs), communal beliefs (what the village as a whole
+    // says), and each villager's own beliefs. A belief becomes communal once at least communalShare of villagers hold it
+    // as their main view for communalDays sim days in a row, under the watched rule. Placeholder thresholds; 80% with
+    // evidence doubtFirst 0.5 gave about one communal belief per 12 replayed days (v8/v9 replays, 15 Oct); 90% gave none,
+    // and doubtFirst 0 made 9 of 21 questions communal.
+    // (a retired claim that was communal stops being so: see retire)
+    this.lens = null; this.communal = []; this.communalShare = 0.8; this.communalLose = 0.5; this.communalDays = 2; this.communalRun = new Map();
+    this.minds = this.agents.map(() => []);   // per villager: { t, model, topic, from, to } when their main view changes
+    this.lastMind = {};
+    this.pendingEvents = scenario.events.map((e, i) => ({ ...e, i, targets: this.resolve(e.who, i) }));
+    this.fireEvents();
+    this.record();
+  }
+
+  resolve(who, salt) {
+    const rng = makeRng(hashSeed(this.seed, 'who', salt));
+    if (who.startsWith('family:')) return this.agents.filter(a => a.family === who.slice(7)).map(a => a.id);
+    if (who.startsWith('random:')) {
+      const pool = this.agents.filter(a => a.role !== 'child').map(a => a.id);
+      const out = [];
+      for (let k = Number(who.slice(7)); k > 0 && pool.length; k--) out.push(pool.splice(rng.int(pool.length), 1)[0]);
+      return out;
+    }
+    return this.agents.filter(a => a.role === who).map(a => a.id).slice(0, 1);
+  }
+
+  // New claims and topics born mid-run go into the shared registry and every model's copy.
+  addTopic(topic) { this.topics.push(topic); }
+  addClaim(claim) {
+    const c = this.baseClaims.add({ ...claim, root: claim.id, gen: 0 });
+    for (const m of this.models) m.claims.add(c);
+    return c;
+  }
+
+  whisper(agentId, claimId, strength = 1, note = 'whisper') {
+    for (const m of this.models) m.inst.seed(agentId, m.claims.get(claimId), strength);
+    this.pushLog({ t: this.t, kind: note, listener: agentId, claim: claimId });
+    if (this.t > 0) this.marks.push({ t: this.t, claim: claimId, note });
+  }
+
+  fireEvents() {
+    for (const e of this.pendingEvents) {
+      if (e.fired || e.day * MIN_PER_DAY > this.t) continue;
+      e.fired = true;
+      for (const id of e.targets) this.whisper(id, e.claim, e.strength, e.note || 'seed');
+    }
+  }
+
+  // Every entry gets a running number so the UI can append only what's new. Long enough to scroll back days.
+  pushLog(entry) {
+    entry.seq = this.logSeq = (this.logSeq || 0) + 1;
+    this.log.push(entry);
+    if (this.log.length > 20000) this.log.splice(0, 5000);
+  }
+
+  step() {
+    this.t++;
+    const events = this.village.tick(this.t, this.topics, this.salience ? this.chooseTopic : null);
+    for (const e of events) {
+      for (const m of this.models) {
+        m.inst.exchange(e.speaker, e.listener, e.topic);
+        if (e.mutual) m.inst.exchange(e.listener, e.speaker, e.topic);
+      }
+      this.pushLog(e);
+      this.onEncounter?.(e);
+    }
+    for (const m of this.models) m.inst.tick();
+    this.fireEvents();
+    if (this.t % 60 === 0) this.record();
+    if (this.t % MIN_PER_DAY === 0) { this.noteMinds(); this.retireIdle(); this.promoteCommunal(); }
+  }
+
+  // Village-level readout per model and topic: who holds what as dominant, who holds it latently.
+  snapshot() {
+    const out = {};
+    for (const m of this.models) {
+      out[m.def.id] = {};
+      for (const topic of this.topics) {
+        const roots = this.baseClaims.roots(topic.id).map(c => c.id);
+        const dom = Object.fromEntries(roots.map(r => [r, 0]));
+        const lat = Object.fromEntries(roots.map(r => [r, 0]));
+        let undecided = 0;
+        for (const a of this.agents) {
+          const v = m.inst.view(a.id, topic.id);
+          if (!v.dominant) { undecided++; continue; }
+          dom[v.dominant]++;
+          for (const h of v.held) if (h.root !== v.dominant && h.w >= AWARE) lat[h.root]++;
+        }
+        const n = this.agents.length;
+        for (const r of roots) { dom[r] /= n; lat[r] /= n; }
+        out[m.def.id][topic.id] = { dom, lat, undecided: undecided / n };
+      }
+    }
+    return out;
+  }
+
+  // Once a sim day: whose main view changed on which topic, under each model (for biographies).
+  retireIdle() {
+    if (!this.exitDays) return;
+    const snap = this.snapshot(), n = this.agents.length;
+    for (const c of [...this.baseClaims.byId.values()]) {
+      if (c.gen !== 0 || c.gone || c.keep || c.doubt) continue;   // a question's doubt answer goes with the question
+      const held = Math.max(...this.models.map(m => { const r = snap[m.def.id][c.topic]; return Math.round(((r?.dom[c.id] || 0) + (r?.lat[c.id] || 0)) * n); }));
+      const low = held <= 1 ? (this.lowDays.get(c.id) || 0) + 1 : 0;
+      this.lowDays.set(c.id, low);
+      if (low >= this.exitDays) this.retire(c.id);
+    }
+  }
+
+  // A communal belief is very hard to shift (the rules weaken rival stories on its question: evidence `communalHold`),
+  // but not impossible: if fewer than communalLose of villagers still hold it as their main view for communalDays days, it
+  // stops being the village's.
+  promoteCommunal() {
+    const snap = this.snapshot();
+    for (const c of this.baseClaims.byId.values()) {
+      if (c.gone || c.doubt || c.gen !== 0) continue;
+      // judged under the rule being watched (sim.lens: the lab's chosen rule, 'evidence' in headless runs); with every
+      // running rule required to agree, nothing ever became communal in a headless run, which runs all four
+      const judged = this.models.filter(m => !this.lens || m.def.id === this.lens);
+      const share = Math.min(...(judged.length ? judged : this.models).map(m => snap[m.def.id][c.topic]?.dom[c.id] || 0));
+      const topic = this.topics.find(t => t.id === c.topic);
+      const isCommunal = topic?.communal === c.id;
+      const run = (isCommunal ? share < this.communalLose : share >= this.communalShare) ? (this.communalRun.get(c.id) || 0) + 1 : 0;
+      this.communalRun.set(c.id, run);
+      if (run < this.communalDays || !topic) continue;
+      this.communalRun.set(c.id, 0);
+      if (isCommunal) {
+        topic.communal = undefined;
+        this.communal = this.communal.filter(f => f.id !== c.id);
+        this.pushLog({ t: this.t, kind: 'belief', ev: 'uncommunal', claim: c.id });
+      } else {
+        topic.communal = c.id;
+        this.communal.push({ id: c.id, label: c.label, t: this.t });
+        this.pushLog({ t: this.t, kind: 'belief', ev: 'communal', claim: c.id });
+      }
+    }
+  }
+
+  // Remove a claim from every villager's memory; a topic born in conversation goes too once it has no claims left.
+  retire(id) {
+    const c = this.baseClaims.get(id);
+    c.gone = true;
+    this.communal = this.communal.filter(f => f.id !== id);
+    for (const m of this.models) m.inst.forget?.(id);
+    const topic = this.topics.find(t => t.id === c.topic);
+    // (its built-in "nothing to it" answer doesn't keep a question alive on its own)
+    if (topic?.born && !this.baseClaims.roots(topic.id).some(r => !r.doubt)) {
+      if (topic.doubt && !this.baseClaims.get(topic.doubt)?.gone) { this.baseClaims.get(topic.doubt).gone = true; for (const m of this.models) m.inst.forget?.(topic.doubt); }
+      this.topics.splice(this.topics.indexOf(topic), 1);
+    }
+    this.gone.push({ id, t: this.t });
+    this.pushLog({ t: this.t, kind: 'belief', ev: 'gone', claim: id });
+    this.onRetire?.(id);
+  }
+
+  noteMinds() {
+    for (const m of this.models) for (const a of this.agents) for (const topic of this.topics) {
+      const key = `${m.def.id}|${a.id}|${topic.id}`, now = m.inst.view(a.id, topic.id).dominant;
+      const before = this.lastMind[key] ?? null;
+      if (now !== before) this.minds[a.id].push({ t: this.t, model: m.def.id, topic: topic.id, from: before, to: now });
+      this.lastMind[key] = now;
+    }
+  }
+
+  record() {
+    this.history.push({ t: this.t, snap: this.snapshot() });
+  }
+
+  get clock() {
+    const day = Math.floor(this.t / MIN_PER_DAY), min = this.t % MIN_PER_DAY;
+    return { day, hour: Math.floor(min / 60), minute: min % 60, weekday: day % 7 };
+  }
+}

@@ -1,0 +1,207 @@
+seed 1, 29 villagers, voicing 5% of adult talks, lens "evidence"
+
+── day 0 05:52 · Tom Brook & Rose Brook · blight · BORN
+   Tom: I prayed for rain, Lord Garen said it was our duty.
+   Rose: The weather's been strange, hasn't it? Always changing.
+   Tom: Aye, but I think the land is withering from too much prayer and not enough work, if you ask me.
+   Rose: Or maybe it's just been one poor crop after another. Hard to know for certain.
+   Tom: If it was someone's fault, I'd lay blame at those who don't tend to their own fields as well as they should.
+   Rose: Perhaps the rains just didn't come when we needed them most. Maybe there's no sin in that, just bad luck.
+   ⇒ born      Rose Brook: "Maybe there's no sin in that, just bad luck."  [judge: Rose's unremarkable temperament suggests a lack of strong convictions and a tendency to avoid controversy. Their current views on village matters are neutral and pragmatic, indicating a desire to maintain social harmony rather than challenge established norms.]
+   ⇒ rejected  Tom Brook: "The land is withering from too much prayer and not enough work."  [judge: This new belief is somewhat contradictory to Tom's existing views on prayer and his devotion to Lord Garen. While Tom does express a desire for change, his tone suggests a more nuanced approach, focusing on personal responsibility rather than criticizing the Church or Lord Garen directly.]
+
+── day 0 08:18 · Joan Hale & Edith Fenn · garen · BORN
+   Joan: Lord Garen's word is as empty as his purse this year.
+   Edith: His greed has starved us, not just with gold, but with justice and fair lands.
+   Joan: The Church speaks of God's will, but I see only a man's selfish hand.
+   Edith: If it wasn't for the Church, our children would go hungry and our bodies rot in the fields.
+   Joan: The bandits are proof that someone is willing to take what's owed.
+   Edith: Perhaps they're just trying to survive like we are – with no help from above or below.
+   ⇒ born      Joan Hale: "Lord Garen wrongs us"  [judge: Joan's strong distrust of Lord Garen and her perception that he is more concerned with his own wealth than the well-being of his people suggests that she may be open to the idea that he is wronging them. Her statement about the bandits being proof that someone is willing to take what's owed also implies a sense of injustice, which could lead her to consider the possibility that Lord Garen is the one who is taking advantage of others.]
+   ⇒ born      Joan Hale: "The Church speaks of God's will, but I see only a man's selfish hand"  [judge: This new belief fits Joan's temperament because it reflects her skepticism towards authority figures and her tendency to question the motives of those in power. It also aligns with her existing doubts about Lord Garen's character and her perception that the Church is being used for personal gain.]
+   ⇒ born      Joan Hale: "The bandits are proof that someone is willing to take what's owed"  [judge: This new belief aligns with Joan's existing skepticism of the Church and her suspicion that Lord Garen wrongs them. The idea that bandits are proof that someone is willing to take what's owed reflects Joan's perception of a system where the powerful exploit the weak, which is consistent with her doubts about the Church's motives.]
+
+── day 0 11:30 · Joan Hale & Geoffrey Reeve · t1 · BORN
+   Joan Hale: Lord Garen's taxes are too high, leaving us with scraps.
+   Geoffrey Reeve: I heard he takes a share of our harvest for his own table.
+   Joan Hale: That's why we don't get the help we need from the Church, they're too busy serving him.
+   Geoffrey Reeve: Maybe it's not just the taxes, maybe they're doing it to make sure we rely on them.
+   Joan Hale: It's about power and control, he uses his word to keep us in line.
+   Geoffrey Reeve: Bandits on the road, that's proof someone is trying to take from us what's theirs.
+   ⇒ born      Geoffrey Reeve: "Lord Garen takes a share of our harvest for his own table"  [judge: Geoffrey Reeve's distrust of outsiders and his strong sense of injustice align with his new belief about Lord Garen taking a share of their harvest. His suspicion that the Church is also involved in exploiting them suggests he might be more likely to question the lord's actions, given his existing worldview.]
+   ⇒ restated  Joan Hale: "Lord Garen wrongs us"  ≈ n2 (shares 100% of its words)
+   ⇒ restated  Joan Hale: "The Church speaks of God's will, but I see only a man's selfish hand"  ≈ n3 (shares 100% of its words)
+
+── day 1 12:56 · Geoffrey Reeve & Edith Fenn · t1 · BORN
+   Geoffrey: Lord Garen's hands, they're always grasping more than our fair share.
+   Edith: But is it not said that God provides for us all, yet he takes most for himself?
+   Geoffrey: No, Edith, I've seen him send men to 'protect' the eastern road. Protect his own pockets.
+   Edith: Perhaps they are just doing their duty, but still, our harvests wither because of it.
+   Geoffrey: Duty? Ha! There's a duty to see that people like me go hungry, that I struggle to feed my family.
+   Edith: But what if there's no one else willing to help us, only bandits waiting for the weak to slip up?
+   ⇒ born      Edith Fenn: "Lord Garen takes most for himself."  [judge: Edith's strong resentment towards Lord Garen and her doubts about the Church suggest that she is already inclined to question authority and challenge the status quo. Her statement about God providing for all yet taking most for himself aligns with her existing skepticism, making it believable that she would eventually come to believe that Lord Garen takes most for himself.]
+   ⇒ born      Geoffrey Reeve: "Lord Garen sends men to protect his own pockets."  [judge: Geoffrey's distrust of outsiders and his strong sense of injustice align with his existing beliefs about Lord Garen's motives. His statement about Lord Garen sending men to protect his own pockets is a natural extension of his suspicion that the lord is more interested in personal gain than in serving the community.]
+   ⇒ restated  Edith Fenn: "God provides for us all, yet he takes most for himself."  ≈ n6 (shares 100% of its words)
+
+── day 1 15:39 · Mary Cotter & Robin Thatch · t1 · BORN
+   Mary Cotter: Lord Garen takes more than his share of our taxes, I heard.
+   Robin Thatch: Taxes? That's just one of the many troubles he brings upon us. He lets the bandits on the eastern road run free to pillage and destroy what little we have left.
+   Mary Cotter: But what can be done? Lord Garen is a good lord, he means well.
+   Robin Thatch: Means well? Ha! If that's true, then why does he send his son Edward to fight in the wars, leaving us to suffer here?
+   Mary Cotter: Perhaps it's not about what we do, but who we are. We're blessed, Lord Garen is our protector and provider.
+   Robin Thatch: Protector? Provider? He provides us with nothing but hardships!
+   ⇒ born      Mary Cotter: "Lord Garen is our protector and provider."  [judge: Mary Cotter's current beliefs and values align with her devotion to Lord Garen as a protector and provider, which suggests that she is likely to hold onto this belief without significant change.]
+   ⇒ born      Mary Cotter: "Lord Garen means well."  [judge: Mary Cotter's current beliefs and values suggest that she is a devout and loyal individual who tends to trust in authority figures like Lord Garen. Given her temperament, it is believable that she would initially believe what she hears about Lord Garen taking more taxes, but as she reflects on the situation, her loyalty and faith in him lead her to reevaluate her stance and come to a new conclusion.]
+   ⇒ vague     Robin Thatch: "He provides us with nothing but hardships!"  [too vague: opens on a pronoun, so it names no one]
+
+── day 1 16:17 · Joan Hale & Edith Fenn · blight · BORN
+   Joan: Lord Garen took more taxes this year than ever before.
+   Edith: Maybe it's just bad luck with the harvest, Joan doesn't you think?
+   Joan: Bad luck won't explain why he took so much from us when we barely have enough.
+   Edith: I know what we need, food and shelter, but is that a sin in God's eyes?
+   ⇒ born      Joan Hale: "Lord Garen took more taxes this year than ever before."  [judge: Joan's strong distrust of Lord Garen and her belief that he wrongs them suggests she might be more likely to believe that he took excessive taxes, as this aligns with her existing skepticism towards the lord's actions. Additionally, her emphasis on 'bad luck' not being a sufficient explanation for the increased tax burden implies that she is looking for a more tangible cause, which could lead her to consider Lord Garen's actions as a possible culprit.]
+   ⇒ rejected  Joan Hale: "Bad luck won't explain why he took so much from us when we barely have enough."  [judge: This new belief is somewhat out of character for Joan, as she has already expressed strong skepticism towards Lord Garen's actions and the Church's teachings. While her current statement about bad luck might seem like a minor concession, it doesn't necessarily follow from her previous doubts and criticisms.]
+
+── day 1 18:48 · Aldous Cotter & Mary Cotter · garen · BORN
+   Aldous: Lord Garen is our protector, I tell you, our shepherd. Without him, we'd be lost.
+   Mary: Yes, the lord provides for us, doesn't he? But what if he's not being fair to himself?
+   Aldous: What do you mean? The lord is a just man, God smiles upon him.
+   Mary: Maybe... maybe he's just blessed by fate. But someone must make sure our stores are full.
+   Aldous: I've been praying for more than enough grain this harvest season, but it seemed the crops cursed us all.
+   Mary: That's not the lord's fault, Brother Aldous. Maybe the bandits on the road have less to give...
+   ⇒ born      Aldous Cotter: "I've been praying for more than enough grain this harvest season, but it seemed the crops cursed us all."  [judge: This new belief aligns with Aldous' strong devotion and loyalty to Lord Garen, as well as his distrust of outsiders. It also reflects his current state of hunger and feeling wronged, suggesting that he may be looking for a divine explanation for the failed harvest.]
+   ⇒ restated  Aldous Cotter: "Lord Garen is our protector"  ≈ n8 (shares 100% of its words)
+   ⇒ vague     Mary Cotter: "The lord provides for us, doesn't he?"  [too vague: only a question]
+
+── day 1 20:27 · Simon Fenn & Aldous Cotter · t2 · DUPLICATE
+   Simon Fenn: "I've seen more than one stranger pass through these gates with hands full of gold, never lifting a finger to help our own kind."
+   Aldous Cotter: "Strangers bring new ideas and hope for a better future, Simon. Perhaps Lord Garen's generosity is what this village needs."
+   Simon Fenn: "Generosity? They call it charity when they're only buying peace from the like of us. We're not pawns in their game, Father."
+   Aldous Cotter: "You speak with a bitter heart, Simon. I fear you've forgotten the value of prayer and trust. We must have faith that Lord Garen watches over us."
+   Simon Fenn: "Faith? Is it truly His will to send poverty and hunger upon us when there's enough bread for all if only they'd put in more sweat?"
+   Aldous Cotter: "I think, perhaps, we should be praying not just for grain, but for Lord Garen's continued protection. His hand guides our village."
+   ⇒ duplicate Aldous Cotter: "Lord Garen wrongs us"  ≈ n2 (shares 100% of its words)
+   ⇒ duplicate Aldous Cotter: "Lord Garen is just"  ≈ n1 (shares 100% of its words)
+
+── day 1 21:12 · Mary Cotter & Wat Hale · blight · DUPLICATE
+   Mary: Lord Garen's protection keeps us safe, I'm sure of it.
+   Wat: But we've never seen him with our own eyes, Mary. The Church says it's God's will.
+   Mary: Perhaps He's testing our faith, or maybe the weather just didn't cooperate this year.
+   Wat: Bad luck, plain and simple. Lord Garen would know if there was any evil at work.
+   Mary: But what about all those bandits on the eastern road? They're a sign of darkness.
+   Wat: Bandits are just thieves, Mary. We should focus on our own prayers for prosperity, not spreading fear.
+   ⇒ duplicate Wat Hale: "The bandits are proof that someone is willing to take what's owed"  ≈ n4 (shares 100% of its words)
+   ⇒ restated  Wat Hale: "Lord Garen is just"  ≈ n1 (shares 100% of its words)
+
+── day 2 12:57 · Maud Marsh & Lettice Ashby · t1 · BORN
+   Maud: Lord Garen takes what's due to us as taxes, while calling it tithes for the Church.
+   Lettice: That can't be all of it. I've seen men from neighboring villages come in, eat at our tables, and even get work done without paying a penny.
+   Maud: The Lord doesn't give charity unless he expects something in return. These strangers aren't just kindly souls, they're likely spies or worse.
+   Lettice: But what if it's not the Lord we should be angry with? What if it's...the bandits?
+   Maud: No, Lettice, I know those men are wrong, but our Lord is where our true troubles begin. His will must be obeyed.
+   Lettice: Obeyed? How can we be certain of God's will when the only way to provide for our families is by being generous and open-hearted towards others?
+   ⇒ born      Maud Marsh: "Lord Garen takes what's due to us as taxes, while calling it tithes for the Church."  [judge: Maud's distrust of outsiders and her perception that Lord Garen is taking advantage of them aligns with her existing views on the bandits as proof of someone willing to take what's owed. Her devout nature also suggests she would be cautious in questioning the Church's teachings, making it more believable that she would initially see Lord Garen's actions as a form of tithes rather than taxation.]
+   ⇒ born      Maud Marsh: "These strangers aren't just kindly souls, they're likely spies or worse."  [judge: Maud's distrust of outsiders and her suspicion that Lord Garen is taking advantage of them are already established traits. Her new belief about the strangers being spies or worse follows logically from these existing characteristics, as she tends to assume the worst about those who don't fit into her preconceived notions.]
+   ⇒ restated  Lettice Ashby: "The bandits are proof that someone is willing to take what's owed."  ≈ n4 (shares 100% of its words)
+
+── day 2 20:51 · Wat Hale & Simon Fenn · blight · RESTATED
+   Wat: I'm telling you, Simon, it's not just bad luck. Our lord takes more than his share.
+   Simon: Perhaps we should look inward, Wat? Maybe our prayers aren't strong enough?
+   Wat: (scoffing) Strong enough? Ha! The church tells us to pray for blessings, but we get curses instead.
+   Simon: Curses, you say? I've seen some strange things on the eastern road, lately. Bandits, I tell you.
+   Wat: Ah, now that's what I'm talking about! Someone's taking what's owed, and it's not just our lord.
+   Simon: (hesitantly) But is it his fault? Maybe he's trying to protect us?
+   ⇒ restated  Wat Hale: "Lord Garen wrongs us"  ≈ n2 (shares 100% of its words)
+   ⇒ restated  Wat Hale: "The Church speaks of God's will, but I see only a man's selfish hand"  ≈ n3 (shares 100% of its words)
+   ⇒ restated  Wat Hale: "The bandits are proof that someone is willing to take what's owed"  ≈ n4 (shares 100% of its words)
+
+── day 3 08:01 · Joan Hale & Geoffrey Reeve · t2 · BORN
+   Joan: I don't see why we need all these rules and sermons when our bellies are empty.
+   Geoffrey: Maybe it's because Lord Garen don't want us to be too happy while he takes all the land for himself.
+   Joan: That's not true, Geoffrey. Lord Garen provides for us. He must have a reason why we're poor this year.
+   Geoffrey: But what reason could a man like him have? The Church says it's God's will, but I see only selfish hands.
+   Joan: Maybe the bandits are proof that someone doesn't care about our welfare. It's not just Lord Garen's fault.
+   Geoffrey: Aye, and maybe it's because they're trying to send us a message, telling us to question the Church's words.
+   ⇒ born      Joan Hale: "Maybe the bandits are proof that someone doesn't care about our welfare."  [judge: Joan's existing skepticism towards the Church and her suspicion that Lord Garen wrongs them suggests she is already questioning authority and looking for alternative explanations. Her statement about bandits being proof that someone doesn't care about their welfare aligns with this mindset, as it implies a sense of injustice and a desire to find a reason beyond mere bad luck or personal failure.]
+   ⇒ restated  Geoffrey Reeve: "The Church says it's God's will, but I see only selfish hands."  ≈ n3 (shares 63% of its words)
+   ⇒ rejected  Joan Hale: "Lord Garen provides for us."  [judge: Joan's strong distrust of the Church and her suspicion that Lord Garen wrongs them suggests she is unlikely to suddenly adopt a positive view of their lord without compelling evidence. Additionally, her previous statements imply a sense of desperation and frustration, which may not be easily alleviated by simply attributing their poverty to Lord Garen's benevolence.]
+
+── day 3 11:52 · Joan Hale & Edith Fenn · t3 · RESTATED
+   Joan Hale: I fear Lord Garen's hand is not as generous as he claims. The taxes we pay are just another way of saying 'God demands'.
+   Edith Fenn: But what choice do we have? If the bandits don't come, someone else will take from us.
+   Joan Hale: Maybe it's not chance that's got them so hungry and desperate. I've heard some folk talkin' about the lord's storehouses bein' full, but they never seem to benefit us.
+   Edith Fenn: Aye, and what's become of all those 'gifts' we're supposed to get for our hard work? I don't see it helpin' the poor like it's s'posed to.
+   ⇒ restated  Joan Hale: "Lord Garen wrongs us"  ≈ n2 (shares 100% of its words)
+   ⇒ restated  Edith Fenn: "The bandits are proof that someone is willing to take what's owed"  ≈ n4 (shares 100% of its words)
+
+── day 3 15:32 · Geoffrey Reeve & Edith Fenn · blight · BORN
+   Geoffrey: Lord Garen's bounty this year is but a shadow of past years. The church must have angered Him.
+   Edith: I'm not sure God's will has anything to do with it, Geoffrey. Perhaps Lord Garen forgot our family's tithes.
+   Geoffrey: Forgot? Never! He takes what he wants and calls it charity. We work hard to provide for His flock, but He gives us but scraps.
+   Edith: That's not true, Geoffrey. I've seen the wheat left in the fields, untouched by the reapers. Lord Garen must have sent them elsewhere.
+   ⇒ born      Edith Fenn: "The wheat left in the fields, untouched by the reapers. Lord Garen must have sent them elsewhere."  [judge: Edith's temperament is characterized by her doubts about the Church and resentment towards Lord Garen, which suggests that she is already inclined to question authority and challenge traditional beliefs. Her statement about the wheat left in the fields also aligns with her suspicion that Lord Garen wrongs them, implying a sense of injustice and mistrust. Given these traits, it is believable that Edith would come to believe this new idea, as it follows from her existing skepticism and resentment towards the Church and Lord Garen.]
+   ⇒ restated  Edith Fenn: "Lord Garen forgot our family's tithes"  ≈ n12 (judge: Yes)
+
+── day 3 19:37 · Joan Hale & Simon Fenn · t3 · RESTATED
+   Joan: Lord Garen takes our tithes, calls them to the Church's will, but I see his hand behind it.
+   Simon: Aye, and what of these bandits? They take from everyone, not just the wealthy ones.
+   Joan: Maybe God tests us, sees if we'll rise up for ourselves. If not, perhaps we're meant to starve.
+   Simon: Starve? By His will? I don't think so. Lord Garen protects us with his silver and iron.
+   Joan: Silver and iron won't fill our bellies or warm our hearts. I'd rather see him fight the bandits himself.
+   Simon: Why would he, when he's got the Church to watch over his back? He can pray all day while we suffer.
+   ⇒ restated  Joan Hale: "Lord Garen wrongs us"  ≈ n2 (shares 100% of its words)
+   ⇒ restated  Joan Hale: "The Church speaks of God's will, but I see only a man's selfish hand"  ≈ n3 (shares 100% of its words)
+   ⇒ restated  Simon Fenn: "The bandits are proof that someone is willing to take what's owed"  ≈ n4 (shares 100% of its words)
+
+── day 3 22:19 · Robin Thatch & Isolde Thatch · t2 · BORN
+   Robin: I think we should pray for guidance on this Lord Garen business.
+   Isolde: Guidance? From God's will, you mean? I don't see His hand when our bellies are empty and the road is treacherous.
+   Robin: Isolde, how can you say that? Lord Garen provides for us, doesn't He?
+   Isolde: Provides, maybe. But what of those poor souls on the eastern road who were taken by those bandits? Was it their fault they were born poor and hungry?
+   Robin: That's not fair, Isolde! We have our lord to thank for that roof over our heads.
+   Isolde: Our lord's roof is made of gold and stone, while we scrape by with straw and clay.
+   ⇒ born      Robin Thatch: "Lord Garen provides for us"  [judge: Robin's current beliefs and temperament suggest that they are deeply invested in their loyalty to Lord Garen and the Church. Their strong sense of conviction and tendency to see things from a single perspective make it believable that they would hold onto their existing belief, even if it means overlooking potential flaws or criticisms. Additionally, Robin's statement about having a roof over their heads is a clear expression of their gratitude towards Lord Garen, which further supports the idea that this new belief follows logically from their existing worldview.]
+   ⇒ restated  Isolde Thatch: "God's will is a man's selfish hand"  ≈ n3 (shares 100% of its words)
+
+── day 4 16:20 · Mary Cotter & Emma Reeve · t2 · RESTATED
+   Mary: Lord Garen's words are laced with gold, his presence is a blessing from above.
+   Emma: But have you seen how he favors the wealthy merchants, while our fields wither?
+   Mary: It's not just the lord's word, but the scriptures that say "Blessed are those who hunger and thirst for righteousness".
+   Emma: Yet, I've heard whispers of the lord's men using that scripture to justify their own greed.
+   Mary: We must pray for guidance, Emma, for I fear the hand of God is being twisted by Lord Garen's grasp.
+   Emma: Perhaps, Mary, we should seek guidance from the wisdom of our neighbors, not just the words of a book?
+   ⇒ restated  Mary Cotter: "Lord Garen is just"  ≈ n1 (shares 100% of its words)
+   ⇒ restated  Emma Reeve: "The bandits are proof that someone is willing to take what's owed"  ≈ n4 (shares 100% of its words)
+
+── day 4 17:06 · Mary Cotter & Robin Thatch · garen · RESTATED
+   Mary: Lord Garen is our protector, we must be grateful.
+   Robin: Grateful for his taxes and his wars?
+   Mary: I don't see why the church frowns on fair trade with a noble.
+   Robin: The church would know better than us what's just.
+   Mary: Perhaps it's not right to question his motives, but surely someone should speak up.
+   Robin: And who will it be when he takes our land again?
+   ⇒ restated  Mary Cotter: "Lord Garen is our protector"  ≈ n8 (shares 100% of its words)
+   ⇒ restated  Mary Cotter: "The Church speaks of God's will, but I see only a man's selfish hand"  ≈ n3 (shares 100% of its words)
+
+── day 5 01:30 · Robin Thatch & Isolde Thatch · garen · BORN
+   Robin: Lord Garen will take care of us, he has before.
+   Isolde: Before, when there was enough to eat.
+   Robin: The bandits would not have tried if it weren't for his neglect.
+   Isolde: But what if he does try, but we don't see it?
+   Robin: I do see it, in the fields and the taxes.
+   Isolde: Taxes that leave us poor and cold.
+   ⇒ born      Robin Thatch: "Lord Garen has neglected us before"  [judge: Robin's strong sense of loyalty and devotion to Lord Garen, as well as their conviction that he is their protector and provider, makes it believable that they would initially resist the idea that he has neglected them. However, Robin's current circumstances and experiences, such as the bandits' attacks and the taxes, have already eroded their faith in Lord Garen's ability to protect them.]
+   ⇒ restated  Robin Thatch: "Lord Garen wrongs us"  ≈ n2 (shares 100% of its words)
+   ⇒ restated  Robin Thatch: "The bandits are proof that someone is willing to take what's owed"  ≈ n4 (shares 100% of its words)
+
+── day 5 18:42 · Aldous Cotter & Simon Fenn · t2 · BORN
+   Aldous: The church teaches us God's will is just, but I see Lord Garen's hand guiding this village.
+   Simon: If it were not for our lord, we'd be begging on the streets. What sin could he have done to warrant such trials?
+   Aldous: Some say our lord takes what's due, that bandits are proof of his justice, meted out with an iron fist.
+   Simon: Justice? Ha! I see a man who uses his power for gain, taking from us what little we have. The church would not condone this, no matter how they cloak it in prayer.
+   Aldous: But is it not possible Lord Garen's troubles are the result of darkness beyond our understanding?
+   Simon: Perhaps, but I see only the face of Lord Garen, and a man who cares more for his own coffers than the well-being of those he claims to protect.
+   ⇒ born      Aldous Cotter: "Some say our lord takes what's due, that bandits are proof of his justice, meted out with an iron fist."  [judge: This new belief fits Aldous' temperament because it aligns with his strong loyalty to Lord Garen and his distrust of outsiders. It also reflects his tendency to see the bandits as proof of Lord Garen's justice, which is consistent with his conviction that the lord takes what's due.]
+   ⇒ restated  Aldous Cotter: "The bandits are proof that someone is willing to take what's owed."  ≈ n4 (shares 100% of its words)
+   ⇒ rejected  Aldous Cotter: "Lord Garen's troubles are the result of darkness beyond our understanding."  [judge: This new belief is somewhat out of character for Aldous, as he has consistently shown strong loyalty and devotion to Lord Garen. While his distrust of outsiders and suspicion of Lord Garen's actions are already present, the idea that his troubles might be due to 'darkness beyond our understanding' seems too nuanced and open-minded for someone who has been so quick to dismiss alternative perspectives.]
+

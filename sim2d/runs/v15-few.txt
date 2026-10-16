@@ -1,0 +1,798 @@
+seed 5, 14 villagers, voicing 15% of adult talks, lens "evidence"
+
+── day 0 06:18 · Aldous Cotter & Mary Cotter · open · BORN
+   Aldous: I had that old well by the chapel tested last week, and now it's got a taste of iron in it; what do you make of that?
+   Mary: That sounds suspicious, especially with all the troubles we're having with the mill. Is the toll they charged us too high?
+   Aldous: The miller's been making a profit off our sweat and labor for years, I've no doubt his greed has nothing to do with the well's water; now it's the bandits' doing that should be our concern.
+   Mary: You don't seem to think the miller's been acting shrewdly at all, considering his tolls rose just before the harvest and no salt arrived from the east.
+   Aldous: You know that bandit's always been a slippery character; I'm surprised he didn't take our livestock this time.
+   Mary: You mustn't be so quick to blame someone else for trouble - we're the ones who should be worried about the poor harvest and the winter ahead.
+   ⇒ born      Aldous Cotter: "Aldous found iron in well water"
+   ⇒ born      Mary Cotter: "The miller rises before dawn"
+   ⇒ born      Aldous Cotter: "Bandits are a concern for Aldous"
+   ⇒ born      Mary Cotter: "Millers tolls rose, no salt arrived"
+   ⇒ born      Aldous Cotter: "Bandit didn't take livestock"
+   ⇒ vague     Mary Cotter: "Mary warns that they should be worried about the poor harvest and winter ahead."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 0 21:24 · Piers Thatch & Isolde Thatch · t3 · BORN
+   Piers: I saw Aldous Cotter's cart of salt never arrive and I'm starting to think he owes us money again.
+   Isolde: You always were one for quick conclusions, weren't you?
+   Piers: You don't know the first thing about what it's like to go hungry on a debt that's not my fault, and I'm starting to think Aldous knows more than he's letting on.
+   Isolde: You seem to be jumping at shadows again, blaming everyone else for your own troubles. But I will say this: if Aldous is hiding something, it would be wise to check the eastern road before dark, especially with these bandits said to be lurking about.
+   Piers: You've always been one to keep your own counsel, but I'll take that advice, you know how it is when the food runs low and there's no one to turn to.
+   Isolde: You think the salt shortage is just a coincidence?
+   ⇒ born      Isolde Thatch: "Piers makes quick conclusions"
+   ⇒ born      Piers Thatch: "Piers' food stores are running low"
+   ⇒ born      Piers Thatch: "The blacksmith hides something about salt"
+   ⇒ born      Piers Thatch: "Aldous Cotter owes money, salt cart failed"
+   ⇒ born      Isolde Thatch: "Salt shortage may not be a coincidence"
+   ⇒ duplicate Isolde Thatch: "Bandits are a concern for Aldous"  ≈ n3 (shares 100% of its words)
+   ⇒ vague     Isolde Thatch: "Isolde advises Piers to check the eastern road before dark for bandits."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 0 22:09 · Osric Marsh & Alice Marsh · t4 · BORN
+   Osric: It's a shame the miller's not just charging us for his time and skill, rather than adding that extra toll whenever he sees fit.
+   Alice: If the tolls did rise, perhaps someone would notice. I've seen Wat Hale's fields suffer this year already; a poor harvest doesn't inspire trust.
+   Osric: Wat's got a reputation for being tight with his purse, and now he's complaining about the miller? It seems like that's all anyone wants to hear when the salt doesn't arrive.
+   Alice: The villagers always want to shift blame to someone else, don't they?
+   Osric: People are so quick to look for a scapegoat, it's almost like they're waiting for an excuse to turn on each other.
+   Alice: Sometimes I worry that's exactly what we need around here, someone or something to point the finger at.
+   ⇒ born      Alice Marsh: "A poor harvest doesn't inspire trust."
+   ⇒ born      Osric Marsh: "Wat Hale is tight with his purse"
+   ⇒ born      Alice Marsh: "The villagers tend to shift blame to someone else when there are problems in the village."
+   ⇒ born      Osric Marsh: "The miller charges unfairly"
+   ⇒ vague     Alice Marsh: "If the tolls were to rise, someone would notice Wat Hale's poor harvest this year."  [not a claim: only a what-if]
+   ⇒ vague     Osric Marsh: "People around here are quick to look for an excuse to turn on each other."  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Alice Marsh: "There is a possibility that the villagers need someone or something to point the finger at."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 0 23:15 · Mary Cotter & Aldous Cotter · t5 · BORN
+   Mary: I'm not convinced the bandit would have risked raiding the farm just yet, especially with Wat's fields in such poor state this harvest season.
+   Aldous: You'd be right to think that, considering Wat's losses already. If a bandit were to strike now, they'd likely aim at something that can be carried off easily.
+   Mary: You don't know half the things you're attributing to a bandit's motives; what if it was just one of Piers Thatch's prize sheep or Joan Hale's cow that actually got taken?
+   Aldous: You can't help but think someone might know more about this than they're letting on, especially when you've seen how quickly Piers Thatch was talking after hearing about Widow Thorne's dead cow.
+   Mary: You always were quick to point fingers at the one person who seems convenient to blame.
+   Aldous: You seem to know exactly which finger you're looking for to point, but I've noticed that Piers Thatch has been a lot less... talkative than usual. Almost as if he's got something on his mind that's making him keep it locked up tight.
+   ⇒ born      Mary Cotter: "Piers Thatch's sheep or Joan Hale's cow stolen"
+   ⇒ born      Aldous Cotter: "A bandit would aim at something portable"
+   ⇒ born      Aldous Cotter: "Piers Thatch hides something"
+   ⇒ born      Aldous Cotter: "Piers Thatch has been less talkative"
+   ⇒ born      Mary Cotter: "Wat's fields are in poor state"
+   ⇒ vague     Aldous Cotter: "Iron in well water"  [not a claim: only repeats the setting, which everyone already knows]
+   ⇒ vague     Mary Cotter: "Someone convenient to blame is being pointed at"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 06:13 · Mary Cotter & Isolde Thatch · t4 · BORN
+   Mary: That's just what everyone says, isn't it? No salt arrived and the tolls rose... who do you think would be foolish enough to raise their prices when we need that salt most for the winter?
+   Isolde: That's a good question, but I'm not sure even if it's worth asking who'd be foolish enough - sometimes people do what they have to do out of desperation. But speaking of desperation... Wat Hale's farm is the worst hit by the blight, and now his cow has died in the night, just like Widow Thorne's.
+   Mary: If people are desperate, maybe that's why some folk around here are starting to lose livestock - Piers Thatch would know better than anyone if someone's been stealing from them.
+   Isolde: If Piers is so good at knowing who's stealing, he should be able to tell me what's really going on with the salt shortage, not just point fingers at others.
+   Mary: Some folk are quick to suspect everyone else of their problems.
+   Isolde: What if it's no one's problem? What if the salt just didn't come because some traders from the east must have taken what they needed for themselves, and we're left to deal with the shortage on our own.
+   ⇒ born      Mary Cotter: "Traders took salt for themselves"
+   ⇒ born      Isolde Thatch: "Piers Thatch hides salt truth from Isolde"
+   ⇒ restated  Isolde Thatch: "Traders from the east took salt"  ≈ n20 (shares 75% of its words)
+   ⇒ vague     Isolde Thatch: "Wat Hale's cow has died in the night, just like Widow Thorne's."  [not a claim: only repeats the setting, which everyone already knows]
+   ⇒ vague     Mary Cotter: "Some folk around here are losing livestock due to theft."  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Isolde Thatch: "Wat Hale's cow died in the night, just like Widow Thorne's cow."  [not a claim: only repeats the setting, which everyone already knows]
+   ⇒ vague     Mary Cotter: "Some folk are quick to suspect everyone else of their problems."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 1 21:49 · Osric Marsh & Alice Marsh · t1 · BORN
+   Osric: I've noticed the miller's been taking more grain than usual for his own taxes this year; it's a poor harvest and folk are struggling already.
+   Alice: You seem surprised by that, but I've heard talk of the salt cart never arriving - do you think the miller's troubles with the grain might be connected to that?
+   Osric: The miller doesn't have much to lose if he takes what he wants; if Wat Hale is having trouble with his own crops.
+   Alice: You seem wary of speaking out against the miller, but surely someone should be speaking up about this poor harvest - it's not right that those who are struggling should have to bear more of the burden.
+   Osric: You're a good soul for trying to stir things up, but I think we need to look closer at Wat Hale before making accusations. His farm's been suffering all year, and if he can't make ends meet on his own land... that doesn't exactly inspire confidence in the miller's word about the harvest's poor state.
+   Alice: You're suggesting we shift blame from the miller to Wat Hale; but what if the truth is in between? What if it's not that simple?
+   ⇒ born      Osric Marsh: "Wat Hale's crops fail; miller takes"
+   ⇒ born      Alice Marsh: "Wat Hale's farm suffers; miller's troubles grain"
+   ⇒ born      Osric Marsh: "The miller takes more grain than usual"
+   ⇒ born      Osric Marsh: "The miller does not have much to lose if he takes what he wants; Wat Hale is having trouble with his own crops."
+   ⇒ born      Alice Marsh: "Talk of salt cart never arriving"
+   ⇒ restated  Alice Marsh: "Wat Hale is not blameless"  ≈ n12 (shares 67% of its words)
+   ⇒ vague     Osric Marsh: "Someone should speak up about the poor harvest and its impact on those struggling in the village; the burden of the poor harvest is not being evenly distributed."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 22:39 · Aldous Cotter & Mary Cotter · t4 · BORN
+   Aldous: I've been wondering why the tolls went up on the miller's charge, and now there's no salt arriving for us, it seems like our troubles are piling up.
+   Mary: You're thinking too much about the salt, if I'm honest with you. We've been having hard times anyway, the harvest was poor and winter's coming - what's a little more toll supposed to do?
+   Aldous: You think it's just our troubles? You've not seen Piers Thatch this morning, have you? He's been quiet, almost... evasive. Almost like he knows something we don't.
+   Mary: You're looking at him now that he has the village in a stir, I suppose - Piers Thatch is usually quick with his words, not so much with his actions, but what's his business this morning?
+   Aldous: You think it's just our troubles? The miller raises tolls and suddenly the cart of salt doesn't come - that's a lot more than trouble. It's like he's taking advantage of us when we need him most.
+   Mary: You're making the miller out to be some kind of villain just yet, but I think it's more likely the traders took salt for themselves and left us with nothing. It's a shame, really - I've been counting on that salt to preserve our winter stores...
+   ⇒ born      Mary Cotter: "Poor harvest, winter coming, troubles small"
+   ⇒ born      Aldous Cotter: "The miller raises tolls, cart of salt fails"
+   ⇒ born      Aldous Cotter: "Tolls on miller's charge increased, salt not arriving"
+   ⇒ born      Mary Cotter: "Piers Thatch speaks little action"
+   ⇒ born      Aldous Cotter: "Piers Thatch has been quiet and evasive"
+   ⇒ born      Mary Cotter: "Traders took salt for themselves, leaving the village with nothing."
+   ⇒ vague     Aldous Cotter: "Iron in well water"  [not a claim: only repeats the setting, which everyone already knows]
+
+── day 2 06:13 · Wat Hale & Osric Marsh · t10 · BORN
+   Wat: I've heard some folks saying Piers Thatch has been quieter than usual, and I've noticed he's stopped talking so much about his crops in the market square.
+   Osric: That doesn't surprise me, you always were one for hearing rumors before checking what's true. Has anyone checked with Piers himself to see if that's just a change of pace or something's eating at him?
+   Wat: You'd think someone would, especially since he's always been quick with his tongue and prone to stirring up trouble with what little gossip he's got.
+   Osric: You seem more concerned about it than the rest of us, which is why you're asking questions now. Are you sure it's just Piers being quiet or that there's something behind all this?
+   Wat: You've always been one to listen and not speak, but sometimes it takes a quiet life like ours to notice the changes in others.
+   Osric: I'm just trying to keep track of things around here. If Piers is indeed being tight-lipped about something, maybe he's not the one we should be looking at for trouble, but rather... everyone else seems to jump on any excuse to point fingers at someone.
+   ⇒ born      Osric Marsh: "Piers is troubled"
+   ⇒ born      Wat Hale: "A quiet life notices changes"
+   ⇒ born      Osric Marsh: "Wat is concerned about it"
+   ⇒ born      Wat Hale: "Piers Thatch has fallen silent"
+   ⇒ born      Wat Hale: "Piers Thatch stirs trouble with gossip"
+   ⇒ vague     Wat Hale: "Iron in well water"  [not a claim: only repeats the setting, which everyone already knows]
+   ⇒ vague     Osric Marsh: "Everyone else jumps on any excuse to point fingers at someone."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 2 07:15 · Piers Thatch & Isolde Thatch · t4 · BORN
+   Piers: I'm not saying the miller's a cheat, but I've got a sour taste in my mouth whenever he comes knocking for that toll, like he's taking advantage of us when we're already struggling to make ends meet.
+   Isolde: You seem to think the miller is taking advantage of us, but have you considered maybe it's just... opportunity? The market town's been quiet this year, and he's the one with the grain. It's not like we can turn down his offer to sell.
+   Piers: Opportunity, that's what I've been hearing from some folks who don't mind a bit of coin more than their fair share of hardship - but have you seen the state of Wat Hale's fields? Blighted and barren, yet he still expects us to pay his tolls. Something doesn't sit right with me about that.
+   Isolde: You've got a point there, but I think we should be careful not to cast stones when the river's own waters are murky - Wat Hale's fields may have blighted, but what about his wife Joan? The midwife said her cow died in the night. Is that really worth paying the tolls over?
+   Piers: You're right to question the fairness of it all, but I still can't shake off the feeling that there's more to this than just opportunity - and speaking of which, have you heard anything from Aldous Cotter about his salt cart? It was supposed to arrive weeks ago, and I'm starting to think it was taken for himself.
+   Isolde: You seem more troubled by the missing salt than the miller's tolls, which is interesting. What's really got you worried about that?
+   ⇒ born      Piers Thatch: "The miller takes advantage of villagers"
+   ⇒ born      Piers Thatch: "Wat Hale's fields are blighted"
+   ⇒ duplicate Isolde Thatch: "The miller has grain"  ≈ n24 (shares 100% of its words)
+   ⇒ duplicate Isolde Thatch: "Joan Hale's cow died"  ≈ n15 (shares 75% of its words)
+   ⇒ restated  Piers Thatch: "Aldous Cotter took his salt cart"  ≈ n9 (shares 80% of its words)
+   ⇒ vague     Isolde Thatch: "She mentioned Wat Hale's wife Joan and her cow dying in the night."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Isolde Thatch: "Piers is worried about the missing salt cart"  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 09:53 · Piers Thatch & Isolde Thatch · t4 · BORN
+   Piers: I saw the trader's wagon when he passed through, but I've been wondering if we just didn't pay in time, not that they stole from us.
+   Isolde: You don't know about the trader who passed through, what did he say?
+   Piers: I only saw them driving by on the eastern road. But it seems strange, because people in town were talking about how much more expensive their goods cost after the trader was here.
+   Isolde: You'd think so too, that our own delay might've made us lose out, but at what cost to others?
+   Piers: It's not fair on them either. I'd rather think we're just paying up the taxes late, than that they were taking advantage of us in the first place.
+   Isolde: You must be one of those quick with words and conclusions, though I do wish we weren't so hasty in judging. What makes you think it's just about paying taxes late?
+   ⇒ born      Piers Thatch: "Trader steals, Piers thinks it unfair"
+   ⇒ born      Isolde Thatch: "Trader takes advantage of others"
+   ⇒ vague     Piers Thatch: "Iron in well water"  [not a claim: only repeats the setting, which everyone already knows]
+   ⇒ vague     Piers Thatch: "It's not fair if the trader was taking advantage of them. Piers thinks paying taxes late is a more likely explanation."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Piers Thatch: "Piers only saw the trader's wagon driving by on the eastern road. The traders' goods cost more after they arrived. People in town were talking about more expensive goods. Piers thinks it's strange that people are talking about more expensive goods."  [not a claim: only says people are talking, not what is true]
+   ⇒ vague     Isolde Thatch: "Isolde doesn't know about the trader who passed through. Isolde asks what the trader said."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Isolde Thatch: "Isolde wonders why Piers thinks it's just about paying taxes late. Isolde wishes they weren't so hasty in judging."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 12:07 · Piers Thatch & Isolde Thatch · t4 · BORN
+   Piers: The miller's tolls rose and the salt cart never arrived. That's a hard burden on folk like us who barely scraped by last harvest.
+   Isolde: But surely it must be more than that - someone must have paid for those salt stores and we don't know the first thing about trade.
+   Piers: It seems to me the miller's got a way of taking more grain when he can, especially since the harvest was so poor this year. I've seen him take in extra sheaves from some farmers' fields without asking, that's for sure.
+   Isolde: You think the miller is just taking advantage of us, but what if there's someone else behind this? Trader came through last harvest and I saw him talking to the miller, maybe he's the one who borrowed the salt stores.
+   Piers: I'd rather believe it's the trader who's taking an advantage of us, we're all used to his smooth tongue and quick words.
+   Isolde: You should be more careful what you say about Trader, he's been giving us trade that's hard to refuse when it comes our way, but if there's a chance he's stealing from the village too...
+   ⇒ born      Isolde Thatch: "Trader borrowed salt stores"
+   ⇒ born      Piers Thatch: "The trader speaks with a smooth tongue"
+   ⇒ born      Piers Thatch: "Miller's tolls rose, salt cart failed"
+   ⇒ restated  Piers Thatch: "The miller takes in grain"  ≈ n24 (shares 100% of its words)
+   ⇒ vague     Piers Thatch: "Iron in well water"  [not a claim: only repeats the setting, which everyone already knows]
+   ⇒ vague     Isolde Thatch: "Someone must have paid for those salt stores and we don't know the first thing about trade."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Isolde Thatch: "If there's a chance Trader is stealing from the village too..."  [not a claim: only a what-if]
+
+── day 2 18:32 · Alice Marsh & Wat Hale · t4 · BORN
+   Alice: The salt cart not arriving is trouble for all of us, and the miller's tolls rose right when we needed a lower price, doesn't that seem suspicious?
+   Wat: I'd say it's possible he took advantage of our bad luck with the harvest. The grain is blighted and my own fields are in poor state... I'm not sure I'd be too quick to blame him for the tolls going up, though - there's a lot that goes into running a mill.
+   Alice: I'm thinking it's a bit strange that he was asking more for grain when the crops were failing... I've seen some of his men coming in with baskets full of wheat from the Thatch farm.
+   Wat: It does sound like the Thatches' land is better than mine, and if they could spare that much grain for the mill, maybe we shouldn't be so quick to point fingers at the miller.
+   Alice: I do worry about Isolde Thatch, her cow's death in one night can't be a coincidence... poor woman must be struggling even more with the harvest failing.
+   Wat: I'm starting to think there's something not quite right at the Thatches' farm, too - the widow's cow dying out of nowhere, that doesn't sit well.
+   ⇒ born      Wat Hale: "The widow's cow died at Thatches"
+   ⇒ born      Wat Hale: "Miller's men came with wheat from Thatch"
+   ⇒ born      Wat Hale: "The miller cheats on us"
+   ⇒ born      Alice Marsh: "Thatch dies in one night"
+   ⇒ born      Alice Marsh: "The miller was asking more for grain when the crops were failing."
+   ⇒ vague     Alice Marsh: "The salt cart not arriving is trouble for all of us"  [not a claim: only repeats the setting, which everyone already knows]
+   ⇒ vague     Alice Marsh: "The salt cart not arriving is trouble for all of us, and the miller's tolls rose right when we needed a lower price, doesn't that seem suspicious?"  [not a claim: only a question]
+
+── day 2 19:06 · Alice Marsh & Joan Hale · t4 · BORN
+   Alice: A poor harvest doesn't inspire trust, does it?
+   Joan: Doesn't mean the miller's not doing his part. I've noticed he's been up before dawn every day, though - might just be extra diligent about getting the work done before Martinmas.
+   Alice: Extra diligence can only take you so far when the crops are failing and the weather is poor.
+   Joan: Perhaps he's trying to make up for it in other ways? I've also heard some folks saying his tolls rose while the salt never arrived.
+   Alice: If he's making up for it, then perhaps someone else should be helping out more. When there are troubles like this, sometimes it seems like everyone wants to pin their hopes on someone else rather than taking a harder look at themselves.
+   Joan: But some of us do take a harder look - and we're already worried about the winter because of it.
+   ⇒ born      Joan Hale: "Joan observes the miller's diligence"
+   ⇒ born      Alice Marsh: "Alice questions miller's diligence"
+   ⇒ born      Alice Marsh: "Some villagers have been wanting to pin their hopes on someone else rather than taking responsibility for their own actions"
+   ⇒ duplicate Joan Hale: "Millers' tolls rose; salt failed"  ≈ n44 (shares 80% of its words)
+   ⇒ restated  Alice Marsh: "Harvest has not inspired trust"  ≈ n11 (shares 67% of its words)
+   ⇒ vague     Joan Hale: "His tolls rose while the salt never arrived"  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Joan Hale: "Joan expresses concern about the winter due to the poor harvest and lack of salt"  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 20:40 · Alice Marsh & Joan Hale · t4 · BORN
+   Alice: You're saying that miller's tolls rose and no salt arrived?
+   Joan: It seems like it did, and that would explain why I haven't got any salt for my winter stores yet.
+   Alice: That doesn't sound right; if the tolls really did rise, it's more likely you'd have gotten your salt by now.
+   Joan: That might be true, but sometimes there are just... delays, and I've got other people relying on me for their own stores. I'm not saying the miller is being dishonest, but something must have happened with that salt cart.
+   Alice: If it's just a delay, you'd expect the miller's men to come in and help with distribution, wouldn't they?
+   Joan: That would be what you'd think if everyone was in agreement about the story.
+   ⇒ born      Joan Hale: "Salt did not arrive at Joan's store"
+   ⇒ born      Alice Marsh: "Miller's men should help with salt"
+   ⇒ born      Alice Marsh: "Millers' tolls would have been paid by now if they rose"
+   ⇒ born      Alice Marsh: "Salt cart was delayed or lost or stolen at the miller's tolls"
+   ⇒ vague     Joan Hale: "She has other people relying on her for their own stores."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Joan Hale: "Everyone is in agreement about the story"  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Joan Hale: "There was a delay in the salt cart delivery"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 06:01 · Aldous Cotter & Mary Cotter · t3 · BORN
+   Aldous: I've been noticing Wat Hale's lands aren't producing like they should this year, and I suspect it might be more than just bad luck, especially with the harvest being so poor.
+   Mary: I've seen Piers Thatch looking mighty troubled since Martinmas last, but you'd think he's got a secret if that's what's going on.
+   Aldous: You seem to be hinting at something with the troubles of our villagers, especially those who are already struggling. I've been thinking Piers Thatch might have something to do with it, perhaps he's being a bit more selective about his customers for the mill.
+   Mary: You're quick to point fingers now, but how come you didn't notice when I was asking if there were any bandits on the road, and you just changed the subject?
+   Aldous: You've been asking about bandits a lot lately, have you? Maybe that's because it's an easy thing to talk about when no one wants to admit they don't know what's going on.
+   Mary: You're not exactly covering yourself in gold dust with this bandit business, are you?
+   ⇒ born      Aldous Cotter: "Wat Hale's lands are not producing as expected this year and Aldous suspects foul play with the poor harvest at Wat Hale's lands"
+   ⇒ born      Aldous Cotter: "Piers Thatch selects his customers"
+   ⇒ born      Mary Cotter: "Piers Thatch troubled since Martinmas last"
+   ⇒ born      Mary Cotter: "Mary noticed Aldous avoiding bandits"
+   ⇒ born      Mary Cotter: "Aldous has not been forthcoming with information about bandits"
+   ⇒ restated  Aldous Cotter: "Aldous lies about bandits"  ≈ n3 (shares 67% of its words)
+   ⇒ vague     Mary Cotter: "She mentioned Martinmas."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 10:10 · Piers Thatch & Isolde Thatch · t2 · BORN
+   Piers: I don't think our stores are going to last us till Martinmas, not with the harvest we had this year.
+   Isolde: You must mean to say that the miller's extra toll has something to do with it.
+   Piers: The toll isn't just it, you'd think. It's all these other things - the salt cart never came, and I've seen traders from the east with their goods stacked high, but no one seems willing to lend us any grain or anything else we might need...
+   Isolde: You think everyone's just waiting for a chance to buy our land?
+   Piers: I'd rather it was the miller taking advantage of us. At least he's been collecting his tolls all these years, but now I'm starting to think there's more to it than just a simple increase...
+   Isolde: You must have an idea what's really going on here, then. What if the miller isn't the only one taking advantage of us? I've seen him out there at dawn, but is he working harder than we think? Or could it be that he's just... well, following in the tracks of others?
+   ⇒ born      Isolde Thatch: "Isolde has seen him out there at dawn"
+   ⇒ born      Piers Thatch: "Salt cart, traders from east affect food storage"
+   ⇒ born      Isolde Thatch: "The miller exploits like others"
+   ⇒ born      Isolde Thatch: "Some villagers might be waiting for a chance to buy the village land."
+   ⇒ born      Piers Thatch: "The miller tolls are too high"
+   ⇒ duplicate Isolde Thatch: "The miller tolls are a cause"  ≈ n28 (shares 67% of its words)
+   ⇒ duplicate Piers Thatch: "Martinmas stores will not last"  ≈ n59 (shares 67% of its words)
+
+── day 3 11:59 · Piers Thatch & Isolde Thatch · t3 · BORN
+   Piers: I've been up since dawn, thinking about Aldous and how his work on credit is affecting our village. His goods cost a pretty penny, even with the miller's tolls risen.
+   Isolde: You seem more worried about your own business than about those who might be affected by bandits.
+   Piers: You're one to talk, what do you know about making ends meet? I've got my own troubles with the miller and our stores are running low. Who's going to blame me for worrying about Aldous Cotter and his prices when he's already taking more than fair share of our hard-earned coin?
+   Isolde: You're quick with words, but what's this I hear? The miller's tolls are risen too, so you shouldn't be complaining about it.
+   Piers: You think the price of goods is one thing, but have you ever owed a merchant 20 pence and had to give them 21 just to keep the goods? The miller's tolls are not the only burden on our backs.
+   Isolde: You're blaming everything on Aldous now, and we've yet to discuss what those bandits might be doing out there on the eastern road, stealing from people just like us.
+   ⇒ born      Piers Thatch: "Isolde doesn't understand making ends meet"
+   ⇒ born      Piers Thatch: "Piers owes 20 pence"
+   ⇒ born      Isolde Thatch: "Piers' business takes priority over others"
+   ⇒ born      Isolde Thatch: "Piers shouldn't complain about Aldous' prices"
+   ⇒ vague     Piers Thatch: "He owes a merchant 20 pence and had to give them 21 just to keep the goods"  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Isolde Thatch: "The bandits on the eastern road are stealing from people in the village."  [not a claim: only repeats the setting, which everyone already knows]
+   ⇒ vague     Piers Thatch: "Piers is worried about Aldous' prices affecting the village's economy."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 12:13 · Mary Cotter & Wat Hale · t5 · BORN
+   Mary: I've seen Piers Thatch's sheep grazing just a stone's throw from the village boundary, you wouldn't be able to hide a whole flock out there if you wanted to.
+   Wat: You're one of those who thinks it must have been thieves, then? I've heard Piers Thatch has been saying his own sheep ran off after the autumn equinox.
+   Mary: That's easy for him to say, isn't it? We all know how quick he is with words and a sharp tongue.
+   Wat: You're suspicious of Piers Thatch, but I'd think more about the fact that his sheep have been seen grazing just outside the village for weeks. What if it's not thieves at all?
+   Mary: It's still a lot easier to blame the neighbors than to think Piers Thatch might be hiding something himself, isn't it?
+   Wat: You're looking for an excuse to point fingers because you've got your own troubles with your fields.
+   ⇒ born      Wat Hale: "Piers Thatch's sheep run off after equinox"
+   ⇒ born      Mary Cotter: "Piers Thatch has a sharp tongue"
+   ⇒ born      Wat Hale: "Wat has his own troubles with fields"
+   ⇒ restated  Mary Cotter: "Piers Thatch's sheep can be hidden"  ≈ n15 (shares 60% of its words)
+   ⇒ restated  Wat Hale: "Piers Thatch's sheep graze outside"  ≈ n15 (shares 60% of its words)
+   ⇒ vague     Mary Cotter: "It is easier to blame the neighbors than to think Piers Thatch might be hiding something himself."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 12:58 · Alice Marsh & Isolde Thatch · t5 · BORN
+   Alice: I did wonder if the loss of that cow at Thatches was a sign, but then I thought perhaps it's more likely it just died from sickness or old age.
+   Isolde: That would explain why Piers and I were up till midnight worrying about Joan Hale's cow getting stolen.
+   Alice: That worries sound like they weigh heavily on you. It makes me wonder if maybe there's a lot of uncertainty in the farm hands' minds right now, not just with the livestock but everything else too.
+   Isolde: Uncertainty has got us all worked up, hasn't it? Now I'm starting to think it might have something to do with Piers and his sheep going missing at Martinmas last year... the miller's toll was higher than usual, if I recall.
+   Alice: But I worry that we're focusing on the wrong question – instead of wondering why our animals are disappearing or dying, maybe it's because we're not talking about the real problems in this village.
+   Isolde: But which are those real problems? I've heard talk that some folks are waiting for a chance to buy the land, and with Martinmas due soon, it's like the whole village is holding its breath. Does that not trouble you at all?
+   ⇒ born      Alice Marsh: "Cow died of sickness or age"
+   ⇒ born      Alice Marsh: "The village elder focuses on wrong question"
+   ⇒ born      Alice Marsh: "The farm hands are uncertain about their livestock and other issues."
+   ⇒ born      Isolde Thatch: "Piers' sheep, miller's toll at Martinmas"
+   ⇒ born      Isolde Thatch: "Martinmas land sale"
+   ⇒ restated  Isolde Thatch: "Joan Hale's cow stolen"  ≈ n15 (shares 100% of its words)
+
+── day 3 13:00 · Aldous Cotter & Mary Cotter · t7 · BORN
+   Aldous: What's the good in talkin' about the harvest? We all know the fields are bleached white.
+   Mary: That may be true for Wat Hale's land, but my own fields were barely enough to put bread on the table this year. What do we have to talk about, just that the harvest was bad?
+   Aldous: That's a good point, you should be proud of what you did manage to scrape together, and Wat Hale would be best off asking for charity from Lord Garen instead of complaining about his own failures.
+   Mary: I'd rather see them asking for help than shifting blame like some folks do. We all worked hard this year, we shouldn't just sit back and let others take the fall.
+   Aldous: We should be worrying about what's coming instead of dwelling on what's been lost, that winter's going to be a cold one if Lord Garen doesn't send more aid.
+   Mary: Worrying about the aid isn't much help when our own stores are running low and I haven't had time to replenish them. What good will it do to have salt on hand if we can't even afford to keep food in the tavern?
+   ⇒ born      Aldous Cotter: "Lord Garen won't send more aid"
+   ⇒ born      Mary Cotter: "Mary's fields barely feed her"
+   ⇒ born      Aldous Cotter: "Wat Hale should ask Lord Garen for charity"
+   ⇒ born      Aldous Cotter: "The fields are bleached white."
+   ⇒ vague     Mary Cotter: "We can't afford to keep food in the tavern."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Mary Cotter: "Some folks do shift blame."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 3 13:30 · Piers Thatch & Isolde Thatch · t3 · BORN
+   Piers: Bandits be on the road now, and Aldous Cotter's been saying they've got men watching for them; seems to me it's not just us village folk that needs worry about the state of our affairs.
+   Isolde: But is it fair to worry Aldous so much when his own business troubles seem to be more pressing? What of the miller raising his toll on us? Has that got nothing to do with these bandits?
+   Piers: You can't keep turning attention from your own problems. The miller's just doing what comes naturally to him: making sure he gets the most coin from us poor farmers.
+   Isolde: But it's easy for you to say that, when we both know how well your business is faring. Are the profits rolling in so easily now, after the taxes on Martinmas?
+   Piers: I don't think the miller cares about our businesses; he's just looking out for his own interests, and if we have less coin to spare because of it...
+   Isolde: I'd rather you not twist the truth so neatly. What I do know is that some folks are struggling to keep food on their tables, and then you suggest our minds be clouded by bandits?
+   ⇒ born      Piers Thatch: "Bandits are on the road now, and Aldous Cotter's been saying they've got men watching for them; seems to me it's not just us village folk that needs worry about the state of our affairs."
+   ⇒ born      Isolde Thatch: "Aldous' business troubles outweigh bandit fears"
+   ⇒ born      Isolde Thatch: "Piers' business profits are not rolling in easily now that taxes on Martinmas have been imposed."
+   ⇒ born      Piers Thatch: "The miller only cares for himself"
+   ⇒ duplicate Piers Thatch: "The miller takes all our coin"  ≈ n22 (shares 67% of its words)
+   ⇒ vague     Isolde Thatch: "Some folks are struggling to keep food on their tables"  [not a claim: a general saying, not news about anyone in particular]
+
+── day 3 15:56 · Piers Thatch & Isolde Thatch · t3 · BORN
+   Piers: It's all so worrying, what's been happening on our road...
+   Isolde: It seems to me that the miller's tolls are getting more and more like a trap, squeezing every last penny from us before they let the salt cart pass.
+   Piers: I've seen him himself, collecting his money with a man from traders' side, their tongues slithering over each other like snakes. What's his game?
+   Isolde: I've wondered the same about those traders, what business could they possibly have here if not selling us out?
+   Piers: I think we're looking at two problems, one of 'em's inside our own walls. My sheep are missing, and I know that's a pretty big worry for someone like Wat Hale - he can't be affording to lose stock on both his farm and mine.
+   Isolde: It sounds to me like you're not the only one with missing goods, it seems Aldous has been saying that bandits are a concern for him lately.
+   ⇒ born      Piers Thatch: "Miller, trader secretive about tolls"
+   ⇒ born      Isolde Thatch: "The miller's tolls are becoming an unfair burden on the villagers."
+   ⇒ born      Piers Thatch: "Piers' sheep are missing, Piers' farm"
+   ⇒ born      Isolde Thatch: "Traders have no business here"
+   ⇒ born      Isolde Thatch: "Bandits are a concern for his farm as well."
+   ⇒ vague     Piers Thatch: "Piers is worried about the road situation in their village."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 18:29 · Isolde Thatch & Piers Thatch · t5 · BORN
+   Isolde: I've been thinkin' about Wat Hale's fields, and how they're not the only ones that looked bad this harvest season.
+   Piers: You're right about Wat's, but what about our own fields? I haven't seen any wheat that wasn't as withered as mine.
+   Isolde: You seem a mite too sure of yourself, when it comes to your fields lookin' bad. Maybe there's more to it than just the weather. I've noticed some of the older folks have been talkin' about how hard it's been for them this year...
+   Piers: I'm not one to take kindly to accusations, but if there's truth to what they're sayin', then perhaps it's the miller's tolls that's a heavier burden on some of us than others.
+   Isolde: You've always said the miller's tolls are fair, but is that just because you think they're your responsibility?
+   Piers: The miller's made it clear he expects a share of our hard-earned coins, and I suppose I've always seen it as a duty, but now...now it seems like the only way some folks are gettin' by is on the edge.
+   ⇒ born      Isolde Thatch: "Isolde notices older folks talking about hardship"
+   ⇒ born      Piers Thatch: "Piers' fields are not as bad"
+   ⇒ born      Piers Thatch: "Piers' own wheat was as withered as his"
+   ⇒ born      Isolde Thatch: "Wat Hale's fields are not the only ones that looked bad this harvest season."
+   ⇒ born      Piers Thatch: "The miller's tolls have made it difficult for some people to survive"
+   ⇒ restated  Isolde Thatch: "The miller's tolls are unfair"  ≈ n88 (shares 100% of its words)
+
+── day 3 22:50 · Isolde Thatch & Piers Thatch · t5 · BORN
+   Isolde: The salt cart never arrived, and I've seen that old well by the chapel tasting of iron lately - who's been getting a steady supply of good water around here?
+   Piers: You must be talking about the traders from the east, they were just through here before harvest, and I've heard they're only interested in making money off us.
+   Isolde: The traders may have been here, but I've also heard some folks talking about the miller taking more grain than usual this year, and how his tolls are getting harder to afford.
+   Piers: That's just what we need, another tax to pay, my food stores are running low already.
+   Isolde: It sounds like the miller is taking advantage of us again, isn't he?
+   Piers: It seems to me that the miller's troubles might be our concern too - if his own grain stores are running low, what would happen when winter comes and we all need more?
+   ⇒ born      Piers Thatch: "Traders from the east were just through the village before harvest, and Piers has heard they are only interested in making money off the villagers."
+   ⇒ born      Piers Thatch: "The miller's troubles are a community issue"
+   ⇒ born      Isolde Thatch: "Salt cart failed, Isolde sees iron taste"
+   ⇒ duplicate Isolde Thatch: "The miller exploits villagers"  ≈ n38 (shares 67% of its words)
+   ⇒ vague     Piers Thatch: "If the miller's own grain stores are running low, what would happen when winter comes and everyone needs more - the villagers will struggle with food shortages."  [not a claim: only a what-if]
+   ⇒ vague     Isolde Thatch: "Some people have been talking about the miller taking more grain than usual this year, and how his tolls are getting harder to afford - the miller is hoarding grain."  [not a claim: a general saying, not news about anyone in particular]
+
+
+════ CATALOGUE ════  holders per model: dominant+latent  (gbp / ra / mog / evidence)
+n1           [What happened to the village's well water supply?] Aldous found iron in well water
+             from: day 0 06:18, Aldous Cotter talking with Mary Cotter
+             inventor: devout, strongly loyal to those above them, distrusts outsiders, content with their lot, hard to convince
+             held: 9+0 / 6+0 / 9+0 / 7+0
+n2           [Is the village's grain supply sufficient for winter?] The miller rises before dawn
+             from: day 0 06:18, Mary Cotter talking with Aldous Cotter
+             inventor: devout, strongly resents those above them, hard to convince
+             held: 14+0 / 8+0 / 14+0 / 5+6
+n3           [What is the current situation with bandits in Aldous?] Bandits are a concern for Aldous
+             from: day 0 06:18, Aldous Cotter talking with Mary Cotter · grew from n1 · reinvented ×1
+             inventor: devout, strongly loyal to those above them, distrusts outsiders, content with their lot, hard to convince
+             held: 14+0 / 8+0 / 14+0 / 3+4
+n4           [Did the miller cheat the villagers?] Millers tolls rose, no salt arrived
+             from: day 0 06:18, Mary Cotter talking with Aldous Cotter
+             inventor: devout, strongly resents those above them, hard to convince
+             held: 14+0 / 12+0 / 14+0 / 5+5
+n5           [Did a bandit steal livestock from villagers?] Bandit didn't take livestock
+             from: day 0 06:18, Aldous Cotter talking with Mary Cotter
+             inventor: devout, strongly loyal to those above them, distrusts outsiders, content with their lot, hard to convince
+             held: 14+0 / 7+0 / 14+0 / 0+2
+n6           [What is the current situation with bandits in Aldous?] Piers makes quick conclusions
+             from: day 0 21:24, Isolde Thatch talking with Piers Thatch · grew from n3
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n7           [Are Piers' food stores sufficient for villagers?] Piers' food stores are running low
+             from: day 0 21:24, Piers Thatch talking with Isolde Thatch
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 7+0 / 3+0 / 5+0 / 2+0
+n8           [Did the miller cheat the villagers?] The blacksmith hides something about salt
+             from: day 0 21:24, Piers Thatch talking with Isolde Thatch · grew from n4
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n9           [Did the miller cheat the villagers?] Aldous Cotter owes money, salt cart failed
+             from: day 0 21:24, Piers Thatch talking with Isolde Thatch · grew from n4
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n10          [Are Piers' food stores sufficient for villagers?] Salt shortage may not be a coincidence
+             from: day 0 21:24, Isolde Thatch talking with Piers Thatch · grew from n4
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n11          [What happened to the village's recent harvest?] A poor harvest doesn't inspire trust.
+             from: day 0 22:09, Alice Marsh talking with Osric Marsh
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 10+0 / 3+0 / 10+0 / 4+0
+n12          [What is the current situation with bandits in Aldous?] Wat Hale is tight with his purse
+             from: day 0 22:09, Osric Marsh talking with Alice Marsh · grew from n3
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 5+0
+n13          [What happened to the village's recent crops?] The villagers tend to shift blame to someone else when there are problems in the village.
+             from: day 0 22:09, Alice Marsh talking with Osric Marsh
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 6+0 / 5+0 / 6+0 / 3+0
+n14          [Is the village's grain supply sufficient for winter?] The miller charges unfairly
+             from: day 0 22:09, Osric Marsh talking with Alice Marsh · grew from n2
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n15          [Did a bandit steal livestock from villagers?] Piers Thatch's sheep or Joan Hale's cow stolen
+             from: day 0 23:15, Mary Cotter talking with Aldous Cotter · grew from n5 · reinvented ×1
+             inventor: devout, strongly resents those above them, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 10+2
+n16          [What is a bandit's best target for theft?] A bandit would aim at something portable
+             from: day 0 23:15, Aldous Cotter talking with Mary Cotter · grew from n5
+             inventor: devout, strongly loyal to those above them, distrusts outsiders, content with their lot, hard to convince
+             held: 14+0 / 4+0 / 14+0 / 11+0
+n17          [What is the current situation with bandits in Aldous?] Piers Thatch hides something
+             from: day 0 23:15, Aldous Cotter talking with Mary Cotter · grew from n8
+             inventor: devout, strongly loyal to those above them, distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n18          [Has Piers Thatch been less talkative recently?] Piers Thatch has been less talkative
+             from: day 0 23:15, Aldous Cotter talking with Mary Cotter · grew from n17
+             inventor: devout, strongly loyal to those above them, distrusts outsiders, content with their lot, hard to convince
+             held: 11+0 / 4+0 / 12+0 / 2+2
+n19          [Are Wat's fields being properly maintained now?] Wat's fields are in poor state
+             from: day 0 23:15, Mary Cotter talking with Aldous Cotter · grew from n11
+             inventor: devout, strongly resents those above them, hard to convince
+             held: 8+0 / 4+0 / 9+0 / 2+4
+n20          [Did the miller cheat the villagers?] Traders took salt for themselves
+             from: day 1 06:13, Mary Cotter talking with Isolde Thatch · grew from n4
+             inventor: devout, strongly resents those above them, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n21          [Did the miller cheat the villagers?] Piers Thatch hides salt truth from Isolde
+             from: day 1 06:13, Isolde Thatch talking with Mary Cotter · grew from n17
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n22          [Is the village's grain supply sufficient for winter?] Wat Hale's crops fail; miller takes
+             from: day 1 21:49, Osric Marsh talking with Alice Marsh · grew from n2 · reinvented ×1
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n23          [Is the village's grain supply sufficient for winter?] Wat Hale's farm suffers; miller's troubles grain
+             from: day 1 21:49, Alice Marsh talking with Osric Marsh · grew from n22
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+3
+n24          [Is the village's grain supply sufficient for winter?] The miller takes more grain than usual
+             from: day 1 21:49, Osric Marsh talking with Alice Marsh · grew from n22 · reinvented ×1
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n25          [Is the village's grain supply sufficient for winter?] The miller does not have much to lose if he takes what he wants; Wat Hale is having trouble with his own crops.
+             from: day 1 21:49, Osric Marsh talking with Alice Marsh · grew from n22
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n26          [Did the miller cheat the villagers?] Talk of salt cart never arriving
+             from: day 1 21:49, Alice Marsh talking with Osric Marsh · grew from n9
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 3+2
+n27          [What happened to the village's recent harvest?] Poor harvest, winter coming, troubles small
+             from: day 1 22:39, Mary Cotter talking with Aldous Cotter · grew from n11
+             inventor: devout, strongly resents those above them, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 3+2
+n28          [Did the miller cheat the villagers?] The miller raises tolls, cart of salt fails
+             from: day 1 22:39, Aldous Cotter talking with Mary Cotter · grew from n4 · reinvented ×1
+             inventor: devout, strongly loyal to those above them, distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n29          [Did the miller cheat the villagers?] Tolls on miller's charge increased, salt not arriving
+             from: day 1 22:39, Aldous Cotter talking with Mary Cotter · grew from n4
+             inventor: devout, strongly loyal to those above them, distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 2+2
+n30          [Has Piers Thatch been less talkative recently?] Piers Thatch speaks little action
+             from: day 1 22:39, Mary Cotter talking with Aldous Cotter · grew from n17
+             inventor: devout, strongly resents those above them, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n31          [Has Piers Thatch been less talkative recently?] Piers Thatch has been quiet and evasive
+             from: day 1 22:39, Aldous Cotter talking with Mary Cotter · grew from n17
+             inventor: devout, strongly loyal to those above them, distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n32          [Did the miller cheat the villagers?] Traders took salt for themselves, leaving the village with nothing.
+             from: day 1 22:39, Mary Cotter talking with Aldous Cotter · grew from n20
+             inventor: devout, strongly resents those above them, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n33          [What is the current situation with bandits in Aldous?] Piers is troubled
+             from: day 2 06:13, Osric Marsh talking with Wat Hale · grew from n6
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n34          [Has Piers Thatch been less talkative recently?] A quiet life notices changes
+             from: day 2 06:13, Wat Hale talking with Osric Marsh · grew from n31
+             inventor: strongly devout, strongly distrusts outsiders, content with their lot, strongly believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n35          [What is the current situation with bandits in Aldous?] Wat is concerned about it
+             from: day 2 06:13, Osric Marsh talking with Wat Hale · grew from n12
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n36          [Has Piers Thatch been less talkative recently?] Piers Thatch has fallen silent
+             from: day 2 06:13, Wat Hale talking with Osric Marsh · grew from n17
+             inventor: strongly devout, strongly distrusts outsiders, content with their lot, strongly believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n37          [Has Piers Thatch been less talkative recently?] Piers Thatch stirs trouble with gossip
+             from: day 2 06:13, Wat Hale talking with Osric Marsh · grew from n17
+             inventor: strongly devout, strongly distrusts outsiders, content with their lot, strongly believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n38          [Is the village's grain supply sufficient for winter?] The miller takes advantage of villagers
+             from: day 2 07:15, Piers Thatch talking with Isolde Thatch · grew from n22 · reinvented ×1
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n39          [Are Wat's fields being properly maintained now?] Wat Hale's fields are blighted
+             from: day 2 07:15, Piers Thatch talking with Isolde Thatch · grew from n22
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n40          [Is the trader being accused of theft justified?] Trader steals, Piers thinks it unfair
+             from: day 2 09:53, Piers Thatch talking with Isolde Thatch
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 2+0 / 2+0 / 2+0 / 1+1
+n41          [Is the trader being accused of theft justified?] Trader takes advantage of others
+             from: day 2 09:53, Isolde Thatch talking with Piers Thatch · grew from n38
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n42          [Did the miller cheat the villagers?] Trader borrowed salt stores
+             from: day 2 12:07, Isolde Thatch talking with Piers Thatch · grew from n4
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n43          [Has Piers Thatch been less talkative recently?] The trader speaks with a smooth tongue
+             from: day 2 12:07, Piers Thatch talking with Isolde Thatch · grew from n30
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 4+0
+n44          [Did the miller cheat the villagers?] Miller's tolls rose, salt cart failed
+             from: day 2 12:07, Piers Thatch talking with Isolde Thatch · grew from n4 · reinvented ×1
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+3
+n45          [Did a bandit steal livestock from villagers?] The widow's cow died at Thatches
+             from: day 2 18:32, Wat Hale talking with Alice Marsh · grew from n15
+             inventor: strongly devout, strongly distrusts outsiders, content with their lot, strongly believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 3+2
+n46          [What happened to the wheat shipment from Thatch] Miller's men came with wheat from Thatch
+             from: day 2 18:32, Wat Hale talking with Alice Marsh
+             inventor: strongly devout, strongly distrusts outsiders, content with their lot, strongly believes what they hear, steady
+             held: 4+0 / 4+0 / 4+0 / 2+0
+n47          [Is the village's grain supply sufficient for winter?] The miller cheats on us
+             from: day 2 18:32, Wat Hale talking with Alice Marsh · grew from n2
+             inventor: strongly devout, strongly distrusts outsiders, content with their lot, strongly believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n48          [What is the meaning of 'thatch dies in one night'?] Thatch dies in one night
+             from: day 2 18:32, Alice Marsh talking with Wat Hale · grew from n17
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 3+0 / 0+0 / 4+0 / 1+1
+n49          [Is the village's grain supply sufficient for winter?] The miller was asking more for grain when the crops were failing.
+             from: day 2 18:32, Alice Marsh talking with Wat Hale · grew from n24
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n50          [Is the village's grain supply sufficient for winter?] Joan observes the miller's diligence
+             from: day 2 19:06, Joan Hale talking with Alice Marsh · grew from n15
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n51          [Is the village's grain supply sufficient for winter?] Alice questions miller's diligence
+             from: day 2 19:06, Alice Marsh talking with Joan Hale · grew from n50
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+2
+n52          [What happened to the village's recent crops?] Some villagers have been wanting to pin their hopes on someone else rather than taking responsibility for their own actions
+             from: day 2 19:06, Alice Marsh talking with Joan Hale · grew from n13
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n53          [Are Piers' food stores sufficient for villagers?] Salt did not arrive at Joan's store
+             from: day 2 20:40, Joan Hale talking with Alice Marsh · grew from n7
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 3+1
+n54          [Did the miller cheat the villagers?] Miller's men should help with salt
+             from: day 2 20:40, Alice Marsh talking with Joan Hale · grew from n29
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n55          [Did the miller cheat the villagers?] Millers' tolls would have been paid by now if they rose
+             from: day 2 20:40, Alice Marsh talking with Joan Hale · grew from n4
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n56          [What happened to the salt shipment at tolls?] Salt cart was delayed or lost or stolen at the miller's tolls
+             from: day 2 20:40, Alice Marsh talking with Joan Hale · grew from n44
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 4+0 / 3+0 / 4+0 / 3+0
+n57          [Are Wat's fields being properly maintained now?] Wat Hale's lands are not producing as expected this year and Aldous suspects foul play with the poor harvest at Wat Hale's lands
+             from: day 3 06:01, Aldous Cotter talking with Mary Cotter · grew from n19
+             inventor: devout, strongly loyal to those above them, distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n58          [Is Piers Thatch a fair merchant?] Piers Thatch selects his customers
+             from: day 3 06:01, Aldous Cotter talking with Mary Cotter · grew from n17
+             inventor: devout, strongly loyal to those above them, distrusts outsiders, content with their lot, hard to convince
+             held: 3+0 / 0+0 / 3+0 / 2+1
+n59          [What is the current situation with bandits in Aldous?] Piers Thatch troubled since Martinmas last
+             from: day 3 06:01, Mary Cotter talking with Aldous Cotter · grew from n17 · reinvented ×1
+             inventor: devout, strongly resents those above them, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 2+3
+n60          [What is a bandit's best target for theft?] Mary noticed Aldous avoiding bandits
+             from: day 3 06:01, Mary Cotter talking with Aldous Cotter · grew from n3
+             inventor: devout, strongly resents those above them, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n61          [What is a bandit's best target for theft?] Aldous has not been forthcoming with information about bandits
+             from: day 3 06:01, Mary Cotter talking with Aldous Cotter · grew from n3
+             inventor: devout, strongly resents those above them, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n62          [Is the village's grain supply sufficient for winter?] Isolde has seen him out there at dawn
+             from: day 3 10:10, Isolde Thatch talking with Piers Thatch · grew from n2
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n63          [Are Piers' food stores sufficient for villagers?] Salt cart, traders from east affect food storage
+             from: day 3 10:10, Piers Thatch talking with Isolde Thatch · grew from n9
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n64          [Is the village's grain supply sufficient for winter?] The miller exploits like others
+             from: day 3 10:10, Isolde Thatch talking with Piers Thatch · grew from n2
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n65          [What happened to the village's recent crops?] Some villagers might be waiting for a chance to buy the village land.
+             from: day 3 10:10, Isolde Thatch talking with Piers Thatch · grew from n13
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n66          [What happened to the salt shipment at tolls?] The miller tolls are too high
+             from: day 3 10:10, Piers Thatch talking with Isolde Thatch · grew from n28
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n67          [Does Isolde manage her household finances effectively?] Isolde doesn't understand making ends meet
+             from: day 3 11:59, Piers Thatch talking with Isolde Thatch
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 2+0 / 2+0 / 2+0 / 0+2
+n68          [Is Piers in debt to the villagers?] Piers owes 20 pence
+             from: day 3 11:59, Piers Thatch talking with Isolde Thatch · grew from n6
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n69          [Does Isolde manage her household finances effectively?] Piers' business takes priority over others
+             from: day 3 11:59, Isolde Thatch talking with Piers Thatch · grew from n41
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n70          [What is the current situation with bandits in Aldous?] Piers shouldn't complain about Aldous' prices
+             from: day 3 11:59, Isolde Thatch talking with Piers Thatch · grew from n12
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n71          [Did a bandit steal livestock from villagers?] Piers Thatch's sheep run off after equinox
+             from: day 3 12:13, Wat Hale talking with Mary Cotter · grew from n15
+             inventor: strongly devout, strongly distrusts outsiders, content with their lot, strongly believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n72          [Has Piers Thatch been less talkative recently?] Piers Thatch has a sharp tongue
+             from: day 3 12:13, Mary Cotter talking with Wat Hale · grew from n17
+             inventor: devout, strongly resents those above them, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n73          [Are Wat's fields being properly maintained now?] Wat has his own troubles with fields
+             from: day 3 12:13, Wat Hale talking with Mary Cotter · grew from n23
+             inventor: strongly devout, strongly distrusts outsiders, content with their lot, strongly believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n74          [What is the meaning of 'thatch dies in one night'?] Cow died of sickness or age
+             from: day 3 12:58, Alice Marsh talking with Isolde Thatch · grew from n45
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n75          [What happened to the village's recent crops?] The village elder focuses on wrong question
+             from: day 3 12:58, Alice Marsh talking with Isolde Thatch · grew from n13
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n76          [Did a bandit steal livestock from villagers?] The farm hands are uncertain about their livestock and other issues.
+             from: day 3 12:58, Alice Marsh talking with Isolde Thatch · grew from n15
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n77          [Is the village's grain supply sufficient for winter?] Piers' sheep, miller's toll at Martinmas
+             from: day 3 12:58, Isolde Thatch talking with Alice Marsh · grew from n2
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n78          [What is Martinmas land sale about?] Martinmas land sale
+             from: day 3 12:58, Isolde Thatch talking with Alice Marsh · grew from n59
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 5+0 / 2+0 / 5+0 / 5+0
+n79          [What is happening with Lord Garen's aid distribution?] Lord Garen won't send more aid
+             from: day 3 13:00, Aldous Cotter talking with Mary Cotter
+             inventor: devout, strongly loyal to those above them, distrusts outsiders, content with their lot, hard to convince
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n80          [Are Wat's fields being properly maintained now?] Mary's fields barely feed her
+             from: day 3 13:00, Mary Cotter talking with Aldous Cotter · grew from n19
+             inventor: devout, strongly resents those above them, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n81          [What is happening with Lord Garen's aid distribution?] Wat Hale should ask Lord Garen for charity
+             from: day 3 13:00, Aldous Cotter talking with Mary Cotter · grew from n12
+             inventor: devout, strongly loyal to those above them, distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n82          [Are Wat's fields being properly maintained now?] The fields are bleached white.
+             from: day 3 13:00, Aldous Cotter talking with Mary Cotter · grew from n19
+             inventor: devout, strongly loyal to those above them, distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n83          [What happened to the village's recent crops?] Bandits are on the road now, and Aldous Cotter's been saying they've got men watching for them; seems to me it's not just us village folk that needs worry about the state of our affairs.
+             from: day 3 13:30, Piers Thatch talking with Isolde Thatch · grew from n13
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n84          [What is a bandit's best target for theft?] Aldous' business troubles outweigh bandit fears
+             from: day 3 13:30, Isolde Thatch talking with Piers Thatch · grew from n16
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n85          [Does Isolde manage her household finances effectively?] Piers' business profits are not rolling in easily now that taxes on Martinmas have been imposed.
+             from: day 3 13:30, Isolde Thatch talking with Piers Thatch · grew from n67
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n86          [Is the village's grain supply sufficient for winter?] The miller only cares for himself
+             from: day 3 13:30, Piers Thatch talking with Isolde Thatch · grew from n2
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n87          [Did the miller cheat the villagers?] Miller, trader secretive about tolls
+             from: day 3 15:56, Piers Thatch talking with Isolde Thatch · grew from n28
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n88          [What happened to the village's recent crops?] The miller's tolls are becoming an unfair burden on the villagers.
+             from: day 3 15:56, Isolde Thatch talking with Piers Thatch · grew from n29
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n89          [Did a bandit steal livestock from villagers?] Piers' sheep are missing, Piers' farm
+             from: day 3 15:56, Piers Thatch talking with Isolde Thatch · grew from n77
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n90          [Are traders allowed in the village?] Traders have no business here
+             from: day 3 15:56, Isolde Thatch talking with Piers Thatch · grew from n20
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n91          [What is the current situation with bandits in Aldous?] Bandits are a concern for his farm as well.
+             from: day 3 15:56, Isolde Thatch talking with Piers Thatch · grew from n3
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n92          [What is happening to the village's food supply?] Isolde notices older folks talking about hardship
+             from: day 3 18:29, Isolde Thatch talking with Piers Thatch
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n93          [Are Wat's fields being properly maintained now?] Piers' fields are not as bad
+             from: day 3 18:29, Piers Thatch talking with Isolde Thatch · grew from n7
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n94          [What happened to the wheat shipment from Thatch] Piers' own wheat was as withered as his
+             from: day 3 18:29, Piers Thatch talking with Isolde Thatch · grew from n7
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n95          [Are Wat's fields being properly maintained now?] Wat Hale's fields are not the only ones that looked bad this harvest season.
+             from: day 3 18:29, Isolde Thatch talking with Piers Thatch · grew from n39
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n96          [Is the village's grain supply sufficient for winter?] The miller's tolls have made it difficult for some people to survive
+             from: day 3 18:29, Piers Thatch talking with Isolde Thatch · grew from n29
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n97          [What happened to the village's recent crops?] Traders from the east were just through the village before harvest, and Piers has heard they are only interested in making money off the villagers.
+             from: day 3 22:50, Piers Thatch talking with Isolde Thatch · grew from n13
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n98          [Is the village's grain supply sufficient for winter?] The miller's troubles are a community issue
+             from: day 3 22:50, Piers Thatch talking with Isolde Thatch · grew from n23
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n99          [What happened to the village's well water supply?] Salt cart failed, Isolde sees iron taste
+             from: day 3 22:50, Isolde Thatch talking with Piers Thatch · grew from n9
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+
+════ REJECTED ════
+Mary Cotter: "Mary warns that they should be worried about the poor harvest and winter ahead." — not a claim: about the speaker's feelings or part in the talk, not the world
+Isolde Thatch: "Isolde advises Piers to check the eastern road before dark for bandits." — not a claim: about the speaker's feelings or part in the talk, not the world
+Alice Marsh: "If the tolls were to rise, someone would notice Wat Hale's poor harvest this year." — not a claim: only a what-if
+Osric Marsh: "People around here are quick to look for an excuse to turn on each other." — not a claim: a general saying, not news about anyone in particular
+Alice Marsh: "There is a possibility that the villagers need someone or something to point the finger at." — not a claim: opens on a pronoun, so it names no one
+Aldous Cotter: "Iron in well water" — not a claim: only repeats the setting, which everyone already knows
+Mary Cotter: "Someone convenient to blame is being pointed at" — not a claim: opens on a pronoun, so it names no one
+Isolde Thatch: "Wat Hale's cow has died in the night, just like Widow Thorne's." — not a claim: only repeats the setting, which everyone already knows
+Mary Cotter: "Some folk around here are losing livestock due to theft." — not a claim: a general saying, not news about anyone in particular
+Isolde Thatch: "Wat Hale's cow died in the night, just like Widow Thorne's cow." — not a claim: only repeats the setting, which everyone already knows
+Mary Cotter: "Some folk are quick to suspect everyone else of their problems." — not a claim: a general saying, not news about anyone in particular
+Osric Marsh: "Someone should speak up about the poor harvest and its impact on those struggling in the village; the burden of the poor harvest is not being evenly distributed." — not a claim: opens on a pronoun, so it names no one
+Aldous Cotter: "Iron in well water" — not a claim: only repeats the setting, which everyone already knows
+Wat Hale: "Iron in well water" — not a claim: only repeats the setting, which everyone already knows
+Osric Marsh: "Everyone else jumps on any excuse to point fingers at someone." — not a claim: a general saying, not news about anyone in particular
+Isolde Thatch: "She mentioned Wat Hale's wife Joan and her cow dying in the night." — not a claim: opens on a pronoun, so it names no one
+Isolde Thatch: "Piers is worried about the missing salt cart" — not a claim: about the speaker's feelings or part in the talk, not the world
+Piers Thatch: "Iron in well water" — not a claim: only repeats the setting, which everyone already knows
+Piers Thatch: "It's not fair if the trader was taking advantage of them. Piers thinks paying taxes late is a more likely explanation." — not a claim: opens on a pronoun, so it names no one
+Piers Thatch: "Piers only saw the trader's wagon driving by on the eastern road. The traders' goods cost more after they arrived. People in town were talking about more expensive goods. Piers thinks it's strange that people are talking about more expensive goods." — not a claim: only says people are talking, not what is true
+Isolde Thatch: "Isolde doesn't know about the trader who passed through. Isolde asks what the trader said." — not a claim: about the speaker's feelings or part in the talk, not the world
+Isolde Thatch: "Isolde wonders why Piers thinks it's just about paying taxes late. Isolde wishes they weren't so hasty in judging." — not a claim: about the speaker's feelings or part in the talk, not the world
+Piers Thatch: "Iron in well water" — not a claim: only repeats the setting, which everyone already knows
+Isolde Thatch: "Someone must have paid for those salt stores and we don't know the first thing about trade." — not a claim: opens on a pronoun, so it names no one
+Isolde Thatch: "If there's a chance Trader is stealing from the village too..." — not a claim: only a what-if
+Alice Marsh: "The salt cart not arriving is trouble for all of us" — not a claim: only repeats the setting, which everyone already knows
+Alice Marsh: "The salt cart not arriving is trouble for all of us, and the miller's tolls rose right when we needed a lower price, doesn't that seem suspicious?" — not a claim: only a question
+Joan Hale: "His tolls rose while the salt never arrived" — not a claim: opens on a pronoun, so it names no one
+Joan Hale: "Joan expresses concern about the winter due to the poor harvest and lack of salt" — not a claim: about the speaker's feelings or part in the talk, not the world
+Joan Hale: "She has other people relying on her for their own stores." — not a claim: opens on a pronoun, so it names no one
+Joan Hale: "Everyone is in agreement about the story" — not a claim: a general saying, not news about anyone in particular
+Joan Hale: "There was a delay in the salt cart delivery" — not a claim: opens on a pronoun, so it names no one
+Mary Cotter: "She mentioned Martinmas." — not a claim: opens on a pronoun, so it names no one
+Piers Thatch: "He owes a merchant 20 pence and had to give them 21 just to keep the goods" — not a claim: opens on a pronoun, so it names no one
+Isolde Thatch: "The bandits on the eastern road are stealing from people in the village." — not a claim: only repeats the setting, which everyone already knows
+Piers Thatch: "Piers is worried about Aldous' prices affecting the village's economy." — not a claim: about the speaker's feelings or part in the talk, not the world
+Mary Cotter: "It is easier to blame the neighbors than to think Piers Thatch might be hiding something himself." — not a claim: opens on a pronoun, so it names no one
+Mary Cotter: "We can't afford to keep food in the tavern." — not a claim: opens on a pronoun, so it names no one
+Mary Cotter: "Some folks do shift blame." — not a claim: a general saying, not news about anyone in particular
+Isolde Thatch: "Some folks are struggling to keep food on their tables" — not a claim: a general saying, not news about anyone in particular
+Piers Thatch: "Piers is worried about the road situation in their village." — not a claim: about the speaker's feelings or part in the talk, not the world
+Piers Thatch: "If the miller's own grain stores are running low, what would happen when winter comes and everyone needs more - the villagers will struggle with food shortages." — not a claim: only a what-if
+Isolde Thatch: "Some people have been talking about the miller taking more grain than usual this year, and how his tolls are getting harder to afford - the miller is hoarding grain." — not a claim: a general saying, not news about anyone in particular
+→ runs/v15-few.json  (514s, 24 voiced, 99 born)

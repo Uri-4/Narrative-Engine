@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extractor Bench</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { overflow-y: auto; height: auto; }
+  #bench { max-width: 980px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
+  #bench h1 { font-size: 17px; }
+  #bench .panel { border: 1px solid var(--border); border-radius: 8px; padding: 12px; background: var(--surface); }
+  #bench .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px 12px; }
+  #bench label.f { display: grid; gap: 3px; font-size: 12px; color: var(--text-2); }
+  #bench textarea { width: 100%; min-height: 150px; font: 13px/1.45 var(--mono); color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 8px; }
+  #bench .people { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12.5px; }
+  #bench .people p { margin: 0; color: var(--text-2); }
+  #bench .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  #bench button.go { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  #status { font-size: 12.5px; color: var(--muted); }
+  .step { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+  .step h3 { font-size: 13px; margin: 0 0 4px; }
+  .step pre { white-space: pre-wrap; font: 12px/1.4 var(--mono); color: var(--text-2); margin: 4px 0; max-height: 360px; overflow: auto; background: var(--surface-2); padding: 6px; border-radius: 4px; }
+  table.claims { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.claims th, table.claims td { text-align: left; vertical-align: top; padding: 6px; border-bottom: 1px solid var(--border); }
+  table.claims th { color: var(--text-2); font-weight: 600; }
+  .muted { color: var(--muted); }
+  @media (max-width: 640px) { #bench .people { grid-template-columns: 1fr; } table.claims { font-size: 12px; } }
+</style>
+</head>
+<body>
+<div id="bench">
+  <div class="row" style="justify-content: space-between">
+    <h1>Extractor bench</h1>
+    <a href="index.html" class="muted small">← back to the lab</a>
+  </div>
+  <p class="muted small" style="margin:0">Run one conversation through the belief pipeline and see every step: what the LLM is asked, what it
+    answers, and what each check decides for each claim. Each run uses a fresh copy of the village, so nothing builds up between runs.</p>
+
+  <div class="panel">
+    <div class="grid">
+      <label class="f">World number <input id="seed" type="number" value="1" min="1"></label>
+      <label class="f">Day to start on <input id="day" type="number" value="3" min="0" max="60"></label>
+      <label class="f">Rule <select id="rule"></select></label>
+      <label class="f">Starting beliefs <select id="scen"><option value="normal">the four starting claims</option><option value="blank">none</option></select></label>
+      <label class="f">First speaker <select id="a"></select></label>
+      <label class="f">Second speaker <select id="b"></select></label>
+      <label class="f">Topic <select id="topic"></select></label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label class="check"><input id="examples" type="checkbox" checked> extractor prompt lists example kinds of claim</label>
+      <label class="check"><input id="nudge" type="checkbox"> nudge them toward thoughts of their own</label>
+      <label class="check"><input id="judge" type="checkbox"> judge: ask the LLM if each claim fits the person (off: it says yes to nearly everything)</label>
+      <label class="check">conversation written <select id="turns"><option value="turn-by-turn">turn by turn, each villager on their own</option><option value="one-shot">in one go, both sides at once</option></select></label>
+    </div>
+  </div>
+
+  <div class="panel">
+    <p class="small" style="margin-top:0"><b>The two villagers, exactly as the LLM sees them</b> <span class="muted">(at the start day, under the chosen rule)</span></p>
+    <div class="people"><p id="pa"></p><p id="pb"></p></div>
+  </div>
+
+  <div class="panel">
+    <p class="small" style="margin-top:0"><b>Conversation</b> <span class="muted">— leave it empty to have the LLM write one, or write or paste your own
+      as <code>Name: words</code> lines, using the two speakers' first names.</span></p>
+    <textarea id="dialogue" placeholder="Joan: Lord Garen's men took our seed grain.&#10;Simon: My cousin's son went missing near the road."></textarea>
+    <div class="row" style="margin-top:8px">
+      <button id="run" class="go">Run the pipeline</button>
+      <button id="preview">Show prompts</button>
+      <button id="clear">Clear the conversation</button>
+      <span id="status"></span>
+    </div>
+  </div>
+
+  <div id="result"></div>
+</div>
+<div id="boot-error" hidden></div>
+<script>
+  function bootError(msg) { const el = document.getElementById('boot-error'); el.hidden = false; el.textContent += msg + '\n'; }
+  window.addEventListener('error', e => bootError(`Error: ${e.message} (${(e.filename || '').split('/').pop()}:${e.lineno})`));
+  window.addEventListener('unhandledrejection', e => bootError(`Error: ${e.reason}`));
+</script>
+<script type="module" src="src/bench.js"></script>
+</body>
+</html>

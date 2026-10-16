@@ -1,0 +1,219 @@
+seed 5, 14 villagers, voicing 5% of adult talks, lens "evidence"
+
+── day 0 06:18 · Aldous Cotter & Mary Cotter · open · BORN
+   Aldous: I had some trouble getting the plow iron made right for Wat's fields this year, and his wife Joan is still paying me back from last Martinmas.
+   Mary: You'll find a lot of folk struggling with their debts, now that the harvest's failed.
+   Aldous: It's going to be a hard winter, and I'm worried about who'll be able to pay their debts in full.
+   Mary: You think Wat should have been more careful with his taxes.
+   Aldous: You always said that the miller's tolls were a fair price for a good year, but when it's a poor one like this...
+   Mary: You should try talking to Piers Thatch about his own debts; I heard he was bragging at the tavern last night that the miller owes him money.
+   ⇒ born      Aldous Cotter: "Wat owes Aldous money from Joan"
+   ⇒ born      Mary Cotter: "Failed harvest causes debt struggles"
+   ⇒ born      Aldous Cotter: "Some villagers will not pay debts"
+   ⇒ born      Mary Cotter: "Wat should have been more careful with his taxes"
+   ⇒ born      Aldous Cotter: "The miller's tolls are unfair"
+   ⇒ born      Mary Cotter: "Piers Thatch owes miller money"
+
+── day 0 23:15 · Mary Cotter & Aldous Cotter · t1 · BORN
+   Mary: I'm worried about the salt that never arrived from the east, and now our stores are bare.
+   Aldous: You've been complaining about that for weeks, and still no one's come through on that promise. It's a wonder we have any salt at all this time of year.
+   Mary: You know the steward from the manor is always good for a loan when he needs something - but now it seems like everyone's scrambling to borrow money.
+   Aldous: I'd rather not be scrambling to lend what I've already lent out, that's the problem.
+   Mary: You've been taking in a lot of debt lately, and it seems like some of these customers are expecting you to write off their balances too. It's not right, you should be charging interest, not just letting them pay whenever they can manage.
+   Aldous: You've been quiet about the debt from Wat and Joan for weeks now, what do you think about that?
+   ⇒ born      Mary Cotter: "Salt stores are bare"
+   ⇒ born      Aldous Cotter: "Steward fails salt promise"
+   ⇒ born      Mary Cotter: "The steward is lending money"
+   ⇒ born      Mary Cotter: "Wat and Joan owe debts"
+   ⇒ restated  Aldous Cotter: "Aldous owes too much money"  ≈ n1 (shares 60% of its words)
+   ⇒ restated  Aldous Cotter: "Wat and Joan owe Aldous"  ≈ n1 (shares 75% of its words)
+
+── day 1 21:49 · Osric Marsh & Alice Marsh · open · BORN
+   Osric: What's this I hear about Piers Thatch owing miller money? He's always quick to point fingers at others.
+   Alice: He's quick to talk, but can't pay his own debts; that's what troubles me more.
+   Osric: But someone must be held accountable for the increased tolls and the salt shortage. It's a wonder Wat didn't have enough money left over after paying that last autumn's tax, considering his fields were blighted all year.
+   Alice: That's what makes it hard to point fingers, when we've all had our share of bad luck with the harvest and the tolls keep going up.
+   Osric: Maybe the blame is misplaced, though; someone's gotta take a hit.
+   Alice: But I do worry that if we're spreading the blame too far, we'll not be focusing on those who might need it most - like Wat Hale and his family. They seem to be struggling more than anyone else.
+   ⇒ born      Alice Marsh: "Harvest and tolls bring bad luck"
+   ⇒ born      Alice Marsh: "Wat Hale's family struggles more than anyone else"
+   ⇒ born      Alice Marsh: "Piers Thatch can't pay his own debts"
+   ⇒ duplicate Osric Marsh: "Piers Thatch owes miller money"  ≈ n6 (shares 100% of its words)
+   ⇒ vague     Osric Marsh: "Wat's fields were blighted all year"  [not a claim: only repeats the setting, which everyone already knows]
+   ⇒ vague     Osric Marsh: "Someone needs to take a hit"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 06:13 · Wat Hale & Osric Marsh · t1 · BORN
+   Wat: I don't know where this talk of Aldous owing Joan money came from, but I think Piers Thatch might be stirring up trouble again.
+   Osric: You'd best ask Piers about that himself. What's the real reason behind all these claims?
+   Wat: I don't know much about Piers' dealings, but I do recall seeing him talking to Aldous after he got his new tools - it was expensive business, that one.
+   Osric: You've seen that yourself, and so has most of the village. But did you notice Piers asking for more tools than usual from Aldous before buying them? There's something not adding up there.
+   Wat: You'd be wasting your time talking to Piers again - he's always been quick with a word and quicker to shift the blame. I've heard he's not as flush with coin as he claims, maybe his troubles started when Aldous couldn't give him what he wanted last Martinmas.
+   Osric: You seem to know Piers' ways all right, but do you know where that leaves us? We're supposed to be worried about Aldous owing money to Joan now? If we start believing everything that gets said about our neighbours without questioning it, then what's the point of living in a community at all?
+   ⇒ born      Osric Marsh: "Believing everything that gets said about their neighbours without questioning it would lead to a pointless community"
+   ⇒ born      Osric Marsh: "Piers asked for more tools from Aldous"
+   ⇒ born      Wat Hale: "Piers has no coin"
+   ⇒ born      Wat Hale: "Piers Thatch stirs trouble again"
+   ⇒ duplicate Wat Hale: "Piers talks tools with Aldous"  ≈ n15 (shares 75% of its words)
+   ⇒ vague     Osric Marsh: "There is a real reason behind all these claims about Piers owing Joan money"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 18:32 · Alice Marsh & Wat Hale · t1 · BORN
+   Alice: Aldous Cotter's good for nothing, that's what I've heard some folks say; can't even pay his own debts, and now he's raising the toll at the mill, it seems like no one has enough silver left over.
+   Wat: What's this business Aldous owes Joan, anyway? A woman who's always looking after her family's needs, I'd think she'd be more concerned with helping him than asking for payment.
+   Alice: Some folks say Piers Thatch could have been more careful about lending Aldous money in the first place, now that everyone's talking about it.
+   Wat: Some folks are quick to take a swing at someone when their own fields aren't doing well. What with Piers Thatch and his farm not bringing in much this year, I wonder if he's got any silver to lend around these days.
+   Alice: But it seems like more than just a matter of not having enough silver, doesn't it? This talk about Aldous owing Joan is starting to make me think that maybe there was something to what they say: he can't pay his own debts.
+   Wat: Folks are quick to worry about someone else's troubles, but when it comes down to it, it's easy enough to make excuses for ourselves. I've seen Piers Thatch strolling into the tavern with a fat pouch of coins from his own farm work; if he can do that, why shouldn't Aldous be able to pay his debts?
+   ⇒ born      Wat Hale: "Joan should help Aldous, no payment"
+   ⇒ born      Alice Marsh: "Piers Thatch could have been more careful about lending money to Aldous."
+   ⇒ restated  Alice Marsh: "Aldous Cotter can't pay his debts"  ≈ n13 (shares 60% of its words)
+   ⇒ vague     Wat Hale: "It's easy for people to make excuses for themselves when their own fields aren't doing well."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Wat Hale: "Wat wonders if Piers Thatch has any silver to lend around these days."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Alice Marsh: "There's something to the rumors that Aldous can't pay his own debts."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 19:07 · Mary Cotter & Aldous Cotter · t2 · BORN
+   Mary: I've had some folks say the steward's been letting Piers Thatch have a free hand when it comes to his taxes.
+   Aldous: That's all talk, if you ask me. Piers is a hard worker and he's paid every bit of his due; I'm the one who's been doing work for him on credit, not the steward.
+   Mary: You're more concerned with your own business than with what's going on in the village, that's all I see.
+   Aldous: You think so too, don't you? Always looking for someone to blame instead of taking a hard look at our own household. We've got debts of our own, remember, and we're not immune from the struggles of this harvest season.
+   Mary: You'd better be paying your own debts, you haven't had to raise your tolls on everyone else just yet, have you?
+   Aldous: You think the steward's hands are clean, but I know what it's like to rely on credit from one person and another, and now everyone's talking about how hard it is to make ends meet.
+   ⇒ born      Aldous Cotter: "Mary blames others"
+   ⇒ born      Mary Cotter: "Aldous increases tolls"
+   ⇒ born      Aldous Cotter: "Steward's hands are not clean"
+   ⇒ born      Mary Cotter: "Aldous prioritizes his own business"
+   ⇒ duplicate Aldous Cotter: "Piers Thatch owes taxes"  ≈ n6 (shares 75% of its words)
+   ⇒ restated  Mary Cotter: "Piers Thatch owes more taxes"  ≈ n6 (shares 60% of its words)
+
+── day 3 06:01 · Alice Marsh & Osric Marsh · t1 · BORN
+   Alice: I've heard the miller say that Piers owes him a small sum of money, but I don't know if it's true or not.
+   Osric: I've seen Piers talking about getting more tools from Aldous than we actually had. Doesn't seem like much for the miller to get upset about, though - and if he is owed money, it's probably just a matter of paying up soon.
+   Alice: You're right that Piers was always eager for tools from Aldous, but still, the miller seems a bit too quick to lend an ear to this tale...
+   Osric: I've been meaning to ask you, have we noticed anything else strange lately? The old well by the chapel tastes of iron now...
+   Alice: You're right, it is a bit curious that he's making such an issue out of this when there are more pressing concerns about the harvest and our stores. I've been meaning to speak with him myself, but haven't had the chance yet...
+   Osric: It seems like there's always someone in need, doesn't it? People are more likely to lend an ear to a tale about Piers owing money than they'd be willing to help us with our own troubles.
+   ⇒ born      Alice Marsh: "The miller lends an ear"
+   ⇒ born      Alice Marsh: "Curious Piers makes issue over harvest stores"
+   ⇒ born      Osric Marsh: "Osric has seen Piers talking about getting more tools from Aldous than they actually had."
+   ⇒ duplicate Alice Marsh: "Alice knows Piers owes money"  ≈ n6 (shares 60% of its words)
+   ⇒ vague     Osric Marsh: "The old well by the chapel tastes of iron now"  [not a claim: only repeats the setting, which everyone already knows]
+   ⇒ vague     Osric Marsh: "Osric has noticed that the old well by the chapel tastes of iron now."  [not a claim: only repeats the setting, which everyone already knows]
+   ⇒ vague     Osric Marsh: "People are more likely to lend an ear to a tale about Piers owing money than they'd be willing to help them with their own troubles."  [not a claim: a general saying, not news about anyone in particular]
+
+
+════ CATALOGUE ════  holders per model: dominant+latent  (gbp / ra / mog / evidence)
+n1           [Does Aldous owe money to Joan?] Wat owes Aldous money from Joan
+             from: day 0 06:18, Aldous Cotter talking with Mary Cotter
+             inventor: devout, strongly loyal to those above them, distrusts outsiders, content with their lot, hard to convince
+             held: 14+0 / 8+0 / 14+0 / 2+6
+n2           [What is causing the debt struggles among villagers?] Failed harvest causes debt struggles
+             from: day 0 06:18, Mary Cotter talking with Aldous Cotter
+             inventor: devout, strongly resents those above them, hard to convince
+             held: 11+0 / 5+0 / 11+0 / 9+1
+n3           [What is causing the debt struggles among villagers?] Some villagers will not pay debts
+             from: day 0 06:18, Aldous Cotter talking with Mary Cotter
+             inventor: devout, strongly loyal to those above them, distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n4           [Did Giles mismanage his taxes unfairly?] Wat should have been more careful with his taxes
+             from: day 0 06:18, Mary Cotter talking with Aldous Cotter · grew from n1
+             inventor: devout, strongly resents those above them, hard to convince
+             held: 13+0 / 2+0 / 13+0 / 7+4
+n5           [Are the miller's tolls fair and reasonable?] The miller's tolls are unfair
+             from: day 0 06:18, Aldous Cotter talking with Mary Cotter
+             inventor: devout, strongly loyal to those above them, distrusts outsiders, content with their lot, hard to convince
+             held: 10+0 / 4+0 / 10+0 / 2+2
+n6           [Does Aldous owe money to Joan?] Piers Thatch owes miller money
+             from: day 0 06:18, Mary Cotter talking with Aldous Cotter · grew from n1 · reinvented ×3
+             inventor: devout, strongly resents those above them, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 3+6
+n7           [Are salt stores sufficient for the season?] Salt stores are bare
+             from: day 0 23:15, Mary Cotter talking with Aldous Cotter
+             inventor: devout, strongly resents those above them, hard to convince
+             held: 10+0 / 0+0 / 10+0 / 3+4
+n8           [Did Steward break promise to villagers?] Steward fails salt promise
+             from: day 0 23:15, Aldous Cotter talking with Mary Cotter · grew from n7
+             inventor: devout, strongly loyal to those above them, distrusts outsiders, content with their lot, hard to convince
+             held: 1+0 / 1+0 / 1+0 / 1+0
+n9           [Does Aldous owe money to Joan?] The steward is lending money
+             from: day 0 23:15, Mary Cotter talking with Aldous Cotter · grew from n1
+             inventor: devout, strongly resents those above them, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n10          [Does Aldous owe money to Joan?] Wat and Joan owe debts
+             from: day 0 23:15, Mary Cotter talking with Aldous Cotter · grew from n1
+             inventor: devout, strongly resents those above them, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n11          [Are the miller's tolls fair and reasonable?] Harvest and tolls bring bad luck
+             from: day 1 21:49, Alice Marsh talking with Osric Marsh · grew from n5
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n12          [What is causing Hale's family to struggle?] Wat Hale's family struggles more than anyone else
+             from: day 1 21:49, Alice Marsh talking with Osric Marsh · grew from n4
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 1+0 / 0+0 / 1+0 / 1+0
+n13          [Does Aldous owe money to Joan?] Piers Thatch can't pay his own debts
+             from: day 1 21:49, Alice Marsh talking with Osric Marsh · grew from n3
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n14          [What is the nature of gossip in the village?] Believing everything that gets said about their neighbours without questioning it would lead to a pointless community
+             from: day 2 06:13, Osric Marsh talking with Wat Hale
+             inventor: strongly doubts the Church
+             held: 1+0 / 0+0 / 2+0 / 1+1
+n15          [What happened to Piers' tools at Aldous?] Piers asked for more tools from Aldous
+             from: day 2 06:13, Osric Marsh talking with Wat Hale · reinvented ×1
+             inventor: strongly doubts the Church
+             held: 4+0 / 2+0 / 5+0 / 4+1
+n16          [Does Piers have enough coin to pay taxes?] Piers has no coin
+             from: day 2 06:13, Wat Hale talking with Osric Marsh · grew from n6
+             inventor: strongly devout, strongly distrusts outsiders, content with their lot, strongly believes what they hear, steady
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n17          [What happened to Piers' tools at Aldous?] Piers Thatch stirs trouble again
+             from: day 2 06:13, Wat Hale talking with Osric Marsh · grew from n6
+             inventor: strongly devout, strongly distrusts outsiders, content with their lot, strongly believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n18          [Does Aldous owe money to Joan?] Joan should help Aldous, no payment
+             from: day 2 18:32, Wat Hale talking with Alice Marsh · grew from n1
+             inventor: strongly devout, strongly distrusts outsiders, content with their lot, strongly believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n19          [Does Aldous owe money to Joan?] Piers Thatch could have been more careful about lending money to Aldous.
+             from: day 2 18:32, Alice Marsh talking with Wat Hale · grew from n6
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n20          [Did Mary cause the recent accident?] Mary blames others
+             from: day 2 19:07, Aldous Cotter talking with Mary Cotter
+             inventor: devout, strongly loyal to those above them, distrusts outsiders, content with their lot, hard to convince
+             held: 3+0 / 1+0 / 3+0 / 2+0
+n21          [Are the miller's tolls fair and reasonable?] Aldous increases tolls
+             from: day 2 19:07, Mary Cotter talking with Aldous Cotter · grew from n1
+             inventor: devout, strongly resents those above them, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n22          [Is Steward's stewardship fair and honest?] Steward's hands are not clean
+             from: day 2 19:07, Aldous Cotter talking with Mary Cotter
+             inventor: devout, strongly loyal to those above them, distrusts outsiders, content with their lot, hard to convince
+             held: 1+0 / 1+0 / 1+0 / 1+0
+n23          [Is Aldous's business fair to his neighbors?] Aldous prioritizes his own business
+             from: day 2 19:07, Mary Cotter talking with Aldous Cotter · grew from n1
+             inventor: devout, strongly resents those above them, hard to convince
+             held: 2+0 / 0+0 / 2+0 / 2+0
+n24          [Are the miller's tolls fair and reasonable?] The miller lends an ear
+             from: day 3 06:01, Alice Marsh talking with Osric Marsh · grew from n6
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n25          [What is causing the debt struggles among villagers?] Curious Piers makes issue over harvest stores
+             from: day 3 06:01, Alice Marsh talking with Osric Marsh · grew from n2
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+4
+n26          [What happened to Piers' tools at Aldous?] Osric has seen Piers talking about getting more tools from Aldous than they actually had.
+             from: day 3 06:01, Osric Marsh talking with Alice Marsh · grew from n15
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 1+0
+
+════ REJECTED ════
+Osric Marsh: "Wat's fields were blighted all year" — not a claim: only repeats the setting, which everyone already knows
+Osric Marsh: "Someone needs to take a hit" — not a claim: opens on a pronoun, so it names no one
+Osric Marsh: "There is a real reason behind all these claims about Piers owing Joan money" — not a claim: opens on a pronoun, so it names no one
+Wat Hale: "It's easy for people to make excuses for themselves when their own fields aren't doing well." — not a claim: opens on a pronoun, so it names no one
+Wat Hale: "Wat wonders if Piers Thatch has any silver to lend around these days." — not a claim: about the speaker's feelings or part in the talk, not the world
+Alice Marsh: "There's something to the rumors that Aldous can't pay his own debts." — not a claim: opens on a pronoun, so it names no one
+Osric Marsh: "The old well by the chapel tastes of iron now" — not a claim: only repeats the setting, which everyone already knows
+Osric Marsh: "Osric has noticed that the old well by the chapel tastes of iron now." — not a claim: only repeats the setting, which everyone already knows
+Osric Marsh: "People are more likely to lend an ear to a tale about Piers owing money than they'd be willing to help them with their own troubles." — not a claim: a general saying, not news about anyone in particular
+→ runs/v14-few.json  (140s, 7 voiced, 26 born)

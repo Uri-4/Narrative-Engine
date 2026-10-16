@@ -1,0 +1,738 @@
+seed 5, 28 villagers, voicing 1.7000000000000002% of adult talks, lens "evidence"
+
+── day 0 02:21 · Osric Marsh & Alice Marsh · open · BORN
+   Osric: I don't see how the chapel's troubles can be connected to our harvest failing so badly this year.
+   Alice: I do hope it's not some sign of trouble for us, too - a bad harvest is bad enough without worrying about what might come after.
+   Osric: It feels strange when the world starts to go wrong and you can't quite find the source.
+   Alice: It does seem like we're looking for answers in the wrong places. I've been thinking about how Wat's fields were hit hardest by the blight - perhaps there's something he should be looking at himself?
+   Osric: You say he's always been one to take things on credit from Aldous Cotter, maybe that's come back to haunt him.
+   Alice: You must hope that's not true, and that Wat is being fair with himself - a man like you, who works hard every day, doesn't deserve to be penalized by something he can control.
+   ⇒ born      Osric Marsh: "Osric knows chapel troubles are not harvest"
+   ⇒ born      Alice Marsh: "A bad harvest is a sign of trouble for them too."
+   ⇒ born      Alice Marsh: "Wat's fields were hit hardest by the blight, so there might be something he should look at himself."
+   ⇒ born      Osric Marsh: "Aldous Cotter penalizes with credit taking"
+   ⇒ vague     Osric Marsh: "Osric feels strange when the world starts to go wrong and he can't find the source."  [not a claim: a wish or feeling, not a claim about the world]
+   ⇒ vague     Alice Marsh: "Alice hopes Wat is being fair with himself and doesn't deserve to be penalized"  [not a claim: a wish or feeling, not a claim about the world]
+
+── day 0 14:40 · Beatrix Fenn & Giles Ashby · open · BORN
+   Beatrix: I saw the salt cart was supposed to arrive last week, and now it's two weeks late for Martinmas...
+   Giles: That's a worry, especially with winter coming in. It's not just the blight, is it?
+   Beatrix: You should be careful what you say about Wat's fields being hit hardest by the blight...
+   Giles: I think someone should take a closer look at Wat's land, rather than just saying he must have done something wrong. I've seen him working hard in those low fields for years.
+   Beatrix: You've been out there yourself, what do you know of the soil and the rain that was supposed to come?
+   Giles: I think it's not just about the soil or the rain, but who's doing their fair share to help. Some folks might be expecting an easy time this year, thinking it'll all balance out.
+   ⇒ born      Beatrix Fenn: "Beatrix knows salt cart was late"
+   ⇒ born      Giles Ashby: "Some villagers might be expecting an easy time this year because they think it will all balance out for them in Giles' acquaintance Giles' opinion"
+   ⇒ born      Giles Ashby: "Martinmas brings famine"
+   ⇒ born      Beatrix Fenn: "Soil and rain conditions at Wat's land"
+   ⇒ duplicate Beatrix Fenn: "Wat's fields were hit hardest"  ≈ n3 (shares 100% of its words)
+   ⇒ vague     Giles Ashby: "Someone should take a closer look at Wat's land to see if it was fair for Wat to be hit harder than others at Wat's land in Giles' acquaintance Giles' opinion"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 15:47 · Isolde Thatch & Beatrix Fenn · t2 · BORN
+   Isolde: You seem pretty sure that the salt cart didn't come on time, but what if it was just a matter of bad luck or something?
+   Beatrix: That's possible, I suppose. But I did see Aldous Cotter working late into the evening, his anvil still warm when he went out to bed.
+   Isolde: Bad luck doesn't affect the salt shipment, it's more likely that someone took what was owed.
+   Beatrix: That's not fair on Aldous, he has a good business and I don't think he'd take credit for something that's just bad luck.
+   Isolde: If it weren't for the salt cart, perhaps our stores would be full now.
+   Beatrix: It's easy enough to say that, but you can't know what's really going on in this village, I've seen folk making excuses when they don't want to look at their own mistakes.
+   ⇒ born      Beatrix Fenn: "Aldous Cotter works late with anvil"
+   ⇒ born      Isolde Thatch: "Salt cart failed, bad luck"
+   ⇒ born      Beatrix Fenn: "Aldous Cotter wouldn't take credit for bad luck"
+   ⇒ born      Isolde Thatch: "Isolde's stores would be full now if it weren't for the salt cart"
+   ⇒ restated  Beatrix Fenn: "Aldous Cotter penalizes with credit taking."  ≈ n4 (shares 100% of its words)
+   ⇒ vague     Beatrix Fenn: "Folk making excuses when they don't want to look at their own mistakes"  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Isolde Thatch: "Someone took what was owed from the salt shipment"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 17:59 · Beatrix Fenn & Giles Ashby · t6 · BORN
+   Beatrix: I don't rightly know much about Martinmas, but I think the villagers have been talking about it a lot more than usual this year, and it seems to me that some folk are getting rather... anxious.
+   Giles: I've seen Aldous Cotter's face turn pale every time someone mentions it. He says the tax is fair, but I'm not so sure when people can be afraid of something so soon after the harvest.
+   Beatrix: You're right that Aldous seems nervous about the whole thing, but I think he's just trying to keep his business afloat. Maybe we should look into what's behind all this anxiety?
+   Giles: I've been watching Wat Hale's fields, they're still half-bled from the blight, and with the winter coming in, I fear some folk will be struggling hard. It might not have anything to do with Martinmas, but we should keep an eye on things nonetheless.
+   Beatrix: I've been keeping a close eye on Wat's land since the blight hit his fields so badly, and I think it's worth checking if his situation might be... influencing him more than we know.
+   Giles: I suspect that Beatrix knows something about the late salt cart.
+   ⇒ born      Beatrix Fenn: "Wat Hale's land fails"
+   ⇒ born      Beatrix Fenn: "Aldous Cotter struggles with Martinmas"
+   ⇒ born      Giles Ashby: "Wat Hale's fields are still half-bled from the blight before winter in the medieval village of Giles' observation on an unspecified date and occasion."
+   ⇒ restated  Giles Ashby: "Aldous Cotter fears Martinmas tax"  ≈ n14 (shares 60% of its words)
+   ⇒ restated  Giles Ashby: "Late salt cart collapses"  ≈ n5 (shares 75% of its words)
+   ⇒ vague     Beatrix Fenn: "Some folk are getting rather... anxious about Martinmas in the medieval village of Beatrix's conversation with Giles on an unspecified date and occasion."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 1 20:03 · Piers Thatch & Isolde Thatch · t4 · BORN
+   Piers: It's not like traders just drop by uninvited and leave their goods behind, is it?
+   Isolde: What if they did happen to miss a delivery or two? You're always so quick to think the worst of strangers.
+   Piers: Strangers who show up at market with what's supposed to be delivered in time for Martinmas shouldn't surprise me more than I already do.
+   Isolde: The traders from the east had a good reason to miss that delivery - they've been warning us about bandits on the eastern road.
+   Piers: If they were so warned, then why didn't anyone go out and stop them, or at least slow them down long enough for the salt to arrive?
+   Isolde: Maybe if we'd focused on keeping our own affairs in order instead of spreading worry about bandits all over again, we might have had that salt delivered by now.
+   ⇒ born      Isolde Thatch: "Strangers are not always malicious or careless"
+   ⇒ born      Isolde Thatch: "The traders from the east were warned about bandits on the eastern road"
+   ⇒ born      Piers Thatch: "Traders drop goods at Martinmas"
+   ⇒ born      Piers Thatch: "Traders from the east did not take precautions"
+   ⇒ born      Piers Thatch: "Traders from the east often show up late with unscheduled deliveries"
+   ⇒ born      Isolde Thatch: "The salt was received"
+
+── day 1 21:01 · Alice Marsh & Giles Ashby · t2 · BORN
+   Alice: I've noticed Wat's fields were hit hardest by the blight, and I'm not sure what it is, but sometimes bad luck follows a failure of that sort.
+   Giles: I've heard some say it's just bad weather, but I think there might be more to it, especially since Wat Hale's fields have been struggling for years.
+   Alice: You seem inclined to look beyond the obvious cause of bad weather, and that's fair enough - sometimes there's something more at play in these things.
+   Giles: I've known Piers Thatch to blame the land itself for his misfortunes, but I'm not sure even he would think it's cursed if we were talking about Wat's fields.
+   Alice: You're probably right that some folks might shy away from saying anything out of the ordinary, especially when there's bad luck at stake. I've heard Isolde Thatch say she's been having trouble with her weaving lately, and wondered if it was just a coincidence or if something more had changed in the village since the harvest failed.
+   Giles: I think I'd rather hear what you've heard about Isolde Thatch's troubles. You're a good listener, and sometimes you can get things out of people that they don't even know themselves.
+   ⇒ born      Giles Ashby: "Piers Thatch thinks Wat's fields are cursed"
+   ⇒ born      Giles Ashby: "Wat's fields blight, Giles suspects more"
+   ⇒ restated  Alice Marsh: "Wat's fields were hit hardest, Alice says"  ≈ n3 (shares 67% of its words)
+   ⇒ vague     Alice Marsh: "Alice agrees that sometimes there's something more at play in these things and acknowledges this fact about Alice's perspective."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Giles Ashby: "Giles wants to hear more about Isolde Thatch's troubles with her weaving, which Alice has heard about."  [not a claim: a wish or feeling, not a claim about the world]
+   ⇒ vague     Alice Marsh: "Some people might shy away from saying anything out of the ordinary when there's bad luck at stake, and Giles makes this observation about the villagers' behavior."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 2 05:33 · Osric Marsh & Alice Marsh · t3 · BORN
+   Osric: I've seen people struggling to pay their debts before the winter sets in, and I wonder if Aldous's system is just pushing them further into debt before they can even get a chance at the next harvest.
+   Alice: You're right that some of our folk have trouble making ends meet already, but I've also heard it said that Aldous Cotter's prices are just as steep as his interest rates, and that he's not afraid to call in his debts on the day of Martinmas.
+   Osric: I don't know what you think of Aldous himself, but if people are saying his prices are just as steep as his interest rates... maybe it's not so much the system, is it? Maybe it's just someone who knows how to make a profit.
+   Alice: You seem to be making excuses for Aldous Cotter without seeing the suffering of our villagers.
+   Osric: You're right, I do need to see more than just profits and interest rates. What if Wat Hale's fields were hit harder by that blight than we all thought? Maybe Aldous is just making sure his own family can eat through the winter too.
+   Alice: You're starting to consider the worst-case scenario for everyone, including your own family.
+   ⇒ born      Alice Marsh: "Osric considers worst-case scenario for Alice"
+   ⇒ born      Alice Marsh: "Aldous Cotter suffers, Osric excuses"
+   ⇒ born      Alice Marsh: "Aldous Cotter's prices and interest rates are steep"
+   ⇒ born      Osric Marsh: "Aldous Cotter makes a profit"
+   ⇒ born      Osric Marsh: "Wat Hale's fields may have been hit harder by a blight than previously thought, which could be why Aldous is taking measures to ensure his family can eat through the winter."
+   ⇒ vague     Osric Marsh: "Some people are struggling to pay their debts before the winter sets in in medieval village Osric's community."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 2 05:52 · Giles Ashby & Lettice Ashby · t6 · BORN
+   Giles: I've heard some folks saying Martinmas brings famine, but I think they just want an excuse for a poor harvest - who's behind all the whispers about it?
+   Lettice: I don't know what's spreading those rumors, but if there's any truth to 'em, we should be asking why that is, not making excuses.
+   Giles: I've seen Piers Thatch talking loudly about it at the tavern, and I'm thinking he might be looking for a reason to raise his prices, not because of any actual hardship.
+   Lettice: It's easy enough for someone like him to talk up trouble when there's nothing much coming in from his own farm.
+   Giles: You're right, it doesn't take a clever mind to stir up fear and excuses. I've also seen you, of all people, discussing the topic with Beatrix Fenn, and while her warnings are no doubt sincere, I wonder if she's just trying to justify a reason for your own struggles on Wat Hale's land.
+   Lettice: You think I'm just looking for an excuse, do you? But what if the warning is true, and our crops have been damaged so badly that there's nothing left to harvest? Wouldn't it be better to face the truth than to blame others or try to hide from it?
+   ⇒ born      Giles Ashby: "Martinmas is poor harvests, gossiping villagers"
+   ⇒ born      Giles Ashby: "Lettice, Wat Hale"
+   ⇒ born      Lettice Ashby: "Bad harvest truth is better than blame"
+   ⇒ born      Giles Ashby: "Piers Thatch raises prices"
+   ⇒ born      Lettice Ashby: "Piers Thatch stirs fear and excuses"
+   ⇒ vague     Lettice Ashby: "There might be truth to the rumors about Martinmas bringing famine and wants to investigate."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 08:10 · Osric Marsh & Simon Fenn · t3 · BORN
+   Osric: I've seen Aldous give credit to Piers Thatch for his mill repairs a month late without a single complaint from the reeve or Lord Garen's steward.
+   Simon: That does sound fair enough, but what about Wat Hale's failed crops in the low fields? It's like he owes more than anyone else.
+   Osric: Wat's troubles look like a setup for someone to say Cotter's being unfair. Hasn't been that many failed crops around here in years...
+   Simon: You think the failed crops were just bad luck, but I've heard some folk saying it's no coincidence Wat's troubles came after the traders passed through with their... unusual goods.
+   Osric: I've been noticing how quickly people are willing to blame Cotter when it suits them, but that doesn't mean there's anything to it. You're right, though - Wat's troubles do look suspiciously convenient.
+   Simon: You seem like someone who believes what you hear, and if a lot of people are saying one thing, I've got to wonder if there might be some truth to it.
+   ⇒ born      Osric Marsh: "Aldous gave credit to Piers Thatch"
+   ⇒ born      Osric Marsh: "Cotter's unfairness is setup for failed crops"
+   ⇒ born      Simon Fenn: "Wat Hale owes more than anyone else due to his failed crops in the low fields."
+   ⇒ vague     Simon Fenn: "A lot of people are saying one thing, suggesting there might be some truth to it."  [not a claim: only says people are talking, not what is true]
+   ⇒ vague     Osric Marsh: "People are willing to blame Cotter when it suits them."  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Simon Fenn: "Some folk are saying that Wat's troubles came after traders passed through with unusual goods."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 2 09:46 · Osric Marsh & Simon Fenn · t3 · BORN
+   Osric: I've seen folks struggling to pay off their debts for years and now Aldous is giving people even less leeway?
+   Simon: You're right that some have struggled long enough, but isn't it a fact that half our food's coming in on credit anyway?
+   Osric: That's true for the miller and others who buy supplies from you, but I've wondered if Aldous only helps those who already have something to lend.
+   Simon: You seem to be saying that Aldous might not be just punishing people who can't pay, but actually picking on those with the least. That's a notion that doesn't sit right with me.
+   Osric: You'd think there's some reason behind it, like he knows more about how village economies work than everyone else does, or maybe he's just getting his pound of flesh from people who can't pay back the miller anyway.
+   Simon: I'd rather think there's some connection between Wat's poor harvest and Aldous taking more from us, doesn't that seem worth looking into?
+   ⇒ born      Osric Marsh: "Aldous lends only to those who lend"
+   ⇒ born      Simon Fenn: "Aldous punishes those with least wealth"
+   ⇒ born      Osric Marsh: "The miller takes from those unable to pay"
+   ⇒ born      Simon Fenn: "Food on credit"
+   ⇒ vague     Osric Marsh: "Some people are struggling to pay off their debts for years and now Aldous is giving people even less leeway."  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Simon Fenn: "There's a connection between Wat's poor harvest and Aldous taking more from us"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 16:26 · Osric Marsh & Simon Fenn · t2 · BORN
+   Osric: I don't know what's going on in village A, but Wat's fields looked like they took the brunt of that blight this year; has he got some sort of insurance or something?
+   Simon: I saw Wat's land was hit hard too, but it looks like others were affected. The east road traders were saying their own fields were damaged by the blight that came in this year.
+   Osric: You must have talked to those traders, they'd know a lot more than we do about what happened, wouldn't they?
+   Simon: I only spoke with one of them, and he seemed evasive. Said his own fields were hit, but didn't say anything more than that.
+   Osric: That trader's story doesn't add up - if their fields were truly damaged by the blight like Wat's, wouldn't they at least know for sure?
+   Simon: You've got a point there, it does sound suspicious that those traders would only admit to being affected once we've already found out our own fields were damaged too.
+   ⇒ born      Simon Fenn: "Osric and Simon found blight damage"
+   ⇒ born      Simon Fenn: "East road trader evades field damage"
+   ⇒ born      Osric Marsh: "Wat's story about his fields being damaged by the blight doesn't add up and it seems suspicious that he would only admit to being affected once others found out their own fields were also damaged."
+   ⇒ born      Simon Fenn: "The east road traders' fields were also damaged by the blight that came in this year."
+   ⇒ born      Osric Marsh: "Osric knows nothing about blight"
+   ⇒ duplicate Osric Marsh: "Blight protection for Wat's fields"  ≈ n3 (shares 75% of its words)
+
+── day 2 16:47 · Joan Hale & Tom Brook · t6 · BORN
+   Joan: I don't know much about Martinmas myself, but some folks say it's when the tax is due and if you can't pay it by then, there's hard times ahead.
+   Tom: It seems like that's just a myth, doesn't it? A way for people to shift blame onto someone else for their own struggles. I've been wondering if it's just an excuse for the lord to collect more taxes than usual.
+   Joan: You'd be surprised what folks are willing to believe when there's food on the table and the fire is burning, but not so much when it comes to facing hard truths.
+   Tom: You don't sound like you've given up hope of it being true. I mean, we do see the effects of lack of salt already, with our crops and livestock struggling...
+   Joan: ...but some folks are just looking for an easy way out, blame the harvest or the lord or whatever's convenient. It's hard to know what's real when everyone's got a story to tell.
+   Tom: It's a shame really, that sometimes the truth gets lost in all the hearsay and speculation. I've heard some folks say Aldous Cotter's credit system is just a way for him to make more money off us, but what if it's actually helping people get back on their feet?
+   ⇒ born      Joan Hale: "Martinmas taxes will bring hardship"
+   ⇒ born      Tom Brook: "The tax collector steals more taxes"
+   ⇒ born      Tom Brook: "Aldous Cotter's credit system fails"
+   ⇒ vague     Joan Hale: "People believe myths when they're comfortable but not when it comes to facing hard truths."  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Tom Brook: "There are effects of lack of salt on crops and livestock already."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Joan Hale: "Some folks look for an easy way out by blaming the harvest or the lord."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 2 18:39 · Joan Hale & Tom Brook · t6 · BORN
+   Joan: Hasn't the harvest been poor this year? I worry what Martinmas taxes will bring.
+   Tom: Poor harvests always seem to come at times when we need it least.
+   Joan: Doesn't that sound like a pattern to me? Always just after the blight and the failure of the crops. I worry about Wat's land too, did you see his fields yesterday? They looked particularly bare.
+   Tom: That does look bad for Wat's land, doesn't it? And we all know how much that means, especially with Giles looking like he'll be able to bring in some decent crops this year. I've seen Piers Thatch going on about how everyone owes Aldous Cotter money, and I'm not sure I believe him entirely...
+   Joan: But I do know that if Giles is doing well, it's unlikely to balance out for all of us - especially considering the salt cart never arrived.
+   Tom: Doesn't Piers Thatch talk too much about what everyone owes, and how bad things are going to be if we can't pay up?
+   ⇒ born      Tom Brook: "Piers Thatch talks too much about what everyone owes and how bad things are going to be if they can't pay up"
+   ⇒ born      Tom Brook: "Poor harvests always come at times when the villagers need it least"
+   ⇒ duplicate Joan Hale: "Wat's land will fail"  ≈ n8 (shares 67% of its words)
+   ⇒ restated  Tom Brook: "Wat's fields are bare"  ≈ n3 (shares 67% of its words)
+   ⇒ restated  Joan Hale: "Giles' crops won't balance out"  ≈ n6 (shares 60% of its words)
+   ⇒ vague     Joan Hale: "Harvest has been poor this year"  [not a claim: only repeats the setting, which everyone already knows]
+
+── day 2 19:37 · Mary Cotter & Joan Hale · t7 · BORN
+   Mary: Doesn't everyone's land suffer from the rains this year?
+   Joan: That's true, we've had poor harvests in the past too, and the soil was just fine after that.
+   Mary: The rain can be hard on the crops, but I remember Wat saying he wasn't happy about his fields being used again this year; it's a shame the soil's supposed to have been improved already.
+   Joan: It's possible someone had other plans for that land and didn't want to spend the money to make good on those promises.
+   Mary: The village is already speaking about what it wants. I think Wat just wants some peace and quiet after all his troubles with...
+   Joan: It sounds like there's a lot going on that has nothing to do with the land itself.
+   ⇒ born      Mary Cotter: "The village elder will be crowned"
+   ⇒ vague     Mary Cotter: "Everyone's land suffers from the rains this year"  [not a claim: a general saying, not news about anyone in particular]
+
+── day 2 20:37 · Tom Brook & Geoffrey Reeve · t5 · BORN
+   Tom: I've heard some folks say Giles is supposed to help those who owe less in taxes this year, but I'm not sure that's true, you never hear him making any promises.
+   Geoffrey: I don't know what the village elder has promised anyone, but if he doesn't keep his word, it won't be the first time someone's made a promise they couldn't keep.
+   Tom: You seem like one who'd want a lot of promises kept, and I wonder what you think would happen if Giles didn't live up to his end of the bargain.
+   Geoffrey: It's not about Giles keeping promises, it's about him making empty ones in the first place. What's the point of helping those who owe less if he can just make a half-truth and collect more taxes anyway?
+   Tom: You're one to talk, with all your extra land and favorable windfalls. Do you really think Giles owes it to anyone?
+   Geoffrey: You'd be surprised what luck can bring someone in this village, but I'm not sure that's the point - the point is whether he's got a system to help those who need it most, or just makes grand promises to keep himself popular.
+   ⇒ born      Tom Brook: "Giles owes more taxes"
+   ⇒ born      Tom Brook: "Owes less tax"
+   ⇒ born      Geoffrey Reeve: "Makes empty promises"
+   ⇒ born      Geoffrey Reeve: "Giles makes grand promises"
+   ⇒ born      Tom Brook: "Owes it to no one"
+   ⇒ born      Geoffrey Reeve: "The elder promises cannot be kept"
+
+── day 2 21:40 · Simon Fenn & Beatrix Fenn · t3 · BORN
+   Simon: I think Wat's land was hit harder than anyone else by the blight, and that's why he owes more in taxes this year.
+   Beatrix: I saw wat hale's fields were among those worst affected, but i wonder if it's not just because they're lower down the hill, making them more prone to the rain.
+   Simon: I'm thinking of Wat's land being at a disadvantage anyway, with the low fields and all.
+   Beatrix: You know the village midwife has been saying it's not just the land that's affected, but the soil itself seems to be failing. I've noticed Isolde Thatch is buying more salt than usual...
+   Simon: I find that easier to swallow when someone like Piers Thatch says it's all Aldous Cotter's fault for taking credit from the village.
+   Beatrix: I'm not so sure about Piers' blame. He was one of the first ones talking about how bad the harvest is, and I've seen him eyeing Wat Hale's land all the time...
+   ⇒ born      Beatrix Fenn: "The soil itself seems to be failing in the village."
+   ⇒ born      Simon Fenn: "Wat's land is at a disadvantage due to its low elevation and location on the hill."
+   ⇒ born      Beatrix Fenn: "Wat Hale's fields were among those worst affected by the rain."
+   ⇒ born      Beatrix Fenn: "Piers Thatch wants Wat Hale's land"
+   ⇒ duplicate Simon Fenn: "Piers Thatch blames Aldous Cotter"  ≈ n34 (shares 60% of its words)
+   ⇒ restated  Simon Fenn: "Wat owes more taxes"  ≈ n36 (shares 75% of its words)
+   ⇒ vague     Beatrix Fenn: "She has been saying"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 00:59 · Joan Hale & Wat Hale · t5 · BORN
+   Joan: I've been seeing Lettice Ashby around the old well lately and I'm not sure what she's doing there so early in the morning, it seems out of character for her.
+   Wat: I saw her herself talking to Alice Marsh by the well the other day, seemed like they were having a quiet chat.
+   Joan: You don't usually think of Lettice Ashby as the sort who'd be involved in mysterious conversations at dawn.
+   Wat: You seem troubled, what's on your mind? Is this about Giles' acquaintance situation or something else entirely?
+   Joan: I'm just not sure I trust her too much since she was out there pouring something in the old well. I've heard some strange things said about that water being used for...other purposes.
+   Wat: I don't know what's going on with Giles and Lettice, but I do know we can't afford to be thinking about ourselves too much right now. There's more pressing concerns like making sure our families eat this winter.
+   ⇒ born      Joan Hale: "Lettice Ashby was pouring something in the old well and has heard strange things said about that water being used for other purposes."
+   ⇒ born      Joan Hale: "Lettice Ashby talks at dawn"
+   ⇒ born      Wat Hale: "Acquaintance situation"
+   ⇒ born      Wat Hale: "Lettice Ashby talked to Alice Marsh"
+   ⇒ restated  Joan Hale: "Lettice Ashby at old well early morning"  ≈ n62 (shares 67% of its words)
+   ⇒ vague     Wat Hale: "There's more pressing concerns like making sure our families eat this winter."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Wat Hale: "They can't afford to focus on their own personal concerns right now because of pressing winter needs."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 07:41 · Beatrix Fenn & Tom Brook · t6 · BORN
+   Beatrix: I've heard some folks say Martinmas is a time for good luck, but I've seen the state of our crops and it's not looking very lucky at all this year.
+   Tom: You're one of those who thinks it won't be a disaster, aren't you?
+   Beatrix: I don't think anyone expects a disaster, no, I just think we should be prepared.
+   Tom: I've seen Wat's fields were hit hard by the blight, and if that's the case, then what was supposed to happen at Martinmas could be exactly what everyone needs.
+   Beatrix: I'm more worried about what happens when we run out of food, not just because of Wat's blighted fields, but because some folks might think the harvest's already good if it hasn't got worse yet.
+   Tom: I've seen Piers Thatch talking about how someone must have done something wrong for the crops to fail so badly. It seems like he'll be blaming one person rather than taking responsibility on his own land.
+   ⇒ born      Beatrix Fenn: "Martinmas crops are failing"
+   ⇒ born      Beatrix Fenn: "Beatrix thinks disaster comes"
+   ⇒ restated  Tom Brook: "Wat's fields were hit hard by blight"  ≈ n3 (shares 80% of its words)
+   ⇒ vague     Tom Brook: "It won't be a disaster this year."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Beatrix Fenn: "Beatrix is worried about running out of food in the village."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Tom Brook: "Someone must have done something wrong for the crops to fail so badly."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 11:22 · Joan Hale & Emma Reeve · t6 · BORN
+   Joan: It seems to me like we've heard that phrase a lot lately, Martinmas bringing famine - but what's the truth to it, really?
+   Emma: You never were one for idle talk, I thought you'd have some notion of how it affects us, especially when they say it's just two weeks away.
+   Joan: Wealthy merchants come from the east every year before harvest and still manage a decent store, but for those of us living on the land, I don't see how our crops can make up for lost time.
+   Emma: If there's any truth to this Martinmas business, we're the ones who'll be paying for it, with a tax that seems unfair considering the poor harvest.
+   Joan: We'd rather know if anyone is behind all this trouble on the road and taking our salt shipments than worry about a Martinmas tax that's just another burden on top of everything else.
+   Emma: Maybe there is more to the story than what's being said in the tavern, you're not one for talking to strangers either, but someone must know if Aldous Cotter's prices are keeping up with the cost of salt.
+   ⇒ born      Joan Hale: "Merchants from the east store food"
+   ⇒ born      Emma Reeve: "Crops cannot make up for lost time due to the poor harvest"
+   ⇒ born      Emma Reeve: "Aldous Cotter's prices are not keeping up with the cost of salt"
+   ⇒ restated  Joan Hale: "Martinmas brings famine"  ≈ n7 (shares 100% of its words)
+   ⇒ vague     Emma Reeve: "Joan should know how the Martinmas tax affects her and others like her"  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Joan Hale: "There is trouble on the road and someone is taking salt shipments"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 11:49 · Piers Thatch & Tom Brook · t3 · BORN
+   Piers: What's the sense in blaming Aldous for being fair, when half the village can't even manage their own credit?
+   Tom: I think it's easier on people like Wat and Joan Hale, who have had that kind of trouble before.
+   Piers: It seems to me if Wat and Joan Hale are being given a free pass, just because they're struggling, then the rest of us don't get a fair chance either.
+   Tom: It sounds like you're saying that Wat and Joan have been through hard times before, but what if it's not their fault? What if someone's made them owe more than they can pay back?
+   Piers: What are you talking about, then - that we should just assume the worst of these people and penalize them even further with harder credit terms?
+   Tom: I think it's always easy to point fingers when things don't go our way, but if someone's found a system that works for them, should we be looking to tear it down or try to understand how it helps?
+   ⇒ born      Piers Thatch: "The rest of the villagers do not receive fair credit terms compared to Wat and Joan Hale."
+   ⇒ born      Piers Thatch: "Aldous gets credit on easy terms"
+   ⇒ born      Tom Brook: "Wat and Joan Hale may have been unfairly burdened with debt that is not their fault."
+   ⇒ born      Tom Brook: "Wat and Joan Hale are being given a more lenient treatment due to their past struggles with debt."
+   ⇒ restated  Piers Thatch: "Wat and Joan Hale are penalized"  ≈ n71 (shares 75% of its words)
+   ⇒ vague     Tom Brook: "It is easier to tear down someone's system than try to understand its benefits."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 14:32 · Tom Brook & Giles Ashby · t3 · BORN
+   Tom: I don't know what the folk are saying about Aldous's credit system, but I've heard he's been doing it that way for nigh on five years now.
+   Giles: Five years? That seems like a lot of time to me. What makes you think anyone would even notice if he'd started being unfair?
+   Tom: I've seen how villagers can struggle to pay back what they owe, especially after a poor harvest like this year's, and I wonder if there's always been a fine line between paying a fair price for goods or services and being taken advantage of on credit.
+   Giles: It's hard to trust someone who's making all the villagers owe him money, especially when they can't afford it.
+   Tom: I think it's because there are some folks who might be struggling a bit more than others, and if you're always taking credit from them while the others are paying up on time...
+   Giles: ...it doesn't seem very fair to me. You've got people like yourself, who work hard every day, struggling just to make ends meet, and then Aldous comes along and makes sure everyone else is paying him money, no matter what. That's not a system, that's just plain exploitation.
+   ⇒ born      Giles Ashby: "Aldous's system exploits the poor"
+   ⇒ born      Giles Ashby: "Owes money to all"
+   ⇒ duplicate Tom Brook: "Poor harvest"  ≈ n69 (shares 100% of its words)
+   ⇒ restated  Giles Ashby: "Aldous cheats with his credit system"  ≈ n48 (shares 75% of its words)
+   ⇒ restated  Tom Brook: "Aldous uses credit system"  ≈ n48 (shares 75% of its words)
+   ⇒ vague     Tom Brook: "Some people might be struggling more than others and are being taken advantage of on credit."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 3 18:07 · Piers Thatch & Isolde Thatch · t7 · BORN
+   Piers: It's all about Wat's land, isn't it? Everyone's saying soil and rain conditions at fault, but I saw the blight spreading fast in his fields this year, I was at Giles' farm when we were discussing the taxes.
+   Isolde: But what about Wat's land last year? It wasn't blighted back then. Do you think that was just a fluke?
+   Piers: Maybe it had something to do with Giles' farm being better maintained than ours? I heard he has more men working for him this year, while we're lucky if our own hands can keep up.
+   Isolde: I've been thinking about that too, you seem to have a different view of things than most people. But what if it's not just the state of their land, but... something else entirely?
+   Piers: Maybe we should be looking at who's getting away with an easy ride this year. I've been hearing some whispers about Aldous Cotter getting work done for half the price he'd charge anyone else...
+   Isolde: I don't think we should be pointing fingers at others just yet... the salt cart is still empty, and I've been having a hard time getting my hands on anything decent myself.
+   ⇒ born      Piers Thatch: "Blight afflicts Piers' farm"
+   ⇒ born      Isolde Thatch: "Wat's land was not blighted last year."
+   ⇒ born      Isolde Thatch: "Salt cart remains empty"
+   ⇒ duplicate Piers Thatch: "Aldous Cotter works cheaply"  ≈ n9 (shares 75% of its words)
+   ⇒ restated  Piers Thatch: "Wat's land is blighted"  ≈ n78 (shares 100% of its words)
+   ⇒ vague     Isolde Thatch: "She mentioned she's been having a hard time getting her hands on anything decent herself."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Isolde Thatch: "There might be something else entirely causing the blight."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 18:45 · Osric Marsh & Alice Marsh · t2 · BORN
+   Osric: I've been hearing some of the villagers say that Wat's fields were hit harder by the blight than ours here in Ashwick, and I'm starting to think maybe they have a point - his land did look pretty barren when I passed by yesterday.
+   Alice: You seem troubled about it, is that what's been on your mind?
+   Osric: I've just not had any luck with my own fields this year either, and now the grain I sold in secret... well, let's just say it wasn't the wisest decision.
+   Alice: You seem to be getting anxious about your losses, but perhaps you should also think about Wat's plight - his fields are still half-bled from last year, what if this year brings no better luck?
+   Osric: You're right that we shouldn't put all the blame on one person, but I do think there's something strange going on with Wat's land - how hard is it for him to get another crop in when our own struggles are more recent?
+   Alice: You're not saying that's entirely fair, are you? That someone who was unlucky last year should have the same chance at success this year as us who only faced a poor harvest? It seems like a lot of luck is involved here.
+   ⇒ born      Alice Marsh: "Luck plays a significant role in the success of crops."
+   ⇒ born      Osric Marsh: "Osric's fields failed, grain sold secretly"
+   ⇒ born      Alice Marsh: "Osric sold bad grain"
+   ⇒ born      Alice Marsh: "Osric troubles Alice about his wife"
+   ⇒ born      Osric Marsh: "Wat's land is still half-bled from last year's blight."
+   ⇒ born      Osric Marsh: "Wat's fields were hit harder by the blight than Osric's in Ashwick."
+
+── day 3 20:53 · Geoffrey Reeve & Alice Marsh · t3 · BORN
+   Geoffrey: I've seen some folks struggling to pay back Aldous for work done, and it seems like it's always the village that has to cover the costs.
+   Alice: You think it might be because of the way the smith handles the debtors? I've heard him say he won't take a payment until someone else owes less.
+   Geoffrey: I'm not sure if that's fair, though - most folks don't have a choice but to work for Aldous because there aren't enough jobs around.
+   Alice: It sounds like the village is caught in a cycle where you're all tied to working for Aldous because of his job opportunities, and then he's got this tight grip on who can pay back what.
+   Geoffrey: I've seen Piers Thatch say that Aldous takes advantage of us by charging more than we can afford, but if we don't have his work, the miller raises his toll even higher.
+   Alice: I think it's a bit like the miller's situation, though - just because he charges more doesn't mean it's right. We shouldn't be so quick to blame Aldous for trying to make a living, but maybe we should look closer at how his prices compare to the rest of the market.
+   ⇒ born      Alice Marsh: "Millers charge too much"
+   ⇒ born      Geoffrey Reeve: "Aldous takes advantage, miller raises tolls"
+   ⇒ born      Alice Marsh: "The village is caught in a cycle where you're all tied to working for Aldous and he has a tight grip on who can pay back what."
+   ⇒ born      Alice Marsh: "Smith handles debtors unfairly"
+   ⇒ born      Geoffrey Reeve: "Aldous has all the jobs"
+   ⇒ restated  Geoffrey Reeve: "Aldous takes from villagers"  ≈ n87 (shares 67% of its words)
+   ⇒ vague     Geoffrey Reeve: "She mentioned that Aldous gave credit to Piers Thatch."  [not a claim: opens on a pronoun, so it names no one]
+
+
+════ CATALOGUE ════  holders per model: dominant+latent  (gbp / ra / mog / evidence)
+n1           [What is happening with the chapel's harvest?] Osric knows chapel troubles are not harvest
+             from: day 0 02:21, Osric Marsh talking with Alice Marsh
+             inventor: strongly doubts the Church
+             held: 10+0 / 8+0 / 10+0 / 1+2
+n2           [What is happening with the chapel's harvest?] A bad harvest is a sign of trouble for them too.
+             from: day 0 02:21, Alice Marsh talking with Osric Marsh
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n3           [What happened to the failed crops in village A.] Wat's fields were hit hardest by the blight, so there might be something he should look at himself.
+             from: day 0 02:21, Alice Marsh talking with Osric Marsh · reinvented ×2
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 27+0 / 8+0 / 27+0 / 15+9
+n4           [Is Aldous Cotter's credit system fair to villagers?] Aldous Cotter penalizes with credit taking
+             from: day 0 02:21, Osric Marsh talking with Alice Marsh
+             inventor: strongly doubts the Church
+             held: 28+0 / 9+0 / 28+0 / 21+6
+n5           [Was the salt shipment delayed or on time?] Beatrix knows salt cart was late
+             from: day 0 14:40, Beatrix Fenn talking with Giles Ashby
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 25+0 / 5+0 / 25+0 / 3+11
+n6           [What is happening with Giles' acquaintance situation?] Some villagers might be expecting an easy time this year because they think it will all balance out for them in Giles' acquaintance Giles' opinion
+             from: day 0 14:40, Giles Ashby talking with Beatrix Fenn
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 27+0 / 8+0 / 27+0 / 8+13
+n7           [What is Martinmas and its significance?] Martinmas brings famine
+             from: day 0 14:40, Giles Ashby talking with Beatrix Fenn
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 27+0 / 3+0 / 27+0 / 15+11
+n8           [What happened to Wat's land crops recently?] Soil and rain conditions at Wat's land
+             from: day 0 14:40, Beatrix Fenn talking with Giles Ashby · reinvented ×1
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 26+0 / 6+0 / 26+0 / 7+14
+n9           [Was the salt shipment delayed or on time?] Aldous Cotter works late with anvil
+             from: day 1 15:47, Beatrix Fenn talking with Isolde Thatch · grew from n4 · reinvented ×1
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n10          [Was the salt shipment delayed or on time?] Salt cart failed, bad luck
+             from: day 1 15:47, Isolde Thatch talking with Beatrix Fenn · grew from n5
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n11          [Is Aldous Cotter's credit system fair to villagers?] Aldous Cotter wouldn't take credit for bad luck
+             from: day 1 15:47, Beatrix Fenn talking with Isolde Thatch · grew from n4
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n12          [Was the salt shipment delayed or on time?] Isolde's stores would be full now if it weren't for the salt cart
+             from: day 1 15:47, Isolde Thatch talking with Beatrix Fenn · grew from n5
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 4+7
+n13          [What happened to Wat's land crops recently?] Wat Hale's land fails
+             from: day 1 17:59, Beatrix Fenn talking with Giles Ashby · grew from n8
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 4+6
+n14          [What is Martinmas and its significance?] Aldous Cotter struggles with Martinmas
+             from: day 1 17:59, Beatrix Fenn talking with Giles Ashby · grew from n4
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 26+0 / 9+0 / 26+0 / 0+4
+n15          [What happened to the failed crops in village A.] Wat Hale's fields are still half-bled from the blight before winter in the medieval village of Giles' observation on an unspecified date and occasion.
+             from: day 1 17:59, Giles Ashby talking with Beatrix Fenn · grew from n3
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 3+4
+n16          [Is Aldous Cotter's credit system fair to villagers?] Strangers are not always malicious or careless
+             from: day 1 20:03, Isolde Thatch talking with Piers Thatch · grew from n4
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n17          [Are traders from the east being unfairly targeted?] The traders from the east were warned about bandits on the eastern road
+             from: day 1 20:03, Isolde Thatch talking with Piers Thatch
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 7+0 / 4+0 / 7+0 / 1+1
+n18          [What is Martinmas and its significance?] Traders drop goods at Martinmas
+             from: day 1 20:03, Piers Thatch talking with Isolde Thatch · grew from n7
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+3
+n19          [Are traders from the east being unfairly targeted?] Traders from the east did not take precautions
+             from: day 1 20:03, Piers Thatch talking with Isolde Thatch · grew from n17
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n20          [Are traders from the east reliable?] Traders from the east often show up late with unscheduled deliveries
+             from: day 1 20:03, Piers Thatch talking with Isolde Thatch · grew from n17
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 5+0 / 4+0 / 5+0 / 3+0
+n21          [Was the salt shipment delayed or on time?] The salt was received
+             from: day 1 20:03, Isolde Thatch talking with Piers Thatch · grew from n5
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n22          [What happened to the failed crops in village A.] Piers Thatch thinks Wat's fields are cursed
+             from: day 1 21:01, Giles Ashby talking with Alice Marsh · grew from n3
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n23          [What happened to the failed crops in village A.] Wat's fields blight, Giles suspects more
+             from: day 1 21:01, Giles Ashby talking with Alice Marsh · grew from n3
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n24          [What is Martinmas and its significance?] Osric considers worst-case scenario for Alice
+             from: day 2 05:33, Alice Marsh talking with Osric Marsh · grew from n14
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+3
+n25          [What is Martinmas and its significance?] Aldous Cotter suffers, Osric excuses
+             from: day 2 05:33, Alice Marsh talking with Osric Marsh · grew from n4
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 10+6
+n26          [Is Aldous Cotter's credit system fair to villagers?] Aldous Cotter's prices and interest rates are steep
+             from: day 2 05:33, Alice Marsh talking with Osric Marsh · grew from n4
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n27          [What is Martinmas and its significance?] Aldous Cotter makes a profit
+             from: day 2 05:33, Osric Marsh talking with Alice Marsh · grew from n4
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n28          [What happened to the failed crops in village A.] Wat Hale's fields may have been hit harder by a blight than previously thought, which could be why Aldous is taking measures to ensure his family can eat through the winter.
+             from: day 2 05:33, Osric Marsh talking with Alice Marsh · grew from n15
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n29          [What is happening with the chapel's harvest?] Martinmas is poor harvests, gossiping villagers
+             from: day 2 05:52, Giles Ashby talking with Lettice Ashby · grew from n2
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n30          [What is Martinmas and its significance?] Lettice, Wat Hale
+             from: day 2 05:52, Giles Ashby talking with Lettice Ashby · grew from n13
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n31          [What is happening with the chapel's harvest?] Bad harvest truth is better than blame
+             from: day 2 05:52, Lettice Ashby talking with Giles Ashby · grew from n2
+             inventor: loyal to those above them, strongly content with their lot, strongly hard to convince
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n32          [Are prices at Piers Thatch fair and reasonable?] Piers Thatch raises prices
+             from: day 2 05:52, Giles Ashby talking with Lettice Ashby · grew from n22
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 7+0 / 3+0 / 7+0 / 1+2
+n33          [What is Martinmas and its significance?] Piers Thatch stirs fear and excuses
+             from: day 2 05:52, Lettice Ashby talking with Giles Ashby · grew from n22
+             inventor: loyal to those above them, strongly content with their lot, strongly hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+3
+n34          [Is Aldous Cotter's credit system fair to villagers?] Aldous gave credit to Piers Thatch
+             from: day 2 08:10, Osric Marsh talking with Simon Fenn · grew from n4 · reinvented ×1
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n35          [What is happening with Cotter's unfairness setup?] Cotter's unfairness is setup for failed crops
+             from: day 2 08:10, Osric Marsh talking with Simon Fenn
+             inventor: strongly doubts the Church
+             held: 8+0 / 4+0 / 8+0 / 0+2
+n36          [What is happening with Cotter's unfairness setup?] Wat Hale owes more than anyone else due to his failed crops in the low fields.
+             from: day 2 08:10, Simon Fenn talking with Osric Marsh
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 5+0
+n37          [Is Aldous Cotter's credit system fair to villagers?] Aldous lends only to those who lend
+             from: day 2 09:46, Osric Marsh talking with Simon Fenn · grew from n4
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n38          [Is Aldous Cotter's credit system fair to villagers?] Aldous punishes those with least wealth
+             from: day 2 09:46, Simon Fenn talking with Osric Marsh · grew from n37
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n39          [Is the miller's practice fair to villagers?] The miller takes from those unable to pay
+             from: day 2 09:46, Osric Marsh talking with Simon Fenn
+             inventor: strongly doubts the Church
+             held: 12+0 / 6+0 / 12+0 / 3+2
+n40          [Is Aldous Cotter's credit system fair to villagers?] Food on credit
+             from: day 2 09:46, Simon Fenn talking with Osric Marsh · grew from n4
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+4
+n41          [What happened to the failed crops in village A.] Osric and Simon found blight damage
+             from: day 2 16:26, Simon Fenn talking with Osric Marsh · grew from n3
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n42          [Are traders from the east being unfairly targeted?] East road trader evades field damage
+             from: day 2 16:26, Simon Fenn talking with Osric Marsh · grew from n17
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n43          [What happened to the failed crops in village A.] Wat's story about his fields being damaged by the blight doesn't add up and it seems suspicious that he would only admit to being affected once others found out their own fields were also damaged.
+             from: day 2 16:26, Osric Marsh talking with Simon Fenn · grew from n3
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n44          [What happened to the failed crops in village A.] The east road traders' fields were also damaged by the blight that came in this year.
+             from: day 2 16:26, Simon Fenn talking with Osric Marsh · grew from n43
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n45          [What happened to the failed crops in village A.] Osric knows nothing about blight
+             from: day 2 16:26, Osric Marsh talking with Simon Fenn · grew from n1
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n46          [What is Martinmas tax, and why imposed?] Martinmas taxes will bring hardship
+             from: day 2 16:47, Joan Hale talking with Tom Brook · grew from n7
+             inventor: welcomes strangers, content with their lot, steady
+             held: 10+0 / 3+0 / 10+0 / 1+1
+n47          [What is Martinmas tax, and why imposed?] The tax collector steals more taxes
+             from: day 2 16:47, Tom Brook talking with Joan Hale
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 7+2
+n48          [Is Aldous Cotter's credit system fair to villagers?] Aldous Cotter's credit system fails
+             from: day 2 16:47, Tom Brook talking with Joan Hale · grew from n4
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+4
+n49          [Is the miller's practice fair to villagers?] Piers Thatch talks too much about what everyone owes and how bad things are going to be if they can't pay up
+             from: day 2 18:39, Tom Brook talking with Joan Hale · grew from n39
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 3+1
+n50          [What is happening with the chapel's harvest?] Poor harvests always come at times when the villagers need it least
+             from: day 2 18:39, Tom Brook talking with Joan Hale · grew from n29
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n51          [What is happening with Giles' acquaintance situation?] The village elder will be crowned
+             from: day 2 19:37, Mary Cotter talking with Joan Hale · grew from n15
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 5+8
+n52          [What is Martinmas tax, and why imposed?] Giles owes more taxes
+             from: day 2 20:37, Tom Brook talking with Geoffrey Reeve · grew from n23
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n53          [What is Martinmas tax, and why imposed?] Owes less tax
+             from: day 2 20:37, Tom Brook talking with Geoffrey Reeve · grew from n36
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n54          [Is the village's new irrigation system working?] Makes empty promises
+             from: day 2 20:37, Geoffrey Reeve talking with Tom Brook · grew from n27
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n55          [Is the village's new irrigation system working?] Giles makes grand promises
+             from: day 2 20:37, Geoffrey Reeve talking with Tom Brook · grew from n54
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n56          [Is Lord Garen's rule fair to villagers?] Owes it to no one
+             from: day 2 20:37, Tom Brook talking with Geoffrey Reeve · grew from n36
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 3+0 / 3+0 / 3+0 / 2+0
+n57          [Is the village's new irrigation system working?] The elder promises cannot be kept
+             from: day 2 20:37, Geoffrey Reeve talking with Tom Brook · grew from n51
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n58          [What is happening to the village's soil quality?] The soil itself seems to be failing in the village.
+             from: day 2 21:40, Beatrix Fenn talking with Simon Fenn
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 2+0 / 0+0 / 2+0 / 2+0
+n59          [What happened to Wat's land crops recently?] Wat's land is at a disadvantage due to its low elevation and location on the hill.
+             from: day 2 21:40, Simon Fenn talking with Beatrix Fenn · grew from n8
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n60          [What happened to Wat's land crops recently?] Wat Hale's fields were among those worst affected by the rain.
+             from: day 2 21:40, Beatrix Fenn talking with Simon Fenn · grew from n15
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n61          [What happened to Wat's land crops recently?] Piers Thatch wants Wat Hale's land
+             from: day 2 21:40, Beatrix Fenn talking with Simon Fenn · grew from n13
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n62          [What is happening with the old well water?] Lettice Ashby was pouring something in the old well and has heard strange things said about that water being used for other purposes.
+             from: day 3 00:59, Joan Hale talking with Wat Hale
+             inventor: welcomes strangers, content with their lot, steady
+             held: 4+0 / 2+0 / 4+0 / 4+0
+n63          [What is happening to Lettice Ashby's health?] Lettice Ashby talks at dawn
+             from: day 3 00:59, Joan Hale talking with Wat Hale · grew from n62
+             inventor: welcomes strangers, content with their lot, steady
+             held: 4+0 / 0+0 / 4+0 / 4+0
+n64          [What is Martinmas and its significance?] Acquaintance situation
+             from: day 3 00:59, Wat Hale talking with Joan Hale · grew from n6
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n65          [What is Martinmas and its significance?] Lettice Ashby talked to Alice Marsh
+             from: day 3 00:59, Wat Hale talking with Joan Hale · grew from n62
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n66          [What is happening with Cotter's unfairness setup?] Martinmas crops are failing
+             from: day 3 07:41, Beatrix Fenn talking with Tom Brook · grew from n7
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 3+1
+n67          [What is Martinmas and its significance?] Beatrix thinks disaster comes
+             from: day 3 07:41, Beatrix Fenn talking with Tom Brook · grew from n5
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n68          [Are traders from the east reliable?] Merchants from the east store food
+             from: day 3 11:22, Joan Hale talking with Emma Reeve · grew from n17
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n69          [What is happening with the chapel's harvest?] Crops cannot make up for lost time due to the poor harvest
+             from: day 3 11:22, Emma Reeve talking with Joan Hale · grew from n36 · reinvented ×1
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 4+1
+n70          [Are prices at Piers Thatch fair and reasonable?] Aldous Cotter's prices are not keeping up with the cost of salt
+             from: day 3 11:22, Emma Reeve talking with Joan Hale · grew from n26
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 4+0
+n71          [Is Aldous Cotter's credit system fair to villagers?] The rest of the villagers do not receive fair credit terms compared to Wat and Joan Hale.
+             from: day 3 11:49, Piers Thatch talking with Tom Brook · grew from n4
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n72          [Is Aldous Cotter's credit system fair to villagers?] Aldous gets credit on easy terms
+             from: day 3 11:49, Piers Thatch talking with Tom Brook · grew from n4
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n73          [Is Aldous Cotter's credit system fair to villagers?] Wat and Joan Hale may have been unfairly burdened with debt that is not their fault.
+             from: day 3 11:49, Tom Brook talking with Piers Thatch · grew from n71
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n74          [Is Aldous Cotter's credit system fair to villagers?] Wat and Joan Hale are being given a more lenient treatment due to their past struggles with debt.
+             from: day 3 11:49, Tom Brook talking with Piers Thatch · grew from n36
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n75          [What is Aldous's system designed to achieve?] Aldous's system exploits the poor
+             from: day 3 14:32, Giles Ashby talking with Tom Brook · grew from n29
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 2+0 / 0+0 / 4+0 / 4+0
+n76          [Is Lord Garen's rule fair to villagers?] Owes money to all
+             from: day 3 14:32, Giles Ashby talking with Tom Brook · grew from n36
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n77          [What is happening to Piers' farm now?] Blight afflicts Piers' farm
+             from: day 3 18:07, Piers Thatch talking with Isolde Thatch · grew from n3
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n78          [What happened to the failed crops in village A.] Wat's land was not blighted last year.
+             from: day 3 18:07, Isolde Thatch talking with Piers Thatch · grew from n8
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n79          [Was the salt shipment delayed or on time?] Salt cart remains empty
+             from: day 3 18:07, Isolde Thatch talking with Piers Thatch · grew from n5
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n80          [What is happening with Cotter's unfairness setup?] Luck plays a significant role in the success of crops.
+             from: day 3 18:45, Alice Marsh talking with Osric Marsh · grew from n36
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n81          [What happened to Osric's grain crop recently?] Osric's fields failed, grain sold secretly
+             from: day 3 18:45, Osric Marsh talking with Alice Marsh · grew from n36
+             inventor: strongly doubts the Church
+             held: 3+0 / 2+0 / 3+0 / 1+1
+n82          [What happened to Osric's grain crop recently?] Osric sold bad grain
+             from: day 3 18:45, Alice Marsh talking with Osric Marsh · grew from n81
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n83          [What is Martinmas and its significance?] Osric troubles Alice about his wife
+             from: day 3 18:45, Alice Marsh talking with Osric Marsh · grew from n1
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n84          [What happened to the failed crops in village A.] Wat's land is still half-bled from last year's blight.
+             from: day 3 18:45, Osric Marsh talking with Alice Marsh · grew from n15
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n85          [What happened to the failed crops in village A.] Wat's fields were hit harder by the blight than Osric's in Ashwick.
+             from: day 3 18:45, Osric Marsh talking with Alice Marsh · grew from n3
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n86          [Are prices at Piers Thatch fair and reasonable?] Millers charge too much
+             from: day 3 20:53, Alice Marsh talking with Geoffrey Reeve · grew from n49
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n87          [Is the miller's practice fair to villagers?] Aldous takes advantage, miller raises tolls
+             from: day 3 20:53, Geoffrey Reeve talking with Alice Marsh · grew from n39
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n88          [What is happening with Giles' acquaintance situation?] The village is caught in a cycle where you're all tied to working for Aldous and he has a tight grip on who can pay back what.
+             from: day 3 20:53, Alice Marsh talking with Geoffrey Reeve · grew from n6
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n89          [Is Aldous Cotter's credit system fair to villagers?] Smith handles debtors unfairly
+             from: day 3 20:53, Alice Marsh talking with Geoffrey Reeve · grew from n73
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n90          [Does Aldous have enough work to support village?] Aldous has all the jobs
+             from: day 3 20:53, Geoffrey Reeve talking with Alice Marsh · grew from n4
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 2+0 / 0+0 / 2+0 / 2+0
+
+════ REJECTED ════
+Osric Marsh: "Osric feels strange when the world starts to go wrong and he can't find the source." — not a claim: a wish or feeling, not a claim about the world
+Alice Marsh: "Alice hopes Wat is being fair with himself and doesn't deserve to be penalized" — not a claim: a wish or feeling, not a claim about the world
+Giles Ashby: "Someone should take a closer look at Wat's land to see if it was fair for Wat to be hit harder than others at Wat's land in Giles' acquaintance Giles' opinion" — not a claim: opens on a pronoun, so it names no one
+Beatrix Fenn: "Folk making excuses when they don't want to look at their own mistakes" — not a claim: a general saying, not news about anyone in particular
+Isolde Thatch: "Someone took what was owed from the salt shipment" — not a claim: opens on a pronoun, so it names no one
+Beatrix Fenn: "Some folk are getting rather... anxious about Martinmas in the medieval village of Beatrix's conversation with Giles on an unspecified date and occasion." — not a claim: a general saying, not news about anyone in particular
+Alice Marsh: "Alice agrees that sometimes there's something more at play in these things and acknowledges this fact about Alice's perspective." — not a claim: about the speaker's feelings or part in the talk, not the world
+Giles Ashby: "Giles wants to hear more about Isolde Thatch's troubles with her weaving, which Alice has heard about." — not a claim: a wish or feeling, not a claim about the world
+Alice Marsh: "Some people might shy away from saying anything out of the ordinary when there's bad luck at stake, and Giles makes this observation about the villagers' behavior." — not a claim: a general saying, not news about anyone in particular
+Osric Marsh: "Some people are struggling to pay their debts before the winter sets in in medieval village Osric's community." — not a claim: a general saying, not news about anyone in particular
+Lettice Ashby: "There might be truth to the rumors about Martinmas bringing famine and wants to investigate." — not a claim: opens on a pronoun, so it names no one
+Simon Fenn: "A lot of people are saying one thing, suggesting there might be some truth to it." — not a claim: only says people are talking, not what is true
+Osric Marsh: "People are willing to blame Cotter when it suits them." — not a claim: a general saying, not news about anyone in particular
+Simon Fenn: "Some folk are saying that Wat's troubles came after traders passed through with unusual goods." — not a claim: a general saying, not news about anyone in particular
+Osric Marsh: "Some people are struggling to pay off their debts for years and now Aldous is giving people even less leeway." — not a claim: a general saying, not news about anyone in particular
+Simon Fenn: "There's a connection between Wat's poor harvest and Aldous taking more from us" — not a claim: opens on a pronoun, so it names no one
+Joan Hale: "People believe myths when they're comfortable but not when it comes to facing hard truths." — not a claim: a general saying, not news about anyone in particular
+Tom Brook: "There are effects of lack of salt on crops and livestock already." — not a claim: opens on a pronoun, so it names no one
+Joan Hale: "Some folks look for an easy way out by blaming the harvest or the lord." — not a claim: a general saying, not news about anyone in particular
+Joan Hale: "Harvest has been poor this year" — not a claim: only repeats the setting, which everyone already knows
+Mary Cotter: "Everyone's land suffers from the rains this year" — not a claim: a general saying, not news about anyone in particular
+Beatrix Fenn: "She has been saying" — not a claim: opens on a pronoun, so it names no one
+Wat Hale: "There's more pressing concerns like making sure our families eat this winter." — not a claim: opens on a pronoun, so it names no one
+Wat Hale: "They can't afford to focus on their own personal concerns right now because of pressing winter needs." — not a claim: opens on a pronoun, so it names no one
+Tom Brook: "It won't be a disaster this year." — not a claim: opens on a pronoun, so it names no one
+Beatrix Fenn: "Beatrix is worried about running out of food in the village." — not a claim: about the speaker's feelings or part in the talk, not the world
+Tom Brook: "Someone must have done something wrong for the crops to fail so badly." — not a claim: opens on a pronoun, so it names no one
+Emma Reeve: "Joan should know how the Martinmas tax affects her and others like her" — not a claim: about the speaker's feelings or part in the talk, not the world
+Joan Hale: "There is trouble on the road and someone is taking salt shipments" — not a claim: opens on a pronoun, so it names no one
+Tom Brook: "It is easier to tear down someone's system than try to understand its benefits." — not a claim: opens on a pronoun, so it names no one
+Tom Brook: "Some people might be struggling more than others and are being taken advantage of on credit." — not a claim: a general saying, not news about anyone in particular
+Isolde Thatch: "She mentioned she's been having a hard time getting her hands on anything decent herself." — not a claim: opens on a pronoun, so it names no one
+Isolde Thatch: "There might be something else entirely causing the blight." — not a claim: opens on a pronoun, so it names no one
+Geoffrey Reeve: "She mentioned that Aldous gave credit to Piers Thatch." — not a claim: opens on a pronoun, so it names no one
+→ runs/v16-eq-b.json  (509s, 24 voiced, 90 born)

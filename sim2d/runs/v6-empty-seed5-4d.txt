@@ -1,0 +1,761 @@
+seed 5, 28 villagers, voicing 5% of adult talks, lens "evidence"
+
+── day 0 03:30 · Geoffrey Reeve & Emma Reeve · open · BORN
+   Geoffrey: This poor harvest will mean we're eating thin soup for weeks yet.
+   Emma: I know that's true, and I'm starving already. It's like the land itself is giving up on us this year.
+   Geoffrey: It feels like the Church is blaming us more than God when it comes to these troubles, doesn't it?
+   Emma: The Church might be praying for rain, but I've seen the bishop's men coming from Ashwick with a sack full of gold and a prayer on their lips.
+   Geoffrey: You don't really think that's all they're after, do you? A few prayers won't fill our empty bellies, but I've seen them take coin from the poor just fine.
+   Emma: You seem willing to let the bishop and his men get by with taking what little we have, when it's just a matter of us struggling to survive.
+   ⇒ born      Geoffrey Reeve: "A few prayers won't fill our empty bellies"
+   ⇒ born      Geoffrey Reeve: "The poor harvest will mean thin soup for weeks yet."
+   ⇒ born      Emma Reeve: "The land is giving up on the village this year."
+   ⇒ born      Geoffrey Reeve: "God is not to blame for the troubles."
+   ⇒ born      Emma Reeve: "The bishop's men take coin from the poor."
+   ⇒ born      Emma Reeve: "Geoffrey is willing to let the bishop get by with taking what little they have."
+   ⇒ restated  Geoffrey Reeve: "A few prayers won't fill empty bellies."  ≈ n1 (shares 100% of its words)
+
+── day 0 10:33 · Isolde Thatch & Beatrix Fenn · open · BORN
+   Isolde: The bandits are getting bolder by the day, I've seen them taking food from our own tables on more than one occasion this season.
+   Beatrix: I reckon it's Lord Garen's fault, he's not doing enough to keep the peace around here.
+   Isolde: You should be careful what you say, food is scarce enough without stirring up trouble.
+   Beatrix: Trouble will come to us all if we don't speak out against it, and what's scarce now may become a lot scarcer still if Lord Garen keeps the bandits running wild.
+   Isolde: You should know better than to blame Lord Garen for something you've not seen with your own eyes. What do you have to lose by speaking out?
+   Beatrix: I have a son to feed, and if trouble comes, I'll be the one to send him back to the lord's table.
+   ⇒ born      Isolde Thatch: "Lord Garen has not seen the bandit activity with his own eyes."
+   ⇒ born      Beatrix Fenn: "Beatrix's son may be sent back to the lord's table if trouble comes"
+   ⇒ born      Beatrix Fenn: "Lord Garen is not doing enough to keep the peace around the village."
+   ⇒ born      Isolde Thatch: "Bandits are taking food from tables in the village."
+   ⇒ restated  Isolde Thatch: "Food is scarce in the village."  ≈ n10 (shares 67% of its words)
+   ⇒ vague     Beatrix Fenn: "If Lord Garen keeps the bandits running wild, food will become even scarcer."  [not a claim: only a what-if]
+
+── day 0 15:08 · Joan Hale & Emma Reeve · open · BORN
+   Joan: We should think of the village children more in this time of hardship.
+   Emma: The bishop's men don't care about the children, just take what little coin we have left.
+   Joan: What's to be done, then? It feels like Lord Garen's men are making things worse for us all.
+   Emma: That's the problem with relying on them, is it?
+   Joan: Perhaps if Geoffrey would speak out against them when they come to our village, we wouldn't be in this state.
+   Emma: We can only rely on him for so long before we start to lose everything.
+   ⇒ born      Joan Hale: "The village children are being neglected during this time of hardship."
+   ⇒ born      Emma Reeve: "The villagers will eventually lose everything if they continue to rely on Geoffrey."
+   ⇒ born      Emma Reeve: "Relying on Lord Garen's men is a flawed strategy."
+   ⇒ born      Joan Hale: "Geoffrey has the power to speak out against Lord Garen's men and protect the village."
+   ⇒ born      Emma Reeve: "The bishop's men are exploiting the villagers' remaining coin."
+   ⇒ restated  Joan Hale: "Lord Garen's men are exacerbating the hardships on the village."  ≈ n14 (shares 67% of its words)
+
+── day 1 06:57 · Aldous Cotter & Giles Ashby · t1 · BORN
+   Aldous: The monastery's charity isn't enough, not when they've been keeping their doors shut tight this autumn.
+   Giles: You think the monasteries are just hoarding resources for themselves, don't you?
+   Aldous: You should be angry at those who keep storing up grain in their granaries while our bellies growl.
+   Giles: You'd do better to look to the real problem here: I've seen men from the east, taking food right out of the mouths of children at the market table.
+   Aldous: You can't keep blaming everyone else for a scarcity that's been growing all summer. I think there's something more going on in this village, behind closed doors and before the Bishop arrives.
+   Giles: You've got village gossip running through your head instead of a steady eye on the real issue: if you'd seen those men yourself, you might have something to complain about.
+   ⇒ born      Giles Ashby: "Giles has seen men from the east taking food right out of the mouths of children at the market table."
+   ⇒ born      Giles Ashby: "The monasteries are hoarding resources for themselves."
+   ⇒ born      Giles Ashby: "Aldous has village gossip running through his head instead of a steady eye on the real issue"
+   ⇒ born      Aldous Cotter: "Some villagers are storing up grain in their granaries while others go hungry."
+   ⇒ born      Aldous Cotter: "The monastery's charity isn't enough this autumn."
+   ⇒ restated  Giles Ashby: "Giles has seen men from the east taking food out of children's mouths at the market table."  ≈ n16 (shares 91% of its words)
+   ⇒ vague     Aldous Cotter: "There is something more going on in the village behind closed doors and before the Bishop arrives."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 07:17 · Joan Hale & Emma Reeve · t5 · BORN
+   Joan: Is that what's got everyone talking, then? The bandits on the eastern road, it seems like a problem we can't even afford to deal with properly.
+   Emma: They're just taking advantage of Geoffrey's helplessness, isn't he?
+   Joan: But I'm not sure they'd be taking advantage if you were in charge. It seems to me we need someone with a bit more... backbone around here.
+   Emma: What's wrong with Lord Garen then? He's the one paying our wages and providing us shelter, but when it comes to keeping the bandits out, he just sends in Geoffrey's men and expects everything to sort itself out.
+   Joan: If only we had a say in how things are run around here, I reckon that's exactly what would happen.
+   Emma: But it's not fair to say Lord Garen doesn't know how to handle the bandits, it's just... his men are always so slow to react.
+   ⇒ born      Joan Hale: "The villagers have no say in how things are run and decisions are made without their input"
+   ⇒ born      Emma Reeve: "Geoffrey is helpless and unable to deal with the bandits effectively"
+   ⇒ born      Joan Hale: "Bandits are on the eastern road, causing concern in the village"
+   ⇒ born      Emma Reeve: "Lord Garen's inaction on keeping the bandits out is unacceptable"
+   ⇒ born      Emma Reeve: "Lord Garen's men react slowly to the bandit threat"
+   ⇒ vague     Joan Hale: "Someone with more backbone is needed to address the bandit problem"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 11:04 · Beatrix Fenn & Tom Brook · open · BORN
+   Beatrix: What's Lord Garen going to do about the bandits now that our harvest's failed?
+   Tom: What's left for him to do? The village is struggling already, and now we're expected to be brave and hunt these thieves ourselves?
+   Beatrix: You think you can just sit back and let the lord take all the blame when it's his job to protect us, don't you?
+   Tom: You're worried about Lord Garen's reputation now? After failing to bring in a decent harvest this year, perhaps he can't be trusted with keeping our village safe.
+   Beatrix: You'd rather blame the lord for your own failures than face what's really at fault - the failure of prayer and hard work that's supposed to get us through these hard times.
+   Tom: You're talking about prayer? What good is prayer when we can't even bring in a decent crop because of your own farming mistakes?
+   ⇒ born      Tom Brook: "Prayer hasn't helped bring in a decent crop"
+   ⇒ born      Beatrix Fenn: "The failure of prayer and hard work is the real cause of the problem."
+   ⇒ born      Beatrix Fenn: "Lord Garen will take action about the bandits now that our harvest's failed."
+   ⇒ born      Tom Brook: "The village is struggling already."
+   ⇒ born      Tom Brook: "Lord Garen can't be trusted with keeping our village safe."
+   ⇒ vague     Beatrix Fenn: "It's Lord Garen's job to protect us."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 17:08 · Piers Thatch & Tom Brook · t7 · BORN
+   Piers: I don't know what's got into people lately, they're all talking about some sort of business between Aldous and Lord Garen.
+   Tom: It's no wonder, considering how poorly our harvest has turned out - who needs distractions when food is scarce?
+   Piers: You think it's the harvest that's got people distracted? I think they're just looking for something to take their minds off things.
+   Tom: You're not giving Lord Garen enough credit for what he can do - if food is scarce, that's on him and his stewardship, not the harvest.
+   Piers: You'd think it was simple enough, providing us with a good harvest in the first place.
+   Tom: You're one to talk, with your fancy lands just outside Ashwick - how's your own food supply looking this year?
+   ⇒ born      Tom Brook: "Piers' own food supply is looking poor this year"
+   ⇒ born      Piers Thatch: "People are looking for something to take their minds off things"
+   ⇒ born      Tom Brook: "The harvest has turned out poorly"
+   ⇒ born      Piers Thatch: "Providing a good harvest should be simple"
+   ⇒ born      Piers Thatch: "Lord Garen is involved in some sort of business with Aldous"
+   ⇒ born      Tom Brook: "Lord Garen's stewardship is responsible for the food scarcity"
+
+── day 1 18:57 · Beatrix Fenn & Giles Ashby · t2 · BORN
+   Beatrix: I don't know what's worse, the empty larders or the bishop's men coming round asking for coin on their rounds.
+   Giles: Coin? You think it's that simple? Those men are always after someone, but who really benefits?
+   Beatrix: It's not simple, is it? I've seen them take from the poor just as easily as they'll take what's left in a larder.
+   Giles: You'd do well to keep that to yourself, then. What if the ones really taking are us, who have been struggling all year?
+   Beatrix: I don't know how you'd manage it, but I've seen enough poverty in our own family for me to think it's unlikely.
+   Giles: You're quick to point fingers at the bishop's men, but what about Aldous and his village gossip? Do you ever stop to think if he's got a better idea of what's really happening around here than those who've been working the land all year?
+   ⇒ born      Beatrix Fenn: "Beatrix has seen poverty in her own family and thinks it's unlikely that someone else is taking more than them."
+   ⇒ born      Giles Ashby: "Aldous' gossip might be a better idea of what's really happening in the village than the bishop's men or those who work the land all year."
+   ⇒ born      Beatrix Fenn: "The poor are being taken advantage of by the bishop's men as easily as they're taking food from larders."
+   ⇒ born      Giles Ashby: "Some people in the village might be secretly taking what little is left."
+   ⇒ born      Beatrix Fenn: "The village has empty larders and the bishop's men are taking coin from them on their rounds."
+   ⇒ born      Giles Ashby: "The bishop's men are only after someone to take money from."
+   ⇒ vague     Beatrix Fenn: "She has been struggling with poverty in her own family."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 20:14 · Piers Thatch & Mary Cotter · t1 · BORN
+   Piers: Aid from the monastery isn't filling our bellies this year, and I'm not sure prayers are enough when we're sitting on a hoard of grain that's barely enough for ourselves.
+   Mary: You think it's not good enough just because you've got enough to last the winter, but what about those who won't be so lucky?
+   Piers: I'm trying to keep my family fed, that's not easy now. What do they know of hunger and hard work?
+   Mary: You'd think if Lord Garen was doing his job right, the east road wouldn't be crawling with bandits in the first place.
+   Piers: You're always going on about what Lord Garen should or shouldn't be doing, but when's the last time he came out into the fields and saw how thin our crops are?
+   Mary: You think you've seen hardship? At least your family is sitting on their own land. I'd rather have the monastery's help than Lord Garen's empty promises and a belly full of nothing.
+   ⇒ born      Piers Thatch: "Piers has enough grain to last the winter but is still hungry and struggling to feed his family."
+   ⇒ born      Piers Thatch: "Piers' family is experiencing hunger and hard work due to the lack of grain."
+   ⇒ born      Piers Thatch: "Piers has seen firsthand how thin their crops are on their own land."
+   ⇒ born      Mary Cotter: "The east road is crawling with bandits because Lord Garen is not doing his job properly."
+   ⇒ born      Mary Cotter: "Mary would rather have the monastery's help than Lord Garen's empty promises and a lack of food."
+   ⇒ born      Mary Cotter: "Some people will not be as lucky as Piers in terms of food supply this year."
+   ⇒ vague     Mary Cotter: "He mentioned that his family is sitting on their own land."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 04:45 · Wat Hale & Joan Hale · open · BORN
+   Wat: I'm worried sick about the soup for weeks yet, how will we make ends meet?
+   Joan: We'll figure something out, we always do. We've lived off scraps before.
+   Wat: We should be lucky if we get scraps this year, with the harvest failing like it did.
+   Joan: I'm more worried about what's happening to those village kids, they're going without for meals so our own stomachs can be full.
+   Wat: You'd think that was a cause for concern with Lord Garen around, always talking about how hard things are on everyone else.
+   Joan: It's not all his fault, is it? The lord's men might just be the ones taking more from our storehouses to bring back to their own homes.
+   ⇒ born      Joan Hale: "The villagers can survive on scraps if needed."
+   ⇒ born      Wat Hale: "Lord Garen's statements about hardship seem insincere given his own situation."
+   ⇒ born      Wat Hale: "The harvest failure will likely lead to food scarcity in the village."
+   ⇒ born      Joan Hale: "The lord's men might be taking food from the village storehouses to support their own homes."
+   ⇒ vague     Wat Hale: "Wat is worried about the village's financial situation due to the soup shortage."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Joan Hale: "Joan is concerned about the well-being of the village children who are going without meals."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 06:42 · Piers Thatch & Beatrix Fenn · t8 · BORN
+   Piers: We need more grain than what's stored now, I think we've been lucky last winter or we'd be starving already.
+   Beatrix: I know the Lord's men have taken a share for the lord's table, but does that mean some of us aren't worthy of grain?
+   Piers: It means the system is broken, and I don't think an extra plate at the lord's table is enough to fix it.
+   Beatrix: What would you do if you had to choose between giving a little more grain to our children, or helping those fine folk in the lord's hall?
+   Piers: You can't compare our children's bellies to some empty head at the lord's hall.
+   Beatrix: You've got no right to lecture me on what I'd do. What's your family like, hmm? Do you have belly enough for a child, or just enough coin to keep a roof over their head?
+   ⇒ born      Piers Thatch: "The system for distributing grain is unfair and needs to be changed."
+   ⇒ born      Beatrix Fenn: "Some villagers are not receiving their fair share of grain from the lord's storehouses."
+   ⇒ born      Piers Thatch: "Some villagers are more deserving of grain than others based on their family circumstances."
+   ⇒ born      Beatrix Fenn: "Beatrix would prioritize feeding her own children over helping the lord's men."
+   ⇒ born      Beatrix Fenn: "Piers has a large enough family to support his own child but not enough coin for the lord's men"
+   ⇒ born      Piers Thatch: "The village has enough grain to last the winter without needing more."
+   ⇒ vague     Beatrix Fenn: "She mentions that her children are hungry and need grain."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 13:50 · Isolde Thatch & Beatrix Fenn · t4 · BORN
+   Isolde: Food's scarce this year and I don't see how the monastery can keep us fed for long when it's all dried up in there too.
+   Beatrix: It'll likely be no one but you and me who're going hungry soon enough.
+   Isolde: But we don't need the monastery to starve us, is there anyone around here with a bit of seed left over to plant some new crops?
+   Beatrix: There's barely anything left from our own fields this year, you know how it's been.
+   Isolde: It feels like everyone's just standing by, watching the land give up on us, and Lord Garen's not even looking at it like he should be.
+   Beatrix: I'll go talk to Piers, see if he's got any seeds left over from his family's last harvest. Can't sit idly by while we're all struggling, not even Lord Garen seems to care about it.
+   ⇒ born      Beatrix Fenn: "Not even Lord Garen seems to care about it."
+   ⇒ born      Beatrix Fenn: "Isolde and Beatrix will likely go hungry soon."
+   ⇒ born      Isolde Thatch: "The monastery has dried up food supplies."
+   ⇒ born      Isolde Thatch: "Lord Garen is not taking the village's struggles seriously."
+   ⇒ born      Beatrix Fenn: "Piers may have seeds left over from his family's last harvest"
+   ⇒ born      Beatrix Fenn: "Isolde's own fields have had a poor harvest this year."
+   ⇒ unchecked Isolde Thatch: "Food is scarce this year in the village."  [not checked: over the 6-claim budget for one conversation]
+
+── day 2 14:46 · Piers Thatch & Tom Brook · t9 · BORN
+   Piers: You're saying the monastery's aid isn't enough for us this winter?
+   Tom: Don't think it's just the monastery's fault, food's been getting scarce all year. My land wasn't doing much of anything, and I'm starting to think Lord Garen might be more trouble than he's worth.
+   Piers: If my own land was struggling like yours, maybe the monastery's aid would matter less, but it can't cover up what I've seen happening to our crops this year. The land just isn't producing like it should.
+   Tom: Don't think Lord Garen's stewardship is doing us any favors either, is it?
+   Piers: We can't keep blaming everyone else for our troubles, you seem to be saying. What good is shouting about Lord Garen if he's not even planting his own land himself?
+   Tom: We'd have a better chance of fixing this if we were the ones in charge, instead of just squabbling about who's fault it all is.
+   ⇒ born      Piers Thatch: "Monastery's aid is insufficient this winter."
+   ⇒ born      Tom Brook: "Tom's land wasn't doing much of anything this year."
+   ⇒ born      Tom Brook: "Village would have a better chance of fixing the problem if they were in charge"
+   ⇒ born      Piers Thatch: "Piers' land isn't producing crops as it should."
+   ⇒ born      Tom Brook: "Lord Garen's stewardship is more trouble than benefit."
+   ⇒ born      Piers Thatch: "Lord Garen is not planting his own land himself."
+
+── day 2 18:26 · Alice Marsh & Osric Marsh · t2 · BORN
+   Alice: We've had no one complaining of lack of food this year, just grumbling about the harvest itself being poor, that's all I've heard.
+   Osric: You don't hear a thing from everyone in the village? That's suspicious, if there is a problem with our stores.
+   Alice: Perhaps people are too tired and worn out from working the land to voice their concerns about food, you think anyone would be better off speaking up for them than complaining about the harvest.
+   Osric: It's not that I don't trust people to speak up when they're needed, it's just... what if there's something more at play here? What if Lord Garen's men are doing their best with what they have and someone's trying to make a point by hiding the truth?
+   Alice: That's a pretty wild idea for a harvest this poor, but you're not one to dismiss gossip out of hand.
+   Osric: But that doesn't change it - there should be some sort of warning or indication when the food is running low. We've had enough droughts and famines in our history for me to know when we're at risk.
+   ⇒ born      Alice Marsh: "People are too tired and worn out to speak up for themselves about food shortages."
+   ⇒ born      Alice Marsh: "Alice has heard no complaints about lack of food this year from the villagers in the medieval village of Oakwood."
+   ⇒ born      Alice Marsh: "Alice is willing to consider Osric's wild idea about Lord Garen's men and their role in the harvest."
+   ⇒ vague     Osric Marsh: "There should have been some warning or indication when the food was running low."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Osric Marsh: "Everyone in the village is not telling him the truth about their concerns with the harvest stores."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Osric Marsh: "Someone might be hiding the truth about the poor harvest by not speaking up."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 19:15 · Isolde Thatch & Alice Marsh · t6 · BORN
+   Isolde: I've seen the look in my child's eyes when I tell them there's barely enough bread for dinner, it's a hard thing to ignore that some are struggling more than others.
+   Alice: You seem to be right, hardship can make a person see the gaps in the village's support more clearly.
+   Isolde: You're saying we need to do better for these children, but what's Lord Garen's part in it? Has he been keeping an eye on things around here lately?
+   Alice: You'd think that with the bandit troubles and the poor harvest, someone should be taking a closer look at how we're managing our resources, especially when it comes to feeding our children.
+   Isolde: You seem to be thinking Lord Garen is not doing enough to help, but I wonder if he's even seeing the problem with his own eyes.
+   Alice: It's hard to blame him when it seems like every hand that can be put out is already being held by someone else - bandits on the road and our own villagers struggling to make ends meet.
+   ⇒ born      Isolde Thatch: "The look in her child's eyes"
+   ⇒ born      Alice Marsh: "The gaps in the village's support are becoming clearer to Alice through her observations of hardship"
+   ⇒ born      Alice Marsh: "Every hand that can be put out is already being held by someone else bandits and struggling villagers are taking up all available resources Alice thinks Lord Garen's efforts may not be enough"
+   ⇒ born      Isolde Thatch: "Some are struggling more than others in the village Isolde's child has seen hardship firsthand"
+   ⇒ born      Isolde Thatch: "Lord Garen may not see the problem with his own eyes Isolde wonders if he truly understands the struggles of the villagers"
+   ⇒ born      Isolde Thatch: "Lord Garen is not doing enough to help Isolde with the village's struggles"
+   ⇒ vague     Alice Marsh: "Someone should be taking a closer look at how the village is managing its resources especially when it comes to feeding children Alice thinks Lord Garen should be more involved"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 20:35 · Osric Marsh & Alice Marsh · t8 · BORN
+   Osric: I'm not sure what's more scarce in this village - grain or sense.
+   Alice: I fear for our children if they can't eat, it seems Lord Garen's efforts aren't reaching everyone.
+   Osric: You've always said the Church is about providing for all, but now it seems like only some of us are getting a fair share.
+   Alice: I do recall the promises we made to those in need, and I fear our words may be hollow if they're not backed by action.
+   Osric: You keep promising aid from the monastery, but what good is a prayer when bellies are empty?
+   Alice: You have a point, but perhaps we can't just fault Lord Garen's efforts without considering the bandits that are taking food from our own stores and selling it at market.
+   ⇒ born      Alice Marsh: "The Church's promises to provide for all may be hollow."
+   ⇒ born      Alice Marsh: "The children of the village will go hungry if grain is scarce."
+   ⇒ born      Osric Marsh: "Lord Garen's efforts are not reaching everyone in the village."
+   ⇒ born      Osric Marsh: "A prayer from the monastery is not enough to fill empty bellies."
+   ⇒ born      Osric Marsh: "Only some villagers are receiving a fair share of aid from the Church."
+   ⇒ born      Alice Marsh: "Bandits are taking food from the village stores and selling it at market."
+
+── day 2 21:07 · Osric Marsh & Tom Brook · open · BORN
+   Osric: I've been noticing the lord's efforts don't seem to be reaching everyone equally, what do you make of it?
+   Tom: It's a fact we're struggling, but can't seem to catch a break, and some folks seem content enough while others go hungry.
+   Osric: It's like lord Garen's got all his coins tied up in fancy prayers for the monastery instead of helping us out on the land.
+   Tom: You think that's what it is? Just pouring gold into those priests' pockets while we're left to fight over scraps?
+   Osric: It's not like I'm saying he doesn't give enough, but some folks seem to be getting by fine on just a prayer and no actual aid.
+   Tom: You think that's why the land is struggling so, too? If we can't even trust our lord to provide for his own people...
+   ⇒ born      Tom Brook: "The land is struggling due to a lack of trust in Lord Garen's ability to provide for his people."
+   ⇒ born      Tom Brook: "The village is struggling financially and some people go hungry."
+   ⇒ born      Osric Marsh: "Lord Garen prioritizes his coins for the monastery over helping the villagers."
+   ⇒ born      Osric Marsh: "Some villagers seem to be getting by with minimal aid from Lord Garen."
+   ⇒ born      Tom Brook: "Lord Garen's coins are being misused by the priests."
+   ⇒ born      Osric Marsh: "Lord Garen's efforts are not equally distributed among the villagers."
+
+── day 3 06:37 · Isolde Thatch & Beatrix Fenn · t9 · BORN
+   Isolde: Village governance? That's just a fancy way of sayin' who pulls the strings around here, you think Lord Garen's got a finger in every pie and knows what's best for all of us?
+   Beatrix: I'm not sure that's true, but Lord Garen's always sendin' his men to keep an eye on us, so it seems like he's tryin' to help. Still, what if some of those men are more interested in takin' our grain than makin' sure we have enough?
+   Isolde: You think the Lord's men would be caught dead raidin' their own village? That sounds like a mighty convenient excuse for someone else.
+   Beatrix: I've seen some of those men comin' back empty-handed, but Lord Garen just writes it off as bad luck. What if it's somethin' more?
+   Isolde: You think you're the only one who's noticed them sneakin' around at night, and what if Lord Garen doesn't even know?
+   Beatrix: You're gettin' a might too close to somethin', that's all. We don't want talk of trouble 'round these parts, especially not with harvest time gone and bellies to fill.
+   ⇒ born      Beatrix Fenn: "Beatrix has seen some of those men comin' back empty-handed."
+   ⇒ born      Beatrix Fenn: "Some of Lord Garen's men are more interested in takin' our grain than makin' sure we have enough"
+   ⇒ born      Isolde Thatch: "Lord Garen pulls the strings around here"
+   ⇒ born      Isolde Thatch: "The Lord's men would be caught dead raidin' their own village"
+
+── day 3 10:22 · Joan Hale & Emma Reeve · t8 · BORN
+   Joan: If I were to lose any more grain to spoilage this winter, I won't know how we'll make ends meet without a fair share of the harvest stores.
+   Emma: If our own crops are struggling and Lord Garen's men are too slow to keep the bandits off the eastern road, what use is it having an extra store of grain when we're barely scraping by ourselves?
+   Joan: That doesn't make sense, it seems like our lord and his men are more worried about keeping their own bellies full than making sure the rest of us can see the winter through.
+   Emma: If I have to stand at my gate until the lord's men get around to keeping the road safe, I don't see how any grain is truly fair when our bellies are empty anyway.
+   Joan: But think of your children, do they not need warm food and a roof over their heads this winter? That's what it comes down to.
+   Emma: That sounds like a gentle reason to keep us all on our knees for the lord, but I'd rather see Lord Garen get his own hands dirty keeping the road safe before he worries about us.
+   ⇒ born      Joan Hale: "Children need warm food and a roof over their heads this winter in Ashwood."
+   ⇒ born      Joan Hale: "Lord Garen is more concerned with keeping his own belly full than ensuring the rest of the villagers can survive the winter in Ashwood."
+   ⇒ born      Emma Reeve: "Lord Garen should get his own hands dirty keeping the road safe before worrying about the villagers' well-being in Ashwood."
+   ⇒ born      Emma Reeve: "Lord Garen's men are too slow to keep bandits off the eastern road and their own crops are struggling."
+   ⇒ born      Joan Hale: "Joan will not know how to make ends meet without grain stores if she loses more grain to spoilage this winter."
+   ⇒ vague     Emma Reeve: "She will not see fair grain distribution if she has to stand at her gate waiting for Lord Garen's men to keep the road safe and their bellies are empty."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 11:51 · Isolde Thatch & Beatrix Fenn · t3 · BORN
+   Isolde: It's been years since I've seen a harvest like this, and the land is taking its toll on us all.
+   Beatrix: We need more prayer than we're getting lately.
+   Isolde: But where are you supposed to pray for when there's no food to share?
+   Beatrix: Maybe the Lord needs reminding that he's still got a table full of men.
+   Isolde: I fear it may not be that simple, your lordship is hard of hearing.
+   Beatrix: But you're hard on him too, what with all the complaints going round village.
+   ⇒ born      Beatrix Fenn: "A personal story"
+   ⇒ born      Beatrix Fenn: "The village has been getting less prayer lately."
+   ⇒ born      Isolde Thatch: "Lord is hard of hearing."
+   ⇒ born      Isolde Thatch: "The land is taking its toll on the villagers all."
+   ⇒ born      Beatrix Fenn: "Lord's table is full of men."
+   ⇒ born      Beatrix Fenn: "Village has complaints going round."
+   ⇒ vague     Isolde Thatch: "There is no food to share in the village."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 16:53 · Beatrix Fenn & Giles Ashby · t4 · BORN
+   Beatrix: It's hard to swallow what we're eating, isn't it?
+   Giles: Harder when you have children to feed, and I've seen the storehouses at Ashwick, they don't look as bare as ours.
+   Beatrix: We'll manage for now, but if Lord Garen's men can't keep what we're supposed to have safe... that wouldn't be right.
+   Giles: I'd rather see those men do their job properly than just collecting taxes and leaving us to struggle.
+   Beatrix: What would it serve? Telling Lord Garen about our troubles won't fill our children's bellies.
+   Giles: Taxes will fill his table and his belly, while we're left scrounging for scraps.
+   ⇒ born      Giles Ashby: "Harder when you have children to feed"
+   ⇒ born      Giles Ashby: "Taxes will fill Lord Garen's table and his belly"
+   ⇒ born      Giles Ashby: "Lord Garen's men can't keep what we're supposed to have safe"
+   ⇒ vague     Beatrix Fenn: "She mentions that Lord Garen's men are supposed to keep what they're supposed to have safe."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Beatrix Fenn: "It's hard to swallow what we're eating, isn't it?"  [not a claim: only a question]
+   ⇒ vague     Beatrix Fenn: "We'll manage for now"  [not a claim: opens on a pronoun, so it names no one]
+
+
+════ CATALOGUE ════  holders per model: dominant+latent  (gbp / ra / mog / evidence)
+n1           [Is aid from the monastery sufficient now?] A few prayers won't fill our empty bellies
+             from: day 0 03:30, Geoffrey Reeve talking with Emma Reeve
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 28+0 / 9+0 / 28+0 / 15+7
+n2           [What is happening to the village's food supply?] The poor harvest will mean thin soup for weeks yet.
+             from: day 0 03:30, Geoffrey Reeve talking with Emma Reeve
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 28+0 / 14+0 / 28+0 / 1+1
+n3           [What is happening to the village's crops?] The land is giving up on the village this year.
+             from: day 0 03:30, Emma Reeve talking with Geoffrey Reeve
+             inventor: loyal to Lord Garen, feels wronged and hungry
+             held: 25+0 / 1+0 / 25+0 / 14+8
+n4           [Is the village plagued by drought and famine?] God is not to blame for the troubles.
+             from: day 0 03:30, Geoffrey Reeve talking with Emma Reeve
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 26+0 / 3+0 / 26+0 / 2+2
+n5           [What is happening to the village's food supply?] The bishop's men take coin from the poor.
+             from: day 0 03:30, Emma Reeve talking with Geoffrey Reeve
+             inventor: loyal to Lord Garen, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 12+3
+n6           [What is happening to the village's food supply?] Geoffrey is willing to let the bishop get by with taking what little they have.
+             from: day 0 03:30, Emma Reeve talking with Geoffrey Reeve
+             inventor: loyal to Lord Garen, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 1+5
+n7           [Has bandit activity been reported in the village?] Lord Garen has not seen the bandit activity with his own eyes.
+             from: day 0 10:33, Isolde Thatch talking with Beatrix Fenn
+             inventor: devout, loyal to Lord Garen, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 23+0 / 14+0 / 23+0 / 1+2
+n8           [Is the village plagued by drought and famine?] Beatrix's son may be sent back to the lord's table if trouble comes
+             from: day 0 10:33, Beatrix Fenn talking with Isolde Thatch
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 9+8
+n9           [Has bandit activity been reported in the village?] Lord Garen is not doing enough to keep the peace around the village.
+             from: day 0 10:33, Beatrix Fenn talking with Isolde Thatch · grew from n7
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+6
+n10          [What is happening to the village's food supply?] Bandits are taking food from tables in the village.
+             from: day 0 10:33, Isolde Thatch talking with Beatrix Fenn
+             inventor: devout, loyal to Lord Garen, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+5
+n11          [Are village children being neglected during hardship?] The village children are being neglected during this time of hardship.
+             from: day 0 15:08, Joan Hale talking with Emma Reeve
+             inventor: welcomes strangers, content with their lot, steady
+             held: 21+0 / 2+0 / 18+0 / 7+4
+n12          [What is happening to the village's food supply?] The villagers will eventually lose everything if they continue to rely on Geoffrey.
+             from: day 0 15:08, Emma Reeve talking with Joan Hale
+             inventor: loyal to Lord Garen, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n13          [Has bandit activity been reported in the village?] Relying on Lord Garen's men is a flawed strategy.
+             from: day 0 15:08, Emma Reeve talking with Joan Hale
+             inventor: loyal to Lord Garen, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n14          [Has bandit activity been reported in the village?] Geoffrey has the power to speak out against Lord Garen's men and protect the village.
+             from: day 0 15:08, Joan Hale talking with Emma Reeve · grew from n13
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 2+5
+n15          [What is happening to the village's food supply?] The bishop's men are exploiting the villagers' remaining coin.
+             from: day 0 15:08, Emma Reeve talking with Joan Hale · grew from n5
+             inventor: loyal to Lord Garen, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n16          [What is happening to the village's food supply?] Giles has seen men from the east taking food right out of the mouths of children at the market table.
+             from: day 1 06:57, Giles Ashby talking with Aldous Cotter
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n17          [Is aid from the monastery sufficient now?] The monasteries are hoarding resources for themselves.
+             from: day 1 06:57, Giles Ashby talking with Aldous Cotter
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n18          [What is the source of village gossip about Aldous?] Aldous has village gossip running through his head instead of a steady eye on the real issue
+             from: day 1 06:57, Giles Ashby talking with Aldous Cotter
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 13+0 / 2+0 / 13+0 / 7+0
+n19          [Are grain stores fair for all villagers?] Some villagers are storing up grain in their granaries while others go hungry.
+             from: day 1 06:57, Aldous Cotter talking with Giles Ashby
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 17+0 / 9+0 / 17+0 / 3+0
+n20          [Is aid from the monastery sufficient now?] The monastery's charity isn't enough this autumn.
+             from: day 1 06:57, Aldous Cotter talking with Giles Ashby
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n21          [How is village governance structured and effective?] The villagers have no say in how things are run and decisions are made without their input
+             from: day 1 07:17, Joan Hale talking with Emma Reeve
+             inventor: welcomes strangers, content with their lot, steady
+             held: 17+0 / 1+0 / 17+0 / 9+3
+n22          [What is happening to the village's food supply?] Geoffrey is helpless and unable to deal with the bandits effectively
+             from: day 1 07:17, Emma Reeve talking with Joan Hale
+             inventor: loyal to Lord Garen, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n23          [What is happening to the village's food supply?] Bandits are on the eastern road, causing concern in the village
+             from: day 1 07:17, Joan Hale talking with Emma Reeve · grew from n10
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n24          [Has bandit activity been reported in the village?] Lord Garen's inaction on keeping the bandits out is unacceptable
+             from: day 1 07:17, Emma Reeve talking with Joan Hale · grew from n14
+             inventor: loyal to Lord Garen, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n25          [Has bandit activity been reported in the village?] Lord Garen's men react slowly to the bandit threat
+             from: day 1 07:17, Emma Reeve talking with Joan Hale · grew from n13
+             inventor: loyal to Lord Garen, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n26          [Is aid from the monastery sufficient now?] Prayer hasn't helped bring in a decent crop
+             from: day 1 11:04, Tom Brook talking with Beatrix Fenn
+             inventor: strongly loyal to Lord Garen, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+6
+n27          [Is aid from the monastery sufficient now?] The failure of prayer and hard work is the real cause of the problem.
+             from: day 1 11:04, Beatrix Fenn talking with Tom Brook
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+6
+n28          [Has bandit activity been reported in the village?] Lord Garen will take action about the bandits now that our harvest's failed.
+             from: day 1 11:04, Beatrix Fenn talking with Tom Brook · grew from n7
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n29          [What is causing the village's financial struggles now?] The village is struggling already.
+             from: day 1 11:04, Tom Brook talking with Beatrix Fenn · grew from n3
+             inventor: strongly loyal to Lord Garen, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 21+0 / 1+0 / 21+0 / 12+5
+n30          [Has bandit activity been reported in the village?] Lord Garen can't be trusted with keeping our village safe.
+             from: day 1 11:04, Tom Brook talking with Beatrix Fenn · grew from n9
+             inventor: strongly loyal to Lord Garen, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n31          [What is happening to the village's food supply?] Piers' own food supply is looking poor this year
+             from: day 1 17:08, Tom Brook talking with Piers Thatch
+             inventor: strongly loyal to Lord Garen, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n32          [What is happening to the village's food supply?] People are looking for something to take their minds off things
+             from: day 1 17:08, Piers Thatch talking with Tom Brook
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n33          [What is happening to the village's food supply?] The harvest has turned out poorly
+             from: day 1 17:08, Tom Brook talking with Piers Thatch · grew from n2
+             inventor: strongly loyal to Lord Garen, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n34          [What is happening to the village's food supply?] Providing a good harvest should be simple
+             from: day 1 17:08, Piers Thatch talking with Tom Brook · grew from n2
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n35          [Has bandit activity been reported in the village?] Lord Garen is involved in some sort of business with Aldous
+             from: day 1 17:08, Piers Thatch talking with Tom Brook · grew from n7
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n36          [Has bandit activity been reported in the village?] Lord Garen's stewardship is responsible for the food scarcity
+             from: day 1 17:08, Tom Brook talking with Piers Thatch · grew from n13
+             inventor: strongly loyal to Lord Garen, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 3+4
+n37          [What is happening to the village's food supply?] Beatrix has seen poverty in her own family and thinks it's unlikely that someone else is taking more than them.
+             from: day 1 18:57, Beatrix Fenn talking with Giles Ashby
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n38          [What is happening to the village's food supply?] Aldous' gossip might be a better idea of what's really happening in the village than the bishop's men or those who work the land all year.
+             from: day 1 18:57, Giles Ashby talking with Beatrix Fenn
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n39          [What is happening to the village's food supply?] The poor are being taken advantage of by the bishop's men as easily as they're taking food from larders.
+             from: day 1 18:57, Beatrix Fenn talking with Giles Ashby · grew from n5
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n40          [What is happening to the village's food supply?] Some people in the village might be secretly taking what little is left.
+             from: day 1 18:57, Giles Ashby talking with Beatrix Fenn · grew from n6
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n41          [What is happening to the village's food supply?] The village has empty larders and the bishop's men are taking coin from them on their rounds.
+             from: day 1 18:57, Beatrix Fenn talking with Giles Ashby · grew from n39
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n42          [What is happening to the village's food supply?] The bishop's men are only after someone to take money from.
+             from: day 1 18:57, Giles Ashby talking with Beatrix Fenn · grew from n5
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n43          [Are grain stores fair for all villagers?] Piers has enough grain to last the winter but is still hungry and struggling to feed his family.
+             from: day 1 20:14, Piers Thatch talking with Mary Cotter
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 5+2
+n44          [Are grain stores fair for all villagers?] Piers' family is experiencing hunger and hard work due to the lack of grain.
+             from: day 1 20:14, Piers Thatch talking with Mary Cotter
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n45          [What is happening to the village's food supply?] Piers has seen firsthand how thin their crops are on their own land.
+             from: day 1 20:14, Piers Thatch talking with Mary Cotter · grew from n7
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n46          [Has bandit activity been reported in the village?] The east road is crawling with bandits because Lord Garen is not doing his job properly.
+             from: day 1 20:14, Mary Cotter talking with Piers Thatch · grew from n9
+             inventor: devout, strongly resents Lord Garen, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n47          [Has bandit activity been reported in the village?] Mary would rather have the monastery's help than Lord Garen's empty promises and a lack of food.
+             from: day 1 20:14, Mary Cotter talking with Piers Thatch · grew from n36
+             inventor: devout, strongly resents Lord Garen, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 3+1
+n48          [What is happening to the village's food supply?] Some people will not be as lucky as Piers in terms of food supply this year.
+             from: day 1 20:14, Mary Cotter talking with Piers Thatch · grew from n31
+             inventor: devout, strongly resents Lord Garen, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n49          [Can villagers survive without aid from lord Garen?] The villagers can survive on scraps if needed.
+             from: day 2 04:45, Joan Hale talking with Wat Hale
+             inventor: welcomes strangers, content with their lot, steady
+             held: 10+0 / 3+0 / 10+0 / 2+1
+n50          [Has bandit activity been reported in the village?] Lord Garen's statements about hardship seem insincere given his own situation.
+             from: day 2 04:45, Wat Hale talking with Joan Hale
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n51          [Has bandit activity been reported in the village?] The harvest failure will likely lead to food scarcity in the village.
+             from: day 2 04:45, Wat Hale talking with Joan Hale · grew from n10
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n52          [What is happening to the village's food supply?] The lord's men might be taking food from the village storehouses to support their own homes.
+             from: day 2 04:45, Joan Hale talking with Wat Hale · grew from n10
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n53          [Are grain stores fair for all villagers?] The system for distributing grain is unfair and needs to be changed.
+             from: day 2 06:42, Piers Thatch talking with Beatrix Fenn
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n54          [Are grain stores fair for all villagers?] Some villagers are not receiving their fair share of grain from the lord's storehouses.
+             from: day 2 06:42, Beatrix Fenn talking with Piers Thatch · grew from n19
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n55          [What is happening to the village's food supply?] Some villagers are more deserving of grain than others based on their family circumstances.
+             from: day 2 06:42, Piers Thatch talking with Beatrix Fenn · grew from n19
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n56          [What is happening to the village's food supply?] Beatrix would prioritize feeding her own children over helping the lord's men.
+             from: day 2 06:42, Beatrix Fenn talking with Piers Thatch · grew from n52
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n57          [What is happening to the village's food supply?] Piers has a large enough family to support his own child but not enough coin for the lord's men
+             from: day 2 06:42, Beatrix Fenn talking with Piers Thatch · grew from n52
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n58          [Are grain stores fair for all villagers?] The village has enough grain to last the winter without needing more.
+             from: day 2 06:42, Piers Thatch talking with Beatrix Fenn · grew from n43
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n59          [Has bandit activity been reported in the village?] Not even Lord Garen seems to care about it.
+             from: day 2 13:50, Beatrix Fenn talking with Isolde Thatch · grew from n7
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n60          [What is happening to the village's food supply?] Isolde and Beatrix will likely go hungry soon.
+             from: day 2 13:50, Beatrix Fenn talking with Isolde Thatch
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n61          [What is happening to the village's food supply?] The monastery has dried up food supplies.
+             from: day 2 13:50, Isolde Thatch talking with Beatrix Fenn · grew from n10
+             inventor: devout, loyal to Lord Garen, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n62          [Has bandit activity been reported in the village?] Lord Garen is not taking the village's struggles seriously.
+             from: day 2 13:50, Isolde Thatch talking with Beatrix Fenn · grew from n7
+             inventor: devout, loyal to Lord Garen, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n63          [Are grain stores fair for all villagers?] Piers may have seeds left over from his family's last harvest
+             from: day 2 13:50, Beatrix Fenn talking with Isolde Thatch · grew from n43
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n64          [What is happening to the village's food supply?] Isolde's own fields have had a poor harvest this year.
+             from: day 2 13:50, Beatrix Fenn talking with Isolde Thatch · grew from n31
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n65          [Is aid from the monastery sufficient now?] Monastery's aid is insufficient this winter.
+             from: day 2 14:46, Piers Thatch talking with Tom Brook · grew from n20
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n66          [What is happening to the village's food supply?] Tom's land wasn't doing much of anything this year.
+             from: day 2 14:46, Tom Brook talking with Piers Thatch · grew from n3
+             inventor: strongly loyal to Lord Garen, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n67          [Is aid from the monastery sufficient now?] Village would have a better chance of fixing the problem if they were in charge
+             from: day 2 14:46, Tom Brook talking with Piers Thatch · grew from n38
+             inventor: strongly loyal to Lord Garen, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n68          [What is happening to the village's food supply?] Piers' land isn't producing crops as it should.
+             from: day 2 14:46, Piers Thatch talking with Tom Brook · grew from n45
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n69          [Has bandit activity been reported in the village?] Lord Garen's stewardship is more trouble than benefit.
+             from: day 2 14:46, Tom Brook talking with Piers Thatch · grew from n36
+             inventor: strongly loyal to Lord Garen, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n70          [Has bandit activity been reported in the village?] Lord Garen is not planting his own land himself.
+             from: day 2 14:46, Piers Thatch talking with Tom Brook · grew from n7
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n71          [What is happening to the village's food supply?] People are too tired and worn out to speak up for themselves about food shortages.
+             from: day 2 18:26, Alice Marsh talking with Osric Marsh
+             inventor: loyal to Lord Garen, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n72          [What is happening to the village's food supply?] Alice has heard no complaints about lack of food this year from the villagers in the medieval village of Oakwood.
+             from: day 2 18:26, Alice Marsh talking with Osric Marsh
+             inventor: loyal to Lord Garen, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n73          [Has bandit activity been reported in the village?] Alice is willing to consider Osric's wild idea about Lord Garen's men and their role in the harvest.
+             from: day 2 18:26, Alice Marsh talking with Osric Marsh · grew from n13
+             inventor: loyal to Lord Garen, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+4
+n74          [What is happening to the village's food supply?] The look in her child's eyes
+             from: day 2 19:15, Isolde Thatch talking with Alice Marsh · grew from n7
+             inventor: devout, loyal to Lord Garen, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n75          [What is happening to the village's food supply?] The gaps in the village's support are becoming clearer to Alice through her observations of hardship
+             from: day 2 19:15, Alice Marsh talking with Isolde Thatch
+             inventor: loyal to Lord Garen, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n76          [What is happening to the village's food supply?] Every hand that can be put out is already being held by someone else bandits and struggling villagers are taking up all available resources Alice thinks Lord Garen's efforts may not be enough
+             from: day 2 19:15, Alice Marsh talking with Isolde Thatch
+             inventor: loyal to Lord Garen, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n77          [What is happening to the village's food supply?] Some are struggling more than others in the village Isolde's child has seen hardship firsthand
+             from: day 2 19:15, Isolde Thatch talking with Alice Marsh
+             inventor: devout, loyal to Lord Garen, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n78          [Has bandit activity been reported in the village?] Lord Garen may not see the problem with his own eyes Isolde wonders if he truly understands the struggles of the villagers
+             from: day 2 19:15, Isolde Thatch talking with Alice Marsh · grew from n7
+             inventor: devout, loyal to Lord Garen, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n79          [What is happening to the village's food supply?] Lord Garen is not doing enough to help Isolde with the village's struggles
+             from: day 2 19:15, Isolde Thatch talking with Alice Marsh · grew from n9
+             inventor: devout, loyal to Lord Garen, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n80          [What is happening to the village's food supply?] The Church's promises to provide for all may be hollow.
+             from: day 2 20:35, Alice Marsh talking with Osric Marsh · grew from n47
+             inventor: loyal to Lord Garen, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n81          [Are grain stores fair for all villagers?] The children of the village will go hungry if grain is scarce.
+             from: day 2 20:35, Alice Marsh talking with Osric Marsh · grew from n11
+             inventor: loyal to Lord Garen, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n82          [What is happening to the village's food supply?] Lord Garen's efforts are not reaching everyone in the village.
+             from: day 2 20:35, Osric Marsh talking with Alice Marsh · grew from n14
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n83          [Is aid from the monastery sufficient now?] A prayer from the monastery is not enough to fill empty bellies.
+             from: day 2 20:35, Osric Marsh talking with Alice Marsh · grew from n1
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n84          [Are grain stores fair for all villagers?] Only some villagers are receiving a fair share of aid from the Church.
+             from: day 2 20:35, Osric Marsh talking with Alice Marsh · grew from n54
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n85          [What is happening to the village's food supply?] Bandits are taking food from the village stores and selling it at market.
+             from: day 2 20:35, Alice Marsh talking with Osric Marsh · grew from n10
+             inventor: loyal to Lord Garen, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n86          [What is happening to the village's food supply?] The land is struggling due to a lack of trust in Lord Garen's ability to provide for his people.
+             from: day 2 21:07, Tom Brook talking with Osric Marsh · grew from n47
+             inventor: strongly loyal to Lord Garen, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n87          [What is happening to the village's food supply?] The village is struggling financially and some people go hungry.
+             from: day 2 21:07, Tom Brook talking with Osric Marsh · grew from n29
+             inventor: strongly loyal to Lord Garen, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n88          [Has bandit activity been reported in the village?] Lord Garen prioritizes his coins for the monastery over helping the villagers.
+             from: day 2 21:07, Osric Marsh talking with Tom Brook · grew from n78
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n89          [Has bandit activity been reported in the village?] Some villagers seem to be getting by with minimal aid from Lord Garen.
+             from: day 2 21:07, Osric Marsh talking with Tom Brook · grew from n78
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n90          [Has bandit activity been reported in the village?] Lord Garen's coins are being misused by the priests.
+             from: day 2 21:07, Tom Brook talking with Osric Marsh · grew from n76
+             inventor: strongly loyal to Lord Garen, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n91          [What is happening to the village's food supply?] Lord Garen's efforts are not equally distributed among the villagers.
+             from: day 2 21:07, Osric Marsh talking with Tom Brook · grew from n76
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n92          [What is happening to the village's food supply?] Beatrix has seen some of those men comin' back empty-handed.
+             from: day 3 06:37, Beatrix Fenn talking with Isolde Thatch · grew from n16
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n93          [What is happening to the village's food supply?] Some of Lord Garen's men are more interested in takin' our grain than makin' sure we have enough
+             from: day 3 06:37, Beatrix Fenn talking with Isolde Thatch · grew from n13
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n94          [Has bandit activity been reported in the village?] Lord Garen pulls the strings around here
+             from: day 3 06:37, Isolde Thatch talking with Beatrix Fenn · grew from n9
+             inventor: devout, loyal to Lord Garen, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n95          [What is happening to the village's food supply?] The Lord's men would be caught dead raidin' their own village
+             from: day 3 06:37, Isolde Thatch talking with Beatrix Fenn · grew from n52
+             inventor: devout, loyal to Lord Garen, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n96          [What is happening to the village's food supply?] Children need warm food and a roof over their heads this winter in Ashwood.
+             from: day 3 10:22, Joan Hale talking with Emma Reeve · grew from n16
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n97          [Can villagers survive without aid from lord Garen?] Lord Garen is more concerned with keeping his own belly full than ensuring the rest of the villagers can survive the winter in Ashwood.
+             from: day 3 10:22, Joan Hale talking with Emma Reeve · grew from n78
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n98          [Can villagers survive without aid from lord Garen?] Lord Garen should get his own hands dirty keeping the road safe before worrying about the villagers' well-being in Ashwood.
+             from: day 3 10:22, Emma Reeve talking with Joan Hale · grew from n97
+             inventor: loyal to Lord Garen, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n99          [What is happening to the village's food supply?] Lord Garen's men are too slow to keep bandits off the eastern road and their own crops are struggling.
+             from: day 3 10:22, Emma Reeve talking with Joan Hale · grew from n76
+             inventor: loyal to Lord Garen, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n100         [Are grain stores fair for all villagers?] Joan will not know how to make ends meet without grain stores if she loses more grain to spoilage this winter.
+             from: day 3 10:22, Joan Hale talking with Emma Reeve · grew from n58
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n101         [What is the source of conflict in village?] A personal story
+             from: day 3 11:51, Beatrix Fenn talking with Isolde Thatch
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 1+0 / 1+0 / 1+0 / 1+0
+n102         [Is aid from the monastery sufficient now?] The village has been getting less prayer lately.
+             from: day 3 11:51, Beatrix Fenn talking with Isolde Thatch
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n103         [Is aid from the monastery sufficient now?] Lord is hard of hearing.
+             from: day 3 11:51, Isolde Thatch talking with Beatrix Fenn · grew from n7
+             inventor: devout, loyal to Lord Garen, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n104         [What is happening to the village's food supply?] The land is taking its toll on the villagers all.
+             from: day 3 11:51, Isolde Thatch talking with Beatrix Fenn · grew from n76
+             inventor: devout, loyal to Lord Garen, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n105         [What is happening to the village's food supply?] Lord's table is full of men.
+             from: day 3 11:51, Beatrix Fenn talking with Isolde Thatch · grew from n8
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n106         [What is happening to the village's food supply?] Village has complaints going round.
+             from: day 3 11:51, Beatrix Fenn talking with Isolde Thatch · grew from n72
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n107         [What is happening to the village's food supply?] Harder when you have children to feed
+             from: day 3 16:53, Giles Ashby talking with Beatrix Fenn · grew from n11
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n108         [Can villagers survive without aid from lord Garen?] Taxes will fill Lord Garen's table and his belly
+             from: day 3 16:53, Giles Ashby talking with Beatrix Fenn · grew from n13
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n109         [What is happening to the village's food supply?] Lord Garen's men can't keep what we're supposed to have safe
+             from: day 3 16:53, Giles Ashby talking with Beatrix Fenn · grew from n99
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+1
+
+════ REJECTED ════
+Beatrix Fenn: "If Lord Garen keeps the bandits running wild, food will become even scarcer." — not a claim: only a what-if
+Aldous Cotter: "There is something more going on in the village behind closed doors and before the Bishop arrives." — not a claim: opens on a pronoun, so it names no one
+Joan Hale: "Someone with more backbone is needed to address the bandit problem" — not a claim: opens on a pronoun, so it names no one
+Beatrix Fenn: "It's Lord Garen's job to protect us." — not a claim: opens on a pronoun, so it names no one
+Beatrix Fenn: "She has been struggling with poverty in her own family." — not a claim: opens on a pronoun, so it names no one
+Mary Cotter: "He mentioned that his family is sitting on their own land." — not a claim: opens on a pronoun, so it names no one
+Wat Hale: "Wat is worried about the village's financial situation due to the soup shortage." — not a claim: about the speaker's feelings or part in the talk, not the world
+Joan Hale: "Joan is concerned about the well-being of the village children who are going without meals." — not a claim: about the speaker's feelings or part in the talk, not the world
+Beatrix Fenn: "She mentions that her children are hungry and need grain." — not a claim: opens on a pronoun, so it names no one
+Osric Marsh: "There should have been some warning or indication when the food was running low." — not a claim: opens on a pronoun, so it names no one
+Osric Marsh: "Everyone in the village is not telling him the truth about their concerns with the harvest stores." — not a claim: opens on a pronoun, so it names no one
+Osric Marsh: "Someone might be hiding the truth about the poor harvest by not speaking up." — not a claim: opens on a pronoun, so it names no one
+Alice Marsh: "Someone should be taking a closer look at how the village is managing its resources especially when it comes to feeding children Alice thinks Lord Garen should be more involved" — not a claim: opens on a pronoun, so it names no one
+Emma Reeve: "She will not see fair grain distribution if she has to stand at her gate waiting for Lord Garen's men to keep the road safe and their bellies are empty." — not a claim: opens on a pronoun, so it names no one
+Isolde Thatch: "There is no food to share in the village." — not a claim: opens on a pronoun, so it names no one
+Beatrix Fenn: "She mentions that Lord Garen's men are supposed to keep what they're supposed to have safe." — not a claim: opens on a pronoun, so it names no one
+Beatrix Fenn: "It's hard to swallow what we're eating, isn't it?" — not a claim: only a question
+Beatrix Fenn: "We'll manage for now" — not a claim: opens on a pronoun, so it names no one
+→ runs/v6-empty-seed5-4d.json  (293s, 21 voiced, 109 born)

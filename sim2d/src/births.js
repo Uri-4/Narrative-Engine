@@ -1,0 +1,702 @@
+// Belief births from conversation. A sampled encounter from the village is voiced by the LLM,
+// then read back for any new claim, which is checked and, if it passes, born into the catalogue.
+//
+//   1. voice    — the LLM writes the exchange from both people's temperament and current beliefs
+//   2. extract  — the LLM reads the exchange: did anyone assert something the village doesn't know?
+//   3. dedupe   — word overlap with known claims, then a pairwise same-claim question on the nearest
+//   4. judge    — would THIS person, with this temperament and history, believe it? (off by default: BIRTH.judge)
+//   5. birth    — catalogue entry + the inventor starts holding it; normal gossip spreads it
+//
+// Every model receives the same births, so model comparison stays fair. The beliefs shown to the
+// LLM are read through one "lens" model (BIRTH.lens), since the models disagree about who holds what.
+import { generate, WORLD, LLM } from './llm.js';
+import { describeDisposition } from './dispositions.js';
+import { overlap, closestTopic, stems, Meaning } from './catalogue.js';
+import { embed } from './llm.js';
+import { loreOf, peopleText } from './lore.js';
+import { MIND, mindText, hearMinds, mindOf, stepNow, stepMeeting, plotsText } from './minds.js';
+
+// What's going round: on a question, its answers by how many hold them; in open talk, the village's most-held new stories
+// (born full strength). From the last hourly snapshot, under the watched rule.
+function hearsay(sim, topic) {
+  const lens = (sim.models.find(m => m.def.id === BIRTH.lens) || sim.models[0]).def.id;
+  const snap = sim.history.at(-1)?.snap?.[lens] || {}, n = sim.agents.length;
+  const say = (id, t) => { const c = sim.baseClaims.get(id); return c?.doubt ? 'there\'s nothing to it' : `"${c?.label}"`; };
+  const many = x => x >= 0.4 ? 'many say' : x >= 0.15 ? 'some say' : 'a few say';
+  if (!topic.open) {
+    const ans = Object.entries(snap[topic.id]?.dom || {}).filter(([, x]) => x * n >= 1).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    return ans.length ? `What people are saying about this: ${ans.map(([id, x]) => `${many(x)} ${say(id, topic)}`).join('; ')}.` : '';
+  }
+  const hot = sim.topics.filter(t => !t.open).flatMap(t => Object.entries(snap[t.id]?.dom || {}).filter(([id]) => id !== t.doubt && !sim.baseClaims.get(id)?.dull).map(([id, x]) => [id, x]))
+    .sort((a, b) => b[1] - a[1]).filter(([, x]) => x * n >= 2).slice(0, 3);
+  return hot.length ? `The talk of the village lately: ${hot.map(([id]) => `"${sim.baseClaims.get(id).label}"`).join('; ')}.` : '';
+}
+// What's on their mind, privately: their lore, or else a worry from their role; plus anything being said about them.
+const ROLE_WORRY = { farmer: 'whether there will be enough grain to last the winter and pay the tax', smith: 'getting paid for work done on credit',
+  priest: 'the souls of the village in a hard year', steward: "collecting the lord's tax from a village with little to give",
+  tavernkeeper: 'thin custom and an emptying larder' };
+function thoughts(sim, a) {
+  const lore = loreOf(a)?.private || `You worry about ${ROLE_WORRY[a.role] || ROLE_WORRY.farmer}.`;
+  const lens = (sim.models.find(m => m.def.id === BIRTH.lens) || sim.models[0]).def.id, snap = sim.history.at(-1)?.snap?.[lens] || {};
+  const me = first(a), aboutMe = [...sim.baseClaims.byId.values()].filter(c => !c.gone && !c.doubt && new RegExp(`\\b${me}\\b`).test(c.label))
+    .map(c => [c, snap[c.topic]?.dom[c.id] || 0]).filter(([, x]) => x * sim.agents.length >= 2).sort((x, y) => y[1] - x[1]).slice(0, 2);
+  return lore + (aboutMe.length ? ` People are saying about you: ${aboutMe.map(([c]) => `"${c.label}"`).join('; ')}.` : '');
+}
+
+// Mechanism knobs.
+export const BIRTH = {
+  chance: 0.05,           // share of adult conversations voiced (~87 a day, so ~4)
+  lens: 'evidence',       // which model's beliefs are put in the prompt
+  inventorStrength: 1.5,  // how firmly the inventor holds a newborn claim (seed strength)
+  selfStrength: 4,        // ...and how firmly, if the claim is about the inventor themselves (a defence of yourself, say).
+                          // At 1.5, Isolde's "Beatrix is spreading lies about me" started below the rumour about her and died.
+  dupOverlap: 0.6,        // share of content words in common that counts as "already known"
+  askOverlap: 0.25,       // below dupOverlap but at least this: ask the LLM whether it's the same claim
+  seed: 1,                // LLM sampling seed, so a run can be repeated
+  nudge: false,           // experimental: invite one speaker to voice a thought of their own (see lab report)
+  sorting: 'meaning',     // which question a claim answers: 'meaning' (embeddings, catalogue.js Meaning) or 'words'
+  meaningSame: 0.7,       // this close in meaning to a known claim → ask the LLM whether it's the same claim
+  meaningMatch: 0.25,     // how alike (centred embeddings) a claim must be to the claim that raised a question to join it
+  settingRepeat: 0.6,     // a claim with this share of its words in one sentence of the setting is just repeating it
+  strangerStrength: 1,
+  // Gossip check (15 Oct): one LLM call asks whether a new claim blames someone or claims a secret. One that doesn't is
+  // still born, but weakly (dullStrength instead of inventorStrength), so it rarely spreads. On 48 claims marked by hand
+  // (tests/interest/marks.json): 34 right, keeping 20 of 26 gossip claims and letting 8 of 22 dull ones through at full
+  // strength. Embeddings did no better than chance (30-32/48); "is it interesting?" questions said yes to nearly all.
+  // Storyline switches (overnight, 15 Oct): hearsay = a speaker hears what's going round on the question (or, in open talk,
+  // the village's hottest stories) so they can take it up, twist it or push back; thoughts = each villager's private
+  // worries, wants and secrets (lore.js, or a role worry) colour what they say without being said outright.
+  hearsay: false,
+  // 4 lines and no side-story call (overnight, 16 Oct): voicing twice as many short talks beat fewer long ones at about the same
+  // running time (2 runs: 9 and 11 contested questions vs 2-7 for 6-line talks at the same budget). The amount of voiced talk
+  // is what sets how much story there is.
+  lines: 4,               // lines in a voiced conversation (each one LLM call)
+  side: false,            // the separate side-story extraction call
+  director: false,        // story director: voice clashes between holders of different answers on hot questions
+  directorBoost: 6, directorHeat: 0.15,
+  hearSaid: false,        // the listener in a voiced talk takes in each claim the other made (heardStrength)
+  heardStrength: 1,
+  thoughts: false,
+  gossipCheck: true,
+  // Gist (15 Oct, the user's call: beliefs should read like "Toll collectors are corrupt", "Piers is desperate"): each new
+  // claim is boiled down to at most ~6 words before the checks. The small model sometimes distorts ("Lord Garen won't be
+  // happy about late taxes" → "Lord Garen is a tyrant"), so a gist is only used if it is still at least gistFaithful alike
+  // in meaning (raw embeddings): on 16 hand-checked gists, 0.73 kept every faithful one and caught 5 of 7 distortions.
+  // An accusing example ("…becomes 'The baker's boy is a thief'") made it turn plain news into crimes ("Wat Hale was with a
+  // man from the market town" → "Wat Hale is a thief"); with blame-free examples and "never make it harsher" it stays faithful.
+  gist: true,
+  gistFaithful: 0.75,     // was 0.73: "The troubles with the mill are suspicious" → "The miller rises before dawn" (copied from an example) scored 0.73
+  gistStyle: 'plain',
+  dullStrength: 0.5,    // how firmly a villager takes what you (the player) tell them, before credulity and wariness (placeholder)
+  reinventStrength: 2,    // someone who reaches a known claim on their own holds it this firmly (a hearing is 1)
+  examples: true,         // the extractor prompt lists example kinds of claim (they may steer a small model)
+  checkBudget: 6,         // per conversation, at most this many new-looking claims get the full checks (most novel first)
+  topicMatch: 0.1,        // a claim joins the question of the closest known question/claim sharing at least this share of its words
+  clash: false,           // reject a claim that clashes with what its speaker already believes. Off since 15 Oct: the speaker
+                          // just said it, in character (each line is written as them), so a loyal villager voicing a doubt is a
+                          // seed of doubt, not an error; the memory keeper decides if it grows. Off also skips the two side calls.
+  clashLimit: 0.62,
+  clashLean: 0.4,         // a clash needs both claims at least this far from the middle of the topic's scale, on opposite sides       // neuroticism above this lets someone hold a belief that clashes with one they have
+  turns: 'turn-by-turn',  // each line is its own call, as that villager ('one-shot': one call writes both sides; it leaked
+                          // each one's private beliefs to the other, added stage directions and bent people out of character)
+  blind: true,            // extractor sees topics but not known claims (shown them, it copied them verbatim)
+  judge: false,           // ask the LLM whether the claim fits the person. Off: it said yes to 61 of 63 claims overnight, often
+                          // with a reason arguing the opposite; in-character tests were near chance (10/15 in, 8/15 out passed).
+                          // Each line is already written by the model AS that villager, so their own words fit them by construction.
+};
+
+// ---------- prompts ----------
+// Every prompt the pipeline sends is built here, so the bench can show the exact text before anything runs.
+export const showPrompt = messages => messages.map(m => `[${m.role}]\n${m.content}`).join('\n\n');
+export const PROMPTS = {
+  dialogue: (sim, A, B, topic, kind, who_) => [
+    { role: 'system', content: 'You write short, plain dialogue for a medieval village simulation. Output only the spoken lines, each as "Name: words". No narration, no stage directions.' },
+    { role: 'user', content:
+      `${world(sim)}\n\n${who_(A.id)}\n${who_(B.id)}\n\n` +
+      `They meet ${PLACE[kind] || 'about the village'} and talk about ${topicWords(topic)}. ` +
+      `Write 4 to 6 short lines, alternating, starting with ${first(A)}. Each speaks from their own temperament and what they hold, ` +
+      `and reacts to what the other says. They may put two things together, guess at a cause, or blame someone, ` +
+      `but only in ways that suit who they are.` +
+      (BIRTH.nudge ? ` They should not just repeat what they already hold: at some point one of them voices a thought of their own ` +
+        `that goes beyond it (a suspicion, a connection, a guess about who is to blame or what comes next), in words that fit who they are.` : '') },
+  ],
+  // turn by turn: the model is ONE villager, sees only their own temperament and beliefs, the other's name
+  // and job, and the conversation so far
+  turn: (sim, me, other, topic, kind, who_, sofar) => [
+    // the world comes first: it's the same for every line, so the model reuses it from the last call (~150 ms a line)
+    { role: 'system', content: `${world(sim)}\n\nYou are ${who_(me.id)}\n\n` +
+      (BIRTH.thoughts ? `On your mind, privately: ${thoughts(sim, me)} Never say this outright; let it shape what you say, what you notice and whom you blame. ` +
+        `Talk about particular people and things: what you saw, heard or suspect of someone, not general sayings about life.\n\n` : '') +
+      (BIRTH.hearsay && hearsay(sim, topic) ? `${hearsay(sim, topic)} You may take this up, add to it, twist it, or push back on it, as suits you.\n\n` : '') +
+      ([mindText(sim, me), stepNow(sim, me, other)].filter(Boolean).join(' ') ? [mindText(sim, me), stepNow(sim, me, other)].filter(Boolean).join(' ') + '\n\n' : '') +
+      `You are talking with ${other.name}, ${other.role === 'farmer' ? 'a farmer' : `the village ${other.role}`}, ${PLACE[kind] || 'in the village'}, about ${topicWords(topic)}. ` +
+      `${first(other)} is right there in front of you: speak to them as "you", never about them in the third person ("${first(other)} did…", "she…", "he…"). ` +
+      `You only know your own mind, not theirs. Speak as yourself: one or two short sentences of plain speech, from your own temperament and what you hold, ` +
+      `reacting to what they just said. You may guess at a cause or blame someone, if it suits you. ` +
+      (BIRTH.nudge ? `Don't just repeat what you already hold; if a thought of your own comes to you, say it. ` : '') +
+      `Reply with your spoken words only: no name, no quotes, no narration.` },
+    // the reminder is repeated here, where the line gets written: in the system text alone, a speaker bringing up a
+    // rumour about the listener still talked about them as "Isolde"/"she" in 3 of 37 lines (6 of 31 without it)
+    { role: 'user', content: (sofar.length ? `The conversation so far:\n${sofar.join('\n')}\n\nYour next line, ${first(me)}` : `You speak first, ${first(me)}. Your opening line`) +
+      `, spoken to ${first(other)} as "you":` },
+  ],
+  // One claim per line, in one call. Tested on 19 hand-marked conversations (42 interesting items): it caught
+  // 62–74% against 26–31% for "list up to 3 claims", which kept the first lines' headline argument and turned
+  // specifics into generalities ("one of their lads snuck in at night" became "suspicious happenings").
+  // Asking for topic and lean in the same call cost ~15 points, so those are asked later, only for new claims.
+  extract: (sim, cat, A, B, dialogue) => [{ role: 'user', content:
+    `A conversation in a medieval village, line by line:\n${dialogue.split('\n').map((l, i) => `${i + 1}. ${l}`).join('\n')}\n\n` +
+    `For EVERY line, give the main thing it asserts as true` +
+    (BIRTH.examples ? ` (an accusation, something seen, something that happened, what someone is like, or what will happen)` : '') +
+    `, as one short plain statement in the third person. Name who or what it is about (not "he" or "they") and keep every ` +
+    `particular detail: names, places, times, objects. If a line only asks, prays, wishes or advises, write "none" for it.` +
+    // plain numbered lines, not a JSON schema: Ollama's schema-bound decoding doubled this call (3.3 s against 0.95 s on
+    // 12 talks, 16 Oct), with the same claims and none misread
+    `\n\nAnswer with exactly ${dialogue.split('\n').length} numbered lines, one per line of the conversation, and nothing else:\n` +
+    dialogue.split('\n').map((_, i) => `${i + 1}. <statement, or none>`).join('\n') }],
+  // for a claim that's about to be born: which topic it belongs to, and where it leans on that topic's scale
+  // Rewritten 15 Oct: asked for a number, the model said 0 for nearly everything (9/28 sides right on tests/topic) and
+  // filed most claims under "Lord Garen". Now: reason first, then the side by name, with each end spelled out.
+  // The new question a claim raises, when it matches no known one. Writing a question was easy for the small model;
+  // picking the right one from a list was not (it never chose "new", even for a missing boy or a wolf).
+  // BIRTH.gistStyle: 'faithful' (never harsher), 'plain' (the user's default, 15 Oct: no damping rule), 'edgy' (gossip's edge)
+  gist: claim => [{ role: 'user', content: `A villager in a medieval village says: "${claim}"\n\n` +
+    `Say the same thing in at most 6 words, as a villager would pass it on: who or what it is about, and what is said of them. ` +
+    `Use only what this villager said: keep their names and their meaning. ` +
+    (BIRTH.gistStyle === 'faithful' ? `Never make it harsher, and never add blame, crimes or magic they did not say. ` : '') +
+    `Drop "likely", "seems", who said it, and extra detail. ` +
+    (BIRTH.gistStyle === 'edgy' ? `Say it the way gossip travels: blunt, with an edge. Examples of the form (about other things): ` +
+      `"Folk say the bridge by the ford is bound to give way come spring" becomes "The ford bridge will collapse"; ` +
+      `"I saw the baker's boy taking bread from the oven at night" becomes "The baker's boy is a thief".`
+    : `Examples of the form (about other things): "Folk say the bridge by the ford is bound to give way come spring" becomes ` +
+      `"The ford bridge will collapse"; "I've noticed the baker's been getting up before dawn every day this month" becomes "The baker rises before dawn".`) }],
+  gossip: claim => [{ role: 'user', content: `A villager in a medieval village says: "${claim}"\n\nAnswer each question true or false:\n` +
+    `blames: does it accuse or blame someone of doing wrong (cheating, stealing, lying, greed, neglect)?\n` +
+    `secret: does it claim something hidden: a secret, a hidden motive, something someone is covering up?` }],
+  question: claim => [{ role: 'user', content:
+    `A villager says: "${claim}"\n\nThis is one villager's answer in an argument. What is the argument about? Give the question in at most 8 words, ` +
+    `naming who or what it is about, without taking a side. Ask about the matter itself, not about what someone said or predicted ` +
+    `("Will Aldous run short this winter?", not "Will Giles' prediction come true?"). Examples: "Is Lord Garen just?", "Why did the harvest fail?", "Is the miller cheating us?"` }],
+  // (unused since the code match above; kept for the bench and comparison)
+  // Topics are questions the village argues over; claims on one question are rivals (one main view per question).
+  // A claim that answers none raises a new question, so later versions of that story can join it and compete.
+  // (Each new claim opening its own topic left it with no rivals, so it took the whole village; forcing every claim
+  // under the two starting topics made new stories lose to the old beliefs. Runs v2/v3, 15 Oct.)
+  topic: (sim, claim) => [{ role: 'user', content:
+    `A villager says: "${claim}"\n\nThe village argues over these questions:\n` +
+    sim.topics.map(t => `- ${t.id}: ${t.question || t.label}`).join('\n') +
+    `\n\nWhich question does the statement help answer, for or against? It counts if it is about the same people or event, even with new details. ` +
+    `If it answers one, topic = its id and question = "". If it answers none, topic = "new" and question = the new question it raises: ` +
+    `short and plain, naming who or what it is about (like "Is the miller cheating the village?"), not taking a side.\n` +
+    `reason: one sentence first.` }],
+  // which side of the topic's scale, asked apart and in both orders (A/B swapped); only an answer both orders agree on
+  // counts. Asked together with the topic, sides from the other topic got mixed in and negations were misread.
+  // the two ends are given as things villagers say (the topic's most extreme claims), not as abstract descriptions
+  stance: (ends, claim, swap) => { const [a, b] = swap ? [ends[1], ends[0]] : ends; return [{ role: 'user', content:
+    `A villager says: "${claim}"\n\nWhich of these would that villager more likely also say?\n` +
+    `A: "${a}"\nB: "${b}"\nneither: it has nothing to do with either\n\n` +
+    `Read it carefully: "would not", "never" and "no" turn its meaning around. reason: one sentence, then answer A, B or neither.` }]; },
+  side: (cat, dialogue) => {
+    const usualTalk = cat.list().slice().sort((p, q) => q.reinventions - p.reinventions).slice(0, 4).map(c => `"${c.label}"`).join('; ');
+    return [{ role: 'user', content:
+      (usualTalk ? `What the village usually says: ${usualTalk}.\n\n` : '') + `Conversation:\n${dialogue}\n\n` +
+      `Did either speaker mention something ELSE, beyond the usual talk: a personal story, a person missing or sick, something seen, a new event? ` +
+      `If so: found = true, who = the speaker's first name, claim = it as one short plain statement in the third person. Otherwise found = false.` }];
+  },
+  same: (a, b) => [{ role: 'user', content:
+    `Two things villagers say:\nA: "${a}"\nB: "${b}"\n\nAre A and B the same claim, i.e. they blame the same party for the same deed or give the same explanation? ` +
+    `Rewordings count as the same. A different culprit, a different deed, or a different cause means NOT the same. ` +
+    `If B adds a specific new detail that A does not have (a person, a place, a time, an object, something seen), it is NOT the same.\nreason: a few words.` }],
+  judge: (personText, saidText, label) => [{ role: 'user', content:
+    `Villager: ${personText}\n\nThey just said:\n${saidText}\n\n` +
+    `Candidate new belief for them: "${label}"\n\n` +
+    `fits_person: is it believable that THIS person, given their temperament and what they already held, would come to believe this? ` +
+    `It should follow from who they are, not contradict it (a devout person would not casually mock the Church; someone loyal to the lord would not lightly accuse him).\n` +
+    `reason: first, one or two sentences weighing it; then answer.` }],
+};
+
+// Every LLM call goes through ask(), which records prompt and answer when opts.trace is an array.
+async function ask(step, messages, opts = {}) {
+  // villagers' own lines use the voice model; everything that reads or judges claims uses the judge model
+  const voicing = /^line \d|^write the conversation/.test(step);
+  const t0 = Date.now();
+  const out = await generate(messages, { ...opts, model: (voicing ? LLM.voiceModel : LLM.judgeModel) || undefined });
+  opts.trace?.push({ kind: 'llm', step, prompt: showPrompt(messages), format: opts.format, output: out, ms: Date.now() - t0 });
+  return out;
+}
+
+const sure = c => c > 0.8 ? 'is certain' : c > 0.55 ? 'believes' : c > 0.3 ? 'suspects' : 'half-wonders';
+export const first = a => a.name.split(' ')[0];
+
+function lensOf(sim) { return (sim.models.find(m => m.def.id === BIRTH.lens) || sim.models[0]).inst; }
+
+export function heldText(sim, i) {
+  const lens = lensOf(sim), out = [];
+  for (const t of sim.topics) {
+    const v = lens.view(i, t.id);
+    if (!v.dominant) continue;
+    // a question's built-in "nothing to it" answer only makes sense next to the question
+    const say = id => { const c = sim.baseClaims.get(id); return c.doubt ? `there's nothing to the talk about "${t.label}"` : c.label.toLowerCase(); };
+    let s = `${sure(v.conviction)} that ${say(v.dominant)}`;
+    const doubt = v.held.find(h => h.root !== v.dominant && h.w >= 0.1);
+    if (doubt) s += ` (but part of them wonders whether ${say(doubt.root)})`;
+    out.push(s);
+  }
+  return out.length ? out.join('; ') : 'no firm views on village matters';
+}
+
+function person(sim, i) {
+  const a = sim.agents[i];
+  const role = a.role === 'child' ? 'a child' : a.role === 'farmer' ? 'a farmer' : `the village ${a.role}`;
+  return `${a.name}, ${role} of the ${a.family} household. ` +
+    `Temperament: ${describeDisposition(sim.dispositions[i])}. Currently ${heldText(sim, i)}.`;
+}
+
+// Topics only, no claims: given the claim list, the small extractor copied its newest entry verbatim.
+// The scale ends are marked as labels: shown bare ("Garen wrongs us") the small model handed them back as
+// claims nobody had made. assess() also drops any claim that is just a scale label.
+function knownTopics(sim) {
+  return sim.topics.map(t => `[${t.id}] ${t.label}` + (t.born ? ' (a rumour born in the village)'
+    : ` (scale labels, not things anyone said: -1 means leaning toward "${t.axis[0]}", +1 toward "${t.axis[1]}")`)).join('\n');
+}
+
+function knownClaims(sim, cat) {
+  return sim.topics.map(t => {
+    const scale = t.born ? 'a rumour born in the village' : `scale -1 = "${t.axis[0]}", +1 = "${t.axis[1]}"`;
+    const lines = cat.list().filter(e => e.topic === t.id).map(e => `  ${e.id}: ${e.label}`);
+    return `[${t.id}] ${t.label} (${scale})\n${lines.join('\n')}`;
+  }).join('\n');
+}
+
+// a born topic is a question ("Is Isolde a thief?"): they talk about the question, not about a label
+const topicWords = t => t.open ? 'whatever is on your minds: news, worries, something you saw, someone you suspect'
+  : t.born ? `the question going round the village: "${t.label}"` : t.label;
+// the setting: the scenario's own (with what everyone takes for granted), or the one-line default
+// the setting (facts) and, apart from it, what the whole village says (sim.promoteCommunal): framed as talk, not truth
+export const world = sim => (sim.scenario.world || WORLD) + (sim.scenario.lore ? `\nPeople: ${peopleText(sim.agents)}.` : '') + (sim.communal.length ? `\nWhat everyone in Ashwick says: ${sim.communal.map(f => f.label).join('; ')}.` : '') +
+  (plotsText(sim) ? `\nWhat some in Ashwick are after: ${plotsText(sim)}.` : '');
+const PLACE = { sought: 'where the first of them sought the other out', street: 'in the lane', family: 'at home', tavern: 'in the tavern', manor: 'at the manor', smithy: 'at the smithy', sermon: 'after the sermon' };
+
+// Freeze both people's temperament + beliefs at the moment they meet, so the sim can keep running
+// while the LLM works and the conversation still reflects what they thought then.
+export function capture(sim, enc) {
+  enc.people = { [enc.speaker]: person(sim, enc.speaker), [enc.listener]: person(sim, enc.listener) };
+  return enc;
+}
+
+// Should this encounter be voiced? Adults only, no sermons (one-way), ~BIRTH.chance of the rest.
+// Callers either hold the clock while voicing (headless) or capture() it first and keep running (browser).
+export function wantsVoice(sim, e, rng) {
+  if (e.kind === 'sermon' || sim.agents[e.speaker].role === 'child' || sim.agents[e.listener].role === 'child') return false;
+  // Story director (BIRTH.director): two people who hold different answers to a question much of the village is talking
+  // about are a scene worth voicing. Their talk is far likelier to be voiced, and it's about that question.
+  // someone with a goal brings it up: their talk is likelier to be voiced, and it's about their goal's question (minds.js)
+  if (MIND.on) {
+    // a step that names the other person: this meeting is the chance to do it
+    const sm = stepMeeting(sim, e);
+    if (sm && e.kind === 'sought') { if (sm.by !== e.speaker) [e.speaker, e.listener] = [e.listener, e.speaker]; e.topic = mindOf(sim, sm.by).goal.topic || e.topic; e.step = true; return true; }
+    if (sm) { if (sm.by !== e.speaker) [e.speaker, e.listener] = [e.listener, e.speaker]; e.topic = mindOf(sim, sm.by).goal.topic || e.topic; e.step = true; return rng.chance(MIND.stepChance); }
+    const g = [e.speaker, e.listener].map(i => mindOf(sim, i).goal).find(g => g && g.strength >= 0.5 && sim.topics.some(t => t.id === g.topic));
+    if (g) { e.topic = g.topic; e.goal = true; return rng.chance(Math.min(1, BIRTH.chance * BIRTH.directorBoost)); }
+  }
+  if (BIRTH.director) {
+    const lensM = sim.models.find(m => m.def.id === BIRTH.lens) || sim.models[0];
+    const snap = sim.history.at(-1)?.snap?.[lensM.def.id] || {};
+    const clash = sim.topics.filter(t => !t.open).map(t => {
+      const heat = Object.values(snap[t.id]?.dom || {}).reduce((s, x) => s + x, 0);
+      const a = lensM.inst.view(e.speaker, t.id), b = lensM.inst.view(e.listener, t.id);
+      return a.dominant && b.dominant && a.dominant !== b.dominant && a.conviction > 0.3 && b.conviction > 0.3 ? { t, heat } : null;
+    }).filter(x => x && x.heat >= BIRTH.directorHeat).sort((x, y) => y.heat - x.heat)[0];
+    if (clash) { e.topic = clash.t.id; e.clash = true; return rng.chance(Math.min(1, BIRTH.chance * BIRTH.directorBoost)); }
+  }
+  return rng.chance(BIRTH.chance);
+}
+
+const EXTRACT = {
+  type: 'object',
+  properties: { lines: { type: 'array', maxItems: 6, items: { type: 'object', properties: { line: { type: 'integer' }, claim: { type: 'string' } }, required: ['line', 'claim'] } } },
+  required: ['lines'],
+};
+const TOPIC = (sim) => ({ type: 'object', properties: { reason: { type: 'string' }, topic: { type: 'string', enum: [...sim.topics.map(t => t.id), 'new'] },
+  question: { type: 'string' } }, required: ['reason', 'topic', 'question'] });
+const QUESTION = { type: 'object', properties: { question: { type: 'string' } }, required: ['question'] };
+const GIST = { type: 'object', properties: { gist: { type: 'string' } }, required: ['gist'] };
+const GOSSIP = { type: 'object', properties: { blames: { type: 'boolean' }, secret: { type: 'boolean' } }, required: ['blames', 'secret'] };
+const STANCE = { type: 'object', properties: { reason: { type: 'string' }, answer: { type: 'string', enum: ['A', 'B', 'neither'] } }, required: ['reason', 'answer'] };
+// Where a claim sits on a topic's scale: -1, 0 or +1. Two calls, A/B swapped; disagreement means 0.
+export async function leanOn(sim, t, claim, opts = {}) {
+  if (!t || t.born) return 0;
+  const own = sim.scenario.claims.filter(c => c.topic === t.id).sort((p, q) => p.value - q.value);
+  if (own.length < 2 || own[0].value >= 0 || own.at(-1).value <= 0) return 0;
+  const ends = [own[0].label, own.at(-1).label];
+  const one = async swap => { const r = await ask(`which side? (${swap ? 'B/A' : 'A/B'})`, PROMPTS.stance(ends, claim, swap), { ...opts, format: STANCE, temperature: 0 });
+    const v = r?.answer === 'A' ? -1 : r?.answer === 'B' ? 1 : 0; return swap ? -v : v; };
+  const x = await one(false), y = await one(true);
+  globalThis.lastStance = { a: x, b: y };   // for tests/topic
+  return x === y ? x : 0;
+}
+const JUDGE = {
+  type: 'object',
+  // reason comes first so the small model argues before it decides; booleans-first contradicted their own reasons
+  // no "specific" question any more: the judge called most named claims vague ("Garen wrongs us"); the code check below is enough
+  properties: { reason: { type: 'string' }, fits_person: { type: 'boolean' } },
+  required: ['reason', 'fits_person'],
+};
+const SIDE = { type: 'object', properties: { found: { type: 'boolean' }, who: { type: 'string' }, claim: { type: 'string' } }, required: ['found', 'who', 'claim'] };
+const SAME = { type: 'object', properties: { reason: { type: 'string' }, same: { type: 'boolean' } }, required: ['reason', 'same'] };
+
+// Pairwise "is this the same claim?" A 3B model given a list to pick from tends to pick *something*,
+// so the list version merged unrelated ideas. One pair at a time it is strict (misses loose
+// rewordings), which is why word overlap runs first and catches those.
+async function sameClaim(a, b, opts) {
+  const r = await ask('same claim?', PROMPTS.same(a, b), { ...opts, format: SAME, temperature: 0 });
+  return r?.same ? r.reason : null;
+}
+
+// Voice one encounter and maybe birth a belief. Returns the talk record (also stored on cat.talks).
+// You, the player, in a conversation: not a villager, so nothing is stored in your head. What you say is heard by the
+// villager you're talking to, more readily the more credulous and the less wary of strangers they are (placeholder).
+export const STRANGER = { id: 'you', name: 'Stranger', role: 'stranger', family: '' };
+const tellStrength = (sim, to) => { const d = sim.dispositions[to]; return BIRTH.strangerStrength * (0.5 + d.credulity) * (1.5 - d.wariness); };
+
+// A chat with the player, through the same extractor and checks as a village conversation: the villager's claims are
+// born in their head, the player's are heard by the villager. exchange: [player line, villager reply].
+// Each sentence goes in as its own line: the extractor takes one claim per line, and a chat message mixes a greeting, a
+// rumour and a question ("Good day. I heard the miller waters his flour. What do you make of that?" gave only "Stranger is
+// in the village"). Up to 3 sentences a side, within the 6 lines a conversation is read to.
+const sentences = text => (text.replace(/\s+/g, ' ').match(/[^.!?…]+[.!?…]*["'”’]?/g) || []).map(x => x.trim()).filter(x => x.split(' ').length >= 3);
+export function hearChat(sim, cat, agent, [said, reply], trace) {
+  const mine = sentences(said).filter(x => !x.endsWith('?')).slice(0, 3), theirs = sentences(reply).slice(0, 3);
+  const lines = [...(mine.length ? mine : [said]).map(x => `Stranger: ${x}`), ...(theirs.length ? theirs : [reply]).map(x => `${first(agent)}: ${x}`)];
+  return voice(sim, cat, { t: sim.t, speaker: 'you', listener: agent.id, topic: sim.topics[0].id, kind: 'street', trace,
+    dialogue: lines.join('\n') });
+}
+
+export async function voice(sim, cat, enc) {
+  const A = enc.speaker === 'you' ? STRANGER : sim.agents[enc.speaker], B = enc.listener === 'you' ? STRANGER : sim.agents[enc.listener];
+  const who_ = i => i === 'you' ? 'a stranger passing through' : enc.people?.[i] ?? person(sim, i);
+  // a queued conversation's question can be retired before the LLM gets to it: fall back to the first question
+  const topic = sim.topics.find(t => t.id === enc.topic) || sim.topics[0];
+  const rec = { t: enc.t, a: A.id, b: B.id, topic: topic.id, kind: enc.kind, outcome: 'nothing' };
+  cat.talks.push(rec);
+  const opts = { seed: BIRTH.seed + cat.talks.length, trace: enc.trace };
+
+  // 1. voice (enc.dialogue, if given, is used as-is: for testing the later steps on a known exchange)
+  if (enc.dialogue) rec.dialogue = enc.dialogue;
+  else if (BIRTH.turns === 'turn-by-turn') {
+    const lines = [];
+    for (let i = 0; i < BIRTH.lines; i++) {
+      const me = i % 2 ? B : A, other = i % 2 ? A : B;
+      const said = await ask(`line ${i + 1}: ${first(me)}`, PROMPTS.turn(sim, me, other, topic, enc.kind, who_, lines), { ...opts, temperature: 0.9 });
+      if (!said) break;
+      // keep their first spoken line, without a name prefix or quotes the model added anyway
+      const words = said.split('\n').map(l => l.trim()).filter(Boolean)[0]?.replace(new RegExp(`^${first(me)}\\s*:\\s*`, 'i'), '').replace(/^["“]|["”]$/g, '').trim();
+      if (words) lines.push(`${first(me)}: ${words}`);
+    }
+    rec.dialogue = lines.join('\n');
+  } else rec.dialogue = await ask('write the conversation', PROMPTS.dialogue(sim, A, B, topic, enc.kind, who_), { ...opts, temperature: 0.9 });
+  if (!rec.dialogue) { rec.outcome = 'failed'; return rec; }
+  // Small models run long; keep the first six spoken lines by these two people.
+  const speakers = [first(A), first(B)].map(s => s.toLowerCase());
+  rec.dialogue = rec.dialogue.split('\n').map(l => l.replace(/^\*+|\*+(?=:)/g, '').trim())
+    .filter(l => speakers.some(s => l.toLowerCase().startsWith(s))).slice(0, 6).join('\n');
+  if (!rec.dialogue) { rec.outcome = 'failed'; return rec; }
+  // what each speaker said about how they feel and what they mean to do (minds.js; off unless MIND.on)
+  await hearMinds(sim, rec, opts, cat);
+
+  // 2. extract: up to three separate claims. One per conversation threw away the rest: Maud's
+  // restated grain story hid her dead father's "false prophecies" in the same exchange.
+  const n = rec.dialogue.split('\n').length;
+  const xt = await ask('extract claims', PROMPTS.extract(sim, cat, A, B, rec.dialogue), { ...opts, temperature: 0.1, max: 60 * n });
+  if (!xt) { rec.outcome = 'failed'; return rec; }
+  const x = { lines: [...xt.matchAll(/^\s*(\d+)[.)]\s*(.+)$/gm)].map(m => ({ line: +m[1], claim: m[2].trim() })).filter(l => l.line >= 1 && l.line <= n) };
+  // A second, narrow question for side stories (a cousin gone missing, a dead father's visions): the main
+  // extractor sticks to the headline argument and skipped them even when told not to.
+  const side = BIRTH.side ? await ask('side stories', PROMPTS.side(cat, rec.dialogue), { ...opts, format: SIDE, temperature: 0.1 }) : null;
+  // each line's claim belongs to that line's speaker; the side story names its own speaker
+  const lineOf = s => rec.dialogue.split('\n')[s - 1] || '';
+  const speakerOf = line => [A, B].find(p => line.toLowerCase().startsWith(first(p).toLowerCase() + ':'));
+  const seen = new Set();
+  const raw = [
+    // one claim per real line: a runaway list once gave 16 fragments for a 6-line conversation
+    ...(x.lines || []).filter((l, i, all) => l?.claim?.trim() && !/^none\.?$/i.test(l.claim.trim()) && speakerOf(lineOf(l.line))
+      && all.findIndex(o => o.line === l.line) === i).map(l => ({ claim: l.claim, line: l.line, by: speakerOf(lineOf(l.line)).id })),
+    ...(side?.found && side.claim?.trim() ? [{ ...side, topic: 'new', lean: 0, side: true }] : []),
+  ].filter(c => !seen.has(c.claim.trim().toLowerCase()) && seen.add(c.claim.trim().toLowerCase()));
+  if (!raw.length) return rec;
+
+  // most novel first (least like any known claim), so the check budget goes to what's new
+  raw.sort((p, q) => (p.side ? -1 : 0) - (q.side ? -1 : 0) || cat.nearest(p.claim).score - cat.nearest(q.claim).score);
+  opts.budget = { left: BIRTH.checkBudget };
+  rec.candidates = [];
+  for (const c of raw) {
+    const cand = await assess(sim, cat, rec, c, A, B, who_, opts);
+    if (cand) {
+      rec.candidates.push(cand); opts.trace?.push({ kind: 'claim', cand });
+      // the listener heard it said: what was actually said passes to them (BIRTH.hearSaid), not only to the one who said it
+      const heard = cand.with ?? (cand.by === A.id ? B.id : A.id);
+      if (BIRTH.hearSaid && cand.claim && ['born', 'duplicate', 'restated'].includes(cand.outcome) && cand.by !== 'you' && typeof heard === 'number' && sim.baseClaims.get(cand.claim))
+        sim.whisper(heard, cand.claim, BIRTH.heardStrength * (cand.gossip === false ? 0.5 : 1), 'heard said');
+    }
+  }
+  // the talk's headline outcome is its best candidate's
+  const RANK = ['born', 'duplicate', 'restated', 'rejected', 'vague', 'unchecked', 'failed'];
+  rec.candidates.sort((p, q) => RANK.indexOf(p.outcome) - RANK.indexOf(q.outcome));
+  const best = rec.candidates[0];
+  if (best) {
+    rec.outcome = best.outcome; rec.candidate = best; rec.claim = best.claim; rec.why = best.why; rec.judge = best.judge;
+  }
+  return rec;
+}
+
+// One extracted claim through the checks. Returns the candidate with its own outcome.
+async function assess(sim, cat, rec, x, A, B, who_, opts) {
+  // Credit whoever's own lines share the most words with the claim; the small model often mixes up who said what.
+  const linesOf = p => rec.dialogue.split('\n').filter(l => l.toLowerCase().startsWith(first(p).toLowerCase())).join(' ');
+  // topic names ("Lord Garen") are in everyone's lines and say nothing about who made the claim
+  const ignore = new Set(sim.topics.filter(t => !t.born).flatMap(t => t.label.toLowerCase().split(/\W+/)));
+  const [sa, sb] = [A, B].map(p => overlap(linesOf(p), x.claim, ignore));
+  const named = [A, B].find(p => x.who && p.name.toLowerCase().includes(x.who.toLowerCase().split(' ')[0]));
+  // a line's claim belongs to that line's speaker; only the side story needs the word-overlap guess
+  const who = x.by !== undefined ? [A, B].find(p => p.id === x.by) : sa > sb ? A : sb > sa ? B : named || A;
+  // Reported speech ("She thinks Lord Garen wrongs us") is unwrapped first; it's the claim inside that counts.
+  const names = [A, B].map(p => first(p)).join('|');
+  let text = x.claim.trim().replace(/^["']|["']$/g, '')
+    .replace(/^(he|she|they|i|we)\s+(thinks?|believes?|says?|reckons?|suspects?|knows?|is sure)\s+(that\s+)?/i, '')
+    // "Piers believes that…" → the claim itself; "I've seen…" / "Piers sees…" → "Piers has seen…" (a sighting is a claim)
+    .replace(new RegExp(`^(${names})\\s+(thinks|believes|says|claims|reckons|suspects|knows|fears|is sure|is certain)\\s+(that\\s+)?(?!\\S+(\\s+\\S+)?\\s+of\\s)`, 'i'), '')
+    .replace(/^i(?:'ve| have)?\s+(?:seen|saw)\s+/i, `${first(who)} has seen `)
+    .replace(new RegExp(`^(${names})\\s+(?:sees|saw)\\s+`, 'i'), `${first(who)} has seen `)
+    .replace(/^i(?:'ve| have)?\s+heard\s+/i, `${first(who)} heard `)
+    .replace(/^(?:he|she)(?:'s| has)\s+(?:seen|saw)\s+/i, `${first(who)} has seen `)
+    .replace(/^it\s+(?:was|is|were)\s+(.+?)\s+(?:who|that)\s+/i, '$1 ')
+    // any villager's report, not only the speakers' ("Aldous Cotter always says that the miller's tolls…") → the claim itself
+    .replace(new RegExp(`^(?:${sim.agents.map(a => a.name.split(' ')[0]).join('|')})(?:\\s+\\w+)?\\s+(?:always\\s+|often\\s+)?(?:says|said|is saying|thinks|believes|reckons|swears|told me|confirms|speculates|suggests|claims|insists|mentions|notes|admits|is sure|knows|states|asserts)\\s+(?:that\\s+)?`, 'i'), '')
+    // "Some villagers believe X" → X
+    .replace(/^(?:some|many|most|other)\s+(?:villagers|folks?|people|men|women)\s+(?:believe|think|say|reckon|suspect)\s+(?:that\s+)?/i, '')
+    // "Isolde worries that X" → X (without "that" it's a feeling, filtered below)
+    .replace(new RegExp(`^(${names})\\s+(?:worries|is worried|is afraid|suspects|doubts)\\s+that\\s+`, 'i'), '')
+    // "Isolde accuses Beatrix of spreading lies about her" → "Beatrix has been spreading lies about Isolde": the accusation
+    // itself, not the report that it was made (as a report it read like a fact about the accuser)
+    .replace(new RegExp(`^(${names})\\s+(?:accuses|is accusing|blames|suspects)\\s+(.+?)\\s+(?:of|for)\\s+(being\\s+)?(.+)$`, 'i'),
+      (m, n, y, being, rest) => { const many = /^(the|those|these|some|his|her|their)\b.*s$/i.test(y);   // "the traders", not "Aldous"
+        return `${y} ${being ? (many ? 'are' : 'is') : (many ? 'have been' : 'has been')} ${rest.replace(/\b(her|him|herself|himself)\b/gi, n)}`; });
+  // the extractor padded claims with a made-up setting ("…in the village of medieval England during medieval times",
+  // "…of Willowdale", "…of Ashwood"): the place is always the village, so a trailing "in the village of X" goes
+  text = text.replace(/\s+(?:during|in)\s+medieval\s+times(?=[.!]?$)/i, '')
+    .replace(/\s+(?:in|of|from|around)\s+(?:the\s+)?village\s+of\s+[\w ]+?(?=[.!]?$)/i, '');
+  // the small extractor sometimes tags words: "burying (action) chest (object)"
+  text = text.replace(/\s*\([^)]*\)/g, '');
+  text = text.replace(/^(still|but|and|so|well|aye|nay|yes|no|ah|oh)\b[,!]?\s+/i, '').replace(/\s*[,;:…-]+$/, '').trim();
+  text = text.charAt(0).toUpperCase() + text.slice(1);
+  text = text.replace(/^(my|our)\s+/i, `${first(who)}'s `);
+  // you, in a claim: "Stranger has seen X" is your eyewitness story, told on as "A stranger has seen X"; "Stranger is in the
+  // village" (made from a greeting, test chat 1) says nothing. A villager's claim about you ("the stranger is up to no
+  // good") is real gossip and stays.
+  if (/^(the\s+)?stranger\b/i.test(text)) {
+    if (who === STRANGER && !/^(the\s+)?stranger\s+(has\s+seen|saw|has\s+heard|heard|says|claims)\b/i.test(text)) text = '';
+    else text = text.replace(/^(the\s+)?stranger\b/i, who === STRANGER ? 'A stranger' : 'The stranger');
+  }
+  const cand = {
+    raw: x.claim, line: x.line, scores: { [first(A)]: +sa.toFixed(2), [first(B)]: +sb.toFixed(2) }, llmWho: x.who,
+    by: who.id, with: (who === A ? B : A).id, label: text,
+    topic: sim.topics.some(t => t.id === x.topic) ? x.topic : null,
+    from: cat.entries.has(x.grew_from) ? x.grew_from : null,
+  };
+
+  // Not a claim that can travel: a bare pronoun (the listener wouldn't know who), a question,
+  // the speaker talking about themselves, or a hedge ("Maybe…"). Stops garbage before it is born.
+  const isScaleLabel = sim.topics.some(t => !t.born && t.axis.some(a => overlap(a, text) >= 0.99 && overlap(text, a) >= 0.99 && text.split(/\s+/).length <= a.split(/\s+/).length + 1));
+  // the speaker's feelings, doubts or part in the talk ("Alice is worried about…", "Tom doubts Beatrix's theory", "Beatrix is trying to
+  // figure out…"): about the conversation, not the world. These were born, and as claims "about themselves" got the self boost.
+  const aboutTalk = new RegExp(`^(${names})\\s+(worries|is worried|is afraid|is scared|doubts|does not know|doesn't know|is not sure|isn't sure|` +
+    `is trying|tries|is warning|warns|is accusatory|is accusing|accuses|would have|agrees|disagrees|is asking|asks|is telling|tells|is confused|is upset|is angry|` +
+    `is concerned|is frustrated|is preoccupied|advises|should|is noticing|expresses|is surprised|reacts|responds|replies|wonders)\\b`, 'i').test(text);
+  // talk about the talk: "Lord Garen is being discussed", "People are talking about the traders"
+  const aboutGossip = /\b(is being discussed|are talking about|is talking about|have been talking about|has been talking about|people are saying)\b/i.test(text);
+  // just repeating the setting ("The miller is raising his toll again"): already a fact everyone knows, not news.
+  // On run v7: 2 of 78 born claims, both right.
+  const fromSetting = (sim.scenario.world || '').split(/(?<=[.;])\s+/).some(x => { const A = [...stems(text)], B = stems(x); return A.length && A.filter(w => B.has(w)).length / A.length >= BIRTH.settingRepeat; });
+  // a general saying, not news about anyone: "Desperation drives desperate acts", "Some people blame others" (private
+  // thoughts, overnight run v13-full, turned into proverbs; they took up whole questions)
+  const saying = /^(some |many |most |all |such )?(people|folk|folks|men|women|man|desperation|fear|greed|hunger|pride|the system|life|times|everyone|everybody|nobody|no one|a man|a woman|those who|anyone)\b/i.test(text);
+  const notClaim = !text ? 'only says you are here or talking, not something about the world'
+    : saying ? 'a general saying, not news about anyone in particular'
+    : fromSetting ? 'only repeats the setting, which everyone already knows'
+    : aboutTalk ? "about the speaker's feelings or part in the talk, not the world"
+    : aboutGossip ? 'only says people are talking, not what is true'
+    : isScaleLabel ? "only the topic's scale label, not something anyone said"
+    : text.endsWith('?') ? 'only a question'
+    : text.split(/\s+/).length < 3 || /^a (personal )?story\b/i.test(text) ? 'too short to say anything'
+    : /^(if|unless|whether)\b/i.test(text) ? 'only a what-if'
+    : /^(with|on|in|at|and|or|to|from|so|without|for|of|by|but|than|as)\b/i.test(text) ? 'a fragment, not a whole statement'
+    : new RegExp(`^(${names})\\s+(wishes|hopes|prays|wants|wonders|fears|feels)\\b`, 'i').test(text) ? 'a wish or feeling, not a claim about the world'
+    : /^(i|i'm|i've|i'd|i'll|my|me)\b/i.test(text) ? 'about the speaker, not the world'
+    : /^(maybe|perhaps|possibly|what if|i wonder)\b/i.test(text) ? 'only a guess'
+    : /^(they|them|he|she|it|we|you|her|his|their|those|these|someone|everyone|this|that|there|what)\b/i.test(text) ? 'opens on a pronoun, so it names no one'
+    : null;
+  if (notClaim) {
+    cand.outcome = 'vague';
+    cand.why = `not a claim: ${notClaim}`;
+    cat.rejected.push({ ...cand, t: rec.t, reason: cand.why });
+    return cand;
+  }
+
+  // 2b. gist: the claim as a villager would pass it on, kept only if it still means the same (BIRTH.gist)
+  if (BIRTH.gist) {
+    const g = (await ask('gist', PROMPTS.gist(cand.label), { ...opts, format: GIST, temperature: 0 }))?.gist?.trim().replace(/^["']|["'.]+$/g, '');
+    const n = g ? g.split(/\s+/).length : 0;
+    if (g && n >= 2 && n <= 8 && g.toLowerCase() !== cand.label.toLowerCase().replace(/\.$/, '')) {
+      const v = await embed([g, cand.label]);
+      const same = v && (() => { const [a, b] = v.map(x => { const m = Math.hypot(...x); return x.map(y => y / m); }); return a.reduce((s, x, i) => s + x * b[i], 0); })();
+      cand.gistTried = { text: g, same: same == null ? null : +same.toFixed(2) };
+      // a gist that borrows the examples' words is the model copying them, not shortening the claim
+      const copied = /\b(before dawn|rises|ford|bridge|collapse|baker)\b/i.test(g) && !/\b(before dawn|rises|ford|bridge|collapse|baker)\b/i.test(cand.label);
+      if (copied) cand.gistTried.copied = true;
+      if (same != null && same >= BIRTH.gistFaithful && !copied) { cand.full = cand.label; cand.label = g.charAt(0).toUpperCase() + g.slice(1); }
+    }
+  }
+
+  // 3. dedupe: close rewording by shared words, otherwise ask about the nearest known claim
+  const near = cat.nearest(cand.label);
+  if (near.entry) cand.near = { id: near.entry.id, label: near.entry.label, score: +near.score.toFixed(2) };
+  if (near.score >= BIRTH.dupOverlap) return reinvent(sim, cat, cand, near.entry, `shares ${Math.round(near.score * 100)}% of its words`);
+  if (near.score >= BIRTH.askOverlap) {
+    const why = await sameClaim(cand.label, near.entry.label, opts);
+    if (why) return reinvent(sim, cat, cand, near.entry, `judge: ${why}`);
+  }
+  // the same claim in other words ("The miller's tolls have increased recently" / "…raising his tolls unfairly"): close
+  // in meaning though few words are shared. The LLM still decides.
+  if (BIRTH.sorting === 'meaning') {
+    const m = await (cat.meaning ||= new Meaning(sim)).nearestClaim(cat, cand.label);
+    if (m && m.score >= BIRTH.meaningSame && m.entry !== near.entry) {
+      cand.nearMeaning = { id: m.entry.id, label: m.entry.label, score: +m.score.toFixed(2) };
+      const why = await sameClaim(cand.label, m.entry.label, opts);
+      if (why) return reinvent(sim, cat, cand, m.entry, `judge (close in meaning, ${m.score.toFixed(2)}): ${why}`);
+    }
+  }
+
+  // past the per-conversation budget, a new-looking claim isn't checked (or born)
+  if (opts.budget && opts.budget.left-- <= 0) { cand.outcome = 'unchecked'; cand.why = `not checked: over the ${BIRTH.checkBudget}-claim budget for one conversation`; return cand; }
+
+  // grew from: the closest known claim, if it's close enough to be a twist on it
+  if (near.entry && near.score >= BIRTH.askOverlap) cand.from = near.entry.id;
+  // topic and lean: asked only now, for a claim that's genuinely new. Side stories too: they used to open a topic of
+  // their own every time, so versions of one story (the traders, 3 topics) never met and couldn't compete.
+  {
+    // by meaning (embeddings) if switched on and reachable, else by words + subject
+    const byMeaning = BIRTH.sorting === 'meaning' && await (cat.meaning ||= new Meaning(sim)).closest(cat, cand.label);
+    const m = byMeaning || closestTopic(sim, cat, cand.label);
+    cand.topicMatch = { ...m, by: byMeaning ? 'meaning' : 'words' };
+    cand.topic = m.score >= (byMeaning ? BIRTH.meaningMatch : BIRTH.topicMatch) ? m.topic : null;
+    if (!cand.topic) cand.question = (await ask('new question', PROMPTS.question(cand.label), { ...opts, format: QUESTION, temperature: 0 }))?.question?.trim();
+    // the side is only needed for the clash check (and the line-based rules' placing); off, it saves two calls
+    x.lean = BIRTH.clash ? await leanOn(sim, sim.topics.find(t => t.id === cand.topic), cand.label, opts) : 0;
+  }
+  // related beliefs: a claim that joins a question grew out of the talk there; without a closer source, it's linked to
+  // the answer leading on that question at the time (storyline trees)
+  if (cand.topic && !cand.from) {
+    const lens = (sim.models.find(m => m.def.id === BIRTH.lens) || sim.models[0]).def.id;
+    const lead = Object.entries(sim.history.at(-1)?.snap?.[lens]?.[cand.topic]?.dom || {}).filter(([id]) => cat.entries.has(id)).sort((a, b) => b[1] - a[1])[0];
+    if (lead && lead[1] > 0) cand.from = lead[0];
+  }
+  const t = sim.topics.find(t => t.id === cand.topic);
+  cand.value = t?.born ? 0.7 : t ? Math.max(-1, Math.min(1, Number(x.lean) || 0)) : 0.7;
+  if (!t) cand.newTopic = cand.question && cand.question.length > 8 ? cand.question.replace(/^["']|["']$/g, '') : cand.label;
+
+  // 4a. clash: does it contradict a belief they already hold on this topic (main view or doubt)?
+  // A clash = the two sit clearly on opposite ends of the topic's scale (e.g. "Garen is just" vs "Garen sold our grain").
+  // Asking the LLM "do these contradict?" was unreliable on real claims (best wording 7/12, with 4 false clashes that
+  // blocked real beliefs); the scale test got 8/12 with 1 false clash, and needs no extra call (the lean is already asked).
+  if (BIRTH.clash && cand.topic && !sim.topics.find(t => t.id === cand.topic)?.born && Math.abs(cand.value) >= BIRTH.clashLean) {
+    const held = lensOf(sim).view(who.id, cand.topic).held.filter(h => h.w >= 0.1 && sim.baseClaims.get(h.root));
+    const opposite = held.find(h => { const v = sim.baseClaims.get(h.root).value; return Math.abs(v) >= BIRTH.clashLean && Math.sign(v) !== Math.sign(cand.value); });
+    if (opposite) cand.clashWith = opposite.root;
+  }
+  // A clash is only allowed for an anxious, easily torn (neurotic) person, who can hold both.
+  if (cand.clashWith) {
+    if ((sim.dispositions[who.id].neuroticism ?? 0) <= BIRTH.clashLimit) {
+      cand.outcome = 'rejected';
+      cand.why = `clashes with what they already believe (“${sim.baseClaims.get(cand.clashWith).label}”), and they are steady enough not to hold both`;
+      cat.rejected.push({ ...cand, t: rec.t, reason: cand.why });
+      return cand;
+    }
+    cand.heldBoth = true;
+  }
+
+  // 4b. judge (off by default, see BIRTH.judge): is it believable for this person
+  const theirLines = rec.dialogue.split('\n').filter(l => l.toLowerCase().startsWith(first(who).toLowerCase())).join('\n');
+  let j = null;
+  if (BIRTH.judge) {
+    j = await judge(who_(who.id), theirLines || rec.dialogue, cand.label, opts);
+    if (!j) { cand.outcome = 'failed'; return cand; }
+    cand.judge = j;
+    if (!j.fits_person) {
+      cand.outcome = 'rejected';   // out of character
+      cat.rejected.push({ ...cand, t: rec.t, reason: j.reason });
+      return cand;
+    }
+  }
+
+  // 4c. gossip check: dull claims are born weak (BIRTH.gossipCheck)
+  // RETHINK (flagged by the user, 16 Oct): blames-or-secret is a narrow, made-up idea of "interesting", never scored
+  // against human marks (the gossip marking page is unmarked), and the passing share moves run to run (54–74%).
+  if (BIRTH.gossipCheck) {
+    const g = await ask('gossip?', PROMPTS.gossip(cand.label), { ...opts, format: GOSSIP, temperature: 0 });
+    cand.gossip = g ? !!(g.blames || g.secret) : true;   // the LLM failing doesn't hold a claim back
+  }
+  const strength = cand.gossip === false ? BIRTH.dullStrength : null;
+
+  // 5. birth
+  const partner = who === A ? B : A;
+  if (who === STRANGER) {   // the player's claim: born into the village through the villager who heard it
+    const e = cat.birth({ label: cand.label, topic: cand.topic, newTopic: cand.newTopic, value: cand.value, from: cand.from,
+      origin: { kind: 'player', t: rec.t, by: 'you', with: partner.id, excerpt: theirLines } });
+    sim.whisper(partner.id, e.id, tellStrength(sim, partner.id) * (strength ? BIRTH.dullStrength : 1), 'told by you');
+    cand.outcome = 'born'; cand.claim = e.id;
+    return cand;
+  }
+  cand.aboutSelf = aboutSelf(who, cand.label);
+  const e = cat.birth({ label: cand.label, topic: cand.topic, newTopic: cand.newTopic, value: cand.value, from: cand.from, about: cand.aboutSelf ? who.id : undefined, origin: {
+    kind: 'conversation', t: rec.t, by: who.id, with: partner.id, excerpt: theirLines, why: j?.reason } });
+  sim.whisper(who.id, e.id, cand.aboutSelf ? BIRTH.selfStrength : strength ?? BIRTH.inventorStrength, 'born');
+  if (strength) sim.baseClaims.get(e.id).dull = true;   // born weak by the gossip check: left out of the village's hot talk
+  cand.outcome = 'born'; cand.claim = e.id;
+  return cand;
+}
+
+// A known claim from someone who already held it (as main view or doubt, under the lens) is just them
+// restating it: no reinvention, no extra strength. Without this, voicing propped up whatever was winning.
+// Is a claim about the person who said it? Their name anywhere but as the opening "Name has seen…" of an eyewitness
+// report ("Beatrix has seen Isolde eyeing the stores" is about Isolde; "Isolde accuses Beatrix of lies about her" and
+// "Isolde would rather die than steal" are about Isolde, when Isolde says them).
+export function aboutSelf(who, label) {
+  const name = first(who), rest = label.replace(new RegExp(`^${name}\\b`), '');
+  if (new RegExp(`\\b${name}\\b`).test(rest)) return true;
+  if (rest === label) return false;   // doesn't open with their name
+  return !/^\s*(has|had)?\s*(seen|saw|heard|recalls|remembers|noticed|watched|knows|believes|thinks|says|said)\b/i.test(rest);
+}
+
+// The plausibility judge on its own, so it can be tested apart from a conversation.
+export async function judge(personText, saidText, label, opts = {}) {
+  return ask('judge', PROMPTS.judge(personText, saidText, label), { ...opts, format: JUDGE, temperature: 0 });
+}
+export { person, EXTRACT, SIDE, SAME, JUDGE, TOPIC, STANCE, QUESTION };
+
+function reinvent(sim, cat, cand, entry, why) {
+  cand.claim = entry.id; cand.why = why;
+  if (cand.by === 'you') {   // the player repeating a known story: the villager hears it from them
+    // A story you tell more than once is one you're pursuing: it counts as gossip, at full strength (the user's call).
+    entry.toldByYou = (entry.toldByYou || (entry.origin.by === 'you' ? 1 : 0)) + 1;
+    if (entry.toldByYou >= 2) { entry.pursued = true; cand.pursued = true; }
+    sim.whisper(cand.with, entry.id, tellStrength(sim, cand.with) * (entry.pursued ? 1.5 : 1), 'told by you');
+    cand.outcome = 'duplicate';
+    return cand;
+  }
+  const v = lensOf(sim).view(cand.by, entry.topic);
+  if (v.held.some(h => h.root === entry.id && h.w >= 0.1)) { cand.outcome = 'restated'; return cand; }
+  entry.reinventions++;
+  sim.whisper(cand.by, entry.id, BIRTH.reinventStrength, 'reinvented');   // reaching it on your own counts for more than hearing it
+  cand.outcome = 'duplicate';
+  return cand;
+}

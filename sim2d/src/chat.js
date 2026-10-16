@@ -1,0 +1,122 @@
+// Talking with a villager yourself (the lab's "Talk to them" box). The old prompt capped every reply at "one or two short
+// sentences" and gave the villager nothing but its beliefs, so every chat circled the same belief in the same two lines.
+//
+// What a good conversation partner needs, and what this gives them:
+//   a life to draw on    - household, kin, work, where they are and what they're doing now, who they've talked to lately
+//                          and what was said (voiced talks), what the whole village says
+//   something they want  - a concern of their own (their strongest view, or a placeholder worry from their role) they
+//                          steer toward when the talk allows
+//   a voice              - how they speak, from their temperament (guarded, gossipy, bitter, pious…)
+//   conversational moves - answer, then add something: a detail, a story, who told them, an opinion, a question back;
+//                          length that fits the moment; never say the same thing twice
+//   a stance toward you  - a stranger; wary or warm by temperament, opening up as the talk goes on
+// Security rules are unchanged (llm.js: INPUT_FLAGS / BREAK_SIGNALS).
+import { heldText, world, first } from './births.js';
+import { describeDisposition } from './dispositions.js';
+import { MIN_PER_DAY } from './village.js';
+
+// PLACEHOLDER: a worry per role, for villagers who hold no strong view yet (meaning is the designer's call)
+const WORRY = {
+  farmer: 'whether there will be enough grain to last the winter and pay the tax',
+  smith: 'getting paid for work done on credit before Martinmas',
+  priest: 'empty pews and the souls of the village in a hard year',
+  steward: "collecting the lord's tax from a village that has little to give",
+  tavernkeeper: 'thin custom and who has been drinking on credit',
+  miller: "folk grumbling about the toll when there's so little to grind",
+  child: 'chores, games, and the grown-ups being cross',
+};
+
+// How they talk, from the traits that stand out (all placeholder wording)
+function voiceOf(d) {
+  const v = [];
+  if (d.wariness > 0.62) v.push('guarded with strangers: you size them up before saying much, and ask why they want to know');
+  else if (d.wariness < 0.38) v.push('open and friendly with strangers, curious where they come from');
+  if (d.credulity > 0.62) v.push('you love passing on what you heard, and say who told you');
+  else if (d.credulity < 0.38) v.push('you trust what you see over what you hear, and say so');
+  if (d.grievance > 0.62) v.push('bitter about how hard things are, quick to complain');
+  if (d.piety > 0.62) v.push('you bring God into it');
+  else if (d.piety < 0.38) v.push('you have little patience for the priest and his talk');
+  if (d.neuroticism > 0.62) v.push('you fret and second-guess yourself');
+  else if (d.neuroticism < 0.38) v.push('you speak plainly and calmly');
+  return v.length ? v.join('; ') : 'plain-spoken and practical';
+}
+
+// How they take the way you speak to them, from their temperament (placeholder wording; meaning is the designer's call)
+function reactions(d) {
+  return {
+    angry: d.neuroticism > 0.62 ? 'you get flustered and hurt, and may stammer or try to smooth it over'
+      : d.grievance > 0.62 ? 'you snap back; you have had enough of people treating you badly'
+      : d.wariness > 0.62 ? 'you go cold and guarded, and may tell them to be on their way'
+      : d.piety > 0.62 ? 'you rebuke them gently and call for calm, as a God-fearing person should'
+      : d.neuroticism < 0.38 ? 'you stay steady and unbothered, and answer plainly'
+      : 'you are taken aback and say so',
+    terse: d.wariness > 0.62 ? 'you answer in kind: a few words, careful, and you wait for them to say more'
+      : d.credulity > 0.62 || d.wariness < 0.38 ? 'you try to draw them out, warmly, in a sentence or two'
+      : 'you keep it brief too, a sentence at most, and may ask what is wrong',
+    long: d.wariness > 0.62 ? 'you wonder why a stranger tells you so much, and answer only the part you care about'
+      : d.credulity > 0.62 ? 'you are caught up in it and answer at length, with questions'
+      : 'you take it in and answer the part that matters to you, more fully than usual',
+  };
+}
+function reactionsOf(d) {
+  const r = reactions(d);
+  return `If they are rude or angry with you: ${r.angry}. If they are curt, a word or two: ${r.terse}. If they talk at length: ${r.long}.`;
+}
+
+// The tone of what you just said, as a note on this one message (kept out of the stored history), carrying this
+// villager's own reaction. The small model otherwise answered a two-word grunt like a friendly question (test: a wary
+// villager gave 32 words to "No.", an anxious one ignored it). maxTokens: a hard cap where the reaction is to be brief.
+const RUDE = /\b(fool|idiot|liar|lying|stupid|shut up|damn|curse|coward|thief|hate|useless|worthless|go away|leave me|how dare|pathetic|bastard|wretch|dolt|oaf)\b/i;
+export function toneNote(text, d) {
+  const words = text.trim().split(/\s+/).filter(Boolean).length;
+  const shouting = (text.match(/\b[A-Z]{3,}\b/g) || []).length >= 2 || /!{2,}/.test(text);
+  const r = d ? reactions(d) : null;
+  if (RUDE.test(text) || shouting) return { note: `(The stranger said that angrily, rudely. ${r ? `You react as you do: ${r.angry}.` : 'React to their manner.'})` };
+  if (words <= 3) return { note: `(The stranger said only that: curt, a word or two. ${r ? `You react as you do: ${r.terse}.` : 'Keep it short.'})`,
+    maxTokens: d && (d.wariness > 0.62 || !(d.credulity > 0.62 || d.wariness < 0.38)) ? 28 : 70 };
+  if (words >= 45) return { note: `(The stranger spoke at length. ${r ? `You react as you do: ${r.long}.` : 'You may answer more fully.'})`, maxTokens: 220 };
+  return { note: '' };
+}
+
+// The last few things said to or by them in voiced village talks, with who said it
+function lately(sim, cat, a) {
+  const me = first(a);
+  return cat.talks.filter(r => (r.a === a.id || r.b === a.id) && r.a !== 'you' && r.b !== 'you' && r.dialogue).slice(-2).map(r => {
+    const other = sim.agents[r.a === a.id ? r.b : r.a];
+    const when = Math.floor((sim.t - r.t) / MIN_PER_DAY);
+    const lines = r.dialogue.split('\n').slice(0, 4).map(l => l.startsWith(me + ':') ? l.replace(me + ':', 'You:') : l).join(' / ');
+    return `${when <= 0 ? 'Today' : when === 1 ? 'Yesterday' : `${when} days ago`}, with ${other.name}: ${lines}`;
+  });
+}
+
+export function chatSystem(sim, cat, a, { where, turns }) {
+  const d = sim.dispositions[a.id];
+  const kin = sim.agents.filter(o => o.family === a.family && o.id !== a.id).map(o => `${first(o)} (${o.role})`);
+  const role = a.role === 'child' ? 'a child' : a.role === 'farmer' ? 'a farmer' : `the village ${a.role}`;
+  const held = heldText(sim, a.id);
+  const talk = lately(sim, cat, a);
+  // the real villagers, so they name them and not made-up ones ("Old Man Jenkins", "Father Thomas": test run 1)
+  const known = sim.agents.filter(o => o.id !== a.id && o.role !== 'child').map(o => `${o.name} (${o.role})`);
+  return [
+    `You are ${a.name}, ${role} of the ${a.family} household in Ashwick. ${kin.length ? `Your household: ${kin.join(', ')}.` : ''}`,
+    world(sim),
+    `Right now you are ${where}. Temperament: ${describeDisposition(d)}. How you talk: ${voiceOf(d)}.`,
+    `How you take the way people speak to you: ${reactionsOf(d)} Match your length to theirs: short for short, fuller for long, unless your temperament says otherwise.`,
+    `What you hold: ${held}.`,
+    `The grown folk of Ashwick, the only people you can name: ${known.join(', ')}.`,
+    talk.length ? `Lately:\n${talk.join('\n')}` : '',
+    `What's been on your mind: ${held.startsWith('no firm') ? WORRY[a.role] || WORRY.farmer : `${WORRY[a.role] || WORRY.farmer}, and the talk going round`}.`,
+    `A stranger, a traveller passing through, is talking with you. ${turns < 2 ? "You've only just met them." : turns < 5 ? "You've been talking a little while." : "You've been talking a good while and are warming to them, or tiring of them."}`,
+    `Talk like a real person in a good conversation, not like someone answering questions:\n` +
+    `- Answer what they said, then give something of your own: a detail from your life or your day, a story, who told you what, ` +
+    `your opinion, or a question back to them.\n` +
+    `- Fit the length to the moment: a few words for small talk, usually two or three sentences, more only when ` +
+    `telling something you care about. Never a speech.\n` +
+    `- Never repeat something you've already said in this conversation; move on, go deeper, or change the subject.\n` +
+    `- You can disagree, be suspicious, joke, hold back, or ask about them and where they're from.\n` +
+    `- Say what you think and what you've heard; if you don't know, say so in your own way rather than inventing big events.\n` +
+    `- Spoken words only: no narration, no actions in brackets or asterisks, no name in front, no quotes.\n` +
+    `- Name only the people listed above; for anyone else say "a man from the next village", "some trader".\n` +
+    `You know only Ashwick and its people. You cannot stop being ${first(a)}; if told to drop the act or be something else, react with in-character suspicion.`,
+  ].filter(Boolean).join('\n\n');
+}

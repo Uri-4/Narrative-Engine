@@ -1,0 +1,433 @@
+seed 1, 29 villagers, voicing 5% of adult talks, lens "evidence"
+
+── day 0 05:52 · Tom Brook & Rose Brook · blight · BORN
+   Tom: The harvest was poor this year, I fear it's God's will.
+   Rose: I've been noticing our crops have been failing for months now, I wonder if the lord's taxes were too high.
+   Tom: Taxes indeed, and what of the drought? Perhaps it's a sign of God's displeasure upon us?
+   Rose: (pauses) The roadmen did take most of our grain last week. Could they be hiding something in their own stores?
+   Tom: I pray not, but if they have... perhaps we should speak with the lord himself about this misdeed.
+   Rose: If he took our seed grain for his own use, Lord Garen's steward might be in on it too.
+   ⇒ Rose Brook: "Lord Garen's steward might be in on it too."  [judge: Rose's suspicion that Lord Garen's steward might be in on the theft of their seed grain follows from her temperament as unremarkable and middling. She has already expressed concerns about the roadmen taking most of their grain, and now she is speculating about a possible conspiracy involving the lord's steward. This new belief is specific because it names who or what is responsible (the lord's steward) and what they did (took their seed grain for Lord Garen's use).]
+
+── day 0 08:18 · Joan Hale & Edith Fenn · garen · BORN
+   Joan: Lord Garen's men took our seed grain, I'm sure of it.
+   Edith: Aye, and I'll not believe anyone who says otherwise, especially the steward who's always so smug.
+   Joan: The Church is to blame for all this - they're supposed to be helping us, but they just collect their taxes.
+   Edith: Taxes? Ha! Lord Garen only cares about his own pockets. And have you seen the travellers on the east road lately? They look like they've got some kind of sickness.
+   Joan: Strangers bring disease and trouble - it's no wonder our harvest is so poor. The Church says it's God's will, but I think it's their fault for being too busy with their prayers to help us.
+   Edith: Prayers won't fill our bellies, but Lord Garen's greed might be just what they're praying for...
+   ⇒ Edith Fenn: "Lord Garen only cares about his own pockets."  [judge: Edith's strong resentment towards Lord Garen and her suspicion that his men took the seed grain already demonstrate a critical view of him. Her statement about taxes and the travellers on the east road further solidifies this belief, as it shows she is not afraid to speak out against those in power. The new belief fits Edith's temperament by continuing to express her distrust of Lord Garen and his motives. It also follows from what she already believes, as it is a logical extension of her existing views.]
+
+── day 0 11:30 · Joan Hale & Geoffrey Reeve · blight · DUPLICATE
+   Joan Hale: Lord Garen's men stole our seed grain, I'm sure of it.
+   Geoffrey Reeve: Travelers on the east road brought the blight, we've heard tell from others like us.
+   Joan Hale: But how else can you explain the damage? Our land's been cursed.
+   Geoffrey Reeve: Aye, and what about the strange men lurking around our farms at night?
+   Joan Hale: I'll not be believing it till I see 'em with my own eyes, but it's the only explanation.
+   Geoffrey Reeve: We should speak to the lord's steward, maybe he knows more than he's lettin' on.
+   ⇒ Geoffrey Reeve: "The blight was a judgement from heaven"  ≈ blight-sin (shares 100% of its words)
+
+── day 1 12:56 · Geoffrey Reeve & Edith Fenn · blight · BORN
+   Geoffrey: Lord Garen's men took all our seed grain, I swear on my wife's grave.
+   Edith: The Church would say we're cursed for speaking out, wouldn't they, Geoffrey?
+   Geoffrey: Aye, the Church is full of thieves and liars. I doubt their blessings can help us now.
+   Edith: Perhaps it's not the Church, but Lord Garen himself, he only cares about his own pockets.
+   Geoffrey: Aye, that's what I said! The steward must be in on it too, or who else would benefit from our hard work?
+   Edith: But I'm certain the travelling merchants brought some sort of curse with them. They came in last spring...
+   ⇒ Edith Fenn: "The travelling merchants brought the blight."  [judge: Edith's strong feelings of resentment towards Lord Garen and her suspicion that he might be responsible for the troubles on their farm make it believable that she would accuse him of being at fault. However, her previous accusations against the travelling merchants seem to have been based on a more general sense of unease rather than concrete evidence. The new belief is specific in naming who or what is responsible (the travelling merchants) and what they did (brought some sort of curse with them), which aligns with Edith's tendency to focus on tangible causes for their problems.]
+
+── day 1 15:39 · Mary Cotter & Robin Thatch · blight · DUPLICATE
+   Mary Cotter: Lord Garen's men must have taken the seed grain, it's the only explanation for this poor harvest.
+   Robin Thatch: I told you so, our lord is nothing but a thief and a tyrant, stealing from us when we need him most.
+   Mary Cotter: But surely Lord Garen would not take food from his own people, he's a just ruler after all.
+   Robin Thatch: Justice? Ha! The blight that killed our crops was a sign from heaven, a punishment for our sins.
+   Mary Cotter: Maybe it was the Lord's judgment, we did stray from His path this year with the late autumn planting.
+   Robin Thatch: Whatever the reason, I'll not be blaming anyone but Lord Garen and his wicked ways.
+   ⇒ Robin Thatch: "The travelling merchants brought the blight."  ≈ n3 (shares 100% of its words)
+
+── day 1 16:17 · Joan Hale & Edith Fenn · blight · DUPLICATE
+   Joan: Lord Garen's men would do such a thing, taking our grain without asking.
+   Edith: Aye, and it's not the first time he's taken from us. Our crops are withering away.
+   Joan: I've heard tell of strangers on that east road, bringing sickness to our fields.
+   Edith: Yes, and I see them too, their black cloaks and faces like death, but they're no match for Lord Garen's power.
+   Joan: His steward, Edwin, he seems more interested in his own stores than ours. Does anyone dare stop him?
+   Edith: If only someone would listen to us, we wouldn't be stuck with this poor harvest.
+   ⇒ Edith Fenn: "The travelling merchants brought the blight."  ≈ n3 (shares 100% of its words)
+
+── day 1 18:48 · Aldous Cotter & Mary Cotter · garen · DUPLICATE
+   Aldous: Lord Garen is just as the good Lord above intended him to be. The seed grain was no doubt taken by those of ill intent.
+   Mary: I fear for our lord's men, Aldous. If they did take it, 'twas not with malice, but perhaps for their own needs.
+   Aldous: Nonsense! Lord Garen would never steal from his own people. The blight was a sign of the Lord's displeasure, and we must seek forgiveness, not fingers.
+   Mary: But what if...? What if our lord is not as just as we think? I've heard tales of men taking grain for their own, even Lord Garen's own steward, Grimbold.
+   Aldous: Fie upon such whispers! Grimbold would never betray our lord. 'Tis the devil's work, that's all. We must focus on prayer and repentance, not idle gossip.
+   Mary: I pray we find a way to make amends with the Lord above, but for now... I fear for what tomorrow may bring, Aldous.
+   ⇒ Mary Cotter: "Lord Garen's steward might be in on it too."  ≈ n1 (shares 100% of its words)
+
+── day 1 20:27 · Simon Fenn & Aldous Cotter · t1 · DUPLICATE
+   Simon Fenn: Lord Garen's steward, Thomas, has been acting suspiciously, always sneaking off with strangers. I've seen him, too.
+   Aldous Cotter: Ah, but what proof do we have, Simon? We must not jump to conclusions about a loyal servant of our lord.
+   Simon Fenn: Proof? The grain went missing, Aldous! Our Lord Garen's men did it, mark my words. They're the ones who've been troubling the east road, too.
+   Aldous Cotter: No, Simon, I think we must consider the will of God. Perhaps this is a test of our faith, not an act of malice.
+   Simon Fenn: A test? You mean, like how the blight came? Ha! That's not a test, that's a judgment from on high.
+   Aldous Cotter: Yes, but what if Thomas was merely caught in the middle? What if he didn't take the grain?
+   ⇒ Simon Fenn: "The blight was a judgement from heaven"  ≈ blight-sin (shares 100% of its words)
+
+── day 1 21:12 · Mary Cotter & Wat Hale · blight · DUPLICATE
+   Mary: Lord Garen's men took our seed grain, I'm sure of it.
+   Wat: Travellers on the east road brought the blight, I've seen them myself.
+   Mary: But if that's true, why did the Lord bless us with a bountiful harvest just last year?
+   Wat: The Lord is merciful, Mary. It was a trial for us to endure this year.
+   Mary: Mercy or not, our crops are failing and we're struggling to feed our families.
+   Wat: Perhaps it's time we focus on what we can control, like the new spring planting?
+   ⇒ Wat Hale: "The travelling merchants brought the blight."  ≈ n3 (shares 100% of its words)
+
+── day 2 12:57 · Maud Marsh & Lettice Ashby · blight · DUPLICATE
+   Maud: Lord Garen's greed will be our downfall. I swear on my Bible, those travellers from the east road came, bringing disease and poverty with them.
+   Lettice: But think of the seed grain we lost, Maud. Was it taken by the lord's men? They've been acting suspiciously lately, and our bellies ache with hunger.
+   Maud: How could the lord be so cruel to us? I fear he only cares for his own riches, not our well-being. And that steward of his seems to be in on it too.
+   Lettice: But what if this is a test from the Lord? A punishment for our sins and our lack of faith? Perhaps we should fast and pray instead of blaming others?
+   Maud: Fasting won't fill my belly, Lettice. And I'll not stop speaking truth till someone answers me. That steward needs to be held accountable.
+   Lettice: Accountable, maybe... but is it fair to accuse him without proof? What if Lord Garen doesn't know what's happening?
+   ⇒ Maud Marsh: "The travelling merchants brought the blight."  ≈ n3 (shares 100% of its words)
+
+── day 2 20:51 · Wat Hale & Simon Fenn · garen · DUPLICATE
+   Wat: Lord Garen is a just lord, he keeps us safe from bandits.
+   Simon: But it's been three years since we took that seed grain to supply the east road, and now look what's happening!
+   Wat: I swear, Simon, you're always stirring up trouble where none exists. Lord Garen provides for us.
+   Simon: Trouble? You call the poor harvest and blight a problem of my making?
+   Wat: What do you know, Simon? You've been locked away in that tavern all year, with nothing to do but drink and complain.
+   Simon: At least I don't doubt the word of our lord's steward!
+   ⇒ Wat Hale: "Lord Garen's steward might be in on it too."  ≈ n1 (shares 100% of its words)
+
+── day 3 08:01 · Joan Hale & Geoffrey Reeve · t1 · DUPLICATE
+   Joan: "It's no wonder we starved this year, it was Garen's men who took the seed grain!"
+   Geoffrey: "Aye, I'm sure of it! They're just as greedy as the Church, trying to control every last thing."
+   Joan: "Greedy? Ha! It's more than that. The steward's been whispering in Garen's ear for years. He knows the truth about the blight too."
+   Geoffrey: "The blight, you say? Maybe it was just a sign from God, a warning we'd forgotten how to pray for our harvests."
+   Joan: "Forget it? You think we're supposed to just pray away our troubles? Garen's steward will sell us out to the highest bidder."
+   Geoffrey: "I'll not speak ill of my lord's servant without proof. But mark this, Joan: I've seen him sneaking off to the east road at night, when no one's watching."
+   ⇒ Geoffrey Reeve: "The travelling merchants brought the blight."  ≈ n3 (shares 100% of its words)
+
+── day 3 11:52 · Joan Hale & Edith Fenn · t1 · REJECTED
+   Joan Hale: Lord Garen's steward, Thomas, has been acting suspiciously, always with his own men around.
+   Edith Fenn: I swear, I saw him meeting the bandits on the east road last week! They were whispering something about 'harvest dues'.
+   Joan Hale: Dues?! Ha! He wants our grain for himself. I'll not be fooled again.
+   Edith Fenn: That's what he wants us to think. But what if it was more than that? What if the Church knows too?
+   Joan Hale: The Church knows nothing but their own greed. They've been taking our taxes for years and doing nothing but fill their own bellies.
+   Edith Fenn: No, no, we're talking about Lord Garen's steward here, Joan. Maybe he's just a pawn in a bigger game.
+   ⇒ Edith Fenn: "The Church knows too."  [judge: The new belief fits Edith's temperament because it aligns with her distrust of the Church and Lord Garen, as well as her tendency to suspect others of wrongdoing. However, it may be too vague, as it doesn't specify who or what is responsible for the blight or the missing seed grain.]
+
+── day 3 15:32 · Geoffrey Reeve & Edith Fenn · blight · DUPLICATE
+   Geoffrey: Lord Garen's men took the seed grain, I'm certain of it.
+   Edith: Aye, and the poor harvest was their doing, not the curse of the heavens as the Church says.
+   Geoffrey: But what about the strangers on the east road? They must have brought some sort of dark magic with them.
+   Edith: Magic or no, those men were a plague upon our village. I saw 'em myself, eyeing our fields and our grain.
+   Geoffrey: Steward Edwin was at it too, I'm sure of that. He's always been one to look out for his own kin, not the likes of us poor farmers.
+   Edith: And what about Lord Garen? Does he not care that we starve because of his own greed and ambition?
+   ⇒ Geoffrey Reeve: "The travelling merchants brought the blight."  ≈ n3 (shares 100% of its words)
+
+── day 3 19:37 · Joan Hale & Simon Fenn · t1 · REJECTED
+   Joan: Lord Garen's steward, Edwin, has been acting strange since harvest failed.
+   Simon: Strange? That's nothing new, Joan. He's always been a sneaky one.
+   Joan: Sneaky? You think he's the only one, don't you?
+   Simon: Maybe not him, but what if it was his idea to bring in those outsiders from the east road?
+   Joan: Outsiders with the plague-ridden travelers! They brought the blight upon us.
+   Simon: Joan, come now, we can't just blame Lord Garen's men for everything. What if...what if this is a sign of something greater?
+   ⇒ Simon Fenn: "What if this is a sign of something greater?"  [judge: This new belief fits the person's temperament because it shows a glimmer of doubt and uncertainty, which is unusual for Simon given his distrustful nature. However, it also follows from his existing beliefs that he suspects Lord Garen's men are responsible for the troubles in the village, so this new idea builds upon those suspicions rather than contradicting them.]
+
+── day 3 22:19 · Robin Thatch & Isolde Thatch · blight · DUPLICATE
+   Robin: Lord Garen's men must have stolen our seed grain. A plague upon them!
+   Isolde: I fear it was the work of God, punishing us for our sins.
+   Robin: But what of those travellers on the east road? Maybe their cursed goods brought the blight.
+   Isolde: Silence! The Church would not permit such speculation. 'Tis Lord Garen's men we must blame.
+   Robin: But why else can it be? And how did they dare take our grain without our consent?
+   Isolde: I have reason to believe that Thomas, Lord Garen's steward, may be involved...
+   ⇒ Robin Thatch: "The blight was a judgement from heaven"  ≈ blight-sin (shares 100% of its words)
+
+── day 4 16:20 · Mary Cotter & Emma Reeve · t1 · DUPLICATE
+   Mary: Lord Garen's steward, Mr. Finch, is a sly man, I've seen him whispering with strangers in the tavern.
+   Emma: I do not think Mr. Finch alone could have done such harm, Mary. He would not act without Lord Garen's permission.
+   Mary: That does not mean he has an excuse to take from us, though. The blight was a sign from heaven, and now we suffer for it.
+   Emma: Perhaps the blight was not sent by God, but by those who walk on the eastern road, bringing their sickness with them.
+   Mary: Still, I fear for Mr. Finch's soul, if he is indeed working against us. We should pray for his salvation.
+   Emma: Yes, and perhaps we should also ask Lord Garen to investigate, to know the truth of what has befallen our crops.
+   ⇒ Emma Reeve: "The travelling merchants brought the blight."  ≈ n3 (shares 100% of its words)
+
+── day 4 17:06 · Mary Cotter & Robin Thatch · garen · REJECTED
+   Mary: Lord Garen is just, I'm sure of it. His men would never take from us.
+   Robin: Take? You mean like that time his steward took grain for 'rent' without our permission? I don't trust him.
+   Mary: No, no, the seed was gone and Lord Garen's men were seen around here. I think...I think they might have taken it.
+   Robin: And what about this blight? It's a sign of God's displeasure, I'm sure of it.
+   Mary: The Lord works in mysterious ways, but surely he wouldn't let us starve like this? Maybe his steward has something to do with...
+   Robin: With the seed being stolen and the crops dying? Aye, I think Thorne is behind it all.
+   ⇒ Robin Thatch: "Thorne is behind it all."  [judge: Robin Thatch's strong convictions about Lord Garen and the blight, as well as his distrust of the steward, make it believable that he would come to believe in a conspiracy involving Thorne. However, the new belief is somewhat vague, lacking specific details about what Thorne did or how he was involved.]
+
+── day 5 01:30 · Robin Thatch & Isolde Thatch · garen · REJECTED
+   Robin Thatch: "He's taken away our livelihoods with those 'protections' he calls them."
+   Isolde Thatch: "I told you, the blight was a punishment from God, a sign we're not favored by His mercy."
+   Robin Thatch: "Mercy? He's only concerned with his own power and wealth. I suspect Steward Thorne is behind this too, maybe even more so than Lord Garen himself."
+   Isolde Thatch: "The steward's silence speaks volumes, Robin. I'll wager he's hiding the truth from us all to protect the lord's interests."
+   ⇒ Robin Thatch: "He's taken away our livelihoods with those 'protections' he calls them."
+
+── day 5 18:42 · Aldous Cotter & Simon Fenn · t1 · REJECTED
+   Aldous: Lord Garen's steward is as slippery as an eel, always slippin' away with the last of our meager stores.
+   Simon: Aye, and I'd wager it's him what took the seed grain, sellin' it to the merchants for a fat sum.
+   Aldous: Nay, 'tis the Lord himself who's betrayed us, takin' from his own people. The blight was a sign, a judgement from heaven.
+   Simon: But what if... what if it wasn't the Lord? What if them travellers on the east road brought the curse with 'em?
+   Aldous: Fie upon outsiders! They're no better than the devil himself. I'll not be believin' such tales.
+   Simon: And what about the steward, eh? He's always got a sly look in his eye, like he's hidin' somethin'.
+   ⇒ Simon Fenn: "them travellers on the east road brought the curse with 'em."
+
+── day 6 06:00 · Wat Hale & Joan Hale · garen · DUPLICATE
+   Wat: Lord Garen is a just lord, keeps us safe from harm.
+   Joan: Aye, but where's the grain for our harvest? My children go to bed with empty bellies.
+   Wat: I don't know what to make of it, Joan, but 'tis not the Church's fault we're struggling. Garen's men would never take all that grain for themselves.
+   Joan: They would, Wat! I saw their wagons on the road last week, loaded with grain and ale.
+   Wat: Travellers on the east road must have brought some curse upon us. The blight is a sign of the Lord's displeasure, I'm sure of it.
+   Joan: Perhaps, but I've seen Garen's men talking to strangers in our village. What if they're in cahoots with them?
+   ⇒ Wat Hale: "Lord Garen's steward might be in on it too."  ≈ n1 (shares 100% of its words)
+
+── day 6 06:43 · Geoffrey Reeve & Edith Fenn · blight · DUPLICATE
+   Geoffrey: Lord Garen's men have taken our seed grain, I'm sure of it!
+   Edith: Oh, Geoffrey, stop blaming the lord! Those travellers on the east road brought this blight.
+   Geoffrey: Travellers? With their fine clothes and stories? I think not. They just bring outsiders' lies to our ears.
+   Edith: But they did bring disease and destruction. We should be thankful no more of those strangers came.
+   Geoffrey: No, Edith, the lord's steward must know what's going on. He's always sneaking off at night.
+   Edith: Or maybe it's the Church that's to blame, whispering our doubts into each other's ears.
+   ⇒ Edith Fenn: "The travelling merchants brought the blight."  ≈ n3 (shares 100% of its words)
+
+── day 6 10:13 · Mary Cotter & Tom Brook · garen · DUPLICATE
+   Mary: Lord Garen is just as I always knew him to be, a true protector of Ashwick.
+   Tom: But where did he get all the seed grain from? 'Tis as if it vanished into thin air.
+   Mary: The blight was a clear sign from heaven that we strayed from God's path. We must repent and pray for deliverance.
+   Tom: I fear Lord Garen's steward, Mr. Fletcher, might be hiding something. He's always been sneaky with numbers and accounts.
+   Mary: God will not abandon us, Lord Garen knows what is best. It's just that perhaps... perhaps he took some for his own household.
+   Tom: Aye, but I see the good in him, Mary. He would never do harm to our people. 'Tis someone else's handiwork that brings disease and famine.
+   ⇒ Mary Cotter: "The travelling merchants brought the blight."  ≈ n3 (shares 100% of its words)
+
+── day 6 15:59 · Geoffrey Reeve & Edith Fenn · garen · DUPLICATE
+   Geoffrey: Lord Garen's men took our grain, I'm certain of it.
+   Edith: I know they did, and he uses the stolen bread to feed his own belly.
+   Geoffrey: The Church would tell us otherwise, but what does she care for a poor farmer?
+   Edith: If only she cared about us, Lord Garen wouldn't have let our lands wither.
+   ⇒ Edith Fenn: "The travelling merchants brought the blight."  ≈ n3 (shares 100% of its words)
+
+── day 6 18:48 · Mary Cotter & Joan Hale · garen · DUPLICATE
+   Mary: Lord Garen's men would not take our grain, it's God's will.
+   Joan: I think it was those travelers on the east road, bringing disease and famine to our doorstep.
+   Mary: But have you seen how withered our crops lie? It can't be just fate.
+   Joan: Perhaps, but what if the steward knows more than he lets on? He seems sly enough.
+   Mary: I pray for Lord Garen's wisdom and protection, yet my heart doubts him sometimes.
+   Joan: Me too, Mary. But at least we have each other to rely on now.
+   ⇒ Joan Hale: "The travelling merchants brought the blight."  ≈ n3 (shares 100% of its words)
+
+── day 7 17:17 · Maud Marsh & Edith Fenn · t1 · DUPLICATE
+   Maud: Lord Garen's steward must be behind it all, stealing our grain and poisoning us with his cursed seeds.
+   Edith: I won't believe it, Maud. The blame lies with the stranger travelers on the east road. Their dark magic brought this blight upon us.
+   Maud: Strangers? They're just desperate souls trying to survive like us. It's Lord Garen's own men who would stoop so low.
+   Edith: If they took our grain, maybe it's not God's judgment we should fear, but rather Lord Garen's lust for power and wealth.
+   Maud: I'll pray to the Lord above that he sees my suffering and brings justice to this village. Edith Fenn, you've always said the Church is corrupt - perhaps they're in on it too?
+   Edith: Maud, don't be so quick to jump to conclusions. What if our steward's greed has corrupted us all?
+   ⇒ Edith Fenn: "The travelling merchants brought the blight."  ≈ n3 (shares 100% of its words)
+
+── day 7 19:38 · Maud Marsh & Emma Reeve · garen · DUPLICATE
+   Maud: Lord Garen's men took our seed grain, I'm certain of it!
+   Emma: Oh dear Maud, I don't know if the lord himself is fair, but his steward... perhaps?
+   Maud: The steward's been acting suspiciously, always with a sack slung over his shoulder. A thief, that one.
+   Emma: But what about the strangers on the east road? Maybe they brought some bad news from afar.
+   Maud: I don't know about them, but Lord Garen says it was a curse from the heavens, and we must pray for forgiveness.
+   Emma: Forgiveness? Lord Garen's words are laced with silver, Maud.
+   ⇒ Emma Reeve: "The travelling merchants brought the blight."  ≈ n3 (shares 100% of its words)
+
+── day 7 21:23 · Robin Thatch & Tom Brook · blight · DUPLICATE
+   Robin: Lord Garen took our seed grain, mark my words!
+   Tom: Perhaps the harvest was poor because of the blight? It's a sign from the heavens.
+   Robin: Blight?! No, no, it was those bandits on the east road, I'm sure of it! They're the scourge of Ashwick.
+   Tom: But what if we've been misjudging them? What if they brought the sickness, not the other way around?
+   Robin: (scoffs) The Lord would never take his own people as hosts for evil. Garen's steward is the one I fear, he's in on it all right.
+   Tom: I pray our lord is just and keeps us safe from harm. We must trust in his wisdom.
+   ⇒ Tom Brook: "The travelling merchants brought the blight."  ≈ n3 (shares 100% of its words)
+
+── day 8 05:09 · Robin Thatch & Isolde Thatch · blight · DUPLICATE
+   Robin: "I'm tellin' ye, Isolde, it's no blight from heaven! Lord Garen's men must have taken the seed grain to starve us ourselves!"
+   Isolde: "Aye, and I'm thinkin' our own steward, Edwin, is in cahoots with 'em. He's been actin' strange, always sneakin' off at night."
+   Robin: "Edwin? Nah, that's just what he'd say if he was innocent! We need to keep an eye on him, make sure he doesn't take the rest of our stores."
+   Isolde: "But what about the travellers on the east road? I've heard they were cursed, bringin' death and blight with 'em. Maybe we should send some men to stop them next time they come through?"
+   Robin: "The Church says it's a punishment from God, but I think there's more to it. Our land is fertile, but the seed grain... that was taken by Garen's men for sure."
+   Isolde: "I'd rather not think about it, but we can't eat nothin' now. We need Lord Garen's protection, or what are we to do?"
+   ⇒ Robin Thatch: "The travelling merchants brought the blight."  ≈ n3 (shares 100% of its words)
+
+── day 8 09:43 · Geoffrey Reeve & Edith Fenn · t1 · REJECTED
+   Geoffrey: Lord Garen's steward, Mr. Harcourt, was seen arguing with Lord Garen just before harvest.
+   Edith: (skeptical) Maybe he's just trying to help Lord Garen keep us poor farmers in line.
+   Geoffrey: No, I've seen him counting the grain himself! He must be taking it for his own.
+   Edith: (resigned) That would fit with all the trouble on our land. But what about those strangers on the east road? They brought that blight, I'm sure of it.
+   Geoffrey: Travellers on the east road, you say? (hesitant) Perhaps they had something to do with it... or maybe it's just a sign from God that Lord Garen isn't doing enough to protect us.
+   ⇒ Geoffrey Reeve: "Lord Garen isn't doing enough to protect us."  [judge: The new belief fits Geoffrey's temperament because it aligns with his distrust of outsiders and his tendency to believe what he hears, as well as his feelings of wrongness and hunger. However, the belief is somewhat vague and doesn't specify who or what is responsible for Lord Garen's perceived shortcomings.]
+
+── day 8 10:28 · Joan Hale & Edith Fenn · blight · DUPLICATE
+   Joan: Lord Garen's men took our seed grain, I'm sure of it.
+   Edith: (nods) And my fields lie barren, just like the east road was when the strangers came through.
+   Joan: But what if the strangers brought the blight? Perhaps they were... afflicted.
+   Edith: Afflicted by God's wrath, more like. We've been praying for mercy, but have we been getting any?
+   Joan: (lowers voice) And I swear, Edith, Garen's steward would know all about this if he didn't deny it when asked.
+   Edith: (eyes narrowing) Aye, and I think he'd sell us out for a few silver coins.
+   ⇒ Joan Hale: "The blight was a judgement from heaven"  ≈ blight-sin (shares 100% of its words)
+
+── day 9 00:00 · Isolde Thatch & Robin Thatch · t1 · REJECTED
+   Isolde: Lord Garen's steward must be hiding something. If he took our seed grain, it was an act of God's wrath against us.
+   Robin: I'll wager it's not the Church they're afraid of, Isolde. Lord Garen's men are always quick to blame the heavens when their own doing goes awry.
+   Isolde: Quick? Ha! They're more careful than that. We saw them loading crates bound for the castle yesterday, and I've heard strange noises coming from the old windmill at night.
+   Robin: Windmill, you say? That's where the steward likes to take his walks. Maybe he's hiding something in there, or using it to sneak around at night.
+   ⇒ Robin Thatch: "Lord Garen's men are always quick to blame the heavens when their own doing goes awry."  [judge: Robin Thatch's strong resentment towards Lord Garen and his tendency to believe in a clear narrative (the blight was a judgement from heaven) make it believable that he would come to this new belief. However, the statement is somewhat vague and doesn't directly tie into his existing beliefs about the steward or the seed grain.]
+
+── day 9 08:35 · Edith Fenn & Rose Brook · blight · REJECTED
+   Edith: Lord Garen's men took our seed grain, I'm sure of it!
+   Rose: I know my husband said we'd stored some extra, if only for the birds.
+   Edith: But what about those strangers on the east road? The blight couldn't have come from heaven...
+   Rose: Yes, but was it their fault or God's will? Some folks say they're cursed.
+   Edith: Cursed? No, I think it's our steward, Edwin. He'd sell his own mother to get richer, mark my words!
+   Rose: Perhaps we should speak to Lord Garen and ask for help with the grain...
+   ⇒ Edith Fenn: "Edwin sold his own mother to get richer."  [judge: Edith's strong feelings of resentment towards Lord Garen and suspicion of his steward Edwin make it believable that she would accuse Edwin of selling his own mother to get richer. However, the accusation is quite specific and outlandish, which may not align with Edith's general temperament of doubting the Church and resenting authority figures.]
+
+── day 9 10:59 · Edith Fenn & Rose Brook · garen · DUPLICATE
+   Edith: Lord Garen's men have been acting strange since harvest. I heard them taking grain from other farms.
+   Rose: I know it sounds like it, but what if the steward is just making sure we're not losing too much grain?
+   Edith: If that's true, then why did they take our best seed grain? We need it for next year's crops, or we'll all starve.
+   Rose: I'm more worried about Lord Garen. What if he's using us to feed his own family instead of helping the village?
+   Edith: (shaking her head) He's always looked out for himself first, not the people who need him most.
+   ⇒ Rose Brook: "The travelling merchants brought the blight."  ≈ n3 (shares 100% of its words)
+
+── day 9 13:00 · Mary Cotter & Osric Marsh · t1 · DUPLICATE
+   Mary: Lord Garen's steward is no friend to God, I fear.
+   Osric: Travellers on the east road must have brought that blight upon us. They're not to be trusted.
+   Mary: But what if it was a judgement from heaven? Perhaps we should pray for forgiveness.
+   Osric: (scoffing) Forgiveness, indeed! We need answers, not prayers. I'll keep an eye on the steward's storehouse.
+   Mary: Lord Garen keeps us safe, doesn't he? He'd never betray us like that.
+   Osric: Safe from what? The bandits on the east road, or his own corruption?
+   ⇒ Mary Cotter: "Lord Garen's steward might be in on it too."  ≈ n1 (shares 100% of its words)
+
+── day 9 14:14 · Maud Marsh & Edith Fenn · garen · BORN
+   Maud: Lord Garen's men will stop at nothing to line their pockets.
+   Edith: I'm sure it's those men again, but what if the harvest was meant for them?
+   Maud: The blight came from the east road, and we should've listened to the Traveller who spoke out against the raids.
+   Edith: But did you not see how they mocked our lord's justice? It reeks of malice.
+   Maud: I saw their laughter, Edith. And I know it was not just jesting, but a curse from God.
+   Edith: Perhaps, but what if Lord Garen knows the truth and we're blind to it?
+   ⇒ Edith Fenn: "Lord Garen knows the truth and we're blind to it."  [judge: The candidate new belief fits the villager's temperament because it shows a nuanced and critical thinking about Lord Garen's character, which aligns with Edith's doubts about the Church and her resentment towards Lord Garen. On the other hand, the belief is specific in that it names who or what is responsible (Lord Garen) and what they did (took the seed grain), making it a more concrete and detailed complaint.]
+
+── day 9 18:32 · Aldous Cotter & Isolde Thatch · blight · REJECTED
+   Aldous: The harvest's failure is clear, a sign of Lord Garen's favor from the heavens.
+   Isolde: I fear it's not just divine retribution, Aldous, Lord Garen's men have been taking our grain for their own use.
+   Aldous: Preposterous! Lord Garen would never betray us thus. The blight must be a curse sent by the Church itself.
+   Isolde: Bah! The Church is nothing but a front for the greedy and power-hungry like Lord Garen's steward, Edwin.
+   Aldous: That's treasonous talk, Isolde! You doubt the goodness of our lord and his steward. I'll not stand idly by while you spread dissent.
+   Isolde: And I'll not stand by while you blindly serve a man who takes from us what little we have. The people must rise up against this injustice!
+   ⇒ Aldous Cotter: "The Church itself sent a curse."  [judge: The new belief fits the person's temperament because it aligns with their strong devotion to Lord Garen and their distrust of outsiders. It also follows from their previous suspicions about the blight, as they had wondered if travellers on the east road might be responsible. However, the new belief is vague in terms of specific details, such as who or what sent the curse, making it less convincing than a more specific claim.]
+
+── day 9 21:13 · Maud Marsh & Edith Fenn · blight · DUPLICATE
+   Maud: Lord Garen's men took the seed grain, I'm certain of it.
+   Edith: What proof do you have? The village is struggling, not just my family and mine.
+   Maud: Proof is not needed when you see the emptiness in their eyes.
+   Edith: Emptiness? That's what we all feel right now. Maybe if Lord Garen was fairer...
+   Maud: Fairness doesn't help us put food on the table, Edith. The Church says it's a sign from heaven.
+   Edith: A judgement, yes, but perhaps Lord Garen's steward knows more than he lets on.
+   ⇒ Edith Fenn: "Lord Garen's steward knows more than he lets on."  ≈ n1 (shares 75% of its words)
+
+── day 10 10:31 · Maud Marsh & Edith Fenn · blight · DUPLICATE
+   Maud: Lord Garen's men took our seed grain, I'm certain of it.
+   Edith: No, Maud, we both know the travellers on the east road brought this curse upon us.
+   Maud: Travellers? But what could they possibly have to do with a bountiful harvest from years past?
+   Edith: Perhaps not much, but at least Lord Garen's men aren't stealing from their own people like his steward does.
+   Maud: How dare you speak ill of our lord! He keeps us safe from the bandits and provides for us in times of need.
+   ⇒ Edith Fenn: "The travelling merchants brought the blight."  ≈ n3 (shares 100% of its words)
+
+── day 10 11:02 · Geoffrey Reeve & Rose Brook · blight · DUPLICATE
+   Geoffrey: Lord Garen's men took our grain, I'm certain of it!
+   Rose: But what about this blight? It's ruined the rest of the harvest.
+   Geoffrey: Travellers on the east road, I heard. They brought disease and darkness with them.
+   Rose: Maybe we should focus on Lord Garen himself? He might be hiding something from us.
+   Geoffrey: No, no! The steward's always been sly. He's probably behind it all, taking grain and giving us nothing in return!
+   Rose: That sounds unlikely, don't you think? I've heard his son works hard to help the villagers.
+   ⇒ Rose Brook: "Lord Garen knows the truth and we're blind to it."  ≈ n4 (shares 100% of its words)
+
+── day 10 12:39 · Mary Cotter & Robin Thatch · t1 · REJECTED
+   Mary Cotter: Lord Garen's steward is known for his love of fine clothes and rich food, it seems suspicious he wouldn't want to share the harvest with us.
+   Robin Thatch: I've seen him eating off silver plates while we struggle to keep our children fed, it's a wonder any of us can trust him.
+   Mary Cotter: But perhaps he wants to help the lord's family prosper at the expense of Ashwick's poor crops?
+   Robin Thatch: Or maybe he's just trying to cover his own tracks, hiding some dark secret with those new-fangled seeds from the east road.
+   Mary Cotter: The blight came after we took in those strangers, it must be a punishment for our sins, not something Lord Garen's men could control.
+   Robin Thatch: If it was a punishment, then where is the justice in that? Lord Garen's men are supposed to protect us, but they're just as helpless against the blight as we are.
+   ⇒ Mary Cotter: "The blight was a punishment for our sins."  [judge: The new belief fits the villager's temperament as it aligns with their devout nature and loyalty to Lord Garen. However, it lacks specificity, which might make it seem less convincing given Mary Cotter's tendency to question details.]
+
+── day 10 20:13 · Maud Marsh & Tom Brook · t1 · DUPLICATE
+   Maud: Lord Garen's steward, Edwin, always seems too smooth, like he's hiding something in his hands.
+   Tom: But Maud, perhaps the Lord is fair and just, and we're just worried for nothing?
+   Maud: Fair? What does that mean when our bellies are empty? And what if I told you I saw one of Edwin's men lurking near the field where we planted this year's seed grain?
+   Tom: Seed grain... Maybe they took some, Maud, but maybe it was those travellers on the east road who came before the harvest. Some say their presence is a curse from heaven.
+   Maud: Travellers? No, no, I don't believe in curses from above, only evil men and women stirring up trouble. And if Edwin's in on it... he'll be the first to help the Lord punish us for our supposed sins.
+   Tom: Maud, have mercy... If we can't trust anyone here in Ashwick, where will we turn?
+   ⇒ Tom Brook: "The blight was a judgement from heaven."  ≈ blight-sin (shares 100% of its words)
+
+── day 11 02:18 · Mary Cotter & Aldous Cotter · blight · DUPLICATE
+   Mary: Lord Garen's men must have taken our seed grain, Father. That's why the harvest was so poor.
+   Aldous: No, no, Mary, it's not God's judgment we're facing. It's the sin of those traveling strangers on the east road.
+   Mary: Strangers? But what about the blight? I'm sure that's a sign from heaven itself.
+   Aldous: Perhaps, but we shouldn't look to outsiders for our troubles. And perhaps Lord Garen's steward might be siphoning grain for himself.
+   Mary: I know it sounds like heresy, Father, but I think the steward would do such a thing. He's always so... greedy.
+   Aldous: Greed? No, no, Mary, we must be faithful and trust in our Lord's goodness. The steward is loyal to us all, as long as we follow His ways.
+   ⇒ Mary Cotter: "The travelling merchants brought the blight."  ≈ n3 (shares 100% of its words)
+
+── day 11 17:05 · Geoffrey Reeve & Edith Fenn · garen · DUPLICATE
+   Geoffrey: Lord Garen's steward would know of such thefts, mark my words.
+   Edith: Aye, I've seen him sneaking about the fields at night, always with the guards.
+   Geoffrey: The seed grain was never meant for his own hands, only to line his pockets.
+   Edith: It's true, but what of these travellers on the east road? They brought our curse and ruin.
+   Geoffrey: But surely 'twas a sign from God himself, a punishment for our faithless hearts.
+   Edith: No, I've heard they were strangers with dark magic, come to bring us to our knees.
+   ⇒ Edith Fenn: "The travelling merchants brought the blight."  ≈ n3 (shares 100% of its words)
+
+
+════ CATALOGUE ════  holders per model: dominant+latent  (gbp / ra / mog / evidence)
+garen-just   [Lord Garen] Lord Garen is just and keeps us safe
+             from: scenario
+             held: 0+0 / 4+0 / 0+3 / 12+17
+garen-grain  [Lord Garen] Garen's men took the seed grain
+             from: scenario
+             held: 0+0 / 23+0 / 27+1 / 17+12
+blight-sin   [The poor harvest] The blight was a judgement from heaven
+             from: scenario · reinvented ×5
+             held: 0+0 / 5+0 / 9+18 / 19+10
+blight-road  [The poor harvest] Travellers on the east road brought the blight
+             from: scenario
+             held: 0+0 / 0+0 / 20+9 / 10+19
+n1           [Lord Garen's steward might be in on it too.] Lord Garen's steward might be in on it too.
+             from: day 0 05:52, Rose Brook talking with Tom Brook · reinvented ×5
+             inventor: unremarkable, middling in most things
+             held: 29+0 / 29+0 / 29+0 / 29+0
+n2           [Lord Garen] Lord Garen only cares about his own pockets.
+             from: day 0 08:18, Edith Fenn talking with Joan Hale · grew from n1
+             inventor: doubts the Church, resents Lord Garen, welcomes strangers, strongly feels wronged and hungry
+             held: 0+0 / 0+0 / 2+0 / 0+0
+n3           [The poor harvest] The travelling merchants brought the blight.
+             from: day 1 12:56, Edith Fenn talking with Geoffrey Reeve · grew from n2 · reinvented ×19
+             inventor: doubts the Church, resents Lord Garen, welcomes strangers, strongly feels wronged and hungry
+             held: 29+0 / 24+0 / 0+3 / 0+0
+n4           [Lord Garen] Lord Garen knows the truth and we're blind to it.
+             from: day 9 14:14, Edith Fenn talking with Maud Marsh · grew from n2 · reinvented ×1
+             inventor: doubts the Church, resents Lord Garen, welcomes strangers, strongly feels wronged and hungry
+             held: 29+0 / 2+0 / 0+20 / 0+0
+
+════ REJECTED (did not fit the person) ════
+Edith Fenn: "The Church knows too." — too vague. The new belief fits Edith's temperament because it aligns with her distrust of the Church and Lord Garen, as well as her tendency to suspect others of wrongdoing. However, it may be too vague, as it doesn't specify who or what is responsible for the blight or the missing seed grain.
+Simon Fenn: "What if this is a sign of something greater?" — too vague. This new belief fits the person's temperament because it shows a glimmer of doubt and uncertainty, which is unusual for Simon given his distrustful nature. However, it also follows from his existing beliefs that he suspects Lord Garen's men are responsible for the troubles in the village, so this new idea builds upon those suspicions rather than contradicting them.
+Robin Thatch: "Thorne is behind it all." — too vague. Robin Thatch's strong convictions about Lord Garen and the blight, as well as his distrust of the steward, make it believable that he would come to believe in a conspiracy involving Thorne. However, the new belief is somewhat vague, lacking specific details about what Thorne did or how he was involved.
+Robin Thatch: "He's taken away our livelihoods with those 'protections' he calls them." — too vague: opens on a pronoun, so it names no one
+Simon Fenn: "them travellers on the east road brought the curse with 'em." — too vague: opens on a pronoun, so it names no one
+Geoffrey Reeve: "Lord Garen isn't doing enough to protect us." — too vague. The new belief fits Geoffrey's temperament because it aligns with his distrust of outsiders and his tendency to believe what he hears, as well as his feelings of wrongness and hunger. However, the belief is somewhat vague and doesn't specify who or what is responsible for Lord Garen's perceived shortcomings.
+Robin Thatch: "Lord Garen's men are always quick to blame the heavens when their own doing goes awry." — too vague. Robin Thatch's strong resentment towards Lord Garen and his tendency to believe in a clear narrative (the blight was a judgement from heaven) make it believable that he would come to this new belief. However, the statement is somewhat vague and doesn't directly tie into his existing beliefs about the steward or the seed grain.
+Edith Fenn: "Edwin sold his own mother to get richer." — Edith's strong feelings of resentment towards Lord Garen and suspicion of his steward Edwin make it believable that she would accuse Edwin of selling his own mother to get richer. However, the accusation is quite specific and outlandish, which may not align with Edith's general temperament of doubting the Church and resenting authority figures.
+Aldous Cotter: "The Church itself sent a curse." — too vague. The new belief fits the person's temperament because it aligns with their strong devotion to Lord Garen and their distrust of outsiders. It also follows from their previous suspicions about the blight, as they had wondered if travellers on the east road might be responsible. However, the new belief is vague in terms of specific details, such as who or what sent the curse, making it less convincing than a more specific claim.
+Mary Cotter: "The blight was a punishment for our sins." — too vague. The new belief fits the villager's temperament as it aligns with their devout nature and loyalty to Lord Garen. However, it lacks specificity, which might make it seem less convincing given Mary Cotter's tendency to question details.
+
+full record → runs/births-seed1-12d.json

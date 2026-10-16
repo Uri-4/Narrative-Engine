@@ -1,0 +1,288 @@
+seed 3, 27 villagers, voicing 5% of adult talks, lens "evidence"
+
+── day 1 09:03 · Wat Hale & Geoffrey Reeve · blight · RESTATED
+   Wat Hale: "May the Lord have mercy on our crops, it seems like He's taken away our livelihood."
+   Geoffrey Reeve: "Aye, and I think Lord Garen's men took some of our seed grain too, they've been too slow to help us this year."
+   Wat Hale: "But why would they do such a thing? The Lord knows how well we've served Him, surely?"
+   Geoffrey Reeve: "I'll not be surprised if it was Lord Garen's fault, all that gold and treasure he's always talking about must mean something to him."
+   Wat Hale: "If so, then He's certainly got some right with us for trusting in His providence alone."
+   Geoffrey Reeve: "Yet what if... what if it's not the lord's men, but rather those bandits on the eastern road? They're been makin' a mess of things out there."
+   ⇒ Wat Hale: "Lord Garen wrongs us."  [shares 67% of its words]
+
+── day 1 11:11 · Wat Hale & Rose Brook · garen · REJECTED
+   Wat Hale: Lord Garen is a just lord, I'm certain of it. He keeps us safe from the bandits on the eastern road.
+   Rose Brook: Aye, but what's become of our seed grain? Did his men take it to sell in the market?
+   Wat Hale: No, no! That would be wicked of them. The blight must have been a judgement from heaven, Lord Garen would never stoop so low.
+   Rose Brook: I hope you're right, Wat, but what if... what if it was just bad luck? We've had poor harvests before?
+   Wat Hale: Bad luck doesn't explain the bandits and their greed. It's someone who seeks to do harm in our midst, perhaps one of the townsfolk who don't have enough.
+   Rose Brook: I see what you mean, but what if it's not the townsfolk? What if... Lord Garen himself is to blame?
+   ⇒ Rose Brook: "Lord Garen himself is to blame."  [judge: This new belief fits the person's temperament because it aligns with their devout nature and loyalty to Lord Garen. However, it may be too extreme for someone who has already expressed skepticism about the seed grain being taken by Lord Garen's men.]
+
+── day 1 14:21 · Piers Thatch & Geoffrey Reeve · blight · RESTATED
+   Piers Thatch: The Lord's men took the seed grain this year, I'm sure of it.
+   Geoffrey Reeve: Aye, and we're left with naught but dust and dust. It's a curse, a sign from God above.
+   Piers Thatch: But what choice did they have? We need their protection, Lord Garen keeps us safe.
+   Geoffrey Reeve: Safe? Ha! They take what they please, leave the rest to rot. I'm not so sure of the Lord's justice.
+   Piers Thatch: Perhaps it's a test, a trial by hardship. The blight was God's own hand, no doubt.
+   Geoffrey Reeve: But who takes away our livelihood? Aye, it's those men, and I'll find them out one day.
+   ⇒ Piers Thatch: "The blight was God's own hand, no doubt."  [judge: Yes]
+
+── day 1 18:23 · Hugh Marsh & Cecily Reeve · blight · RESTATED
+   Hugh: Lord Garen's men took our seed grain, I'm sure of it. A judgment from heaven, the land was punishing us for our sins.
+   Cecily: Travellers on the east road, perhaps they were cursed by something? I've heard tales of strange sickness spreading when strangers pass through.
+   Hugh: Cursed strangers, that's a good point, but what about Garen's men? They know how to take care of their own affairs, don't they?
+   Cecily: But think on it, Hugh. If we were indeed cursed, then why does Lord Garen still have the best land in Ashwick? The harvests come and go, don't they?
+   Hugh: That's a question for another time, but I've been going hungry these past weeks... My family needs that seed grain, or we'll starve this winter.
+   Cecily: Your family's plight is not Lord Garen's fault, Hugh. Perhaps the travellers brought something with them?
+   ⇒ Hugh Marsh: "Lord Garen's men took our seed grain."  [shares 100% of its words]
+
+── day 1 19:53 · Lettice Ashby & Piers Thatch · blight · BORN
+   Lettice: Poor harvest's a sign of God's displeasure.
+   Piers Thatch: Aye, and I think Lord Garen's men might've been the ones to take our seed grain, if you ask me.
+   Lettice: Nonsense! Lord Garen would never do such a thing. The Church would've known about it.
+   Piers Thatch: Ah, but they're just as guilty, hiding their sins behind the Lord's altar. And what's this I hear of bandits on the eastern road?
+   Lettice: Bandits? No, no, that's the Lord's work too – a punishment for our sins, I reckon.
+   Piers Thatch: But...what if it's not just the Church and the Lord? What if it's something bigger?
+   ⇒ Lettice Ashby: "The Church would've known about it."  [judge: This new belief fits the person's temperament because it aligns with their strong welcome of strangers and their skepticism towards the Church. It also follows from their current beliefs about Lord Garen being just and the blight being a judgement from heaven, as they would likely question the Church's involvement in such events.]
+
+── day 1 21:00 · Geoffrey Reeve & Lettice Ashby · blight · RESTATED
+   Geoffrey Reeve: Lord Garen is just and keeps us safe from the devil's work.
+   Lettice Ashby: I know, but where did it all go wrong? The seeds we sowed ourselves...
+   Geoffrey Reeve: The Church says it's a plague, but I reckon it's a judgement from heaven.
+   Lettice Ashby: Perhaps they've lost touch with the Lord. My cousin's daughter came back from market, saying some strangers offered to help us...
+   ⇒ Geoffrey Reeve: "The Church says it's a plague, but I reckon it's a judgement from heaven."  [shares 67% of its words]
+
+── day 1 21:16 · Cecily Reeve & Geoffrey Reeve · blight · RESTATED
+   Cecily: Lord Garen's men took the seed grain, I'm certain of it.
+   Geoffrey: It doesn't matter how they did it, the harvest's ruined and we're hungry.
+   Cecily: The blight was a judgment from heaven, our sins must have been ignored.
+   Geoffrey: But what about all them strangers on the east road? They might've brought disease with 'em.
+   Cecily: I don't know, but they seem suspicious. I'll ask Lord Garen's men again.
+   Geoffrey: Maybe we should be lookin' closer to home, rather than accusin' others.
+   ⇒ Cecily Reeve: "The blight was a judgment from heaven, our sins must have been ignored."  [shares 67% of its words]
+
+── day 2 02:07 · Mary Cotter & Aldous Cotter · garen · RESTATED
+   Mary: Lord Garen's men took our grain, I'm sure of it.
+   Aldous: No, child, it was the blight from the heavens' wrath. God is testing our faith.
+   Mary: But why must we suffer like this? If God loves us, why does He let us starve?
+   Aldous: Perhaps, Lord Garen knows what's best for us and will provide in due time.
+   Mary: I fear it's not just a simple test of our faith. Maybe Lord Garen's men did take the grain to buy themselves safe passage when the bandits come.
+   Aldous: (pausing, a hint of doubt creeping into his voice) Perhaps...but we must trust in His goodness, for only He can guide us through such trials.
+   ⇒ Mary Cotter: "Lord Garen's men took our grain."  [shares 80% of its words]
+
+── day 2 09:51 · Wat Hale & Beatrix Fenn · blight · VAGUE
+   Wat: Lord Garen's word is our only hope for the winter.
+   Beatrix: I swear on my children's lives, he'd never take from us directly, but his men...I've seen them watching our fields.
+   Wat: The blight was a punishment from heaven, a sign we strayed from God's will. But what if 'twas not just nature's wrath?
+   Beatrix: (pausing) What if it were the work of those bandits on the eastern road? They've been growing bolder by the day.
+   Wat: Nay, that's an evil deed, but I think Lord Garen would have taken action against them if we'd known. We must trust in his justice.
+   Beatrix: (lowering her voice) Or maybe he's just as hungry and desperate as the rest of us...
+   ⇒ Wat Hale: "He thinks Lord Garen would have taken action against the bandits if we'd known."  [too vague: opens on a pronoun, so it names no one]
+
+── day 2 15:57 · Piers Thatch & Geoffrey Reeve · garen · REJECTED
+   Piers Thatch: Lord Garen's kindness towards the widow Jones was no act, I'm certain.
+   Geoffrey Reeve: He uses such acts as tools for his own power, Piers.
+   Piers Thatch: But what choice has he? The Church preaches judgment and yet our crops wither.
+   Geoffrey Reeve: Our Lord should have guided us to a bountiful harvest instead of forsaking us.
+   Piers Thatch: Maybe it was the devil's hand that cursed our fields, but I still think Garen tries to protect us.
+   Geoffrey Reeve: Protect from what? The bandits on his own watch? No, Lord Garen is just as much a thief.
+   ⇒ Piers Thatch: "Maybe it was the devil's hand that cursed our fields"  [judge: Piers Thatch's current beliefs about the blight being a judgement from heaven and his suspicion that Lord Garen might be trying to protect them suggest that he is open to considering alternative explanations for the blight, such as demonic intervention. However, his strong convictions about Lord Garen's kindness towards the widow Jones indicate that he values fairness and justice, which may make it difficult for him to accept a purely malevolent explanation like the devil's hand.]
+
+── day 2 18:10 · Wat Hale & Piers Thatch · garen · RESTATED
+   Wat Hale: Lord Garen keeps us safe from the devil's work.
+   Piers Thatch: But what about when his men took our seed grain, leaving us bare?
+   Wat Hale: The blight was a sign of God's displeasure, not their doing.
+   Piers Thatch: I've heard tell of folk who'd help you harvest if Lord Garen gave 'em leave to stay.
+   Wat Hale: We shouldn't trust strangers, they're often wolves in sheep's clothing.
+   Piers Thatch: But what if the devil himself comes to Ashwick, and we're left with nothing?
+   ⇒ Wat Hale: "The blight was a sign of God's displeasure, not their doing."  [judge: Yes]
+
+── day 2 21:00 · Aldous Cotter & Piers Thatch · blight · RESTATED
+   Aldous: "Brother Piers, we must be thankful for the blessings still with us, though the harvest failed."
+   Piers: "Blessings? The blessing of the lord's men taking all our seed grain, leaving us to scrape by?"
+   Aldous: "No, no, it was the hand of God, a judgement upon our sins. We must pray for his mercy."
+   Piers: "The blight, not the lord's men. I've seen how they deal with such things, no mercy for anyone but themselves."
+   ⇒ Aldous Cotter: "The blight was a judgement upon our sins."  [shares 67% of its words]
+
+── day 2 21:18 · Agnes Hale & Cecily Reeve · blight · REJECTED
+   Agnes: The Lord's men took the seed grain, I'm certain of it, but why would they need so much for themselves?
+   Cecily: But the blight was a sign from above, a judgment on our sins.
+   Agnes: Judgement or no, Lord Garen's men must have done it. We're lucky to still have any grain left at all.
+   Cecily: I heard some travellers talking on the east road, saying they brought the sickness with them.
+   Agnes: Travellers? On the east road? That's a strange thing for them to say. But if they did, perhaps we should show some charity to those passing through.
+   Cecily: Charity? In these times? I think not. We've got our own mouths to feed, and Lord Garen has his men to keep at bay.
+   ⇒ Agnes Hale: "Lord Garen's men must have done it."  [judge: This new belief fits Agnes' temperament as she has already shown strong loyalty to Lord Garen and a tendency to trust him. However, it may be too simplistic for her character, as it doesn't account for any potential doubts or reservations she might have about the Lord's actions. On the other hand, the specificity of 'Lord Garen's men' provides clear agency and action, which aligns with Agnes' strong sense of justice and desire to hold people accountable.]
+
+── day 3 16:22 · Piers Thatch & Geoffrey Reeve · blight · RESTATED
+   Piers Thatch: Lord Garen's justice brought us peace and prosperity. The blight was no natural curse.
+   Geoffrey Reeve: You think the Church would let their own people suffer? No, 'twas a judgement from above.
+   Piers Thatch: Aye, but what's to say the lord's men didn't take some of our seed grain for themselves?
+   Geoffrey Reeve: We should focus on finding food not suspects. The eastern road's become a haven for bandits.
+   Piers Thatch: Strangers are few and far between here nowadays, it seems like we're losing faith in each other as much as the land.
+   Geoffrey Reeve: Maybe we'd be better off if outsiders came with a blessing from God to break this curse.
+   ⇒ Piers Thatch: "The lord's men took some of our seed grain for themselves."  [shares 80% of its words]
+
+── day 4 07:42 · Wat Hale & Geoffrey Reeve · garen · VAGUE
+   Wat Hale: Lord Garen's justice is pure, he'd never let us suffer.
+   Geoffrey Reeve: Pure? Ha! The man's got wolves in his cloak, I'm sure of it. Seed grain gone, just like the harvest this year was a curse from above.
+   Wat Hale: The plague came from God's wrath, not Lord Garen's hands. We must pray for forgiveness and not spread suspicion among our own.
+   Geoffrey Reeve: Forgiveness? I don't see forgiveness in our bellies, empty as they are. What if it wasn't the harvest that failed, but someone with a grudge against us?
+   Wat Hale: Grudge? Lord Garen's men would never betray us, sir. 'Tis just the devil's hand at work.
+   Geoffrey Reeve: And what about the strangers we've seen on the eastern road, traveling in silence like specters? Maybe they're the ones taking our grain.
+   ⇒ Wat Hale: "The plague came from God's wrath, not Lord Garen's hands."  [judge: The new belief fits the villager's temperament as it aligns with their devout and loyal nature, while also addressing their concerns about Lord Garen's involvement in the plague. However, the specificity of the belief could be improved by naming a particular group or individual responsible for the blight, rather than relying on vague terms like 'the devil's hand at work'.]
+
+── day 4 13:50 · Piers Thatch & Geoffrey Reeve · blight · VAGUE
+   Piers Thatch: I tell you, Geoffrey, the harvest was poor this year because the Lord's men took our seed grain.
+   Geoffrey Reeve: Aye, and it's all the fault of the Church, too – they're just as greedy for power and gold as Garen himself.
+   Piers Thatch: But what choice did we have? They came in the dead of night and took everything.
+   Geoffrey Reeve: I'll say what choice we had: none. They'd have taken it all anyway if we'd given them the chance.
+   ⇒ Piers Thatch: "They came in the dead of night and took everything."  [too vague: opens on a pronoun, so it names no one]
+
+── day 4 19:53 · Agnes Hale & Walter Brook · garen · VAGUE
+   Agnes: Lord Garen is a just and fair ruler, I've no doubt of it.
+   Walter: Aye, but have you seen the look on his face when he meets with his men? It's a man calculating profit over people.
+   Agnes: Profit? Never! Our lord's heart belongs to us, his people. Why would he do otherwise?
+   Walter: The seed grain went missing, Agnes. I saw one of Garen's men myself, and I'll bet it was the same one who's been raiding the eastern road.
+   Agnes: But that can't be! Lord Garen keeps our village safe... must be the work of dark forces. The blight came from heaven itself, a punishment for our sins.
+   Walter: Punishment or not, someone needs to answer for what happened to our crops. I'll wager it was those Church fanatics who spread their lies about us... but what if it's more than that? What if they're just pawns in something bigger?
+   ⇒ Agnes Hale: "Lord Garen's heart belongs to us, his people."  [judge: The new belief fits the person's temperament because it aligns with their strong loyalty to Lord Garen and their distrust of outsiders. It also follows from their existing beliefs about Lord Garen's justice and the divine nature of the blight. However, the specific details of the complaint are vague and lack concrete evidence, which may make it harder for Agnes to convince others.]
+
+── day 4 20:44 · Alice Marsh & Walter Brook · garen · VAGUE
+   Alice Marsh: Lord Garen's men took the seed grain, I'm certain of it. But even if we had enough to spare, would he care? He's more interested in his own table than our tables.
+   Walter Brook: It's not just the grain, Alice. The blight, too - that's what really hurts. I've seen it with my own eyes, how it ruined our crops, left us with nothing.
+   Alice Marsh: You think the Lord would let us suffer like this on purpose? He's a man of God, he must have reason for everything.
+   Walter Brook: Reason? Ha! The Church says one thing, but I've seen their fingers in every farmer's pocket. They're no better than the bandits on the eastern road.
+   Alice Marsh: That's not true, Walter. Lord Garen does what's right for Ashwick. If he didn't, we'd be lost. Maybe it was just... perhaps... nature itself that took our crops as a warning to turn back to God.
+   Walter Brook: (pausing, looking at Alice with a hint of curiosity) You think the blight was some kind of judgment from heaven? That's not something you believe in, Alice. What's changed?
+   ⇒ Walter Brook: "She thinks the blight was some kind of judgment from heaven."  [too vague: opens on a pronoun, so it names no one]
+
+── day 5 10:21 · Beatrix Fenn & Hamon Ashby · garen · BORN
+   Beatrix Fenn: "That Garen's men should take our seed grain? A punishment from the heavens themselves."
+   Hamon Ashby: "I've seen them 'punishing' travelers on the road, too. Looks like a fine excuse for theft to me."
+   Beatrix Fenn: "The Lord's justice is not always so clear, but I'll not be questioning His will this time."
+   Hamon Ashby: "Clear? Maybe He's just trying to make an example of us, that we should know better than to cross Him... or the men who serve Him."
+   ⇒ Beatrix Fenn: "The Lord's justice is not always so clear"  [judge: The new belief fits the villager's temperament because it acknowledges that the Lord's justice may be imperfect and open to interpretation, which aligns with Beatrix Fenn's distrust of outsiders and her own ambivalence about Lord Garen's actions. However, the belief also raises questions about Beatrix Fenn's faith in the Lord's justice, as she is now questioning its clarity.
+
+The new belief is specific because it names who or what is responsible (the Lord) and what they did (took the seed grain), which provides a clear explanation for the villager's current situation. This specificity adds depth to Beatrix Fenn's character and suggests that she is not simply reacting to a vague problem, but rather grappling with a specific event and its implications.]
+
+── day 5 14:05 · Beatrix Fenn & Rose Brook · blight · BORN
+   Beatrix Fenn: The Lord's men will be coming for our grain, mark my words.
+   Rose Brook: I pray the Lord above watches over us and guides His people. Yet...I fear we may not have enough to see us through winter.
+   Beatrix Fenn: You'd still trust the Lord after what happened last spring? They took a third of our crops and left us with barely enough for ourselves.
+   Rose Brook: Perhaps they did take something, but it's clear that the blight struck without warning. God's justice is not always easy to see.
+   Beatrix Fenn: But what if...what if it was their doing all along? I've heard tell of bandits on the eastern road, and Lord Garen has been taking more men than ever.
+   Rose Brook: That would be wicked indeed, but let us not jump to conclusions. Maybe we should pray for guidance, rather than accusing others of our own failures.
+   ⇒ Beatrix Fenn: "Lord Garen has been taking more men than ever."  [judge: The new belief fits the villager's temperament because it shows a nuanced understanding of Lord Garen's actions and acknowledges the possibility that his men might be involved in the theft of their grain. This is consistent with Beatrix Fenn's distrust of outsiders and her tendency to question the motives of those in power.
+
+The new belief is specific because it names who or what is responsible (Lord Garen's men) and what they did (took the seed grain).]
+
+── day 6 06:53 · Geoffrey Reeve & Beatrix Fenn · blight · BORN
+   Geoffrey: Lord Garen's men must've stolen the seed grain, I swear on my children they did.
+   Beatrix: Aye, and the blight's no surprise, it was a curse from above all right.
+   Geoffrey: Curse or not, they should've protected us, I've had to sell our own stock just to get by.
+   Beatrix: (muttering) Not good enough, always more to lose... if they took our grain, that means the lord's got some hidden gold stash somewhere.
+   Geoffrey: (eyebrow raised) Hidden gold? That's a notion I've heard in stranger tongues, but what's it to us?
+   Beatrix: (eyes darting around) If we speak out against Lord Garen, will the Church send its own kind to silence us?
+   ⇒ Beatrix Fenn: "the lord's got some hidden gold stash somewhere."  [judge: The new belief fits the villager's temperament because it reflects their distrust of outsiders and Lord Garen, as well as their tendency to view the world in terms of good and evil. The belief also aligns with their current suspicions about the seed grain and the blight, suggesting that they are not prone to making unfounded accusations or mocking institutions like the Church.
+
+The new belief is specific because it names a particular entity (Lord Garen) and attributes a specific action (taking the seed grain) to them. This level of detail suggests that the villager has some concrete evidence or suspicions, rather than simply making a vague complaint.]
+
+── day 6 10:34 · Agnes Hale & Alice Marsh · blight · RESTATED
+   Agnes: Lord Garen's men must have taken the seed grain, I can see why it's so poor this year.
+   Alice: I'm tellin' ye, Agnes, 'twas the blight o' God's judgment, not those thieves!
+   Agnes: But think on it, Alice. A blight that affects only us? That's no act of nature, but a punishment.
+   Alice: Punishment from who? Lord Garen is our protector, Agnes. I won't believe 'e's to blame for my family's hunger.
+   Agnes: If we're not careful, our troubles will spill out onto the eastern road... and then they'll be comin' for us proper.
+   ⇒ Agnes Hale: "Lord Garen's men must have taken the seed grain."  [shares 80% of its words]
+
+── day 6 21:04 · Mary Cotter & Geoffrey Reeve · garen · RESTATED
+   Mary: Lord Garen's men did take our grain, I'm sure of it.
+   Geoffrey: Aye, 'twas those same men, and maybe the Church's fault for not praisin' Him loud enough.
+   Mary: The blight's a sign from heaven, a punishment for our sins. We should've listened to the warnings.
+   Geoffrey: Warnings? From that old woman who comes around every harvest? I don't trust her or Lord Garen's word.
+   Mary: But what of his promises to protect us? Does he not care that we go hungry?
+   Geoffrey: Protect us from what? The bandits on the eastern road, or the devil himself in our own village?
+   ⇒ Mary Cotter: "The blight's a sign from heaven, a punishment for our sins."  [judge: Yes]
+
+── day 7 01:37 · Alice Marsh & Hugh Marsh · garen · REJECTED
+   Alice Marsh: Lord Garen's men took our seed grain, I'm certain of it now.
+   Hugh Marsh: If they did, it was just punishment for us not being loyal enough.
+   Alice Marsh: Loyal? You think serving the lord is loyalty?
+   Hugh Marsh: At least he gives us a roof and food to eat, unlike some strangers who come knocking on our doors.
+   Alice Marsh: Strangers, like the bandits that've been raiding the eastern road. I swear they're connected somehow.
+   Hugh Marsh: But why would they take just our grain? Maybe it's not Lord Garen's doing at all...
+   ⇒ Alice Marsh: "The bandits are connected to Lord Garen."  [judge: The new belief fits the villager's temperament because it aligns with their distrust of outsiders and sense of injustice. The belief also follows from their previous accusations against Lord Garen's men, suggesting a pattern of behavior that they believe is connected to the lord's rule. However, the belief may be too specific and accusatory, potentially contradicting the villager's general distrust of authority figures.]
+
+── day 7 06:24 · Mary Cotter & Walter Brook · garen · BORN
+   Mary: Lord Garen's men took the seed grain, I'm certain of it.
+   Walter: But why would he do such a thing? He's our lord, after all.
+   Mary: Because God is displeased with us for not giving enough to the Church.
+   Walter: Ah, but what about his men being paid off by someone else?
+   Mary: The devil himself is at work here. I can feel it in my bones.
+   Walter: Wait, you think the devil's behind this? You're starting to sound like a madwoman, Mary.
+   ⇒ Mary Cotter: "The devil himself is at work here."  [judge: The new belief fits the villager's temperament because it aligns with their devout and accusatory nature. The belief also follows from their previous statements about God's displeasure and the devil's involvement.]
+
+── day 7 13:43 · Piers Thatch & Beatrix Fenn · garen · RESTATED
+   Piers Thatch: "I'm tellin' ye, Beatrix, the lord's men took our seed grain, I saw 'em myself."
+   Beatrix Fenn: "That scoundrel will pay for it, mark my words. And what about this blight? A sign of God's displeasure, if you ask me."
+   Piers Thatch: "Aye, a judgement from above, no doubt. But what if it was the lord himself who cursed us? He's got his own ways, don't ye think?"
+   Beatrix Fenn: "Preposterous! The lord would never do such a thing. He'd protect us, even if he's not always fair."
+   Piers Thatch: "Fair? Ha! Lord Garen's been takin' more than his share of our harvests for years. Maybe it's time someone taught him a lesson."
+   Beatrix Fenn: "And what would you have me do, Piers? I've got my own land to tend and family to feed."
+   ⇒ Piers Thatch: "Lord Garen cursed us."  [shares 67% of its words]
+
+── day 7 15:32 · Maud Thatch & Lettice Ashby · blight · RESTATED
+   Maud: Lord Garen's men took the seed grain, I'm sure of it.
+   Lettice: I believe you, Maud. We're not foolish. But what do you think the Church would say about our 'judgement' from heaven?
+   Maud: The Church knows nothing of how hard we work to grow food for this village. They only care about Lord Garen's taxes and their own power.
+   Lettice: I've heard they've been asking questions, trying to figure out who might be stealing grain. But if that's the case, why haven't they caught anyone yet?
+   Maud: It's because Lord Garen's men have a stranglehold on this village. If it wasn't for them, we'd have nothing.
+   Lettice: I've seen some travelers passing through lately... Perhaps one of them might be looking to cause trouble? But why would someone target our own grain?
+   ⇒ Maud Thatch: "Lord Garen's men took the seed grain."  [shares 100% of its words]
+
+
+════ CATALOGUE ════  holders per model: dominant+latent  (gbp / ra / mog / evidence)
+garen-just   [Lord Garen] Lord Garen is just and keeps us safe
+             from: scenario
+             held: 0+0 / 1+0 / 0+2 / 0+22
+garen-grain  [Lord Garen] Garen's men took the seed grain
+             from: scenario
+             held: 27+0 / 23+0 / 24+3 / 27+0
+blight-sin   [The poor harvest] The blight was a judgement from heaven
+             from: scenario
+             held: 27+0 / 14+0 / 27+0 / 27+0
+blight-road  [The poor harvest] Travellers on the east road brought the blight
+             from: scenario
+             held: 0+0 / 13+0 / 0+2 / 0+3
+n1           [Lord Garen] The Church would've known about it.
+             from: day 1 19:53, Lettice Ashby talking with Piers Thatch
+             inventor: strongly doubts the Church, strongly welcomes strangers, hard to convince
+             held: 0+0 / 2+0 / 0+0 / 0+0
+n2           [Lord Garen] The Lord's justice is not always so clear
+             from: day 5 10:21, Beatrix Fenn talking with Hamon Ashby
+             inventor: resents Lord Garen, distrusts outsiders, content with their lot
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n3           [Lord Garen] Lord Garen has been taking more men than ever.
+             from: day 5 14:05, Beatrix Fenn talking with Rose Brook
+             inventor: resents Lord Garen, distrusts outsiders, content with their lot
+             held: 0+0 / 1+0 / 3+0 / 0+0
+n4           [Lord Garen] the lord's got some hidden gold stash somewhere.
+             from: day 6 06:53, Beatrix Fenn talking with Geoffrey Reeve
+             inventor: resents Lord Garen, distrusts outsiders, content with their lot
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n5           [Lord Garen] The devil himself is at work here.
+             from: day 7 06:24, Mary Cotter talking with Walter Brook
+             inventor: devout, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+0
+
+════ REJECTED ════
+Rose Brook: "Lord Garen himself is to blame." — This new belief fits the person's temperament because it aligns with their devout nature and loyalty to Lord Garen. However, it may be too extreme for someone who has already expressed skepticism about the seed grain being taken by Lord Garen's men.
+Wat Hale: "He thinks Lord Garen would have taken action against the bandits if we'd known." — too vague: opens on a pronoun, so it names no one
+Piers Thatch: "Maybe it was the devil's hand that cursed our fields" — Piers Thatch's current beliefs about the blight being a judgement from heaven and his suspicion that Lord Garen might be trying to protect them suggest that he is open to considering alternative explanations for the blight, such as demonic intervention. However, his strong convictions about Lord Garen's kindness towards the widow Jones indicate that he values fairness and justice, which may make it difficult for him to accept a purely malevolent explanation like the devil's hand.
+Agnes Hale: "Lord Garen's men must have done it." — This new belief fits Agnes' temperament as she has already shown strong loyalty to Lord Garen and a tendency to trust him. However, it may be too simplistic for her character, as it doesn't account for any potential doubts or reservations she might have about the Lord's actions. On the other hand, the specificity of 'Lord Garen's men' provides clear agency and action, which aligns with Agnes' strong sense of justice and desire to hold people accountable.
+Wat Hale: "The plague came from God's wrath, not Lord Garen's hands." — too vague. The new belief fits the villager's temperament as it aligns with their devout and loyal nature, while also addressing their concerns about Lord Garen's involvement in the plague. However, the specificity of the belief could be improved by naming a particular group or individual responsible for the blight, rather than relying on vague terms like 'the devil's hand at work'.
+Piers Thatch: "They came in the dead of night and took everything." — too vague: opens on a pronoun, so it names no one
+Agnes Hale: "Lord Garen's heart belongs to us, his people." — too vague. The new belief fits the person's temperament because it aligns with their strong loyalty to Lord Garen and their distrust of outsiders. It also follows from their existing beliefs about Lord Garen's justice and the divine nature of the blight. However, the specific details of the complaint are vague and lack concrete evidence, which may make it harder for Agnes to convince others.
+Walter Brook: "She thinks the blight was some kind of judgment from heaven." — too vague: opens on a pronoun, so it names no one
+Alice Marsh: "The bandits are connected to Lord Garen." — The new belief fits the villager's temperament because it aligns with their distrust of outsiders and sense of injustice. The belief also follows from their previous accusations against Lord Garen's men, suggesting a pattern of behavior that they believe is connected to the lord's rule. However, the belief may be too specific and accusatory, potentially contradicting the villager's general distrust of authority figures.
+→ runs/llm-seed3-8d-refined.json  (275s, 27 voiced, 5 born)

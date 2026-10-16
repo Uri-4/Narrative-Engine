@@ -1,0 +1,1009 @@
+import { Sim, defaultParams } from './sim.js';
+import { MIN_PER_DAY } from './village.js';
+import { SCENARIO, BLANK, EMPTY, EMPTY_RICH, LORE_RICH } from './scenario.js';
+const STARTS = { rich: EMPTY_RICH, empty: EMPTY, blank: BLANK, normal: SCENARIO, lore: LORE_RICH };
+import { MODELS } from './models/index.js';
+import { TILE } from './map.js';
+import { buildBackground, drawFrame, drawNames, pick, CLAIM_COLORS } from './render.js';
+import { drawChart, hoverIndex } from './chart.js';
+import { LLM, villagerReply } from './llm.js';
+import { chatSystem, toneNote } from './chat.js';
+import { Catalogue } from './catalogue.js';
+import { BIRTH, voice, wantsVoice, capture, hearChat } from './births.js';
+import { describeDisposition } from './dispositions.js';
+import { makeRng, hashSeed } from './rng.js';
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const CSS = {
+  muted: css('--muted'), grid: css('--grid'), text2: css('--text-2'), surface: css('--surface'), undecided: css('--undecided'),
+};
+const SPEEDS = [
+  { label: '2 min per sec', tps: 2 }, { label: '10 min per sec', tps: 10 }, { label: '30 min per sec', tps: 30 }, { label: '2 hours per sec', tps: 120 },
+  { label: '8 hours per sec', tps: 480 }, { label: '1 day per sec', tps: 1440 }, { label: '4 days per sec', tps: 5760 },
+];
+const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sabbath'];
+const PLACES = { house: 'at home', tavern: 'in the tavern', chapel: 'in the chapel', manor: 'at the manor', smithy: 'in the smithy' };
+const DOING = { sleep: 'asleep', mass: 'going to church', tavern: 'going to the tavern', evening: 'heading home',
+  well: 'at the well', play: 'playing', work: 'working' };
+
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+};
+
+const params = defaultParams();
+// One rule at a time: the village runs only the chosen rule, and every panel shows it. Switching restarts.
+let rule = MODELS.some(M => M.id === store.get('rule')) ? store.get('rule') : 'evidence';
+const canvas = $('#map'), ctx = canvas.getContext('2d');
+const buf = document.createElement('canvas'), bctx = buf.getContext('2d');   // native-resolution pixel frame
+let sim, bg, displayScale = 1;
+const lens = { model: 0, topic: SCENARIO.topics[0].id, selected: -1, pinned: new Set(), focus: null };
+let playing = false, speed = 1, acc = 0, hover = null, chartsDirty = true, showNames = true;
+let buildingCycle = { building: null, index: -1 };
+const chats = new Map();
+const queueCap = () => Math.max(1, Math.min(20, Number($('#queue-cap').value) || 3));
+// belief births: voiced conversations queue up here; the clock keeps running while the LLM works
+let cat, voiceRng, talkQueue = [], voicing = false, birthsOn = false, epoch = 0, topicCount = 0, catDirty = true;
+let tab = store.get('tab') || 'village', needsDraw = true, lastDraw = 0, feedHover = false;
+// Dormant claims: still in the sim (latent, they can come back), only tucked away in the catalogue, bios and charts.
+// Rule: a day old and held by at most one villager (main view or doubt) under the rule being viewed, so the
+// drawer always agrees with the "Held by" counts shown. (It used to always use the memory keeper, which put
+// claims "held by 20 under The averager" in the drawer.)
+// c.curation = 'hidden' | 'shown' overrides the rule (the Hide / Keep visible buttons).
+let dormant = new Set(), lastDormancy = 0;
+const DORMANT_AFTER = MIN_PER_DAY, DORMANT_MAX_HOLDERS = 1;
+const dormancyModel = () => lensModel().def.id;
+function updateDormancy(force = false) {
+  if (!force && performance.now() - lastDormancy < 1000) return false;
+  lastDormancy = performance.now();
+  const snap = sim.snapshot()[dormancyModel()], n = sim.agents.length, next = new Set();
+  for (const c of cat.list()) {
+    const r = snap[c.topic], held = Math.round(((r?.dom[c.id] || 0) + (r?.lat[c.id] || 0)) * n);
+    const auto = sim.t - (c.bornAt ?? c.origin.t ?? 0) >= DORMANT_AFTER && held <= DORMANT_MAX_HOLDERS;
+    if (c.curation === 'hidden' || (c.curation !== 'shown' && auto)) next.add(c.id);
+  }
+  const changed = next.size !== dormant.size || [...next].some(id => !dormant.has(id));
+  dormant = next;
+  if (changed) { buildTopics(); buildCompare(); chartsDirty = true; catDirty = true; }
+  return changed;
+}
+const isDormant = id => dormant.has(id);
+
+// ---------- setup ----------
+SPEEDS.forEach((s, i) => $('#speed').add(new Option(s.label, i, i === speed, i === speed)));
+MODELS.forEach(M => $('#rule').add(new Option(M.name, M.id, M.id === rule, M.id === rule)));
+$('#rule').addEventListener('change', e => { rule = e.target.value; store.set('rule', rule); reset(); });
+$('#llm-model').value = LLM.model;
+$('#llm-model').addEventListener('change', e => { LLM.model = e.target.value.trim(); });
+try { LLM.chat = localStorage.getItem('chat') === 'claude' ? 'claude' : 'ollama'; } catch {}
+$('#llm-chat').value = LLM.chat;
+$('#llm-chat').addEventListener('change', e => { LLM.chat = e.target.value; try { localStorage.setItem('chat', LLM.chat); } catch {} });
+setInterval(() => { const u = LLM.usage; $('#llm-usage').textContent = u.calls ? `Claude this session: ${u.calls} replies, ${u.input} tokens in, ${u.output} out` : ''; }, 3000);
+$('#show-names').addEventListener('change', e => { showNames = e.target.checked; });
+
+// starts at 06:30 by default: at midnight everyone is asleep indoors and the map looks dead
+function reset(days = 390 / 1440) {
+  const scenario = STARTS[$('#start').value] || EMPTY_RICH;
+  sim = new Sim({ seed: Number($('#seed').value) || 1, scenario, params, only: [rule] });
+  BIRTH.lens = rule;   // the LLM voices villagers from what they believe under this rule
+  sim.lens = rule;     // and communal beliefs are judged under it
+  window.storyOpts?.();
+  // the charts follow a real question, not the empty "whatever is on their minds" start
+  lens.topic = (sim.topics.find(t => !t.open) || sim.topics[0]).id;
+  sim.exitDays = Math.max(0, Number($('#exit-days').value) || 0);
+  lens.model = 0;
+  placeYou();
+  applySetting();
+  cat = new Catalogue(sim);
+  voiceRng = makeRng(hashSeed(sim.seed, 'births'));
+  talkQueue = []; epoch++; catDirty = true;
+  // with nothing to start from, nothing happens unless conversations can make beliefs
+  if (!scenario.claims.length && !$('#births-on').checked) { $('#births-on').checked = true; $('#births-on').dispatchEvent(new Event('change')); }
+  // at most 3 waiting: at high speed the village talks faster than the LLM can listen, so extras are skipped
+  // queueCap: most conversations waiting for the LLM; past it, new picks are skipped (the village outruns the LLM)
+  sim.onEncounter = e => { if (birthsOn && wantsVoice(sim, e, voiceRng) && talkQueue.length < queueCap()) { e.voiced = true; talkQueue.push(capture(sim, e)); } };
+  for (let i = 0, n = days * 1440; i < n; i++) sim.step();
+  bg = buildBackground(sim.map);
+  buf.width = sim.map.W * TILE; buf.height = sim.map.H * TILE;
+  lens.selected = -1; lens.pinned.clear(); lens.focus = null;
+  $('#feed').innerHTML = ''; feedSeq = 0; $('#ticker-log').innerHTML = ''; $('#ticker-count').innerHTML = '<b>0 active</b>'; tickerKnown = new Set(); tickerDormant = new Set(); goneSeen = 0;
+  $('#catalogue').innerHTML = ''; $('#dormant').innerHTML = ''; catRows.clear(); lastTalks = -1; dormant = new Set();
+  buildingCycle = { building: null, index: -1 };
+  acc = 0; hover = null;
+  chats.clear();
+  fitCanvas();
+  topicCount = sim.topics.length;
+  buildParams();
+  buildTopics();
+  buildCompare();
+  buildPicker();
+  renderCards();
+}
+
+function fitCanvas() {
+  const stage = $('#stage');
+  const availW = stage.clientWidth - 32, availH = window.innerHeight - 80 - ($('#ticker')?.offsetHeight || 0);
+  let s = Math.min(availW / buf.width, availH / buf.height);
+  if (s >= 2) s = Math.floor(s);            // whole-number zoom keeps pixels even
+  s = Math.max(0.5, s);
+  const cssW = Math.round(buf.width * s), cssH = Math.round(buf.height * s), dpr = window.devicePixelRatio || 1;
+  canvas.style.width = cssW + 'px'; canvas.style.height = cssH + 'px';
+  canvas.width = Math.round(cssW * dpr); canvas.height = Math.round(cssH * dpr);
+  displayScale = s * dpr;
+}
+window.addEventListener('resize', () => { fitCanvas(); chartsDirty = true; });
+// the beliefs terminal can be dragged taller (its bottom-right corner); the map shrinks to fit, and the height is remembered
+{ const log = $('#ticker-log'), h = Number(store.get('tickerH'));
+  if (h >= 60) log.style.height = h + 'px';
+  let last = log.offsetHeight;
+  new ResizeObserver(() => { if (log.offsetHeight !== last) { last = log.offsetHeight; store.set('tickerH', last); fitCanvas(); needsDraw = true; } }).observe(log); }
+
+// ---------- resizable lab ----------
+const panel = $('#panel'), resizer = $('#resizer');
+const savedWidth = Number(store.get('labWidth'));
+if (savedWidth) panel.style.width = Math.min(savedWidth, window.innerWidth - 260) + 'px';
+resizer.addEventListener('pointerdown', e => {
+  resizer.setPointerCapture(e.pointerId);
+  resizer.classList.add('dragging'); document.body.classList.add('resizing');
+});
+resizer.addEventListener('pointermove', e => {
+  if (!resizer.hasPointerCapture(e.pointerId)) return;
+  const w = Math.max(320, Math.min(window.innerWidth - 260, window.innerWidth - e.clientX));
+  panel.style.width = w + 'px';
+  fitCanvas(); chartsDirty = true;
+});
+resizer.addEventListener('pointerup', e => {
+  resizer.releasePointerCapture(e.pointerId);
+  resizer.classList.remove('dragging'); document.body.classList.remove('resizing');
+  store.set('labWidth', parseInt(panel.style.width, 10));
+});
+
+const roots = (topic = lens.topic) => sim.baseClaims.roots(topic);
+const liveRoots = (topic = lens.topic) => roots(topic).filter(c => !isDormant(c.id) || c.id === lens.focus);
+const colorOf = (rootId, topic = lens.topic) => CLAIM_COLORS[roots(topic).findIndex(c => c.id === rootId)] || CSS.undecided;
+const claimLabel = id => sim.baseClaims.get(id)?.label ?? id;
+const lensModel = () => sim.models[lens.model];
+
+// ---------- steady scrolling ----------
+// Panels rebuild bits of themselves while you read (cards, catalogue rows, chart area). Before any update,
+// note which keyed item sits at the top of the visible pane and where; afterwards scroll so it's back in
+// the same spot. Content may change, your view doesn't move. (The log and the belief terminal scroll on
+// their own and are left alone.)
+// whole rows, cards and lines only: names inside rows also carry data-id (a villager's), which matched the wrong row
+const ANCHORS = 'li[data-id], .vcard[data-id], [data-k], .card[data-i]';
+function keepScroll(fn) {
+  const pane = document.querySelector('#panel > section.active');
+  if (!pane || pane.scrollTop === 0) return fn();   // at the top there's nothing to keep
+  const top = pane.getBoundingClientRect().top, bottom = pane.getBoundingClientRect().bottom;
+  const keyOf = el => { for (const a of ['data-k', 'data-id', 'data-i']) if (el.hasAttribute(a)) return `${el.tagName.toLowerCase()}${el.classList.contains('vcard') ? '.vcard' : el.classList.contains('card') ? '.card' : ''}[${a}="${window.CSS.escape(el.getAttribute(a))}"]`; };
+  // the first few keyed items that START inside the view (innermost first, so a belief line beats its card),
+  // each with the list it sits in: if one moves elsewhere (e.g. into the dormant drawer) the next one holds the view
+  const inView = [...pane.querySelectorAll(ANCHORS)].filter(el => {
+    if (el.closest('#feed')) return false;
+    const r = el.getBoundingClientRect();
+    return r.height > 0 && r.top >= top - 1 && r.top < bottom;
+  });
+  const anchors = inView.filter(el => !inView.some(o => o !== el && el.contains(o))).slice(0, 6)
+    .map(el => ({ key: keyOf(el), offset: el.getBoundingClientRect().top - top, home: el.parentElement?.id || '' }));
+  const before = pane.scrollTop;
+  fn();
+  for (const a of anchors) {
+    const el = a.key && [...pane.querySelectorAll(a.key)].find(e => !e.closest('#feed') && e.getBoundingClientRect().height > 0);
+    if (!el || (el.parentElement?.id || '') !== a.home) continue;
+    pane.scrollTop += el.getBoundingClientRect().top - top - a.offset;
+    return;
+  }
+  pane.scrollTop = before;
+}
+
+// ---------- tabs ----------
+function showTab(t) {
+  if (!document.querySelector(`[data-pane="${t}"]`)) t = 'village';
+  tab = t; store.set('tab', t);
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  document.querySelectorAll('[data-pane]').forEach(p => p.classList.toggle('active', p.dataset.pane === t));
+  if (t === 'beliefs') $('#beliefs-dot').hidden = true;
+  chartsDirty = true; catDirty = true;
+  refreshPane();
+}
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showTab(b.dataset.tab); });
+
+// While paused the map only redraws after input (or twice a second), so an idle tab doesn't keep the GPU busy.
+for (const ev of ['pointerdown', 'keydown', 'wheel']) document.addEventListener(ev, () => { needsDraw = true; }, { capture: true });
+
+// ---------- following a belief ----------
+function focusClaim(id) {
+  lens.focus = lens.focus === id || !id ? null : id;
+  if (lens.focus) {
+    const topic = sim.baseClaims.get(lens.focus).topic;
+    if (topic !== lens.topic) { lens.topic = topic; buildTopics(); buildCompare(); }
+  }
+  needsDraw = true; catDirty = true;
+  updateFocusBar();
+  refreshPane();
+}
+function updateFocusBar() {
+  const bar = $('#focus-bar');
+  bar.hidden = !lens.focus;
+  if (!lens.focus) return;
+  let dom = 0, lat = 0;
+  for (const a of sim.agents) {
+    const v = lensModel().inst.view(a.id, lens.topic);
+    if (v.dominant === lens.focus) dom++;
+    else if (v.held.some(h => h.root === lens.focus && h.w >= 0.1)) lat++;
+  }
+  bar.innerHTML = `Showing who holds <b>“${esc(claimLabel(lens.focus))}”</b>: ${dom} believe it, ${lat} quietly doubt it ` +
+    `<span class="muted">(${esc(lensModel().def.name)}) · click to clear</span>`;
+}
+$('#focus-bar').addEventListener('click', () => focusClaim(null));
+
+// ---------- rules (charts) ----------
+function buildTopics() {
+  const live = t => (!t.open || sim.topics.length === 1) && (!t.born || sim.baseClaims.roots(t.id).some(c => !isDormant(c.id)) || t.id === lens.topic);
+  // still on the empty start once real questions exist: move to the first of them
+  if (sim.topics.find(t => t.id === lens.topic)?.open) { const q = sim.topics.find(t => !t.open); if (q) lens.topic = q.id; }
+  $('#topics').innerHTML = sim.topics.filter(live).map(t =>
+    `<button data-t="${t.id}" class="${t.id === lens.topic ? 'on' : ''}">${esc(t.label)}</button>`).join('');
+  $('#topics').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    lens.topic = b.dataset.t; buildTopics(); buildCompare();
+  }));
+}
+
+function buildCompare() {
+  $('#legend').innerHTML =
+    liveRoots().map(c => `<span><span class="sw" style="background:${colorOf(c.id)}"></span>“${esc(c.label)}”</span>`).join('') +
+    (roots().length > liveRoots().length ? `<span class="muted">+${roots().length - liveRoots().length} dormant</span>` : '') +
+    `<span class="key">Solid line: % of villagers who believe it <i>(dominant stance)</i>. ` +
+    `Dashed: % who hold it as a quieter doubt <i>(latent: ≥10% of their belief mass, not dominant)</i>. ` +
+    `Grey: % with no opinion yet <i>(undecided)</i>.</span>`;
+  $('#compare').classList.toggle('single', sim.models.length === 1);
+  $('#compare').innerHTML = sim.models.map((m, i) => `
+    <div class="card${i === lens.model ? ' on' : ''}" data-i="${i}" title="Colour the map and cards by this rule">
+      <div class="name">${esc(m.def.name)} <span class="tech">(${esc(m.def.tech)})</span></div>
+      <div class="blurb">${esc(m.def.blurb)}</div>
+      <div class="tech-blurb">${esc(m.def.techBlurb)}</div>
+      <canvas></canvas>
+      <div class="readout"></div>
+    </div>`).join('');
+  document.querySelectorAll('.card').forEach(card => {
+    const cv = card.querySelector('canvas');
+    card.addEventListener('click', () => {
+      lens.model = Number(card.dataset.i);
+      updateDormancy(true); tickerDormant = new Set(dormant);   // a different rule re-sorts the drawer; that isn't a death or revival
+      buildCompare(); renderCards(); renderCatalogue();
+    });
+    cv.addEventListener('mousemove', e => { hover = hoverIndex(cv, sim.history, e.clientX); chartsDirty = true; });
+    cv.addEventListener('mouseleave', () => { hover = null; chartsDirty = true; });
+  });
+  $('#lens-name').textContent = lensModel().def.name;
+  chartsDirty = true;
+}
+
+function fmtTime(t) {
+  const d = Math.floor(t / 1440), m = t % 1440;
+  return `day ${d}, ${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+}
+
+function updateCompare() {
+  const h = hover !== null && sim.history[hover] ? sim.history[hover] : { t: sim.t, snap: sim.snapshot() };
+  document.querySelectorAll('.card').forEach((card, i) => {
+    const m = sim.models[i], r = h.snap[m.def.id][lens.topic] || { dom: {}, lat: {}, undecided: 1 };
+    card.querySelector('.readout').innerHTML =
+      (hover !== null ? `<span class="muted">${fmtTime(h.t)}</span>` : '') +
+      liveRoots().map(c => `<span><span class="sw" style="background:${colorOf(c.id)}"></span>${Math.round((r.dom[c.id] ?? 0) * 100)}% believe` +
+        (r.lat[c.id] > 0 ? ` <span class="muted">(+${Math.round(r.lat[c.id] * 100)}% doubt)</span>` : '') + `</span>`).join('') +
+      `<span class="muted">${Math.round(r.undecided * 100)}% no opinion</span>`;
+    if (chartsDirty) drawChart(card.querySelector('canvas'), {
+      history: sim.history, modelId: m.def.id, topic: lens.topic, roots: liveRoots().map(c => c.id),
+      colors: liveRoots().map(c => colorOf(c.id)), marks: sim.marks.filter(k => sim.baseClaims.get(k.claim).topic === lens.topic),
+      hover, css: CSS,
+    });
+  });
+  chartsDirty = false;
+}
+
+// ---------- villager picker ----------
+function buildPicker() {
+  const sel = $('#who');
+  const households = [...new Set(sim.agents.map(a => a.family))];
+  sel.innerHTML = `<option value="-1">Choose a villager…</option>` + households.map(f =>
+    `<optgroup label="${esc(f)} household">${sim.agents.filter(a => a.family === f)
+      .map(a => `<option value="${a.id}">${esc(a.name)} (${esc(a.role)})</option>`).join('')}</optgroup>`).join('');
+  sel.value = String(lens.selected);
+}
+$('#who').addEventListener('change', e => select(Number(e.target.value)));
+function cycle(dir) {
+  const n = sim.agents.length;
+  select(lens.selected < 0 ? (dir > 0 ? 0 : n - 1) : (lens.selected + dir + n) % n);
+}
+$('#prev').addEventListener('click', () => cycle(-1));
+$('#next').addEventListener('click', () => cycle(1));
+$('#pin').addEventListener('click', () => togglePin(lens.selected));
+
+function togglePin(id) {
+  if (id < 0) return;
+  if (lens.pinned.has(id)) lens.pinned.delete(id); else lens.pinned.add(id);
+  renderCards();
+}
+
+function select(id) {
+  lens.selected = id; needsDraw = true;
+  $('#who').value = String(id);
+  renderCards();
+}
+
+// ---------- villager cards ----------
+// Biography: what the sim knows about one villager, gathered in one place. Read-only; nothing here changes the rules.
+function bioHtml(a) {
+  const first = id => esc(sim.agents[id].name.split(' ')[0]);
+  const claimLink = id => `<span class="who-claim" data-claim="${id}" title="Show who holds this">“${esc(claimLabel(id))}”</span>`;
+  const kin = sim.agents.filter(b => b.family === a.family && b !== a).map(b => `${who(b.id)} <span class="muted">(${esc(b.role)})</span>`).join(', ');
+  const d = sim.dispositions[a.id];
+  const now = sim.topics.map(t => {
+    const v = lensModel().inst.view(a.id, t.id);
+    if (!v.dominant) return '';
+    const doubt = v.held.find(h => h.root !== v.dominant && h.w >= 0.1);
+    const zz = id => isDormant(id) ? ' <span class="muted">(dormant)</span>' : '';
+    return `<li><span class="muted">${esc(t.label)}:</span> ${sureWord(v.conviction).toLowerCase()} ${claimLink(v.dominant)}${zz(v.dominant)}${doubt ? `, quietly doubts ${claimLink(doubt.root)}${zz(doubt.root)}` : ''}</li>`;
+  }).join('');
+  const mine = cat.list().filter(c => c.origin.by === a.id);
+  const madeLine = c =>
+    `<li>${claimLink(c.id)} <span class="muted">${fmtTime(c.origin.t)}, talking to</span> ${who(c.origin.with)}${c.reinventions ? ` <span class="muted">· reached by ${c.reinventions} others</span>` : ''}</li>`;
+  const live = mine.filter(c => !isDormant(c.id)), asleep = mine.filter(c => isDormant(c.id));
+  const left = (cat.goneEntries || []).filter(c => c.origin.by === a.id);
+  const made = live.map(madeLine).join('') +
+    (asleep.length ? `<li><details><summary class="muted">${asleep.length} dormant (nobody else took them up)</summary><ul>${asleep.map(madeLine).join('')}</ul></details></li>` : '') +
+    (left.length ? `<li class="muted">${left.length} more left the sim: ${left.map(c => `“${esc(c.label)}”`).join(', ')}</li>` : '');
+  const changes = sim.minds[a.id].filter(m => m.model === lensModel().def.id).slice(-10).reverse().map(m =>
+    `<li${m.to && isDormant(m.to) ? ' class="muted"' : ''}><span class="t">${fmtTime(m.t)}</span> ${m.to ? `came to believe ${claimLink(m.to)}` : 'lost their opinion'}` +
+    ` <span class="muted">on ${esc(cat.topicLabel(m.topic))}${m.from ? `, before: “${esc(claimLabel(m.from))}”` : ', before: no opinion'}</span></li>`).join('');
+  const talks = cat.talks.filter(r => r.a === a.id || r.b === a.id).slice(-6).reverse().map(r => {
+    const other = r.a === a.id ? r.b : r.a;
+    return `<li><details><summary><span class="t">${fmtTime(r.t)}</span> with ${who(other)} on ${esc(cat.topicLabel(r.topic))}</summary>
+      ${r.dialogue ? `<pre>${esc(r.dialogue)}</pre>${candidatesHtml(r, first)}` : '<p class="muted">listening…</p>'}</details></li>`;
+  }).join('');
+  return `
+    <p><b>Temperament</b> <span class="muted">(placeholder traits)</span>: ${esc(describeDisposition(d))}</p>
+    <p class="tech-line">${Object.entries(d).map(([k, v]) => `${k} ${v.toFixed(2)}`).join(' · ')}</p>
+    <p><b>Household</b>: the ${esc(a.family)} family, ${esc(a.role)}${kin ? `. Kin: ${kin}` : ''}</p>
+    <p><b>Believes now</b> <span class="muted">under ${esc(lensModel().def.name)}</span></p>
+    ${now ? `<ul>${now}</ul>` : '<p class="muted">No opinions yet.</p>'}
+    <p><b>Came up with</b></p>${made ? `<ul>${made}</ul>` : '<p class="muted">Nothing of their own yet.</p>'}
+    <p><b>Changes of mind</b> <span class="muted">(checked once a sim day, newest first)</span></p>${changes ? `<ul>${changes}</ul>` : '<p class="muted">None recorded yet.</p>'}
+    <p><b>Conversations overheard</b></p>${talks ? `<ul class="bio-talks">${talks}</ul>` : '<p class="muted">None voiced yet.</p>'}`;
+}
+
+function whereText(a) {
+  if (you.talking === a.id && a.busy > 0) return 'talking with you';
+  if (a.inside) return PLACES[a.inside.kind] || `in the ${a.inside.kind}`;
+  if (a.busy && a.talkingWith >= 0) return 'talking with ' + sim.agents[a.talkingWith].name.split(' ')[0];
+  return DOING[a.goalKey] || a.goalKey;
+}
+
+function sureWord(c) {
+  return c > 0.8 ? 'Certain that' : c > 0.55 ? 'Believes that' : c > 0.3 ? 'Leans toward' : 'Unsure, slightly favours';
+}
+
+function beliefHtml(a) {
+  const m = lensModel();
+  return sim.topics.map(t => {
+    const v = m.inst.view(a.id, t.id);
+    const bars = v.held.map(h => `<i style="width:${(h.w * 100).toFixed(1)}%;background:${colorOf(h.root, t.id)}"></i>`).join('');
+    const doubt = v.held.find(h => h.root !== v.dominant && h.w >= 0.1);
+    const text = v.dominant
+      ? `<p data-claim="${v.dominant}" title="Show who holds this">${sureWord(v.conviction)} “${esc(claimLabel(v.dominant))}”</p>` +
+        (doubt ? `<p class="doubt" data-claim="${doubt.root}" title="Show who holds this">Quietly doubts: “${esc(claimLabel(doubt.root))}”</p>` : '')
+      : `<p class="muted">No opinion yet <i>(undecided)</i></p>`;
+    const tech = `<p class="tech-line">conviction ${v.conviction.toFixed(2)} · lean ${v.lean.toFixed(2)} · ${esc(v.detail)}</p>`;
+    return `<div class="belief" data-k="belief-${a.id}-${t.id}"><div class="topic">${esc(t.label)}</div><div class="bar-track">${bars}</div>${text}${tech}</div>`;
+  }).join('');
+}
+
+function cardIds() {
+  const ids = [...lens.pinned];
+  if (lens.selected >= 0 && !lens.pinned.has(lens.selected)) ids.unshift(lens.selected);
+  return ids;
+}
+
+function rumourOptions() {
+  return sim.topics.map(t => `<optgroup label="${esc(t.label)}">${roots(t.id).map(c => `<option value="${c.id}">${esc(c.label)}</option>`).join('')}</optgroup>`).join('');
+}
+function refreshRumourOptions() {
+  const html = rumourOptions();
+  document.querySelectorAll('#cards [data-rumour]').forEach(sel => { const v = sel.value; sel.innerHTML = html; if (v) sel.value = v; });
+}
+
+function renderCards() {
+  $('#pin').textContent = lens.pinned.has(lens.selected) ? 'Unpin' : 'Pin';
+  $('#pin').disabled = lens.selected < 0;
+  $('#lens-name').textContent = lensModel().def.name;
+  const ids = cardIds();
+  const claimOpts = rumourOptions();
+  $('#cards').innerHTML = ids.length ? ids.map(id => {
+    const a = sim.agents[id];
+    return `<div class="vcard${id === lens.selected ? ' selected' : ''}" data-id="${id}">
+      <div class="vcard-head">
+        <div><h3 title="Select">${esc(a.name)}</h3><div class="where">${esc(a.role)} · <span data-where></span></div></div>
+        <button class="x" data-pin title="${lens.pinned.has(id) ? 'Unpin' : 'Pin'}">${lens.pinned.has(id) ? '×' : 'Pin'}</button>
+      </div>
+      <div data-beliefs></div>
+      <details><summary>Tell them a rumour</summary>
+        <div class="inline"><select data-rumour>${claimOpts}</select>
+          <button data-whisper>Tell</button></div>
+        <p class="note">They'll hear it as if from a trusted friend.</p>
+      </details>
+      <details data-bio><summary>Biography</summary><div class="bio"></div></details>
+      <details><summary>Talk to them</summary>
+        <div class="transcript"></div>
+        <input type="text" data-chat placeholder="Say something… (needs Ollama)">
+        <p class="note">They answer from what they believe under “${esc(lensModel().def.name)}”. What they say can become their belief, and what you tell them they may believe and pass on.</p>
+      </details>
+    </div>`;
+  }).join('') : `<p class="muted small">Nobody selected. Click someone on the map, use ◀ ▶, or click a building.</p>`;
+
+  $('#cards').querySelectorAll('.vcard').forEach(card => {
+    const a = sim.agents[Number(card.dataset.id)];
+    const bio = card.querySelector('[data-bio]');
+    bio.addEventListener('toggle', () => { if (bio.open) bio.querySelector('.bio').innerHTML = bioHtml(a); });
+    bio.querySelector('.bio').addEventListener('click', e => {
+      const w = e.target.closest('.who'); if (w) { e.preventDefault(); select(Number(w.dataset.id)); return; }
+      const c = e.target.closest('[data-claim]'); if (c) focusClaim(c.dataset.claim);
+    });
+    card.querySelector('[data-beliefs]').addEventListener('click', e => {
+      const p = e.target.closest('[data-claim]');
+      if (p) focusClaim(p.dataset.claim);
+    });
+    card.querySelector('h3').addEventListener('click', () => select(a.id));
+    card.querySelector('[data-pin]').addEventListener('click', () => togglePin(a.id));
+    card.querySelector('[data-whisper]').addEventListener('click', () => {
+      sim.whisper(a.id, card.querySelector("[data-rumour]").value, 1);
+      chartsDirty = true;
+      updateCards();
+    });
+    const tr = card.querySelector('.transcript');
+    const first = a.name.split(' ')[0];
+    (chats.get(a.id) || []).forEach(m => tr.insertAdjacentHTML('beforeend',
+      m.role === 'user' ? `<p class="you">You: ${esc(m.content)}</p>` : `<p>${esc(first)}: ${esc(m.content)}</p>`));
+    card.querySelector('[data-chat]').addEventListener('keydown', async e => {
+      e.stopPropagation();
+      if (e.key === 'Escape') { e.target.blur(); return; }   // back to walking
+      if (e.key === 'Enter' && you.talking === a.id) a.busy = Math.max(a.busy, 45);   // they keep standing with you
+      if (e.key !== 'Enter' || !e.target.value.trim()) return;
+      const text = e.target.value.trim(); e.target.value = '';
+      const hist = chats.get(a.id) || []; chats.set(a.id, hist);
+      tr.insertAdjacentHTML('beforeend', `<p class="you">You: ${esc(text)}</p>`);
+      const p = document.createElement('p'); p.textContent = `${first}: …`; tr.append(p);
+      const reply = await villagerReply(a, chatSystem(sim, cat, a, { where: whereText(a), turns: hist.length / 2 }), hist, text, toneNote(text, sim.dispositions[a.id]));
+      p.textContent = `${first}: ${reply}`;
+      tr.scrollTop = tr.scrollHeight;
+      // what was said goes through the extractor like any village talk: their claims are born in their head, yours
+      // are heard by them (in the background, behind your chats in the LLM queue)
+      if (reply !== '...') hearChat(sim, cat, a, [text, reply]).then(() => { chartsDirty = true; updateCards(); });
+    });
+  });
+  updateCards();
+}
+
+function updateCards() {
+  $('#cards').querySelectorAll('.vcard').forEach(card => {
+    const a = sim.agents[Number(card.dataset.id)];
+    card.querySelector('[data-where]').textContent = whereText(a);
+    card.querySelector('[data-beliefs]').innerHTML = beliefHtml(a);
+  });
+}
+
+// ---------- map clicks ----------
+canvas.addEventListener('click', e => {
+  const r = canvas.getBoundingClientRect();
+  const hit = pick(sim, (e.clientX - r.left) * buf.width / r.width, (e.clientY - r.top) * buf.height / r.height, Math.min(1, acc));
+  if (hit?.agent) { buildingCycle = { building: null, index: -1 }; select(hit.agent.id); return; }
+  if (hit?.building) {
+    const inside = sim.agents.filter(a => a.inside === hit.building);
+    const place = hit.building.kind === 'house' ? 'this house' : `the ${hit.building.kind}`;
+    if (!inside.length) { flashNote(`Nobody is in ${place} right now.`); return; }
+    const i = buildingCycle.building === hit.building ? (buildingCycle.index + 1) % inside.length : 0;
+    buildingCycle = { building: hit.building, index: i };
+    select(inside[i].id);
+    flashNote(`${inside.length} ${inside.length === 1 ? 'person' : 'people'} in ${place}. Showing ${i + 1} of ${inside.length}; click again for the next.`);
+    return;
+  }
+  select(-1);
+});
+
+// A temporary note gets its own line: overwriting #who-note used to delete #lens-name inside it,
+// and the next card render then crashed.
+let noteTimer = 0;
+function flashNote(text) {
+  $('#flash-note').textContent = text;
+  $('#flash-note').hidden = false; $('#who-note').hidden = true;
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => { $('#flash-note').hidden = true; $('#who-note').hidden = false; }, 4000);
+}
+
+// ---------- advanced settings ----------
+function buildParams() {
+$('#params').innerHTML = MODELS.filter(M => M.id === rule).map(M => `<div class="model"><h4>${esc(M.name)} <i class="tech-inline">${esc(M.tech)}</i></h4>` +
+  Object.entries(params[M.id]).map(([k, p]) => `<label><span>${esc(p.label)} <i class="tech-inline">${esc(p.tech || k)}</i></span>
+    <input type="range" data-m="${M.id}" data-k="${k}" min="${p.min}" max="${p.max}" step="${p.step}" value="${p.value}">
+    <output>${p.value}</output></label>`).join('') + `</div>`).join('');
+}
+$('#params').addEventListener('input', e => {
+  const { m, k } = e.target.dataset;
+  if (!m) return;
+  params[m][k].value = Number(e.target.value);
+  e.target.nextElementSibling.textContent = e.target.value;
+});
+
+// ---------- recent talk ----------
+// Each line is one encounter: the event every rule receives (speaker, listener, topic).
+const KIND = { street: 'in the street', family: 'at home', tavern: 'in the tavern', manor: 'at the manor',
+  smithy: 'in the smithy', sermon: 'sermon' };
+// Encounters the LLM voiced are marked 💬 and open on click to show what was said and what came of it.
+const talkKey = (t, a, b) => `${t}:${Math.min(a, b)}:${Math.max(a, b)}`;
+function talkFor(e) {
+  if (e.speaker !== undefined) return cat.talks.find(r => talkKey(r.t, r.a, r.b) === talkKey(e.t, e.speaker, e.listener));
+  if (e.kind === 'born' || e.kind === 'reinvented') return cat.talks.findLast(r => r.t <= e.t && (r.a === e.listener || r.b === e.listener));
+}
+
+// The full log, oldest at the top and newest at the bottom like a terminal. Lines are only ever appended,
+// so what you're reading never moves; it follows new lines only while you're scrolled to the bottom.
+const FEED_MAX = 4000;
+let feedSeq = 0;
+const nearBottom = el => el.scrollHeight - el.scrollTop - el.clientHeight < 30;
+function feedLine(e) {
+  const name = id => id === 'you' ? 'you' : esc(sim.agents[id]?.name.split(' ')[0] ?? id);
+  const topicLabel = id => esc(sim.topics.find(t => t.id === id)?.label ?? id);
+  const li = document.createElement('li');
+  li.dataset.seq = e.seq;
+  let body;
+  if (e.kind === 'belief') {
+    li.className = 'belief-ev ' + e.ev;
+    body = e.ev === 'communal' ? `★ <b>“${esc(claimLabel(e.claim))}”</b> is now what the village says <i class="tech-inline">nearly everyone held it for ${sim.communalDays} days; communal belief, very hard to shift</i>`
+      : e.ev === 'uncommunal' ? `☆ <b>“${esc(claimLabel(e.claim))}”</b> is no longer what the village says <i class="tech-inline">fewer than half held it for ${sim.communalDays} days</i>`
+      : e.ev === 'gone' ? `✝ <b>“${esc(claimLabel(e.claim))}”</b> left the sim <i class="tech-inline">held by at most one villager for ${sim.exitDays} days; forgotten by everyone</i>`
+      : e.ev === 'died' ? `† <b>“${esc(claimLabel(e.claim))}”</b> went dormant <i class="tech-inline">${e.byYou ? 'hidden by you' : `held by ${e.held} after a day`}</i>`
+      : `↺ <b>“${esc(claimLabel(e.claim))}”</b> is back <i class="tech-inline">${e.byYou ? 'kept visible by you' : `held by ${e.held}`}</i>`;
+  } else if (e.kind === 'told by you') {
+    li.className = 'belief-ev born';
+    body = `💬 <b>${name(e.listener)}</b> heard from you: “${esc(claimLabel(e.claim))}”`;
+  } else if (e.kind === 'born') {
+    li.className = 'belief-ev born';
+    body = `✺ <b>${name(e.listener)}</b> came up with “${esc(claimLabel(e.claim))}” <i class="tech-inline">new belief</i>`;
+  } else if (e.kind === 'reinvented') {
+    li.className = 'belief-ev';
+    body = `✺ <b>${name(e.listener)}</b> arrived at “${esc(claimLabel(e.claim))}” on their own <i class="tech-inline">reinvented</i>`;
+  } else if (e.speaker === undefined) {
+    body = `✦ <b>${name(e.listener)}</b> was told “${esc(claimLabel(e.claim))}” <i class="tech-inline">${esc(e.kind)}</i>`;
+  } else {
+    body = `${name(e.speaker)} ${e.mutual ? '↔' : '→'} ${name(e.listener)} about ${topicLabel(e.topic)}, ${KIND[e.kind] || esc(e.kind)}`;
+    if (e.voiced) { li.classList.add('voiced'); li.title = 'Show what was said'; body = '💬 ' + body; }
+  }
+  li.innerHTML = `<span class="t">${fmtTime(e.t)}</span>${body}`;
+  return li;
+}
+function updateFeed() {
+  const box = $('#feed'), stick = nearBottom(box) && !feedHover;
+  const fresh = sim.log.filter(e => e.seq > feedSeq);
+  if (!fresh.length) return;
+  feedSeq = fresh.at(-1).seq;
+  const frag = document.createDocumentFragment();
+  for (const e of fresh.slice(-FEED_MAX)) frag.append(feedLine(e));
+  box.append(frag);
+  while (box.children.length > FEED_MAX) box.firstChild.remove();
+  if (stick) box.scrollTop = box.scrollHeight;
+}
+$('#feed').addEventListener('mouseenter', () => { feedHover = true; });
+$('#feed').addEventListener('mouseleave', () => { feedHover = false; });
+$('#feed-voiced').addEventListener('change', e => {
+  $('#feed').classList.toggle('only-voiced', e.target.checked);
+  $('#feed').scrollTop = $('#feed').scrollHeight;
+});
+$('#feed').addEventListener('click', ev => {
+  const li = ev.target.closest('li.voiced');
+  if (!li || ev.target.closest('.talk-detail')) return;
+  const open = li.querySelector('.talk-detail');
+  if (open) { open.remove(); li.title = 'Show what was said'; return; }
+  const e = sim.log.find(x => x.seq === Number(li.dataset.seq)), r = e && talkFor(e);
+  li.insertAdjacentHTML('beforeend', r ? talkDetail(r) : '<div class="talk-detail muted">Waiting to be voiced…</div>');
+  li.title = 'Hide';
+});
+
+// ---------- belief terminal: only births, deaths (gone dormant) and revivals ----------
+let tickerKnown = new Set(), tickerDormant = new Set(), goneSeen = 0;
+function beliefEvents() {
+  const snap = sim.snapshot()[dormancyModel()], n = sim.agents.length;
+  const held = c => { const r = snap[c.topic]; return Math.round(((r?.dom[c.id] || 0) + (r?.lat[c.id] || 0)) * n); };
+  const out = [];
+  for (const id of [...tickerKnown]) if (!cat.entries.has(id)) {
+    tickerKnown.delete(id); tickerDormant.delete(id); dormant.delete(id);
+    catRows.get(id)?.remove(); catRows.delete(id);
+    if (lens.focus === id) focusClaim(null);
+    out.push({ t: sim.t, ev: 'gone', claim: id });
+  }
+  for (const c of cat.list()) {
+    if (!tickerKnown.has(c.id)) {
+      tickerKnown.add(c.id);
+      if (c.origin.kind !== 'scenario') out.push({ t: c.bornAt ?? sim.t, ev: 'born', claim: c.id, by: c.origin.by, with: c.origin.with });
+    }
+    const d = isDormant(c.id);
+    if (d && !tickerDormant.has(c.id)) { tickerDormant.add(c.id); out.push({ t: sim.t, ev: 'died', claim: c.id, held: held(c), byYou: c.curation === 'hidden' }); }
+    if (!d && tickerDormant.has(c.id)) { tickerDormant.delete(c.id); out.push({ t: sim.t, ev: 'revived', claim: c.id, held: held(c), byYou: c.curation === 'shown' }); }
+  }
+  for (const e of out) {
+    if (e.ev === 'died' || e.ev === 'revived') sim.pushLog({ ...e, kind: 'belief' });   // births and exits are logged by the sim itself
+    tickerLine(e);
+  }
+}
+function tickerLine(e) {
+  const box = $('#ticker-log'), stick = nearBottom(box);
+  const name = id => id === 'you' ? 'you' : esc(sim.agents[id]?.name.split(' ')[0] ?? id);
+  const li = document.createElement('li');
+  li.className = e.ev;
+  li.dataset.claim = e.claim;
+  li.title = 'Show who holds it';
+  const label = `“${esc(claimLabel(e.claim))}”`;
+  li.innerHTML = `<span class="t">${fmtTime(e.t)}</span>` + (
+    e.ev === 'born' ? `<b>+ born</b>    ${label} <span class="muted">${name(e.by)}, talking to ${name(e.with)}</span>`
+    : e.ev === 'gone' ? `<b>✝ left sim</b> ${label} <span class="muted">forgotten by everyone</span>`
+    : e.ev === 'died' ? `<b>† dormant</b> ${label} <span class="muted">${e.byYou ? 'hidden by you' : `held by ${e.held}`}</span>`
+    : `<b>↺ revived</b> ${label} <span class="muted">${e.byYou ? 'kept visible by you' : `held by ${e.held}`}</span>`);
+  box.append(li);
+  while (box.children.length > 2000) box.firstChild.remove();
+  if (stick) box.scrollTop = box.scrollHeight;
+  const active = cat.list().filter(c => !isDormant(c.id)).length;
+  $('#ticker-count').innerHTML = `<b>${active} active</b> of ${cat.list().length} · ${box.querySelectorAll('.born').length} born · ${box.querySelectorAll('.died').length} dormant · ${box.querySelectorAll('.revived').length} revived · ${box.querySelectorAll('.gone').length} left`;
+}
+$('#ticker-log').addEventListener('click', e => { const li = e.target.closest('li[data-claim]'); if (li) focusClaim(li.dataset.claim); });
+
+// One line per extracted claim, with its own outcome (a talk can yield up to three).
+function candidateLine(c, who) {
+  const cl = esc(c.label);
+  const say = c.outcome === 'born' ? `${who(c.by)} came up with <span class="who-claim" data-claim="${c.claim}">“${cl}”</span>`
+    : c.outcome === 'restated' ? `${who(c.by)} repeated what they already believe: “${cl}”`
+    : c.outcome === 'duplicate' ? `${who(c.by)} arrived at “${esc(claimLabel(c.claim))}” on their own`
+    : c.outcome === 'vague' ? `${who(c.by)}: “${cl}” isn't a claim (${esc(c.why || '')})`
+    : c.outcome === 'rejected' ? (c.judge ? `${who(c.by)}: “${cl}” doesn't fit who they are: ${esc(c.judge.reason || '')}` : `${who(c.by)}: “${cl}” was turned away: ${esc(c.why || '')}`)
+    : `${who(c.by)}: “${cl}”`;
+  const dull = c.outcome === 'born' && c.gossip === false ? ' <i class="tech-inline">no blame or secret in it: born weak, rarely spreads</i>' : '';
+  const extra = (c.full ? ` <i class="tech-inline">said as: “${esc(c.full)}”</i>` : '') + (c.pursued ? ' <i class="tech-inline">you keep telling this: counts as gossip</i>' : '');
+  return `<p class="cand"><span class="badge ${c.outcome}">${OUTCOME[c.outcome] || c.outcome}</span> ${say}${dull}${extra}</p>`;
+}
+function candidatesHtml(r, who) {
+  const list = r.candidates || (r.candidate ? [{ ...r.candidate, outcome: r.outcome, claim: r.claim, judge: r.judge, why: r.why }] : []);
+  return list.length ? list.map(c => candidateLine(c, who)).join('') : r.dialogue ? '<p class="muted">Nothing was asserted.</p>' : '';
+}
+function talkDetail(r) {
+  const first = id => id === 'you' ? 'you' : esc(sim.agents[id].name.split(' ')[0]);
+  return `<div class="talk-detail">${r.dialogue ? `<pre>${esc(r.dialogue)}</pre>` : `<p class="muted">${r.outcome === 'failed' ? 'The LLM did not answer.' : 'Listening…'}</p>`}
+    ${r.dialogue ? candidatesHtml(r, first) : ''}</div>`;
+}
+
+// ---------- village catalogue (belief births) ----------
+$('#births-on').addEventListener('change', e => { birthsOn = e.target.checked; if (!birthsOn) talkQueue = []; catDirty = true; birthsStatus(); });
+
+async function voiceQueue() {
+  if (voicing) return;
+  voicing = true;
+  const mine = epoch;
+  // paused means paused: nothing is voiced (and nothing born) until the clock runs again
+  while (talkQueue.length && mine === epoch && playing) {
+    // a talk queued more than a sim day ago is stale: the village has moved on, drop it
+    while (talkQueue.length && sim.t - talkQueue[0].t > MIN_PER_DAY) talkQueue.shift();
+    if (!talkQueue.length) break;
+    const e = talkQueue[0];
+    catDirty = true; keepScroll(renderCatalogue);
+    const r = await voice(sim, cat, e);
+    if (mine !== epoch) break;
+    if (r.outcome === 'born' && tab !== 'beliefs') $('#beliefs-dot').hidden = false;
+    talkQueue.shift();
+    catDirty = true; chartsDirty = true;
+  }
+  voicing = false;
+}
+
+const OUTCOME = { born: 'new belief', duplicate: 'reinvented', restated: 'restated', vague: 'not a claim', rejected: 'out of character', unchecked: 'not checked', nothing: 'nothing new', failed: 'LLM failed' };
+let lastTalks = -1;
+const catRows = new Map();
+const who = (id, text = sim.agents[id]?.name.split(' ')[0]) => id === 'you' ? '<b>you</b>' : `<span class="who" data-id="${id}" title="Select ${esc(sim.agents[id].name)}">${esc(text)}</span>`;
+
+function birthsStatus() {
+  const first = id => esc(sim.agents[id].name.split(' ')[0]);
+  const e = talkQueue[0];
+  const fails = cat.talks.slice(-3).filter(r => r.outcome === 'failed').length;
+  $('#births-status').innerHTML = !birthsOn ? 'off'
+    : e ? `listening to ${first(e.speaker)} and ${first(e.listener)}… (${talkQueue.length - 1} of ${queueCap() - 1} more waiting)`
+    : fails >= 2 ? `the LLM isn't answering. Is Ollama running <b>${esc(LLM.model)}</b>?`
+    : `on: ${cat.list().filter(c => c.origin.kind !== 'scenario').length} born so far`;
+}
+
+function catalogueRow(c) {
+  const li = document.createElement('li');
+  li.dataset.id = c.id;
+  const o = c.origin;
+  li.className = o.kind === 'scenario' ? '' : 'born';
+  const origin = o.kind === 'scenario' ? 'given at the start (scenario)'
+    : o.by === 'you' ? `you told ${who(o.with)}, ${fmtTime(o.t)}`
+    : `${who(o.by)} came up with it talking to ${who(o.with)}, ${fmtTime(o.t)}` + (c.from ? `, out of “${esc(claimLabel(c.from))}”` : '');
+  li.innerHTML = `<div class="claim"><span class="sw"></span>“${esc(c.label)}”<button class="cur" data-cur title="Override the dormant rule for this claim"></button></div>
+    <div class="meta">${esc(cat.topicLabel(c.topic))} · ${origin}<span data-re></span></div>
+    <div class="meta" data-held></div>
+    ${o.kind === 'scenario' || o.by === 'you' ? '' : `<div class="meta tech-line">inventor: ${esc(describeDisposition(sim.dispositions[o.by]))}${o.why ? ` · judge: ${esc(o.why)}` : ''}</div>`}`;
+  return li;
+}
+
+function renderCatalogue() {
+  // rows are created once and only their numbers change, so clicks always land; a row only moves
+  // (between the live list and the dormant drawer) when its status changes
+  let fresh = false;
+  for (const c of cat.list()) if (!catRows.has(c.id)) { catRows.set(c.id, catalogueRow(c)); fresh = true; }
+  if (updateDormancy(fresh)) beliefEvents();
+  const snap = sim.snapshot()[lensModel().def.id], n = sim.agents.length;
+  const held = c => snap[c.topic]?.dom[c.id] || 0;
+  const order = $('#cat-sort').value === 'held'
+    ? cat.list().sort((a, b) => held(b) - held(a) || (b.origin.t ?? -1) - (a.origin.t ?? -1))
+    : cat.list().sort((a, b) => (b.origin.t ?? -1) - (a.origin.t ?? -1));
+  for (const [list, want] of [[$('#catalogue'), c => !isDormant(c.id)], [$('#dormant'), c => isDormant(c.id)]]) {
+    const ids = order.filter(want).map(c => c.id);
+    if (ids.join() !== [...list.children].map(li => li.dataset.id).join()) for (const id of ids) list.append(catRows.get(id));
+  }
+  $('#dormant-count').textContent = dormant.size;
+  $('#dormant-box').hidden = !dormant.size;
+  // C: the setting and what the whole village says, above the list
+  const comm = sim.communal.length ? sim.communal.map(f => `<li>“${esc(f.label)}” <i class="tech-inline">since ${fmtTime(f.t)}</i></li>`).join('')
+    : `<li class="muted">None yet. A belief becomes communal when ${Math.round(sim.communalShare * 100)}% of villagers hold it as their main view for ${sim.communalDays} days.</li>`;
+  if ($('#communal-list').innerHTML !== comm) $('#communal-list').innerHTML = comm;
+  for (const c of cat.list()) {
+    const li = catRows.get(c.id), r = snap[c.topic];
+    const dom = Math.round((r?.dom[c.id] || 0) * n), lat = Math.round((r?.lat[c.id] || 0) * n);
+    li.classList.toggle('focus', lens.focus === c.id);
+    li.querySelector('.sw').style.background = colorOf(c.id, c.topic);
+    li.querySelector('[data-re]').textContent = c.reinventions ? ` · reached independently ×${c.reinventions}` : '';
+    li.querySelector('[data-held]').innerHTML = `Held by <b>${dom}</b>${lat ? `, quietly doubted by ${lat}` : ''} <i class="tech-inline">under ${esc(lensModel().def.name)}</i>` +
+      (c.curation ? ` <i class="tech-inline">· ${c.curation === 'hidden' ? 'hidden' : 'kept visible'} by you</i>` : '');
+    li.querySelector('[data-cur]').textContent = c.curation ? 'Back to auto' : isDormant(c.id) ? 'Keep visible' : 'Hide';
+  }
+
+  // voiced conversations: rebuilt only when one finishes, keeping open ones open
+  if (cat.talks.length === lastTalks && !catDirty) return;
+  lastTalks = cat.talks.length; catDirty = false;
+  const open = new Set([...document.querySelectorAll('#overheard details[open]')].map(d => d.dataset.k));
+  $('#overheard').innerHTML = cat.talks.slice(-25).reverse().map(r => {
+    const k = talkKey(r.t, r.a, r.b);
+    return `<li><details data-k="${k}"${open.has(k) ? ' open' : ''}><summary><span class="t">${fmtTime(r.t)}</span>${who(r.a)} &amp; ${who(r.b)} on ${esc(cat.topicLabel(r.topic))}
+        <span class="badge ${r.outcome}">${OUTCOME[r.outcome] || r.outcome}</span></summary>
+      ${r.dialogue ? `<pre>${esc(r.dialogue)}</pre>` : '<p class="muted small">listening…</p>'}
+      ${r.dialogue ? `<div class="small">${candidatesHtml(r, who)}</div>` : ''}</details></li>`;
+  }).join('') || '<li class="muted small">No conversations voiced yet. Turn on “new beliefs from conversation” at the top.</li>';
+}
+
+function curate(e) {
+  const b = e.target.closest('[data-cur]');
+  if (!b) return false;
+  const c = cat.entries.get(b.closest('li[data-id]').dataset.id);
+  c.curation = c.curation ? undefined : isDormant(c.id) ? 'shown' : 'hidden';
+  sim.baseClaims.get(c.id).keep = c.curation === 'shown';   // kept-visible beliefs never leave the sim
+  updateDormancy(true); beliefEvents(); renderCatalogue();
+  return true;
+}
+$('#dormant').addEventListener('click', e => {
+  if (curate(e)) return;
+  const w = e.target.closest('.who'); if (w) { select(Number(w.dataset.id)); return; }
+  const li = e.target.closest('li[data-id]'); if (li) focusClaim(li.dataset.id);
+});
+$('#cat-sort').value = store.get('catSort') === 'held' ? 'held' : 'new';
+$('#cat-sort').addEventListener('change', e => { store.set('catSort', e.target.value); renderCatalogue(); });
+$('#catalogue').addEventListener('click', e => {
+  if (curate(e)) return;
+  const w = e.target.closest('.who');
+  if (w) { select(Number(w.dataset.id)); return; }
+  const li = e.target.closest('li[data-id]');
+  if (li) focusClaim(li.dataset.id);
+});
+$('#overheard').addEventListener('click', e => {
+  const w = e.target.closest('.who');
+  if (w) { e.preventDefault(); select(Number(w.dataset.id)); return; }
+  const c = e.target.closest('[data-claim]');
+  if (c) focusClaim(c.dataset.claim);
+});
+
+// Only the visible tab is kept up to date.
+function refreshPane() {
+  if (tab === 'village') updateCompare();
+  else if (tab === 'people') updateCards();
+  else if (tab === 'log') updateFeed();
+  else if (tab === 'beliefs') renderCatalogue();
+}
+
+// ---------- the setting, editable ----------
+// Your own text for each start (kept in this browser) replaces the scenario's setting. It takes effect for the next
+// conversations at once, including your chats; beliefs already held don't change.
+const DEFAULT_WORLD = 'Village: Ashwick. Lord: Lord Garen. Season: late autumn. The harvest was poor this year. Bandits have been raiding the eastern road.';
+const settingKey = () => 'setting:' + $('#start').value;
+function applySetting() {
+  const original = STARTS[$('#start').value]?.world || DEFAULT_WORLD;
+  const mine = store.get(settingKey());
+  sim.scenario = { ...sim.scenario, world: mine || original };
+  $('#setting-text').value = sim.scenario.world;
+  $('#setting-note').textContent = mine ? 'your own setting' : 'the original setting';
+}
+// saved as you type (a moment after you stop): with only a button, edits were lost when you pressed Restart instead
+function saveSetting() {
+  const text = $('#setting-text').value.trim();
+  if (!text) { $('#setting-note').textContent = 'The setting can\'t be empty.'; return; }
+  if (text === sim.scenario.world) return;
+  store.set(settingKey(), text);
+  sim.scenario = { ...sim.scenario, world: text };
+  $('#setting-note').textContent = 'Saved. The next conversations use it.';
+}
+let settingTimer = 0;
+$('#setting-text').addEventListener('input', () => { clearTimeout(settingTimer); $('#setting-note').textContent = 'editing…'; settingTimer = setTimeout(saveSetting, 700); });
+$('#setting-text').addEventListener('blur', () => { clearTimeout(settingTimer); saveSetting(); });
+$('#setting-save').addEventListener('click', () => { clearTimeout(settingTimer); saveSetting(); });
+$('#setting-default').addEventListener('click', () => {
+  try { localStorage.removeItem(settingKey()); } catch {}
+  applySetting();
+  $('#setting-note').textContent = 'Back to the original setting.';
+});
+
+// ---------- you, on the map ----------
+// A stranger you walk around with WASD. Next to a villager, E opens their chat box (they stop walking while you talk);
+// Esc in the chat box hands the keys back to walking. You move in real time, whatever the sim speed.
+const you = { x: 0, y: 0, keys: new Set(), step: 0, near: null, talking: -1 };
+const YOU_SPEED = 4, YOU_REACH = 1.8;   // tiles per second; how close a villager must be to talk
+function placeYou() {
+  const m = sim.map, spots = m.near(m.well, 2).filter(i => m.passable(i));
+  const at = spots[0] ?? m.well;
+  you.x = at % m.W; you.y = (at / m.W) | 0; you.talking = -1;
+}
+function moveYou(dt) {
+  const m = sim.map, dx = (you.keys.has('d') - you.keys.has('a')), dy = (you.keys.has('s') - you.keys.has('w'));
+  if (!dx && !dy) return false;
+  const len = Math.hypot(dx, dy), step = YOU_SPEED * dt / len;
+  const free = (x, y) => { const tx = Math.round(x), ty = Math.round(y);
+    return tx >= 0 && ty >= 0 && tx < m.W && ty < m.H && m.passable(ty * m.W + tx); };
+  if (free(you.x + dx * step, you.y)) you.x += dx * step;   // each axis on its own, so you slide along walls
+  if (free(you.x, you.y + dy * step)) you.y += dy * step;
+  you.step += dt * 8;
+  return true;
+}
+function nearestToYou() {
+  let best = null, bd = YOU_REACH;
+  for (const a of sim.agents) if (!a.inside) { const d = Math.hypot(a.x - you.x, a.y - you.y); if (d < bd) { bd = d; best = a; } }
+  return best;
+}
+function drawYou(g) {
+  const px = (x, y, col, w = 1, h = 1) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+  const cx = Math.round(you.x * TILE + TILE / 2), cy = Math.round(you.y * TILE + TILE / 2), stepUp = (you.step | 0) % 2;
+  px(cx - 3, cy + 4, 'rgba(0,0,0,0.3)', 6, 1);
+  px(cx - 2, cy + 1, '#2a2a34', 1, 3 - stepUp); px(cx + 1, cy + 1, '#2a2a34', 1, 2 + stepUp);
+  const top = cy - 8;
+  px(cx - 3, top + 4, '#2f5fb3', 6, 4);              // travelling cloak, wider than villagers' shirts
+  px(cx - 2, top, '#e0b48c', 4, 4); px(cx - 3, top - 1, '#2f5fb3', 6, 2);   // face under a hood
+  px(cx - 1, top + 2, '#222', 1, 1); px(cx + 1, top + 2, '#222', 1, 1);
+  g.strokeStyle = '#ffe066'; g.lineWidth = 1; g.strokeRect(cx - 4.5, top - 2.5, 10, cy - top + 8);
+  if (you.near) {   // "E" above the villager you can talk to
+    const a = you.near, ax = Math.round(a.x * TILE + TILE / 2), ay = Math.round(a.y * TILE + TILE / 2) - 16;
+    px(ax - 3, ay - 4, '#ffe066', 7, 7);
+    g.fillStyle = '#222'; g.font = 'bold 6px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('E', ax + 0.5, ay);
+  }
+}
+function talkTo(a) {
+  you.talking = a.id;
+  a.busy = Math.max(a.busy, 45); a.talkingWith = -1;   // they stop to talk with you
+  select(a.id); showTab('people');
+  setTimeout(() => {
+    const box = document.querySelector(`.vcard[data-id="${a.id}"] [data-chat]`);
+    if (!box) return;
+    const fold = box.closest('details'); if (fold) fold.open = true;   // the chat sits in a folded "Talk to them"
+    box.focus(); box.scrollIntoView({ block: 'nearest' });
+  }, 60);
+}
+addEventListener('keyup', e => you.keys.delete(e.key.toLowerCase()));
+addEventListener('blur', () => you.keys.clear());
+
+// ---------- controls ----------
+function setPlaying(v) { playing = v; $('#play').textContent = v ? 'Pause' : 'Play'; }
+$('#play').addEventListener('click', () => setPlaying(!playing));
+$('#speed').addEventListener('change', e => { speed = Number(e.target.value); });
+$('#reset').addEventListener('click', () => reset());
+document.addEventListener('keydown', e => {
+  if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  const k = e.key.toLowerCase();
+  if ('wasd'.includes(k) && k.length === 1) { e.preventDefault(); you.keys.add(k); return; }
+  if (k === 'e') { if (you.near) { e.preventDefault(); talkTo(you.near); } else flashNote('Walk up to a villager (WASD) to talk to them.'); return; }
+  if (e.code === 'Space') { e.preventDefault(); setPlaying(!playing); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); cycle(1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); cycle(-1); }
+  else if (e.key === 'p' || e.key === 'P') togglePin(lens.selected);
+});
+
+// ---------- loop ----------
+function uiUpdate() {
+  if (updateDormancy() || cat.list().length !== tickerKnown.size || sim.gone.length !== goneSeen) { goneSeen = sim.gone.length; beliefEvents(); }   // once a second at most; bios, charts and the terminal use it
+  refreshPane();
+  birthsStatus();
+  if (lens.focus) updateFocusBar();
+  // a new question: refresh the rumour lists in place. Rebuilding the cards (as before) wiped a chat you were typing and
+  // threw the panel back to the top whenever a conversation, yours included, opened a question.
+  if (sim.topics.length !== topicCount) { topicCount = sim.topics.length; buildTopics(); refreshRumourOptions(); }
+}
+let last = performance.now(), lastUi = 0, lastHistory = 0;
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000);
+  last = now;
+  if (playing) {
+    acc += dt * SPEEDS[speed].tps;
+    let n = 0;
+    while (acc >= 1 && n < 3000) { sim.step(); acc -= 1; n++; }
+    if (acc >= 1) acc = 0;   // fell behind: drop time rather than spiral
+    if (talkQueue.length) voiceQueue();   // (also resumed here after a pause)
+  }
+  const alpha = playing ? Math.min(1, acc) : 1;
+  if (moveYou(dt)) needsDraw = true;
+  const near = nearestToYou();
+  if (near !== you.near) { you.near = near; needsDraw = true; }
+  if (you.talking >= 0 && sim.agents[you.talking].busy > 0 && Math.hypot(sim.agents[you.talking].x - you.x, sim.agents[you.talking].y - you.y) > YOU_REACH + 1) you.talking = -1;   // walked off
+  if (playing || needsDraw || now - lastDraw > 500) {
+    needsDraw = false; lastDraw = now;
+    drawFrame(bctx, bg, sim, lens, alpha);
+    drawYou(bctx);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(buf, 0, 0, canvas.width, canvas.height);
+    if (showNames) drawNames(ctx, sim, lens, alpha, displayScale);
+  }
+  if (now - lastUi > 200) {
+    lastUi = now;
+    const { day, hour, minute, weekday } = sim.clock;
+    $('#clock').textContent = `Day ${day}, ${WEEKDAYS[weekday]}, ${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+    if (sim.history.length !== lastHistory) { lastHistory = sim.history.length; chartsDirty = true; }
+    keepScroll(uiUpdate);
+  }
+  window.labStarted = true;
+requestAnimationFrame(frame);
+}
+
+// URL options for quick iteration: ?seed=4&days=12&select=7&pin=3,9&play&lab=900
+const q = new URLSearchParams(location.search);
+if (q.get('seed')) $('#seed').value = q.get('seed');
+$('#queue-cap').value = store.get('queueCap') || 3;
+$('#turns').value = BIRTH.turns = store.get('turns') || BIRTH.turns;
+// storyline engine switches (remembered in this browser). Defaults = the overnight version (16 Oct): everything on.
+const STORY_DEFAULTS = { salience: true, hearsay: true, thoughts: true, hearSaid: true, director: true, gossipCheck: true, gistStyle: 'plain' };
+{ const read = () => { try { return JSON.parse(localStorage.getItem('storyOpts') || '{}'); } catch { return {}; } };
+  const apply = o => {
+    o = { ...STORY_DEFAULTS, ...o };
+    BIRTH.hearsay = !!o.hearsay; BIRTH.thoughts = !!o.thoughts; BIRTH.hearSaid = !!o.hearSaid; BIRTH.director = !!o.director;
+    BIRTH.gossipCheck = o.gossipCheck ?? true;
+    BIRTH.gist = (o.gistStyle ?? 'plain') !== 'off'; BIRTH.gistStyle = o.gistStyle && o.gistStyle !== 'off' ? o.gistStyle : 'plain';
+    LLM.judgeModel = o.judgeModel?.trim() || null;
+    if (sim) sim.salience = o.salience ? 1 : 0;
+  };
+  const o = read();
+  document.querySelectorAll('#story-opts [data-opt]').forEach(el => {
+    const k = el.dataset.opt, v = o[k] ?? STORY_DEFAULTS[k] ?? (el.type === 'checkbox' ? false : '');
+    if (el.type === 'checkbox') el.checked = !!v; else el.value = v;
+    el.addEventListener('change', () => { const n = read(); n[k] = el.type === 'checkbox' ? el.checked : el.value; try { localStorage.setItem('storyOpts', JSON.stringify(n)); } catch {} apply(n); });
+  });
+  apply(o);
+  window.storyOpts = () => apply(read());   // re-applied on Restart (salience lives on the sim)
+}
+$('#turns').addEventListener('change', e => { BIRTH.turns = e.target.value; store.set('turns', BIRTH.turns); });
+$('#exit-days').value = store.get('exitDays') ?? 7;
+$('#exit-days').addEventListener('change', e => { const v = Math.max(0, Math.min(365, Number(e.target.value) || 0)); e.target.value = v; store.set('exitDays', v); sim.exitDays = v; });
+$('#queue-cap').addEventListener('change', e => { store.set('queueCap', queueCap()); e.target.value = queueCap(); talkQueue.length = Math.min(talkQueue.length, queueCap()); });
+$('#start').value = STARTS[store.get('start')] ? store.get('start') : 'lore';   // the character-lore start (overnight version)
+if (q.has('blank')) $('#start').value = 'blank';
+if (q.get('start') && STARTS[q.get('start')]) $('#start').value = q.get('start');
+$('#start').addEventListener('change', e => store.set('start', e.target.value));
+if (q.get('lab')) panel.style.width = q.get('lab') + 'px';
+reset(q.has('days') ? Number(q.get('days')) : undefined);
+showTab(q.get('tab') || tab);
+// ?debug exposes the live objects in the console (window.lab) for poking at and scripted UI checks
+if (q.has('debug')) window.lab = { you, get sim() { return sim; }, get cat() { return cat; }, lens, showTab, focusClaim, select, togglePin, reset, setPlaying,
+  ui: () => { lastDormancy = 0; keepScroll(uiUpdate); } };   // ui(): one UI update, as the loop does, for scripted tests
+if (q.get('pin')) { q.get('pin').split(',').map(Number).forEach(id => lens.pinned.add(id)); renderCards(); }
+if (q.get('select')) select(Number(q.get('select')));
+setPlaying(q.has('play'));   // starts paused (press Play or Space); ?play starts it running
+requestAnimationFrame(frame);

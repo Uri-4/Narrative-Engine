@@ -1,0 +1,1761 @@
+seed 5, 28 villagers, voicing 5% of adult talks, lens "evidence"
+
+── day 0 02:21 · Osric Marsh & Alice Marsh · open · BORN
+   Osric: The wheat failed in the low fields, and now my seed grain is gone too. The eastern traders offered good coin for what little I had left after the harvest.
+   Alice: It's hard times indeed, you should have kept more for the winter.
+   Osric: I was hopeful they'd come through with something this year, but now what will we sow in spring?
+   Alice: The road east seems troubled these days, with bandits and no help from traders. Perhaps you should keep a watchful eye on your stock from now on.
+   Osric: I doubt it's just the bandits. Simon Fenn was seen whispering with Lettice at the mill last week. Something fishy's going on here.
+   Alice: You ought to be more careful, Osric. Gossip can turn sharp like a thorn.
+   ⇒ born      Osric Marsh: "Osric's seed grain failed"
+   ⇒ born      Osric Marsh: "Simon Fenn whispers with Lettice at the mill"
+   ⇒ restated  Osric Marsh: "Osric's seed grain failed"  ≈ n1 (shares 100% of its words)
+   ⇒ vague     Alice Marsh: "Osric should have kept more grain for winter."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Alice Marsh: "Alice warns Osric that the eastern road is troubled with bandits, and traders are not offering help."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Alice Marsh: "Alice advises Osric to be more careful, as gossip can be dangerous."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 0 11:55 · Tom Brook & Giles Ashby · t2 · BORN
+   Tom: The wheat's all rotted, and now this talk of Simon and Lettice at the mill? Something's brewin', ain't it?
+   Giles: You'd think with the harvest poor, folks would keep their noses outta trouble. But then again, there's always talk where tongues are.
+   Tom: You've got a point, but I'm not going to ignore it. Something smells fishy here, and the salt cart isn't the only thing missing.
+   Giles: You can't trust a whisper, but you'd better keep an eye on Fenn and his sister; they act like there's more to their meetings than just work.
+   Tom: You might be right, but I'll need proof before I say anything. I'll watch them closer, see what they're up to.
+   Giles: You should keep your ears open, and maybe you'll catch something they don't want heard. But don't make a fuss till you know for sure.
+   ⇒ born      Tom Brook: "Something suspicious is happening"
+   ⇒ born      Giles Ashby: "Fenn and his sister act suspiciously"
+   ⇒ born      Tom Brook: "Tom watches Fenn and his sister"
+   ⇒ born      Tom Brook: "Simon and Lettice caused wheat to rot"
+   ⇒ vague     Giles Ashby: "People talk more than they should during times of trouble."  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Giles Ashby: "Giles advises Tom to listen carefully but not to make a fuss until he is certain."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 0 14:40 · Beatrix Fenn & Giles Ashby · open · BORN
+   Beatrix: I've seen the lord's cart on the road that night—no telling what they were up to out there these days.
+   Giles: The lord's men could be up to anything. Keeps me wondering what Simon and his sister are hiding.
+   Beatrix: You never know with Fenns; best keep your eye on them.
+   Giles: I'll watch them closer, see if I can catch 'em at it.
+   Beatrix: You should trust your own eyes first. Those Fenns seem honest enough in their dealings with the village.
+   Giles: You might be right, but I'll keep an eye on them just in case. Something doesn't sit well with me.
+   ⇒ born      Beatrix Fenn: "Beatrix saw the lord's cart"
+   ⇒ born      Beatrix Fenn: "Fenns should be watched closely."
+   ⇒ born      Giles Ashby: "Giles watches Fenns closely"
+   ⇒ born      Beatrix Fenn: "The Fenns deal honestly with the village"
+   ⇒ born      Giles Ashby: "Simon and his sister hide something"
+   ⇒ restated  Giles Ashby: "Giles watches Fenns"  ≈ n9 (shares 100% of its words)
+
+── day 1 08:28 · Beatrix Fenn & Giles Ashby · t4 · BORN
+   Beatrix: I heard you're watching us closely, you are? But I reckon what's happening here is best watched from a safe distance.
+   Giles: You keep your dealings close, don't you? But folks talk, and that cart of salt... something doesn't sit right.
+   Beatrix: You should mind your own salt, farmer. I saw no cart, only what the miller said about prices.
+   Giles: You're right to keep quiet, but don't think I missed you watching the lord's cart pass by last week.
+   Beatrix: I see you notice things, but there's no watchin' without reason. What have I done to need watchin'?
+   Giles: You saw something or heard something, and now I wonder what it is.
+   ⇒ born      Beatrix Fenn: "Beatrix questions watch"
+   ⇒ born      Beatrix Fenn: "Beatrix watches villagers closely"
+   ⇒ born      Beatrix Fenn: "Beatrix saw no cart, heard prices from miller"
+   ⇒ born      Giles Ashby: "Beatrix has salt issues"
+   ⇒ duplicate Giles Ashby: "Beatrix saw or heard something suspicious."  ≈ n14 (shares 60% of its words)
+   ⇒ restated  Giles Ashby: "Beatrix watches the lord's cart"  ≈ n7 (shares 75% of its words)
+
+── day 1 08:45 · Wat Hale & Geoffrey Reeve · t4 · BORN
+   Wat: Tom's always been watchful, isn't he? More than just keeping an eye out for bandits now, it seems.
+   Geoffrey: I suppose he does keep track of more than just the road these days.
+   Wat: Do you think there's something in particular he keeps his eye on?
+   Geoffrey: It wouldn't surprise me if he keeps an extra close eye on Simon and Beatrix.
+   Wat: That Fenns always keep to themselves, don't they? And Tom's always had a bit of an interest in their business.
+   Geoffrey: I doubt it's nothing, but I'll watch them too, just to be sure.
+   ⇒ born      Geoffrey Reeve: "Tom tracks more than roads"
+   ⇒ born      Wat Hale: "Tom watches more than bandits"
+   ⇒ born      Geoffrey Reeve: "Tom watches Simon and Beatrix"
+   ⇒ born      Wat Hale: "The Fenns are private, Tom meddles"
+   ⇒ restated  Geoffrey Reeve: "Geoffrey watches Simon and Beatrix"  ≈ n18 (shares 75% of its words)
+   ⇒ vague     Wat Hale: "There might be something specific Tom watches closely."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 09:11 · Piers Thatch & Beatrix Fenn · t5 · BORN
+   Piers: The lord's cart... You saw it, didn't you? Everyone's talking about it.
+   Beatrix: You shouldn't put words in my mouth, you know. I've seen nothing out of the ordinary.
+   Piers: You might be careful, Beatrix. People are watching who speaks and who doesn't.
+   Beatrix: You watch too closely, Piers. I just mind my own business.
+   Piers: You think everyone's watching you, but it's all about the tax, isn't it? You saw nothing, yet you know more than you let on.
+   Beatrix: You make me nervous, Piers. I just want to farm my fields in peace.
+   ⇒ born      Piers Thatch: "Beatrix knows about taxes"
+   ⇒ born      Beatrix Fenn: "Beatrix denies seeing anything unusual."
+   ⇒ born      Beatrix Fenn: "Beatrix states that Piers watches too closely and she just minds her own business."
+   ⇒ restated  Piers Thatch: "Piers says Beatrix saw the lord's cart"  ≈ n7 (shares 67% of its words)
+   ⇒ vague     Beatrix Fenn: "Beatrix expresses that Piers makes her nervous and she just wants to farm in peace."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Piers Thatch: "Piers warns Beatrix to be careful as people are watching her."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 1 11:15 · Piers Thatch & Beatrix Fenn · t3 · BORN
+   Piers: The traders passing through just before the harvest? Seems like they were up to no good, in my book.
+   Beatrix: You always see conspiracies where there are none, Piers. But perhaps it's best to keep an eye on our neighbours, just in case.
+   Piers: The traders brought nothing but trouble last year, and this time they might have something up their sleeves too. Keep your wits about you, would you not?
+   Beatrix: I watch the village closely, but there's no need for everyone to think we're all suspicious folk. Lettice and Simon whispering at the mill doesn't mean anything amiss is going on.
+   Piers: You keep your guard up, but sometimes it seems you see more in others than are there, Beatrix.
+   Beatrix: You watch too closely, sometimes. I just mind my own business, but if folks can't tell the difference, what's a farmer to do?
+   ⇒ born      Piers Thatch: "Piers says traders bring trouble"
+   ⇒ born      Beatrix Fenn: "Beatrix sees conspiracies, suggests watching neighbors"
+   ⇒ born      Piers Thatch: "Beatrix sees more in others"
+   ⇒ born      Beatrix Fenn: "Beatrix states she watches the village closely but believes there's no need for everyone to be suspicious."
+   ⇒ vague     Piers Thatch: "The traders passing through before the harvest were suspicious."  [not a claim: only repeats the setting, which everyone already knows]
+   ⇒ vague     Beatrix Fenn: "Piers watches too closely and that she just minds her own business, but if people can't tell the difference, what can a farmer do?"  [not a claim: only a question]
+
+── day 1 11:28 · Piers Thatch & Tom Brook · t4 · BORN
+   Piers: You've been out in the fields longer than most, Tom. Seen more than us simpler folk. Guess you know what's going on in Ashwick better than I do.
+   Tom: You're right, Piers. But if I knew everything, wouldn't I have enough wheat to feed us through winter? Something's amiss, and it's not just the blighted fields.
+   Piers: You can't blame the traders, Tom. They brought salt, didn't they? And what about the miller raising his prices? We all need to pay our debts, don't we?
+   Tom: You're right, but it feels like more than just high prices and shortages. Simon and Lettice seem skittish lately, and the lord’s cart passing by made me think... something's not right with those Fenns.
+   Piers: You keep looking at Beatrix and Simon like there's a secret between them. Maybe you should focus on who's taking more than their share of the harvest.
+   Tom: You're probably right, but I can't help it—I just feel they know something we don’t. And if there's a secret, maybe it’s connected to why our wheat rots and the salt cart never came.
+   ⇒ born      Tom Brook: "A secret might be connected to the rotting wheat and the absence of the salt cart, despite Piers' advice."
+   ⇒ born      Tom Brook: "Tom knows but hints at more"
+   ⇒ born      Piers Thatch: "The traders are not raising prices"
+   ⇒ born      Tom Brook: "Tom watches Simon and Lettice, guesses Fenns'} activities"
+   ⇒ born      Piers Thatch: "Piers says Tom sees much"
+   ⇒ duplicate Piers Thatch: "Tom focuses on Beatrix and Simon"  ≈ n18 (shares 75% of its words)
+
+── day 1 12:09 · Wat Hale & Osric Marsh · t2 · BORN
+   Wat: I've seen nothing out of the ordinary, you know that. The miller's just keeping his own counsel, as he always does.
+   Osric: I suppose we can't see into their hearts, but a whisper here or there... it don't take much to make me suspicious.
+   Wat: You might find more comfort in the Lord's watchful eye than in idle gossip, you know.
+   Osric: I hear what you say, but when the wheat fails and the millers raise their tolls, one starts wondering where those whispers lead.
+   Wat: You're right that times are hard, but we must trust in the Lord's provision.
+   Osric: I hear you, but when even the old well tastes of iron, it's hard not to suspect something amiss.
+   ⇒ born      Osric Marsh: "The well tastes of iron, something amiss"
+   ⇒ born      Wat Hale: "Wat trusts in divine provision despite hard times"
+   ⇒ born      Osric Marsh: "Whispers about the miller"
+   ⇒ born      Wat Hale: "Wat says the miller hasn't done anything unusual"
+   ⇒ vague     Wat Hale: "Wat advises Osric to find comfort in divine providence rather than gossip."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Osric Marsh: "Osric expresses concern over the millers raising their tolls and failing wheat crops."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 1 13:00 · Geoffrey Reeve & Beatrix Fenn · t4 · BORN
+   Geoffrey: The wheat's done for this year, and yet folks can't keep their hands from the store. Someone is taking more than they should, and I'm not sure who it is. You watch your own fields closely, don't you?
+   Beatrix: I mind my wheat close enough, but everyone seems to be looking askance these days. Who else could have seen the lord's cart last night?
+   Geoffrey: I doubt there was much in the cart for anyone to see, and it's not as if it's the first strange thing that's happened around here lately.
+   Beatrix: You should watch those who watch too closely, then. Some say Tom watches us Fenns more than he ought.
+   Geoffrey: I doubt Tom tracks anyone more than the rest, but I'll keep an eye on what passes near my place at night.
+   Beatrix: You should watch your own fields closely; that's always best. And if you see something unusual, do tell Simon and Lettice at the mill—they might know more than they're letting on.
+   ⇒ born      Geoffrey Reeve: "Geoffrey watches night passage"
+   ⇒ born      Geoffrey Reeve: "Geoffrey says someone takes too much wheat"
+   ⇒ born      Beatrix Fenn: "Tom sees lord's cart last night"
+   ⇒ duplicate Beatrix Fenn: "Tom watches Fenns too closely"  ≈ n9 (shares 60% of its words)
+   ⇒ vague     Geoffrey Reeve: "Geoffrey doubts there was much in the lord's cart for anyone to see, and mentions recent strange occurrences."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Beatrix Fenn: "Beatrix advises Geoffrey to watch his own fields and tells him that Simon and Lettice at the mill might know more than they are letting on."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 1 13:21 · Wat Hale & Piers Thatch · t4 · BORN
+   Wat: You're always quick to point fingers, aren't you, Piers? But what do you know for certain about Tom watching anyone?
+   Piers: I seen him around Beatrix and Simon most nights, you know. Can't prove it, but it feels right.
+   Wat: I see. Well, if he's watching them, maybe they're just being careful, eh? You never know what the miller might think of that.
+   Piers: You think they're just being cautious, do you? Well, it wouldn't be the first time the miller found something to complain about.
+   Wat: You make it sound like everyone's up to no good, but I trust in divine provision, regardless of what whispers we hear.
+   Piers: I see you putting your faith in that, but these are hard times, Wat. We need answers, not just prayers.
+   ⇒ born      Piers Thatch: "Piers complains often"
+   ⇒ born      Wat Hale: "Tom is being careful"
+   ⇒ born      Wat Hale: "Piers points fingers quickly"
+   ⇒ born      Piers Thatch: "Hard times need answers, not prayers"
+   ⇒ born      Piers Thatch: "Piers sees Tom near Beatrix and Simon"
+   ⇒ restated  Wat Hale: "Wat trusts in divine provision regardless of whispers."  ≈ n33 (shares 67% of its words)
+
+── day 1 14:20 · Isolde Thatch & Giles Ashby · t5 · BORN
+   Isolde: You've heard the miller raised his toll, haven't you? Still think there's nothing amiss with that?
+   Giles: I've seen Simon Fenn drink most nights and I know Beatrix watches him. He's been acting strange these last weeks. Maybe the miller just needs more money for something. But the Fenns... they seem too quiet, like there's a secret between them and Lord Garen.
+   Isolde: You should talk to Beatrix; she might know more than she lets on. And keep an eye on Simon—he don't seem right these days.
+   Giles: You'll find the Fenns act odd, like they're keeping something from everyone. But I’ll watch them closer if it comes to that.
+   Isolde: You better tell Piers about Simon and Lettice then; he should know his own kin are up to no good.
+   Giles: You'd think with the harvest poor and winter coming, folk would be closer, not more secretive. But secrets hide in plain sight around here, like the old well tastein' of iron.
+   ⇒ born      Giles Ashby: "Giles notes folk are secretive, not closer"
+   ⇒ born      Isolde Thatch: "Isolde asserts that Giles is aware of the miller raising his toll and questions if he thinks there's nothing wrong with it."
+   ⇒ born      Giles Ashby: "Giles observes Simon Fenn drinking most nights, Beatrix watching him, and notes Simon acting strange. He also suspects the Fenns are secretive and might be involved with Lord Garen."
+   ⇒ restated  Giles Ashby: "Giles watches Fenns closely if needed"  ≈ n9 (shares 80% of its words)
+   ⇒ vague     Isolde Thatch: "Isolde advises Giles to talk to Beatrix about Simon and tells him to keep an eye on Simon's behavior."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Isolde Thatch: "Isolde advises Giles to tell Piers about Simon and Lettice's suspicious behavior."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 1 15:47 · Isolde Thatch & Beatrix Fenn · t3 · BORN
+   Isolde: There's talk of something suspicious, but I don't see what. What do you think, you and Simon?
+   Beatrix: Simon whispers with Lettice at the mill more than usual lately. It makes me wonder, but part of me thinks there's nothing to it.
+   Isolde: It worries me that they keep those late hours together. Piers always says Simon drinks too much, but I suspect he just wants to avoid seeing the truth.
+   Beatrix: You're right, Piers does watch us closely. But I just mind my own business and tend my fields. Sometimes I wish he would leave me alone to work in peace.
+   Isolde: The miller raising his toll doesn't sit well with Giles either; maybe Simon and Lettice are trying to help him keep it up.
+   Beatrix: You're right, the miller's toll is a burden. But I just watch and see what unfolds. Better to mind my own affairs than get drawn into others' troubles.
+   ⇒ born      Isolde Thatch: "Piers avoids Simon's truth"
+   ⇒ born      Beatrix Fenn: "Beatrix stays out of trouble"
+   ⇒ born      Isolde Thatch: "Simon and Lettice help miller keep toll high"
+   ⇒ born      Isolde Thatch: "Isolde and Simon discuss suspiciously"
+   ⇒ born      Beatrix Fenn: "Beatrix notices that Simon whispers with Lettice at the mill more often lately."
+   ⇒ restated  Beatrix Fenn: "Beatrix complains Piers watches her closely"  ≈ n22 (shares 80% of its words)
+
+── day 1 17:59 · Beatrix Fenn & Giles Ashby · t3 · BORN
+   Beatrix: I see Simon whispering with Lettice more often lately. It's not right, someone should watch them closely.
+   Giles: I'm watching the Fenns more than anyone. Something's not adding up.
+   Beatrix: You keep your eye on us now, don't you? Whispering at the mill... I wonder what they're plotting.
+   Giles: I just want to know what's really going on, and you and Simon acting so strange ain’t helping.
+   Beatrix: I see the mill often now too. But mind your own business, Piers watches everything I do.
+   Giles: You keep your eyes wide, Beatrix, but I'm not the only one watching.
+   ⇒ born      Giles Ashby: "Beatrix is overly watchful and asserts he is not the only one keeping an eye on Giles."
+   ⇒ duplicate Beatrix Fenn: "Giles spies on Beatrix and Simon"  ≈ n46 (shares 75% of its words)
+   ⇒ restated  Beatrix Fenn: "Beatrix asserts that Simon and Lettice are whispering more often at the mill."  ≈ n51 (shares 75% of its words)
+   ⇒ vague     Giles Ashby: "Giles expresses his desire to know what is really happening, criticizing Beatrix and Simon's behavior."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Giles Ashby: "He is watching the Fenns more than anyone else."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Beatrix Fenn: "She sees the mill often but warns Giles to mind his own business, noting that Piers watches her closely."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 18:23 · Joan Hale & Osric Marsh · t10 · BORN
+   Joan: I've heard Piers says traders bring trouble, but what does that have to do with the lord's cart going by without a sound? You know how Simon Fenn won't be seen from dawn till dusk these days.
+   Osric: The traders might bring strange ways, but Simon acting quiet? That whispers of him and Lettice at the mill don't seem so far-fetched now.
+   Joan: I wonder if Simon's been helping Lettice with her accounts again. She's always been nosy about money matters.
+   Osric: The miller raising his toll and Simon acting strange, they're starting to weave together in my mind.
+   Joan: You might be onto something there, with Simon helping Lettice with her accounts. But then again, what does the lord's cart have to do with any of that?
+   Osric: The cart could mean the tax is tighter than ever this year, and everyone knows Simon fiddles with Lettice's ledgers.
+   ⇒ born      Osric Marsh: "Simon fiddles with Lettice's ledgers, and the tax is tighter than ever this year."
+   ⇒ born      Joan Hale: "Simon helps Lettice, irrelevant to lord's silent cart"
+   ⇒ born      Osric Marsh: "Simon's strange behavior is linked to the miller raising his toll and Lettice's accounts."
+   ⇒ duplicate Joan Hale: "Traders bring trouble."  ≈ n23 (shares 100% of its words)
+   ⇒ restated  Osric Marsh: "Simon Fenn whispers with Lettice at the mill"  ≈ n2 (shares 100% of its words)
+   ⇒ vague     Joan Hale: "Joan wonders if Simon has been helping Lettice with her accounts again."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 1 19:27 · Joan Hale & Mary Cotter · t4 · BORN
+   Joan: I suppose you've heard the talk too, then? You know what they say 'bout Tom watching folks.
+   Mary: Aye, I hear it all, and I see nothing amiss. Tom watches everyone, or so they say. But Fenn and his sister, now there's a pair that makes tongues wag.
+   Joan: I've seen Simon out late most nights, down at the tavern. Don't know what he's up to, but it doesn't sit right with me.
+   Mary: You always were too nosy, Joan. But then, you do make a good midwife; can't have you being blind to such things.
+   Joan: I suppose they're all just drunk tales, but it still makes me wonder if Simon's up to something with that well tasting of iron.
+   Mary: You always fret too much over nothing, Joan. But if you think Simon's up to no good, keep an eye on him, just in case.
+   ⇒ born      Joan Hale: "Mary heard Tom watching people"
+   ⇒ born      Mary Cotter: "Joan is too nosy."
+   ⇒ born      Joan Hale: "Joan sees Simon at the tavern late"
+   ⇒ born      Mary Cotter: "Mary observes that Tom watches everyone, and Fenn and his sister are topics of gossip."
+   ⇒ duplicate Joan Hale: "Simon tastes iron"  ≈ n32 (shares 67% of its words)
+   ⇒ vague     Mary Cotter: "Mary advises Joan to keep an eye on Simon just in case he is up to no good."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 1 23:15 · Geoffrey Reeve & Emma Reeve · t4 · BORN
+   Geoffrey: I reckon Tom tracks more than just roads, and he watches things too. What do you make of that?
+   Emma: You watch folks more than the road, sometimes. I wonder what's got into him lately.
+   Geoffrey: You're right, there's something odd about Tom these days, and it worries me.
+   Emma: You should keep an eye on Simon too; he's been acting stranger than Tom lately.
+   Geoffrey: I'll keep a close watch on both of them. Something isn't right, and I don't like it.
+   Emma: You better tell Lettice what you're thinking; she might know more about it than she lets on.
+   ⇒ born      Geoffrey Reeve: "Geoffrey notices something odd about Tom"
+   ⇒ born      Emma Reeve: "Geoffrey watches people more than the road lately"
+   ⇒ born      Emma Reeve: "Simon acts strangely"
+   ⇒ restated  Geoffrey Reeve: "Geoffrey watches Tom and Simon"  ≈ n18 (shares 75% of its words)
+   ⇒ restated  Geoffrey Reeve: "Tom tracks more than roads and watches people"  ≈ n16 (shares 67% of its words)
+   ⇒ vague     Emma Reeve: "Emma advises Geoffrey to tell Lettice about his concerns."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 07:03 · Isolde Thatch & Beatrix Fenn · t3 · BORN
+   Isolde: I've been thinking, you know how Piers talks about Simon and Lettice at the mill? Something's not right there, in my book.
+   Beatrix: I've noticed it too, but maybe nothing to worry about. Simon just helps Lettice with her duties, you know how that is.
+   Isolde: I suppose Simon helping Lettice could be innocent enough, but I can't help noticing how secretive they are when Piers isn't around. Something's amiss, and it bothers me.
+   Beatrix: I see Simon and Lettice more often at the mill now, but perhaps there's no cause for concern. Simon is just assisting her with her tasks, you know how that goes.
+   Isolde: I can't shake the feeling they're hiding something, and it ain't just the toll at the mill. Something's been bothering me about them, and now the talk about suspicious things makes me wonder if I'm right to think so.
+   Beatrix: I know what you mean, but I try not to read too much into it. Simon and Lettice work together often enough, that's all there is to it. Still, if something does turn up, we'll be watching closely.
+   ⇒ born      Isolde Thatch: "Isolde finds the secrecy between Simon and Lettice suspicious when Piers isn't around."
+   ⇒ born      Isolde Thatch: "Piers talks about Simon and Lettice at the mill in a way that concerns her."
+   ⇒ born      Beatrix Fenn: "Beatrix observes Simon and Lettice working together more often at the mill but doesn't see any cause for concern."
+   ⇒ restated  Beatrix Fenn: "Beatrix notices Piers talking about Simon and Lettice"  ≈ n51 (shares 67% of its words)
+   ⇒ vague     Isolde Thatch: "Isolde feels troubled by her suspicions about Simon and Lettice, beyond just the toll at the mill."  [not a claim: a wish or feeling, not a claim about the world]
+   ⇒ vague     Beatrix Fenn: "There's nothing to worry about as long as no issues arise, but they will watch closely if anything does happen."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 08:10 · Osric Marsh & Simon Fenn · t21 · BORN
+   Osric: How comes Beatrix watchful of Giles like that? You're right there, what do you make of it?
+   Simon: You tell me, Osric. Seems like she sees something in him others miss. But maybe she just wants to be safe.
+   Osric: If only there was nothing to see, but the tax grows tighter every year.
+   Simon: The steward raises his toll, and still, Beatrix won't let it go. Something's not right.
+   Osric: You've been at the tavern most nights; can't say that helps in seeing straight.
+   Simon: It wouldn't surprise me if a bit of drink clouds judgment now and then. But I'm watchful too, you know. We all are these days.
+   ⇒ born      Simon Fenn: "A bit of drink could cloud one's judgment and expresses that everyone is being watchful these days."
+   ⇒ born      Osric Marsh: "Simon spends too much at the tavern"
+   ⇒ born      Simon Fenn: "Beatrix sees something in Giles others do not, or perhaps she is just being cautious for her own safety."
+   ⇒ born      Simon Fenn: "Simon notes Beatrix persists despite tolls"
+   ⇒ restated  Osric Marsh: "Beatrix watches Giles"  ≈ n9 (shares 67% of its words)
+   ⇒ vague     Osric Marsh: "Osric expresses hope that there is nothing to see, but notes the increasing tax burden."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 09:46 · Osric Marsh & Simon Fenn · t11 · BORN
+   Osric: I see more signs of trouble than she does, if you ask me.
+   Simon: You look out for trouble, but sometimes the quietest things hold the most secrets.
+   Osric: I think Lettice and Tom might know something, but they keep their tongues tight.
+   Simon: The miller raising his toll stirs more than just the price of flour. You watch closely, but so must I.
+   Osric: You fiddle with your hat a bit tighter, as if it might shield you from the truth.
+   Simon: I wonder if my coin loss has something to do with all this whispering and watching.
+   ⇒ born      Osric Marsh: "Osric notices that Simon fiddles with his hat tightly as if it might shield him from the truth."
+   ⇒ born      Simon Fenn: "Quiet things hold secrets"
+   ⇒ born      Osric Marsh: "Lettice and Tom keep secrets}"
+   ⇒ born      Simon Fenn: "The miller raising his toll is causing more than just an increase in the price of flour, according to Simon."
+   ⇒ vague     Osric Marsh: "There are more signs of trouble than Lettice does."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Simon Fenn: "Simon wonders if his coin loss is connected to all the whispering and watching."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 09:52 · Tom Brook & Giles Ashby · t4 · BORN
+   Tom: You say folk whisper I watch the Fenns? Well, might as well be true if it helps me find out what's going on with that rotting wheat.
+   Giles: You always suspected something wasn't right, Tom. But remember, not everything is as suspicious as the folk make out.
+   Tom: You're probably right, but I just can't shake the feeling there's more to it than meets the eye.
+   Giles: You shouldn't give them so much credit for knowing what you see, Tom. They talk too much when I'm near, and that's not good.
+   Tom: You make a fair point, but something about Beatrix gives me pause. She watches like a hawk, and I can't help but think there’s more she sees than she lets on.
+   Giles: You shouldn't trust your suspicions too much, Tom. Beatrix keeps an eye on everyone, not just the Fenns. And remember, what you see might just be caution, not conspiracy.
+   ⇒ born      Giles Ashby: "Tom has suspicions but shouldn't overthink them"
+   ⇒ born      Tom Brook: "Tom sees more than meets the eye"
+   ⇒ duplicate Tom Brook: "Beatrix sees more than she lets on"  ≈ n25 (shares 75% of its words)
+   ⇒ vague     Giles Ashby: "Giles warns Tom not to give too much credit to what the folk say, as they talk excessively when he is nearby."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Giles Ashby: "Giles advises Tom not to trust his suspicions too much, noting that Beatrix watches everyone, not just the Fenns."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Tom Brook: "Folk are whispering about him watching the Fenns."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 2 10:55 · Piers Thatch & Beatrix Fenn · t4 · BORN
+   Piers: Tom's been eyeing you and Simon more than usual lately, I notice. What do you make of that?
+   Beatrix: You always seeing something where there is nothing, Piers. I mind my own business, just as you do.
+   Piers: If it's nothing, why does he watch so closely? There's something suspicious about all this.
+   Beatrix: You worry too much, Piers. Tom watches everyone; he's the reeve, after all. No need to see conspiracies everywhere.
+   Piers: You think I'm paranoid for seeing a plot where there is none. But something's not right with Simon and you, and I'll find out what it is.
+   Beatrix: You worry too much about what isn't there, Piers. Simon and I work together at the mill; that’s all there is to it.
+   ⇒ born      Beatrix Fenn: "Piers sees conspiracies, Tom watches everyone as reeve"
+   ⇒ born      Piers Thatch: "Piers notices Tom's interest in Beatrix and Simon"
+   ⇒ born      Piers Thatch: "Piers suspects Tom's watching"
+   ⇒ restated  Beatrix Fenn: "Beatrix sees conspiracies, minds her own business"  ≈ n22 (shares 60% of its words)
+   ⇒ restated  Beatrix Fenn: "Beatrix and Simon work at the mill"  ≈ n51 (shares 75% of its words)
+   ⇒ vague     Piers Thatch: "On uncovering the truth behind Simon and Beatrix's relationship."  [not a claim: a fragment, not a whole statement]
+
+── day 2 14:28 · Piers Thatch & Beatrix Fenn · t3 · BORN
+   Piers: You always seem to notice everything, Beatrix. What do you make of all this talk about trouble?
+   Beatrix: You say I notice things, but I just keep an eye on our own business, watching for any sign of bother.
+   Piers: I see my share of trouble too, Beatrix. The traders coming through didn't bring much good, did they? Now everyone's short on salt and gossiping about it.
+   Beatrix: You're right, the traders were scarce this year. And with the wheat blighted, folks are on edge, looking for signs of worse to come.
+   Piers: I see you keeping an eye on Simon and Tom too. Something's up with them, but I don't know what.
+   Beatrix: You're quick to blame, Piers. I just watch out for our own, that’s all. Simon and Tom? They drink more than they should, that's my worry.
+   ⇒ born      Piers Thatch: "Traders brought little benefit, salt short"
+   ⇒ duplicate Beatrix Fenn: "Simon and Tom drink too much"  ≈ n67 (shares 60% of its words)
+   ⇒ restated  Piers Thatch: "Piers notices Beatrix notices everything"  ≈ n77 (shares 75% of its words)
+   ⇒ restated  Piers Thatch: "Piers watches Beatrix watch Simon and Tom"  ≈ n18 (shares 67% of its words)
+   ⇒ restated  Beatrix Fenn: "Beatrix watches for trouble"  ≈ n13 (shares 67% of its words)
+   ⇒ vague     Beatrix Fenn: "With the wheat blighted, villagers are anxious about future troubles."  [not a claim: a fragment, not a whole statement]
+
+── day 2 15:24 · Isolde Thatch & Beatrix Fenn · t3 · DUPLICATE
+   Isolde: You always seem so observant, Beatrix, but I wonder what exactly you've seen that makes you think there's something fishy going on around here.
+   Beatrix: I just watch, that's all. But Simon and Lettice at the mill, now that's talkin' 'bout suspicious to me.
+   Isolde: I see you notice things, but I'm not sure what Simon and Lettice are hiding. It worries me though.
+   Beatrix: You should keep your eyes open too, Isolde. Simon's been gone most nights lately, and Lettice's always whisperin' with him there. Something ain't right.
+   Isolde: I worry they might be up to no good, but I can't prove it. Maybe we should talk to Piers; he knows more than he lets on.
+   Beatrix: You shouldn't trust Piers too much, though. He watches us like a hawk and tells tales to Lord Garen. I mind my own business and stay out of trouble.
+   ⇒ duplicate Isolde Thatch: "Beatrix notices suspicious things in the village"  ≈ n26 (shares 60% of its words)
+   ⇒ duplicate Beatrix Fenn: "Beatrix finds Simon and Lettice suspicious"  ≈ n63 (shares 80% of its words)
+   ⇒ restated  Isolde Thatch: "Isolde talks to Piers about Simon and Lettice"  ≈ n63 (shares 80% of its words)
+   ⇒ restated  Beatrix Fenn: "Beatrix notes Simon absent, Lettice whispers at mill"  ≈ n51 (shares 71% of its words)
+   ⇒ vague     Beatrix Fenn: "Beatrix advises Isolde not to trust Piers too much due to his tendency to report on others to Lord Garen."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Isolde Thatch: "Isolde worries about Simon and Lettice but lacks proof of wrongdoing."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 16:22 · Joan Hale & Giles Ashby · t3 · BORN
+   Joan: I've seen Simon at the tavern late, more than a few times now. You know how he's been acting these past weeks.
+   Giles: You're right, and Beatrix watches him closely. Something's not sitting well with me.
+   Joan: I've noticed the Fenns seem more secretive than usual too. And that old well by the chapel tastes of iron lately. It makes me wonder what's going on.
+   Giles: You're right, and it doesn't help when the miller raises his toll again this year. Something stinks in Ashwick, and I intend to find out why.
+   Joan: And Tom tracks more than roads these days, though no one seems to notice. Maybe he's up to something too.
+   Giles: You're right, and it worries me that folk are secretive, not closer. I'll keep an eye on everyone, just in case.
+   ⇒ born      Joan Hale: "Joan notices the Fenns are more secretive and the well by the chapel tastes of iron."
+   ⇒ duplicate Giles Ashby: "Simon acts strangely"  ≈ n62 (shares 100% of its words)
+   ⇒ duplicate Joan Hale: "Joan says Tom tracks more than roads"  ≈ n16 (shares 67% of its words)
+   ⇒ restated  Giles Ashby: "Giles watches for secrets"  ≈ n9 (shares 67% of its words)
+   ⇒ restated  Joan Hale: "Joan sees Simon at the tavern late often"  ≈ n58 (shares 83% of its words)
+   ⇒ vague     Giles Ashby: "There is a problem in Ashwick, particularly with increased tolls at the mill."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 16:26 · Osric Marsh & Simon Fenn · t2 · BORN
+   Osric: You and Lettice been acting strange these last few days, whispering like there's something you shouldn't be. What’s with all that?
+   Simon: You might say it's just us catching up on the harvest, nothing out of the ordinary.
+   Osric: You might think so, but I saw how tight your hat is pulled tonight. Something's amiss, and you know it too.
+   Simon: I heard whispers in the wind and felt the chill of something more than just talk at the mill.
+   Osric: Then why not tell me what’s on your mind, instead of whispering like schoolboys?
+   Simon: I have my reasons, but let it be known, I hear things others miss.
+   ⇒ born      Simon Fenn: "Simon keeps things, hints others miss details"
+   ⇒ born      Osric Marsh: "Osric demands Simon shares openly"
+   ⇒ born      Simon Fenn: "Whispers at wind, chill at mill"
+   ⇒ born      Osric Marsh: "Lettice and Simon act strange"
+   ⇒ vague     Simon Fenn: "Their behavior is just about the harvest, nothing unusual."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Osric Marsh: "To have seen Simon's hat pulled tightly tonight."  [not a claim: a fragment, not a whole statement]
+
+── day 2 16:47 · Joan Hale & Tom Brook · t4 · BORN
+   Joan: You always seem so busy watching things, Tom. I've seen you out late a few times myself.
+   Tom: You have eyes for more than just the fields, Joan.
+   Joan: I see Simon at the tavern late, and it doesn't sit right with me. You tracking more than just roads, I wonder?
+   Tom: You think too much, Joan. Sometimes a man just walks about his own thoughts.
+   Joan: I suspect you watch the Fenns closely, and Beatrix more than her farm work. Something's not right in their secrecy.
+   Tom: You keep prying where it doesn't matter, Joan. Sometimes a man just knows what's happening without trying to cause trouble.
+   ⇒ born      Joan Hale: "Joan notices Tom watches things late"
+   ⇒ born      Tom Brook: "Tom says Joan notices more than fields"
+   ⇒ born      Tom Brook: "A man thinks his own thoughts"
+   ⇒ born      Joan Hale: "Simon visits late, finds it concerning"
+   ⇒ restated  Joan Hale: "Tom watches Fenns and Beatrix closely"  ≈ n9 (shares 60% of its words)
+   ⇒ vague     Tom Brook: "Tom warns Joan against prying into matters that don't concern her."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 18:39 · Joan Hale & Tom Brook · t4 · BORN
+   Joan: I see you watch things late in the evening, Tom. People notice such things.
+   Tom: You should mind your own wheat, Joan. Mine's not the only eye out here.
+   Joan: I see what you do, and I notice Simon at the tavern often too. Maybe we both keep an eye on things.
+   Tom: You watch more than just your fields, Joan. I reckon it's about time someone kept an eye on Fenn and his sister.
+   Joan: I see you think Simon and Beatrix are up to something strange, but why do you keep an eye on them more than the others?
+   Tom: You watch too much into things that don't concern you, Tom. Lettice might be right about that.
+   ⇒ born      Tom Brook: "Joan watches too much into things that don't concern her."
+   ⇒ duplicate Joan Hale: "Joan notices Simon at the tavern often"  ≈ n51 (shares 60% of its words)
+   ⇒ restated  Tom Brook: "Tom watches Fenn and his sister"  ≈ n5 (shares 100% of its words)
+   ⇒ restated  Joan Hale: "Simon and Beatrix are up to something strange."  ≈ n46 (shares 75% of its words)
+   ⇒ restated  Joan Hale: "Tom watches late"  ≈ n85 (shares 100% of its words)
+   ⇒ vague     Tom Brook: "Joan should mind her own wheat."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 18:56 · Mary Cotter & Geoffrey Reeve · t21 · BORN
+   Mary: I reckon you watch too much, you do. Don't see why Beatrix should be the only one keeping an eye on Giles.
+   Geoffrey: If Beatrix is watching, there must be something to watch about. But that doesn't mean I'm not careful too.
+   Mary: If you're so careful, why don't people stop whispering 'he watches everyone'? Something's always in your eyes when you pass by them, you know.
+   Geoffrey: I watch because it's my duty, and the tallies are off. Someone takes too much wheat, and I suspect the steward. If people whisper, let them; truth is what matters.
+   Mary: Then why not just accuse him if you think he steals? It would save everyone some worry.
+   Geoffrey: Because accusing him outright would mean admitting my own suspicions are certain, and I'd rather not go there.
+   ⇒ born      Geoffrey Reeve: "Geoffrey avoids admitting suspicions"
+   ⇒ born      Mary Cotter: "Geoffrey's eyes are suspicious"
+   ⇒ born      Geoffrey Reeve: "Geoffrey watches duty, suspects steward"
+   ⇒ born      Mary Cotter: "Mary asserts Geoffrey watches too much and thinks Beatrix should not be the only one watching Giles."
+   ⇒ vague     Mary Cotter: "Geoffrey should accuse the steward if he thinks he steals to save everyone worry."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Geoffrey Reeve: "If Beatrix is watching, there must be a reason, but he remains careful as well."  [not a claim: only a what-if]
+
+── day 2 19:37 · Mary Cotter & Joan Hale · t3 · BORN
+   Mary: You say there's nothing suspicious, but I overheard Geoffrey talking about people watching others in the back room the other day. Something's amiss, and it ain't just the taste in the old well.
+   Joan: I see Simon at the tavern late, and Tom watches more than roads, but I'm not sure what it all means yet. Maybe there's nothing to worry about, but I can't help noticing these things.
+   Mary: You're right to be cautious, Joan. Geoffrey's always had an eye for who's doing what, and Tom’s watchfulness is more than just routine. Simon Fenn drinks late, but I wonder if he’s keeping secrets like the Fenns are said to do.
+   Joan: I reckon there's truth in what you say about Simon and the Fenns, but I'll keep an ear out for more signs. We can't be too careful this close to Martinmas.
+   Mary: You should watch your step these days, Joan. Geoffrey might know something, but we need proof before jumping to conclusions.
+   Joan: I'll keep my eyes and ears open, but I'm content with our lot, you know? We can't change what's happening, only prepare for it.
+   ⇒ born      Joan Hale: "Joan will keep an open mind and remain vigilant, but she is content with their current situation and believes they can only prepare for what's happening, not change it."
+   ⇒ born      Mary Cotter: "Tom watches more. Simon Fenn hides stuff"
+   ⇒ born      Mary Cotter: "Mary asserts that Geoffrey overheard people talking about watching others in the back room."
+   ⇒ born      Joan Hale: "Joan notices Simon drinking late at the tavern and Tom's unusual watchfulness."
+   ⇒ vague     Mary Cotter: "Mary advises Joan to be cautious and suggests that Geoffrey might have information, but they need proof before making assumptions."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Joan Hale: "Joan agrees with Mary's suspicion about Simon and the Fenns, but she will remain vigilant for more signs before drawing conclusions. She mentions it is close to Martinmas."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 20:00 · Osric Marsh & Alice Marsh · t2 · BORN
+   Osric: I've seen Simon there most nights, and he's not alone. What are you making of it?
+   Alice: I suspect nothing, but the mill seems a strange place for late-night visits.
+   Osric: I think Simon fiddles with his hat when he's there, shielding himself from something. And Lettice? She acts too casual, like she knows more than she lets on.
+   Alice: You're right, Osric. It feels like there's more going on than meets the eye, but I trust in our lord and our village's good fortune.
+   Osric: I doubt our luck this year, Alice. Simon and Lettice might be up to something suspicious with that mill toll raising and all.
+   Alice: I fear the signs point to trouble, but let us pray for guidance, lest we see what is not there.
+   ⇒ born      Alice Marsh: "The signs point to trouble but prays for guidance."
+   ⇒ born      Alice Marsh: "Alice trusts the lord and village's fortune"
+   ⇒ born      Osric Marsh: "Simon fiddles with his hat when he's at the mill, shielding himself from something. Lettice acts too casual and knows more than she lets on."
+   ⇒ born      Alice Marsh: "Late-night visits at the mill are strange"
+   ⇒ duplicate Osric Marsh: "Osric sees Simon there most nights"  ≈ n46 (shares 60% of its words)
+   ⇒ vague     Osric Marsh: "Osric doubts their luck this year, suspecting Simon and Lettice of raising mill tolls suspiciously."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 20:13 · Osric Marsh & Mary Cotter · t3 · BORN
+   Osric: Why would Osric's seed grain fail when I took such care with it? Someone must be watching us closely now.
+   Mary: Tom watches more than the roads, you know. And Beatrix is sharp-eyed too.
+   Osric: Giles observes Simon Fenn drinking most nights, and I suspect there's something behind those whispers at the mill.
+   Mary: You're right, Osric. Simon acts odd these days, and I half-notice things more with Beatrix around. But maybe it's just the winter coming on.
+   Osric: You know, Mary, if Simon and Beatrix see so much, why haven't they said something about my seed grain failing? Maybe there's more to this than meets the eye.
+   Mary: You're right, you are. They might see things we don't, but that doesn't mean they care as much as we think. Still, it's best to keep an eye on each other, don’t you think?
+   ⇒ born      Osric Marsh: "Simon and Beatrix should have noticed his seed grain failing but doubts their concern."
+   ⇒ born      Mary Cotter: "Simon acts oddly, and Mary notices more with Beatrix around; perhaps winter is the reason."
+   ⇒ born      Mary Cotter: "Tom watches closely, Beatrix has keen eyesight"
+   ⇒ born      Osric Marsh: "Osric's seed failed due to watchful eye"
+   ⇒ born      Osric Marsh: "Giles sees Simon drinking, Osric hears whispers"
+   ⇒ vague     Mary Cotter: "Mary agrees that keeping an eye on each other is wise, despite Simon and Beatrix's potential observations."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 20:37 · Tom Brook & Geoffrey Reeve · t21 · BORN
+   Tom: I reckon you watch too much during night passage, don't you? But what else could be happening in the village without my noticing?
+   Geoffrey: You're right, something's amiss. And someone's taking more wheat than they should from our store. I just wish I knew who.
+   Tom: You keep your eyes peeled, but sometimes I think you watch a bit too much. Might be that Beatrix knows more than she lets on.
+   Geoffrey: You always were one for drink and gossip, Tom. But maybe there's truth in what you say about Beatrix. We'll see.
+   Tom: You keep your suspicions to yourself, but part of me wonders if there's more to the Fenns than meets the eye.
+   Geoffrey: You always see too much in people, Tom. I just want answers about the missing grain.
+   ⇒ born      Geoffrey Reeve: "Geoffrey acknowledges Tom's tendency for drink and gossip but considers his suspicion about Beatrix."
+   ⇒ born      Geoffrey Reeve: "Geoffrey has seen too much in people and wants answers about the missing grain."
+   ⇒ born      Tom Brook: "Geoffrey watches too much during night passage."
+   ⇒ restated  Geoffrey Reeve: "Someone takes too much wheat"  ≈ n37 (shares 100% of its words)
+   ⇒ restated  Tom Brook: "Beatrix knows more"  ≈ n20 (shares 67% of its words)
+   ⇒ vague     Tom Brook: "Tom wonders if there is more to the Fenns than meets the eye."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 21:02 · Mary Cotter & Beatrix Fenn · t3 · BORN
+   Mary: You watch too much, Beatrix. Tom's been tracking everyone like a hound on the scent, and now you do the same. What are you after?
+   Beatrix: I just keep my eyes open, that's all. Everyone should stay aware of what goes on 'round here, shouldn't they?
+   Mary: You act like everyone's secrets belong to the likes of you and Tom. Like I don't have enough to worry about with a winter coming on.
+   Beatrix: I just think it's wise to know what's amiss, given this hungry winter. You'd do the same if you were me.
+   Mary: You act like knowing everything keeps you safe, but it only makes everyone else wary. And it doesn't keep Rose and Tom full, does it?
+   Beatrix: I just try to make sure we're ready for winter, that's all. If there's trouble brewing, better to know about it sooner rather than later.
+   ⇒ born      Beatrix Fenn: "Beatrix stays informed about winter issues"
+   ⇒ born      Mary Cotter: "Knowing much harms food matters"
+   ⇒ duplicate Mary Cotter: "Beatrix and Tom pry"  ≈ n18 (shares 67% of its words)
+   ⇒ duplicate Mary Cotter: "Beatrix watches too closely"  ≈ n22 (shares 100% of its words)
+   ⇒ restated  Beatrix Fenn: "Beatrix stays aware"  ≈ n48 (shares 67% of its words)
+   ⇒ vague     Beatrix Fenn: "It's wise to be informed about potential troubles during the winter."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 21:40 · Simon Fenn & Beatrix Fenn · t4 · BORN
+   Simon: You listen well, but what do you make of Tom watching us? It worries me more than the miller's toll these days.
+   Beatrix: You should keep an eye on him, too. I've noticed him watching more than just the Fenns. Something's not right.
+   Simon: You're right, and it makes me wonder if there's a reason behind his watching. Perhaps he's been ordered to by someone else.
+   Beatrix: You might be onto something, but don't let your mind race too much. Stick to what you see, and watch closely.
+   Simon: I'll keep a closer eye, but I need more than just suspicion to act on. Let's stick to facts for now.
+   Beatrix: You must trust your eyes, but don't jump to conclusions without proof. We can't change what we see, only how we react to it.
+   ⇒ born      Simon Fenn: "Tom follows orders"
+   ⇒ born      Simon Fenn: "Simon watches Tom closely, needs proof"
+   ⇒ duplicate Beatrix Fenn: "Beatrix notices Tom watches others"  ≈ n18 (shares 60% of its words)
+   ⇒ duplicate Simon Fenn: "Tom watches them"  ≈ n5 (shares 100% of its words)
+   ⇒ vague     Beatrix Fenn: "Beatrix tells Simon to trust his eyes but warns against jumping to conclusions without proof."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Beatrix Fenn: "Beatrix advises Simon not to jump to conclusions without proof."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 22:54 · Emma Reeve & Geoffrey Reeve · t3 · BORN
+   Emma: You keep saying there's nothing suspicious, but I saw Simon drinking most nights at the tavern, and Beatrix watching him. What do you make of that?
+   Geoffrey: I see it, but what are they plotting? They act like they have no secret. Still, duty calls, and I watch closely.
+   Emma: You're right to keep an eye on them, but don't you think it's odd how Tom watches the road more than usual lately too?
+   Geoffrey: I see that, too. But remember, Tom drinks his share and talks about nothing much else these days. Maybe there's more to him than meets the eye.
+   Emma: You're watching them all right, but what if they're just trying to survive? The winter's coming, and the taxes are due. Sometimes folks find comfort in each other, I suppose.
+   Geoffrey: You're wise to consider that, but something about Tom gives me pause. He watches more than the road, and that unsettles me.
+   ⇒ born      Geoffrey Reeve: "Geoffrey saw their behavior but doubts plots"
+   ⇒ born      Geoffrey Reeve: "Tom drinks, hides something"
+   ⇒ born      Geoffrey Reeve: "Geoffrey finds Tom's behavior unsettling, noting he watches more than just the road."
+   ⇒ restated  Emma Reeve: "Tom watches the road more than usual lately"  ≈ n61 (shares 67% of its words)
+   ⇒ restated  Emma Reeve: "Simon drinks most, Beatrix watches him"  ≈ n46 (shares 67% of its words)
+   ⇒ vague     Emma Reeve: "Folks find comfort in each other during hard times like coming winter and due taxes."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 2 23:11 · Rose Brook & Tom Brook · t4 · RESTATED
+   Rose: I reckon we watch too much, don't we? Not like you're watching Fenn and his sister all the time.
+   Tom: I watch because I have my suspicions, not for fun. You know I want to find out the truth about that salt cart.
+   Rose: I'm worried 'bout a hungry winter, you know. If Fenn's been watching, maybe it's cause he thinks we're up to no good. But I doubt there's anything to see.
+   Tom: You think too much of me, and not enough of my motives. There's more to this village than meets the eye, and I intend to find out what it is.
+   Rose: You worry too, don't you? About us being watched or not watching enough. Sometimes I wonder if there's nothing to see in all this suspicion.
+   Tom: You wonder if maybe I just want to be the one to find something out, prove myself, you know? But I'm not sure even that's the whole truth.
+   ⇒ restated  Tom Brook: "Tom watches Fenn and his sister"  ≈ n5 (shares 100% of its words)
+   ⇒ restated  Rose Brook: "Tom watches too much."  ≈ n89 (shares 75% of its words)
+   ⇒ vague     Tom Brook: "Tom wonders if his motives are driven by a desire to prove himself."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Rose Brook: "Rose is worried about a hungry winter and suspects Fenn's watching out of suspicion rather than necessity."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Rose Brook: "Tom worries too much about being watched or not watching enough."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Tom Brook: "There's more to the village than meets the eye and intends to uncover it."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 00:59 · Joan Hale & Wat Hale · t2 · BORN
+   Joan: I saw Lettice at the mill with Simon more often lately, and the well by the chapel has started tasting of iron. Something's amiss, and we should be ready for whatever comes.
+   Wat: You're right, Joan. We must keep our eyes open and trust in God's will. But I don't see nothing going on with Simon and Lettice at the mill; they just seem to be talking like usual.
+   Joan: You might be right, but let's not ignore what we've seen. We should talk to Giles about it—he watches them closely anyway.
+   Wat: You're wise to think of Giles; he does keep an eye on things. But I don't believe there's nothing going on; Tom meddles too much for that. Let's hope it's just harmless talk.
+   Joan: You have a good heart, Wat, but we can't let our hopes cloud what we see. We need to be prepared, no matter what.
+   Wat: You're right, Joan. Trusting in God is one thing, but being ready for anything else is wise too. We'll talk to Giles and keep our ears open.
+   ⇒ born      Joan Hale: "Joan has seen Lettice at the mill with Simon more often lately and noticed the well by the chapel tasting of iron."
+   ⇒ duplicate Joan Hale: "Giles watches Simon and Lettice"  ≈ n30 (shares 75% of its words)
+   ⇒ vague     Wat Hale: "Wat agrees with Joan's approach, advocating both trust in God and readiness for unexpected events. They plan to talk to Giles and stay alert."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Wat Hale: "There might be something going on, but doubts Tom is not meddlesome enough to cause concern."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Joan Hale: "They should not let their hopes cloud what they have seen and need to be prepared for any outcome."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Wat Hale: "There is nothing unusual between Simon and Lettice, just normal conversation."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 02:51 · Piers Thatch & Isolde Thatch · t14 · BORN
+   Piers: Wat says the miller hasn't done anything unusual, but I see him watching Tom and Simon most days. Something's amiss, and it bothers me that you're not seeing it too.
+   Isolde: You worry too much, Piers. Lettice and Simon have been busy with the harvest, and Tom's been... preoccupied lately. We shouldn't jump to conclusions without proof.
+   Piers: I see Tom near Beatrix and Simon most days too, but maybe you're right. Still, something feels off with the miller watching them.
+   Isolde: You watch too closely, Piers. Sometimes, it's better not to see everything that goes on. Trust in our neighbors and let what needs fixing itself come to light.
+   Piers: I just wish we had a bit more than trust, Isolde. What if the miller's up to something? I'm worried about our harvest and the salt running short. We can't afford any secrets.
+   Isolde: You worry too much about what you don’t understand, Piers. The miller might raise his toll, but that’s just business, not some grand plot. Trust in the lord and his steward; they look out for us.
+   ⇒ born      Isolde Thatch: "Trusting the lord and his steward"
+   ⇒ born      Piers Thatch: "Piers watches miller watching Tom and Simon"
+   ⇒ born      Piers Thatch: "Piers also notices Tom near Beatrix and Simon, but considers Isolde's point."
+   ⇒ vague     Piers Thatch: "Piers expresses concern about potential secrets and their impact on the harvest."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Isolde Thatch: "There is no evidence of unusual activity."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Isolde Thatch: "Isolde advises Piers to not see everything that goes on in the village."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 06:03 · Mary Cotter & Piers Thatch · t3 · BORN
+   Mary: I hear you talking about those Fenns, always keeping to themselves like that makes them suspicious. But I reckon there's nothing to it, just idle gossip. Still, you can't blame a person for being cautious in these times.
+   Piers: You're right, but we've had strange happenings, and the Fenns are close to the mill. I can't shake the feeling they know more than they let on.
+   Mary: You watch too much, Tom does track everyone, but it's just his way of being thorough. Fenn and his sister... well, they do keep to themselves, don't they? Maybe they're just private folk.
+   Piers: The traders brought little benefit and salt short, you know that much is true. Yet I see Tom near Beatrix and Simon often, and it grates on me.
+   Mary: You worry too much about nothing. Tom watches the village, yes, but he's been watching since before you came back from your travels. Beatrix and Simon are just farming like everyone else; maybe they're just busy with their chores.
+   Piers: I see them at the mill more often than anyone, though. What if there's something going on behind those closed doors?
+   ⇒ born      Mary Cotter: "Mary reassures Piers that Beatrix and Simon are just busy with their chores."
+   ⇒ born      Mary Cotter: "The Fenns are suspicious"
+   ⇒ born      Piers Thatch: "Piers notices traders bringing little benefit and salt shortages, and sees Tom near Beatrix and Simon often."
+   ⇒ born      Piers Thatch: "Piers watches Fenns at the mill often, wonders"
+   ⇒ duplicate Mary Cotter: "Tom tracks all; Fenns are private"  ≈ n19 (shares 75% of its words)
+   ⇒ vague     Piers Thatch: "Piers feels strange happenings around the mill and suspects the Fenns know more than they let on."  [not a claim: a wish or feeling, not a claim about the world]
+
+── day 3 06:09 · Osric Marsh & Rose Brook · t3 · BORN
+   Osric: You've seen Simon drinking most nights, haven't you? And now the tolls are raised, and the well tastes of iron. Something's not right here.
+   Rose: And what does a hungry winter have to do with it, if we're already short from last year?
+   Osric: The well tasting of iron and Simon drinking—both signs point to trouble, but which part is mere talk and which is truth?
+   Rose: Tom and I need to watch our steps, or we'll find ourselves short indeed.
+   Osric: The Fenns are secretive, and I suspect they know more than they let on. Lettice acts too casual about the ledger, shielding something from us all.
+   Rose: Simon's drinking might just be his way of dealing with the hard times, but it doesn't mean there's magic at play. We should focus on what we can change, not worry about the Fenns hiding secrets.
+   ⇒ born      Rose Brook: "Simon's drinking is a response to hard times but does not think there is magic involved; she suggests focusing on what can be changed rather than worrying about secrets."
+   ⇒ born      Rose Brook: "A hungry winter does not explain the current shortages, given last year's issues."
+   ⇒ born      Osric Marsh: "The Fenns hide much"
+   ⇒ born      Rose Brook: "Rose and Tom need to be cautious"
+   ⇒ born      Osric Marsh: "Both Simon drinking and the well tasting of iron are signs of trouble but is uncertain which is true."
+   ⇒ born      Osric Marsh: "Osric has observed Simon drinking most nights and notices the well tastes of iron."
+
+── day 3 06:15 · Joan Hale & Emma Reeve · t4 · BORN
+   Joan: I've seen Simon more often at the tavern lately, and Tom watching him like a hawk. Must be up to something.
+   Emma: I wonder if Tom thinks Simon's hiding something too. He acts suspicious anyway.
+   Joan: You're right, he does act odd. And now the well tastes of iron again—something is amiss here.
+   Emma: I reckon Tom watches them both, thinking there's more to Simon than meets the eye and he's up to no good. And I fear for our well; it's not right.
+   Joan: You're probably right about Tom keeping an eye on Simon. And with the well tasting strange, we should watch closely too.
+   Emma: You're wise to keep an eye out, Joan. If there is something wrong, we'll know it sooner.
+   ⇒ born      Joan Hale: "Joan observes that the well tastes of iron again and suspects something is wrong."
+   ⇒ duplicate Joan Hale: "Tom watches Simon; monitor the well"  ≈ n18 (shares 60% of its words)
+   ⇒ duplicate Emma Reeve: "Tom watches Simon and the well"  ≈ n18 (shares 75% of its words)
+   ⇒ duplicate Joan Hale: "Simon sees Tom often at the tavern"  ≈ n123 (shares 80% of its words)
+   ⇒ vague     Emma Reeve: "Emma wonders if Tom thinks Simon might be hiding something, noting his suspicious behavior."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Emma Reeve: "Emma advises Joan to stay vigilant, stating that if something is wrong, it will be noticed sooner."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 06:28 · Piers Thatch & Isolde Thatch · t2 · BORN
+   Piers: I see whispers about the mill, and I can't help but wonder what Simon and Lettice are up to there so often. It's not right, you know?
+   Isolde: You're quick to talk, but slower to see through gossip, Piers.
+   Piers: I just find it suspicious, that's all. The miller watches you closely now, too. Something’s amiss in the village, and I can't shake the feeling that Simon and Lettice have something to do with it.
+   Isolde: You always see trouble where there might just be quiet understanding between them.
+   Piers: I just wish we could trust in each other, but when traders bring nothing but trouble and the salt's still missing, it's hard not to look closer at everyone.
+   Isolde: You worry too much, Piers. Sometimes folks just need a friendly ear or an extra hand, and that doesn't mean they're up to no good.
+   ⇒ born      Piers Thatch: "Something is amiss in the village and suspects Simon and Lettice are involved, noting the miller's increased scrutiny."
+   ⇒ born      Isolde Thatch: "Piers sees trouble where there might just be quiet understanding between Simon and Lettice."
+   ⇒ duplicate Isolde Thatch: "Piers talks much, sees little"  ≈ n31 (shares 60% of its words)
+   ⇒ duplicate Piers Thatch: "Piers sees whispers about Simon and Lettice"  ≈ n2 (shares 60% of its words)
+   ⇒ vague     Isolde Thatch: "Isolde advises Piers not to worry too much and suggests that sometimes folks just need a friendly ear or an extra hand."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Piers Thatch: "Piers worries about trust in the village, citing traders bringing trouble and missing salt as reasons to look closer at everyone."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 06:42 · Piers Thatch & Beatrix Fenn · t3 · BORN
+   Piers: You miller's watchful lately, isn't he? Wonder what he sees.
+   Beatrix: You're right, he has been keeping an eye on more than usual. I'm not sure what secrets he might be guarding.
+   Piers: I think he notices Tom near Simon and Beatrix too much. Something's not right in those parts.
+   Beatrix: You watch too close sometimes, Piers. Might miss the truth for what you fear.
+   Piers: I see you watching too, but there's more than just fear in my mind. The miller and traders, they bring trouble, you mark my words.
+   Beatrix: I see the miller often by the stream these days, but I trust him not to stir up trouble.
+   ⇒ born      Beatrix Fenn: "The miller ponders his secrets more"
+   ⇒ born      Beatrix Fenn: "Beatrix sees miller by stream, won't cause trouble"
+   ⇒ born      Piers Thatch: "The miller watches more closely"
+   ⇒ born      Piers Thatch: "Piers observes that the miller pays particular attention to Tom near Simon and Beatrix."
+   ⇒ restated  Piers Thatch: "The miller and traders bring trouble"  ≈ n23 (shares 75% of its words)
+   ⇒ vague     Beatrix Fenn: "Beatrix warns Piers not to let fear cloud his judgment."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 07:28 · Beatrix Fenn & Giles Ashby · t3 · DUPLICATE
+   Beatrix: Simon and Lettice acting so sneaky at the mill? Might be nothing, but I can't shake this feeling they're up to something.
+   Giles: You watch them too much. They might just be cautious, or perhaps you're imagining it.
+   Beatrix: I see Lettice more often than before by the stream too. Can't help but wonder what they’re plotting.
+   Giles: You worry too much. Folk just need their privacy now that the harvest's done.
+   Beatrix: I suppose I should ease up, but it feels like there's more going on than meets the eye.
+   Giles: You keep an eye on too many folks, Beatrix. It'll just get you into trouble.
+   ⇒ duplicate Giles Ashby: "Beatrix overthinks Simon and Lettice"  ≈ n51 (shares 75% of its words)
+   ⇒ duplicate Beatrix Fenn: "Simon and Lettice are acting sneaky at the mill."  ≈ n2 (shares 60% of its words)
+   ⇒ restated  Beatrix Fenn: "Beatrix notices Lettice more often"  ≈ n51 (shares 100% of its words)
+   ⇒ vague     Giles Ashby: "Folk need privacy now that the harvest is done."  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Giles Ashby: "Giles warns Beatrix she keeps an eye on too many folks, which could get her into trouble."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Beatrix Fenn: "Beatrix feels there's more going on between Simon and Lettice than meets the eye."  [not a claim: a wish or feeling, not a claim about the world]
+
+── day 3 07:41 · Beatrix Fenn & Tom Brook · t3 · BORN
+   Beatrix: Simon's been whispering with Lettice at the mill more often lately. I can't shake the feeling someone's up to no good.
+   Tom: You think they're conspiring over something, don't you? But I half-wonder if it's just talk and nothing more.
+   Beatrix: I've seen miller by stream last week—won't cause trouble, but I wonder what secrets he keeps.
+   Tom: You're right, the miller seems cagey. And Simon and Lettice... they act odd together. But maybe it's just their way. Still, something doesn't sit well with me.
+   Beatrix: You shouldn't ignore the whispers; Simon acts strange at the tavern too. We need to keep an eye on things.
+   Tom: You're watching closely, and rightly so. I'll keep my ears open too. But let's not jump to conclusions without proof.
+   ⇒ born      Tom Brook: "Tom watches, warns against hasty judgments"
+   ⇒ born      Tom Brook: "Simon and Lettice might conspire, but not seriously"
+   ⇒ born      Beatrix Fenn: "Simon acts strange at the tavern"
+   ⇒ duplicate Beatrix Fenn: "Beatrix saw the miller by the stream"  ≈ n14 (shares 75% of its words)
+   ⇒ duplicate Tom Brook: "Tom finds miller and Simon/Lettice suspicious"  ≈ n63 (shares 67% of its words)
+   ⇒ restated  Beatrix Fenn: "Simon whispers with Lettice at the mill"  ≈ n2 (shares 100% of its words)
+
+── day 3 09:39 · Piers Thatch & Tom Brook · t4 · BORN
+   Piers: You always say traders bring nothing but trouble, don't you? Yet here we are, short of salt and with the wheat rotted. Something's amiss in this village, and I think piers watches Fenns a lot.
+   Tom: You always suspect too much, Piers. There's nothing to see in the Fenns that I can't explain with plain gossip.
+   Piers: You might watch them too close, thinking they're up to something. But I saw piers near their mill often, and now you're always around Beatrix. Coincidence?
+   Tom: You keep prying where you shouldn't, Piers. I watch the Fenns because they're on edge, not because of any wrongdoings. And my watching Beatrix is just keeping an eye on everyone, ain't it?
+   Piers: You keep your eyes wide open, don't you? But I see you near the Fenns more than others, and that's suspicious. We need answers, not just prayers.
+   Tom: You're right, we do need answers, but not all of us are up to no good. Keep your own council, Piers.
+   ⇒ born      Tom Brook: "Tom watches the Fenns because they're on edge, not for any wrongdoings. He also keeps an eye on everyone, including Beatrix."
+   ⇒ born      Tom Brook: "Not all keep secrets, advise Piers"
+   ⇒ born      Piers Thatch: "Piers sees Tom near Fenns more, finds suspicious"
+   ⇒ born      Tom Brook: "Nothing about the Fenns."
+   ⇒ born      Piers Thatch: "Piers has seen Tom near the Fenns' mill and Tom around Beatrix."
+   ⇒ restated  Piers Thatch: "Piers watches Fenns"  ≈ n124 (shares 100% of its words)
+
+── day 3 09:47 · Wat Hale & Geoffrey Reeve · t3 · BORN
+   Wat: You've been asking around about the miller lately, haven't you? Everyone's got their eyes on him now, what with your talk.
+   Geoffrey: I just want to make sure he hasn't taken more than his share. The tallies don't add up, and someone is taking wheat from the store. You know how it goes in these times.
+   Wat: I've heard whispers about the miller too, but I trust in divine provision. If there's anything amiss, He'll make it known.
+   Geoffrey: I suppose we should keep our eyes open, though not everything is as it seems. You watch your fields closely; have you noticed any strange goings-on around the mill?
+   Wat: I've seen nothing suspicious, but Tom and Beatrix watch that way too much for my liking.
+   Geoffrey: I wonder if they're watching more than just the road, sometimes. But then again, maybe there's nothing to see.
+   ⇒ born      Geoffrey Reeve: "Keeping an eye on the miller but acknowledges that not everything is as it seems."
+   ⇒ duplicate Wat Hale: "Tom and Beatrix watch too much"  ≈ n93 (shares 60% of its words)
+   ⇒ restated  Geoffrey Reeve: "The miller takes too much wheat"  ≈ n37 (shares 80% of its words)
+   ⇒ restated  Wat Hale: "Wat inquires about the miller"  ≈ n35 (shares 67% of its words)
+   ⇒ restated  Wat Hale: "Wat trusts in divine provision"  ≈ n33 (shares 100% of its words)
+   ⇒ vague     Geoffrey Reeve: "Geoffrey wonders if Tom and Beatrix are watching more than just the road."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 10:54 · Joan Hale & Giles Ashby · t3 · BORN
+   Joan: I've noticed Simon drinking late at the tavern most nights, and Beatrix watching him closely. You watch the Fenns too, don't you? Seems they're up to something.
+   Giles: You notice more than you let on, Joan. And I'm not the only one keeping an eye on them.
+   Joan: I wonder if there's nothing to all this talk, but part of me thinks they're hiding something with Lord Garen involved.
+   Giles: You watch too much, Joan. There's always a reason behind it, even if we can't see it right away.
+   Joan: I just hope we're not overlooking something important, you know? The Fenns being so secretive and all...
+   Giles: You worry too much, Joan. The Fenns are cautious folk, that's all. But if there is anything amiss, I'll be the first to know.
+   ⇒ born      Giles Ashby: "The Fenns warn Joan if trouble"
+   ⇒ born      Joan Hale: "Joan has noticed Simon drinking late at the tavern most nights and Beatrix watching him closely."
+   ⇒ restated  Joan Hale: "The Fenns hide Lord Garen"  ≈ n46 (shares 75% of its words)
+   ⇒ restated  Giles Ashby: "Giles watches Fenns"  ≈ n9 (shares 100% of its words)
+   ⇒ vague     Giles Ashby: "There's always a reason behind everything, even if it's not immediately apparent."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Joan Hale: "Joan hopes they are not overlooking something important regarding the Fenns' secrecy."  [not a claim: a wish or feeling, not a claim about the world]
+
+── day 3 11:22 · Joan Hale & Emma Reeve · t8 · BORN
+   Joan: I've seen Tom by the old well late at night more than once now. Something's not right there.
+   Emma: You're right to be watching, Joan. That well hasn't been the same lately. Maybe we should tell Geoffrey about it.
+   Joan: I'll talk to Geoffrey tomorrow, see what he thinks. But first, I need to know if you've noticed anything odd with Tom too.
+   Emma: I've noticed him hanging around Simon and Beatrix more than usual, like he's up to something.
+   Joan: I'll keep an eye on them both. If Tom’s watching and Simon’s whispering, there might be more going on than just the well.
+   Emma: You should watch those men closely; Tom's behavior doesn't sit right with me. And Simon... he acts like there's a secret.
+   ⇒ born      Joan Hale: "Joan talks to Geoffrey about concerns"
+   ⇒ born      Emma Reeve: "The well has changed"
+   ⇒ born      Joan Hale: "Tom's behavior is suspicious, and there might be more going on than just the well."
+   ⇒ duplicate Emma Reeve: "Emma notices Tom with Simon and Beatrix"  ≈ n120 (shares 80% of its words)
+   ⇒ restated  Emma Reeve: "Simon acts secretly"  ≈ n62 (shares 67% of its words)
+   ⇒ restated  Joan Hale: "Joan sees Tom at the well late"  ≈ n58 (shares 60% of its words)
+
+── day 3 11:25 · Wat Hale & Geoffrey Reeve · t3 · BORN
+   Wat: Well, you always say there's nothing amiss in the village, but folks are whispering 'bout strange goings-on. You watch too much, I reckon.
+   Geoffrey: I watch because duty calls, and doubts gnaw at me. Something doesn't sit right, though I can't put my finger on it yet.
+   Wat: I see the miller raises his toll again, and folks are tight with coin. You watch too much, but maybe you're onto something. What do you think is amiss?
+   Geoffrey: The wheat's missing from the store, and I can't shake the feeling it's the steward's doing, though I have no proof yet.
+   Wat: I hear the miller’s toll goes up again, and folks grumble. But you say it’s the steward? That seems too direct for the Fenns' watchful ways. Perhaps they know more than they let on.
+   Geoffrey: I see your point, but Simon drinks at the tavern often, and Beatrix watches him closely. They act strange, and I can't ignore it.
+   ⇒ born      Wat Hale: "Wat raises toll, folks tight with coin"
+   ⇒ born      Geoffrey Reeve: "Simon drinks often, Beatrix watches him strange"
+   ⇒ born      Geoffrey Reeve: "The steward stole wheat"
+   ⇒ duplicate Wat Hale: "Geoffrey suspects the steward"  ≈ n92 (shares 100% of its words)
+   ⇒ restated  Wat Hale: "Geoffrey watches too much; nothing amiss"  ≈ n93 (shares 67% of its words)
+   ⇒ vague     Geoffrey Reeve: "Geoffrey feels doubts about the village but can't pinpoint what's wrong."  [not a claim: a wish or feeling, not a claim about the world]
+
+── day 3 11:49 · Piers Thatch & Tom Brook · t3 · BORN
+   Piers: Tom, the traders brought little benefit this year and the salt's gone missing again. You watch Simon Fenn more than usual now, don't you? What's that about?
+   Tom: You've noticed, haven't you? I just can't shake the feeling there's more to it than meets the eye.
+   Piers: I've seen you near Simon and Beatrix too. Something’s not right in this village, and I reckon it involves them Fenns and that steward Lettice speaks with at the mill.
+   Tom: You make it sound like there's a conspiracy afoot, but half of me wonders if it's just talk. Still, something’s wrong with that salt cart not showing up.
+   Piers: You've been quieter than usual around the fields lately. What have you got to hide?
+   Tom: I watch because I'm on edge, not for any wrongdoing. The harvest was poor, and now this, it gnaws at me.
+   ⇒ born      Tom Brook: "Tom explains his increased vigilance is due to being on edge, not for any wrongdoing, citing poor harvest and current issues as reasons."
+   ⇒ born      Tom Brook: "Tom doubts salt cart, talk or real"
+   ⇒ born      Piers Thatch: "Seeing Tom near Simon, Beatrix, and Lettice at the mill, suggesting a possible conspiracy."
+   ⇒ duplicate Tom Brook: "Tom notices Simon and Beatrix suspiciously"  ≈ n120 (shares 80% of its words)
+   ⇒ duplicate Piers Thatch: "Piers says Tom quieter in fields"  ≈ n31 (shares 60% of its words)
+   ⇒ duplicate Piers Thatch: "Tom watches Simon more"  ≈ n95 (shares 100% of its words)
+
+── day 3 14:31 · Isolde Thatch & Beatrix Fenn · t3 · BORN
+   Isolde: I see nothing suspicious, but then again, I don't suspect everyone like some folks do. Tell me, have you noticed anything odd lately?
+   Beatrix: I've seen Simon whisper with Lettice at the mill more often than before, and that's not right. We should keep our eyes open.
+   Isolde: I understand you're worried, but I think Simon and Lettice just have business to discuss. Trust isn't always about what we see.
+   Beatrix: I know it's hard not to wonder, but something feels off. Lettice has been acting strange too, and I can't shake the feeling that they're keeping secrets.
+   Isolde: I hear your concerns, but I still think Simon and Lettice are just being cautious, like us all should be during hard times.
+   Beatrix: I see whispers at the mill more often now, and it's not just about business. Something’s amiss, and I can't help but notice.
+   ⇒ born      Isolde Thatch: "Simon and Lettice discuss business"
+   ⇒ born      Isolde Thatch: "Isolde asserts that Simon and Lettice's interactions at the mill are just business."
+   ⇒ born      Isolde Thatch: "Simon and Lettice are being cautious due to hard times."
+   ⇒ restated  Beatrix Fenn: "Beatrix notices many whispers at the mill"  ≈ n51 (shares 80% of its words)
+   ⇒ restated  Beatrix Fenn: "Beatrix notices Simon whispering with Lettice more often at the mill, which she finds suspicious."  ≈ n51 (shares 64% of its words)
+   ⇒ vague     Beatrix Fenn: "Beatrix feels that something is amiss with Simon, Lettice, and their behavior at the mill."  [not a claim: a wish or feeling, not a claim about the world]
+
+── day 3 14:32 · Tom Brook & Giles Ashby · t3 · BORN
+   Tom: Simon and Lettice been acting funny lately, in the mill and at the tavern. You seen anything out of place?
+   Giles: I see them often enough, but I don't pry into their business. Something's up with those Fenns, you can bet on that.
+   Tom: You never know what they might be up to, do you? But let's hope it's nothing we need to worry about.
+   Giles: You should keep your eye on them too. They're not as innocent as they seem.
+   Tom: You keep an ear out for anything strange, but I'll watch the Fenns closer from now on.
+   Giles: I've seen Simon sipping at the tavern more than usual, and Beatrix watching him. Something's brewin', that much is clear.
+   ⇒ born      Tom Brook: "Simon and Lettice might be up to something suspicious but hopes it's nothing serious."
+   ⇒ born      Giles Ashby: "Giles observes that he sees Simon and Lettice often but does not interfere with their personal matters, and suspects something is amiss with the Fenns."
+   ⇒ born      Giles Ashby: "Simon visits tavern much, Beatrix watches him"
+   ⇒ duplicate Tom Brook: "Simon and Lettice act strangely"  ≈ n84 (shares 75% of its words)
+   ⇒ vague     Giles Ashby: "Giles warns Tom to keep a close watch on the Fenns as they are not as innocent as they appear."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Tom Brook: "Tom agrees to monitor Simon and Lettice more closely while Giles will pay attention to any unusual behavior involving Beatrix and Simon at the tavern."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 15:59 · Piers Thatch & Beatrix Fenn · t3 · BORN
+   Piers: You talk of suspicions, but what have the traders brought us but trouble and empty pockets?
+   Beatrix: You make it sound like there's nothing amiss, but I've seen things that don't add up. Like Simon whispering with Lettice at the mill more often lately. It makes me wonder.
+   Piers: I see you notice such things, but what's so suspicious about whispers between husband and wife? And don't forget, you've been seeing Tom near Simon and Beatrix too—perhaps he's the one with secrets.
+   Beatrix: You keep your suspicions close, but can't deny they grow. I'll watch them closely, see if there's more to their whispers than just idle talk.
+   Piers: I don't trust easy answers, Beatrix. Tom tracks the traders more than any man in the village—his interest stirs my suspicion too. But let's not jump to conclusions until we know for certain.
+   Beatrix: You always see the worst in people, but sometimes I just can't help noticing these things. And who else would be watching Simon and Lettice if not Tom?
+   ⇒ born      Piers Thatch: "Piers distrusts Tom's traders"
+   ⇒ duplicate Beatrix Fenn: "Beatrix watches Simon and Lettice"  ≈ n18 (shares 75% of its words)
+   ⇒ duplicate Beatrix Fenn: "Tom watches Simon and Lettice"  ≈ n30 (shares 100% of its words)
+   ⇒ restated  Piers Thatch: "Piers says traders bring trouble and empty pockets"  ≈ n23 (shares 71% of its words)
+   ⇒ restated  Beatrix Fenn: "Beatrix notices suspicious behavior between Simon and Lettice at the mill."  ≈ n51 (shares 63% of its words)
+   ⇒ restated  Piers Thatch: "Beatrix sees Tom near Simon"  ≈ n43 (shares 100% of its words)
+
+── day 3 16:01 · Osric Marsh & Simon Fenn · t2 · BORN
+   Osric: You've been at the mill more often of late, haven't you? What are you whispering about with Lettice there?
+   Simon: I just come to fetch some flour and check on how things are going. Whispering? Not that I do anything suspicious.
+   Osric: You drink too much at the tavern, and it worries me. What are you hiding when you're there?
+   Simon: I keep no hidden things, Osric. But if whispers are to be heard, let them be. I watch Tom closely; he's more suspicious than any miller or tavern-keeper.
+   Osric: You act casual, but the well tastes of iron these days. Something's amiss, and it don't sit right with me.
+   Simon: I keep my own council, Osric, but I see more than meets the eye. The well may taste odd, but I'm watching for signs of who might be responsible for such things.
+   ⇒ born      Simon Fenn: "Simon states he is only fetching flour and checking on things, denying any suspicious activity."
+   ⇒ born      Simon Fenn: "Simon states he is keeping his own council and watching for signs of responsibility for odd occurrences at the well."
+   ⇒ born      Simon Fenn: "Simon denies hiding; Tom is more suspicious"
+   ⇒ duplicate Osric Marsh: "The well tastes of iron, implying something is wrong."  ≈ n131 (shares 83% of its words)
+   ⇒ restated  Osric Marsh: "Simon whispers with Lettice at the mill"  ≈ n2 (shares 100% of its words)
+   ⇒ restated  Osric Marsh: "Simon drinks too much at the tavern"  ≈ n67 (shares 80% of its words)
+
+── day 3 16:52 · Joan Hale & Emma Reeve · t8 · BORN
+   Joan: I see Simon whispering with Lettice more often lately, and the miller's been acting suspicious too. You hear all sorts of talk in this village.
+   Emma: You should mind your own crops, Joan. Simon's just being friendly. The miller probably just has business on his mind.
+   Joan: I see Lettice at the well too early, and something doesn't sit right. But you're probably right about Simon; he is a good friend.
+   Emma: If it troubles you so much, maybe ask him what he's up to in private.ispers softly.
+   Joan: I'll keep my eyes on them both and see if I can catch them out. But for now, let's hope there's nothing amiss.
+   Emma: I just want everyone to mind their own business, Joan. We've got our own worries with the poor harvest and the well changing. Lettice can watch the miller; I'll keep an eye on Simon for now.
+   ⇒ born      Emma Reeve: "Joan asks Simon what he's up to"
+   ⇒ born      Joan Hale: "Joan observes Lettice at the well early and remains suspicious of Simon and the miller."
+   ⇒ duplicate Joan Hale: "Joan watches Simon and the miller"  ≈ n119 (shares 75% of its words)
+   ⇒ restated  Joan Hale: "Joan suspects Simon and Lettice, miller's behavior"  ≈ n132 (shares 67% of its words)
+   ⇒ vague     Emma Reeve: "Emma advises Joan to focus on her crops and not worry about others' business."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Emma Reeve: "Emma expresses a wish for everyone to mind their own business due to current worries."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 18:07 · Piers Thatch & Isolde Thatch · t3 · BORN
+   Piers: I reckon Fenn and his sister act suspiciously, what with Simon drinking at the tavern all the time and Lettice watching everyone like a hawk. And now, that salt cart never came, and our harvest's half gone too. You mark my words, something ain't right in this village.
+   Isolde: You always did have an eye for trouble, Piers. But maybe we should be watching the miller more closely. His tolls have gone up, and that doesn't sit well with me.
+   Piers: You might be right, Isolde. The miller's been acting odd lately too. But it’s not just the tolls; there's something else going on here, I can feel it.
+   Isolde: You've said enough to set my mind to wondering again. Simon and Lettice at the mill... it feels too convenient. And now this talk of the Fenns? Something does feel off in all of this.
+   Piers: You've said it, Isolde. I see Tom near Simon and Beatrix more often than not, and that cart of salt never made it. There's a conspiracy afoot, and I'm not letting go until I find out what it is.
+   Isolde: You make it sound like there’s a plot, but I still can’t shake the feeling that Simon and Lettice are just trying to keep their business discreet. It’s not like they’re doing anything wrong, is it?
+   ⇒ born      Piers Thatch: "Piers senses something else"
+   ⇒ born      Isolde Thatch: "The miller acts oddly due to tolls"
+   ⇒ born      Piers Thatch: "A conspiracy involving Tom near Simon and Beatrix, and the missing salt cart."
+   ⇒ duplicate Isolde Thatch: "Simon and Lettice keep their business discreet"  ≈ n49 (shares 60% of its words)
+   ⇒ duplicate Piers Thatch: "Fenn and his sister act suspiciously."  ≈ n4 (shares 100% of its words)
+   ⇒ vague     Isolde Thatch: "Isolde feels Simon and Lettice's activities are too convenient, and wonders about the Fenns."  [not a claim: a wish or feeling, not a claim about the world]
+
+── day 3 18:45 · Osric Marsh & Alice Marsh · t21 · BORN
+   Osric: You mentioned Beatrix, always watching closely. I suspect she sees something others miss, but part of me wonders if Giles is the one being cautious.
+   Alice: I suppose it's easy to watch too much when the harvest's so thin this year. But then, Beatrix has always been sharp-eyed, like you said.
+   Osric: You're right, the thinning grain might make everyone more wary, but I can't shake the feeling Simon's behavior is linked to the miller raising his toll and Lettice's accounts.
+   Alice: You might be onto something there. The miller’s toll has certainly caused worry for many, and it could be stirring up trouble in more ways than one.
+   Osric: You're right, the miller’s increase in toll could be troubling, but I fear there's more to Simon's secretive behavior than just that.
+   Alice: Perhaps it is best not to dwell on too much mystery. Let us pray for guidance and trust in the village's fortune.
+   ⇒ born      Alice Marsh: "Beatrix has always been sharp-eyed"
+   ⇒ born      Alice Marsh: "Praying for guidance and trusting in the village's fortune."
+   ⇒ restated  Osric Marsh: "Simon's behavior is linked to the miller raising his toll and Lettice's accounts."  ≈ n55 (shares 100% of its words)
+   ⇒ vague     Alice Marsh: "Alice agrees that the miller’s increase in toll could be stirring up trouble."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Osric Marsh: "There is more to Simon's secretive behavior than just the miller’s toll increase."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Osric Marsh: "Osric feels Simon's behavior is linked to the miller raising his toll and Lettice's accounts."  [not a claim: a wish or feeling, not a claim about the world]
+
+── day 3 18:51 · Geoffrey Reeve & Joan Hale · t3 · BORN
+   Geoffrey: What do you make of the talk about the Fenns being secretive? I half-wonder if there's truth in it.
+   Joan: I suspect Simon and Lettice are up to something, especially since the miller’s been watching Tom more closely lately. Something ain’t right with them Fenns, but maybe there's nothin’ to worry about after all.
+   Geoffrey: I see Simon drinking often and Beatrix acting wary of him, but perhaps it’s just caution for herself. Still, the miller’s notice troubles me.
+   Joan: I reckon Lettice at the well early and Simon late at the tavern mean somethin’ fishy, but maybe you're right—I should keep an open mind till I know more.
+   Geoffrey: You watch closely, and so must I. We'll see if the Fenns do anything out of the ordinary before we jump to conclusions.
+   Joan: You're right, Geoffrey, best we keep an eye on things but not raise a fuss till we've more reason. I'll watch Simon and Lettice closely, though. Something don't feel right in the village these days.
+   ⇒ born      Joan Hale: "Lettice at the well early and Simon late at the tavern, considering these signs suspicious."
+   ⇒ duplicate Geoffrey Reeve: "Geoffrey observes Simon drinking often and Beatrix acting wary of him."  ≈ n46 (shares 67% of its words)
+   ⇒ restated  Joan Hale: "Joan watches Simon and Lettice}"  ≈ n30 (shares 75% of its words)
+   ⇒ restated  Joan Hale: "Simon and Lettice plot, miller watches Tom"  ≈ n30 (shares 67% of its words)
+   ⇒ restated  Geoffrey Reeve: "The Fenns are secretive."  ≈ n46 (shares 100% of its words)
+   ⇒ vague     Geoffrey Reeve: "Geoffrey advises close observation of the Fenns for any unusual behavior."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 19:41 · Alice Marsh & Isolde Thatch · t21 · BORN
+   Alice: I've noticed that Beatrix keeps an eye on everyone, but perhaps Giles is just more open to her scrutiny than others.
+   Isolde: You might be right, but I still can't help but wonder if she's up to something with all those looks she gives him.
+   Alice: I suppose it doesn't hurt to keep an eye on things, just in case. But Beatrix has always been that way—sharp-eyed and observant.
+   Isolde: You might be right, but when she watches Giles so closely, it feels like more than just being observant. There's something there I can't ignore.
+   Alice: It could just be that she sees things others miss, and maybe Giles is simply in the crosshairs of her vigilance this time.
+   Isolde: I suppose you're right, but it doesn't make me feel any better about it. I'll keep my own eyes open too, just in case.
+   ⇒ born      Isolde Thatch: "Isolde acknowledges Alice's point but still feels uneasy about it; she will keep a close watch herself."
+   ⇒ born      Alice Marsh: "Alice proposes that Beatrix simply sees things others miss, and Giles is just in her line of sight this time."
+   ⇒ duplicate Alice Marsh: "Beatrix watches things closely"  ≈ n13 (shares 75% of its words)
+   ⇒ duplicate Alice Marsh: "Beatrix watches many, Giles few"  ≈ n93 (shares 60% of its words)
+   ⇒ vague     Isolde Thatch: "Isolde feels there might be more to Beatrix's close attention towards Giles than mere observation."  [not a claim: a wish or feeling, not a claim about the world]
+   ⇒ vague     Isolde Thatch: "Isolde wonders if there's something suspicious about Beatrix's frequent glances at Giles."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 20:11 · Osric Marsh & Mary Cotter · t4 · BORN
+   Osric: I hear Tom watches Fenn and his sister most nights, but what does that mean, really? Garen's steward is nosy, but I suspect there's more to it than meets the eye.
+   Mary: You should keep your eye on Tom then, with all this talk. And don't let Fenn get too private if you know what I mean.
+   Osric: I'll watch closer, but first I need my seed for spring, not theirs squabbling over secrets.
+   Mary: You mark their doings well enough, Osric. Simon acts oddly with Beatrix around; you should know that much.
+   Osric: I'll keep a sharp ear out for anything amiss, but I think the salt cart's not showing is causing more stir than it's worth.
+   Mary: You might find the steward's eyes sharper 'round here than you think.
+   ⇒ born      Osric Marsh: "Osric watches closer, seeds first"
+   ⇒ born      Osric Marsh: "The salt cart absence causes more trouble"
+   ⇒ duplicate Mary Cotter: "Osric doubts Tom"  ≈ n156 (shares 67% of its words)
+   ⇒ duplicate Osric Marsh: "Tom watches Fenn and his sister"  ≈ n5 (shares 100% of its words)
+   ⇒ restated  Mary Cotter: "Simon acts oddly around Beatrix."  ≈ n103 (shares 100% of its words)
+   ⇒ vague     Mary Cotter: "Mary warns Osric to keep an eye on Tom."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 20:53 · Geoffrey Reeve & Alice Marsh · t21 · BORN
+   Geoffrey: I see nothing wrong with Beatrix watching others closely; it's her nature. But perhaps Wat is right when he says she watches too much. I wonder what Giles sees in her that makes him act so odd.
+   Alice: It troubles me, Geoffrey. But perhaps Giles just appreciates someone who notices things he might overlook. Yet, Beatrix's keen eyesight could be why some find her watching too prying.
+   Geoffrey: You're right that it's tricky; everyone should watch out for one another, but not at each other’s backs all the time. I'll keep an eye on Giles myself tonight.
+   Alice: You take your duties seriously, and rightly so. May you find what needs to be seen tonight.
+   Geoffrey: I'll see what I can find, but let's hope there's nothing amiss with our peace.
+   Alice: Pray for guidance, Geoffrey, and may the light of the Lord guide your steps.
+   ⇒ born      Geoffrey Reeve: "Geoffrey keeps eye on Giles"
+   ⇒ born      Alice Marsh: "Beatrix's eyes are too keen"
+   ⇒ born      Geoffrey Reeve: "Beatrix's behavior is natural but wonders if she watches too much."
+   ⇒ vague     Alice Marsh: "Alice advises Geoffrey to take his duties seriously and hopes for guidance."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Geoffrey Reeve: "Geoffrey hopes there will be nothing to worry about regarding the peace of the village."  [not a claim: a wish or feeling, not a claim about the world]
+   ⇒ vague     Alice Marsh: "Alice prays for guidance for Geoffrey."  [not a claim: a wish or feeling, not a claim about the world]
+
+── day 3 21:29 · Giles Ashby & Lettice Ashby · t4 · BORN
+   Giles: Why would Tom watch anyone? He's hardly the type to keep close tabs on folk around here.
+   Lettice: You might be right, but I can't shake the feeling Simon and Beatrix act a bit... different lately.
+   Giles: Simon's been drinking more at the tavern than usual, and Beatrix sure does keep her eyes peeled. Something's not sitting right with me.
+   Lettice: You watch them closely yourself, don't you? Yet I still worry they hide something from us all.
+   Giles: I watch because I must, not for sport. Simon and Beatrix act strange, aye, but I see no wrong in their ways yet.
+   Lettice: If only we could be sure what they're hiding, but for now, let's keep an eye on them both.
+   ⇒ born      Giles Ashby: "Giles watches Simon and Beatrix because he must, not for sport, and sees no wrong in their ways yet."
+   ⇒ born      Lettice Ashby: "Simon and Beatrix act differently"
+   ⇒ duplicate Giles Ashby: "Simon drinks much, Beatrix watches closely"  ≈ n153 (shares 67% of its words)
+   ⇒ duplicate Giles Ashby: "Tom watches people."  ≈ n5 (shares 67% of its words)
+   ⇒ vague     Lettice Ashby: "They will keep an eye on Simon and Beatrix both."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Lettice Ashby: "Lettice worries Simon and Beatrix hide something from everyone."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 22:49 · Piers Thatch & Isolde Thatch · t3 · BORN
+   Piers: I've seen Simon Fenn at the mill often, and I can't shake the feeling he's up to something. What with him and Beatrix whispering there, too.
+   Isolde: I hear you, but Simon acts like he’s just doing his duty. Maybe there’s nothing to it all.
+   Piers: I see them at the mill more often now, and it grates on me. They act too secretive for my liking.
+   Isolde: You worry too much, but I can't help watching closely myself.
+   Piers: I just wish we could be certain about what they're up to, and why the miller's been eyeing Tom so much lately. It's like there's a conspiracy brewin' in that mill.
+   Isolde: You make it sound like everyone is conspiring against us, but I think Simon and Beatrix are just being cautious, lookin' out for each other. Tom tracks the comings and goings, so there's no need to suspect nothing where there might be none.
+   ⇒ born      Isolde Thatch: "Simon acts duty-bound, no hidden motives"
+   ⇒ born      Isolde Thatch: "Isolde watches closely, shares no concerns"
+   ⇒ born      Isolde Thatch: "Simon and Beatrix are just being cautious for each other, and there is no need to suspect anything."
+   ⇒ born      Piers Thatch: "Piers has seen Simon Fenn at the mill often and feels he is up to something."
+   ⇒ restated  Piers Thatch: "Piers notices Simon and Beatrix act secretive"  ≈ n77 (shares 67% of its words)
+   ⇒ restated  Piers Thatch: "Simon, Beatrix, and the miller conspire about Tom"  ≈ n137 (shares 80% of its words)
+
+
+════ CATALOGUE ════  holders per model: dominant+latent  (gbp / ra / mog / evidence)
+n1           [Why did Osric's seed grain fail?] Osric's seed grain failed
+             from: day 0 02:21, Osric Marsh talking with Alice Marsh
+             inventor: strongly doubts the Church
+             held: 17+0 / 3+0 / 16+0 / 1+1
+n2           [What are Simon and Lettice doing at the mill?] Simon Fenn whispers with Lettice at the mill
+             from: day 0 02:21, Osric Marsh talking with Alice Marsh · reinvented ×2
+             inventor: strongly doubts the Church
+             held: 27+0 / 11+0 / 27+0 / 5+10
+n3           [What is suspicious happening in the village?] Something suspicious is happening
+             from: day 0 11:55, Tom Brook talking with Giles Ashby
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 28+0 / 10+0 / 28+0 / 0+6
+n4           [What is suspicious happening in the village?] Fenn and his sister act suspiciously
+             from: day 0 11:55, Giles Ashby talking with Tom Brook · grew from n2 · reinvented ×1
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 2+14
+n5           [Who does Tom watch?] Tom watches Fenn and his sister
+             from: day 0 11:55, Tom Brook talking with Giles Ashby · grew from n4 · reinvented ×3
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 28+0 / 11+0 / 28+0 / 9+11
+n6           [Why did Osric's seed grain fail?] Simon and Lettice caused wheat to rot
+             from: day 0 11:55, Tom Brook talking with Giles Ashby · grew from n2
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 5+2
+n7           [Who saw the lord's cart?] Beatrix saw the lord's cart
+             from: day 0 14:40, Beatrix Fenn talking with Giles Ashby
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 27+0 / 2+0 / 27+0 / 12+11
+n8           [What is suspicious happening in the village?] Fenns should be watched closely.
+             from: day 0 14:40, Beatrix Fenn talking with Giles Ashby · grew from n3
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n9           [Who does Tom watch?] Giles watches Fenns closely
+             from: day 0 14:40, Giles Ashby talking with Beatrix Fenn · grew from n8 · reinvented ×1
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 5+12
+n10          [Is the Fenn family honest with the village?] The Fenns deal honestly with the village
+             from: day 0 14:40, Beatrix Fenn talking with Giles Ashby · grew from n8
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 8+0 / 3+0 / 8+0 / 2+0
+n11          [Who does Tom watch?] Simon and his sister hide something
+             from: day 0 14:40, Giles Ashby talking with Beatrix Fenn · grew from n2
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n12          [Who does Tom watch?] Beatrix questions watch
+             from: day 1 08:28, Beatrix Fenn talking with Giles Ashby · grew from n7
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 3+3
+n13          [Is the Fenn family honest with the village?] Beatrix watches villagers closely
+             from: day 1 08:28, Beatrix Fenn talking with Giles Ashby · grew from n9 · reinvented ×1
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+3
+n14          [Who saw the lord's cart?] Beatrix saw no cart, heard prices from miller
+             from: day 1 08:28, Beatrix Fenn talking with Giles Ashby · grew from n7 · reinvented ×2
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+5
+n15          [What salt issues does Beatrix have?] Beatrix has salt issues
+             from: day 1 08:28, Giles Ashby talking with Beatrix Fenn · grew from n7
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 18+0 / 5+0 / 18+0 / 1+1
+n16          [What does Tom track more than roads?] Tom tracks more than roads
+             from: day 1 08:45, Geoffrey Reeve talking with Wat Hale · grew from n5 · reinvented ×1
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 16+0 / 1+0 / 20+0 / 6+4
+n17          [Who does Tom watch?] Tom watches more than bandits
+             from: day 1 08:45, Wat Hale talking with Geoffrey Reeve · grew from n5
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+6
+n18          [Who does Tom watch?] Tom watches Simon and Beatrix
+             from: day 1 08:45, Geoffrey Reeve talking with Wat Hale · grew from n5 · reinvented ×6
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 0+6
+n19          [What are Simon and Lettice doing at the mill?] The Fenns are private, Tom meddles
+             from: day 1 08:45, Wat Hale talking with Geoffrey Reeve · grew from n5 · reinvented ×1
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 3+1
+n20          [Does Beatrix know about taxes?] Beatrix knows about taxes
+             from: day 1 09:11, Piers Thatch talking with Beatrix Fenn · grew from n7
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 11+0 / 1+0 / 14+0 / 7+3
+n21          [What is suspicious happening in the village?] Beatrix denies seeing anything unusual.
+             from: day 1 09:11, Beatrix Fenn talking with Piers Thatch · grew from n4
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n22          [Who does Tom watch?] Beatrix states that Piers watches too closely and she just minds her own business.
+             from: day 1 09:11, Beatrix Fenn talking with Piers Thatch · grew from n13 · reinvented ×1
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n23          [What trouble do traders bring?] Piers says traders bring trouble
+             from: day 1 11:15, Piers Thatch talking with Beatrix Fenn · reinvented ×1
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 8+0 / 2+0 / 8+0 / 5+2
+n24          [What is suspicious happening in the village?] Beatrix sees conspiracies, suggests watching neighbors
+             from: day 1 11:15, Beatrix Fenn talking with Piers Thatch · grew from n4
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n25          [What does 'Beatrix sees more in others' mean?] Beatrix sees more in others
+             from: day 1 11:15, Piers Thatch talking with Beatrix Fenn · grew from n24 · reinvented ×1
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 21+0 / 3+0 / 23+0 / 0+1
+n26          [What is suspicious happening in the village?] Beatrix states she watches the village closely but believes there's no need for everyone to be suspicious.
+             from: day 1 11:15, Beatrix Fenn talking with Piers Thatch · grew from n22 · reinvented ×1
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n27          [What salt issues does Beatrix have?] A secret might be connected to the rotting wheat and the absence of the salt cart, despite Piers' advice.
+             from: day 1 11:28, Tom Brook talking with Piers Thatch · grew from n15
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 10+2
+n28          [What does 'Beatrix sees more in others' mean?] Tom knows but hints at more
+             from: day 1 11:28, Tom Brook talking with Piers Thatch · grew from n16
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 11+5
+n29          [What trouble do traders bring?] The traders are not raising prices
+             from: day 1 11:28, Piers Thatch talking with Tom Brook · grew from n14
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n30          [Who does Tom watch?] Tom watches Simon and Lettice, guesses Fenns'} activities
+             from: day 1 11:28, Tom Brook talking with Piers Thatch · grew from n18 · reinvented ×2
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n31          [What does 'Beatrix sees more in others' mean?] Piers says Tom sees much
+             from: day 1 11:28, Piers Thatch talking with Tom Brook · grew from n23 · reinvented ×2
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n32          [Why does the well taste of iron?] The well tastes of iron, something amiss
+             from: day 1 12:09, Osric Marsh talking with Wat Hale · reinvented ×1
+             inventor: strongly doubts the Church
+             held: 3+0 / 2+0 / 3+0 / 0+1
+n33          [What does the villager trust during hard times?] Wat trusts in divine provision despite hard times
+             from: day 1 12:09, Wat Hale talking with Osric Marsh
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 9+0 / 1+0 / 10+0 / 1+0
+n34          [What whispers are about the miller?] Whispers about the miller
+             from: day 1 12:09, Osric Marsh talking with Wat Hale · grew from n2
+             inventor: strongly doubts the Church
+             held: 23+0 / 8+0 / 24+0 / 2+1
+n35          [What whispers are about the miller?] Wat says the miller hasn't done anything unusual
+             from: day 1 12:09, Wat Hale talking with Osric Marsh · grew from n21
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+2
+n36          [What does Geoffrey watch during night passage?] Geoffrey watches night passage
+             from: day 1 13:00, Geoffrey Reeve talking with Beatrix Fenn · grew from n5
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 7+0 / 2+0 / 7+0 / 5+1
+n37          [Why did Osric's seed grain fail?] Geoffrey says someone takes too much wheat
+             from: day 1 13:00, Geoffrey Reeve talking with Beatrix Fenn · grew from n31
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n38          [Who saw the lord's cart?] Tom sees lord's cart last night
+             from: day 1 13:00, Beatrix Fenn talking with Geoffrey Reeve · grew from n7
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n39          [Why does Piers complain often?] Piers complains often
+             from: day 1 13:21, Piers Thatch talking with Wat Hale · grew from n22
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 6+0 / 2+0 / 6+0 / 3+0
+n40          [What is suspicious happening in the village?] Tom is being careful
+             from: day 1 13:21, Wat Hale talking with Piers Thatch · grew from n5
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n41          [What is Piers doing?] Piers points fingers quickly
+             from: day 1 13:21, Wat Hale talking with Piers Thatch · grew from n22
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 2+0 / 0+0 / 2+0 / 2+0
+n42          [What does the villager trust during hard times?] Hard times need answers, not prayers
+             from: day 1 13:21, Piers Thatch talking with Wat Hale · grew from n33
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 5+1
+n43          [What does 'Beatrix sees more in others' mean?] Piers sees Tom near Beatrix and Simon
+             from: day 1 13:21, Piers Thatch talking with Wat Hale · grew from n18
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+3
+n44          [Are the villagers secretive?] Giles notes folk are secretive, not closer
+             from: day 1 14:20, Giles Ashby talking with Isolde Thatch
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 9+0 / 3+0 / 9+0 / 1+0
+n45          [What whispers are about the miller?] Isolde asserts that Giles is aware of the miller raising his toll and questions if he thinks there's nothing wrong with it.
+             from: day 1 14:20, Isolde Thatch talking with Giles Ashby · grew from n34
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+4
+n46          [What is suspicious happening in the village?] Giles observes Simon Fenn drinking most nights, Beatrix watching him, and notes Simon acting strange. He also suspects the Fenns are secretive and might be involved with Lord Garen.
+             from: day 1 14:20, Giles Ashby talking with Isolde Thatch · grew from n4 · reinvented ×3
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 3+3
+n47          [What does Piers avoid regarding Simon?] Piers avoids Simon's truth
+             from: day 1 15:47, Isolde Thatch talking with Beatrix Fenn · grew from n22
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 4+0 / 3+0 / 4+0 / 0+1
+n48          [Does Beatrix stay out of trouble?] Beatrix stays out of trouble
+             from: day 1 15:47, Beatrix Fenn talking with Isolde Thatch · grew from n7
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 9+0 / 2+0 / 11+0 / 4+0
+n49          [What whispers are about the miller?] Simon and Lettice help miller keep toll high
+             from: day 1 15:47, Isolde Thatch talking with Beatrix Fenn · grew from n2 · reinvented ×1
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n50          [What does Piers avoid regarding Simon?] Isolde and Simon discuss suspiciously
+             from: day 1 15:47, Isolde Thatch talking with Beatrix Fenn · grew from n2
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n51          [What are Simon and Lettice doing at the mill?] Beatrix notices that Simon whispers with Lettice at the mill more often lately.
+             from: day 1 15:47, Beatrix Fenn talking with Isolde Thatch · grew from n2 · reinvented ×2
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n52          [Is Beatrix overly watchful regarding Giles?] Beatrix is overly watchful and asserts he is not the only one keeping an eye on Giles.
+             from: day 1 17:59, Giles Ashby talking with Beatrix Fenn
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 19+0 / 11+0 / 19+0 / 1+1
+n53          [Does Beatrix know about taxes?] Simon fiddles with Lettice's ledgers, and the tax is tighter than ever this year.
+             from: day 1 18:23, Osric Marsh talking with Joan Hale · grew from n20
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n54          [Who saw the lord's cart?] Simon helps Lettice, irrelevant to lord's silent cart
+             from: day 1 18:23, Joan Hale talking with Osric Marsh · grew from n2
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n55          [Is Beatrix overly watchful regarding Giles?] Simon's strange behavior is linked to the miller raising his toll and Lettice's accounts.
+             from: day 1 18:23, Osric Marsh talking with Joan Hale · grew from n45
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 4+2
+n56          [What does 'Beatrix sees more in others' mean?] Mary heard Tom watching people
+             from: day 1 19:27, Joan Hale talking with Mary Cotter · grew from n28
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n57          [Is Beatrix overly watchful regarding Giles?] Joan is too nosy.
+             from: day 1 19:27, Mary Cotter talking with Joan Hale · grew from n22
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n58          [What does Joan see Simon doing?] Joan sees Simon at the tavern late
+             from: day 1 19:27, Joan Hale talking with Mary Cotter · grew from n43
+             inventor: welcomes strangers, content with their lot, steady
+             held: 8+0 / 3+0 / 6+0 / 4+1
+n59          [Who does Tom watch?] Mary observes that Tom watches everyone, and Fenn and his sister are topics of gossip.
+             from: day 1 19:27, Mary Cotter talking with Joan Hale · grew from n5
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n60          [Is Beatrix overly watchful regarding Giles?] Geoffrey notices something odd about Tom
+             from: day 1 23:15, Geoffrey Reeve talking with Emma Reeve · grew from n52
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n61          [What does Tom track more than roads?] Geoffrey watches people more than the road lately
+             from: day 1 23:15, Emma Reeve talking with Geoffrey Reeve · grew from n17
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n62          [Why does Simon act strangely?] Simon acts strangely
+             from: day 1 23:15, Emma Reeve talking with Geoffrey Reeve · grew from n2 · reinvented ×1
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 8+0 / 4+0 / 9+0 / 2+1
+n63          [Is Beatrix overly watchful regarding Giles?] Isolde finds the secrecy between Simon and Lettice suspicious when Piers isn't around.
+             from: day 2 07:03, Isolde Thatch talking with Beatrix Fenn · grew from n52 · reinvented ×2
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+2
+n64          [What are Simon and Lettice doing at the mill?] Piers talks about Simon and Lettice at the mill in a way that concerns her.
+             from: day 2 07:03, Isolde Thatch talking with Beatrix Fenn · grew from n2
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n65          [Why doesn't Beatrix see a cause for concern?] Beatrix observes Simon and Lettice working together more often at the mill but doesn't see any cause for concern.
+             from: day 2 07:03, Beatrix Fenn talking with Isolde Thatch · grew from n51
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 8+0 / 6+0 / 8+0 / 2+0
+n66          [Is drinking affecting judgment around here?] A bit of drink could cloud one's judgment and expresses that everyone is being watchful these days.
+             from: day 2 08:10, Simon Fenn talking with Osric Marsh
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 6+0 / 4+0 / 6+0 / 1+0
+n67          [What does Joan see Simon doing?] Simon spends too much at the tavern
+             from: day 2 08:10, Osric Marsh talking with Simon Fenn · grew from n37 · reinvented ×1
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n68          [What does 'Beatrix sees more in others' mean?] Beatrix sees something in Giles others do not, or perhaps she is just being cautious for her own safety.
+             from: day 2 08:10, Simon Fenn talking with Osric Marsh · grew from n22
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 4+2
+n69          [Are the villagers secretive?] Simon notes Beatrix persists despite tolls
+             from: day 2 08:10, Simon Fenn talking with Osric Marsh · grew from n46
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n70          [Is Beatrix overly watchful regarding Giles?] Osric notices that Simon fiddles with his hat tightly as if it might shield him from the truth.
+             from: day 2 09:46, Osric Marsh talking with Simon Fenn · grew from n55
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n71          [Are the villagers secretive?] Quiet things hold secrets
+             from: day 2 09:46, Simon Fenn talking with Osric Marsh · grew from n44
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n72          [Are the villagers secretive?] Lettice and Tom keep secrets}
+             from: day 2 09:46, Osric Marsh talking with Simon Fenn · grew from n30
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 4+1
+n73          [What whispers are about the miller?] The miller raising his toll is causing more than just an increase in the price of flour, according to Simon.
+             from: day 2 09:46, Simon Fenn talking with Osric Marsh · grew from n45
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n74          [What is suspicious happening in the village?] Tom has suspicions but shouldn't overthink them
+             from: day 2 09:52, Giles Ashby talking with Tom Brook · grew from n5
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n75          [What does 'Beatrix sees more in others' mean?] Tom sees more than meets the eye
+             from: day 2 09:52, Tom Brook talking with Giles Ashby · grew from n16
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n76          [Are Piers and Tom suspicious?] Piers sees conspiracies, Tom watches everyone as reeve
+             from: day 2 10:55, Beatrix Fenn talking with Piers Thatch · grew from n31
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 1+0 / 0+0 / 1+0 / 1+0
+n77          [Who does Tom watch?] Piers notices Tom's interest in Beatrix and Simon
+             from: day 2 10:55, Piers Thatch talking with Beatrix Fenn · grew from n43
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n78          [Who does Tom watch?] Piers suspects Tom's watching
+             from: day 2 10:55, Piers Thatch talking with Beatrix Fenn · grew from n46
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n79          [What salt issues does Beatrix have?] Traders brought little benefit, salt short
+             from: day 2 14:28, Piers Thatch talking with Beatrix Fenn · grew from n27
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n80          [Why does the well taste of iron?] Joan notices the Fenns are more secretive and the well by the chapel tastes of iron.
+             from: day 2 16:22, Joan Hale talking with Giles Ashby · grew from n32
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n81          [Are the villagers secretive?] Simon keeps things, hints others miss details
+             from: day 2 16:26, Simon Fenn talking with Osric Marsh · grew from n72
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n82          [What does Osric want from Simon?] Osric demands Simon shares openly
+             from: day 2 16:26, Osric Marsh talking with Simon Fenn · grew from n70
+             inventor: strongly doubts the Church
+             held: 6+0 / 2+0 / 6+0 / 3+1
+n83          [What are Simon and Lettice doing at the mill?] Whispers at wind, chill at mill
+             from: day 2 16:26, Simon Fenn talking with Osric Marsh · grew from n2
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n84          [Why does Simon act strangely?] Lettice and Simon act strange
+             from: day 2 16:26, Osric Marsh talking with Simon Fenn · grew from n2 · reinvented ×1
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 3+1
+n85          [What does Joan see Simon doing?] Joan notices Tom watches things late
+             from: day 2 16:47, Joan Hale talking with Tom Brook · grew from n5
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n86          [What does Joan notice besides fields?] Tom says Joan notices more than fields
+             from: day 2 16:47, Tom Brook talking with Joan Hale · grew from n80
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 4+0 / 4+0 / 4+0 / 0+1
+n87          [What does it mean when a man thinks his own thoughts?] A man thinks his own thoughts
+             from: day 2 16:47, Tom Brook talking with Joan Hale · grew from n22
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 1+0 / 0+0 / 2+0 / 2+0
+n88          [What does Joan see Simon doing?] Simon visits late, finds it concerning
+             from: day 2 16:47, Joan Hale talking with Tom Brook · grew from n58
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n89          [Is Beatrix overly watchful regarding Giles?] Joan watches too much into things that don't concern her.
+             from: day 2 18:39, Tom Brook talking with Joan Hale · grew from n85
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n90          [What does Piers avoid regarding Simon?] Geoffrey avoids admitting suspicions
+             from: day 2 18:56, Geoffrey Reeve talking with Mary Cotter · grew from n36
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n91          [What is suspicious happening in the village?] Geoffrey's eyes are suspicious
+             from: day 2 18:56, Mary Cotter talking with Geoffrey Reeve · grew from n3
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n92          [Who is suspected of theft?] Geoffrey watches duty, suspects steward
+             from: day 2 18:56, Geoffrey Reeve talking with Mary Cotter · grew from n36 · reinvented ×1
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 4+0 / 2+0 / 4+0 / 3+0
+n93          [Is Beatrix overly watchful regarding Giles?] Mary asserts Geoffrey watches too much and thinks Beatrix should not be the only one watching Giles.
+             from: day 2 18:56, Mary Cotter talking with Geoffrey Reeve · grew from n52 · reinvented ×2
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n94          [Is drinking affecting judgment around here?] Joan will keep an open mind and remain vigilant, but she is content with their current situation and believes they can only prepare for what's happening, not change it.
+             from: day 2 19:37, Joan Hale talking with Mary Cotter · grew from n66
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n95          [Who does Tom watch?] Tom watches more. Simon Fenn hides stuff
+             from: day 2 19:37, Mary Cotter talking with Joan Hale · grew from n5 · reinvented ×1
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n96          [What did Geoffrey overhear?] Mary asserts that Geoffrey overheard people talking about watching others in the back room.
+             from: day 2 19:37, Mary Cotter talking with Joan Hale · grew from n93
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 1+0 / 1+0 / 1+0 / 1+0
+n97          [What does Joan see Simon doing?] Joan notices Simon drinking late at the tavern and Tom's unusual watchfulness.
+             from: day 2 19:37, Joan Hale talking with Mary Cotter · grew from n58
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n98          [What does the villager trust during hard times?] The signs point to trouble but prays for guidance.
+             from: day 2 20:00, Alice Marsh talking with Osric Marsh · grew from n42
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n99          [Is the Fenn family honest with the village?] Alice trusts the lord and village's fortune
+             from: day 2 20:00, Alice Marsh talking with Osric Marsh · grew from n13
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n100         [Why doesn't Beatrix see a cause for concern?] Simon fiddles with his hat when he's at the mill, shielding himself from something. Lettice acts too casual and knows more than she lets on.
+             from: day 2 20:00, Osric Marsh talking with Alice Marsh · grew from n51
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n101         [What whispers are about the miller?] Late-night visits at the mill are strange
+             from: day 2 20:00, Alice Marsh talking with Osric Marsh · grew from n88
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n102         [Why did Osric's seed grain fail?] Simon and Beatrix should have noticed his seed grain failing but doubts their concern.
+             from: day 2 20:13, Osric Marsh talking with Mary Cotter · grew from n65
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n103         [Why does Simon act strangely?] Simon acts oddly, and Mary notices more with Beatrix around; perhaps winter is the reason.
+             from: day 2 20:13, Mary Cotter talking with Osric Marsh · grew from n51
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n104         [Is Beatrix overly watchful regarding Giles?] Tom watches closely, Beatrix has keen eyesight
+             from: day 2 20:13, Mary Cotter talking with Osric Marsh · grew from n13
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n105         [Why did Osric's seed grain fail?] Osric's seed failed due to watchful eye
+             from: day 2 20:13, Osric Marsh talking with Mary Cotter · grew from n1
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n106         [What are Simon and Lettice doing at the mill?] Giles sees Simon drinking, Osric hears whispers
+             from: day 2 20:13, Osric Marsh talking with Mary Cotter · grew from n46
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n107         [Is Beatrix overly watchful regarding Giles?] Geoffrey acknowledges Tom's tendency for drink and gossip but considers his suspicion about Beatrix.
+             from: day 2 20:37, Geoffrey Reeve talking with Tom Brook · grew from n63
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n108         [Why did Osric's seed grain fail?] Geoffrey has seen too much in people and wants answers about the missing grain.
+             from: day 2 20:37, Geoffrey Reeve talking with Tom Brook · grew from n37
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n109         [What does Geoffrey watch during night passage?] Geoffrey watches too much during night passage.
+             from: day 2 20:37, Tom Brook talking with Geoffrey Reeve · grew from n36
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n110         [What issues does Beatrix follow?] Beatrix stays informed about winter issues
+             from: day 2 21:02, Beatrix Fenn talking with Mary Cotter · grew from n15
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 3+0 / 1+0 / 3+0 / 2+0
+n111         [What salt issues does Beatrix have?] Knowing much harms food matters
+             from: day 2 21:02, Mary Cotter talking with Beatrix Fenn · grew from n27
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n112         [Does Beatrix stay out of trouble?] Tom follows orders
+             from: day 2 21:40, Simon Fenn talking with Beatrix Fenn · grew from n5
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n113         [Is Beatrix overly watchful regarding Giles?] Simon watches Tom closely, needs proof
+             from: day 2 21:40, Simon Fenn talking with Beatrix Fenn · grew from n18
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n114         [What behavior is Geoffrey suspicious of?] Geoffrey saw their behavior but doubts plots
+             from: day 2 22:54, Geoffrey Reeve talking with Emma Reeve
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 1+0 / 0+0 / 2+0 / 2+0
+n115         [Is drinking affecting judgment around here?] Tom drinks, hides something
+             from: day 2 22:54, Geoffrey Reeve talking with Emma Reeve · grew from n60
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n116         [Is Beatrix overly watchful regarding Giles?] Geoffrey finds Tom's behavior unsettling, noting he watches more than just the road.
+             from: day 2 22:54, Geoffrey Reeve talking with Emma Reeve · grew from n61
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n117         [Why does the well taste of iron?] Joan has seen Lettice at the mill with Simon more often lately and noticed the well by the chapel tasting of iron.
+             from: day 3 00:59, Joan Hale talking with Wat Hale · grew from n51
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n118         [Who saw the lord's cart?] Trusting the lord and his steward
+             from: day 3 02:51, Isolde Thatch talking with Piers Thatch · grew from n46
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n119         [What whispers are about the miller?] Piers watches miller watching Tom and Simon
+             from: day 3 02:51, Piers Thatch talking with Isolde Thatch · grew from n18 · reinvented ×1
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n120         [What does Joan notice besides fields?] Piers also notices Tom near Beatrix and Simon, but considers Isolde's point.
+             from: day 3 02:51, Piers Thatch talking with Isolde Thatch · grew from n43 · reinvented ×2
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 4+0
+n121         [Why doesn't Beatrix see a cause for concern?] Mary reassures Piers that Beatrix and Simon are just busy with their chores.
+             from: day 3 06:03, Mary Cotter talking with Piers Thatch · grew from n22
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 3+1
+n122         [What is suspicious happening in the village?] The Fenns are suspicious
+             from: day 3 06:03, Mary Cotter talking with Piers Thatch · grew from n3
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n123         [What trouble do traders bring?] Piers notices traders bringing little benefit and salt shortages, and sees Tom near Beatrix and Simon often.
+             from: day 3 06:03, Piers Thatch talking with Mary Cotter · grew from n43 · reinvented ×1
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n124         [What are Simon and Lettice doing at the mill?] Piers watches Fenns at the mill often, wonders
+             from: day 3 06:03, Piers Thatch talking with Mary Cotter · grew from n9
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n125         [Is drinking affecting judgment around here?] Simon's drinking is a response to hard times but does not think there is magic involved; she suggests focusing on what can be changed rather than worrying about secrets.
+             from: day 3 06:09, Rose Brook talking with Osric Marsh · grew from n66
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n126         [What issues does Beatrix follow?] A hungry winter does not explain the current shortages, given last year's issues.
+             from: day 3 06:09, Rose Brook talking with Osric Marsh · grew from n110
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n127         [What does Osric want from Simon?] The Fenns hide much
+             from: day 3 06:09, Osric Marsh talking with Rose Brook · grew from n8
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n128         [Does Beatrix stay out of trouble?] Rose and Tom need to be cautious
+             from: day 3 06:09, Rose Brook talking with Osric Marsh · grew from n5
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n129         [Why does the well taste of iron?] Both Simon drinking and the well tasting of iron are signs of trouble but is uncertain which is true.
+             from: day 3 06:09, Osric Marsh talking with Rose Brook · grew from n117
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n130         [Why does the well taste of iron?] Osric has observed Simon drinking most nights and notices the well tastes of iron.
+             from: day 3 06:09, Osric Marsh talking with Rose Brook · grew from n46
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n131         [Why does the well taste of iron?] Joan observes that the well tastes of iron again and suspects something is wrong.
+             from: day 3 06:15, Joan Hale talking with Emma Reeve · grew from n32 · reinvented ×1
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n132         [Is the Fenn family honest with the village?] Something is amiss in the village and suspects Simon and Lettice are involved, noting the miller's increased scrutiny.
+             from: day 3 06:28, Piers Thatch talking with Isolde Thatch · grew from n46
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n133         [Why doesn't Beatrix see a cause for concern?] Piers sees trouble where there might just be quiet understanding between Simon and Lettice.
+             from: day 3 06:28, Isolde Thatch talking with Piers Thatch · grew from n63
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n134         [What whispers are about the miller?] The miller ponders his secrets more
+             from: day 3 06:42, Beatrix Fenn talking with Piers Thatch · grew from n73
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n135         [What whispers are about the miller?] Beatrix sees miller by stream, won't cause trouble
+             from: day 3 06:42, Beatrix Fenn talking with Piers Thatch · grew from n14
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n136         [What whispers are about the miller?] The miller watches more closely
+             from: day 3 06:42, Piers Thatch talking with Beatrix Fenn · grew from n9
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n137         [What whispers are about the miller?] Piers observes that the miller pays particular attention to Tom near Simon and Beatrix.
+             from: day 3 06:42, Piers Thatch talking with Beatrix Fenn · grew from n43
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n138         [Is drinking affecting judgment around here?] Tom watches, warns against hasty judgments
+             from: day 3 07:41, Tom Brook talking with Beatrix Fenn · grew from n5
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n139         [What does Piers avoid regarding Simon?] Simon and Lettice might conspire, but not seriously
+             from: day 3 07:41, Tom Brook talking with Beatrix Fenn · grew from n2
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n140         [What does Joan see Simon doing?] Simon acts strange at the tavern
+             from: day 3 07:41, Beatrix Fenn talking with Tom Brook · grew from n46
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n141         [Is Beatrix overly watchful regarding Giles?] Tom watches the Fenns because they're on edge, not for any wrongdoings. He also keeps an eye on everyone, including Beatrix.
+             from: day 3 09:39, Tom Brook talking with Piers Thatch · grew from n63
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n142         [Are the villagers secretive?] Not all keep secrets, advise Piers
+             from: day 3 09:39, Tom Brook talking with Piers Thatch · grew from n72
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n143         [What is suspicious happening in the village?] Piers sees Tom near Fenns more, finds suspicious
+             from: day 3 09:39, Piers Thatch talking with Tom Brook · grew from n43
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n144         [What does Piers avoid regarding Simon?] Nothing about the Fenns.
+             from: day 3 09:39, Tom Brook talking with Piers Thatch · grew from n8
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n145         [What are Simon and Lettice doing at the mill?] Piers has seen Tom near the Fenns' mill and Tom around Beatrix.
+             from: day 3 09:39, Piers Thatch talking with Tom Brook · grew from n43
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n146         [What whispers are about the miller?] Keeping an eye on the miller but acknowledges that not everything is as it seems.
+             from: day 3 09:47, Geoffrey Reeve talking with Wat Hale · grew from n52
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n147         [Does Beatrix stay out of trouble?] The Fenns warn Joan if trouble
+             from: day 3 10:54, Giles Ashby talking with Joan Hale · grew from n80
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n148         [What does Joan see Simon doing?] Joan has noticed Simon drinking late at the tavern most nights and Beatrix watching him closely.
+             from: day 3 10:54, Joan Hale talking with Giles Ashby · grew from n46
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n149         [Why doesn't Beatrix see a cause for concern?] Joan talks to Geoffrey about concerns
+             from: day 3 11:22, Joan Hale talking with Emma Reeve · grew from n64
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n150         [What has changed with the well?] The well has changed
+             from: day 3 11:22, Emma Reeve talking with Joan Hale · grew from n32
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 1+0 / 0+0 / 1+0 / 1+0
+n151         [What is suspicious happening in the village?] Tom's behavior is suspicious, and there might be more going on than just the well.
+             from: day 3 11:22, Joan Hale talking with Emma Reeve · grew from n116
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n152         [Is the toll increase causing financial strain?] Wat raises toll, folks tight with coin
+             from: day 3 11:25, Wat Hale talking with Geoffrey Reeve
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 1+0 / 1+0 / 1+0 / 1+0
+n153         [Is drinking affecting judgment around here?] Simon drinks often, Beatrix watches him strange
+             from: day 3 11:25, Geoffrey Reeve talking with Wat Hale · grew from n46 · reinvented ×1
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n154         [Why did Osric's seed grain fail?] The steward stole wheat
+             from: day 3 11:25, Geoffrey Reeve talking with Wat Hale · grew from n6
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n155         [Is Beatrix overly watchful regarding Giles?] Tom explains his increased vigilance is due to being on edge, not for any wrongdoing, citing poor harvest and current issues as reasons.
+             from: day 3 11:49, Tom Brook talking with Piers Thatch · grew from n63
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n156         [What salt issues does Beatrix have?] Tom doubts salt cart, talk or real
+             from: day 3 11:49, Tom Brook talking with Piers Thatch · grew from n27 · reinvented ×1
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n157         [Why doesn't Beatrix see a cause for concern?] Seeing Tom near Simon, Beatrix, and Lettice at the mill, suggesting a possible conspiracy.
+             from: day 3 11:49, Piers Thatch talking with Tom Brook · grew from n43
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n158         [Why doesn't Beatrix see a cause for concern?] Simon and Lettice discuss business
+             from: day 3 14:31, Isolde Thatch talking with Beatrix Fenn · grew from n2
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n159         [Why doesn't Beatrix see a cause for concern?] Isolde asserts that Simon and Lettice's interactions at the mill are just business.
+             from: day 3 14:31, Isolde Thatch talking with Beatrix Fenn · grew from n2
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n160         [Why doesn't Beatrix see a cause for concern?] Simon and Lettice are being cautious due to hard times.
+             from: day 3 14:31, Isolde Thatch talking with Beatrix Fenn · grew from n2
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n161         [What is suspicious happening in the village?] Simon and Lettice might be up to something suspicious but hopes it's nothing serious.
+             from: day 3 14:32, Tom Brook talking with Giles Ashby · grew from n63
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n162         [Is Beatrix overly watchful regarding Giles?] Giles observes that he sees Simon and Lettice often but does not interfere with their personal matters, and suspects something is amiss with the Fenns.
+             from: day 3 14:32, Giles Ashby talking with Tom Brook · grew from n46
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n163         [What does Joan see Simon doing?] Simon visits tavern much, Beatrix watches him
+             from: day 3 14:32, Giles Ashby talking with Tom Brook · grew from n148
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n164         [What trouble do traders bring?] Piers distrusts Tom's traders
+             from: day 3 15:59, Piers Thatch talking with Beatrix Fenn · grew from n23
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n165         [What is Simon doing secretly?] Simon states he is only fetching flour and checking on things, denying any suspicious activity.
+             from: day 3 16:01, Simon Fenn talking with Osric Marsh
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 2+0 / 1+0 / 2+0 / 1+0
+n166         [What is Simon doing at the well?] Simon states he is keeping his own council and watching for signs of responsibility for odd occurrences at the well.
+             from: day 3 16:01, Simon Fenn talking with Osric Marsh · grew from n129
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 2+0 / 2+0 / 2+0 / 1+0
+n167         [What is suspicious happening in the village?] Simon denies hiding; Tom is more suspicious
+             from: day 3 16:01, Simon Fenn talking with Osric Marsh · grew from n95
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n168         [What is Simon doing secretly?] Joan asks Simon what he's up to
+             from: day 3 16:52, Emma Reeve talking with Joan Hale · grew from n58
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n169         [What is Simon doing at the well?] Joan observes Lettice at the well early and remains suspicious of Simon and the miller.
+             from: day 3 16:52, Joan Hale talking with Emma Reeve · grew from n117
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n170         [What does Piers sense?] Piers senses something else
+             from: day 3 18:07, Piers Thatch talking with Isolde Thatch · grew from n3
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 1+0 / 1+0 / 1+0 / 1+0
+n171         [What whispers are about the miller?] The miller acts oddly due to tolls
+             from: day 3 18:07, Isolde Thatch talking with Piers Thatch · grew from n103
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n172         [What salt issues does Beatrix have?] A conspiracy involving Tom near Simon and Beatrix, and the missing salt cart.
+             from: day 3 18:07, Piers Thatch talking with Isolde Thatch · grew from n123
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n173         [What is Beatrix known for?] Beatrix has always been sharp-eyed
+             from: day 3 18:45, Alice Marsh talking with Osric Marsh · grew from n7
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 1+0 / 1+0 / 2+0 / 1+1
+n174         [Is the Fenn family honest with the village?] Praying for guidance and trusting in the village's fortune.
+             from: day 3 18:45, Alice Marsh talking with Osric Marsh · grew from n99
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n175         [What does Joan see Simon doing?] Lettice at the well early and Simon late at the tavern, considering these signs suspicious.
+             from: day 3 18:51, Joan Hale talking with Geoffrey Reeve · grew from n169
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n176         [Is Beatrix overly watchful regarding Giles?] Isolde acknowledges Alice's point but still feels uneasy about it; she will keep a close watch herself.
+             from: day 3 19:41, Isolde Thatch talking with Alice Marsh · grew from n55
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n177         [What does Piers avoid regarding Simon?] Alice proposes that Beatrix simply sees things others miss, and Giles is just in her line of sight this time.
+             from: day 3 19:41, Alice Marsh talking with Isolde Thatch · grew from n68
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n178         [Why did Osric's seed grain fail?] Osric watches closer, seeds first
+             from: day 3 20:11, Osric Marsh talking with Mary Cotter · grew from n6
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n179         [What salt issues does Beatrix have?] The salt cart absence causes more trouble
+             from: day 3 20:11, Osric Marsh talking with Mary Cotter · grew from n27
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n180         [Is Beatrix overly watchful regarding Giles?] Geoffrey keeps eye on Giles
+             from: day 3 20:53, Geoffrey Reeve talking with Alice Marsh · grew from n52
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n181         [What is Beatrix known for?] Beatrix's eyes are too keen
+             from: day 3 20:53, Alice Marsh talking with Geoffrey Reeve · grew from n22
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n182         [Why does Simon act strangely?] Beatrix's behavior is natural but wonders if she watches too much.
+             from: day 3 20:53, Geoffrey Reeve talking with Alice Marsh · grew from n89
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n183         [Who does Tom watch?] Giles watches Simon and Beatrix because he must, not for sport, and sees no wrong in their ways yet.
+             from: day 3 21:29, Giles Ashby talking with Lettice Ashby · grew from n18
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n184         [Why does Simon act strangely?] Simon and Beatrix act differently
+             from: day 3 21:29, Lettice Ashby talking with Giles Ashby · grew from n18
+             inventor: loyal to those above them, strongly content with their lot, strongly hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n185         [Who is suspected of theft?] Simon acts duty-bound, no hidden motives
+             from: day 3 22:49, Isolde Thatch talking with Piers Thatch · grew from n62
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n186         [What does Osric want from Simon?] Isolde watches closely, shares no concerns
+             from: day 3 22:49, Isolde Thatch talking with Piers Thatch · grew from n9
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n187         [Is Beatrix overly watchful regarding Giles?] Simon and Beatrix are just being cautious for each other, and there is no need to suspect anything.
+             from: day 3 22:49, Isolde Thatch talking with Piers Thatch · grew from n68
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n188         [Why doesn't Beatrix see a cause for concern?] Piers has seen Simon Fenn at the mill often and feels he is up to something.
+             from: day 3 22:49, Piers Thatch talking with Isolde Thatch · grew from n117
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+
+════ REJECTED ════
+Alice Marsh: "Osric should have kept more grain for winter." — not a claim: about the speaker's feelings or part in the talk, not the world
+Alice Marsh: "Alice warns Osric that the eastern road is troubled with bandits, and traders are not offering help." — not a claim: about the speaker's feelings or part in the talk, not the world
+Alice Marsh: "Alice advises Osric to be more careful, as gossip can be dangerous." — not a claim: about the speaker's feelings or part in the talk, not the world
+Giles Ashby: "People talk more than they should during times of trouble." — not a claim: a general saying, not news about anyone in particular
+Giles Ashby: "Giles advises Tom to listen carefully but not to make a fuss until he is certain." — not a claim: about the speaker's feelings or part in the talk, not the world
+Wat Hale: "There might be something specific Tom watches closely." — not a claim: opens on a pronoun, so it names no one
+Beatrix Fenn: "Beatrix expresses that Piers makes her nervous and she just wants to farm in peace." — not a claim: about the speaker's feelings or part in the talk, not the world
+Piers Thatch: "Piers warns Beatrix to be careful as people are watching her." — not a claim: about the speaker's feelings or part in the talk, not the world
+Piers Thatch: "The traders passing through before the harvest were suspicious." — not a claim: only repeats the setting, which everyone already knows
+Beatrix Fenn: "Piers watches too closely and that she just minds her own business, but if people can't tell the difference, what can a farmer do?" — not a claim: only a question
+Wat Hale: "Wat advises Osric to find comfort in divine providence rather than gossip." — not a claim: about the speaker's feelings or part in the talk, not the world
+Osric Marsh: "Osric expresses concern over the millers raising their tolls and failing wheat crops." — not a claim: about the speaker's feelings or part in the talk, not the world
+Geoffrey Reeve: "Geoffrey doubts there was much in the lord's cart for anyone to see, and mentions recent strange occurrences." — not a claim: about the speaker's feelings or part in the talk, not the world
+Beatrix Fenn: "Beatrix advises Geoffrey to watch his own fields and tells him that Simon and Lettice at the mill might know more than they are letting on." — not a claim: about the speaker's feelings or part in the talk, not the world
+Isolde Thatch: "Isolde advises Giles to talk to Beatrix about Simon and tells him to keep an eye on Simon's behavior." — not a claim: about the speaker's feelings or part in the talk, not the world
+Isolde Thatch: "Isolde advises Giles to tell Piers about Simon and Lettice's suspicious behavior." — not a claim: about the speaker's feelings or part in the talk, not the world
+Giles Ashby: "Giles expresses his desire to know what is really happening, criticizing Beatrix and Simon's behavior." — not a claim: about the speaker's feelings or part in the talk, not the world
+Giles Ashby: "He is watching the Fenns more than anyone else." — not a claim: opens on a pronoun, so it names no one
+Beatrix Fenn: "She sees the mill often but warns Giles to mind his own business, noting that Piers watches her closely." — not a claim: opens on a pronoun, so it names no one
+Joan Hale: "Joan wonders if Simon has been helping Lettice with her accounts again." — not a claim: about the speaker's feelings or part in the talk, not the world
+Mary Cotter: "Mary advises Joan to keep an eye on Simon just in case he is up to no good." — not a claim: about the speaker's feelings or part in the talk, not the world
+Emma Reeve: "Emma advises Geoffrey to tell Lettice about his concerns." — not a claim: about the speaker's feelings or part in the talk, not the world
+Isolde Thatch: "Isolde feels troubled by her suspicions about Simon and Lettice, beyond just the toll at the mill." — not a claim: a wish or feeling, not a claim about the world
+Beatrix Fenn: "There's nothing to worry about as long as no issues arise, but they will watch closely if anything does happen." — not a claim: opens on a pronoun, so it names no one
+Osric Marsh: "Osric expresses hope that there is nothing to see, but notes the increasing tax burden." — not a claim: about the speaker's feelings or part in the talk, not the world
+Osric Marsh: "There are more signs of trouble than Lettice does." — not a claim: opens on a pronoun, so it names no one
+Simon Fenn: "Simon wonders if his coin loss is connected to all the whispering and watching." — not a claim: about the speaker's feelings or part in the talk, not the world
+Giles Ashby: "Giles warns Tom not to give too much credit to what the folk say, as they talk excessively when he is nearby." — not a claim: about the speaker's feelings or part in the talk, not the world
+Giles Ashby: "Giles advises Tom not to trust his suspicions too much, noting that Beatrix watches everyone, not just the Fenns." — not a claim: about the speaker's feelings or part in the talk, not the world
+Tom Brook: "Folk are whispering about him watching the Fenns." — not a claim: a general saying, not news about anyone in particular
+Piers Thatch: "On uncovering the truth behind Simon and Beatrix's relationship." — not a claim: a fragment, not a whole statement
+Beatrix Fenn: "With the wheat blighted, villagers are anxious about future troubles." — not a claim: a fragment, not a whole statement
+Beatrix Fenn: "Beatrix advises Isolde not to trust Piers too much due to his tendency to report on others to Lord Garen." — not a claim: about the speaker's feelings or part in the talk, not the world
+Isolde Thatch: "Isolde worries about Simon and Lettice but lacks proof of wrongdoing." — not a claim: about the speaker's feelings or part in the talk, not the world
+Giles Ashby: "There is a problem in Ashwick, particularly with increased tolls at the mill." — not a claim: opens on a pronoun, so it names no one
+Simon Fenn: "Their behavior is just about the harvest, nothing unusual." — not a claim: opens on a pronoun, so it names no one
+Osric Marsh: "To have seen Simon's hat pulled tightly tonight." — not a claim: a fragment, not a whole statement
+Tom Brook: "Tom warns Joan against prying into matters that don't concern her." — not a claim: about the speaker's feelings or part in the talk, not the world
+Tom Brook: "Joan should mind her own wheat." — not a claim: about the speaker's feelings or part in the talk, not the world
+Mary Cotter: "Geoffrey should accuse the steward if he thinks he steals to save everyone worry." — not a claim: about the speaker's feelings or part in the talk, not the world
+Geoffrey Reeve: "If Beatrix is watching, there must be a reason, but he remains careful as well." — not a claim: only a what-if
+Mary Cotter: "Mary advises Joan to be cautious and suggests that Geoffrey might have information, but they need proof before making assumptions." — not a claim: about the speaker's feelings or part in the talk, not the world
+Joan Hale: "Joan agrees with Mary's suspicion about Simon and the Fenns, but she will remain vigilant for more signs before drawing conclusions. She mentions it is close to Martinmas." — not a claim: about the speaker's feelings or part in the talk, not the world
+Osric Marsh: "Osric doubts their luck this year, suspecting Simon and Lettice of raising mill tolls suspiciously." — not a claim: about the speaker's feelings or part in the talk, not the world
+Mary Cotter: "Mary agrees that keeping an eye on each other is wise, despite Simon and Beatrix's potential observations." — not a claim: about the speaker's feelings or part in the talk, not the world
+Tom Brook: "Tom wonders if there is more to the Fenns than meets the eye." — not a claim: about the speaker's feelings or part in the talk, not the world
+Beatrix Fenn: "It's wise to be informed about potential troubles during the winter." — not a claim: opens on a pronoun, so it names no one
+Beatrix Fenn: "Beatrix tells Simon to trust his eyes but warns against jumping to conclusions without proof." — not a claim: about the speaker's feelings or part in the talk, not the world
+Beatrix Fenn: "Beatrix advises Simon not to jump to conclusions without proof." — not a claim: about the speaker's feelings or part in the talk, not the world
+Emma Reeve: "Folks find comfort in each other during hard times like coming winter and due taxes." — not a claim: a general saying, not news about anyone in particular
+Tom Brook: "Tom wonders if his motives are driven by a desire to prove himself." — not a claim: about the speaker's feelings or part in the talk, not the world
+Rose Brook: "Rose is worried about a hungry winter and suspects Fenn's watching out of suspicion rather than necessity." — not a claim: about the speaker's feelings or part in the talk, not the world
+Rose Brook: "Tom worries too much about being watched or not watching enough." — not a claim: about the speaker's feelings or part in the talk, not the world
+Tom Brook: "There's more to the village than meets the eye and intends to uncover it." — not a claim: opens on a pronoun, so it names no one
+Wat Hale: "Wat agrees with Joan's approach, advocating both trust in God and readiness for unexpected events. They plan to talk to Giles and stay alert." — not a claim: about the speaker's feelings or part in the talk, not the world
+Wat Hale: "There might be something going on, but doubts Tom is not meddlesome enough to cause concern." — not a claim: opens on a pronoun, so it names no one
+Joan Hale: "They should not let their hopes cloud what they have seen and need to be prepared for any outcome." — not a claim: opens on a pronoun, so it names no one
+Wat Hale: "There is nothing unusual between Simon and Lettice, just normal conversation." — not a claim: opens on a pronoun, so it names no one
+Piers Thatch: "Piers expresses concern about potential secrets and their impact on the harvest." — not a claim: about the speaker's feelings or part in the talk, not the world
+Isolde Thatch: "There is no evidence of unusual activity." — not a claim: opens on a pronoun, so it names no one
+Isolde Thatch: "Isolde advises Piers to not see everything that goes on in the village." — not a claim: about the speaker's feelings or part in the talk, not the world
+Piers Thatch: "Piers feels strange happenings around the mill and suspects the Fenns know more than they let on." — not a claim: a wish or feeling, not a claim about the world
+Emma Reeve: "Emma wonders if Tom thinks Simon might be hiding something, noting his suspicious behavior." — not a claim: about the speaker's feelings or part in the talk, not the world
+Emma Reeve: "Emma advises Joan to stay vigilant, stating that if something is wrong, it will be noticed sooner." — not a claim: about the speaker's feelings or part in the talk, not the world
+Isolde Thatch: "Isolde advises Piers not to worry too much and suggests that sometimes folks just need a friendly ear or an extra hand." — not a claim: about the speaker's feelings or part in the talk, not the world
+Piers Thatch: "Piers worries about trust in the village, citing traders bringing trouble and missing salt as reasons to look closer at everyone." — not a claim: about the speaker's feelings or part in the talk, not the world
+Beatrix Fenn: "Beatrix warns Piers not to let fear cloud his judgment." — not a claim: about the speaker's feelings or part in the talk, not the world
+Giles Ashby: "Folk need privacy now that the harvest is done." — not a claim: a general saying, not news about anyone in particular
+Giles Ashby: "Giles warns Beatrix she keeps an eye on too many folks, which could get her into trouble." — not a claim: about the speaker's feelings or part in the talk, not the world
+Beatrix Fenn: "Beatrix feels there's more going on between Simon and Lettice than meets the eye." — not a claim: a wish or feeling, not a claim about the world
+Geoffrey Reeve: "Geoffrey wonders if Tom and Beatrix are watching more than just the road." — not a claim: about the speaker's feelings or part in the talk, not the world
+Giles Ashby: "There's always a reason behind everything, even if it's not immediately apparent." — not a claim: opens on a pronoun, so it names no one
+Joan Hale: "Joan hopes they are not overlooking something important regarding the Fenns' secrecy." — not a claim: a wish or feeling, not a claim about the world
+Geoffrey Reeve: "Geoffrey feels doubts about the village but can't pinpoint what's wrong." — not a claim: a wish or feeling, not a claim about the world
+Beatrix Fenn: "Beatrix feels that something is amiss with Simon, Lettice, and their behavior at the mill." — not a claim: a wish or feeling, not a claim about the world
+Giles Ashby: "Giles warns Tom to keep a close watch on the Fenns as they are not as innocent as they appear." — not a claim: about the speaker's feelings or part in the talk, not the world
+Tom Brook: "Tom agrees to monitor Simon and Lettice more closely while Giles will pay attention to any unusual behavior involving Beatrix and Simon at the tavern." — not a claim: about the speaker's feelings or part in the talk, not the world
+Emma Reeve: "Emma advises Joan to focus on her crops and not worry about others' business." — not a claim: about the speaker's feelings or part in the talk, not the world
+Emma Reeve: "Emma expresses a wish for everyone to mind their own business due to current worries." — not a claim: about the speaker's feelings or part in the talk, not the world
+Isolde Thatch: "Isolde feels Simon and Lettice's activities are too convenient, and wonders about the Fenns." — not a claim: a wish or feeling, not a claim about the world
+Alice Marsh: "Alice agrees that the miller’s increase in toll could be stirring up trouble." — not a claim: about the speaker's feelings or part in the talk, not the world
+Osric Marsh: "There is more to Simon's secretive behavior than just the miller’s toll increase." — not a claim: opens on a pronoun, so it names no one
+Osric Marsh: "Osric feels Simon's behavior is linked to the miller raising his toll and Lettice's accounts." — not a claim: a wish or feeling, not a claim about the world
+Geoffrey Reeve: "Geoffrey advises close observation of the Fenns for any unusual behavior." — not a claim: about the speaker's feelings or part in the talk, not the world
+Isolde Thatch: "Isolde feels there might be more to Beatrix's close attention towards Giles than mere observation." — not a claim: a wish or feeling, not a claim about the world
+Isolde Thatch: "Isolde wonders if there's something suspicious about Beatrix's frequent glances at Giles." — not a claim: about the speaker's feelings or part in the talk, not the world
+Mary Cotter: "Mary warns Osric to keep an eye on Tom." — not a claim: about the speaker's feelings or part in the talk, not the world
+Alice Marsh: "Alice advises Geoffrey to take his duties seriously and hopes for guidance." — not a claim: about the speaker's feelings or part in the talk, not the world
+Geoffrey Reeve: "Geoffrey hopes there will be nothing to worry about regarding the peace of the village." — not a claim: a wish or feeling, not a claim about the world
+Alice Marsh: "Alice prays for guidance for Geoffrey." — not a claim: a wish or feeling, not a claim about the world
+Lettice Ashby: "They will keep an eye on Simon and Beatrix both." — not a claim: opens on a pronoun, so it names no one
+Lettice Ashby: "Lettice worries Simon and Beatrix hide something from everyone." — not a claim: about the speaker's feelings or part in the talk, not the world
+→ runs/v14-qwen.json  (3873s, 65 voiced, 188 born)

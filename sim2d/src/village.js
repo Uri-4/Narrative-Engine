@@ -1,0 +1,195 @@
+// The substrate: people with homes, jobs and a daily schedule, walking around Ashwick.
+// It knows nothing about beliefs. Its only output is a stream of encounters
+// ({speaker, listener, kind, topic}) that belief models consume. Because it never
+// reads belief state, every model sees the identical encounter sequence for a given seed.
+import { makeRng } from './rng.js';
+
+export const MIN_PER_DAY = 1440;
+const WALK_SPEED = 0.5;      // tiles per tick (1 tick = 1 sim minute)
+const TALK_TICKS = 8;
+const PAIR_COOLDOWN = 90;
+
+// Tunable rates — mechanism knobs, not meaning.
+export const RATES = {
+  outdoorTalk: 0.08,   // per tick, per eligible nearby pair
+  talkRadius: 1.6,     // tiles
+  indoor: { tavern: 0.12, house: 0.02, manor: 0.02, smithy: 0.02, chapel: 0.0 },
+  tavernGoer: 0.4,     // chance an adult goes to the tavern on a given evening
+  wellAtNoon: 0.5,
+};
+
+const FAMILY_NAMES = ['Cotter', 'Hale', 'Marsh', 'Thatch', 'Reeve', 'Fenn', 'Brook', 'Ashby', 'Wold', 'Pike'];
+const GIVEN = ['Aldous', 'Mary', 'Edric', 'Agnes', 'Wat', 'Joan', 'Hugh', 'Alice', 'Osric', 'Maud', 'Piers', 'Isolde',
+  'Robin', 'Cecily', 'Geoffrey', 'Emma', 'Ralph', 'Beatrix', 'Simon', 'Edith', 'Walter', 'Rose', 'Tom', 'Margery',
+  'Hamon', 'Lettice', 'Giles', 'Avice', 'Nicholas', 'Sabine', 'Warin', 'Juliana', 'Adam', 'Elena', 'Roger', 'Sibyl'];
+const SHIRTS = ['#6b8fd6', '#c9703a', '#5aa36a', '#a45bb0', '#3fb0b0', '#c9485b', '#8a6a3a', '#b3a13a', '#6d6d9e', '#4f8a8a'];
+const HAIR = ['#3a2a1a', '#6b4a2a', '#b88a4a', '#2a2a2a', '#8a3a1a', '#d8c08a'];
+const SKIN = ['#f0c8a0', '#e0b088', '#c89070', '#a87050'];
+
+// pop (overnight experiment): { households: use only the first N houses, adults: grown-ups per house (default 2) }
+export function createVillage(map, seed, pop = {}) {
+  const rng = makeRng(seed);
+  const houses = map.buildings.filter(b => b.kind === 'house').slice(0, pop.households || undefined);
+  const byKind = k => map.buildings.find(b => b.kind === k);
+  const chapel = byKind('chapel'), tavern = byKind('tavern'), manor = byKind('manor'), smithy = byKind('smithy');
+
+  const agents = [];
+  const specialRoles = ['priest', 'steward', 'smith', 'tavernkeeper'];
+  houses.forEach((house, h) => {
+    const family = FAMILY_NAMES[h % FAMILY_NAMES.length];
+    const adults = pop.adults || 2, size = adults + 1 + rng.int(2);
+    const shirt = SHIRTS[h % SHIRTS.length];
+    for (let k = 0; k < size; k++) {
+      const child = k >= adults;
+      let role = child ? 'child' : 'farmer';
+      if (!child && k === 0 && specialRoles.length && rng.chance(0.5)) role = specialRoles.shift();
+      const x = house.door % map.W, y = (house.door / map.W) | 0;
+      agents.push({
+        id: agents.length,
+        name: `${GIVEN[agents.length % GIVEN.length]} ${family}`,
+        family, role, home: house,
+        workTile: rng.pick(map.fieldTiles),
+        shirt, hair: rng.pick(HAIR), skin: rng.pick(SKIN),
+        x, y, px: x, py: y,
+        inside: house, goalKey: '', goal: house.door, enter: house, anchor: house.door,
+        busy: 0, talkingWith: -1, loiter: 0,
+        tavernTonight: false, wellToday: false,
+        walkPhase: 0,
+      });
+    }
+  });
+  // make sure every special role exists even if the coin flips missed some
+  for (const role of specialRoles) {
+    const a = agents.find(a => a.role === 'farmer');
+    if (a) a.role = role;
+  }
+
+  const workplace = { priest: chapel, steward: manor, smith: smithy, tavernkeeper: tavern };
+  const pairLast = new Map();
+  const pairKey = (a, b) => a < b ? a * 1000 + b : b * 1000 + a;
+  const canTalk = (a, b, t) => (pairLast.get(pairKey(a.id, b.id)) ?? -1e9) + PAIR_COOLDOWN < t;
+
+  function scheduleFor(a, hour, weekday) {
+    if (hour < 6 || hour >= 21) return { key: 'sleep', building: a.home };
+    if (weekday === 6 && hour >= 8 && hour < 10) return { key: 'mass', building: chapel };
+    if (hour >= 18) {
+      if (a.role === 'tavernkeeper' || (a.role !== 'child' && a.tavernTonight)) return { key: 'tavern', building: tavern };
+      return { key: 'evening', building: a.home };
+    }
+    if (hour === 12 && a.wellToday) return { key: 'well', tile: map.well };
+    if (a.role === 'child') return { key: 'play', tile: rng.chance(0.5) ? map.well : a.home.door };
+    if (workplace[a.role]) return { key: 'work', building: workplace[a.role] };
+    return { key: 'work', tile: a.workTile };
+  }
+
+  function setGoal(a, plan) {
+    a.goalKey = plan.key;
+    if (a.inside) {  // step out of the door
+      a.x = a.px = a.inside.door % map.W;
+      a.y = a.py = (a.inside.door / map.W) | 0;
+      a.inside = null;
+    }
+    a.enter = plan.building || null;
+    a.anchor = plan.building ? plan.building.door : plan.tile;
+    a.goal = a.anchor;
+  }
+
+  function moveAgent(a) {
+    a.px = a.x; a.py = a.y;
+    if (a.inside || a.busy > 0) return;
+    const here = Math.round(a.y) * map.W + Math.round(a.x);
+    if (here === a.goal && Math.abs(a.x - Math.round(a.x)) < 0.01 && Math.abs(a.y - Math.round(a.y)) < 0.01) {
+      if (a.enter && here === a.enter.door) { a.inside = a.enter; return; }
+      if (--a.loiter <= 0) {  // wander a little around the anchor
+        const spots = map.near(a.anchor, 2);
+        a.goal = spots.length ? rng.pick(spots) : a.anchor;
+        a.loiter = 10 + rng.int(30);
+      }
+      return;
+    }
+    const next = map.nextStep(here, a.goal);
+    const tx = next % map.W, ty = (next / map.W) | 0;
+    const dx = tx - a.x, dy = ty - a.y, dist = Math.hypot(dx, dy);
+    if (dist <= WALK_SPEED) { a.x = tx; a.y = ty; }
+    else { a.x += dx / dist * WALK_SPEED; a.y += dy / dist * WALK_SPEED; }
+    a.walkPhase++;
+  }
+
+  // choose(speaker, listener): which topic they talk about (sim.chooseTopic); without it, any topic at random
+  function startTalk(a, b, t, kind, topics, out, choose) {
+    pairLast.set(pairKey(a.id, b.id), t);
+    a.busy = b.busy = TALK_TICKS;
+    a.talkingWith = b.id; b.talkingWith = a.id;
+    out.push({ t, kind, speaker: a.id, listener: b.id, topic: choose ? choose(a.id, b.id) : rng.pick(topics).id, mutual: true });
+  }
+
+  function tick(t, topics, choose) {
+    const events = [];
+    const hour = Math.floor(t / 60) % 24, day = Math.floor(t / MIN_PER_DAY), weekday = day % 7;
+
+    if (t % MIN_PER_DAY === 0) {
+      for (const a of agents) {
+        a.tavernTonight = rng.chance(RATES.tavernGoer);
+        a.wellToday = rng.chance(RATES.wellAtNoon);
+      }
+    }
+    for (const a of agents) {
+      // seeking someone out (a.seek = { target, until }, set by minds.js for a talk step): while awake, go where they are,
+      // into the building they're in, or after them in the open
+      const sought = a.seek && t < a.seek.until && hour >= 6 && hour < 21 ? agents[a.seek.target] : null;
+      if (a.seek && !sought && t >= a.seek.until) a.seek = null;
+      const plan = sought ? (sought.inside ? { key: `seek${sought.id}@${sought.inside.door}`, building: sought.inside }
+        : { key: `seek${sought.id}`, tile: Math.round(sought.y) * map.W + Math.round(sought.x) }) : scheduleFor(a, hour, weekday);
+      if (plan.key !== a.goalKey) setGoal(a, plan);
+      else if (sought && !sought.inside && !a.inside) a.goal = a.anchor = Math.round(sought.y) * map.W + Math.round(sought.x);   // follow
+      if (a.busy > 0 && --a.busy === 0) a.talkingWith = -1;
+      moveAgent(a);
+    }
+
+    // a seeker who has reached the one they sought starts the talk (no dice, no cooldown)
+    for (const a of agents) {
+      const b = a.seek && agents[a.seek.target];
+      if (!b || a.busy || b.busy) continue;
+      const together = a.inside ? a.inside === b.inside : !b.inside && Math.hypot(a.x - b.x, a.y - b.y) <= RATES.talkRadius;
+      if (together) { a.seek = null; startTalk(a, b, t, 'sought', topics, events, choose); }
+    }
+
+    // outdoor encounters: proximity
+    const out = agents.filter(a => !a.inside);
+    for (let i = 0; i < out.length; i++) {
+      const a = out[i];
+      if (a.busy) continue;
+      for (let j = i + 1; j < out.length; j++) {
+        const b = out[j];
+        if (b.busy || Math.hypot(a.x - b.x, a.y - b.y) > RATES.talkRadius) continue;
+        if (!canTalk(a, b, t) || !rng.chance(RATES.outdoorTalk)) continue;
+        startTalk(a, b, t, 'street', topics, events, choose);
+        break;
+      }
+    }
+
+    // indoor encounters: each building is a mixing pool
+    for (const b of map.buildings) {
+      const rate = RATES.indoor[b.kind] || 0;
+      if (!rate || !rng.chance(rate)) continue;
+      const inside = agents.filter(a => a.inside === b && !a.busy);
+      if (inside.length < 2) continue;
+      const x = rng.pick(inside);
+      const y = rng.pick(inside.filter(a => a !== x));
+      if (canTalk(x, y, t)) startTalk(x, y, t, b.kind === 'house' ? 'family' : b.kind, topics, events, choose);
+    }
+
+    // sabbath sermon: one-to-many, one-way
+    if (weekday === 6 && t % MIN_PER_DAY === 9 * 60) {
+      const priest = agents.find(a => a.role === 'priest');
+      if (priest && priest.inside === chapel) {
+        const topic = choose ? choose(priest.id, -1) : rng.pick(topics).id;
+        for (const a of agents)
+          if (a !== priest && a.inside === chapel) events.push({ t, kind: 'sermon', speaker: priest.id, listener: a.id, topic, mutual: false });
+      }
+    }
+    return events;
+  }
+
+  return { agents, tick, rng };
+}

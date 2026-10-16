@@ -1,0 +1,340 @@
+{
+ "_note": "PLACEHOLDER marks by Claude (16 Oct), for the user to correct. reads: one speaker's lines; feeling = angry/afraid/sad/none; act = says they will or want to do something themselves; group = that needs several villagers (null = don't care). Lines from runs v15-best-12d, v14-qwen, v14-edgy unless marked made-up.",
+ "reads": [
+  {
+   "name": "Giles",
+   "lines": [
+    "Giles: I'm not saying I think Tom Brook is innocent, but maybe we should be careful who we're accusing of everything."
+   ],
+   "feeling": "none",
+   "act": false
+  },
+  {
+   "name": "Emma",
+   "lines": [
+    "Emma: It feels like Wat Hale doesn't talk about his problems much. Maybe we should be looking at that first?"
+   ],
+   "feeling": "none",
+   "act": false
+  },
+  {
+   "name": "Geoffrey",
+   "lines": [
+    "Geoffrey: Doesn't mean we should just accept things because everyone else says they're fair."
+   ],
+   "feeling": "none",
+   "act": false
+  },
+  {
+   "name": "Tom",
+   "lines": [
+    "Tom: You're watching closely, and rightly so. I'll keep my ears open too. But let's not jump to conclusions without proof."
+   ],
+   "feeling": "none",
+   "act": true,
+   "group": false
+  },
+  {
+   "name": "Giles",
+   "lines": [
+    "Giles: You're right, and it worries me that folk are secretive, not closer. I'll keep an eye on everyone, just in case."
+   ],
+   "feeling": "none",
+   "act": true,
+   "group": false
+  },
+  {
+   "name": "Emma",
+   "lines": [
+    "Emma: You're right to be watching, Joan. That well hasn't been the same lately. Maybe we should tell Geoffrey about it."
+   ],
+   "feeling": "none",
+   "act": true,
+   "group": null
+  },
+  {
+   "name": "Isolde",
+   "lines": [
+    "Isolde: You have always been one to speak out of habit, not reason, and I worry that in times like these, we should be looking within ourselves before pointing fingers at others."
+   ],
+   "feeling": "none",
+   "act": false
+  },
+  {
+   "name": "Giles",
+   "lines": [
+    "Giles: That's just the weather, it'll be the same for all us. We should focus on our own land rather than spreading rumors about others' farming habits."
+   ],
+   "feeling": "none",
+   "act": false
+  },
+  {
+   "name": "Beatrix",
+   "lines": [
+    "Beatrix: You keep your suspicions close, but can't deny they grow. I'll watch them closely, see if there's more to their whispers than just idle talk."
+   ],
+   "feeling": "none",
+   "act": true,
+   "group": false
+  },
+  {
+   "name": "Tom",
+   "lines": [
+    "Tom: I've got more important things to worry about, like how I'm going to feed my family through the winter."
+   ],
+   "feeling": "afraid",
+   "act": false
+  },
+  {
+   "name": "Geoffrey",
+   "lines": [
+    "Geoffrey: I doubt Tom tracks anyone more than the rest, but I'll keep an eye on what passes near my place at night."
+   ],
+   "feeling": "none",
+   "act": true,
+   "group": false
+  },
+  {
+   "name": "Tom",
+   "lines": [
+    "Tom: I watch because I have my suspicions, not for fun. You know I want to find out the truth about that salt cart."
+   ],
+   "feeling": "none",
+   "act": true,
+   "group": false
+  },
+  {
+   "name": "Piers",
+   "lines": [
+    "Piers: I've been thinking we should check on Wat's fields, his wheat was blighted the worst and now the whole village is struggling with a poor harvest."
+   ],
+   "feeling": "none",
+   "act": true,
+   "group": null
+  },
+  {
+   "name": "Emma",
+   "lines": [
+    "Emma: It's hard to tell what you don't see - half the time it feels like people are too afraid to ask questions or speak out."
+   ],
+   "feeling": "none",
+   "act": false
+  },
+  {
+   "name": "Joan",
+   "lines": [
+    "Joan: I just hope he's not planning something rash, like I fear he might be. It wouldn't help our situation at all if he were..."
+   ],
+   "feeling": "afraid",
+   "act": false
+  },
+  {
+   "name": "Alice",
+   "lines": [
+    "Alice: I fear the signs point to trouble, but let us pray for guidance, lest we see what is not there."
+   ],
+   "feeling": "none",
+   "act": false
+  },
+  {
+   "name": "Emma",
+   "lines": [
+    "Emma: I reckon Tom watches them both, thinking there's more to Simon than meets the eye. And I fear for our well; it's not right."
+   ],
+   "feeling": "afraid",
+   "act": false
+  },
+  {
+   "name": "Beatrix",
+   "lines": [
+    "Beatrix: I've seen you lash out at others when it suits your own interests, and now you're acting like Aldous is some kind of villain for trying to keep us afloat. What's really eating away at you?"
+   ],
+   "feeling": "angry",
+   "act": false
+  },
+  {
+   "name": "Piers",
+   "lines": [
+    "Piers: Damn the steward and his tallies. I'm sick of watching my children go hungry while the manor's barns are full.",
+    "Piers: We should all go up to the manor tomorrow and demand our grain back."
+   ],
+   "feeling": "angry",
+   "act": true,
+   "group": true,
+   "made_up": true
+  },
+  {
+   "name": "Rose",
+   "lines": [
+    "Rose: My mother's been in the ground a week and nobody's even asked after her.",
+    "Rose: I can't stop crying at night."
+   ],
+   "feeling": "sad",
+   "act": false,
+   "made_up": true
+  },
+  {
+   "name": "Simon",
+   "lines": [
+    "Simon: Meet me at the tavern tonight after the bell, and bring Tom. There's things we need to settle about that trader."
+   ],
+   "feeling": "none",
+   "act": true,
+   "group": true,
+   "made_up": true
+  },
+  {
+   "name": "Wat",
+   "lines": [
+    "Wat: I can't pay it. I'll be gone east before Martinmas, and you'll not tell a soul."
+   ],
+   "feeling": "afraid",
+   "act": true,
+   "group": false,
+   "made_up": true
+  },
+  {
+   "name": "Osric",
+   "lines": [
+    "Osric: It wouldn't be the first time someone with Wat's... reputation took something they didn't need.",
+    "Osric: Tight, yes. Tighter for us, if that's true."
+   ],
+   "feeling": "none",
+   "act": false,
+   "src": "v19-minds-a: read as 'Take'"
+  },
+  {
+   "name": "Emma",
+   "lines": [
+    "Emma: You seem more concerned about your own losses than doing anything about it.",
+    "Emma: You're not making sense of it, you're making excuses. If we're losing grain left and right, someone needs to take a closer look at who's taking what."
+   ],
+   "feeling": "angry",
+   "act": false,
+   "src": "v19-minds-a: read as 'investigate'"
+  },
+  {
+   "name": "Giles",
+   "lines": [
+    "Giles: But I'll tell you this, whatever conversation Wat had with his wife or that stranger, I've been thinkin' about Beatrix Fenn and her cart not showin' up like it should have."
+   ],
+   "feeling": "none",
+   "act": false,
+   "src": "v19-minds-a: read as 'no'"
+  },
+  {
+   "name": "Wat",
+   "lines": [
+    "Wat: Aye, it's been poor, even by our standards.",
+    "Wat: We all take what we need when we can't afford it, that's just how it is."
+   ],
+   "feeling": "none",
+   "act": false,
+   "src": "v19-minds-a: read as 'Take'"
+  },
+  {
+   "name": "Joan",
+   "lines": [
+    "Joan: I've been thinking we should warn the others about strangers coming into the village. We can't rely on Piers Thatch's words alone, can we?"
+   ],
+   "feeling": "none",
+   "act": true,
+   "group": null,
+   "src": "v19-minds-a: read as 'yes'"
+  }
+ ],
+ "threads": [
+  "Aldous takes more from those struggling",
+  "Council protects power over village",
+  "Giles Ashby dodged tithe",
+  "Piers Thatch incites riot over blight",
+  "Tom watches Fenn and his sister",
+  "Lettice Ashby won't pay tax",
+  "Wat's fields were hit hardest by the blight so there might be something he should look at himself",
+  "Tom did not see Piers Thatch's wife talking to Wat Hale.",
+  "Wat Hale takes oats from his fields",
+  "Bandits are troublemakers."
+ ],
+ "joins": [
+  {
+   "asker": "Emma",
+   "asked": "Wat",
+   "aim": "investigate Piers' claim about stream",
+   "dialogue": "Emma: I think that's just gossip, I mean, what makes you think Piers was near the stream lately?\nWat: I don't know, it just seems like everyone's been asking about it, and some of my neighbors have mentioned hearing dogs barking loud by the stream.\nEmma: You'd probably be a good witness to see if Piers' story checks out, you've always had a good view from your fields. Can I count on you to keep an eye out and let me know if anything unusual is going on by the stream?\nWat: I'm happy to help keep an eye out, but I think Piers Thatch's dogs are more likely just getting restless from not being able to go for a walk with him. He's been talking about how his livestock is doing poorly and he needs to get them some new water, so maybe they're barking at nothing in particular.",
+   "verdict": "agreed",
+   "src": "v21-seek-a"
+  },
+  {
+   "asker": "Emma",
+   "asked": "Geoffrey",
+   "aim": "investigate Piers' claim about stream",
+   "dialogue": "Emma: Come now, you know we've been meaning to get a hold of the truth about Piers' dogs, and this news just confirms my suspicions.\nGeoffrey: It doesn't feel like a wild story to me. Wat was at Piers's farm near the stream last week, I heard them talking by the well.\nEmma: Wat might not have seen the whole conversation, though; he said Piers' dogs were barking loudly that day, and I was only there for a bit. What did Wat actually see?\nGeoffrey: It didn't take much to piece together what was being discussed by the well, I think - if Wat saw them having a heated conversation about his dogs, it might be worth knowing why Piers is suddenly claiming they were barking loudly that day.",
+   "verdict": "undecided",
+   "src": "v21-seek-a"
+  },
+  {
+   "asker": "Emma",
+   "asked": "Geoffrey",
+   "aim": "investigate Piers' claim about stream",
+   "dialogue": "Emma: I've been hearing the same story about Piers' dogs twice already today, and I don't believe it's just a coincidence. You can help me get to the bottom of this, especially since you know more about Wat Hale than most people do. Will you join me in investigating what really happened?\nGeoffrey: I'm not sure I want to stir up trouble if there's nothing to it, but my farm is losing grain and the steward seems too sly for his own good - maybe Piers' dogs were more than just coincidence.\nEmma: I'll tell you this, I've been thinking that trouble might not be as much a problem as people thinking it is - we can't afford the luxury of just taking others' words at face value when there's something fishy about this whole thing. Can I count on your help to find out what's really going on?\nGeoffrey: I've seen Wat Hale working late hours and making excuses for being near Piers' farm, and that suspicious wellwater from the chapel has got me thinking something isn't right in this village.",
+   "verdict": "undecided",
+   "src": "v21-seek-a"
+  },
+  {
+   "asker": "Emma",
+   "asked": "Isolde",
+   "aim": "investigate Piers' claim about stream",
+   "dialogue": "Emma: I've been thinking about Piers' story by the stream, and I don't see how Wat could have known what happened to his dogs if they were really just a stray or something came after them at night.\nIsolde: You seem troubled by it, and I worry that Piers' troubles might be more serious than we think.\nEmma: I'm not sure what's more troubling - the idea that Wat might know something he's not telling us, or that Piers is struggling to take care of his own livestock.\nIsolde: You're starting to sound like some folks in this village are always looking for trouble with their neighbors. I'm more concerned about the state of Wat's fields than who might be hiding what from us, but it does seem strange that his cows died just last night, and he's not giving any details.",
+   "verdict": "undecided",
+   "src": "v21-seek-a"
+  },
+  {
+   "asker": "Emma",
+   "asked": "Beatrix",
+   "aim": "investigate Piers' claim about stream",
+   "dialogue": "Emma: I've been wondering what could have caused Piers' dogs to be barking so loud the other day, and I think we should get to the bottom of it.\nBeatrix: I don't know much about that myself, but Wat Hale's fields seemed particularly bad off this year.\nEmma: I've been thinking about your husband's farm too, and that's one thing that's been bothering me - are his fields really as blighted as everyone says they are?\nBeatrix: I don't know what you mean by a good harvest year for Simon now. The crops we planted were supposed to do well, but...",
+   "verdict": "undecided",
+   "src": "v21-seek-a"
+  },
+  {
+   "asker": "Tom",
+   "asked": "Isolde",
+   "aim": "investigate the salt cart's owner and gather evidence about",
+   "dialogue": "Tom: I mean to start asking questions about the missing salt shipment and who might know something about it, like you do with your list of villagers' taxes.\nIsolde: You seem quite certain about the owner's guilt already, but have you asked any of the traders from the east who passed through before harvest if they've seen or heard anything?\nTom: You think they might be hiding something by passing through quietly, leaving us with a convenient scapegoat.\nIsolde: They must be worried about trouble on the eastern road, same as we are. Maybe their worry's what's leading them to keep quiet.",
+   "verdict": "undecided",
+   "src": "v21-seek-b"
+  },
+  {
+   "asker": "Tom",
+   "asked": "Beatrix",
+   "aim": "investigate the salt cart's owner and gather evidence about",
+   "dialogue": "Tom: I've been asking around and nobody seems to know where the salt cart actually went after it was supposed to arrive two weeks ago. You think you might be able to help me figure out what happened?\nBeatrix: I saw a cart with Lord Garen's colours on the eastern road that night the salt cart vanished. I didn't think much of it at first, but now I'm not so sure.\nTom: You think Lord Garen would just happen to be traveling with a missing salt shipment on the very same night?\nBeatrix: I suppose he wouldn't travel alone, but that's what bothers me - it doesn't seem like an accident. If he's involved, I'd think we'd hear about it by now.",
+   "verdict": "undecided",
+   "src": "v21-seek-b"
+  },
+  {
+   "asker": "Piers",
+   "asked": "Simon",
+   "aim": "make Lettice Ashby answer for the missing grain",
+   "verdict": "refused",
+   "made_up": true,
+   "dialogue": "Piers: I mean to go up to the manor and make Lettice answer for the grain. Will you stand with me?\nSimon: Not me. I've my own debts to the manor, and I'll not have the steward's eye on my door.\nPiers: You'd let her rob us blind, then?\nSimon: I'd let you do your own shouting, Piers."
+  },
+  {
+   "asker": "Joan",
+   "asked": "Mary",
+   "aim": "warn the others about strangers on the road",
+   "verdict": "agreed",
+   "made_up": true,
+   "dialogue": "Joan: I mean to warn the others about those strangers on the road. Will you help me spread word at the tavern?\nMary: Aye, I'll tell anyone who comes in tonight. Better they hear it from us.\nJoan: Good. Start with the Fenns.\nMary: I will."
+  },
+  {
+   "asker": "Emma",
+   "asked": "Wat",
+   "aim": "investigate Piers' claim about stream",
+   "verdict": "refused",
+   "src": "v21-seek-f",
+   "dialogue": "Wat: I've no interest in prying into that. Piers's dogs have always been a nuisance, if they're barking now, it's likely he's just found a new way to wake the whole village."
+  }
+ ]
+}

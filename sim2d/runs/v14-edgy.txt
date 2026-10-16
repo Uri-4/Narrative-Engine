@@ -1,0 +1,1643 @@
+seed 5, 28 villagers, voicing 5% of adult talks, lens "evidence"
+
+── day 0 02:21 · Osric Marsh & Alice Marsh · open · BORN
+   Osric: I don't see how the chapel's new roof is going to bring us more prosperity than a decent harvest does.
+   Alice: A decent harvest was supposed to be our main hope this year, wasn't it?
+   Osric: You know more about the harvest's prospects than anyone, but I still don't see how that new roof's going to fill our bellies when we can barely scrape by.
+   Alice: You'd be surprised what a little roof over your head can do for the soul.
+   Osric: A new roof can't replace a winter with empty stores.
+   Alice: You should see how worried Lettice Ashby is about collecting that autumn tax, and what will happen if we don't have enough grain to pay it.
+   ⇒ born      Osric Marsh: "Osric asserts that the new roof will not bring more prosperity than a decent harvest does."
+   ⇒ born      Alice Marsh: "Harvest failure, famine on the horizon"
+   ⇒ born      Osric Marsh: "Osric is skeptical about how the new roof will fill their bellies when they can barely scrape by."
+   ⇒ born      Alice Marsh: "A roof can lift spirits"
+   ⇒ born      Osric Marsh: "A new roof cannot replace a winter with empty stores."
+   ⇒ born      Alice Marsh: "Lettice Ashby won't pay tax"
+   ⇒ vague     Alice Marsh: "She is worried about Lettice Ashby"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 0 11:55 · Tom Brook & Giles Ashby · t3 · BORN
+   Tom: I don't know how much of that salt cart is missing, but I've heard traders talk about some folks from the east not getting what they paid for when it comes to goods.
+   Giles: That sounds like trouble. If the traders are talking about people from the east, someone might have been playing them against us.
+   Tom: You look at me with a serious expression, but I don't think you're quite sure of who or what you're accusing, so you say no more and just keep eyeing the road ahead.
+   Giles: You're not used to thinking about outsiders in our village. What's got you thinking along those lines, anyway?
+   Tom: You know how it is when people start talking about things they don't know nothing about? Always makin' assumptions and pointin' fingers at the wrong folk.
+   Giles: You always were one for defendin' the village folk against outsiders, but sometimes I wonder if it's just a habit, not a necessity.
+   ⇒ born      Tom Brook: "Goods sold short to eastern folk"
+   ⇒ born      Tom Brook: "Tom accuses Giles of theft"
+   ⇒ born      Giles Ashby: "Tom defends village folk"
+   ⇒ vague     Giles Ashby: "Someone might have been playing traders against villagers"  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Giles Ashby: "Giles wonders if Tom's defense is just a habit"  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Tom Brook: "People make assumptions and point fingers at the wrong people when talking about things they don't know"  [not a claim: a general saying, not news about anyone in particular]
+
+── day 0 14:40 · Beatrix Fenn & Giles Ashby · open · BORN
+   Beatrix: What's become of the eastern trade? I heard tell of goods sold short and people in debt.
+   Giles: Goods sold at a lower price than what you'd expect, if they're getting away with it.
+   Beatrix: If that's the case, it means someone's not holding up their end of the bargain. I've heard some folks in the village are struggling because of it.
+   Giles: The eastern traders are known for being slippery folk, always looking for ways to make a quick profit. It seems they're more interested in lining their own pockets than keeping their word.
+   Beatrix: But what about our lord's steward, collecting the tithe and autumn tax? Is he watching over us or just taking from what we have left after his master takes most of it already?
+   Giles: People like him should be watching out for theft from others, not just collecting taxes from those who can least afford them.
+   ⇒ born      Beatrix Fenn: "Lord's steward is a tax collector"
+   ⇒ born      Giles Ashby: "Eastern traders are thieves"
+   ⇒ born      Beatrix Fenn: "Goods prices are low"
+   ⇒ born      Giles Ashby: "Eastern traders are selling cheap"
+   ⇒ restated  Beatrix Fenn: "Eastern trade goods are short"  ≈ n7 (shares 75% of its words)
+   ⇒ vague     Giles Ashby: "People like the lord's steward should be watching out for theft from others, not just collecting taxes"  [not a claim: a general saying, not news about anyone in particular]
+
+── day 1 08:28 · Beatrix Fenn & Giles Ashby · t5 · BORN
+   Beatrix: I don't know how Tom could say such a thing, I mean, he's always been a bit... loud in his opinions.
+   Giles: You've heard something from him, then - it must have been while you were serving ale at the tavern last night.
+   Beatrix: I might have had a word with Tom by chance, but I wouldn't say he's been spreading lies. He can get worked up when things don't go his way in the fields, that's all.
+   Giles: You know how the harvest was poor this year, and you're a good judge of the land - I'd be surprised if Tom would make something like that up out of thin air. What did he say to you, exactly?
+   Beatrix: You're right to think Tom wouldn't start telling lies without reason, and I've seen the way Wat Hale's fields are suffering more than our own - maybe it's true, maybe it's just gossip that's spreading like wildfire.
+   Giles: You can't even say for certain what he said to you, and now you're speculating about Wat Hale's fields being worse off? What does Piers Thatch have to do with this business?
+   ⇒ born      Beatrix Fenn: "Tom's opinion is not always accurate."
+   ⇒ born      Beatrix Fenn: "Tom gets worked up"
+   ⇒ born      Beatrix Fenn: "Wat Hale's fields are suffering more than their own."
+   ⇒ born      Giles Ashby: "Beatrix heard Tom has an affair"
+   ⇒ born      Giles Ashby: "Tom lies about poor harvest"
+   ⇒ vague     Giles Ashby: "Giles wants to know what Piers Thatch has to do with the situation"  [not a claim: a wish or feeling, not a claim about the world]
+
+── day 1 08:36 · Isolde Thatch & Beatrix Fenn · t3 · BORN
+   Isolde: There's been talk that Giles Ashby was supposed to collect the tithe last week, but I didn't see him. You were at the market, weren't you?
+   Beatrix: You're right about that, I did see Giles around, and he looked mighty anxious when he was there.
+   Isolde: Maybe he's just out of town on business? That would explain why the tax collector wasn't here last week.
+   Beatrix: It doesn't feel like something that can be easily forgotten or left behind, does it - especially not for someone who's supposed to be collecting taxes.
+   Isolde: There's been talk in the village that Giles is supposed to collect the tithe now that his brother Lettice is gone. Maybe he's just taking a bit longer to get here?
+   Beatrix: That would be an honest reason for not being seen last week, but I think something else might have happened to him - like the eastern traders who passed through before harvest were trouble. They seemed a bit...shifty.
+   ⇒ born      Isolde Thatch: "Giles Ashby dodged tithe"
+   ⇒ born      Beatrix Fenn: "Beatrix says Giles Ashby is anxious"
+   ⇒ born      Isolde Thatch: "Giles Ashby, dead brother Lettice"
+   ⇒ born      Beatrix Fenn: "Tax collector forgot tithe"
+   ⇒ restated  Beatrix Fenn: "Eastern traders are thieves"  ≈ n11 (shares 100% of its words)
+   ⇒ restated  Isolde Thatch: "Giles Ashby is a thief"  ≈ n19 (shares 67% of its words)
+   ⇒ vague     Beatrix Fenn: "Eastern traders passed through before harvest and seemed shifty"  [not a claim: only repeats the setting, which everyone already knows]
+
+── day 1 08:45 · Wat Hale & Geoffrey Reeve · t5 · BORN
+   Wat: I've not heard Tom say anything about Giles, and even if he did, I think Tom's too quick to point fingers to be taken serious.
+   Geoffrey: I don't reckon that's fair, you're always talking about how quick Piers is to speak out, but I've seen him have a right good go at someone before he'd think twice, and Tom's got more sense in his little finger than most men in this village.
+   Wat: You're as quick to defend Piers as you are to attack the others, that's your problem, not mine.
+   Geoffrey: You've never been one for taking sides, but sometimes I think you let Piers get away with things just because you don't want trouble.
+   Wat: Trouble's got a way of finding us anyway, whether we look for it or not.
+   Geoffrey: Trouble's often found in the quiet ones, like you.
+   ⇒ born      Geoffrey Reeve: "Piers lets off trouble"
+   ⇒ born      Wat Hale: "Piers is defended"
+   ⇒ born      Wat Hale: "Trouble finds village regardless of actions"
+   ⇒ born      Geoffrey Reeve: "Wat is quiet and therefore prone to trouble."
+   ⇒ born      Geoffrey Reeve: "Tom has more sense than most men in the village."
+   ⇒ duplicate Wat Hale: "Tom is not trustworthy about Giles"  ≈ n8 (shares 67% of its words)
+
+── day 1 10:18 · Piers Thatch & Isolde Thatch · t3 · BORN
+   Piers: I've seen her, walking up and down that lane, not a word about the tax for weeks now, and I reckon she's trying to stall us till it's too late.
+   Isolde: You seem troubled, is it?
+   Piers: Troubled? It's just that no one ever comes to our door uninvited, and what little they do say always seems like a ruse or an excuse.
+   Isolde: You're not sure about this Lettice Ashby person; I've seen her too, but she always looks so... polite.
+   Piers: You don't think there's something more going on here, all that politeness and courtesy, it's not usually the way of people who owe a debt, is it?
+   Isolde: You're thinking maybe she's using her position at Lord Garen's side to wriggle out of paying what she owes?
+   ⇒ born      Piers Thatch: "Piers distrusts uninvited visitors"
+   ⇒ born      Piers Thatch: "Lettice Ashby owes debt, polite"
+   ⇒ born      Isolde Thatch: "Piers has troubles with Isolde"
+   ⇒ duplicate Isolde Thatch: "Lettice Ashby owes, wriggles out"  ≈ n29 (shares 60% of its words)
+   ⇒ duplicate Piers Thatch: "Lettice Ashby owes tax"  ≈ n6 (shares 75% of its words)
+   ⇒ restated  Isolde Thatch: "Lettice Ashby is polite, but deceitful"  ≈ n29 (shares 75% of its words)
+
+── day 1 11:28 · Piers Thatch & Tom Brook · t3 · BORN
+   Piers: I've seen Lettice Ashby's account books myself, and I don't recall her owing a single farthing in tax.
+   Tom: That's not surprising, then. You're one of the first ones I saw talking to Lord Garen about taxes. How did that conversation go?
+   Piers: It was just a routine visit, nothing out of the ordinary. He asked me about my harvest and made sure we had our tithe in on time. I didn't think much of it at the time. But now that you mention it, he did seem a bit... keen to get me paying up quickly.
+   Tom: You've got a good head for business, but what's your interest in this conversation? You're quick to speak out about Lettice Ashby not owing tax, but I'm the one who noticed those salt carts were never delivered.
+   Piers: You'd think that if a cart of salt was missing, it's on someone's head that they failed to deliver. And yet you're the one who notices these things while I'm too busy worrying about what's coming in from my own fields this week?
+   Tom: You seem more concerned with your harvest than with what's really going on around here; now that you mention it, it does take a lot of time and energy to collect all those crops.
+   ⇒ born      Tom Brook: "Piers talked taxes with Lord Garen"
+   ⇒ born      Piers Thatch: "Lord Garen demands tithe on time"
+   ⇒ born      Tom Brook: "Lettice Ashby's salt carts never deliver"
+   ⇒ born      Piers Thatch: "Piers harvests more than village troubles"
+   ⇒ restated  Piers Thatch: "Lettice Ashby owes no tax"  ≈ n6 (shares 75% of its words)
+   ⇒ vague     Tom Brook: "It takes a lot of time and energy to collect Piers' crops."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 15:47 · Isolde Thatch & Beatrix Fenn · t3 · BORN
+   Isolde: I've seen the way Giles Ashby's been acting lately, nervous and jumpy, like he knows something he shouldn't be telling anyone.
+   Beatrix: You think that might have something to do with what Lettice Ashby said about him the other day, but I don't trust his words, if you ask me.
+   Isolde: I've heard rumors of a salt cart that was supposed to come through this week, but it never showed up. Could Giles Ashby's troubles be connected to something bigger than just his own farm?
+   Beatrix: I don't know how much truth is in those rumors, but if the traders from the east are saying it, I'd wager it's worth looking into.
+   Isolde: You've been doing a lot of traveling for your husband, Simon, and maybe you've picked up some things that would help us figure out what's going on. Did you hear anything from the traders about our own salt shortage?
+   Beatrix: I did overhear some talk of prices being lower than usual for goods sold in our village, but I couldn't say if it's connected or just a coincidence. It seems like everyone's been making excuses for the price of salt this season.
+   ⇒ born      Isolde Thatch: "Beatrix and Simon are spies"
+   ⇒ born      Beatrix Fenn: "Traders from east talk missing salt cart"
+   ⇒ born      Isolde Thatch: "Giles Ashby is hiding something"
+   ⇒ born      Isolde Thatch: "Giles Ashby's troubles, salt cart failure"
+   ⇒ born      Beatrix Fenn: "The prices for goods sold in the village are lower than usual this season."
+   ⇒ restated  Beatrix Fenn: "Beatrix distrusts Giles Ashby"  ≈ n20 (shares 75% of its words)
+   ⇒ vague     Isolde Thatch: "She mentioned that her husband Simon has been traveling a lot."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 18:23 · Joan Hale & Osric Marsh · t10 · BORN
+   Joan: I'm not sure I believe half the stories being told about Giles Ashby and his tithe, it sounds like more people are spreading rumors than actually knowing anything for certain.
+   Osric: I've seen that look in Giles's eyes before, a bit too calm for someone collecting a hefty sum.
+   Joan: You think he's hiding something, don't you? But what if it's not something, but nothing - maybe the tax collector just forgot or overlooked him by mistake?
+   Osric: You can't see Giles Ashby sneaking a wink and whispering excuses in someone's ear from across town when the whole village knows he's been taking advantage of us for years.
+   Joan: You seem troubled, is it only concern about Giles or something more?
+   Osric: It's not just the tithe that's troubling me, it's what it says about this village and how we accept those who take without giving back.
+   ⇒ born      Osric Marsh: "Osric says thieves take without giving"
+   ⇒ born      Osric Marsh: "Giles Ashby steals from villagers"
+   ⇒ born      Joan Hale: "Osric fears Ashby's presence"
+   ⇒ duplicate Joan Hale: "Giles Ashby is a liar"  ≈ n19 (shares 67% of its words)
+   ⇒ duplicate Osric Marsh: "Giles Ashby owes tithe"  ≈ n19 (shares 75% of its words)
+   ⇒ duplicate Joan Hale: "Giles Ashby may be hiding something."  ≈ n37 (shares 100% of its words)
+
+── day 1 19:27 · Joan Hale & Mary Cotter · t6 · BORN
+   Joan: I don't know about the prices being lower this season, but it's clear that some of the eastern traders are making a quick profit off our village folk.
+   Mary: You must be right, they do seem keen on selling up. Maybe it's not just what they're charging us that's the problem, but whether we can afford it at all, with the tax due soon and our harvest failing this year.
+   Joan: You should be worried about the tax, yes - two weeks before Martinmas already. A poor harvest like this will hardly put food on our tables now.
+   Mary: It's not just the tax that's worrying me, it's what I saw Lettice Ashby do when he was arguing with some eastern trader in my back room, and then how quickly he paid his own tithe.
+   Joan: That sounds like trouble, you should be speaking to the village elder about this, not me. But I did notice the old well's water tastes of iron now, and Aldous Cotter said his metal's been coming from nowhere near here lately... maybe there's something fishy going on with those traders?
+   Mary: It might be fishy, but I think we should start with what the traders are really selling for. Is it true they're selling cheap goods or just that they can sell them without paying us back?
+   ⇒ born      Joan Hale: "The old well's water tastes of iron now."
+   ⇒ born      Mary Cotter: "Lettice Ashby paid his own tithe quickly."
+   ⇒ duplicate Joan Hale: "Poor harvest will starve us"  ≈ n18 (shares 67% of its words)
+   ⇒ duplicate Mary Cotter: "Eastern traders are cheats"  ≈ n11 (shares 67% of its words)
+   ⇒ restated  Joan Hale: "Eastern traders are thieves"  ≈ n11 (shares 100% of its words)
+   ⇒ restated  Mary Cotter: "Eastern traders are thieves"  ≈ n11 (shares 100% of its words)
+
+── day 1 20:03 · Piers Thatch & Isolde Thatch · t3 · BORN
+   Piers: I'm thinking of our own troubles with the miller, not sure I want to take on Lettice's problems too.
+   Isolde: We're worried about those grain prices and the miller raising his toll anyway, can't afford a lot more.
+   Piers: It won't matter if he takes all our grain, the autumn tax is still due, and I aim to get that off me hands before Martinmas.
+   Isolde: The miller's already making a lot from us, and it's not like we can control the harvest, it's all going downhill this year.
+   Piers: But that doesn't mean someone else has no troubles with the harvest, does it?
+   Isolde: It would seem you're making a point about the harvest failing everywhere, but I've noticed Wat Hale's fields blighted worse than ours. If he can't afford his taxes too, who will?
+   ⇒ born      Isolde Thatch: "The miller is making money"
+   ⇒ born      Piers Thatch: "Piers won't help Lettice; miller troubles"
+   ⇒ born      Isolde Thatch: "Grain prices are up, miller raises tolls"
+   ⇒ born      Piers Thatch: "Piers pays tax before Martinmas"
+   ⇒ duplicate Isolde Thatch: "Wat Hale's fields are cursed"  ≈ n16 (shares 75% of its words)
+   ⇒ restated  Isolde Thatch: "Wat Hale's fields are blighted"  ≈ n16 (shares 75% of its words)
+   ⇒ vague     Piers Thatch: "Someone else must have troubles with the harvest too."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 21:01 · Alice Marsh & Giles Ashby · t3 · BORN
+   Alice: You're saying that Lettice Ashby won't pay the tax? I've seen them come through here, carrying a chest of gold, like they have nothing to lose. It's hard not to think there's more going on than we know.
+   Giles: The village has always been generous with Lettice Ashby, providing them with what little land they have worked hard to cultivate.
+   Alice: Hardly anyone in the village has had a good harvest this year, you've seen that yourself; it's puzzling that someone with wealth like Lettice Ashby wouldn't want to be generous with those struggling.
+   Giles: Some folk might think they're doing the right thing by expecting payment in hard times, but I've never seen much kindness from Lettice Ashby towards anyone who's truly in need. They seem more interested in counting their own coin than lending a hand when it's needed most.
+   Alice: That sounds like a hard way to live, not knowing how someone else is faring when their own purse is full. What do you think Lord Garen would say if he knew all the villagers were counting on Lettice Ashby paying their autumn tax?
+   Giles: Lord Garen doesn't pay attention to what's going on in this village, he's always too busy with his own lands and taxes, but I think someone like him would want his steward to use some common sense when it comes to helping those in need, not just collecting their tithe.
+   ⇒ born      Giles Ashby: "The village has always been generous with Lettice Ashby land and resources provided to them by the villagers themselves."
+   ⇒ restated  Alice Marsh: "Lettice Ashby won't pay tax"  ≈ n6 (shares 100% of its words)
+
+── day 1 23:15 · Geoffrey Reeve & Emma Reeve · t5 · BORN
+   Geoffrey: It's hard to take anything Tom says seriously, he's always been quick to speak out of turn.
+   Emma: But what if that loud tongue was hiding something, and we're missing the truth?
+   Geoffrey: But what would you do with someone like Tom who speaks their mind so openly? If he's accusing Giles, wouldn't it be harder to trust him on anything else?
+   Emma: But what if silence from people like you is worse than loud talk?
+   Geoffrey: It sounds like some people are trying to shift the blame onto Tom for convenience. What I want to know is who's got a motive for accusing Giles?
+   Emma: What if it's because they see him struggling? The harvest was poor, and this tax must be paid, but Giles's fields have been blighted too. Maybe he's looking for an easy target?
+   ⇒ born      Geoffrey Reeve: "Tom speaks out of turn"
+   ⇒ born      Emma Reeve: "Giles' fields are blighted, he owes tax"
+   ⇒ born      Emma Reeve: "Geoffrey is worse than loud talk"
+   ⇒ vague     Geoffrey Reeve: "It would be difficult to trust Tom on other matters if he speaks his mind openly"  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Geoffrey Reeve: "Some people are trying to shift blame onto Tom for convenience"  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Emma Reeve: "There may be hidden truths behind Tom's loud tongue"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 07:03 · Isolde Thatch & Beatrix Fenn · t10 · BORN
+   Isolde: I've seen Giles Ashby's fields suffer too much this year, the crops struggling like ours in the low lands, and I'd think he'd know how hard it is to pay what we already can't afford.
+   Beatrix: You seem to be making excuses for him now that people are talking about not paying their tithe.
+   Isolde: I'm just saying what I've seen myself. I don't know if he's hiding something or not, but I do know the harvest's been poor across our lands this year and it's no wonder farmers are struggling to make ends meet.
+   Beatrix: You're being too quick to defend him now, isn't that like Tom was always so fast to blame others for his own mistakes?
+   Isolde: You're not one to talk about Tom's troubles behind people's backs, are you? I've seen the way you and Simon sit together at the tavern, drinking away your worries like it's nothing. Do you really think that just because Giles Ashby is your husband, he gets a free pass on his taxes?
+   Beatrix: You're right, of course, and I was being foolish not to consider that myself before now. But I did see something strange last night, a cart with the lord's colours on it that seemed out of place near where we usually send our salt carts...
+   ⇒ born      Isolde Thatch: "Isolde, poor harvests are farmer's curse"
+   ⇒ born      Beatrix Fenn: "Beatrix spotted lord's cart near salt route"
+   ⇒ born      Isolde Thatch: "Giles Ashby's fields are failing"
+   ⇒ born      Beatrix Fenn: "Isolde defends him too fast"
+   ⇒ restated  Isolde Thatch: "Beatrix drinks with Simon"  ≈ n35 (shares 67% of its words)
+   ⇒ vague     Beatrix Fenn: "She saw a cart with the lord's colours on it that seemed out of place near where they usually send their salt carts."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Beatrix Fenn: "Isolde is making excuses for Giles Ashby now that people are talking about not paying their tithe."  [not a claim: only says people are talking, not what is true]
+
+── day 2 08:10 · Osric Marsh & Simon Fenn · t3 · BORN
+   Osric: I don't think the question's about Lettice Ashby paying tax at all, it's just an excuse for someone to make trouble with Lord Garen.
+   Simon: Trouble's usually in people's heads, not always in others' actions.
+   Osric: Trouble is also a good way to distract us from the fact that we're all struggling to get by this winter.
+   Simon: Winter will bring hardship enough without making up troubles.
+   Osric: Winter will make everyone's struggles more noticeable.
+   Simon: Winter makes you wonder what's already owed, doesn't it?
+   ⇒ born      Osric Marsh: "Winter makes struggles more plain"
+   ⇒ born      Simon Fenn: "Winter brings enough hardship, add trouble"
+   ⇒ born      Osric Marsh: "Trouble can be used to distract from the struggles of winter"
+   ⇒ born      Simon Fenn: "One wonders what is owed during winter"
+   ⇒ born      Simon Fenn: "Trouble is in people's heads"
+   ⇒ born      Osric Marsh: "Lord Garen, troublemaker, Lettice Ashby pays tax"
+   ⇒ restated  Osric Marsh: "Winter makes struggles more noticeable"  ≈ n57 (shares 80% of its words)
+
+── day 2 09:46 · Osric Marsh & Simon Fenn · t3 · BORN
+   Osric: I've seen him himself come into the tavern last fortnight, boasting of his fine silver cups and the profits he'll make this winter, while a cartload of salt hasn't arrived from the east, is that some kind of tax on us.
+   Simon: That's just his boastful talk, he can afford it. I've seen him too, with Lord Garen's silver, shining like the miller's new tolls, which seem a bit steep for some of us who have hard enough on our own.
+   Osric: You're right he can afford it, but that doesn't mean we don't work hard and need the salt too. What's gotten into the traders lately?
+   Simon: I've been watching them come through with their wares, always quick to talk and show off what they have, but not so much of a hurry about getting paid. The eastern traders are a shady bunch, I think they'd take the salt for themselves if they could.
+   Osric: You seem to think that's all it is, Simon - just a matter of greed on their part, but what about those who genuinely need the salt?
+   Simon: You're right to worry about those who do need it, but if we let them off because they're honest, that opens the door for every Tom, Dick and Harry who thinks they can take advantage. I'd rather have a straight answer on what's owed to us than some dodgy business with traders.
+   ⇒ born      Osric Marsh: "Traders are taxing us"
+
+── day 2 10:08 · Piers Thatch & Isolde Thatch · t3 · BORN
+   Piers: I've seen Lettice Ashby's cart arrive on the road this year, and it wasn't loaded with salt for the village.
+   Isolde: You seem a bit too certain about that, didn't you see her talking to Giles Ashby about some business before she left?
+   Piers: That's what I thought I saw, but then again it was just from afar. It looked like they were discussing something, but I didn't make out the words, and you know how gossip spreads around here - I might have misremembered.
+   Isolde: You're too quick to trust Giles Ashby after what his mother told me about Lettice being dead.
+   Piers: I don't see why Giles' family would deny the truth just because they're upset about something.
+   Isolde: You're still holding on to that story your mother used to tell you. It's hard to separate truth from rumor when it comes to family and old debts. Maybe Lettice Ashby doesn't owe us anything at all.
+   ⇒ born      Piers Thatch: "Piers thought he saw Lettice Ashby and Giles Ashby discussing something before she left."
+   ⇒ born      Isolde Thatch: "Piers misremembered Ashby affair"
+   ⇒ born      Piers Thatch: "Lettice Ashby's cart arrived empty of salt"
+   ⇒ born      Piers Thatch: "Giles Ashby's family denies Lettice dead"
+   ⇒ restated  Isolde Thatch: "Lettice Ashby is dead"  ≈ n21 (shares 100% of its words)
+   ⇒ restated  Isolde Thatch: "Lettice Ashby and Giles Ashby are thieves"  ≈ n21 (shares 75% of its words)
+   ⇒ restated  Isolde Thatch: "Lettice Ashby owes us"  ≈ n29 (shares 100% of its words)
+
+── day 2 10:55 · Piers Thatch & Beatrix Fenn · t3 · BORN
+   Piers: What makes you think Lettice Ashby's debt is to us, eh?
+   Beatrix: It can't just be anyone then; it's gotta be the lord's steward who'd know.
+   Piers: What are ye doing out here with yer sharp eyes for all to see? Can't even go about my business without someone spotting me.
+   Beatrix: Ye don't seem too sure of yourself on this matter; but if the lord's steward is looking over his own back, why should he care what we do?
+   Piers: Don't spin webs of deceit with me, ye'll have an answer one way or another - I've seen Lettice Ashby herself just passing through our fields a few days ago, her cart was empty except for the salt that's been missing from our stores.
+   Beatrix: If he had to look so closely at our affairs and was so suspicious of everyone else, maybe he'd notice his own brother's business dealings before he starts pointing fingers at us.
+   ⇒ born      Beatrix Fenn: "Lord's steward knows brother's deceit"
+   ⇒ born      Piers Thatch: "Beatrix has sharp eyes"
+   ⇒ born      Piers Thatch: "Piers knows Lettice stole salt"
+   ⇒ restated  Beatrix Fenn: "Lettice Ashby owes money"  ≈ n29 (shares 75% of its words)
+   ⇒ restated  Beatrix Fenn: "Lord's steward cheats"  ≈ n10 (shares 67% of its words)
+   ⇒ vague     Piers Thatch: "Piers accuses Lettice Ashby's debt is to us, eh"  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 14:28 · Piers Thatch & Beatrix Fenn · t3 · BORN
+   Piers: Must be an empty cart that arrived at my farm, not a single salt packet.
+   Beatrix: That's what we need more of in this village, empty carts and explanations.
+   Piers: That's just a symptom of the problem. What I don't know is who left that cart or why it was loaded in the first place if there wasn't any salt on it.
+   Beatrix: What are you saying then? You're not blaming Lettice Ashby for this cart of yours with no salt?
+   Piers: What makes you think that? I don't know who left the cart, but I do know that if my farm was like mine, we wouldn't have been able to afford it.
+   Beatrix: I've seen your wife Isolde's hands were red and raw last week, before the harvest. If your farm wasn't already struggling, I think that might be why you're not asking more questions about Lettice Ashby.
+   ⇒ born      Beatrix Fenn: "Isolde's hands are raw and red"
+   ⇒ born      Beatrix Fenn: "Beatrix says Piers' farm fails due Isolde"
+   ⇒ born      Piers Thatch: "Piers doesn't know about cart or salt packets"
+   ⇒ born      Beatrix Fenn: "Beatrix claims empty carts need more explanations"
+   ⇒ born      Piers Thatch: "Piers is stating that the presence of an empty cart is a symptom of a larger issue."
+   ⇒ duplicate Beatrix Fenn: "Piers blames Lettice Ashby for cart"  ≈ n64 (shares 60% of its words)
+   ⇒ restated  Piers Thatch: "Piers stole salt packets"  ≈ n70 (shares 75% of its words)
+
+── day 2 15:24 · Isolde Thatch & Beatrix Fenn · t15 · BORN
+   Isolde: I've heard Lettice Ashby's salt carts never deliver before, and it always seems like there's some excuse - last time I saw them, Giles Ashby was complaining the cart broke down again.
+   Beatrix: I remember hearing that Giles had a bit of a scolding from Piers Thatch, and now it seems like Piers thinks those salt carts are even more faulty than we suspected - he's been saying people are short-selling to eastern folk.
+   Isolde: That doesn't sound right to me - Giles would never speak up if Lettice was holding him responsible for the cart's breakdowns.
+   Beatrix: I'm not so sure that Giles wouldn't say something, especially if he wanted to get out of trouble with Piers, who seems to have a bad eye for blame anyway.
+   Isolde: It sounds like we should look at the traders from the east and see if they've had any issues with their deliveries before now. Maybe they're more reliable than Piers makes out.
+   Beatrix: I saw Lettice Ashby's cart near the salt route myself, just a day or two after it was supposed to have been delivering salt - she said there was no load in it.
+   ⇒ born      Beatrix Fenn: "Piers Thatch has a bad eye for blame"
+   ⇒ born      Beatrix Fenn: "Lettice Ashby's salt carts are even more faulty than suspected - he says people are short-selling to eastern folk"
+   ⇒ born      Isolde Thatch: "Lettice Ashby's salt carts never deliver before and always seem to have an excuse - last time Isolde saw them, Giles Ashby was complaining the cart broke down again"
+   ⇒ born      Isolde Thatch: "Traders from east are more reliable than Piers"
+   ⇒ duplicate Beatrix Fenn: "Lettice Ashby stole salt"  ≈ n70 (shares 75% of its words)
+   ⇒ restated  Isolde Thatch: "Lettice blames Giles for cart troubles"  ≈ n38 (shares 60% of its words)
+
+── day 2 16:22 · Joan Hale & Giles Ashby · t3 · BORN
+   Joan: I've been thinking that the harvest's been poor, I don't think anyone should have to pay taxes this year.
+   Giles: That's an easy thing to say when you haven't had a bad harvest like Wat and me did.
+   Joan: It's true, we've all struggled this year. Maybe the harvest is what should be looked at first, rather than who paid it?
+   Giles: The miller took half our grain just for a cartload of flour, not even salt to go with it.
+   Joan: That's true, and the miller's prices have gone up lately too, haven't they? I wonder if he's trying to make up for what happened to Wat's grain.
+   Giles: The miller does seem to be making a profit, but I think there might be more to it than just that.
+   ⇒ born      Giles Ashby: "Wat is missing"
+   ⇒ born      Joan Hale: "Joan's poor harvest, no taxes"
+   ⇒ born      Joan Hale: "Taxes paid, harvest first"
+   ⇒ born      Joan Hale: "Joan says miller prices gone up"
+   ⇒ born      Giles Ashby: "Giles says miller stole grain"
+   ⇒ born      Giles Ashby: "Wat and Giles have failed"
+   ⇒ restated  Giles Ashby: "The miller is cheating Giles"  ≈ n84 (shares 67% of its words)
+
+── day 2 16:26 · Osric Marsh & Simon Fenn · t5 · BORN
+   Osric: I've seen those eastern traders, loading up their carts with grain from our village.
+   Simon: You seem to have a keen eye for what's going on in the village, and if they're taking more than they pay, that's something that's definitely worth looking into.
+   Osric: I've seen their prices being offered by Aldous Cotter at double what they should be, just to keep it quiet.
+   Simon: You're saying this is not the first time you've noticed something suspicious about them?
+   Osric: You'd think not, would you?
+   Simon: You seem like one of the few people around here who's not afraid to talk sense, and I reckon that's what worries me - sometimes talking can make things worse.
+   ⇒ born      Simon Fenn: "Osric has a keen eye"
+   ⇒ born      Osric Marsh: "Aldous Cotter doubles prices"
+   ⇒ born      Osric Marsh: "Eastern traders steal grain from Osric"
+   ⇒ vague     Simon Fenn: "Simon worries talking sense can make things worse"  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Simon Fenn: "This is not the first time Osric has noticed suspicious behavior from eastern traders"  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Osric Marsh: "Someone would think that"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 16:47 · Joan Hale & Tom Brook · t5 · BORN
+   Joan: I've heard some folks say Giles is being questioned about something, but I'm not sure what's really going on with that; have you had a chance to talk to him?
+   Tom: You think it's just gossip, but I know some things that don't add up.
+   Joan: It sounds like there's more to it than just idle chatter, so what do you mean by 'some things' not adding up?
+   Tom: It's the way Giles always seems to be in town when his brother Lettice is supposed to be collecting salt from market. And now that Lettice has gone missing...
+   Joan: I've noticed Lettice hasn't been seen around here since his trip to market either; I wonder if that's connected somehow, but I also know he's been looking a bit... nervous lately.
+   Tom: I don't think it's just nerves that are getting to him, you've seen how worried Lord Garen looks when Lettice's name comes up; there's something more to this than I'm seeing.
+   ⇒ born      Joan Hale: "Lettice hasn't been seen since market"
+   ⇒ duplicate Tom Brook: "Lettice is in trouble with Lord Garen"  ≈ n62 (shares 75% of its words)
+   ⇒ duplicate Joan Hale: "Giles is in trouble over theft"  ≈ n8 (shares 67% of its words)
+   ⇒ duplicate Tom Brook: "Giles steals salt, Lettice does not"  ≈ n78 (shares 60% of its words)
+   ⇒ vague     Joan Hale: "There might be more to the gossip than just idle chatter in the village."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Tom Brook: "Some people are spreading gossip about Giles in the village."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 2 18:44 · Geoffrey Reeve & Aldous Cotter · t5 · BORN
+   Geoffrey: I've seen Tom's face, I think he's got a right to speak out if something's amiss.
+   Aldous: But what makes you think Tom's accusations are true?
+   Geoffrey: You're always quick to defend the reputation of the man who's been drinking most nights at our tavern, I've seen more suspicious behavior from Giles Ashby's household.
+   Aldous: That's easy for you to say, with a house full of honest folk and no debts to worry about.
+   Geoffrey: Debts are one thing, but I've seen Wat Hale struggling to feed his family this winter, maybe that's what Tom means - someone's taking from those who can't afford to lose anything.
+   Aldous: I've seen Wat's fields were ravaged before the harvest, and I think he'd be better off accusing Piers Thatch of hoarding his grain rather than Giles.
+   ⇒ born      Aldous Cotter: "Wat Hale's fields were ravaged before harvest"
+   ⇒ born      Geoffrey Reeve: "Tom is a thief"
+   ⇒ born      Aldous Cotter: "Geoffrey has no right to judge others due to his own financial security."
+   ⇒ born      Aldous Cotter: "Wat Hale's fields were ravaged before the harvest and that Piers Thatch is more likely to be hoarding grain than Giles Ashby."
+   ⇒ born      Geoffrey Reeve: "Giles Ashby's household may be hiding something suspicious."
+   ⇒ duplicate Geoffrey Reeve: "Tom accuses the blacksmith of theft"  ≈ n8 (shares 75% of its words)
+   ⇒ vague     Aldous Cotter: "Aldous doubts the truth of Tom's accusations."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 19:37 · Mary Cotter & Joan Hale · t14 · BORN
+   Mary: I saw Lettice Ashby himself arguing with one of the eastern traders in our back room a few days ago, and he looked mighty tight-lipped about it.
+   Joan: You seemed a bit surprised by what you just said, was there something unusual about that trader?
+   Mary: That stranger came from the market town with goods at twice their worth, if I recall. They were here before harvest and already talking 'bout how the eastern traders are selling cheaper...
+   Joan: You do seem a bit concerned by what you're saying now, like there's more to it than just the trader being shady...
+   Mary: It don't sit right with me that Lettice Ashby would be importing goods from those eastern traders, especially if they're selling them cheaper - seems like he'd be courting trouble.
+   Joan: You don't think it's odd that our lord is more interested in getting cheap goods than in helping his own folk?
+   ⇒ born      Joan Hale: "Mary said something strange"
+   ⇒ born      Joan Hale: "Lord buys cheap goods, not folk"
+   ⇒ born      Mary Cotter: "Lettice Ashby was arguing with someone in the back room of Mary's house at some point before now and looked tight-lipped about it"
+   ⇒ born      Mary Cotter: "Eastern trader cheats villagers"
+   ⇒ born      Joan Hale: "Lettice Ashby brings eastern goods"
+   ⇒ vague     Mary Cotter: "It is unusual for Lettice Ashby to import goods from the eastern traders"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 20:13 · Osric Marsh & Mary Cotter · t5 · BORN
+   Osric: I've seen Wat Hale's fields looking mighty fine after the last spring, I wonder if there's something extra coming in from Giles' end this year?
+   Mary: You seem a bit too quick to trust what's being planted. The fields looked fine when Wat was here to help, but now they're all he's been doing is grumbling about the price of salt from Lettice Ashby.
+   Osric: You'd think that if Giles' farming methods were better than yours, we wouldn't be seeing a shortage of grain just yet.
+   Mary: You're one to talk about shortages, given the state of your salt stores this time last year. I've had trouble getting any decent stock in here lately.
+   Osric: You must have been talking to Wat already, because that's the kind of talk you'd hear from him - and if it's true, then Lettice Ashby is either very poor or very desperate.
+   Mary: You're one to be talking about desperation, given what I heard in the back room yesterday, with a stranger I've never seen before.
+   ⇒ born      Osric Marsh: "Farming better than osric"
+   ⇒ born      Osric Marsh: "Wat Hale's fields are looking fine after the last spring and there is something extra coming in from Giles' end this year"
+   ⇒ born      Mary Cotter: "Wat's gone mad over salt"
+   ⇒ born      Mary Cotter: "Osric has trouble getting decent stock in his salt stores this time last year"
+   ⇒ born      Mary Cotter: "Stranger in back room with Mary"
+   ⇒ vague     Osric Marsh: "Wat Hale is talking about desperation if Giles' farming methods are better than Osric's"  [not a claim: only says people are talking, not what is true]
+
+── day 2 20:37 · Tom Brook & Geoffrey Reeve · t12 · BORN
+   Tom: It's an easy thing to point fingers at, isn't it? But I think we should be lookin' closer at Lord Garen's steward, Lettice Ashby, and his dealings with the salt cart.
+   Geoffrey: Easy enough to say that when it's you who's got a personal stake in seein' Lettice Ashby taken down a peg.
+   Tom: I'm tryin' to think about what's best for the village, not just me own interests.
+   Geoffrey: It's curious you'd want to tinker with Lettice Ashby when your own farm's been strugglin' all season, and you've had words with him before.
+   Tom: But that don't mean I'm not concerned about what's goin' on in this village. You're one of the bigger farmers here, and your fields have been hit hard too - but it seems like you're always ready with a tongue-in-cheek remark or a wink at Mary when no one's lookin'.
+   Geoffrey: It's convenient for you to point fingers now that your own farm's struggling and you've got less to lose. What makes you think the rest of us can't see right through Lettice Ashby's lies and excuses?
+   ⇒ born      Geoffrey Reeve: "Geoffrey seeks revenge on Lettice Ashby"
+   ⇒ born      Geoffrey Reeve: "The rest of the villagers can see through Lettice Ashby's lies and excuses, specifically Geoffrey is accusing that Geoffrey believes Tom has less to lose now that his own farm is struggling."
+   ⇒ born      Geoffrey Reeve: "Tom's farm failed, Lettice Ashby knows"
+   ⇒ born      Tom Brook: "Accusation of finger-pointing exists in the village and Tom is pointing fingers at Lettice Ashby's dealings with the salt cart, specifically Tom is accusing that Tom should be looking closer at Lord Garen's steward, Lettice Ashby, and his dealings with the salt cart."
+   ⇒ duplicate Tom Brook: "Tom seeks revenge on Lettice Ashby"  ≈ n105 (shares 80% of its words)
+   ⇒ restated  Tom Brook: "Tom accuses Tom of selflessness"  ≈ n8 (shares 67% of its words)
+
+── day 2 21:02 · Mary Cotter & Beatrix Fenn · t15 · BORN
+   Mary: The salt carts are never reliable now that the eastern traders have been passing through, if you ask me.
+   Beatrix: If they're not reliable, what's the point of even having them, and why would Lord Garen just let the whole village go without salt if they aren't showing up?
+   Mary: But I've seen Piers Thatch making complaints about the prices those eastern traders are selling for, and it's hard not to wonder if he's just blaming his own customers.
+   Beatrix: If Piers is only complaining because they're undercutting him, that doesn't help anyone else who needs salt. And now the miller's raising tolls because there's less salt coming in? That just means we'll all be paying more for what little we can get.
+   Mary: But I've heard it was just one cart that never arrived this year, not a whole fleet of them. And didn't we have some trouble with Osric Marsh too? His salt stores were almost empty by Martinmas last year...
+   Beatrix: Trouble with Osric, was it? He's always been a bit of an odd one out, but I could swear I saw him talking to those eastern traders near his stream.
+   ⇒ born      Mary Cotter: "Piers Thatch is blaming his customers for the high prices of eastern traders' salt."
+   ⇒ born      Mary Cotter: "Cart of salt failed, not fleet"
+   ⇒ born      Beatrix Fenn: "Lord Garen would let the village go without salt if the salt carts aren't reliable."
+   ⇒ born      Mary Cotter: "Salt carts are unreliable now"
+   ⇒ duplicate Beatrix Fenn: "Piers Thatch stole salt"  ≈ n70 (shares 75% of its words)
+   ⇒ duplicate Beatrix Fenn: "Osric Marsh talks to eastern traders"  ≈ n88 (shares 60% of its words)
+   ⇒ vague     Beatrix Fenn: "He's always been a bit of an odd one out"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 21:40 · Simon Fenn & Beatrix Fenn · t3 · BORN
+   Simon: I've heard that Lettice Ashby says they won't pay, but I don't know if I believe them.
+   Beatrix: I think we should ask Piers about what's going on at the manor, he seems quite certain that there's been some kind of dispute.
+   Simon: I've seen Piers talking a lot when his coin purse is light, and I don't put much stock in his words.
+   Beatrix: You're always so quick to doubt the other side of things, aren't you?
+   Simon: I'm just keeping my wits about me when folks with a vested interest in the matter are making claims.
+   Beatrix: You think you know what's good for our village just because you've got a clear purse and can afford to be skeptical.
+   ⇒ born      Simon Fenn: "Piers talks much when poor"
+   ⇒ born      Beatrix Fenn: "Simon thinks he knows best"
+   ⇒ born      Beatrix Fenn: "Simon doubts others"
+   ⇒ born      Beatrix Fenn: "The lord's wife is unfaithful"
+   ⇒ vague     Simon Fenn: "He can keep his wits about him because of his clear purse"  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Simon Fenn: "They won't pay"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 22:54 · Emma Reeve & Geoffrey Reeve · t3 · BORN
+   Emma: I've been hearing the miller's tolls have gone up again and it seems like we're all carrying a bigger burden this year.
+   Geoffrey: I saw Piers Thatch at the tavern yesterday, he was saying that's what's keeping him from paying more of his share.
+   Emma: You don't think Piers is just looking for an excuse? His fields have always been better than ours.
+   Geoffrey: I've seen the way he talks about Lettice Ashby, like he knows some secret that no one else does.
+   Emma: You're saying Piers has a grudge against her?
+   Geoffrey: I think it's possible, but I'm not sure I trust him either - sometimes he talks out of turn and can be loud for its own sake.
+   ⇒ born      Emma Reeve: "Millers tolls have gone up again"
+   ⇒ born      Emma Reeve: "Piers Thatch's fields are better"
+   ⇒ born      Geoffrey Reeve: "Thatch is a thief"
+   ⇒ born      Emma Reeve: "Piers Thatch has grudge against Lettice Ashby"
+   ⇒ duplicate Geoffrey Reeve: "Piers Thatch is loudmouthed"  ≈ n76 (shares 67% of its words)
+   ⇒ restated  Geoffrey Reeve: "Lettice Ashby is a thief"  ≈ n6 (shares 67% of its words)
+   ⇒ vague     Geoffrey Reeve: "He talks out of turn and can be loud for its own sake"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 23:11 · Rose Brook & Tom Brook · t5 · BORN
+   Rose: I'm surprised the villagers are still buzzing about that - I reckon there's probably just too much idle gossip going on around here this time of year.
+   Tom: Idle gossip, yeah... always seems like when things get tough in the village, folks start talking more than they're doing.
+   Rose: I wonder if it's not just people waiting for something big to happen that's got everyone talking.
+   Tom: People seem more willing to talk about things they don't really know nothing about these days.
+   Rose: It seems to me like a lot of folk are looking for someone - or something - to point the finger at.
+   Tom: Sometimes I wonder if people think it's the easiest thing in the world just to blame someone else for all their troubles.
+   ⇒ born      Tom Brook: "When things get tough in a village, people tend to talk more than they act."
+   ⇒ born      Rose Brook: "Idle gossip says the lord's daughter is unchaste"
+   ⇒ born      Rose Brook: "Many villagers are looking for someone or something to blame their troubles on."
+   ⇒ vague     Tom Brook: "People often think blaming someone else is an easy way out of their problems."  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Rose Brook: "People are speculating about something big happening in the village."  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Tom Brook: "Some villagers are talking about things they don't fully understand."  [not a claim: only says people are talking, not what is true]
+
+── day 3 00:59 · Joan Hale & Wat Hale · t6 · BORN
+   Joan: I've been thinking about that market talk myself, and I reckon some of these traders are selling things at lower prices than they should be for our village's needs, you can't compete with that sort of cheapness on a regular basis without hurting folk.
+   Wat: I've seen Aldous Cotter working overtime to make ends meet after he had credit from the rest of us. It seems like some folk are taking advantage of his efforts, and it's making things tough for others.
+   Joan: I do worry about Aldous now that you mention it - what if we're all being swayed by the cheap goods, without thinking about how he'll be affected when our own harvests start coming in?
+   Wat: You've got a point, but I still think it's just plain luck that's letting some of these traders come in with such low prices, like they're just passing through for one stop. But if what's been going on is real...
+   Joan: I've noticed the miller raising his tolls again, and I don't know how much of a stretch it'll be for folk to afford their regular fare with these cheap goods in play. It's a good thing our village has such generous hearts, or some folks might start taking drastic measures.
+   Wat: It's not just the prices that are causing trouble, I think it's the kind of goods they're selling too - salt, for example, we've been waiting months to get that cart. It seems suspicious when you consider who was supposed to bring it in this time of year.
+   ⇒ born      Joan Hale: "The cheap goods being sold by traders are affecting Aldous Cotter's situation when the harvests start coming in."
+   ⇒ born      Wat Hale: "Traders bring tainted salt"
+   ⇒ born      Wat Hale: "Traders with low prices are thieves"
+   ⇒ duplicate Wat Hale: "Aldous Cotter is swindling"  ≈ n87 (shares 67% of its words)
+   ⇒ duplicate Joan Hale: "The miller raises tolls again"  ≈ n47 (shares 75% of its words)
+   ⇒ restated  Joan Hale: "Traders are selling cheap goods"  ≈ n13 (shares 75% of its words)
+
+── day 3 02:51 · Piers Thatch & Isolde Thatch · t3 · BORN
+   Piers: I saw Lettice Ashby talking to Giles Ashby by the stream just before the traders passed through - it seemed like more than a coincidence that they met in secret.
+   Isolde: You look at me with an uneasy expression and lean back against the counter, avoiding eye contact for a moment, saying "What makes you think it was just a coincidence?
+   Piers: It's because I know Giles Ashby has been troubled lately, after what happened with his dead brother Lettice. If he and the steward were talking by themselves, it doesn't seem like something important was left unsaid when they stopped seeing each other.
+   Isolde: You've been watching Giles Ashby for a while now, thinking he's got all these secrets that nobody else knows. You say it seems to me there's always something he's leaving unsaid, and maybe it's time you told someone what's really going on in that household of his.
+   Piers: I'm not saying he's hiding secrets, but if Giles were as good a person as everyone says he is, then why would Lettice Ashby meet with him, especially by the stream where they last... saw each other?
+   Isolde: You look like you're biting back on something, that tension in your shoulders, it's been there since I saw Giles' fields failing, and the way he just brushed off everyone asking about his brother. What makes you think this is different?
+   ⇒ born      Isolde Thatch: "Piers is biting back on Giles' fields"
+   ⇒ born      Piers Thatch: "Lettsie Ashby stole from Giles Ashby"
+   ⇒ duplicate Isolde Thatch: "Giles' fields failing"  ≈ n51 (shares 67% of its words)
+   ⇒ duplicate Isolde Thatch: "Piers watches Giles Ashby"  ≈ n64 (shares 75% of its words)
+   ⇒ restated  Isolde Thatch: "Piers has a problem with Isolde"  ≈ n30 (shares 67% of its words)
+   ⇒ vague     Piers Thatch: "It doesn't seem like something important was left unsaid when they stopped seeing each other."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Piers Thatch: "It's because Piers knows Giles Ashby has been troubled lately, after what happened with his dead brother Lettsie."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 06:03 · Mary Cotter & Piers Thatch · t5 · BORN
+   Mary: I don't see how Tom could accuse Giles of theft and have any grain left for himself; it's the eastern traders who are always trying to cheat us out of a fair price.
+   Piers: You've always said those traders were thieves, but if you ask me, they're just as likely to sell something that doesn't exist. I've seen Tom's face when he talks about Giles - it's like he's waiting for someone to come up with a piece of evidence.
+   Mary: You don't believe any of us are clever enough to outsmart those traders, do you?
+   Piers: You've been watching Tom and Giles for years, how well can we know their secrets? Maybe Tom's just tired of waiting for something to happen.
+   Mary: You seem too willing to give the eastern traders a free pass after they've ruined our harvests and charged us exorbitant prices for salt.
+   Piers: You know me too well, don't you? I'm just saying that Tom's anger seems more like a hunger - he wants something concrete to pin on Giles, not just accusations flying around.
+   ⇒ born      Piers Thatch: "Tom's anger is concrete proof"
+   ⇒ born      Mary Cotter: "Traders outsmart villagers"
+   ⇒ born      Mary Cotter: "Tom accuses Giles of theft; eastern traders cheat"
+   ⇒ born      Piers Thatch: "Eastern traders sell non-existent goods"
+   ⇒ born      Mary Cotter: "Eastern traders ruined harvests, charged high salt prices"
+   ⇒ duplicate Piers Thatch: "Tom is hiding something"  ≈ n37 (shares 67% of its words)
+
+── day 3 06:09 · Osric Marsh & Rose Brook · t3 · BORN
+   Osric: I've been wondering, what makes them think Lettice Ashby owes us taxes if she's just been here, collecting our own?
+   Rose: You don't have to collect the tithe yourself, that's why you're here; it's supposed to be easy work for those who are already in a position of authority.
+   Osric: That may be true, but I've seen her taking what she wants from us when it suits her. A fair share, that's all we need.
+   Rose: You seem more concerned with the fairness of things than with the fact that we're short on food and might be paying our own taxes sooner than expected.
+   Osric: You'd think that would be at the back of your mind when you've got a winter coming that's already making it hard enough for people like us.
+   Rose: You're quick to assume someone owes something without thinking about what we need right now. Can't we just be grateful for the little we have and worry about the taxes later?
+   ⇒ born      Rose Brook: "Tithe is easy work for Rose"
+   ⇒ born      Rose Brook: "Winter will bring taxes sooner"
+   ⇒ born      Osric Marsh: "Lettice Ashby owes taxes, collects tithe"
+   ⇒ born      Osric Marsh: "Lettice Ashby steals, demands share"
+   ⇒ duplicate Osric Marsh: "Lettice Ashby owes Osric"  ≈ n29 (shares 75% of its words)
+   ⇒ vague     Osric Marsh: "He's worried about people like us"  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Rose Brook: "Rose advises Osric to focus on being grateful for what they have and worry about taxes later rather than making assumptions about who owes what."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 06:28 · Piers Thatch & Isolde Thatch · t3 · BORN
+   Piers: There's no good news here, is there? The tax is due soon and we all know Lord Garen will be coming for it.
+   Isolde: That does seem like bad news. I wonder if it's not just the usual autumn tax that's causing trouble, but what about Lettice Ashby's salt carts? They never seem to deliver on time and now we're all expecting our tithe to be collected.
+   Piers: Ah, I've heard those traders from the east are passing through before harvest. Always seems like they're selling something that's not worth the journey.
+   Isolde: What about our own crops? The wheat was blighted and Wat Hale's fields didn't fare much better... I've been wondering if we should at least try to plead a hardship with Lord Garen.
+   Piers: People around here don't know how hard it is to grow crops without getting enough rain. We need the salt, but those traders are always exaggerating what they're selling, I'm sure of it.
+   Isolde: The trade of salt has been a problem for too long; maybe we should talk to Giles Ashby about his fields instead, see if he knows anything about the state of his crops.
+   ⇒ born      Isolde Thatch: "Wat Hale's fields failed, Piers' crops did"
+   ⇒ born      Isolde Thatch: "Crops are failing, lord's crops are failing"
+   ⇒ duplicate Piers Thatch: "Traders from the east are liars"  ≈ n36 (shares 67% of its words)
+   ⇒ duplicate Piers Thatch: "Lord Garen comes for tax"  ≈ n62 (shares 75% of its words)
+   ⇒ duplicate Isolde Thatch: "Lettice Ashby's salt carts never deliver"  ≈ n33 (shares 100% of its words)
+   ⇒ vague     Piers Thatch: "Traders from the east are passing through before harvest"  [not a claim: only repeats the setting, which everyone already knows]
+
+── day 3 06:42 · Piers Thatch & Beatrix Fenn · t3 · BORN
+   Piers: I saw Lettice Ashby and Giles Ashby talking in the old oak before she left this morning, and I reckon they were discussing something that's none of our business.
+   Beatrix: You don't know what you're talking about, there's always a reason for gossip like that.
+   Piers: I do know what I saw, and I've lived on this land my whole life. If they were just discussing the harvest, they'd have said so, not huddled in private like that.
+   Beatrix: You must be blind if you think it's anything serious, what could two people possibly discuss in a corner of their own land?
+   Piers: You know better than anyone that there's more to some folk than meets the eye, and I've seen Giles Ashby with a glint in his eye when he talks about Lettice. I'm not saying they're up to no good, but I'd be surprised if it was just about the harvest.
+   Beatrix: You seem to be seeing what you want to see, a whispered suspicion that's been stirring in your mind for too long. What do you know of Giles' past, his dealings with the lord? Maybe there's more to him than meets the eye, and maybe it has nothing to do with Lettice.
+   ⇒ born      Beatrix Fenn: "Two on private land talk secrets"
+   ⇒ born      Beatrix Fenn: "Piers knows Giles Ashby's secrets"
+   ⇒ born      Piers Thatch: "Piers has seen Lettice Ashby and Giles Ashby talking in the old oak before she left this morning."
+   ⇒ restated  Piers Thatch: "Lettice Ashby and Giles Ashby are lovers"  ≈ n21 (shares 75% of its words)
+   ⇒ restated  Piers Thatch: "Lettice Ashby and Giles Ashby were together"  ≈ n21 (shares 75% of its words)
+   ⇒ vague     Beatrix Fenn: "The lord"  [not a claim: only repeats the setting, which everyone already knows]
+   ⇒ vague     Beatrix Fenn: "There is always a reason for gossip like that."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 07:28 · Beatrix Fenn & Giles Ashby · t14 · BORN
+   Beatrix: I've seen Lettice Ashby arguing with the Lord's steward in the manor house, and she looks troubled, her hands all red and raw like from working too hard.
+   Giles: I've been noticing that too, your hands look just like that after a long day on the land. It's odd, I'd think they'd be more concerned about getting some aid for poor harvests than arguing with Lettice Ashby herself.
+   Beatrix: That's not what I've heard: it's been a poor harvest all around and I haven't seen anyone getting any relief. If the Lord's steward is taking anything, it might as well be from us, the ones who really need it.
+   Giles: I've been thinking maybe it's not so much about the harvest being poor, but that there's always someone or something to blame. I've seen Piers Thatch point fingers at Wat Hale for the trouble with the low fields, and now I wonder if he'll do the same with Lettice Ashby.
+   Beatrix: It's hard to know what's real and what's just Piers Thatch's way of stirring up trouble. His father used to say that whenever someone had a problem, they'd point at the person on their doorstep with the dirtiest boots.
+   Giles: It sounds like some folks are more interested in getting attention than actually helping each other out. I've heard Aldous Cotter's been doing work for credit lately, and I wonder if he might be willing to lend a hand with the harvest if we all pitch in.
+   ⇒ born      Beatrix Fenn: "Lord's steward steals aid meant poor harvests"
+   ⇒ born      Giles Ashby: "Beatrix hands"
+   ⇒ born      Beatrix Fenn: "Lettice Ashby has red hands"
+   ⇒ born      Giles Ashby: "Piers Thatch points fingers at Wat Hale"
+   ⇒ restated  Beatrix Fenn: "Beatrix says Lettice Ashby is trouble"  ≈ n20 (shares 60% of its words)
+   ⇒ vague     Giles Ashby: "Some folks are more interested in getting attention than actually helping each other out."  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Beatrix Fenn: "It's hard to know what's real and what's just Piers Thatch's way of stirring up trouble."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 07:41 · Beatrix Fenn & Tom Brook · t5 · BORN
+   Beatrix: I've been wondering how that salt cart got missed, and I thought maybe it had something to do with Giles Ashby, you've said he's accused of theft by...
+   Tom: You think it's strange the salt cart was never seen again, but you don't know what I saw myself, I only heard Piers talking about it before the harvest.
+   Beatrix: It sounds like Piers might have said something, then maybe he knows more than he's letting on.
+   Tom: It doesn't sound like him. He talks a lot, but when it comes to getting to the bottom of things, I think he'd rather talk about it than do something about it.
+   Beatrix: I've seen Piers himself standing by his gate for hours, watching and waiting, like he's expecting someone. Maybe that's what he was doing before the harvest.
+   Tom: It sounds like he'd be the last person I'd trust with getting anything done about it, but at least we know he's been paying attention to something, maybe even noticing things that others have missed.
+   ⇒ born      Beatrix Fenn: "Piers was watching, Beatrix said"
+   ⇒ born      Tom Brook: "Piers might have noticed things that others have missed"
+   ⇒ born      Beatrix Fenn: "Piers hides more than he shows"
+   ⇒ born      Tom Brook: "Piers talks more than he acts"
+   ⇒ duplicate Tom Brook: "Piers talked salt cart to Tom"  ≈ n73 (shares 60% of its words)
+   ⇒ restated  Beatrix Fenn: "Piers might have said something"  ≈ n64 (shares 67% of its words)
+   ⇒ restated  Beatrix Fenn: "Giles Ashby is accused of theft by Beatrix"  ≈ n20 (shares 60% of its words)
+
+── day 3 09:39 · Piers Thatch & Tom Brook · t15 · BORN
+   Piers: You're one of the ones who's been saying that Lettice Ashby's salt cart never turned up, I've heard you say that many a time.
+   Tom: It was what I saw, not just what I said - it was with my own eyes, watching the eastern traders pass through before harvest.
+   Piers: It's likely they're just making excuses for their own failures, using the non-arrival of a single cart to justify their own lost profits.
+   Tom: I've seen the eastern traders' carts come and go with plenty of salt and other goods before, you don't think they'd just let one slip through without checking on it, especially if there's no profit in it.
+   Piers: What makes you so sure they're not just looking for a convenient excuse, anyway?
+   Tom: It's hard to imagine the eastern traders being that careless with their cargo, we've all seen them take such care on previous trips.
+   ⇒ born      Tom Brook: "Eastern traders' carts are thieves"
+   ⇒ duplicate Tom Brook: "Eastern traders are thieves"  ≈ n11 (shares 100% of its words)
+   ⇒ duplicate Piers Thatch: "Eastern traders are deceitful"  ≈ n11 (shares 67% of its words)
+   ⇒ duplicate Piers Thatch: "Lettice Ashby stole salt cart"  ≈ n78 (shares 80% of its words)
+   ⇒ restated  Piers Thatch: "Eastern traders are thieves"  ≈ n11 (shares 100% of its words)
+   ⇒ restated  Tom Brook: "Eastern traders are careless"  ≈ n11 (shares 67% of its words)
+
+── day 3 09:47 · Wat Hale & Geoffrey Reeve · t3 · BORN
+   Wat: I've seen Lettice Ashby here myself, and he's always been a regular at the tavern, but I haven't heard him talk about taxes one way or another.
+   Geoffrey: You seem like someone who might know more than you're letting on, since your fields were particularly hard hit this year.
+   Wat: I've had my eye on the state of my land, and it's clear I'm not the only one struggling. It seems to me there's more to this tax than just a simple amount owed.
+   Geoffrey: You're right, as always, your fields are suffering more than most - perhaps that's why you're so keen on understanding the tax situation?
+   Wat: I've been thinking of how it affects me and my family, who have struggled just like many others. If there's indeed a problem with the tax, I'd think it would be easier to see it if someone had taken advantage or cheated somehow, rather than just owing what they can afford.
+   Geoffrey: You're not one for idle gossip, but I've heard Piers Thatch was over at Lord Garen's manor last week, asking questions about the tax collection. Some folks say he was looking for a way to shift the burden, or perhaps even claim that some farms were unfairly exempted...
+   ⇒ born      Wat Hale: "The tax situation is more complex than just a simple amount owed."
+   ⇒ born      Geoffrey Reeve: "Wat has struggled with tax"
+   ⇒ born      Geoffrey Reeve: "Piers Thatch is a tax cheat"
+   ⇒ born      Geoffrey Reeve: "Wat's fields were hard hit this year"
+   ⇒ restated  Wat Hale: "Lettice Ashby is a thief"  ≈ n6 (shares 67% of its words)
+   ⇒ vague     Wat Hale: "There may be someone who has taken advantage of or cheated on the tax."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 10:54 · Joan Hale & Giles Ashby · t3 · BORN
+   Joan: I've been wondering if Lord Garen's taxes are being collected fairly this year, especially after the poor harvest.
+   Giles: It's likely just a bad crop, but I suppose that doesn't excuse Lettice Ashby for not paying up yet.
+   Joan: You seem a bit too quick to blame her, isn't it always better to wait and see if the harvest is truly poor before making assumptions?
+   Giles: It's just that Lettice Ashby has been acting... odd lately, like she's trying to hide something.
+   Joan: I've noticed her pouring something into the old well at dawn myself, and it seemed a bit strange. Do you think that might have something to do with her evasiveness about the taxes?
+   Giles: You're starting to sound like Piers Thatch, always looking for someone to blame for his own failures. I'm just saying, if Lettice Ashby's been acting suspiciously, perhaps it's because she knows her taxes are due soon and doesn't want to explain why she hasn't paid yet.
+   ⇒ born      Joan Hale: "Lord Garen's taxes are being collected fairly this year, especially after the poor harvest."
+   ⇒ restated  Giles Ashby: "Lettice Ashby is cursed"  ≈ n6 (shares 67% of its words)
+   ⇒ restated  Giles Ashby: "Lettice Ashby owes money"  ≈ n29 (shares 75% of its words)
+   ⇒ vague     Joan Hale: "She has noticed Lettice Ashby pouring something into the old well at dawn."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Giles Ashby: "Her evasiveness about the taxes might be because she knows her taxes are due soon and doesn't want to explain why she hasn't paid yet."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Joan Hale: "She has been pouring something into the old well at dawn."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Joan Hale: "It is always better to wait and see if the harvest is truly poor before making assumptions about taxes."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 11:22 · Joan Hale & Emma Reeve · t10 · BORN
+   Joan: I've been watching the fields this season and I'm certain that Giles Ashby must have dodged his tithe at least once, if not twice; it's a wonder he doesn't come asking for help from Lord Garen right now.
+   Emma: You think the man has nothing better to do than beg for charity after years of good harvests? I've seen him talking to Piers Thatch by the stream, near Giles' fields... what's he discussing there that he can't be bothered with his own taxes?
+   Joan: I'd rather believe Piers is giving him advice on how to avoid paying in the future, than think Giles is struggling. You've seen the way Tom Brook has been talking about Giles all season... perhaps there's more to it than we're thinking.
+   Emma: You can't tell me that Tom Brook would speak out against his friend, especially not after what happened with our own household. I swear, Tom was the first one talking about how Wat could have saved some grain if he'd only been more careful with it... but now he's not saying a word when it comes to Giles' possible wrongdoing.
+   Joan: You think Tom might be just as likely to talk out of spite as justice?
+   Emma: You know Tom, all right - always quick to point fingers and speak loudly. But this time, I'm starting to wonder if he's got a bone to pick with Giles personally. It doesn't feel like he'd be criticizing him unless there was something going on that we don't know about...
+   ⇒ born      Joan Hale: "Tom Brook speaks spite, Giles Ashby unjust"
+   ⇒ born      Joan Hale: "Giles Ashby may be struggling financially and needs help from Lord Garen."
+   ⇒ duplicate Emma Reeve: "Thatch and Ashby are thieves"  ≈ n93 (shares 67% of its words)
+   ⇒ duplicate Emma Reeve: "Tom Brook silent on Giles Ashby"  ≈ n157 (shares 80% of its words)
+   ⇒ restated  Joan Hale: "Giles Ashby owes tithe"  ≈ n19 (shares 75% of its words)
+   ⇒ restated  Emma Reeve: "Piers Thatch and Giles Ashby are thieves"  ≈ n93 (shares 80% of its words)
+   ⇒ vague     Emma Reeve: "There is something going on between Tom Brook and Giles Ashby that they are not sharing with the others."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 11:49 · Piers Thatch & Tom Brook · t15 · BORN
+   Piers: I've been watching that cart of salt for weeks now, and every time it arrives late, Giles Ashby's always got some excuse ready, something about the road or the weather.
+   Tom: You think he'd bother coming up with excuses if there was nothing to hide? What's his real problem with being on time with that salt?
+   Piers: You seem a bit quick to believe him, don't you? I've seen the look in his eye when he talks about Giles Ashby. It's like he's hiding something.
+   Tom: You're getting worked up yourself, aren't you? What makes you think there's something to it all? Just because Giles says the salt cart is running late doesn't mean he's behind it.
+   Piers: You've never seen Lettice Ashby talk about her brother like that before, have you? He used to be so cheerful and full of life, now there's just...this emptiness in his eyes. I think he might know more than he's letting on.
+   Tom: You're letting your feelings get the better of you again, aren't you? We don't even know for sure what's going on with that salt cart, and you're already jumping to conclusions about Giles. Maybe it's just a bad harvest this year, like everyone else. What if Lord Garen's been too tight with his stewardship?
+   ⇒ born      Piers Thatch: "Piers knows Giles' secret"
+   ⇒ born      Tom Brook: "Tom thinks Piers is over nothing"
+   ⇒ duplicate Tom Brook: "Ashby hides something"  ≈ n37 (shares 67% of its words)
+   ⇒ restated  Piers Thatch: "Lettice Ashby knows more than brother"  ≈ n21 (shares 60% of its words)
+   ⇒ restated  Piers Thatch: "Giles Ashby brings salt late"  ≈ n78 (shares 60% of its words)
+   ⇒ vague     Piers Thatch: "He used to be so cheerful and full of life, now there's just...this emptiness in his eyes."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Tom Brook: "Tom advises Piers to not jump to conclusions and consider other possible explanations for the salt cart's delays."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 14:31 · Isolde Thatch & Beatrix Fenn · t3 · BORN
+   Isolde: I'm worried about Lord's steward, Lettice Ashby. He's always coming up short with the salt cart deliveries.
+   Beatrix: That does sound suspicious; and I've seen a cart with the lord's colours on the eastern road just last night, when that salt was supposed to be here.
+   Isolde: Maybe they were just lost in the fog, but I saw Giles Ashby talking to Piers Thatch before he left. It seems like they were discussing something important.
+   Beatrix: The village midwife is noticing all sorts of things that don't add up - the old well tastes of iron, and Widow Thorne's cow died in a night when it's not usually troubled by thieves or wild animals.
+   Isolde: But Piers can be one to stir up trouble with his words. I've seen him blame others for our troubles, and he might just be pointing fingers at someone who's really hiding something.
+   Beatrix: People have been saying that since it started, Piers' talk is always the first thing to come out when trouble occurs.
+   ⇒ born      Beatrix Fenn: "Lord's cart on eastern road"
+   ⇒ born      Isolde Thatch: "Piers Thatch blames others for trouble"
+   ⇒ duplicate Isolde Thatch: "Giles Ashby and Piers Thatch are thieves"  ≈ n93 (shares 80% of its words)
+   ⇒ restated  Isolde Thatch: "Lettice Ashby short on salt cart"  ≈ n78 (shares 80% of its words)
+   ⇒ vague     Beatrix Fenn: "People have been saying that Piers' talk is always the first thing to come out when trouble occurs."  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Beatrix Fenn: "The old well tastes of iron."  [not a claim: only repeats the setting, which everyone already knows]
+
+── day 3 14:32 · Tom Brook & Giles Ashby · t4 · BORN
+   Tom: I've seen the market prices in eastern towns, and that's what I'm seeing - cheap goods being sold here, it doesn't add up for our village, you must think of someone who might be behind it.
+   Giles: You're saying it's deliberate, but if the traders were really selling cheap, why not just come straight here and sell their goods, instead of coming in through us?
+   Tom: It doesn't take a merchant to figure that out - most towns on the eastern road are bound by a market charter, limiting who can sell what. Lettice Ashby must know someone with influence there.
+   Giles: I've heard Lettice himself is one of those who knows some folks in Eastern towns - not sure how much truth that has, but still, if the traders are selling cheap here, it's likely for a reason. What makes you think it's more than just bad luck with our harvest?
+   Tom: It's because I know the miller raised his toll this year, and it's still a hard-winter coming - someone might be trying to make up for the lost revenue in other ways.
+   Giles: You're looking at everyone with suspicion now, blaming one person or another for our problems. But what if there's nothing to it? What if we're just talking about a bad harvest and not some grand scheme of yours?
+   ⇒ born      Tom Brook: "Tom has seen market prices in eastern towns that don't add up for the village market, suggesting someone is behind it"
+   ⇒ born      Giles Ashby: "Giles questions Tom's assumption that there must be a grand scheme behind the low prices"
+   ⇒ born      Giles Ashby: "Traders won't come here"
+   ⇒ duplicate Tom Brook: "Miller raises toll, thief in grain"  ≈ n47 (shares 60% of its words)
+   ⇒ vague     Giles Ashby: "Giles doubts the accuracy of information about Lettice's connections but suspects something is amiss"  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Tom Brook: "Someone with influence in Eastern towns who might be behind the low prices"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 15:59 · Piers Thatch & Beatrix Fenn · t3 · BORN
+   Piers: I saw Lettice Ashby talking to Giles Ashby before she left for Lord Garen's manor this morning, and I'm not sure what was said, but it looked like they were discussing something in private.
+   Beatrix: I did see that cart with the lord's colours on the eastern road last night, after I heard the salt cart had vanished.
+   Piers: You seem to know more about those traders than I do, but what if they're not even here?
+   Beatrix: What's that supposed to mean?
+   Piers: They always have excuses for why the salt doesn't come through on time.
+   Beatrix: That's a curious thing you said about those traders, they're not even here. Do you think Giles Ashby would be involved with them?
+   ⇒ born      Beatrix Fenn: "Giles Ashby might be involved with traders who are not even here with Giles Ashby and those traders"
+   ⇒ born      Beatrix Fenn: "Beatrix knows Piers' meaning"
+   ⇒ duplicate Piers Thatch: "Piers talks more of Beatrix"  ≈ n150 (shares 75% of its words)
+   ⇒ restated  Beatrix Fenn: "Lord's cart on eastern road"  ≈ n161 (shares 100% of its words)
+   ⇒ restated  Piers Thatch: "Salt cart always makes excuses"  ≈ n78 (shares 60% of its words)
+   ⇒ restated  Piers Thatch: "Lettice Ashby and Giles Ashby are lovers"  ≈ n21 (shares 75% of its words)
+   ⇒ vague     Beatrix Fenn: "She heard the salt cart had vanished."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 16:01 · Osric Marsh & Simon Fenn · t10 · BORN
+   Osric: I've been wondering why we haven't seen Giles Ashby's tithe coming in this year, and it seems like nobody's asking the right questions about where it went.
+   Simon: You seem a bit too calm for someone who's worried about something that's been nagging at you, you've been saying this is an issue since the harvest, what makes you think there's more to it now?
+   Osric: It's just that I know how Giles Ashby operates, and it doesn't add up. He's always had a way of... finding ways to avoid trouble, but this feels different.
+   Simon: You're starting to sound like Piers Thatch after one too many mugs of ale - always quick to accuse someone else of the problem. What makes you think it's not just Giles Ashby being careful with his tithe?
+   Osric: You're quick to defend Giles, but that's because you want to believe he's doing what's right, not because you know the truth. I've seen him turn a blind eye when it suits him, and this year... I'm just saying, maybe we should be looking at Lord Garen himself, who's supposed to collect it in the first place.
+   Simon: You're getting worked up over this for a reason, but you need to start thinking about what you want to accuse, not just who. If you think Giles dodged tithe, then what's your proof? You can't just sit there and tell yourself it's true without looking into it more.
+   ⇒ born      Osric Marsh: "Giles Ashby's tithe has not been coming in this year and nobody is asking the right questions about where it went."
+   ⇒ born      Osric Marsh: "Giles Ashby operates by finding ways to avoid trouble."
+   ⇒ born      Osric Marsh: "Giles Ashby turns blind eye"
+   ⇒ born      Simon Fenn: "Lord Garen, Osric want proof Giles dodged tithe"
+   ⇒ born      Simon Fenn: "Osric has been saying this is an issue since the harvest."
+   ⇒ restated  Simon Fenn: "Giles Ashby is being careful with tithe"  ≈ n19 (shares 60% of its words)
+
+── day 3 18:07 · Piers Thatch & Isolde Thatch · t3 · BORN
+   Piers: I've been thinking we should check on Wat's fields, his wheat was blighted the worst and now the whole village is struggling with a poor harvest.
+   Isolde: You seem particularly interested in helping Wat this year. Does that have something to do with how well he's been paying his taxes?
+   Piers: That has nothing to do with it. It just seems like the blight on his fields is a symptom of a bigger problem, and if we don't help him out, someone else will have to pick up the slack.
+   Isolde: You seem almost too quick to want Wat's help, as if you're trying to deflect attention from something else.
+   Piers: You think I'm just making excuses for a man who hasn't paid his fair share?
+   Isolde: You're looking at it the wrong way. If we help Wat now, that's not deflecting attention from something else, that's just being good neighbors and helping someone in need. You can't seriously be suggesting that Wat is somehow better than us because of his luck with taxes.
+   ⇒ born      Isolde Thatch: "Wat is somehow better than the villagers because of his luck with taxes"
+   ⇒ born      Piers Thatch: "Wat's wheat was blighted, worst of all"
+   ⇒ born      Piers Thatch: "Wat's fields blight, Wat's cursed"
+   ⇒ duplicate Piers Thatch: "Wat owes Piers"  ≈ n93 (shares 67% of its words)
+   ⇒ duplicate Isolde Thatch: "Wat is in trouble with Piers"  ≈ n23 (shares 67% of its words)
+   ⇒ vague     Isolde Thatch: "Piers is trying to deflect attention from something else."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 18:21 · Emma Reeve & Tom Brook · t5 · BORN
+   Emma: You're saying that Giles is accused of theft? That's not what I've heard, but it's good to know for sure if it's just talk.
+   Tom: You don't hear people accusing him at all, do you?
+   Emma: It sounds like some folk are saying it, but I'm not hearing them loud and clear. What makes you think there's no accusation? Is it just because nobody talks about it here?
+   Tom: No, it's not that nobody says anything, it's just that when people do say something, they usually talk about the miller raising his tolls and how grain prices are up, those things stir up more trouble in this village.
+   Emma: But what if Giles Ashby did see some grain being stolen from someone's cart on the eastern road? You can't just dismiss it without looking into it.
+   Tom: But I'm not saying that, you're reading more into it than there is. I've seen Giles Ashby arguing with some of the traders who passed through before harvest, but that doesn't necessarily mean he's accusing them of stealing grain - maybe they were just having a disagreement over prices or something.
+   ⇒ born      Emma Reeve: "Giles is accused of theft by some people in the village."
+   ⇒ duplicate Emma Reeve: "Giles Ashby stole grain"  ≈ n84 (shares 75% of its words)
+   ⇒ restated  Tom Brook: "Traders are thieves"  ≈ n11 (shares 100% of its words)
+   ⇒ restated  Tom Brook: "Giles Ashby is a thief"  ≈ n19 (shares 67% of its words)
+   ⇒ vague     Emma Reeve: "Some people are saying that Giles Ashby is accused of theft."  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Tom Brook: "Nobody accuses Giles Ashby of theft in the village."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 3 18:45 · Osric Marsh & Alice Marsh · t10 · BORN
+   Osric: It seems like some folk are too busy enjoying the fall weather to think about the next tax bill, doesn't it?
+   Alice: It does seem that way, but I did notice a few of our villagers collecting their crops before Martinmas; they're not taking chances, as you can see.
+   Osric: Those folk are always so quick to panic. Did Giles Ashby sell his own fields after the crop failed? Or was he just wise to get ahead of things, like everyone else?
+   Alice: It seems a bit too wise for some farmers' eyes not to notice if someone skips paying tax, doesn't it, you're one of them who grows the grain he's taking his tithe from?
+   Osric: It sounds like Giles might know more about it than anyone lets on, and I'm a bit concerned that some of us might be missing what's truly at play here.
+   Alice: I wonder if Lord Garen's been making life difficult for Giles lately, perhaps stirring up troubles where none exist. It's strange how the village can shift its focus from one worry to another so quickly.
+   ⇒ born      Alice Marsh: "Farmers' eyes did not notice tax dodger"
+   ⇒ born      Osric Marsh: "Giles knows more than they let on"
+   ⇒ born      Alice Marsh: "Martinmas crops are stolen"
+   ⇒ duplicate Alice Marsh: "Lord Garen troubles Giles"  ≈ n158 (shares 75% of its words)
+   ⇒ duplicate Osric Marsh: "Giles Ashby sold his own fields"  ≈ n93 (shares 60% of its words)
+   ⇒ vague     Osric Marsh: "Some folk are too busy enjoying the fall weather to think about the next tax bill, doesn't it?"  [not a claim: a general saying, not news about anyone in particular]
+
+── day 3 18:51 · Geoffrey Reeve & Joan Hale · t14 · BORN
+   Geoffrey: I've seen Lettice Ashby's accounts myself, and I'm not sure she's accounting for every penny of that salt cart that didn't arrive.
+   Joan: You seem convinced that there's something amiss with the accounts, but wouldn't it be better if we were to give Lettice Ashby the benefit of the doubt before jumping to conclusions?
+   Geoffrey: I've had dealings with people who can spin a tale like silk and butter, making it hard to see the truth behind the words, but when it comes to Lettice Ashby's ledgers I don't think I'd be so quick to let her off the hook.
+   Joan: You seem rather certain that there is something not quite right with Lettice's accounts, and yet you're also wary of being too quick to distrust her. Is it perhaps because she's someone who would catch your eye when I saw her at the old well?
+   Geoffrey: I've not been staring at her like a lovesick fool, but it seems that one glance can be enough to spark suspicion and doubt in my mind.
+   Joan: You seem less concerned with Lettice's honesty than you are with someone else's thoughts on the matter. What makes you think those who don't know her well might have a better handle on it?
+   ⇒ born      Joan Hale: "Lettice Ashby has a secret husband"
+   ⇒ duplicate Joan Hale: "Geoffrey doubts Lettice Ashby"  ≈ n105 (shares 75% of its words)
+   ⇒ restated  Geoffrey Reeve: "Geoffrey loves Lettice Ashby"  ≈ n105 (shares 75% of its words)
+   ⇒ restated  Geoffrey Reeve: "Geoffrey suspects Lettice Ashby of theft"  ≈ n105 (shares 60% of its words)
+   ⇒ vague     Joan Hale: "It would be better to give Lettice Ashby the benefit of the doubt before making any accusations."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Geoffrey Reeve: "People like Lettice Ashby can deceive others with their words and actions."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 3 19:41 · Alice Marsh & Isolde Thatch · t3 · DUPLICATE
+   Alice: It sounds like some of the villagers are speculating about Lettice Ashby's taxes, but I'm not sure what's causing that doubt - is it because we haven't seen him paying up when he should be?
+   Isolde: I did see them arrive with a cart of salt last week, and they were complaining about it breaking down on the way back. I wonder if that's what's making people suspicious - they're always finding excuses for not paying up.
+   Alice: I didn't think he had brought a cart of salt recently, actually... maybe it was one of the other stewards? Or perhaps someone else is spreading rumors about Lettice.
+   Isolde: It must be someone like Piers Thatch, always quick to blame others for trouble - I've seen him eyeing Lettice Ashby with suspicion, and now he's starting to spread stories about his not paying taxes.
+   Alice: It doesn't seem very like Piers Thatch to start spreading rumors without being asked - what makes you think it is him that's doing this?
+   Isolde: I'm not so sure I've seen him talking about the tax before, but he does always talk loud enough for everyone to hear... and if someone starts spreading rumors like that, you'd think it would be someone who's been in trouble with his lord or something.
+   ⇒ duplicate Alice Marsh: "Piers Thatch is a liar"  ≈ n76 (shares 67% of its words)
+   ⇒ restated  Isolde Thatch: "Isolde, stewards' cart broke down"  ≈ n78 (shares 80% of its words)
+   ⇒ vague     Isolde Thatch: "They were complaining about it breaking down on the way back."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Alice Marsh: "Some villagers are speculating about Lettice Ashby's taxes, but I'm not sure what's causing that doubt - is it because we haven't seen him paying up when he should be?"  [not a claim: only a question]
+   ⇒ vague     Isolde Thatch: "Someone like Piers Thatch is spreading rumors about Lettice Ashby's not paying taxes."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Isolde Thatch: "Someone who has been in trouble with their lord would be more likely to spread such rumors about Lettice Ashby."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Alice Marsh: "Alice didn't think Lettice Ashby had brought a cart of salt recently, actually... maybe it was one of the other stewards?"  [not a claim: only a question]
+
+── day 3 20:53 · Geoffrey Reeve & Alice Marsh · t10 · BORN
+   Geoffrey: I don't know how much truth is in this, but I've seen Giles Ashby struggling like the rest of us with the harvest. It's hard to think he'd be able to pay his tithe on time when even Lord Garen's steward seems short-tempered about it lately.
+   Alice: You're right, it is a hard season and everyone's struggling, but that doesn't excuse anyone from paying their due. Still, I do wonder if Lord Garen's demands are putting too much pressure on his stewards to collect the tithe, maybe not just Giles Ashby, but others as well.
+   Geoffrey: I suppose it's possible that someone might be able to talk their way out of paying, if they've been dodging for long enough. It wouldn't surprise me if Lettice was looking for ways to wriggle free from any trouble...
+   Alice: You should speak to Lord Garen about easing the burden on his stewards, perhaps offering some relief to those struggling financially.
+   Geoffrey: I'd rather talk to him about this than spread suspicion around the village. What's a small thing like late payment compared to the trouble we're already having with bandits and empty salt carts?
+   Alice: You can't let the fear of speaking truth to power keep you from trying to help someone who might be struggling. A small gesture of kindness from Lord Garen could go a long way in easing tensions around here.
+   ⇒ born      Geoffrey Reeve: "Bandits and empty salt carts trouble Ashwood"
+   ⇒ born      Alice Marsh: "A small gesture of kindness from Lord Garen could ease tensions in Ashwood."
+   ⇒ duplicate Geoffrey Reeve: "Giles Ashby struggles with harvest"  ≈ n93 (shares 75% of its words)
+   ⇒ duplicate Geoffrey Reeve: "Lettice is in trouble with Garen"  ≈ n62 (shares 67% of its words)
+   ⇒ restated  Alice Marsh: "Lord Garen demands too much tithe"  ≈ n32 (shares 67% of its words)
+   ⇒ restated  Alice Marsh: "Lord Garen should help his stewards"  ≈ n158 (shares 75% of its words)
+
+── day 3 21:03 · Joan Hale & Alice Marsh · t3 · BORN
+   Joan: I'm more worried about Wat Hale's fields than Lettice Ashby's taxes, what if he doesn't pay his tithe this year?
+   Alice: But isn't the harvest just not good this year? I've heard Wat's fields were the worst hit.
+   Joan: You've had the village gathered 'round for so long, but how do we know it's truly a bad harvest and not someone else's problem, like what if Giles Ashby's debt troubles are worse than we think?
+   Alice: It seems more likely that our own struggles will be revealed when the harvest fails, rather than looking for excuses.
+   Joan: It feels too much of an easy way out to blame Giles Ashby's troubles on someone else. I've seen the look in Isolde Thatch's eyes after Giles came to talk about his salt carts not working again. She seems genuinely worried.
+   Alice: It does feel like a slippery slope, doesn't it? One thing that might be worth looking into is how the eastern traders fared before they passed through. Some folks seem certain that they brought cheap goods with them.
+   ⇒ born      Alice Marsh: "Alice's struggles revealed in failed harvest"
+   ⇒ born      Joan Hale: "Wat Hale's fields are in danger of not paying his tithe this year."
+   ⇒ duplicate Alice Marsh: "Wat's fields failed this year"  ≈ n155 (shares 75% of its words)
+   ⇒ restated  Joan Hale: "Giles Ashby has troubles"  ≈ n19 (shares 67% of its words)
+   ⇒ restated  Alice Marsh: "Eastern traders bring cheap goods"  ≈ n13 (shares 60% of its words)
+   ⇒ vague     Joan Hale: "She seems genuinely worried about Isolde Thatch."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Joan Hale: "We don't know if the poor harvest is truly a problem with Wat's fields or someone else's."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 22:49 · Piers Thatch & Isolde Thatch · t3 · BORN
+   Piers: What is Lettice Ashby hiding? I swear, that cart never shows up before it has an excuse for not bringing salt.
+   Isolde: Maybe it's because your fields are the ones that need a little extra salt after that poor harvest.
+   Piers: But I'd stake my last coin on Giles Ashby needing it just as much. His crops were fine this year, not one bit like mine.
+   Isolde: Maybe Giles had something to do with the cart not showing up, if only to distract us from what's really going on around here.
+   Piers: It must be because no one wants to admit it, but I saw Giles and Lettice talking in the old oak before she left this morning. What are they talking about?
+   Isolde: That was likely just gossip, or maybe even a mistake. The old oak tree is always full of chatter, it's hard to keep secrets there for long.
+   ⇒ born      Isolde Thatch: "Old oak tree has secrets"
+   ⇒ born      Piers Thatch: "Giles Ashby has rotten crops"
+   ⇒ born      Piers Thatch: "Lettice Ashby hides something, Piers' cart fails"
+   ⇒ born      Isolde Thatch: "Piers' poor harvest ruined Lettice Ashby's salt"
+   ⇒ born      Isolde Thatch: "Giles Ashby may have had something to do with the cart not showing up to distract from a real issue."
+   ⇒ restated  Piers Thatch: "Giles Ashby and Lettice Ashby are lovers"  ≈ n21 (shares 75% of its words)
+   ⇒ vague     Piers Thatch: "He saw Giles and Lettice talking in the old oak before she left this morning."  [not a claim: opens on a pronoun, so it names no one]
+
+
+════ CATALOGUE ════  holders per model: dominant+latent  (gbp / ra / mog / evidence)
+n1           [Should new roof be prioritized over harvest?] Osric asserts that the new roof will not bring more prosperity than a decent harvest does.
+             from: day 0 02:21, Osric Marsh talking with Alice Marsh
+             inventor: strongly doubts the Church
+             held: 2+0 / 1+0 / 2+0 / 1+0
+n2           [What is causing the recent crop failure?] Harvest failure, famine on the horizon
+             from: day 0 02:21, Alice Marsh talking with Osric Marsh · grew from n1
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 7+0 / 5+0 / 7+0 / 3+0
+n3           [Should new roof be prioritized over harvest?] Osric is skeptical about how the new roof will fill their bellies when they can barely scrape by.
+             from: day 0 02:21, Osric Marsh talking with Alice Marsh · grew from n1
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n4           [Should new roof be prioritized over harvest?] A roof can lift spirits
+             from: day 0 02:21, Alice Marsh talking with Osric Marsh · grew from n3
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n5           [Should new roof be prioritized over harvest?] A new roof cannot replace a winter with empty stores.
+             from: day 0 02:21, Osric Marsh talking with Alice Marsh · grew from n1
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n6           [Does Lettice Ashby owe taxes to village?] Lettice Ashby won't pay tax
+             from: day 0 02:21, Alice Marsh talking with Osric Marsh · reinvented ×1
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 28+0 / 12+0 / 28+0 / 7+18
+n7           [What is happening to the village's grain supply?] Goods sold short to eastern folk
+             from: day 0 11:55, Tom Brook talking with Giles Ashby
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 15+0 / 2+0 / 15+0 / 10+1
+n8           [Is Giles accused of theft by Tom?] Tom accuses Giles of theft
+             from: day 0 11:55, Tom Brook talking with Giles Ashby · reinvented ×3
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 27+0 / 13+0 / 27+0 / 1+8
+n9           [Is Giles accused of theft by Tom?] Tom defends village folk
+             from: day 0 11:55, Giles Ashby talking with Tom Brook · grew from n7
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n10          [Does Lettice Ashby owe taxes to village?] Lord's steward is a tax collector
+             from: day 0 14:40, Beatrix Fenn talking with Giles Ashby · grew from n6
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 7+13
+n11          [Is Giles accused of theft by Tom?] Eastern traders are thieves
+             from: day 0 14:40, Giles Ashby talking with Beatrix Fenn · grew from n7 · reinvented ×3
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 8+10
+n12          [Are goods being sold fairly in village market?] Goods prices are low
+             from: day 0 14:40, Beatrix Fenn talking with Giles Ashby · grew from n7
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 25+0 / 3+0 / 26+0 / 0+3
+n13          [Are goods being sold fairly in village market?] Eastern traders are selling cheap
+             from: day 0 14:40, Giles Ashby talking with Beatrix Fenn · grew from n11
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 12+8
+n14          [Is Giles accused of theft by Tom?] Tom's opinion is not always accurate.
+             from: day 1 08:28, Beatrix Fenn talking with Giles Ashby · grew from n8
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n15          [Is Tom's claim of theft justified?] Tom gets worked up
+             from: day 1 08:28, Beatrix Fenn talking with Giles Ashby · grew from n8
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 17+0 / 7+0 / 17+0 / 3+2
+n16          [Are Hale's fields being unfairly exploited by others?] Wat Hale's fields are suffering more than their own.
+             from: day 1 08:28, Beatrix Fenn talking with Giles Ashby · reinvented ×1
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 17+0 / 9+0 / 17+0 / 3+4
+n17          [Is Giles accused of theft by Tom?] Beatrix heard Tom has an affair
+             from: day 1 08:28, Giles Ashby talking with Beatrix Fenn · grew from n8
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n18          [What happened to the village's recent harvest?] Tom lies about poor harvest
+             from: day 1 08:28, Giles Ashby talking with Beatrix Fenn · grew from n1 · reinvented ×1
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 17+0 / 8+0 / 14+1 / 7+4
+n19          [Did Giles Ashby pay his tithe on time?] Giles Ashby dodged tithe
+             from: day 1 08:36, Isolde Thatch talking with Beatrix Fenn · grew from n6 · reinvented ×2
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 24+0 / 9+0 / 24+0 / 16+3
+n20          [Is Tom's claim of theft justified?] Beatrix says Giles Ashby is anxious
+             from: day 1 08:36, Beatrix Fenn talking with Isolde Thatch · grew from n19
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n21          [What happened to Giles Ashby's brother Lettice?] Giles Ashby, dead brother Lettice
+             from: day 1 08:36, Isolde Thatch talking with Beatrix Fenn · grew from n6
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 7+0 / 4+0 / 7+0 / 3+1
+n22          [Did Giles Ashby pay his tithe on time?] Tax collector forgot tithe
+             from: day 1 08:36, Beatrix Fenn talking with Isolde Thatch · grew from n10
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n23          [Is Tom's claim of theft justified?] Piers lets off trouble
+             from: day 1 08:45, Geoffrey Reeve talking with Wat Hale · reinvented ×1
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 4+1
+n24          [Is Giles accused of theft by Tom?] Piers is defended
+             from: day 1 08:45, Wat Hale talking with Geoffrey Reeve · grew from n23
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n25          [What is causing the village's recent troubles?] Trouble finds village regardless of actions
+             from: day 1 08:45, Wat Hale talking with Geoffrey Reeve
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 25+0 / 7+0 / 25+0 / 1+0
+n26          [Is Tom's claim of theft justified?] Wat is quiet and therefore prone to trouble.
+             from: day 1 08:45, Geoffrey Reeve talking with Wat Hale
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n27          [What is causing the village's recent troubles?] Tom has more sense than most men in the village.
+             from: day 1 08:45, Geoffrey Reeve talking with Wat Hale · grew from n9
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 4+5
+n28          [What is the source of Piers' distrust?] Piers distrusts uninvited visitors
+             from: day 1 10:18, Piers Thatch talking with Isolde Thatch · grew from n23
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 8+0 / 4+0 / 8+0 / 3+2
+n29          [What is the nature of Lettice Ashby's debt?] Lettice Ashby owes debt, polite
+             from: day 1 10:18, Piers Thatch talking with Isolde Thatch · grew from n6 · reinvented ×2
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 20+0 / 7+0 / 20+0 / 8+3
+n30          [Is Tom's claim of theft justified?] Piers has troubles with Isolde
+             from: day 1 10:18, Isolde Thatch talking with Piers Thatch · grew from n23
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n31          [Does Lettice Ashby owe taxes to village?] Piers talked taxes with Lord Garen
+             from: day 1 11:28, Tom Brook talking with Piers Thatch · grew from n6
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+5
+n32          [Did Giles Ashby pay his tithe on time?] Lord Garen demands tithe on time
+             from: day 1 11:28, Piers Thatch talking with Tom Brook · grew from n31
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 3+3
+n33          [Are Lettice Ashby's salt carts reliable?] Lettice Ashby's salt carts never deliver
+             from: day 1 11:28, Tom Brook talking with Piers Thatch · reinvented ×1
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 20+0 / 7+0 / 20+0 / 0+3
+n34          [What is causing the village's recent troubles?] Piers harvests more than village troubles
+             from: day 1 11:28, Piers Thatch talking with Tom Brook · grew from n27
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 4+5
+n35          [Is Giles accused of theft by Tom?] Beatrix and Simon are spies
+             from: day 1 15:47, Isolde Thatch talking with Beatrix Fenn · grew from n17
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n36          [Are Lettice Ashby's salt carts reliable?] Traders from east talk missing salt cart
+             from: day 1 15:47, Beatrix Fenn talking with Isolde Thatch · grew from n33 · reinvented ×1
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 3+3
+n37          [Is Giles accused of theft by Tom?] Giles Ashby is hiding something
+             from: day 1 15:47, Isolde Thatch talking with Beatrix Fenn · grew from n19 · reinvented ×3
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+9
+n38          [Are Lettice Ashby's salt carts reliable?] Giles Ashby's troubles, salt cart failure
+             from: day 1 15:47, Isolde Thatch talking with Beatrix Fenn · grew from n33
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n39          [Are goods being sold fairly in village market?] The prices for goods sold in the village are lower than usual this season.
+             from: day 1 15:47, Beatrix Fenn talking with Isolde Thatch · grew from n7
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n40          [Is Giles accused of theft by Tom?] Osric says thieves take without giving
+             from: day 1 18:23, Osric Marsh talking with Joan Hale · grew from n8
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n41          [What is causing the village's recent troubles?] Giles Ashby steals from villagers
+             from: day 1 18:23, Osric Marsh talking with Joan Hale · grew from n19
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n42          [What is the source of Piers' distrust?] Osric fears Ashby's presence
+             from: day 1 18:23, Joan Hale talking with Osric Marsh · grew from n1
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n43          [What happened to the old well's water quality?] The old well's water tastes of iron now.
+             from: day 1 19:27, Joan Hale talking with Mary Cotter
+             inventor: welcomes strangers, content with their lot, steady
+             held: 1+0 / 1+0 / 1+0 / 1+0
+n44          [Did Giles Ashby pay his tithe on time?] Lettice Ashby paid his own tithe quickly.
+             from: day 1 19:27, Mary Cotter talking with Joan Hale · grew from n6
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 0+6
+n45          [Is the miller's business fair to villagers?] The miller is making money
+             from: day 1 20:03, Isolde Thatch talking with Piers Thatch
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 7+0 / 6+0 / 7+0 / 2+1
+n46          [Is the miller's business fair to villagers?] Piers won't help Lettice; miller troubles
+             from: day 1 20:03, Piers Thatch talking with Isolde Thatch · grew from n6
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n47          [Is the miller's business fair to villagers?] Grain prices are up, miller raises tolls
+             from: day 1 20:03, Isolde Thatch talking with Piers Thatch · reinvented ×2
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+2
+n48          [Does Lettice Ashby owe taxes to village?] Piers pays tax before Martinmas
+             from: day 1 20:03, Piers Thatch talking with Isolde Thatch · grew from n6
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n49          [What is causing the village's recent troubles?] The village has always been generous with Lettice Ashby land and resources provided to them by the villagers themselves.
+             from: day 1 21:01, Giles Ashby talking with Alice Marsh · grew from n27
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n50          [Is Tom's claim of theft justified?] Tom speaks out of turn
+             from: day 1 23:15, Geoffrey Reeve talking with Emma Reeve · grew from n8
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n51          [Are Hale's fields being unfairly exploited by others?] Giles' fields are blighted, he owes tax
+             from: day 1 23:15, Emma Reeve talking with Geoffrey Reeve · grew from n16 · reinvented ×1
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 1+3
+n52          [Is Geoffrey's behavior causing problems in village?] Geoffrey is worse than loud talk
+             from: day 1 23:15, Emma Reeve talking with Geoffrey Reeve · grew from n36
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 7+0 / 3+0 / 7+0 / 3+0
+n53          [What happened to the village's recent harvest?] Isolde, poor harvests are farmer's curse
+             from: day 2 07:03, Isolde Thatch talking with Beatrix Fenn · grew from n18
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n54          [Are Lettice Ashby's salt carts reliable?] Beatrix spotted lord's cart near salt route
+             from: day 2 07:03, Beatrix Fenn talking with Isolde Thatch · grew from n36
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n55          [Are Hale's fields being unfairly exploited by others?] Giles Ashby's fields are failing
+             from: day 2 07:03, Isolde Thatch talking with Beatrix Fenn · grew from n38
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n56          [Is Isolde's defense of Giles fair and swift?] Isolde defends him too fast
+             from: day 2 07:03, Beatrix Fenn talking with Isolde Thatch
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 1+0 / 1+0 / 1+0 / 0+1
+n57          [Is Tom's claim of theft justified?] Winter makes struggles more plain
+             from: day 2 08:10, Osric Marsh talking with Simon Fenn · grew from n30
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 2+2
+n58          [What is causing the village's recent hardship?] Winter brings enough hardship, add trouble
+             from: day 2 08:10, Simon Fenn talking with Osric Marsh
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 3+0 / 2+0 / 3+0 / 1+0
+n59          [What is causing the village's recent hardship?] Trouble can be used to distract from the struggles of winter
+             from: day 2 08:10, Osric Marsh talking with Simon Fenn · grew from n57
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n60          [What is the nature of Lettice Ashby's debt?] One wonders what is owed during winter
+             from: day 2 08:10, Simon Fenn talking with Osric Marsh · grew from n29
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n61          [Is the village's food supply sufficient for winter?] Trouble is in people's heads
+             from: day 2 08:10, Simon Fenn talking with Osric Marsh · grew from n23
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 11+0 / 8+0 / 11+0 / 1+0
+n62          [Does Lettice Ashby owe taxes to village?] Lord Garen, troublemaker, Lettice Ashby pays tax
+             from: day 2 08:10, Osric Marsh talking with Simon Fenn · grew from n6 · reinvented ×3
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 1+4
+n63          [Does Lettice Ashby owe taxes to village?] Traders are taxing us
+             from: day 2 09:46, Osric Marsh talking with Simon Fenn · grew from n11
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n64          [Is the village's food supply sufficient for winter?] Piers thought he saw Lettice Ashby and Giles Ashby discussing something before she left.
+             from: day 2 10:08, Piers Thatch talking with Isolde Thatch · grew from n21 · reinvented ×2
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 4+2
+n65          [What happened with Piers and Ashby affair?] Piers misremembered Ashby affair
+             from: day 2 10:08, Isolde Thatch talking with Piers Thatch · grew from n64
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 4+0 / 3+0 / 4+0 / 2+1
+n66          [Are Lettice Ashby's salt carts reliable?] Lettice Ashby's cart arrived empty of salt
+             from: day 2 10:08, Piers Thatch talking with Isolde Thatch · grew from n33
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n67          [What happened to Giles Ashby's brother Lettice?] Giles Ashby's family denies Lettice dead
+             from: day 2 10:08, Piers Thatch talking with Isolde Thatch · grew from n21
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 4+2
+n68          [What happened to Giles Ashby's brother Lettice?] Lord's steward knows brother's deceit
+             from: day 2 10:55, Beatrix Fenn talking with Piers Thatch · grew from n10
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n69          [Is Beatrix's hunting license valid?] Beatrix has sharp eyes
+             from: day 2 10:55, Piers Thatch talking with Beatrix Fenn · grew from n17
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 8+0 / 5+0 / 8+0 / 1+0
+n70          [Are Lettice Ashby's salt carts reliable?] Piers knows Lettice stole salt
+             from: day 2 10:55, Piers Thatch talking with Beatrix Fenn · grew from n33 · reinvented ×2
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n71          [Is Beatrix's hunting license valid?] Isolde's hands are raw and red
+             from: day 2 14:28, Beatrix Fenn talking with Piers Thatch · grew from n69
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n72          [What is causing the recent crop failure?] Beatrix says Piers' farm fails due Isolde
+             from: day 2 14:28, Beatrix Fenn talking with Piers Thatch · grew from n20
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n73          [Are Lettice Ashby's salt carts reliable?] Piers doesn't know about cart or salt packets
+             from: day 2 14:28, Piers Thatch talking with Beatrix Fenn · grew from n36 · reinvented ×1
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+3
+n74          [Are Lettice Ashby's salt carts reliable?] Beatrix claims empty carts need more explanations
+             from: day 2 14:28, Beatrix Fenn talking with Piers Thatch · grew from n36
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n75          [Is Piers' cart shortage a symptom of issue?] Piers is stating that the presence of an empty cart is a symptom of a larger issue.
+             from: day 2 14:28, Piers Thatch talking with Beatrix Fenn · grew from n66
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 4+0 / 3+0 / 4+0 / 2+0
+n76          [Is Beatrix's hunting license valid?] Piers Thatch has a bad eye for blame
+             from: day 2 15:24, Beatrix Fenn talking with Isolde Thatch · grew from n69 · reinvented ×2
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 4+0
+n77          [Are Lettice Ashby's salt carts reliable?] Lettice Ashby's salt carts are even more faulty than suspected - he says people are short-selling to eastern folk
+             from: day 2 15:24, Beatrix Fenn talking with Isolde Thatch · grew from n33
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n78          [Are Lettice Ashby's salt carts reliable?] Lettice Ashby's salt carts never deliver before and always seem to have an excuse - last time Isolde saw them, Giles Ashby was complaining the cart broke down again
+             from: day 2 15:24, Isolde Thatch talking with Beatrix Fenn · grew from n33 · reinvented ×2
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+3
+n79          [What is happening to the village's grain supply?] Traders from east are more reliable than Piers
+             from: day 2 15:24, Isolde Thatch talking with Beatrix Fenn · grew from n34
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n80          [Is the village's food supply sufficient for winter?] Wat is missing
+             from: day 2 16:22, Giles Ashby talking with Joan Hale · grew from n16
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n81          [What happened to the village's recent harvest?] Joan's poor harvest, no taxes
+             from: day 2 16:22, Joan Hale talking with Giles Ashby · grew from n18
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n82          [What happened to the village's recent harvest?] Taxes paid, harvest first
+             from: day 2 16:22, Joan Hale talking with Giles Ashby · grew from n81
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n83          [Is the miller's business fair to villagers?] Joan says miller prices gone up
+             from: day 2 16:22, Joan Hale talking with Giles Ashby · grew from n47
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n84          [Is the miller's business fair to villagers?] Giles says miller stole grain
+             from: day 2 16:22, Giles Ashby talking with Joan Hale · grew from n20 · reinvented ×1
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n85          [What is causing the recent crop failure?] Wat and Giles have failed
+             from: day 2 16:22, Giles Ashby talking with Joan Hale · grew from n8
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n86          [Is Beatrix's hunting license valid?] Osric has a keen eye
+             from: day 2 16:26, Simon Fenn talking with Osric Marsh · grew from n1
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n87          [Are goods being sold fairly in village market?] Aldous Cotter doubles prices
+             from: day 2 16:26, Osric Marsh talking with Simon Fenn · grew from n12 · reinvented ×1
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n88          [Are grain prices fair in Osric village?] Eastern traders steal grain from Osric
+             from: day 2 16:26, Osric Marsh talking with Simon Fenn · grew from n11 · reinvented ×1
+             inventor: strongly doubts the Church
+             held: 15+0 / 6+0 / 17+0 / 3+4
+n89          [What happened to Lettice at market?] Lettice hasn't been seen since market
+             from: day 2 16:47, Joan Hale talking with Tom Brook
+             inventor: welcomes strangers, content with their lot, steady
+             held: 3+0 / 1+0 / 3+0 / 2+0
+n90          [Are Hale's fields being unfairly exploited by others?] Wat Hale's fields were ravaged before harvest
+             from: day 2 18:44, Aldous Cotter talking with Geoffrey Reeve · grew from n16
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n91          [Is Giles accused of theft by Tom?] Tom is a thief
+             from: day 2 18:44, Geoffrey Reeve talking with Aldous Cotter · grew from n8
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n92          [Is Giles accused of theft by Tom?] Geoffrey has no right to judge others due to his own financial security.
+             from: day 2 18:44, Aldous Cotter talking with Geoffrey Reeve · grew from n11
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n93          [Are Hale's fields being unfairly exploited by others?] Wat Hale's fields were ravaged before the harvest and that Piers Thatch is more likely to be hoarding grain than Giles Ashby.
+             from: day 2 18:44, Aldous Cotter talking with Geoffrey Reeve · grew from n90 · reinvented ×5
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 4+2
+n94          [Is Giles accused of theft by Tom?] Giles Ashby's household may be hiding something suspicious.
+             from: day 2 18:44, Geoffrey Reeve talking with Aldous Cotter · grew from n37
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n95          [What happened to Mary's missing child?] Mary said something strange
+             from: day 2 19:37, Joan Hale talking with Mary Cotter · grew from n37
+             inventor: welcomes strangers, content with their lot, steady
+             held: 3+0 / 2+0 / 3+0 / 2+0
+n96          [Are goods being sold fairly in village market?] Lord buys cheap goods, not folk
+             from: day 2 19:37, Joan Hale talking with Mary Cotter · grew from n7
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n97          [Is Geoffrey's behavior causing problems in village?] Lettice Ashby was arguing with someone in the back room of Mary's house at some point before now and looked tight-lipped about it
+             from: day 2 19:37, Mary Cotter talking with Joan Hale · grew from n52
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n98          [Are grain prices fair in Osric village?] Eastern trader cheats villagers
+             from: day 2 19:37, Mary Cotter talking with Joan Hale · grew from n7
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n99          [What is happening to the village's grain supply?] Lettice Ashby brings eastern goods
+             from: day 2 19:37, Joan Hale talking with Mary Cotter · grew from n6
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n100         [What is the cause of the dispute between Osric and a villager?] Farming better than osric
+             from: day 2 20:13, Osric Marsh talking with Mary Cotter · grew from n1
+             inventor: strongly doubts the Church
+             held: 1+0 / 0+0 / 1+0 / 1+0
+n101         [Are Hale's fields being unfairly exploited by others?] Wat Hale's fields are looking fine after the last spring and there is something extra coming in from Giles' end this year
+             from: day 2 20:13, Osric Marsh talking with Mary Cotter · grew from n16
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n102         [Are Lettice Ashby's salt carts reliable?] Wat's gone mad over salt
+             from: day 2 20:13, Mary Cotter talking with Osric Marsh · grew from n33
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n103         [Are Lettice Ashby's salt carts reliable?] Osric has trouble getting decent stock in his salt stores this time last year
+             from: day 2 20:13, Mary Cotter talking with Osric Marsh · grew from n78
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n104         [Is the village's food supply sufficient for winter?] Stranger in back room with Mary
+             from: day 2 20:13, Mary Cotter talking with Osric Marsh · grew from n97
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n105         [Is Giles accused of theft by Tom?] Geoffrey seeks revenge on Lettice Ashby
+             from: day 2 20:37, Geoffrey Reeve talking with Tom Brook · grew from n6 · reinvented ×2
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 2+2
+n106         [What is causing the village's recent troubles?] The rest of the villagers can see through Lettice Ashby's lies and excuses, specifically Geoffrey is accusing that Geoffrey believes Tom has less to lose now that his own farm is struggling.
+             from: day 2 20:37, Geoffrey Reeve talking with Tom Brook · grew from n34
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n107         [What is causing the recent crop failure?] Tom's farm failed, Lettice Ashby knows
+             from: day 2 20:37, Geoffrey Reeve talking with Tom Brook · grew from n6
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n108         [Are Lettice Ashby's salt carts reliable?] Accusation of finger-pointing exists in the village and Tom is pointing fingers at Lettice Ashby's dealings with the salt cart, specifically Tom is accusing that Tom should be looking closer at Lord Garen's steward, Lettice Ashby, and his dealings with the salt cart.
+             from: day 2 20:37, Tom Brook talking with Geoffrey Reeve · grew from n78
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n109         [Are Lettice Ashby's salt carts reliable?] Piers Thatch is blaming his customers for the high prices of eastern traders' salt.
+             from: day 2 21:02, Mary Cotter talking with Beatrix Fenn · grew from n36
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n110         [Are Lettice Ashby's salt carts reliable?] Cart of salt failed, not fleet
+             from: day 2 21:02, Mary Cotter talking with Beatrix Fenn · grew from n36
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n111         [Are Lettice Ashby's salt carts reliable?] Lord Garen would let the village go without salt if the salt carts aren't reliable.
+             from: day 2 21:02, Beatrix Fenn talking with Mary Cotter · grew from n108
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n112         [Is Piers' cart shortage a symptom of issue?] Salt carts are unreliable now
+             from: day 2 21:02, Mary Cotter talking with Beatrix Fenn · grew from n33
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n113         [Is Geoffrey's behavior causing problems in village?] Piers talks much when poor
+             from: day 2 21:40, Simon Fenn talking with Beatrix Fenn · grew from n52
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n114         [Is Isolde's defense of Giles fair and swift?] Simon thinks he knows best
+             from: day 2 21:40, Beatrix Fenn talking with Simon Fenn · grew from n35
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n115         [Is the village's food supply sufficient for winter?] Simon doubts others
+             from: day 2 21:40, Beatrix Fenn talking with Simon Fenn · grew from n35
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n116         [What happened with Piers and Ashby affair?] The lord's wife is unfaithful
+             from: day 2 21:40, Beatrix Fenn talking with Simon Fenn · grew from n10
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n117         [Are millers charging fair prices for grain?] Millers tolls have gone up again
+             from: day 2 22:54, Emma Reeve talking with Geoffrey Reeve · grew from n47
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 1+0 / 1+0 / 1+0 / 1+0
+n118         [Are Hale's fields being unfairly exploited by others?] Piers Thatch's fields are better
+             from: day 2 22:54, Emma Reeve talking with Geoffrey Reeve · grew from n93
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n119         [Is Giles accused of theft by Tom?] Thatch is a thief
+             from: day 2 22:54, Geoffrey Reeve talking with Emma Reeve · grew from n76
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n120         [Is Tom's claim of theft justified?] Piers Thatch has grudge against Lettice Ashby
+             from: day 2 22:54, Emma Reeve talking with Geoffrey Reeve · grew from n64
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n121         [What is causing the village's recent troubles?] When things get tough in a village, people tend to talk more than they act.
+             from: day 2 23:11, Tom Brook talking with Rose Brook · grew from n34
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n122         [What happened with Piers and Ashby affair?] Idle gossip says the lord's daughter is unchaste
+             from: day 2 23:11, Rose Brook talking with Tom Brook · grew from n65
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n123         [What is causing the village's recent troubles?] Many villagers are looking for someone or something to blame their troubles on.
+             from: day 2 23:11, Rose Brook talking with Tom Brook · grew from n101
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n124         [Are grain prices fair in Osric village?] The cheap goods being sold by traders are affecting Aldous Cotter's situation when the harvests start coming in.
+             from: day 3 00:59, Joan Hale talking with Wat Hale · grew from n88
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 4+0
+n125         [Are Lettice Ashby's salt carts reliable?] Traders bring tainted salt
+             from: day 3 00:59, Wat Hale talking with Joan Hale · grew from n36
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n126         [Are goods being sold fairly in village market?] Traders with low prices are thieves
+             from: day 3 00:59, Wat Hale talking with Joan Hale · grew from n11
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n127         [Are Hale's fields being unfairly exploited by others?] Piers is biting back on Giles' fields
+             from: day 3 02:51, Isolde Thatch talking with Piers Thatch · grew from n51
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n128         [Is Giles accused of theft by Tom?] Lettsie Ashby stole from Giles Ashby
+             from: day 3 02:51, Piers Thatch talking with Isolde Thatch · grew from n19
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n129         [Is Tom's claim of theft justified?] Tom's anger is concrete proof
+             from: day 3 06:03, Piers Thatch talking with Mary Cotter · grew from n14
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n130         [What is causing the village's recent troubles?] Traders outsmart villagers
+             from: day 3 06:03, Mary Cotter talking with Piers Thatch · grew from n11
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n131         [Is Giles accused of theft by Tom?] Tom accuses Giles of theft; eastern traders cheat
+             from: day 3 06:03, Mary Cotter talking with Piers Thatch · grew from n8
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n132         [Are grain prices fair in Osric village?] Eastern traders sell non-existent goods
+             from: day 3 06:03, Piers Thatch talking with Mary Cotter · grew from n7
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n133         [Are grain prices fair in Osric village?] Eastern traders ruined harvests, charged high salt prices
+             from: day 3 06:03, Mary Cotter talking with Piers Thatch · grew from n109
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n134         [Is Tom's claim of theft justified?] Tithe is easy work for Rose
+             from: day 3 06:09, Rose Brook talking with Osric Marsh · grew from n19
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n135         [Does Lettice Ashby owe taxes to village?] Winter will bring taxes sooner
+             from: day 3 06:09, Rose Brook talking with Osric Marsh · grew from n1
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n136         [Does Lettice Ashby owe taxes to village?] Lettice Ashby owes taxes, collects tithe
+             from: day 3 06:09, Osric Marsh talking with Rose Brook · grew from n29
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n137         [Is Giles accused of theft by Tom?] Lettice Ashby steals, demands share
+             from: day 3 06:09, Osric Marsh talking with Rose Brook · grew from n6
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n138         [Are Hale's fields being unfairly exploited by others?] Wat Hale's fields failed, Piers' crops did
+             from: day 3 06:28, Isolde Thatch talking with Piers Thatch · grew from n16
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n139         [What is causing the recent crop failure?] Crops are failing, lord's crops are failing
+             from: day 3 06:28, Isolde Thatch talking with Piers Thatch · grew from n10
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n140         [What is happening with the village's water supply?] Two on private land talk secrets
+             from: day 3 06:42, Beatrix Fenn talking with Piers Thatch
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 4+0 / 3+0 / 4+0 / 1+0
+n141         [What is happening with the village's water supply?] Piers knows Giles Ashby's secrets
+             from: day 3 06:42, Beatrix Fenn talking with Piers Thatch · grew from n38
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n142         [Did Piers witness a secret meeting between Ashbys?] Piers has seen Lettice Ashby and Giles Ashby talking in the old oak before she left this morning.
+             from: day 3 06:42, Piers Thatch talking with Beatrix Fenn · grew from n64
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 1+0 / 1+0 / 1+0 / 1+0
+n143         [What happened to the village's recent harvest?] Lord's steward steals aid meant poor harvests
+             from: day 3 07:28, Beatrix Fenn talking with Giles Ashby · grew from n10
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n144         [What is Beatrix's role in village governance?] Beatrix hands
+             from: day 3 07:28, Giles Ashby talking with Beatrix Fenn · grew from n17
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 3+0 / 1+0 / 3+0 / 1+0
+n145         [What is Beatrix's role in village governance?] Lettice Ashby has red hands
+             from: day 3 07:28, Beatrix Fenn talking with Giles Ashby · grew from n6
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n146         [What is Beatrix's role in village governance?] Piers Thatch points fingers at Wat Hale
+             from: day 3 07:28, Giles Ashby talking with Beatrix Fenn · grew from n93
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n147         [What happened to Mary's missing child?] Piers was watching, Beatrix said
+             from: day 3 07:41, Beatrix Fenn talking with Tom Brook · grew from n17
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n148         [What happened to Lettice at market?] Piers might have noticed things that others have missed
+             from: day 3 07:41, Tom Brook talking with Beatrix Fenn · grew from n89
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n149         [Is Piers hiding something from the villagers?] Piers hides more than he shows
+             from: day 3 07:41, Beatrix Fenn talking with Tom Brook · grew from n34
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 4+0 / 4+0 / 4+0 / 1+0
+n150         [Is Geoffrey's behavior causing problems in village?] Piers talks more than he acts
+             from: day 3 07:41, Tom Brook talking with Beatrix Fenn · grew from n34 · reinvented ×1
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n151         [Are grain prices fair in Osric village?] Eastern traders' carts are thieves
+             from: day 3 09:39, Tom Brook talking with Piers Thatch · grew from n11
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n152         [Does Lettice Ashby owe taxes to village?] The tax situation is more complex than just a simple amount owed.
+             from: day 3 09:47, Wat Hale talking with Geoffrey Reeve · grew from n6
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n153         [Does Lettice Ashby owe taxes to village?] Wat has struggled with tax
+             from: day 3 09:47, Geoffrey Reeve talking with Wat Hale · grew from n6
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n154         [Does Lettice Ashby owe taxes to village?] Piers Thatch is a tax cheat
+             from: day 3 09:47, Geoffrey Reeve talking with Wat Hale · grew from n48
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n155         [Are Hale's fields being unfairly exploited by others?] Wat's fields were hard hit this year
+             from: day 3 09:47, Geoffrey Reeve talking with Wat Hale · grew from n101 · reinvented ×1
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n156         [What happened to the village's recent harvest?] Lord Garen's taxes are being collected fairly this year, especially after the poor harvest.
+             from: day 3 10:54, Joan Hale talking with Giles Ashby · grew from n81
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n157         [What is the dispute between Tom and Giles about?] Tom Brook speaks spite, Giles Ashby unjust
+             from: day 3 11:22, Joan Hale talking with Emma Reeve · grew from n8 · reinvented ×1
+             inventor: welcomes strangers, content with their lot, steady
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n158         [What is the nature of Lettice Ashby's debt?] Giles Ashby may be struggling financially and needs help from Lord Garen.
+             from: day 3 11:22, Joan Hale talking with Emma Reeve · grew from n62 · reinvented ×1
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n159         [What is happening with the village's water supply?] Piers knows Giles' secret
+             from: day 3 11:49, Piers Thatch talking with Tom Brook · grew from n70
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n160         [Is the village's food supply sufficient for winter?] Tom thinks Piers is over nothing
+             from: day 3 11:49, Tom Brook talking with Piers Thatch · grew from n8
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n161         [Is Piers' cart shortage a symptom of issue?] Lord's cart on eastern road
+             from: day 3 14:31, Beatrix Fenn talking with Isolde Thatch · grew from n54
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n162         [What is causing the village's recent hardship?] Piers Thatch blames others for trouble
+             from: day 3 14:31, Isolde Thatch talking with Beatrix Fenn · grew from n23
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n163         [What is causing the village's recent troubles?] Tom has seen market prices in eastern towns that don't add up for the village market, suggesting someone is behind it
+             from: day 3 14:32, Tom Brook talking with Giles Ashby · grew from n34
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n164         [Are goods being sold fairly in village market?] Giles questions Tom's assumption that there must be a grand scheme behind the low prices
+             from: day 3 14:32, Giles Ashby talking with Tom Brook · grew from n13
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n165         [Does Lettice Ashby owe taxes to village?] Traders won't come here
+             from: day 3 14:32, Giles Ashby talking with Tom Brook · grew from n6
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n166         [Are grain prices fair in Osric village?] Giles Ashby might be involved with traders who are not even here with Giles Ashby and those traders
+             from: day 3 15:59, Beatrix Fenn talking with Piers Thatch · grew from n19
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n167         [Is the village's food supply sufficient for winter?] Beatrix knows Piers' meaning
+             from: day 3 15:59, Beatrix Fenn talking with Piers Thatch · grew from n72
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n168         [Did Giles Ashby pay his tithe on time?] Giles Ashby's tithe has not been coming in this year and nobody is asking the right questions about where it went.
+             from: day 3 16:01, Osric Marsh talking with Simon Fenn · grew from n19
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n169         [Is Giles Ashby a trustworthy business partner?] Giles Ashby operates by finding ways to avoid trouble.
+             from: day 3 16:01, Osric Marsh talking with Simon Fenn · grew from n19
+             inventor: strongly doubts the Church
+             held: 1+0 / 1+0 / 1+0 / 1+0
+n170         [Is Beatrix's hunting license valid?] Giles Ashby turns blind eye
+             from: day 3 16:01, Osric Marsh talking with Simon Fenn · grew from n19
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n171         [Did Giles Ashby pay his tithe on time?] Lord Garen, Osric want proof Giles dodged tithe
+             from: day 3 16:01, Simon Fenn talking with Osric Marsh · grew from n19
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n172         [What happened to the village's recent harvest?] Osric has been saying this is an issue since the harvest.
+             from: day 3 16:01, Simon Fenn talking with Osric Marsh · grew from n1
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n173         [What is causing the village's recent troubles?] Wat is somehow better than the villagers because of his luck with taxes
+             from: day 3 18:07, Isolde Thatch talking with Piers Thatch · grew from n34
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n174         [What happened to the village's recent harvest?] Wat's wheat was blighted, worst of all
+             from: day 3 18:07, Piers Thatch talking with Isolde Thatch · grew from n51
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n175         [Are Hale's fields being unfairly exploited by others?] Wat's fields blight, Wat's cursed
+             from: day 3 18:07, Piers Thatch talking with Isolde Thatch · grew from n155
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n176         [Is Giles accused of theft by Tom?] Giles is accused of theft by some people in the village.
+             from: day 3 18:21, Emma Reeve talking with Tom Brook · grew from n8
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n177         [Does Lettice Ashby owe taxes to village?] Farmers' eyes did not notice tax dodger
+             from: day 3 18:45, Alice Marsh talking with Osric Marsh · grew from n6
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n178         [Is Piers hiding something from the villagers?] Giles knows more than they let on
+             from: day 3 18:45, Osric Marsh talking with Alice Marsh · grew from n93
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n179         [Are grain prices fair in Osric village?] Martinmas crops are stolen
+             from: day 3 18:45, Alice Marsh talking with Osric Marsh · grew from n48
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n180         [Is Piers hiding something from the villagers?] Lettice Ashby has a secret husband
+             from: day 3 18:51, Joan Hale talking with Geoffrey Reeve · grew from n6
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n181         [Are Lettice Ashby's salt carts reliable?] Bandits and empty salt carts trouble Ashwood
+             from: day 3 20:53, Geoffrey Reeve talking with Alice Marsh · grew from n33
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n182         [What is Beatrix's role in village governance?] A small gesture of kindness from Lord Garen could ease tensions in Ashwood.
+             from: day 3 20:53, Alice Marsh talking with Geoffrey Reeve · grew from n31
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n183         [What happened to the village's recent harvest?] Alice's struggles revealed in failed harvest
+             from: day 3 21:03, Alice Marsh talking with Joan Hale · grew from n18
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n184         [Are Hale's fields being unfairly exploited by others?] Wat Hale's fields are in danger of not paying his tithe this year.
+             from: day 3 21:03, Joan Hale talking with Alice Marsh · grew from n101
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n185         [What is happening with the village's water supply?] Old oak tree has secrets
+             from: day 3 22:49, Isolde Thatch talking with Piers Thatch · grew from n142
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n186         [What happened to the village's recent harvest?] Giles Ashby has rotten crops
+             from: day 3 22:49, Piers Thatch talking with Isolde Thatch · grew from n19
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n187         [Is Piers hiding something from the villagers?] Lettice Ashby hides something, Piers' cart fails
+             from: day 3 22:49, Piers Thatch talking with Isolde Thatch · grew from n64
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n188         [What happened to the village's recent harvest?] Piers' poor harvest ruined Lettice Ashby's salt
+             from: day 3 22:49, Isolde Thatch talking with Piers Thatch · grew from n33
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n189         [Is Piers' cart shortage a symptom of issue?] Giles Ashby may have had something to do with the cart not showing up to distract from a real issue.
+             from: day 3 22:49, Isolde Thatch talking with Piers Thatch · grew from n37
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+
+════ REJECTED ════
+Alice Marsh: "She is worried about Lettice Ashby" — not a claim: opens on a pronoun, so it names no one
+Giles Ashby: "Someone might have been playing traders against villagers" — not a claim: opens on a pronoun, so it names no one
+Giles Ashby: "Giles wonders if Tom's defense is just a habit" — not a claim: about the speaker's feelings or part in the talk, not the world
+Tom Brook: "People make assumptions and point fingers at the wrong people when talking about things they don't know" — not a claim: a general saying, not news about anyone in particular
+Giles Ashby: "People like the lord's steward should be watching out for theft from others, not just collecting taxes" — not a claim: a general saying, not news about anyone in particular
+Giles Ashby: "Giles wants to know what Piers Thatch has to do with the situation" — not a claim: a wish or feeling, not a claim about the world
+Beatrix Fenn: "Eastern traders passed through before harvest and seemed shifty" — not a claim: only repeats the setting, which everyone already knows
+Tom Brook: "It takes a lot of time and energy to collect Piers' crops." — not a claim: opens on a pronoun, so it names no one
+Isolde Thatch: "She mentioned that her husband Simon has been traveling a lot." — not a claim: opens on a pronoun, so it names no one
+Piers Thatch: "Someone else must have troubles with the harvest too." — not a claim: opens on a pronoun, so it names no one
+Geoffrey Reeve: "It would be difficult to trust Tom on other matters if he speaks his mind openly" — not a claim: opens on a pronoun, so it names no one
+Geoffrey Reeve: "Some people are trying to shift blame onto Tom for convenience" — not a claim: a general saying, not news about anyone in particular
+Emma Reeve: "There may be hidden truths behind Tom's loud tongue" — not a claim: opens on a pronoun, so it names no one
+Beatrix Fenn: "She saw a cart with the lord's colours on it that seemed out of place near where they usually send their salt carts." — not a claim: opens on a pronoun, so it names no one
+Beatrix Fenn: "Isolde is making excuses for Giles Ashby now that people are talking about not paying their tithe." — not a claim: only says people are talking, not what is true
+Piers Thatch: "Piers accuses Lettice Ashby's debt is to us, eh" — not a claim: about the speaker's feelings or part in the talk, not the world
+Simon Fenn: "Simon worries talking sense can make things worse" — not a claim: about the speaker's feelings or part in the talk, not the world
+Simon Fenn: "This is not the first time Osric has noticed suspicious behavior from eastern traders" — not a claim: opens on a pronoun, so it names no one
+Osric Marsh: "Someone would think that" — not a claim: opens on a pronoun, so it names no one
+Joan Hale: "There might be more to the gossip than just idle chatter in the village." — not a claim: opens on a pronoun, so it names no one
+Tom Brook: "Some people are spreading gossip about Giles in the village." — not a claim: a general saying, not news about anyone in particular
+Aldous Cotter: "Aldous doubts the truth of Tom's accusations." — not a claim: about the speaker's feelings or part in the talk, not the world
+Mary Cotter: "It is unusual for Lettice Ashby to import goods from the eastern traders" — not a claim: opens on a pronoun, so it names no one
+Osric Marsh: "Wat Hale is talking about desperation if Giles' farming methods are better than Osric's" — not a claim: only says people are talking, not what is true
+Beatrix Fenn: "He's always been a bit of an odd one out" — not a claim: opens on a pronoun, so it names no one
+Simon Fenn: "He can keep his wits about him because of his clear purse" — not a claim: opens on a pronoun, so it names no one
+Simon Fenn: "They won't pay" — not a claim: opens on a pronoun, so it names no one
+Geoffrey Reeve: "He talks out of turn and can be loud for its own sake" — not a claim: opens on a pronoun, so it names no one
+Tom Brook: "People often think blaming someone else is an easy way out of their problems." — not a claim: a general saying, not news about anyone in particular
+Rose Brook: "People are speculating about something big happening in the village." — not a claim: a general saying, not news about anyone in particular
+Tom Brook: "Some villagers are talking about things they don't fully understand." — not a claim: only says people are talking, not what is true
+Piers Thatch: "It doesn't seem like something important was left unsaid when they stopped seeing each other." — not a claim: opens on a pronoun, so it names no one
+Piers Thatch: "It's because Piers knows Giles Ashby has been troubled lately, after what happened with his dead brother Lettsie." — not a claim: opens on a pronoun, so it names no one
+Osric Marsh: "He's worried about people like us" — not a claim: opens on a pronoun, so it names no one
+Rose Brook: "Rose advises Osric to focus on being grateful for what they have and worry about taxes later rather than making assumptions about who owes what." — not a claim: about the speaker's feelings or part in the talk, not the world
+Piers Thatch: "Traders from the east are passing through before harvest" — not a claim: only repeats the setting, which everyone already knows
+Beatrix Fenn: "The lord" — not a claim: only repeats the setting, which everyone already knows
+Beatrix Fenn: "There is always a reason for gossip like that." — not a claim: opens on a pronoun, so it names no one
+Giles Ashby: "Some folks are more interested in getting attention than actually helping each other out." — not a claim: a general saying, not news about anyone in particular
+Beatrix Fenn: "It's hard to know what's real and what's just Piers Thatch's way of stirring up trouble." — not a claim: opens on a pronoun, so it names no one
+Wat Hale: "There may be someone who has taken advantage of or cheated on the tax." — not a claim: opens on a pronoun, so it names no one
+Joan Hale: "She has noticed Lettice Ashby pouring something into the old well at dawn." — not a claim: opens on a pronoun, so it names no one
+Giles Ashby: "Her evasiveness about the taxes might be because she knows her taxes are due soon and doesn't want to explain why she hasn't paid yet." — not a claim: opens on a pronoun, so it names no one
+Joan Hale: "She has been pouring something into the old well at dawn." — not a claim: opens on a pronoun, so it names no one
+Joan Hale: "It is always better to wait and see if the harvest is truly poor before making assumptions about taxes." — not a claim: opens on a pronoun, so it names no one
+Emma Reeve: "There is something going on between Tom Brook and Giles Ashby that they are not sharing with the others." — not a claim: opens on a pronoun, so it names no one
+Piers Thatch: "He used to be so cheerful and full of life, now there's just...this emptiness in his eyes." — not a claim: opens on a pronoun, so it names no one
+Tom Brook: "Tom advises Piers to not jump to conclusions and consider other possible explanations for the salt cart's delays." — not a claim: about the speaker's feelings or part in the talk, not the world
+Beatrix Fenn: "People have been saying that Piers' talk is always the first thing to come out when trouble occurs." — not a claim: a general saying, not news about anyone in particular
+Beatrix Fenn: "The old well tastes of iron." — not a claim: only repeats the setting, which everyone already knows
+Giles Ashby: "Giles doubts the accuracy of information about Lettice's connections but suspects something is amiss" — not a claim: about the speaker's feelings or part in the talk, not the world
+Tom Brook: "Someone with influence in Eastern towns who might be behind the low prices" — not a claim: opens on a pronoun, so it names no one
+Beatrix Fenn: "She heard the salt cart had vanished." — not a claim: opens on a pronoun, so it names no one
+Isolde Thatch: "Piers is trying to deflect attention from something else." — not a claim: about the speaker's feelings or part in the talk, not the world
+Emma Reeve: "Some people are saying that Giles Ashby is accused of theft." — not a claim: a general saying, not news about anyone in particular
+Tom Brook: "Nobody accuses Giles Ashby of theft in the village." — not a claim: a general saying, not news about anyone in particular
+Osric Marsh: "Some folk are too busy enjoying the fall weather to think about the next tax bill, doesn't it?" — not a claim: a general saying, not news about anyone in particular
+Joan Hale: "It would be better to give Lettice Ashby the benefit of the doubt before making any accusations." — not a claim: opens on a pronoun, so it names no one
+Geoffrey Reeve: "People like Lettice Ashby can deceive others with their words and actions." — not a claim: a general saying, not news about anyone in particular
+Isolde Thatch: "They were complaining about it breaking down on the way back." — not a claim: opens on a pronoun, so it names no one
+Alice Marsh: "Some villagers are speculating about Lettice Ashby's taxes, but I'm not sure what's causing that doubt - is it because we haven't seen him paying up when he should be?" — not a claim: only a question
+Isolde Thatch: "Someone like Piers Thatch is spreading rumors about Lettice Ashby's not paying taxes." — not a claim: opens on a pronoun, so it names no one
+Isolde Thatch: "Someone who has been in trouble with their lord would be more likely to spread such rumors about Lettice Ashby." — not a claim: opens on a pronoun, so it names no one
+Alice Marsh: "Alice didn't think Lettice Ashby had brought a cart of salt recently, actually... maybe it was one of the other stewards?" — not a claim: only a question
+Joan Hale: "She seems genuinely worried about Isolde Thatch." — not a claim: opens on a pronoun, so it names no one
+Joan Hale: "We don't know if the poor harvest is truly a problem with Wat's fields or someone else's." — not a claim: opens on a pronoun, so it names no one
+Piers Thatch: "He saw Giles and Lettice talking in the old oak before she left this morning." — not a claim: opens on a pronoun, so it names no one
+→ runs/v14-edgy.json  (1194s, 57 voiced, 189 born)

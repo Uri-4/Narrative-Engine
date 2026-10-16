@@ -1,0 +1,606 @@
+// Minds (16 Oct): what villagers feel and mean to do, on top of what they believe. Three layers, of which this file holds
+// the first two (actions come next):
+//   mood   angry / afraid / sad, from what a villager says; fades day by day
+//   goal   the overarching aim ("drive the steward out"), in words; only a strong thread grants one, or the villager
+//          saying outright that they mean to do something. A goal that needs others is a plotline: members, each with a part.
+//   step   the next concrete step toward a goal, chosen by a planner call (MIND.planModel, the bigger model) only when
+//          something changes: a new goal, someone joining, a step done, a step gone stale. Planner calls queue up and run
+//          together at the next update, so the bigger model is loaded once per batch (a swap costs ~3.5 s here).
+//          The talk steps (convince / ask / confront / tell someone) are carried out the next time the two meet: that
+//          meeting is voiced, about the goal, and the speaker is told to do it. watch / meet need movement: not built yet.
+// Goals and moods feed talk: the speaker's prompt says what they mean to do and how they feel, and they steer
+// conversations toward the question their goal grew from. Each villager's part is kept in their own memory (the lines
+// thoughts() adds to their private lore); only a plotline's overall points will go into the setting, once it acts.
+// PLACEHOLDER thresholds and words: what counts as strong, how fast things fade, the mood words, are the designer's call.
+import { generate, embed } from './llm.js';
+
+export const MIND = {
+  on: false,
+  hotShare: 0.3,       // a belief is a strong thread once this share of the village holds it as their main view
+  minConviction: 0.5,  // ...and only its believers at least this sure take up the goal
+  goalFloor: 0.25,     // a goal fading below this is dropped
+  goalFade: 0.85,      // goal strength kept per day (unless something feeds it)
+  moodFade: 0.5,       // mood strength kept per day
+  declared: 0.8,       // strength of a goal the villager said out loud
+  topicWeight: 3,      // how strongly a goal pulls talk toward its question (like salience)
+  every: 360,          // sim minutes between looks for strong threads
+  plotMin: 2,          // members for a group goal to count as a plotline
+  gate: true,          // read a speaker's mood and plans only if their lines carry a plan phrase, or they matter (a sure
+                       // believer of a strong thread, or holding a goal); most conversations are on hot questions, so
+                       // gating on the question saved nothing
+  planModel: 'qwen2.5:7b',   // the planner's model (null: the default)
+  stepChance: 0.7,     // chance a meeting with the person your step names is voiced
+  staleDays: 1,        // a step not done in this long is planned again
+  actionable: false,   // a goal forms only if the planner model judges it can be pursued with the moves the sim has (talk moves).
+                       // OFF: on 12 test aims neither model could judge it (Qwen kept "make the rain stop"; 5-7/12 either model,
+                       // three prompt forms, 16 Oct). Kept for a stronger model (Claude Haiku via serve.py, once there's a key)
+  convinceGain: 0.15,  // a yes to "join me" strengthens the asker's goal by this; a no weakens it by the same
+  convinceLoss: 0.15,  // (the user's rule, 16 Oct); no answer weakens it by a third of that
+  news: true,          // a step that happens is news: a belief born into the two who were there and anyone nearby
+  newsWitness: 1.2,    // ...at this strength for bystanders; the two in it hold it at newsSelf
+  newsSelf: 1.5,
+  witnessRadius: 5,    // tiles, in the open; indoors, everyone in the same building
+  urge: true,          // plot starters are told to say plainly what they mean to do and ask others to join
+  react: true,         // learning of someone's goal (being there, seeing it, hearing it told, or hearing them say it) can make
+                       // you join it or set yourself against it: one rule however you learned it (the user's rule, 16 Oct)
+  reactDrive: 0.45,    // drive needed to act on it (as for a strong thread)
+  heldShare: 0.3,      // you know of a step once its news is at least this share of what you hold on its question
+  targetStrength: 0.7, // the one a goal is aimed at sets against it at this strength
+  kinConviction: 0.6,
+  settingDays: 2,      // an ended plotline stays in the setting this long  // kin of the target lean against it, of the goal's holder for it, as if this sure
+};
+
+const DECLARE = /\b(i'm going to|i am going to|i'll|i will|i mean to|i want to|i intend|i've a mind to|let's|let us|meet me|come with me|join me|we're going to|we will|we'll|i've been meaning to|i've been thinking we should|i aim to|i mean to find)\b/i;
+// Mood and declared aims are read by the model, one call per speaker per conversation. A word list was tried first and
+// failed on real lines: "I fear" is mostly a hedge ("I fear the signs point to trouble"), and talk about others' fear
+// ("folk are too afraid to speak") isn't the speaker's mood.
+const first = a => a.name.split(' ')[0];
+const lensOf = sim => sim.models.find(m => m.def.id === sim.lens) || sim.models[0];
+export function mindOf(sim, id) {
+  sim.mind ||= {};
+  return sim.mind[id] ||= { mood: null, goal: null, memory: [] };
+}
+const remember = (sim, id, text) => { const m = mindOf(sim, id); m.memory.push({ t: sim.t, text }); if (m.memory.length > 6) m.memory.shift(); };
+const when = t => `day ${Math.floor(t / 1440)}`;
+
+// ── what a villager's goal and mood add to their prompt
+export function mindText(sim, a) {
+  if (!MIND.on) return '';
+  const m = mindOf(sim, a.id), out = [];
+  if (m.mood && m.mood.strength >= 0.3) out.push(`You are ${m.mood.strength > 0.7 ? 'deeply ' : ''}${m.mood.kind}.`);
+  if (m.goal && m.goal.strength >= MIND.goalFloor) {
+    const plot = m.goal.plot && sim.plots?.find(p => p.id === m.goal.plot);
+    const others = plot ? Object.keys(plot.members).map(Number).filter(i => i !== a.id).map(i => sim.agents[i].name) : [];
+    const starter = plot && plot.members[a.id]?.part === 'started it';
+    out.push(`What you want to come about: ${m.goal.aim}.` + (others.length ? ` ${others.join(', ')} ${others.length > 1 ? 'want' : 'wants'} the same.` : '') +
+      (MIND.urge && (starter || (m.goal.group && !plot)) ? ` You started this: say plainly what you mean to do, and ask them to join you.` : ` Bring it up when it fits, and sound out whether the other would join you.`));
+    const lead = plot ? mindOf(sim, starterOf(plot))?.goal : m.goal, now = lead?.intents?.[lead.at];
+    if (now) out.push(`What has to happen first: ${now}.`);
+    const step = m.goal.step || (plot && mindOf(sim, starterOf(plot))?.goal?.step);
+    if (step) out.push(m.goal.step ? `Your next step: ${step.text}.` : `The plan: ${step.text}.`);
+  }
+  if (m.memory.length) out.push(`Lately: ${m.memory.map(x => x.text).join(' ')}`);
+  return out.join(' ');
+}
+// ── what goes into the setting (births.js world()): only plotlines, by their outcome; each member's part stays in their own
+// memory. An ended one stays in the setting for MIND.settingDays as how it ended.
+export function plotsText(sim) {
+  if (!MIND.on || !sim.plots?.length) return '';
+  const names = p => Object.keys(p.members).map(i => sim.agents[+i].name);
+  const live = sim.plots.filter(p => p.status !== 'over' && Object.keys(p.members).length >= MIND.plotMin)
+    .map(p => { const n = names(p); return `${n[0]}${n.length > 1 ? ` and ${n.length - 1} other${n.length > 2 ? 's' : ''}` : ''} want to ${p.aim}`; });
+  const ended = sim.plots.filter(p => p.status === 'over' && Object.keys(p.members).length >= MIND.plotMin && sim.t - p.ended.t < MIND.settingDays * 1440)
+    .map(p => `${names(p)[0]} ${p.ended.met ? 'and the others set out to' : 'gave up trying to'} ${p.aim}${p.ended.met ? ', and say it is done' : ''}`);
+  return [...live, ...ended].join('; ');
+}
+const starterOf = plot => Number(Object.keys(plot.members).find(k => plot.members[k].part === 'started it') ?? Object.keys(plot.members)[0]);
+// what to tell a speaker who is meeting the very person their step names
+export function stepNow(sim, a, other) {
+  const st = MIND.on && sim.mind?.[a.id]?.goal?.step;
+  if (st && st.person === other.id && st.status === 'open')
+    return `${first(other)} is in front of you now: this is your chance to ${st.text.replace(/^./, c => c.toLowerCase())}. Do it in this conversation. ` +
+      `Say outright what you mean to do ("I mean to...", "I'll..."), and ${st.move === 'convince' ? `ask ${first(other)} plainly to join you.` : 'say why.'}`;
+  // the one being asked: what the other wants of them
+  const theirs = MIND.on && sim.mind?.[other.id]?.goal;
+  if (theirs?.step?.status === 'open' && theirs.step.move === 'convince' && theirs.step.person === a.id)
+    // context only: they answer by the usual rules (an instruction to answer plainly yes or no was the user's call against, 16 Oct)
+    return `${first(other)} has come to convince you to join them: ${theirs.aim}.` + (theirs.target ? ` Joining would set you against ${theirs.target}.` : '');
+  return '';
+}
+// the extra pull a goal gives its question when choosing what to talk about (sim.chooseTopic)
+export const goalPull = (sim, id, topic) => {
+  if (!MIND.on) return 0;
+  const g = sim.mind?.[id]?.goal;
+  return g && g.topic === topic ? MIND.topicWeight * g.strength : 0;
+};
+
+// ── after a voiced conversation: each speaker's mood and any aim they said out loud
+export async function hearMinds(sim, rec, opts = {}, cat = null) {
+  if (!MIND.on || !rec.dialogue) return;
+  rec.minds = [];
+  for (const who of [rec.a, rec.b].map(i => sim.agents[i])) {
+    const lines = rec.dialogue.split('\n').filter(l => l.toLowerCase().startsWith(first(who).toLowerCase() + ':'));
+    if (!lines.length) continue;
+    const m = mindOf(sim, who.id);
+    if (MIND.gate && !DECLARE.test(lines.join(' ')) && !m.goal && !sureBeliever(sim, who.id)) { rec.mindsSkipped = (rec.mindsSkipped || 0) + 1; continue; }
+    const r = await readMind(first(who), lines, opts);
+    rec.mindsRead = (rec.mindsRead || 0) + 1;
+    if (!r) continue;
+    if (r.feeling) {
+      m.mood = { kind: r.feeling, strength: Math.min(1, (m.mood?.kind === r.feeling ? m.mood.strength : 0) + 0.6), t: sim.t };
+      rec.minds.push({ who: who.id, mood: r.feeling });
+    }
+    // saying a plan out loud: someone who already has a goal is only strengthened in it (their stated words were mostly that
+    // goal in passing, and taken as new aims they split Emma's plot in two: "get to the bottom", "not jump off at ... straw
+    // dogs"); only someone without a goal takes up what they said
+    if (r.aim && m.goal) { m.goal.strength = Math.max(m.goal.strength, MIND.declared); m.goal.said = (m.goal.said || 0) + 1; rec.minds.push({ who: who.id, said: r.aim }); }
+    else if (r.aim && !(await actionable(r.aim, opts)).ok) { (sim.unactionable ||= []).push({ t: sim.t, who: who.id, aim: r.aim }); rec.minds.push({ who: who.id, said: r.aim, unactionable: true }); }
+    else if (r.aim) {
+      const topic = rec.topic && !sim.topics.find(t => t.id === rec.topic)?.open ? rec.topic : null;
+      await setGoal(sim, who.id, { aim: r.aim, group: r.group, topic, from: null, strength: MIND.declared, why: 'said it' });
+      rec.minds.push({ who: who.id, goal: r.aim, group: r.group });
+    }
+    // the other one heard them say it (unless this is the speaker's step talk with them: that's settled in stepOutcome)
+    const other = who.id === rec.a ? rec.b : rec.a, g = m.goal;
+    if (r.aim && g && !(g.step?.status === 'open' && g.step.person === other)) {
+      const re = await react(sim, other, goalShot(sim, who.id, g), `heard ${who.name} say they mean to ${r.aim}`);
+      if (re) rec.minds.push({ ...re, reacted: true });
+    }
+  }
+  await stepOutcome(sim, rec, opts, cat);
+}
+const sureBeliever = (sim, id) => {
+  const lens = lensOf(sim), snap = sim.history.at(-1)?.snap?.[lens.def.id] || {};
+  return sim.topics.some(t => { if (t.open) return false; const v = lens.inst.view(id, t.id);
+    return v.dominant && v.conviction >= MIND.minConviction && (snap[t.id]?.dom?.[v.dominant] || 0) >= MIND.hotShare; });
+};
+
+// Asked as separate plain questions, quote first: one long instruction with a feeling list made the small model tag
+// nearly every line with a feeling (7/22 right on tests/minds) and miss plain "I'll keep an eye on..." aims.
+export const READ = { type: 'object', properties: {
+  plan_quote: { type: 'string' }, aim: { type: 'string' }, needs_others: { type: 'boolean' },
+  plainly_angry: { type: 'boolean' }, plainly_afraid: { type: 'boolean' }, plainly_grieving: { type: 'boolean' } },
+  required: ['plan_quote', 'aim', 'needs_others', 'plainly_angry', 'plainly_afraid', 'plainly_grieving'] };
+export const readPrompt = (name, lines) => [{ role: 'user', content: `What ${name}, a villager, said in a conversation:\n${lines.join('\n')}\n\n` +
+  `plan_quote: copy the words where ${name} says what THEY will do or want to do ("I'll...", "I mean to...", "meet me...", "let's go..."), or "" if there are none. ` +
+  `Telling others what they ought to think or be careful of is not a plan.\n` +
+  `aim: that plan in at most 8 words, starting with a verb; "" if plan_quote is "".\n` +
+  `needs_others: does the plan need several villagers together?\n` +
+  `plainly_angry / plainly_afraid / plainly_grieving: does ${name} show that feeling openly, in their own words (cursing, "I'm sick of", ` +
+  `"I'm frightened", weeping)? Most people in most lines show none of these: answer false unless it is plain. "I fear that..." meaning "I think that..." is false.` }];
+export async function readMind(name, lines, opts = {}) {
+  const r = await generate(readPrompt(name, lines), { format: READ, temperature: 0, seed: opts.seed });
+  if (!r) return null;
+  const feeling = r.plainly_angry ? 'angry' : r.plainly_grieving ? 'sad' : r.plainly_afraid ? 'afraid' : null;
+  // a plan only counts if the speaker said one in plain words: their lines carry a plan phrase (DECLARE), the quote is
+  // really in them, and the aim is a real phrase. On a 4-day run without these the model wrote aims like "Take", "no",
+  // "warns" for lines with no plan in them.
+  const said = lines.join(' ').toLowerCase(), q = (r.plan_quote || '').toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
+  const quoted = q.length >= 2 && q.filter(w => said.includes(w)).length / q.length >= 0.8;
+  // the aim in the speaker's own words where they're enough ("I'll keep an eye on everyone" → "keep an eye on everyone"):
+  // the model's own aim was mostly one word ("Monitor", "Gather")
+  const own = (r.plan_quote || '').trim().replace(/[.!?]+$/, '').replace(/^.*?\b(i'm going to|i am going to|i'll|i will|i mean to|i want to|i intend to|i've a mind to|let's|let us|we're going to|we will|we'll|i've been meaning to|we should)\s+/i, '');
+  const a = own.split(/\s+/).length >= 3 && !/^(i|we|you)\b/i.test(own) ? own : r.aim?.trim().replace(/\.$/, '') || '';
+  const aim = DECLARE.test(said) && quoted && a.split(/\s+/).length >= 3 && !/^(yes|no|none|tell you|say|admit|ask you)\b/i.test(a) ? a.charAt(0).toLowerCase() + a.slice(1) : null;
+  return { feeling, aim, group: !!(aim && r.needs_others), quote: r.plan_quote?.trim() || '' };
+}
+
+// a villager takes up a goal: kept if stronger than the one they have; a group goal joins (or starts) a plotline
+async function setGoal(sim, id, g) {
+  const m = mindOf(sim, id);
+  if (m.goal && m.goal.strength > g.strength && m.goal.aim !== g.aim) return false;
+  // a refresh keeps what the goal has been through (step, repeats, said): rebuilt bare every 6 hours, its repeat count
+  // never reached the limit and Isolde asked Wat the same thing 6 times (run v21-seek-g)
+  const same = m.goal?.aim === g.aim;
+  m.goal = same ? { ...m.goal, ...g, t: m.goal.t, plot: m.goal.plot } : { ...g, t: sim.t, plot: null, step: null };
+  if (!same) remember(sim, id, `On ${when(sim.t)} you resolved to ${g.aim}${g.why === 'said it' ? ', and said so' : ''}.`);
+  if (g.group && !m.goal.plot) {
+    sim.plots ||= [];
+    let plot = g.joinPlot ? sim.plots.find(p => p.id === g.joinPlot) : g.from ? sim.plots.find(p => p.from === g.from && p.status !== 'over') : null;
+    if (!plot) {   // a declared aim joins an open plotline that means the same thing (a stand against one only a stand against:
+                   // "stand against Emma's plan to..." is close in words to Emma's plan itself)
+      const open = sim.plots.filter(p => p.status !== 'over' && !!p.vs === !!g.vs);
+      if (open.length) {
+        const v = await embed([g.aim, ...open.map(p => p.aim)]);
+        if (v) { const cos = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0) / Math.hypot(...a) / Math.hypot(...b);
+          const best = open.map((p, i) => [p, cos(v[0], v[i + 1])]).sort((a, b) => b[1] - a[1])[0];
+          if (best[1] >= 0.8) plot = best[0]; }
+      }
+    }
+    if (!plot) { plot = { id: `p${sim.plots.length + 1}`, aim: g.aim, from: g.from, topic: g.topic, members: {}, t: sim.t, status: 'forming', vs: g.vs ? g.vs.plot || true : undefined }; sim.plots.push(plot); }
+    if (!plot.members[id]) {
+      plot.members[id] = { part: Object.keys(plot.members).length ? (g.part || 'joined') : 'started it', t: sim.t };
+      if (Object.keys(plot.members).length > 1) needPlan(sim, starterOf(plot), `${sim.agents[id].name} joined`);
+    }
+    m.goal.plot = plot.id;
+    if (Object.keys(plot.members).length >= MIND.plotMin && plot.status === 'forming') plot.status = 'gathering';
+  }
+  // a new goal gets a first step: the plot's starter plans for the plot, a lone villager for themselves
+  if (!same && (!m.goal.plot || sim.plots.find(p => p.id === m.goal.plot).members[id].part === 'started it')) needPlan(sim, id, 'new goal');
+  sim.pushLog?.({ t: sim.t, kind: 'mind', ev: 'goal', who: id, aim: g.aim, plot: m.goal.plot });
+  return true;
+}
+
+// ── every MIND.every minutes: moods and goals fade; strong threads grant goals to their surest believers
+// the wronged and the angry act; the content and the loyal hold back
+export const driveOf = (conviction, d, mood) => conviction * (0.5 + 0.5 * d.grievance) * (mood?.kind === 'angry' ? 1 + 0.5 * mood.strength : 1) * (1.2 - 0.4 * d.loyalty);
+// what someone sure of a strong thread would want to come of it, asked once per thread: the outcome, not the first step
+// (the aims used to come out as talk errands, "ask Wat Hale about iron taste": the prompt asked what they'd do, and forbade
+// any charge the belief didn't name. Both dropped on the user's call, 16 Oct)
+export async function threadAim(label, opts = {}) {
+  const r = await generate([{ role: 'user', content: `In a medieval village, many people now believe: "${label}"\n\n` +
+    `Some of them are sure enough to want something to come of it. What outcome would they want?\n` +
+    `who: the person or group it is about, by name, or "none". outcome: what the believers want to bring about, as they would put it, ` +
+    `4 to 10 words, starting with a verb and naming who it is about. Outcomes differ: "find out who fouled the well", ` +
+    `"see Aldous made to answer for it", "drive the steward out of Ashwick", "clear Agnes's name", "warn the village about the bandits", ` +
+    `"stop the miller cheating the poor".\n` +
+    `needs_others: does it need several villagers together?` }], { format: GOAL, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined });   // once per thread: the bigger model
+  if (!r?.outcome?.trim()) return null;
+  let aim = r.outcome.trim().replace(/\.$/, '').replace(/^to\s+/i, ''), who = r.who?.trim();
+  if (!who || /^(none|no one|nobody)$/i.test(who)) who = null;
+  // the model drops the subject ("driven out of the village", "be made to answer"): see who it's about made so
+  if (who && /^(be |made |driven |stopped |brought |forced |punished |exposed |cast )/i.test(aim)) aim = `see ${who} ${aim.replace(/^be /i, '')}`;
+  // "see them punished" with who = Piers → "see Piers punished"
+  if (who && !aim.toLowerCase().includes(who.toLowerCase())) aim = aim.replace(/\b(them|him|her)\b/i, who);
+  return { aim: aim.charAt(0).toLowerCase() + aim.slice(1), target: who, group: !!r.needs_others };
+}
+const GOAL = { type: 'object', properties: { who: { type: 'string' }, outcome: { type: 'string' }, needs_others: { type: 'boolean' } }, required: ['who', 'outcome', 'needs_others'] };
+export async function updateMinds(sim, opts = {}) {
+  if (!MIND.on) return [];
+  const k = MIND.every / 1440;
+  for (const m of Object.values(sim.mind || {})) {
+    if (m.mood && (m.mood.strength *= MIND.moodFade ** k) < 0.15) m.mood = null;
+    if (m.goal && (m.goal.strength *= MIND.goalFade ** k) < MIND.goalFloor) m.goal = null;
+  }
+  const lens = lensOf(sim), snap = sim.history.at(-1)?.snap?.[lens.def.id] || {};
+  sim.threadGoals ||= {};
+  const granted = [];
+  for (const t of sim.topics.filter(t => !t.open)) for (const [cid, share] of Object.entries(snap[t.id]?.dom || {})) {
+    const c = sim.baseClaims.get(cid);
+    if (share < MIND.hotShare || !c || c.doubt || c.dull || c.gone) continue;
+    // one aim per thread, asked once: what someone who believes this would want done
+    if (!(cid in sim.threadGoals)) {
+      const g = await threadAim(c.label, { ...opts, names: sim.agents.map(first) });
+      const ok = g && await actionable(g.aim, opts);
+      if (g && !ok.ok) (sim.unactionable ||= []).push({ t: sim.t, from: cid, aim: g.aim, reason: ok.reason });
+      sim.threadGoals[cid] = g && ok.ok ? g : null;
+    }
+    const g = sim.threadGoals[cid];
+    if (!g) continue;
+    for (const a of sim.agents) {
+      if (a.role === 'child') continue;
+      const v = lens.inst.view(a.id, t.id), d = sim.dispositions[a.id], mood = mindOf(sim, a.id).mood;
+      if (v.dominant !== cid || v.conviction < MIND.minConviction) continue;
+      if (g.target && new RegExp(`\\b${first(a)}\\b`, 'i').test(g.target)) continue;   // no one takes up a goal against themselves
+      if (sim.goalOver?.[cid]?.[a.id] != null) continue;   // they've been through it already
+      const drive = driveOf(v.conviction, d, mood);
+      if (drive < 0.45) continue;
+      if (await setGoal(sim, a.id, { aim: g.aim, target: g.target, group: g.group, topic: t.id, from: cid, strength: Math.min(1, drive), why: c.label })) granted.push({ who: a.id, aim: g.aim });
+    }
+  }
+  if (MIND.news) granted.push(...(await reactToNews(sim)));
+  return granted;
+}
+
+// ── can a goal be pursued with what villagers can do now? Asked of the planner model once, when the goal forms
+// (the user's rule, 16 Oct: "if so let it ride"). Run v21-seek-c spent its four days on "talk less with trader about Piers".
+const ACT = { type: 'object', properties: { first_talk: { type: 'string' }, outcome: { type: 'string' }, actionable: { type: 'boolean' } }, required: ['first_talk', 'outcome', 'actionable'] };
+export async function actionable(aim, opts = {}) {
+  if (!MIND.actionable) return { ok: true };
+  const r = await generate([{ role: 'user', content: `In a medieval village, a villager wants to: ${aim}.\n\n` +
+    `All a villager can do in this world is go and talk to another villager: ${Object.values(MOVES).map(t => t.replace(/[{}]/g, '')).join('; ')}. ` +
+    `They cannot fight, steal, travel away, or make anything happen except through what they say to people.\n` +
+    `first_talk: whom they would go to first, by role or name, and what they would say. outcome: what could change in the village if it worked. ` +
+    `actionable: true only if the aim is clear, is about changing something in the village or finding something out, and talk could get it done. ` +
+    `A vague or muddled aim, a wish about someone's manner, or something talk cannot bring about is false.` }],
+    { format: ACT, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined });
+  return { ok: r ? !!r.actionable : true, reason: r ? `${r.first_talk} → ${r.outcome}` : '' };
+}
+
+// ── steps: planned by the bigger model, only when something changed
+function needPlan(sim, id, why) { (sim.planQueue ||= new Map()).set(id, why); }
+
+const MOVES = {
+  convince: 'talk {person} into joining you',
+  ask: 'ask {person} what they know about {about}',
+  confront: 'confront {person} about {about}',
+  tell: 'tell {person}, who has authority, about {about}',
+  done: 'stop: your aim is met, or you have done all that talking can do',
+};
+// not offered yet: they need moves the sim can't make (all 12 plans on run v21-seek-c were "watch", and went stale)
+//   watch: 'watch {person} or {place} at a time, to find something out',  meet: 'call those with you to meet at {place}',
+const TALK_MOVES = new Set(['convince', 'ask', 'confront', 'tell']);
+const PLACES = ['the tavern', 'the chapel', 'the manor', 'the smithy', 'the old well', 'the mill', 'the low fields', 'the eastern road', 'home'];
+export function planPrompt(sim, id) {
+  const a = sim.agents[id], m = mindOf(sim, id), g = m.goal;
+  const plot = g.plot && sim.plots.find(p => p.id === g.plot);
+  const lens = lensOf(sim), names = i => sim.agents[i].name;
+  const adults = sim.agents.filter(x => x.role !== 'child' && x.id !== id);
+  const withMe = plot ? Object.keys(plot.members).map(Number).filter(i => i !== id) : [];
+  const v = g.topic ? lens.inst.view(id, g.topic) : null;
+  const same = g.topic ? adults.filter(x => !withMe.includes(x.id) && lens.inst.view(x.id, g.topic).dominant === v?.dominant).map(x => x.name) : [];
+  const other = g.topic ? adults.filter(x => { const d = lens.inst.view(x.id, g.topic).dominant; return d && d !== v?.dominant; }).map(x => x.name) : [];
+  const refused = plot ? Object.entries(plot.refused || {}).map(([i]) => names(+i)) : [];
+  const asked = Object.entries(m.asked || {}).filter(([, t]) => sim.t - t < 1440).map(([i]) => names(+i));
+  const people = adults.map(x => `${x.name} (${x.role === 'farmer' ? 'farmer' : x.role})`).join('; ');
+  return [{ role: 'user', content: `You are ${a.name}, ${a.role === 'farmer' ? 'a farmer' : `the village ${a.role}`}, in the village of Ashwick.\n` +
+    `What you want to come about: ${g.aim}.` + (g.why && g.why !== 'said it' ? ` Because people are saying: "${g.why}".` : '') + '\n' +
+    (g.intents ? `What must come true for it, in order:\n${g.intents.map((x, i) => `${i + 1}. ${x}${i < g.at ? ' (done)' : i === g.at ? ' (now)' : ''}`).join('\n')}\n` : '') +
+    (withMe.length ? `With you: ${withMe.map(names).join(', ')}.\n` : '') +
+    (same.length ? `Think as you do, but not with you yet: ${same.join(', ')}.\n` : '') +
+    (refused.length ? `Refused to join: ${refused.join(', ')}.\n` : '') +
+    (asked.length ? `Asked lately, no answer yet (leave them a while): ${asked.join(', ')}.\n` : '') +
+    (other.length ? `Think otherwise: ${other.join(', ')}.\n` : '') +
+    (m.memory.length ? `What has happened so far: ${m.memory.map(x => x.text).join(' ')}\n` : '') +
+    `Villagers: ${people}.\n\n` +
+    (g.group && withMe.length < 3 ? `This needs others, and you have ${withMe.length ? 'only ' + withMe.length : 'no one'} with you: ` +
+      `unless something more pressing has happened, your next step is to convince someone to join you` +
+      (same.length ? `, best one of those who think as you do` : `, someone who isn't against you and hasn't refused`) + ` (not someone already with you).\n` : '') +
+    (g.intents ? `now_done: has what has happened already achieved the one marked (now)? If so, choose a step toward the one after it.\n` : '') +
+    `Choose your next step, one of:\n${Object.entries(MOVES).map(([k, t]) => `- ${k}: ${t}`).join('\n')}\n` +
+    `If you choose done: aim_met, did it come about?\n` +
+    `person: who it involves (a name from the villagers, or "none"); place: where, if it matters; about: what, in a few words; ` +
+    `step: the step in at most 12 words, as you'd put it to yourself ("get Simon to stand with me at the reeve's door").` }];
+}
+const planSchema = (sim, first) => ({ type: 'object', properties: {
+  ...(first ? {} : { now_done: { type: 'boolean' } }),
+  move: { type: 'string', enum: Object.keys(MOVES) }, person: { type: 'string', enum: [...sim.agents.filter(x => x.role !== 'child').map(x => x.name), 'none'] },
+  place: { type: 'string', enum: [...PLACES, 'none'] }, about: { type: 'string' }, step: { type: 'string' }, aim_met: { type: 'boolean' } },
+  required: [...(first ? [] : ['now_done']), 'move', 'person', 'place', 'about', 'step', 'aim_met'] });
+// what must come true, in order, for the goal's outcome to come about: states of the world, not things to do
+const INTENTS = { type: 'object', properties: { milestones: { type: 'array', items: { type: 'string' }, minItems: 2, maxItems: 4 } }, required: ['milestones'] };
+export async function planIntents(sim, id, opts = {}) {
+  const a = sim.agents[id], g = mindOf(sim, id).goal;
+  const r = await generate([{ role: 'user', content: `In the medieval village of Ashwick, ${a.name} wants to ${g.aim}.` +
+    (g.why && g.why !== 'said it' ? ` People are saying: "${g.why}".` : '') + `\n\n` +
+    `milestones: the 2 to 4 things that must have come true, in order, for that to happen. Each is a state of affairs, ` +
+    `not an action: what is known, who believes it, who has taken a side, who has been made to answer. At most 10 words each. ` +
+    `The last one is the outcome itself.` }], { format: INTENTS, temperature: 0.3, seed: opts.seed, model: MIND.planModel || undefined });
+  const it = (r?.milestones || []).map(x => String(x).trim().replace(/\.$/, '')).filter(x => x.split(/\s+/).length >= 2).slice(0, 4);
+  return it.length >= 2 ? it : null;
+}
+export async function planStep(sim, id, opts = {}) {
+  const g0 = mindOf(sim, id).goal;
+  // the intents: written once, by a call of their own (asked together with the step, the planner copied the examples word for
+  // word or listed talk moves as intents, "convince Tom Brook into joining": tests/minds plan, 16 Oct)
+  if (!g0.intents) { const it = await planIntents(sim, id, opts); if (it) { g0.intents = it; g0.at = 0; } }
+  const r = await generate(planPrompt(sim, id), { format: planSchema(sim, !g0.intents), temperature: 0.3, seed: opts.seed, model: MIND.planModel || undefined });
+  // after that each plan says whether the current one is done
+  if (g0.intents && r?.now_done && g0.at < g0.intents.length) {
+    g0.at++;
+    remember(sim, id, `On ${when(sim.t)} you had ${g0.intents[g0.at - 1].replace(/^./, c => c.toLowerCase())}.`);
+  }
+  if (r?.move === 'done') return { move: 'done', text: r.step?.trim() || 'stop', met: !!r.aim_met, t: sim.t };
+  if (g0.intents && g0.at >= g0.intents.length) return { move: 'done', text: 'everything you set out to do is done', met: true, t: sim.t };
+  if (!r?.step?.trim()) return null;
+  const person = sim.agents.find(x => x.name === r.person && x.id !== id);
+  if (TALK_MOVES.has(r.move) && !person) return null;   // a talk step needs someone to talk to (checked first: run v21-seek-i crashed)
+  // asked within the day with no answer: Emma asked Wat 8 times running on run v21-seek-d
+  if (r.move === 'convince' && sim.t - (mindOf(sim, id).asked?.[person.id] ?? -1e9) < 1440) return null;
+  // the same step with the same person as the one just done ends the goal (Piers, Tom and Osric asked Alice the same
+  // thing 12 times on run v21-seek-e: the goal was itself one step)
+  // (a second time is allowed: on run v21-seek-f ending at once cut Emma's plot after one talk)
+  const g = mindOf(sim, id).goal, last = g.step;
+  if (last?.status === 'done' && last.move === r.move && last.person === person?.id) {
+    g.repeats = (g.repeats || 0) + 1;
+    if (g.repeats >= 2) return { move: 'done', text: `nothing more to gain from going to ${person.name} again`, t: sim.t };
+  } else g.repeats = 0;
+  const plot = mindOf(sim, id).goal.plot && sim.plots.find(p => p.id === mindOf(sim, id).goal.plot);
+  if (r.move === 'convince' && plot && (plot.members[person.id] || plot.refused?.[person.id] != null)) return null;   // already in, or said no
+  // never recruit the one the goal is aimed at (Geoffrey "convinced" Lettice to join making Lettice care, run v21-seek-h)
+  const tgt = mindOf(sim, id).goal.target;
+  if (r.move === 'convince' && tgt && new RegExp(`\\b${first(person)}\\b`, 'i').test(tgt)) return null;
+  return { move: r.move, person: person?.id ?? null, place: r.place === 'none' ? null : r.place, about: r.about?.trim() || '', text: r.step.trim().replace(/\.$/, ''), t: sim.t, status: 'open' };
+}
+// a goal is over: remembered by its holder (and, for a plot's starter, by every member: the plot ends)
+function endGoal(sim, id, how, met = false) {
+  const m = mindOf(sim, id), g = m.goal; if (!g) return;
+  remember(sim, id, `On ${when(sim.t)} you stopped trying to ${g.aim}: ${how}.`);
+  (sim.goalsDone ||= []).push({ t: sim.t, who: id, aim: g.aim, how, met, plot: g.plot, intents: g.intents, at: g.at });
+  const plot = g.plot && sim.plots.find(p => p.id === g.plot);
+  if (plot && plot.members[id]?.part === 'started it') {
+    plot.status = 'over'; plot.ended = { t: sim.t, how, met };
+    for (const k of Object.keys(plot.members).map(Number).filter(k => k !== id)) {
+      remember(sim, k, `On ${when(sim.t)} ${sim.agents[id].name} gave up trying to ${g.aim}.`);
+      if (mindOf(sim, k).goal?.plot === plot.id) mindOf(sim, k).goal = null;
+    }
+  }
+  m.goal = null; sim.agents[id].seek = null;
+  // the thread that gave it isn't handed out again to them
+  if (g.from) ((sim.goalOver ||= {})[g.from] ||= {})[id] = sim.t;
+}
+// run the queued planner calls (at updateMinds: one model load for the batch); stale steps are planned again
+export async function runPlans(sim, opts = {}) {
+  for (const [id, m] of Object.entries(sim.mind || {})) {
+    const st = m.goal?.step;
+    if (st?.status === 'open' && sim.t - st.t >= MIND.staleDays * 1440) needPlan(sim, +id, 'stale');
+  }
+  const out = [];
+  for (const [id, why] of sim.planQueue || []) {
+    const m = mindOf(sim, id);
+    if (!m.goal) continue;
+    const t0 = Date.now(), st = await planStep(sim, id, opts);
+    (sim.planLog ||= []).push({ t: sim.t, who: id, why, aim: m.goal.aim, step: st, ms: Date.now() - t0 });
+    if (st?.move === 'done') { out.push({ who: id, why, step: st }); endGoal(sim, id, st.text, st.met); continue; }
+    if (st) {
+      m.goal.step = st; out.push({ who: id, why, step: st });
+      // a talk step: go and find them (village.js), for up to a day
+      if (TALK_MOVES.has(st.move)) sim.agents[id].seek = { target: st.person, until: sim.t + 1440 };
+    }
+  }
+  sim.planQueue?.clear();
+  return out;
+}
+// should this meeting be voiced because one of them has a step naming the other?
+export function stepMeeting(sim, e) {
+  if (!MIND.on) return null;
+  for (const [x, y] of [[e.speaker, e.listener], [e.listener, e.speaker]]) {
+    const st = sim.mind?.[x]?.goal?.step;
+    if (st?.status === 'open' && TALK_MOVES.has(st.move) && st.person === y) return { by: x, step: st };
+  }
+  return null;
+}
+// after a step's conversation: was it done, and did a "convince" work? (one small call, only for step talks)
+// Did the one asked say yes? By their own words: the small model answered "yes" for 9 of 9 recruiting talks however they
+// went (tests/minds "joins"), quote or no quote. So: phrases of yes and of no in the asked one's lines; the model is asked
+// only when a line has both.
+const YES = /\b(aye|yes|i'll help|i will help|happy to help|glad to help|count me in|i'm with you|i am with you|i'll join|i will join|i'll come|i'll stand|i'll do it|i'll do that|you can count on me|gladly|i'll go with you|i'll tell (them|everyone|anyone|the others)|i'll keep an eye|i'll watch)\b/i;
+const NO = /\b(not me|i won't|i will not|i'll not|count me out|leave me out|i'd rather not|i'll have no part|find someone else|do your own|no part of|i can't help you|no interest|not my (business|concern|place)|nothing to do with (it|this|that)|leave it be|stay out of|keep out of)\b/i;
+const JOIN = { type: 'object', properties: { answer: { type: 'string', enum: ['yes', 'no'] } }, required: ['answer'] };
+export async function joinVerdict(dialogue, asker, asked, aim, opts = {}) {
+  const theirs = dialogue.split('\n').filter(l => l.toLowerCase().startsWith(asked.toLowerCase() + ':')).map(l => l.slice(l.indexOf(':') + 1));
+  const yes = theirs.some(l => YES.test(l)), no = theirs.some(l => NO.test(l));
+  if (yes !== no) return yes ? 'agreed' : 'refused';
+  if (!yes) return 'undecided';
+  const r = await generate([{ role: 'user', content: `${asker} asked ${asked} to join them: ${aim}. ${asked} answered:\n${theirs.join('\n')}\n\nanswer: in the end, is ${asked} saying yes or no?` }],
+    { format: JOIN, temperature: 0, seed: opts.seed });
+  return r?.answer === 'no' ? 'refused' : r?.answer === 'yes' ? 'agreed' : 'undecided';
+}
+
+const MOVE_SEEN = { confront: 'confront', tell: 'go to', ask: 'questioning', convince: 'trying to win over' };
+async function stepOutcome(sim, rec, opts, cat) {
+  for (const [x, y] of [[rec.a, rec.b], [rec.b, rec.a]]) {
+    const m = mindOf(sim, x), st = m.goal?.step;
+    if (st?.status !== 'open' || st.person !== y || !TALK_MOVES.has(st.move)) continue;
+    const X = sim.agents[x], Y = sim.agents[y];
+    st.status = 'done'; st.done = sim.t; X.seek = null;
+    let result = '';
+    if (st.move === 'convince') {
+      result = await joinVerdict(rec.dialogue, first(X), first(Y), m.goal.aim, opts);
+      (m.asked ||= {})[y] = sim.t;
+      // each yes makes the goal stronger, each no weaker; enough refusals and they give it up
+      m.goal.strength = Math.min(1, Math.max(0, m.goal.strength + (result === 'agreed' ? MIND.convinceGain : result === 'undecided' ? -MIND.convinceLoss / 3 : -MIND.convinceLoss)));
+      // saying yes isn't enough if they hold the other answer to the goal's question with some conviction (all 5 asked said yes)
+      if (result === 'agreed' && m.goal.topic) {
+        const lens = lensOf(sim), vx = lens.inst.view(x, m.goal.topic), vy = lens.inst.view(y, m.goal.topic);
+        if (vy.dominant && vy.dominant !== vx.dominant && vy.conviction > 0.5) result = 'said yes, but holds the other view';
+      }
+      // a yes joins the asker's plot: if the asker was alone in it, the plot starts now, with them as its starter
+      if (result === 'agreed' && !m.goal.plot) {
+        sim.plots ||= [];
+        const plot = { id: `p${sim.plots.length + 1}`, aim: m.goal.aim, from: m.goal.from, topic: m.goal.topic, members: { [x]: { part: 'started it', t: sim.t } }, t: sim.t, status: 'forming' };
+        sim.plots.push(plot); m.goal.plot = plot.id; m.goal.group = true;
+      }
+      if (result === 'agreed') await setGoal(sim, y, { aim: m.goal.aim, target: m.goal.target, group: true, topic: m.goal.topic, from: m.goal.from, strength: Math.max(0.6, m.goal.strength * 0.9), why: m.goal.why, part: `persuaded by ${X.name}` });
+      if (result !== 'agreed' && result !== 'undecided') { const plot = sim.plots?.find(p => p.id === m.goal.plot); if (plot) (plot.refused ||= {})[y] = sim.t; remember(sim, y, `On ${when(sim.t)} ${X.name} asked you to ${m.goal.aim}, and you refused.`); }
+    }
+    // what they said back, so the next plan knows what was learned
+    const reply = rec.dialogue.split('\n').filter(l => l.toLowerCase().startsWith(first(Y).toLowerCase() + ':')).map(l => l.slice(l.indexOf(':') + 1).trim());
+    const words = reply.length ? ` ${first(Y)} said: "${reply.join(' ').split(/\s+/).slice(0, 30).join(' ')}${reply.join(' ').split(/\s+/).length > 30 ? '...' : ''}"` : '';
+    remember(sim, x, `On ${when(sim.t)} you ${st.text.replace(/^./, c => c.toLowerCase())}${result ? `: ${first(Y)} ${result}` : ''}.${words}`);
+    if (st.move !== 'convince') remember(sim, y, `On ${when(sim.t)} ${X.name} came to you: ${st.move === 'confront' ? 'confronted you' : st.move === 'ask' ? 'asked what you knew' : 'told you'} about ${st.about || m.goal.aim}.`);
+    rec.minds.push({ who: x, step: st.text, move: st.move, with: y, result });
+    if (cat) for (const w of news(sim, cat, rec, x, y, st, result, m.goal) || []) {
+      const r = await react(sim, w, goalShot(sim, x, m.goal), w === y ? `${X.name} came to you to ${m.goal.aim}` : `saw ${X.name} ${MOVE_SEEN[st.move]} ${Y.name}`);
+      if (r) rec.minds.push({ ...r, reacted: true });
+    }
+    if (!m.goal) continue;
+    if (m.goal.strength < MIND.goalFloor) { endGoal(sim, x, 'too many turned you down'); continue; }
+    needPlan(sim, x, `step done${result ? ` (${result})` : ''}`);
+  }
+}
+
+// ── news: what happened at a step, as a belief the village can pass on. Born into the two who were there and whoever was
+// near enough to see (MIND.witnessRadius in the open, the same building indoors); after that it spreads like any rumour.
+// The wording is a fixed form per move: what happened, never why (the why is for the village to argue over).
+export function witnesses(sim, x, y) {
+  const a = sim.agents[x];
+  return sim.agents.filter(o => o.id !== x && o.id !== y &&
+    (a.inside ? o.inside === a.inside : !o.inside && Math.hypot(o.x - a.x, o.y - a.y) <= MIND.witnessRadius)).map(o => o.id);
+}
+function news(sim, cat, rec, x, y, st, result, goal) {
+  if (!MIND.news) return;
+  const X = sim.agents[x].name, Y = sim.agents[y].name, about = st.about || goal.aim;
+  const [label, question] =
+    st.move === 'confront' ? [`${X} confronted ${Y} about ${about}`, `Why did ${first(sim.agents[x])} confront ${first(sim.agents[y])}?`]
+    : st.move === 'tell' ? [`${X} went to ${Y} about ${about}`, `What did ${first(sim.agents[x])} tell ${first(sim.agents[y])}?`]
+    : st.move === 'ask' ? [`${X} has been asking ${Y} about ${about}`, `Why is ${first(sim.agents[x])} asking about ${about}?`]
+    : result === 'agreed' ? [`${Y} has joined ${X} to ${goal.aim}`, `What are ${first(sim.agents[x])} and ${first(sim.agents[y])} planning?`]
+    : result === 'refused' ? [`${Y} refused to join ${X} to ${goal.aim}`, `Why did ${first(sim.agents[y])} turn ${first(sim.agents[x])} down?`]
+    : [`${X} tried to get ${Y} to ${goal.aim}`, `What is ${first(sim.agents[x])} after?`];
+  // the same move between the same two again is the same news, told again: Tom confronting Beatrix three times made three
+  // questions on run v22-news-a
+  const key = `${st.move}|${result === 'agreed' || result === 'refused' ? result : ''}|${x}|${y}`;
+  const known = (sim.newsKeys ||= {})[key], e = known && cat.entries.get(known) && !sim.baseClaims.get(known)?.gone ? cat.entries.get(known)
+    : cat.birth({ label, topic: null, newTopic: question, value: 0.7, from: goal.from || null, origin: { kind: 'event', t: rec.t, by: x, with: y, move: st.move } });
+  sim.newsKeys[key] = e.id;
+  (sim.newsOf ||= {})[e.id] = { by: x, goal: goalShot(sim, x, goal), move: st.move };
+  sim.whisper(x, e.id, MIND.newsSelf, 'was there'); sim.whisper(y, e.id, MIND.newsSelf, 'was there');
+  const seen = witnesses(sim, x, y);
+  for (const w of seen) sim.whisper(w, e.id, MIND.newsWitness, 'saw it');
+  (rec.news ||= []).push({ claim: e.id, label: e.label, again: !!known, witnesses: seen });
+  return [y, ...seen];
+}
+
+// ── reacting to someone else's goal. However you learn of it (you were there, you saw it, someone told you, or they
+// said it to you), the same rule: if you share their view of its question (or are kin to them) and are driven enough,
+// you take it up and join them; if you hold the other view, are kin to the one it's aimed at, or are that one, you set
+// yourself against it. Standing against a goal is itself a goal (and a plotline others can join); hearing of a stand
+// against, those on the first side join the first goal rather than standing against the stand.
+// PLACEHOLDER words and thresholds (MIND.react*), the designer's call.
+const goalShot = (sim, x, g) => ({ aim: g.aim, target: g.target || null, topic: g.topic || null, from: g.from || null, plot: g.plot || null,
+  side: g.topic ? lensOf(sim).inst.view(x, g.topic).dominant : null, vs: g.vs || null, by: x });
+const named = (a, who) => !!who && new RegExp(`\\b${first(a)}\\b`, 'i').test(who);
+function ensurePlot(sim, x) {
+  const m = mindOf(sim, x);
+  if (m.goal.plot) return;
+  sim.plots ||= [];
+  // two who got the same goal from the same thread are one plotline (run v23-react-a had two "tell Wat about his whereabouts")
+  const same = sim.plots.find(p => p.status !== 'over' && !p.vs === !m.goal.vs && p.aim === m.goal.aim);
+  if (same) { same.members[x] = { part: 'had the same aim', t: sim.t }; m.goal.plot = same.id; m.goal.group = true; return; }
+  const plot = { id: `p${sim.plots.length + 1}`, aim: m.goal.aim, from: m.goal.from, topic: m.goal.topic, members: { [x]: { part: 'started it', t: sim.t } }, t: sim.t, status: 'forming' };
+  sim.plots.push(plot); m.goal.plot = plot.id; m.goal.group = true;
+}
+export async function react(sim, id, g, how) {
+  if (!MIND.on || !MIND.react || id === g.by) return null;
+  const a = sim.agents[id], X = sim.agents[g.by];
+  if (a.role === 'child') return null;
+  const seen = ((sim.reacted ||= {})[id] ||= {}), key = `${g.by}|${g.aim}`;
+  if (key in seen) return null;
+  const m = mindOf(sim, id), plot = g.plot && sim.plots?.find(p => p.id === g.plot);
+  if (m.goal?.aim === g.aim || plot?.members[id] || (g.vs && m.goal?.aim === g.vs.aim)) return (seen[key] = null);
+  const lens = lensOf(sim), v = g.topic ? lens.inst.view(id, g.topic) : null, d = sim.dispositions[id], mood = m.mood;
+  const tgt = sim.agents.find(o => named(o, g.target));
+  let side = null, sure = 0;
+  if (named(a, g.target)) { side = 'against'; sure = 1; }
+  else if (v?.dominant && v.conviction >= MIND.minConviction) { side = v.dominant === g.side ? 'for' : 'against'; sure = v.conviction; }
+  else if (tgt && tgt.family === a.family) { side = 'against'; sure = MIND.kinConviction; }
+  else if (X.family === a.family) { side = 'for'; sure = MIND.kinConviction; }
+  if (!side) return (seen[key] = null);
+  const drive = side === 'against' && named(a, g.target) ? MIND.targetStrength : driveOf(sure, d, mood);
+  if (drive < MIND.reactDrive) return (seen[key] = null);
+  seen[key] = side;
+  let goal;
+  if (side === 'for') {
+    if (plot?.refused?.[id] != null || (g.from && sim.goalOver?.[g.from]?.[id] != null)) return null;   // they said no / they're done with it
+    if (plot?.status === 'over' || !sim.mind[g.by]?.goal || sim.mind[g.by].goal.aim !== g.aim) return null;   // nothing left to join
+    ensurePlot(sim, g.by);
+    goal = { joinPlot: sim.mind[g.by].goal.plot, aim: g.aim, target: g.target, group: true, topic: g.topic, from: g.from, vs: g.vs, strength: Math.min(1, drive) * 0.9, why: how, part: `${how}, joined ${X.name} unasked` };
+  } else if (g.vs) {   // against a stand against: join the first goal, if its holder still has it
+    const h = sim.mind?.[g.vs.by]?.goal;
+    if (!h || h.aim !== g.vs.aim || id === g.vs.by) return null;
+    ensurePlot(sim, g.vs.by);
+    goal = { joinPlot: h.plot, aim: h.aim, target: h.target, group: true, topic: h.topic, from: h.from, strength: Math.min(1, drive) * 0.9, why: how, part: `${how}, joined ${sim.agents[g.vs.by].name} unasked` };
+  } else {
+    goal = { aim: `stand against ${X.name}'s plan to ${g.aim}`, target: X.name, group: true, topic: g.topic, from: null, vs: g, strength: Math.min(1, drive), why: how };
+  }
+  if (!(await setGoal(sim, id, goal))) return null;
+  remember(sim, id, `On ${when(sim.t)} you ${how}, and resolved to ${goal.aim}.`);
+  sim.pushLog?.({ t: sim.t, kind: 'mind', ev: 'react', who: id, side, aim: goal.aim, how });
+  return { who: id, aim: goal.aim, side, how };
+}
+// everyone who has come to hold a step's news since the last look (most by hearing it told) reacts to it
+async function reactToNews(sim) {
+  const lens = lensOf(sim), out = [];
+  for (const [cid, n] of Object.entries(sim.newsOf || {})) {
+    const c = sim.baseClaims.get(cid);
+    if (!c || c.gone) continue;
+    for (const a of sim.agents) {
+      const h = lens.inst.view(a.id, c.topic).held.find(x => x.root === cid);
+      if (!h || h.w < MIND.heldShare) continue;
+      const r = await react(sim, a.id, n.goal, `heard that ${c.label}`);
+      if (r) out.push(r);
+    }
+  }
+  return out;
+}

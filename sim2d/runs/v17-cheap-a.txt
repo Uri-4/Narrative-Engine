@@ -1,0 +1,1003 @@
+seed 5, 28 villagers, voicing 3.4000000000000004% of adult talks, lens "evidence"
+
+── day 0 02:21 · Osric Marsh & Alice Marsh · open · BORN
+   Osric: I don't see how the chapel's troubles can be connected to our harvest failing so badly this year.
+   Alice: I do hope it's not some sign of trouble for us, too - a bad harvest is bad enough without worrying about what might come after.
+   Osric: It feels strange when the world starts to go wrong and you can't quite find the source.
+   Alice: It does seem like we're looking for answers in the wrong places. I've been thinking about how Wat's fields were hit hardest by the blight - perhaps there's something he should be looking at himself?
+   ⇒ born      Osric Marsh: "Osric knows chapel troubles are not harvest"
+   ⇒ born      Alice Marsh: "A bad harvest is a sign of trouble for them too."
+   ⇒ born      Alice Marsh: "Wat's fields were hit hardest by the blight so there might be something he should look at himself"
+   ⇒ vague     Osric Marsh: "Osric feels strange when the world starts to go wrong and he can't find the source."  [not a claim: a wish or feeling, not a claim about the world]
+
+── day 0 11:55 · Tom Brook & Giles Ashby · t2 · BORN
+   Tom: I don't know about the blight being a natural thing, you've been farming alongside Wat all these years, have you ever seen him like that before?
+   Giles: You can't just dismiss it because he's always been reliable. I've worked those low fields myself, and the blight was a curse, but that doesn't mean Wat had nothing to do with it.
+   Tom: You'd think if he'd done something wrong, someone would have said by now, wouldn
+   Giles: You seem to be looking for someone to blame, rather than just looking at the facts. That's a habit of yours when things don't go your way, isn't it?
+   ⇒ born      Giles Ashby: "Tom blames others, looks for blame"
+   ⇒ born      Tom Brook: "Wat has never had blight"
+   ⇒ born      Giles Ashby: "Giles knows blight was a curse"
+   ⇒ vague     Tom Brook: "If Wat had done something wrong, someone would have spoken up by now, as they often do when he is involved in disputes with other villagers."  [not a claim: only a what-if]
+
+── day 0 14:40 · Beatrix Fenn & Giles Ashby · open · BORN
+   Beatrix: It's not like the blight just appeared on Wat's fields, is it?
+   Giles: Wat's got a good eye for his land, he knows what's normal and what's not. Maybe something in the land itself was... off.
+   Beatrix: If that's the case, then maybe we should look at our own lands before blaming Wat or accusing him of something that might be just bad luck.
+   Giles: Maybe you've noticed some things in your land, like how Piers Thatch's oxen have been struggling lately?
+   ⇒ born      Giles Ashby: "Piers Thatch's oxen are struggling"
+   ⇒ born      Giles Ashby: "Wat has a good eye for his land and knows what is normal and abnormal"
+   ⇒ born      Beatrix Fenn: "Beatrix notices blight in her land"
+   ⇒ duplicate Beatrix Fenn: "Blight on Wat's fields"  ≈ n3 (shares 100% of its words)
+
+── day 1 03:06 · Simon Fenn & Beatrix Fenn · t2 · BORN
+   Simon: I saw Wat and his wife Joan talking last market day, said they were going to try new seeds this spring, but their land was poor, even after the blight came.
+   Beatrix: You should be using those new seeds on your own land then, instead of just speculating about what might've worked for Wat.
+   Simon: I know I've got my own struggles, but some things feel...off. Like the talk of Wat's fields being spared or whatever, it doesn't seem right to me, you hear?
+   Beatrix: You'd think a man with a wife to feed would know what works for his own farm, but maybe he's not been out to the fields yet.
+   ⇒ born      Simon Fenn: "Blight came, land was poor"
+   ⇒ restated  Simon Fenn: "Wat's fields are spared"  ≈ n3 (shares 67% of its words)
+   ⇒ vague     Beatrix Fenn: "Simon doesn't know what works for his own farm"  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Beatrix Fenn: "Simon should be using new seeds on his own land."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 1 07:00 · Piers Thatch & Beatrix Fenn · t2 · BORN
+   Piers: That's just what Wat says when asked about the blight - always saying he didn't plant enough crop rotation, like that's our problem not his.
+   Beatrix: Maybe it's not him who's got a problem, but rather someone else whose crop was supposed to have been helped by Wat's... whatever it is he does.
+   Piers: Somebody's always expecting others to fix their own problems.
+   Beatrix: What if it's because nobody can fix anyone's problems?
+   ⇒ born      Piers Thatch: "Piers has a negative attitude towards people who ask for help with their problems."
+   ⇒ born      Piers Thatch: "Blight causes failure, blame others"
+   ⇒ vague     Beatrix Fenn: "Someone else's crop was supposed to have been helped by Wat's supposed 'crop rotation' method."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Beatrix Fenn: "Nobody can fix anyone's problems and Piers is aware of this."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 1 07:13 · Piers Thatch & Tom Brook · t3 · BORN
+   Piers: What's that supposed to mean? You think you can just walk away from a problem like that without saying a word?
+   Tom: You're making it sound like I'm the one who needs explaining.
+   Piers: You're looking for sympathy now, after you've been running your mouth about traders coming and going in our village.
+   Tom: You think every conversation is an excuse to air grievances?
+   ⇒ born      Tom Brook: "Piers misinterprets Tom as troublemaker"
+   ⇒ born      Tom Brook: "Piers is overly critical and judgmental."
+   ⇒ born      Piers Thatch: "Tom has not addressed issue openly"
+   ⇒ born      Piers Thatch: "Tom is defensive and unwilling to listen"
+
+── day 1 08:28 · Beatrix Fenn & Giles Ashby · t2 · BORN
+   Beatrix: I've been thinking, what if the land wasn't just blighted, but... worn out? From years of poor soil and neglect, it's simply given up.
+   Giles: You're too soft on Wat, that one's never been good with his crops.
+   Beatrix: I've seen him looking at his wife after those failed harvests, like he's searching for someone or something to blame.
+   Giles: You think the fault lies with Wat, but I saw him talking to Piers Thatch just before harvest, and they were going over the fields that day. Maybe it was a mistake on his part, not on his wife's.
+   ⇒ born      Beatrix Fenn: "Wat blames his wife"
+   ⇒ born      Giles Ashby: "Piers Thatch may have made a mistake on the day of the harvest, not Wat"
+   ⇒ born      Giles Ashby: "Crops are bad with him"
+   ⇒ born      Beatrix Fenn: "Poor soil and neglect"
+
+── day 1 08:36 · Isolde Thatch & Beatrix Fenn · t2 · BORN
+   Isolde: I've seen Wat's fields before, they're usually the ones to give us a scare when something goes wrong with the crops.
+   Beatrix: You seem to think it might be his fault that this time he wasn't prepared.
+   Isolde: I'm not saying that. I just know Wat's fields can take a beating and still produce something good if you tend them right. Maybe there's more to it than I saw when I walked by last week.
+   Beatrix: You think the soil might have been poor this year, don't you?
+   ⇒ born      Beatrix Fenn: "Wat might be responsible."
+   ⇒ born      Isolde Thatch: "Wat's fields can produce good crops if tended properly."
+   ⇒ born      Isolde Thatch: "Wat's fields are familiar to Isolde"
+   ⇒ vague     Beatrix Fenn: "The soil in Wat's fields was poor this year."  [not a claim: only repeats the setting, which everyone already knows]
+
+── day 1 11:15 · Piers Thatch & Beatrix Fenn · t2 · BORN
+   Piers: I don't know about blight, but I've seen some folks say that's what's going on in Wat's fields.
+   Beatrix: You seem quite willing to blame someone else for your own poor harvest.
+   Piers: That's not what I'm saying. It's just the way things seem to be with him, always looking to deflect attention from his own failures.
+   Beatrix: You're quick to defend yourself, but can't you see that everyone around here is trying to avoid a real answer?
+   ⇒ born      Piers Thatch: "Lord fails"
+   ⇒ restated  Piers Thatch: "Piers has seen blight in Wat's fields."  ≈ n3 (shares 60% of its words)
+   ⇒ vague     Beatrix Fenn: "Everyone around her is avoiding a real answer"  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Beatrix Fenn: "Others has been his poor harvest."  [not a claim: only repeats the setting, which everyone already knows]
+
+── day 1 11:28 · Piers Thatch & Tom Brook · t2 · BORN
+   Piers: I saw Wat down by the old well, and I think he's still muttering about something eating his crops - like it's someone else's problem instead of his own.
+   Tom: You've been out there talking to him yourself, then? What do you make of all this "eating his crops" business?
+   Piers: I'm not buying that he was surprised by blight, I've seen him snoopin' around the well when no one's lookin', always makin' excuses for his own failures.
+   Tom: You seem to be looking for someone else to blame rather than takin' a hard look at your own land. Maybe that's why it was hit so hard by the blight.
+   ⇒ born      Piers Thatch: "Wat blaming someone else for crop failure"
+   ⇒ born      Piers Thatch: "Wat was snooping around the well at night"
+   ⇒ born      Tom Brook: "Piers avoids land failure"
+   ⇒ born      Tom Brook: "Piers talked to Wat about blight"
+
+── day 1 12:51 · Geoffrey Reeve & Simon Fenn · t2 · BORN
+   Geoffrey: I don't know about Wat's fields being the worst hit, that strikes me as strange, considering we all have our own blight and poor harvests this year.
+   Simon: I think it is strange too, but if anyone's going to admit fault, I reckon it should be Wat, considering his fields are the worst off.
+   Geoffrey: But how can we be sure he's admitting fault? And what of the traders from the east who came through before harvest, telling us their own crops were hit just as hard as ours?
+   Simon: That eastern trader was one I've been keeping an eye on, and now he's asking for a loan of grain for his own failed crops. Coin doesn't grow on trees, you know.
+   ⇒ born      Simon Fenn: "Simon distrusts eastern trader"
+   ⇒ born      Geoffrey Reeve: "Traders from the east failed crops"
+   ⇒ born      Simon Fenn: "Wat is to blame for his poor harvest"
+   ⇒ duplicate Geoffrey Reeve: "Wat's fields are the worst hit"  ≈ n3 (shares 75% of its words)
+
+── day 1 13:00 · Geoffrey Reeve & Beatrix Fenn · t2 · BORN
+   Geoffrey: I don't see how Wat can be held responsible for the blight when I've seen his fields looked out by someone else in every harvest year and they never had a problem.
+   Beatrix: That's a good point, but I still think it's curious that Wat's fields were hit harder than the others, don't you?
+   Geoffrey: You seem too quick to accept it at face value, like there must be more to it.
+   Beatrix: You know Wat's a good farmer, usually. I'm not saying he did anything wrong, but I saw the way his land was watered this year...
+   ⇒ born      Geoffrey Reeve: "Geoffrey's fields are looked out by"
+   ⇒ born      Beatrix Fenn: "Wat's land was watered"
+   ⇒ restated  Beatrix Fenn: "Wat's fields were hit harder than others"  ≈ n3 (shares 60% of its words)
+   ⇒ vague     Geoffrey Reeve: "There must be more to it."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 14:20 · Isolde Thatch & Giles Ashby · t2 · BORN
+   Isolde: Wat's fields were hit hardest by the blight, I think we should all be looking at how Lord Garen is managing his lands instead of pointing fingers at Wat.
+   Giles: People will say that till they've seen it for themselves, and most folks 'round here don't know much about the management of a lord's estate.
+   Isolde: If people are so sure Lord Garen is to blame, why isn't he doing something about it now?
+   Giles: You think Lord Garen would just sit on his hands like that? I don't know what's going through his head, but I do know his steward, Lettice, has been collecting more taxes than usual, and that autumn tax is looming in two weeks. If there was a problem with the blight, I reckon he'd want to sort it out before we're all starving this winter.
+   ⇒ born      Giles Ashby: "Lettice collects more taxes than usual"
+   ⇒ born      Isolde Thatch: "Lord Garen does nothing about blight"
+   ⇒ born      Isolde Thatch: "Lord Garen's lands were hit hardest by the blight"
+   ⇒ vague     Giles Ashby: "Most folks around here don't know much about managing a lord's estate"  [not a claim: a general saying, not news about anyone in particular]
+
+── day 1 17:59 · Beatrix Fenn & Giles Ashby · t2 · BORN
+   Beatrix: It's hard not to wonder if the land was already poor and Wat wasn't doing enough to fix it.
+   Giles: Poor soil and neglect are obvious, but what if Piers Thatch has been struggling with his oxen for months now? Maybe he's not able to till the land as well as he used to.
+   Beatrix: That doesn't sound like something Piers would be doing in secret, though...
+   Giles: That may be true, but then again it could be the other way around. Perhaps Piers isn't doing enough tillage and it's not exactly a secret.
+   ⇒ born      Beatrix Fenn: "Piers hides something"
+   ⇒ born      Giles Ashby: "Piers may not be doing enough tillage."
+   ⇒ born      Beatrix Fenn: "Wat wasn't doing enough"
+   ⇒ restated  Giles Ashby: "Piers Thatch's oxen are struggling"  ≈ n7 (shares 100% of its words)
+
+── day 1 18:23 · Joan Hale & Osric Marsh · t2 · DUPLICATE
+   Joan: I've been thinking Wat's fields weren't as bad off as everyone makes out.
+   Osric: You think that might be the case, don't you? A few of us have seen Piers Thatch out in his own fields after harvest, and they look just as parched as Wat's. Maybe we're just looking for a scapegoat?
+   Joan: I suppose it's possible, but some people do seem more concerned with blaming Wat than with helping him or finding out what really happened.
+   Osric: I've seen Piers talking about how his neighbour, Giles Ashby, must have stolen the salt meant for Wat's fields, that's why it failed. But if people are so quick to blame others...
+   ⇒ duplicate Osric Marsh: "Piers Thatch and Wat are parched"  ≈ n18 (shares 75% of its words)
+   ⇒ restated  Joan Hale: "Wat's fields are not as bad"  ≈ n3 (shares 67% of its words)
+   ⇒ vague     Osric Marsh: "Piers Thatch has been talking about how his neighbour, Giles Ashby, must have stolen the salt meant for Wat's fields"  [not a claim: only says people are talking, not what is true]
+   ⇒ vague     Joan Hale: "Some people do seem more concerned with blaming Wat than with helping him or finding out what really happened."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 1 19:24 · Alice Marsh & Giles Ashby · t2 · BORN
+   Alice: I'm worried Wat's fields were hit the hardest because that's where he's been struggling lately, and a bad harvest can't be just bad luck, can it?
+   Giles: I've seen Wat blaming his wife for being careless with the soil, but I think there's more to it than that.
+   Alice: You think perhaps it's not just a woman's fault? Maybe someone else should be looking at their own fields before pointing fingers.
+   Giles: I've been meaning to ask you, have we heard from Piers Thatch about his oxen lately? His farm's always been good, but I recall he said something about a hard summer and now the oxen aren't doing well.
+   ⇒ born      Giles Ashby: "Wat blames his wife for being careless with the soil"
+   ⇒ born      Giles Ashby: "Piers Thatch's oxen aren't doing well"
+   ⇒ vague     Alice Marsh: "Wat's fields were hit the hardest because that's where he's been struggling lately, and a bad harvest can't be just bad luck, can it?"  [not a claim: only a question]
+   ⇒ vague     Alice Marsh: "Someone else should be looking at their own fields before pointing fingers"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 19:27 · Joan Hale & Mary Cotter · t5 · BORN
+   Joan: I've been thinkin' about that blight in Wat's fields - seems like the land just gave up on itself this year.
+   Mary: You don't think that's all of it, do you? Maybe there's something more at play than just a natural turn for the worst.
+   Joan: I've seen Lettice Ashby out at the old well early, and I wonder if she might know more about what's going on with our land.
+   Mary: You think she's just checking the water levels again? I don't trust her too much after that argument she had with someone in my back room. What was it they were talking about?
+   ⇒ born      Mary Cotter: "Mary distrusts Lettice Ashby"
+   ⇒ born      Joan Hale: "Land has given up on itself"
+   ⇒ born      Joan Hale: "The lord's lands are being taxed"
+   ⇒ vague     Mary Cotter: "There is something more at play than just a natural turn for the worst"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 20:03 · Piers Thatch & Isolde Thatch · t3 · BORN
+   Piers: I don't trust Tom's story about the traders from the east being robbed on the way here; they're good folk and would have told me if their goods were indeed stolen.
+   Isolde: You seem quite certain that Tom is telling the truth this time, but I've heard some folks in the tavern say otherwise.
+   Piers: Those villagers don't know Tom's mind like you do. What could he possibly gain from lying?
+   Isolde: You're always so quick to believe what you want to hear. I've seen the way Tom looks when someone asks him about those traders - not like someone who's telling the truth at all.
+   ⇒ born      Isolde Thatch: "Tom has something to hide about traders"
+   ⇒ born      Piers Thatch: "Tom would not gain anything from lying about the traders being robbed."
+   ⇒ restated  Piers Thatch: "Tom would have told Piers"  ≈ n13 (shares 67% of its words)
+   ⇒ vague     Isolde Thatch: "Some folks in the tavern say that Tom is lying about the traders being robbed."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 1 21:01 · Alice Marsh & Giles Ashby · t2 · BORN
+   Alice: The question seems to be centring on Wat's poor harvest, and I was wondering if anyone has considered how hard the blight must have been for him, losing a whole year's worth of crops?
+   Giles: If Wat did lose an entire crop, that'd still leave him with plenty to make it through winter.
+   Alice: I know his farm was struggling before the blight, and some say he might have done things differently if only he knew the full extent of what hit his land.
+   Giles: Wat blames anyone who's asking him questions - usually someone else. He'll make sure we don't think it's any fault of his own.
+   ⇒ born      Giles Ashby: "Wat still has enough food"
+   ⇒ born      Alice Marsh: "Wat might have done things differently if he knew the full extent of the blight's impact on his land."
+   ⇒ born      Alice Marsh: "Blight causes poor harvest"
+   ⇒ restated  Giles Ashby: "Blames others"  ≈ n4 (shares 100% of its words)
+
+── day 1 23:15 · Geoffrey Reeve & Emma Reeve · t2 · BORN
+   Geoffrey: I don't know how much sense that makes, but I've been thinking about those fields and I reckon Wat might need a closer look at his own ways.
+   Emma: But I think some of us have been seeing the blight for years, not just last season.
+   Geoffrey: But it's only fair that we don't pass blame without looking ourselves, and you've got a good eye for the state of your own fields.
+   Emma: But isn't it like that with most things around here? You always have to point out someone else's fault before you admit any mistake yourself.
+   ⇒ born      Emma Reeve: "Geoffrey always points out faults"
+   ⇒ born      Geoffrey Reeve: "Wat has been needing to be looked at more closely in his ways about the fields."
+   ⇒ born      Emma Reeve: "Emma has seen a blight on the fields for years, not just last season."
+   ⇒ vague     Geoffrey Reeve: "Some people don't look themselves before blaming others."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 2 07:03 · Isolde Thatch & Beatrix Fenn · t11 · BORN
+   Isolde: I don't think the tax has anything to do with it, what's really worrying me is that Wat's fields were hit hard this year and I keep thinking about what went wrong in our own land.
+   Beatrix: But surely we should look at Lord Garen's steward first, Lettice Ashby - he's the one who collects those autumn taxes...
+   Isolde: But that seems a bit convenient, doesn't it? We're blaming someone new every time something goes wrong. I keep wondering what happened in our own fields last year and why they didn't fail like Wat's did this year.
+   Beatrix: It is strange how that usually happens, isn't it? The land just stops working one year and everyone focuses on fixing that. I mean, what about Piers Thatch's oxen that people are saying were struggling all season? Has anyone even gone to look at them lately?
+   ⇒ born      Isolde Thatch: "Blaming someone new is a convenient excuse every time something goes wrong."
+   ⇒ duplicate Beatrix Fenn: "Lettice Ashby should be blamed"  ≈ n42 (shares 67% of its words)
+   ⇒ restated  Beatrix Fenn: "Piers Thatch's oxen are struggling"  ≈ n7 (shares 100% of its words)
+   ⇒ vague     Isolde Thatch: "Isolde is worried about the failure of Wat's fields this year and thinks something went wrong in their own land."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 08:10 · Osric Marsh & Simon Fenn · t14 · BORN
+   Osric: I've been thinking about the taxes, and I don't know, it just seems like a lot of grain is being taken away from us every autumn, leaving us with barely enough for winter.
+   Simon: I've noticed Lettice's men taking more grain than usual this year already, I reckon it's just the lord's lands getting more of a squeeze.
+   Osric: That's probably it, but what if some of it were coming straight from our own stores? I've been watching Wat Hale's fields after the harvest, and that blight seems almost... unnatural.
+   Simon: I've been keeping an eye on Wat's fields too, and a part of me thinks the land must be cursed, but another part wonders if it was just a bad year. Maybe we should talk to Piers Thatch, he's always quick to complain about his share of taxes, maybe he knows something we don't.
+   ⇒ born      Osric Marsh: "Grain is being taken away"
+   ⇒ born      Simon Fenn: "Lettice's men are taking more grain"
+   ⇒ born      Osric Marsh: "Wat Hale's fields are blighted"
+
+── day 2 09:46 · Osric Marsh & Simon Fenn · t8 · BORN
+   Osric: I've been looking at Wat's fields myself, and I think he might have been careless with the manure, that's all I'm saying, doesn't excuse a bad harvest, though.
+   Simon: I saw him coming into town just after harvest, his oxen looking like they hadn't eaten in days. You think he was careless with the manure?
+   Osric: I don't know what kind of state Wat's animals were in, but I've seen Lettice himself come out to check on them after harvest, and he said nothing had changed.
+   Simon: You're saying nothing had changed, yet I saw him coming into town with eyes that looked like they'd seen better days. What's going on there, anyway?
+   ⇒ born      Osric Marsh: "Wat's animals remain unchanged after harvest"
+   ⇒ born      Simon Fenn: "Oxen have not eaten in days"
+   ⇒ born      Simon Fenn: "Wat has seen better days"
+   ⇒ born      Osric Marsh: "Wat has been careless with manure in his fields."
+
+── day 2 09:52 · Tom Brook & Giles Ashby · t8 · BORN
+   Tom: I've been thinking about the fields that got hit hard by blight, and I'm starting to wonder if there might be something we can do differently next season.
+   Giles: It's not just the fields, is it? The whole harvest has been a disaster this year. I've seen Lettice Ashby arguing with Piers Thatch about who was at fault, but I don't think that's settled anything.
+   Tom: It seems like everyone's pointing fingers, but I still don't see anyone taking responsibility for the actual damage.
+   Giles: It's easy to point fingers when it's not your fields that got ruined. But if you want to know in my mind, there are some people who should be asking themselves why their own land didn't suffer as badly as Wat Hale's did.
+   ⇒ born      Giles Ashby: "The whole harvest has been a disaster this year in the village."
+   ⇒ born      Tom Brook: "One takes responsibility for blight damage"
+   ⇒ born      Tom Brook: "Tom thinks of blighted fields"
+   ⇒ vague     Giles Ashby: "Some people should be asking themselves why their land didn't suffer as badly as Wat Hale's did."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 2 10:08 · Piers Thatch & Isolde Thatch · t3 · BORN
+   Piers: I've seen Tom arguing with Wat over the crops, and now everyone's saying it was an accident?
+   Isolde: It seems like Tom is taking blame for something that might not be his fault, and Wat's arguments are getting more heated by the day.
+   Piers: I don't think Tom's argument with Wat was just about crops. I've seen how they talk to each other - it seems like Tom's always getting defensive.
+   Isolde: It sounds like Tom might be trying to protect himself from being accused of something more serious. But what if someone is actually responsible? I've seen Wat talking to Alice about how his crops are failing, maybe he's more worried than people think.
+   ⇒ born      Isolde Thatch: "Arguments are getting more heated"
+   ⇒ born      Piers Thatch: "Tom takes blame, Wat's arguments rage"
+   ⇒ born      Piers Thatch: "Tom and Wat dispute crops"
+   ⇒ duplicate Isolde Thatch: "Wat's crops are failing"  ≈ n22 (shares 67% of its words)
+
+── day 2 16:26 · Osric Marsh & Simon Fenn · t8 · BORN
+   Osric: I don't know what's to be said about Piers Thatch, his fields have always been a bit of an enigma, but I've heard he was in a right state that harvest season, shouting at anyone who'd listen...
+   Simon: I reckon that's true enough. If Piers Thatch were indeed shouting at folk, it could have sent the wrong message to his own oxen.
+   Osric: That wouldn't be much of a shock if he'd been struggling with his own land, might've distracted him from his own crops just enough to make them fail.
+   Simon: I still think it's odd Wat would have done so poorly with the land that was supposed to be some of the richest in the village.
+   ⇒ born      Simon Fenn: "Wat did poorly with rich land"
+   ⇒ born      Osric Marsh: "Piers Thatch was shouting loudly"
+   ⇒ born      Osric Marsh: "Piers Thatch had been struggling with his own land for some time."
+   ⇒ restated  Simon Fenn: "Piers Thatch's oxen were frightened"  ≈ n7 (shares 75% of its words)
+
+── day 2 16:47 · Joan Hale & Tom Brook · t4 · BORN
+   Joan: I've seen Piers Thatch's oxen working just fine, and it doesn't make sense that all of a sudden they're struggling.
+   Tom: I've been seeing the oxen in your fields too, and while your animals are healthy, I have noticed that Piers's oxen were working extra hard to pull his cart just last week.
+   Joan: That does sound a bit unusual, but what about Wat's field, has it been good this year?
+   Tom: Wat's field was supposed to be the best part of the harvest, but it turned out like every other bad patch of land in our fields - all blighted and useless.
+   ⇒ born      Joan Hale: "Piers' oxen are healthy"
+   ⇒ born      Tom Brook: "Wat's field was bad land"
+   ⇒ restated  Tom Brook: "Piers Thatch's oxen overwork themselves"  ≈ n7 (shares 60% of its words)
+   ⇒ vague     Joan Hale: "Joan is concerned about Wat's field being blighted and useless this year."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 18:39 · Joan Hale & Tom Brook · t8 · BORN
+   Joan: It's an easy thing to point fingers now that the harvest's failed, but I've seen Wat toil in those fields for nigh on twenty years and never had a crop fail without some sort of disaster happening.
+   Tom: Twenty years is one thing, but this year it seems like Piers Thatch was more careless than usual, I've seen his oxen struggling with the plow.
+   Joan: It's always easy to blame the person doing the hard work, isn't it? But maybe we should be thinking about what could have caused the failure in the first place, rather than just pointing fingers at those of us who didn't succeed.
+   Tom: But you were out there too, with Wat on the day of the harvest. What if his fields weren't as prepared as they needed to be?
+   ⇒ born      Joan Hale: "Wat has never had a crop fail without some sort of disaster happening"
+
+── day 2 18:44 · Geoffrey Reeve & Aldous Cotter · t2 · DUPLICATE
+   Geoffrey: What's the truth, you - is Wat's land really bad off or are people just trying to shift the blame from themselves?
+   Aldous: It seems to me there's enough trouble on our own lands to worry 'bout, without speculating about others'. Why don't we focus on getting back a good harvest ourselves?
+   Geoffrey: Focusing on your own land is easy, but I've seen Wat and his wife Joan working day and night, trying to save what little they have left. You might know your blacksmith's work better than you do yours when it comes to seeing the truth in someone else's troubles.
+   Aldous: Maybe Wat's troubles aren't about trouble at all, but just plain bad luck; I've seen folk who've worked their whole lives and still can't seem to catch a break, might as well be blaming others for that too.
+   ⇒ duplicate Geoffrey Reeve: "Wat's land is bad off"  ≈ n71 (shares 75% of its words)
+   ⇒ vague     Aldous Cotter: "There's enough trouble on our own lands"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 19:37 · Mary Cotter & Joan Hale · t2 · BORN
+   Mary: I've heard that Wat's never had blight, but the way his fields were scorched this year doesn't look like nothing at all.
+   Joan: You're right, it does seem quite bad. Almost like... something else must have happened, rather than just blight.
+   Mary: I've seen Piers Thatch's oxen struggling of late too, and if that's the case, Wat might be looking at his own land for what went wrong.
+   Joan: I've noticed Piers' oxen aren't usually hard to handle, so it seems to me like there's something more going on with them too.
+   ⇒ born      Mary Cotter: "Wat's fields were scorched this year is not due to blight."
+   ⇒ restated  Joan Hale: "Wat's land will not blight"  ≈ n3 (shares 67% of its words)
+   ⇒ restated  Joan Hale: "Piers Thatch's oxen are not hard"  ≈ n7 (shares 75% of its words)
+   ⇒ restated  Mary Cotter: "Piers Thatch's oxen are struggling"  ≈ n7 (shares 100% of its words)
+
+── day 2 20:13 · Osric Marsh & Mary Cotter · t2 · BORN
+   Osric: I've been noticing the fields that were supposed to have done well by Wat this year are the ones showing signs of blight first, don't you think?
+   Mary: You're saying the fields that did poorly might be a sign there was blight in them all along? It's just that no one expected it from Wat.
+   Osric: I'm not sure what I'd expect now if they were better than they actually are.
+   Mary: You're not considering the possibility that maybe someone who should be expecting less did something wrong?
+   ⇒ born      Osric Marsh: "Wat's fields did not perform better than expected."
+   ⇒ restated  Mary Cotter: "Blight on fields, blight on crops"  ≈ n3 (shares 67% of its words)
+   ⇒ restated  Osric Marsh: "Wat's fields are blighted"  ≈ n3 (shares 67% of its words)
+   ⇒ vague     Mary Cotter: "Someone who should be expecting less may have done something wrong"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 20:37 · Tom Brook & Geoffrey Reeve · t3 · BORN
+   Tom: I saw him arguing with Wat at the mill this morning, just before Piers Thatch's oxen started getting sick.
+   Geoffrey: I don't trust that much. That was a public argument in broad daylight, not exactly private business. What's your point?
+   Tom: But you have to admit, Piers Thatch's oxen were acting strangely the day before that and I've seen Wat out there inspecting his fields more than once since then. Something don't add up.
+   Geoffrey: That doesn't make sense. If someone's oxen are sickening, it's because of bad land or the weather, not some personal grudge between them.
+   ⇒ born      Geoffrey Reeve: "Geoffrey does not trust that much"
+   ⇒ born      Tom Brook: "Tom says Piers Thatch and Wat quarrel"
+   ⇒ duplicate Tom Brook: "Wat inspects fields more than once"  ≈ n51 (shares 60% of its words)
+   ⇒ duplicate Geoffrey Reeve: "Piers Thatch's oxen were acting strangely"  ≈ n7 (shares 60% of its words)
+
+── day 2 21:40 · Simon Fenn & Beatrix Fenn · t13 · BORN
+   Simon: I've seen some of those eastern traders cheat at the market before, and I know a man who lost coin at dice to one of them last Martinmas.
+   Beatrix: I've heard rumors they might be involved with bandits on the road, it's strange that the cart with Lord Garen's colours was moving under cover of darkness.
+   Simon: That's a good point about the cart, you think there might have been something fishy about its movement. I've been wondering if it could be connected to what happened on my fields - they're one of the few places that didn't seem hit by the blight this year, but now that you mention it, Wat's fields were supposed to be good soil...
+   Beatrix: You think Wat might have been careless with his tillage, I suppose, or perhaps Lord Garen's steward has a reason for wanting him in trouble.
+   ⇒ born      Simon Fenn: "Eastern traders cheat at market"
+   ⇒ born      Beatrix Fenn: "Lord Garen's cart was moving under cover of darkness Beatrix has heard rumors that eastern traders might be involved with bandits on the road."
+   ⇒ born      Beatrix Fenn: "Wat might have been careless with his tillage Beatrix supposes Lord Garen's steward has a reason for wanting him in trouble"
+   ⇒ vague     Simon Fenn: "There might have been something fishy about Lord Garen's cart Simon wonders if it could be connected to what happened on his fields - they're one of the few places that didn't seem hit by the blight this year Wat's fields were supposed to be good soil."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 22:54 · Emma Reeve & Geoffrey Reeve · t2 · BORN
+   Emma: I don't know what Wat's doing wrong - this was the best summer we've had all year and our crops still withered away like that was nothing.
+   Geoffrey: It doesn't seem right that a good summer can fail you so miserably; is it worth looking into how Wat's been handling his land?
+   Emma: You think he should take some responsibility for this mess.
+   Geoffrey: It's not just him, it's all the land that had the same blight; I've seen Isolde Thatch saying how Piers's fields did too.
+   ⇒ born      Emma Reeve: "Emma's crops withered away despite a good summer."
+   ⇒ born      Emma Reeve: "Wat should take responsibility for the blight."
+   ⇒ duplicate Geoffrey Reeve: "Piers's fields have blight like Wat's"  ≈ n3 (shares 60% of its words)
+   ⇒ duplicate Geoffrey Reeve: "Wat handled his land poorly."  ≈ n67 (shares 75% of its words)
+
+── day 3 00:59 · Joan Hale & Wat Hale · t2 · BORN
+   Joan: I don't see why we have to keep going over this. I've seen some of the crops in my own field that looked like they'd withstood a bit more than yours, if you know what I mean.
+   Wat: I suppose the wind and rain might have played their part too, but still, there's something about those fields of mine... it's hard to explain.
+   Joan: It seems a bit more than chance that your field didn't fare so poorly, especially considering how many of us are worried about our own harvests.
+   Wat: I'm just glad I wasn't the only one affected this year. But some folks have been saying it was blight, and that you're not telling us the whole truth.
+   ⇒ born      Wat Hale: "Wat's fields have withstood more than Joan's fields due to wind and rain"
+   ⇒ restated  Joan Hale: "Wat's fields are withered"  ≈ n3 (shares 67% of its words)
+   ⇒ vague     Joan Hale: "It's not just chance that Wat's field didn't fare so poorly"  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Wat Hale: "Some folks are saying the blight was caused by Wat not telling the truth"  [not a claim: a general saying, not news about anyone in particular]
+
+── day 3 02:51 · Piers Thatch & Isolde Thatch · t3 · BORN
+   Piers: I don't see how Tom's actions could've caused the accident, that was just a wagon wheel falling off on the road, it's not like he did anything reckless.
+   Isolde: You seem certain about this, but I'm not so sure - what if someone else was driving by at the same time?
+   Piers: You're thinking of justifications, that's all it is. Anyone can make excuses for something that wasn't their fault.
+   Isolde: I'm not making excuses, I'm trying to understand what happened - we don't even know who was driving the wagon, and yet you're already blaming Tom.
+   ⇒ born      Piers Thatch: "Tom did not cause accident"
+   ⇒ duplicate Isolde Thatch: "Isolde blames Tom"  ≈ n4 (shares 67% of its words)
+   ⇒ restated  Piers Thatch: "Piers excuses Tom"  ≈ n13 (shares 67% of its words)
+   ⇒ vague     Isolde Thatch: "Someone else may have been driving by at the same time."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 06:03 · Mary Cotter & Piers Thatch · t2 · BORN
+   Mary: What business do you think Wat has in taking his eyes off the land?
+   Piers: What business would anyone have but to tend their own fields when it's a bad harvest?
+   Mary: Some of us haven't had near as much luck with our own fields as others, if that's what you're getting at.
+   Piers: But surely you must be talking about Wat's low fields - everyone knows those were hit the hardest by blight this year.
+   ⇒ born      Mary Cotter: "Some villagers have had less luck with their fields than others"
+   ⇒ born      Mary Cotter: "Neglecting his land duties"
+   ⇒ duplicate Piers Thatch: "Low fields were hit hardest"  ≈ n3 (shares 75% of its words)
+   ⇒ vague     Piers Thatch: "Everyone should tend their own fields during a bad harvest"  [not a claim: a general saying, not news about anyone in particular]
+
+── day 3 06:09 · Osric Marsh & Rose Brook · t2 · BORN
+   Osric: I don't know, you've seen Wat's fields, aren't they supposed to be the envy of us all?
+   Rose: I think that might not be true anymore. If Wat's fields weren't hit by blight, then where did all that salt come from? The one cart that never arrived.
+   Osric: You'd think that if it wasn't the blight on his land, then whoever was supposed to bring the salt would have shown up anyway.
+   Rose: You always were quick to blame others when things went wrong, weren't you?
+   ⇒ born      Osric Marsh: "Cart of salt failed"
+   ⇒ born      Rose Brook: "Osric blames others when things go wrong"
+   ⇒ restated  Osric Marsh: "Osric blames others when things go wrong"  ≈ n87 (shares 100% of its words)
+   ⇒ restated  Rose Brook: "Blight hit Wat's fields, salt arrived"  ≈ n3 (shares 67% of its words)
+
+── day 3 06:25 · Aldous Cotter & Tom Brook · t3 · BORN
+   Aldous: What's the point of talkin' about it? It was an accident, plain and simple.
+   Tom: You're just saying that because you don't know what really happened, or who's to blame. That cart was supposed to arrive weeks ago, and no one knows where it is now.
+   Aldous: I've been working on that cart, trying to fix the broken wheel, and I think the lack of a proper supply is more to blame than any one person's actions.
+   Tom: It's always someone else's fault when it comes to things like this, isn't it?
+   ⇒ born      Aldous Cotter: "Cart needs repair, supply lacking"
+   ⇒ born      Tom Brook: "Things are always someone else's fault"
+   ⇒ vague     Tom Brook: "You don't know what really happened, or who's to blame."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Aldous Cotter: "It was an accident, plain and simple."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 07:41 · Beatrix Fenn & Tom Brook · t2 · BORN
+   Beatrix: I've been noticing how Piers Thatch talks about the blight in Wat's fields being an excuse for his poor harvest - seems like a convenient way to shift blame rather than looking at his own tillage.
+   Tom: That's not entirely true, you were just saying that Wat might need to look at himself, and Piers is quick to talk about the blight being a fault of others.
+   Beatrix: You're right, of course, I did say that, but it's not the same thing. If Wat really was careless with his tillage, why wouldn't he just own up to it instead of pointing fingers at Piers?
+   Tom: It seems like some folk are trying to spin the blame away from themselves. I've seen Piers talking about the traders who came through before harvest, how they might have spread disease or something... it's hard to say what really happened in Wat's fields, but it doesn't seem fair to point fingers at him when we don't even know if he's telling the truth himself.
+   ⇒ born      Beatrix Fenn: "Piers Thatch blames others for blight"
+   ⇒ born      Tom Brook: "Some folk point fingers at others"
+   ⇒ born      Tom Brook: "Wat might be at fault"
+   ⇒ born      Beatrix Fenn: "Wat blames Piers, should own tillage"
+
+── day 3 09:47 · Wat Hale & Geoffrey Reeve · t2 · BORN
+   Wat: It's true the fields were hit hard, I've been keeping an eye on Piers Thatch's oxen, wondering if they're struggling too.
+   Geoffrey: Piers' oxen, eh? That's a good point, but it still doesn't explain my fields, does it?
+   Wat: It seems unlikely that Piers' poor livestock would cause the entire crop failure across the low fields.
+   Geoffrey: That's not to say I'm ruling out anything just yet, but the way that blight came on so suddenly and uniformly is hard to swallow. There must be more to it than just Piers' oxen or my own poor management.
+   ⇒ born      Wat Hale: "Piers' poor livestock would cause the entire crop failure across the low fields"
+   ⇒ born      Geoffrey Reeve: "The blight came on so suddenly and uniformly"
+   ⇒ restated  Wat Hale: "Piers Thatch's oxen"  ≈ n7 (shares 100% of its words)
+   ⇒ restated  Geoffrey Reeve: "Fields were hit hard"  ≈ n3 (shares 67% of its words)
+
+── day 3 11:25 · Wat Hale & Geoffrey Reeve · t2 · BORN
+   Wat: I've been thinking the blight came on so suddenly and uniformly, I'm surprised anyone's blaming me for it.
+   Geoffrey: You're not taking this seriously enough, considering how hard you were hit - half of your land was ruined.
+   Wat: You think my fields weren't hit hard enough, but at least I didn't get caught out with a cart of salt that never came.
+   Geoffrey: That's just it, though - what if the salt never came for you because you're not getting any help from those who should be?
+   ⇒ born      Wat Hale: "The blight came on so suddenly and uniformly, I'm surprised anyone's blaming me for it."
+   ⇒ vague     Geoffrey Reeve: "You're not taking this seriously enough, considering how hard you were hit - half of your land was ruined."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Geoffrey Reeve: "That's just it, though - what if the salt never came for you because you're not getting any help from those who should be?"  [not a claim: only a question]
+   ⇒ vague     Wat Hale: "You think my fields weren't hit hard enough, but at least I didn't get caught out with a cart of salt that never came."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 11:49 · Piers Thatch & Tom Brook · t2 · BORN
+   Piers: I've seen Wat's fields, and I can tell you that something's off, but I don't think it's just blight.
+   Tom: You're saying the blight isn't all of it. What do you make of it then?
+   Piers: It looks like Wat's been neglecting his land duties, always talking about how busy he is with his wife's children and whatnot, but I've seen him leaving early on harvest days and not doing much of any actual farming.
+   Tom: You're making a big deal out of Wat's personal life. Does that really mean he's responsible for the blight?
+   ⇒ born      Tom Brook: "The blight isn't all of it"
+   ⇒ born      Piers Thatch: "Wat neglects his land duties"
+   ⇒ restated  Piers Thatch: "Blight affects Wat's fields"  ≈ n3 (shares 75% of its words)
+   ⇒ vague     Tom Brook: "Tom doubts Wat's responsibility for the blight"  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 14:32 · Tom Brook & Giles Ashby · t2 · VAGUE
+   Tom: I don't know, that's not what I've seen... the fields are blighted all over, not just Wat's.
+   Giles: You seem certain it's not a bad harvest, but then you've also been drinking at the tavern more nights than I have.
+   Tom: That may be true, and perhaps that has something to do with why I'm more certain than I should be.
+   Giles: You're making an excuse. If you were really so sure, would you admit it's not just the harvest, but the whole village being plagued by this?
+   ⇒ vague     Tom Brook: "That may be true"  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Giles Ashby: "You've also been drinking at the tavern more nights than I have."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Tom Brook: "The fields are blighted all over, not just Wat's."  [not a claim: only repeats the setting, which everyone already knows]
+   ⇒ vague     Giles Ashby: "The whole village being plagued by this?"  [not a claim: only a question]
+
+── day 3 16:01 · Osric Marsh & Simon Fenn · t8 · BORN
+   Osric: I've seen Piers's oxen struggling for weeks now, and that's not something we'd expect at this time of year, you think anyone else has?
+   Simon: You can't blame the beasts themselves, but it does make me wonder if someone's been short on food or water for them. I've seen Piers talking loudly about his troubles with the blight, but that doesn't necessarily mean he was taking care of his own animals.
+   Osric: I don't rightly know, to be honest, what's going on at his place. If the oxen are struggling like that, it might have something to do with how Wat Hale's been managing his own land, if you ask me, I've heard he was worried about a poor harvest...
+   Simon: You'd think Wat's got more sense than to let his own troubles affect someone else's business. But I do know he was talking about not getting the right tillage beatrix for his fields...
+   ⇒ born      Osric Marsh: "Piers's oxen are struggling at this time of year, Osric has seen them struggle for weeks now"
+   ⇒ born      Osric Marsh: "Wat Hale's land management, Osric's oxen"
+   ⇒ born      Simon Fenn: "Wat Hale worries about poor harvests, Simon knows"
+   ⇒ vague     Simon Fenn: "Someone is short on food or water for Piers's oxen, Simon thinks"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 18:07 · Piers Thatch & Isolde Thatch · t7 · BORN
+   Piers: You don't know Tom as well as you think you do, he's just trying to protect us from the miller's greed.
+   Isolde: You say we're just blinded by your own anger, but what if Tom is really in league with the miller?
+   Piers: Don't start jumping at every whisper you hear, it's easy to make enemies when everyone's so hungry and worried.
+   Isolde: It doesn't seem like being fair to us is going to help with the hunger, does it?
+   ⇒ born      Piers Thatch: "Piers' anger causes people to jump at whispers"
+   ⇒ born      Piers Thatch: "Tom protects villagers from miller"
+   ⇒ born      Isolde Thatch: "Fairness won't fill empty bellies"
+   ⇒ restated  Isolde Thatch: "Tom and miller in league"  ≈ n103 (shares 67% of its words)
+
+── day 3 18:21 · Emma Reeve & Tom Brook · t2 · BORN
+   Emma: I've been noticing my own crops are almost gone, and the summer was supposed to be a good one for everyone.
+   Tom: It's hard to explain, but it seems like this year everything is just not working out as it should.
+   Emma: It sounds like Wat took on more than he could handle this year. Maybe we're seeing the consequences of his efforts to keep up with the market price.
+   Tom: You think maybe Wat made a mistake in the timing of the planting?
+   ⇒ born      Emma Reeve: "Emma's crops are almost gone"
+   ⇒ vague     Tom Brook: "It's hard to explain"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 18:45 · Osric Marsh & Alice Marsh · t4 · BORN
+   Osric: I've seen Piers's oxen struggling for weeks now, but I didn't think much of it until the other day when I was out checking on my own fields and I noticed Beatrix Fenn's oxen were eating well alongside them. It seemed strange that only Piers' oxen are struggling.
+   Alice: I did notice the Fenns' oxen were healthy enough just yesterday when I was walking by their fields; Beatrix's always been quite keen on her animals.
+   Osric: I suppose that suggests Piers might be overloading his team or something. Maybe he should take a closer look at the land he's giving them too, see if it's not getting some sort of rot in it or...
+   Alice: You know how hard Piers can be on himself when things go wrong - I've seen him get quite worked up over a small problem. Do you think he'd change his ways now if he could figure out what's bothering his oxen?
+   ⇒ born      Alice Marsh: "Beatrix Fenn's oxen were healthy"
+   ⇒ born      Osric Marsh: "Piers overloads his team, finds rot in land"
+   ⇒ duplicate Alice Marsh: "Piers' oxen troubles"  ≈ n70 (shares 67% of its words)
+   ⇒ restated  Osric Marsh: "Piers's oxen rot on Osric land"  ≈ n99 (shares 60% of its words)
+
+── day 3 18:51 · Geoffrey Reeve & Joan Hale · t5 · BORN
+   Geoffrey: I've been thinking about Piers Thatch's oxen, they look like they're struggling, their coats are dull and thin, might be related to the blight that hit your land last year?
+   Joan: I've noticed Wat's oxen too, but I haven't seen Piers Thatch's fields this bad, they always seem to have a good harvest.
+   Geoffrey: You're saying Wat's farm didn't suffer like mine did, are you sure that's true?
+   Joan: I've had some good seasons in the past, but I remember there was a bad year when the wind and rain were particularly harsh, my fields suffered more than Wat's.
+   ⇒ born      Joan Hale: "Piers Thatch's farm failed"
+   ⇒ born      Geoffrey Reeve: "Piers Thatch's farm has had good harvests in the past."
+   ⇒ restated  Geoffrey Reeve: "Piers Thatch's oxen are struggling"  ≈ n7 (shares 100% of its words)
+   ⇒ vague     Joan Hale: "There was a bad year when Wat's fields suffered more than Piers Thatch's fields."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 19:41 · Alice Marsh & Isolde Thatch · t2 · BORN
+   Alice: I've noticed Wat's fields have been troubled since the last harvest, and I wonder if there might be something he could do differently next time.
+   Isolde: You seem convinced that the problem lies with Wat himself, but I've seen him working hard in his own fields, and they're not doing any better than ours.
+   Alice: I have walked those low fields myself after harvest, you know the land is poor soil, it's been like that for years.
+   Isolde: I've walked through them too, and while the land may be poor, there's something else at play here - the way people talk about Wat having never had blight is hard to ignore, especially when our own fields did.
+   ⇒ born      Alice Marsh: "Wat's fields have been troubled since the last harvest, and Alice wonders if there might be something Wat could do differently next time."
+   ⇒ duplicate Isolde Thatch: "Wat's fields are no better"  ≈ n74 (shares 100% of its words)
+   ⇒ duplicate Alice Marsh: "Poor soil"  ≈ n20 (shares 100% of its words)
+   ⇒ vague     Isolde Thatch: "There is something else at play here - Isolde has seen people talking about Wat having never had blight in his fields, especially when their own fields did."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 20:53 · Geoffrey Reeve & Alice Marsh · t2 · BORN
+   Geoffrey: Something's off about Wat's fields, I've been thinking that maybe he's not entirely blameless for the blight.
+   Alice: It seems a bit harsh to be pointing fingers at someone when we don't even know what caused it.
+   Geoffrey: The cause is just what's troubling me - I've been wondering if there's more to Wat's fields than meets the eye.
+   Alice: Maybe we should consider the possibility that some of us might be doing things differently on our own land.
+   ⇒ born      Alice Marsh: "The blight is caused by darkness"
+   ⇒ born      Geoffrey Reeve: "Wat is not entirely blameless for the blight."
+   ⇒ born      Alice Marsh: "Some villagers might be doing things differently on their own land."
+   ⇒ duplicate Geoffrey Reeve: "Wat's fields have more to them than meets the eye."  ≈ n82 (shares 60% of its words)
+
+
+════ CATALOGUE ════  holders per model: dominant+latent  (gbp / ra / mog / evidence)
+n1           [What is happening with the chapel's harvest?] Osric knows chapel troubles are not harvest
+             from: day 0 02:21, Osric Marsh talking with Alice Marsh
+             inventor: strongly doubts the Church
+             held: 8+0 / 4+0 / 8+0 / 0+2
+n2           [What is happening with the chapel's harvest?] A bad harvest is a sign of trouble for them too.
+             from: day 0 02:21, Alice Marsh talking with Osric Marsh
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n3           [What happened to the failed crops in Wat's fields?] Wat's fields were hit hardest by the blight so there might be something he should look at himself
+             from: day 0 02:21, Alice Marsh talking with Osric Marsh · reinvented ×4
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 28+0 / 22+0 / 28+0 / 9+15
+n4           [Did Tom's actions cause the recent accident?] Tom blames others, looks for blame
+             from: day 0 11:55, Giles Ashby talking with Tom Brook · reinvented ×1
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 26+0 / 14+0 / 26+0 / 10+15
+n5           [What happened to the failed crops in Wat's fields?] Wat has never had blight
+             from: day 0 11:55, Tom Brook talking with Giles Ashby · grew from n3
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 11+11
+n6           [What happened to the failed crops in Wat's fields?] Giles knows blight was a curse
+             from: day 0 11:55, Giles Ashby talking with Tom Brook · grew from n1
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+6
+n7           [What is happening to Piers Thatch's oxen?] Piers Thatch's oxen are struggling
+             from: day 0 14:40, Giles Ashby talking with Beatrix Fenn · reinvented ×1
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 27+0 / 10+0 / 27+0 / 13+10
+n8           [What happened to the failed crops in Wat's fields?] Wat has a good eye for his land and knows what is normal and abnormal
+             from: day 0 14:40, Giles Ashby talking with Beatrix Fenn · grew from n6
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n9           [What happened to the failed crops in Wat's fields?] Beatrix notices blight in her land
+             from: day 0 14:40, Beatrix Fenn talking with Giles Ashby · grew from n3
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+5
+n10          [What happened to the village's land fertility?] Blight came, land was poor
+             from: day 1 03:06, Simon Fenn talking with Beatrix Fenn · grew from n9
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 28+0 / 13+0 / 28+0 / 11+11
+n11          [Did Tom's actions cause the recent accident?] Piers has a negative attitude towards people who ask for help with their problems.
+             from: day 1 07:00, Piers Thatch talking with Beatrix Fenn · grew from n4
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+3
+n12          [Did Tom's actions cause the recent accident?] Blight causes failure, blame others
+             from: day 1 07:00, Piers Thatch talking with Beatrix Fenn · grew from n4
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+5
+n13          [What is the source of the argument about Piers and Tom?] Piers misinterprets Tom as troublemaker
+             from: day 1 07:13, Tom Brook talking with Piers Thatch · grew from n4
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 9+0 / 3+0 / 9+0 / 5+1
+n14          [What is the source of the argument about Piers and Tom?] Piers is overly critical and judgmental.
+             from: day 1 07:13, Tom Brook talking with Piers Thatch · grew from n7
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n15          [Is Tom's leadership fair to villagers?] Tom has not addressed issue openly
+             from: day 1 07:13, Piers Thatch talking with Tom Brook · grew from n4
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 17+0 / 7+0 / 17+0 / 2+4
+n16          [Is Tom's leadership fair to villagers?] Tom is defensive and unwilling to listen
+             from: day 1 07:13, Piers Thatch talking with Tom Brook · grew from n4
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 4+7
+n17          [Did Tom's actions cause the recent accident?] Wat blames his wife
+             from: day 1 08:28, Beatrix Fenn talking with Giles Ashby · grew from n4
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n18          [Did Piers Thatch cause the harvest failure?] Piers Thatch may have made a mistake on the day of the harvest, not Wat
+             from: day 1 08:28, Giles Ashby talking with Beatrix Fenn · reinvented ×1
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 21+0 / 7+0 / 21+0 / 5+5
+n19          [What happened to the failed crops recently?] Crops are bad with him
+             from: day 1 08:28, Giles Ashby talking with Beatrix Fenn · grew from n2
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 6+0 / 2+0 / 6+0 / 4+0
+n20          [What happened to the village's land fertility?] Poor soil and neglect
+             from: day 1 08:28, Beatrix Fenn talking with Giles Ashby · grew from n10 · reinvented ×1
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+3
+n21          [Did Tom's actions cause the recent accident?] Wat might be responsible.
+             from: day 1 08:36, Beatrix Fenn talking with Isolde Thatch · grew from n5
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n22          [Can Wat's fields produce good crops reliably?] Wat's fields can produce good crops if tended properly.
+             from: day 1 08:36, Isolde Thatch talking with Beatrix Fenn · grew from n3 · reinvented ×1
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 19+0 / 12+0 / 19+0 / 1+3
+n23          [Can Wat's fields produce good crops reliably?] Wat's fields are familiar to Isolde
+             from: day 1 08:36, Isolde Thatch talking with Beatrix Fenn · grew from n3
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n24          [Did Lord Edgar's taxes cause economic hardship?] Lord fails
+             from: day 1 11:15, Piers Thatch talking with Beatrix Fenn
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 25+0 / 7+0 / 25+0 / 6+3
+n25          [Can Wat's fields produce good crops reliably?] Wat blaming someone else for crop failure
+             from: day 1 11:28, Piers Thatch talking with Tom Brook · grew from n22
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n26          [What happened at the well last night?] Wat was snooping around the well at night
+             from: day 1 11:28, Piers Thatch talking with Tom Brook
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 19+0 / 5+0 / 19+0 / 10+6
+n27          [Did Lord Edgar's taxes cause economic hardship?] Piers avoids land failure
+             from: day 1 11:28, Tom Brook talking with Piers Thatch · grew from n7
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 4+3
+n28          [What happened to the failed crops in Wat's fields?] Piers talked to Wat about blight
+             from: day 1 11:28, Tom Brook talking with Piers Thatch · grew from n5
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n29          [Is Simon's distrust of eastern traders justified?] Simon distrusts eastern trader
+             from: day 1 12:51, Simon Fenn talking with Geoffrey Reeve
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 21+0 / 7+0 / 17+2 / 1+1
+n30          [Can Wat's fields produce good crops reliably?] Traders from the east failed crops
+             from: day 1 12:51, Geoffrey Reeve talking with Simon Fenn · grew from n19
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 6+1
+n31          [Did Piers Thatch cause the harvest failure?] Wat is to blame for his poor harvest
+             from: day 1 12:51, Simon Fenn talking with Geoffrey Reeve · grew from n18
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 9+5
+n32          [What happened to the failed crops in Wat's fields?] Geoffrey's fields are looked out by
+             from: day 1 13:00, Geoffrey Reeve talking with Beatrix Fenn · grew from n3
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n33          [What happened to the village's land fertility?] Wat's land was watered
+             from: day 1 13:00, Beatrix Fenn talking with Geoffrey Reeve · grew from n3
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+5
+n34          [Are taxes being collected fairly by Lettice?] Lettice collects more taxes than usual
+             from: day 1 14:20, Giles Ashby talking with Isolde Thatch
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 21+0 / 4+0 / 21+0 / 7+2
+n35          [Is Lord Garen doing enough to protect villagers?] Lord Garen does nothing about blight
+             from: day 1 14:20, Isolde Thatch talking with Giles Ashby
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 16+0 / 10+0 / 16+0 / 4+2
+n36          [What happened to the failed crops in Wat's fields?] Lord Garen's lands were hit hardest by the blight
+             from: day 1 14:20, Isolde Thatch talking with Giles Ashby · grew from n3
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n37          [What happened at the well last night?] Piers hides something
+             from: day 1 17:59, Beatrix Fenn talking with Giles Ashby · grew from n3
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+3
+n38          [Can Wat's fields produce good crops reliably?] Piers may not be doing enough tillage.
+             from: day 1 17:59, Giles Ashby talking with Beatrix Fenn · grew from n7
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n39          [Did Lord Edgar's taxes cause economic hardship?] Wat wasn't doing enough
+             from: day 1 17:59, Beatrix Fenn talking with Giles Ashby · grew from n38
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+4
+n40          [What happened to the failed crop?] Wat blames his wife for being careless with the soil
+             from: day 1 19:24, Giles Ashby talking with Alice Marsh · grew from n17
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 10+0 / 8+0 / 10+0 / 2+1
+n41          [What is happening to Piers Thatch's oxen?] Piers Thatch's oxen aren't doing well
+             from: day 1 19:24, Giles Ashby talking with Alice Marsh · grew from n7
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+5
+n42          [Is Simon's distrust of eastern traders justified?] Mary distrusts Lettice Ashby
+             from: day 1 19:27, Mary Cotter talking with Joan Hale · grew from n29 · reinvented ×1
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 11+5
+n43          [Did Lord Edgar's taxes cause economic hardship?] Land has given up on itself
+             from: day 1 19:27, Joan Hale talking with Mary Cotter · grew from n8
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 3+2
+n44          [Are taxes being collected fairly by Lettice?] The lord's lands are being taxed
+             from: day 1 19:27, Joan Hale talking with Mary Cotter · grew from n36
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 11+7
+n45          [Is Simon's distrust of eastern traders justified?] Tom has something to hide about traders
+             from: day 1 20:03, Isolde Thatch talking with Piers Thatch · grew from n3
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+3
+n46          [Is Simon's distrust of eastern traders justified?] Tom would not gain anything from lying about the traders being robbed.
+             from: day 1 20:03, Piers Thatch talking with Isolde Thatch · grew from n45
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n47          [Is there enough food for the village?] Wat still has enough food
+             from: day 1 21:01, Giles Ashby talking with Alice Marsh · grew from n39
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 6+0 / 2+0 / 7+0 / 3+0
+n48          [What happened to the failed crops in Wat's fields?] Wat might have done things differently if he knew the full extent of the blight's impact on his land.
+             from: day 1 21:01, Alice Marsh talking with Giles Ashby · grew from n3
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n49          [What is happening with the chapel's harvest?] Blight causes poor harvest
+             from: day 1 21:01, Alice Marsh talking with Giles Ashby · grew from n10
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 4+2
+n50          [Did Tom's actions cause the recent accident?] Geoffrey always points out faults
+             from: day 1 23:15, Emma Reeve talking with Geoffrey Reeve · grew from n4
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 1+3
+n51          [What happened to the failed crops in Wat's fields?] Wat has been needing to be looked at more closely in his ways about the fields.
+             from: day 1 23:15, Geoffrey Reeve talking with Emma Reeve · grew from n32 · reinvented ×1
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 0+4
+n52          [What happened to the failed crops in Wat's fields?] Emma has seen a blight on the fields for years, not just last season.
+             from: day 1 23:15, Emma Reeve talking with Geoffrey Reeve · grew from n3
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n53          [Did the recent flood damage the village's dam?] Blaming someone new is a convenient excuse every time something goes wrong.
+             from: day 2 07:03, Isolde Thatch talking with Beatrix Fenn
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 6+0 / 2+0 / 6+0 / 3+0
+n54          [Is Tom's leadership fair to villagers?] Grain is being taken away
+             from: day 2 08:10, Osric Marsh talking with Simon Fenn · grew from n40
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n55          [Is there enough food for the village?] Lettice's men are taking more grain
+             from: day 2 08:10, Simon Fenn talking with Osric Marsh · grew from n47
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n56          [What happened to the failed crops in Wat's fields?] Wat Hale's fields are blighted
+             from: day 2 08:10, Osric Marsh talking with Simon Fenn · grew from n51
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n57          [Did Piers Thatch cause the harvest failure?] Wat's animals remain unchanged after harvest
+             from: day 2 09:46, Osric Marsh talking with Simon Fenn · grew from n31
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n58          [Is there enough food for the village?] Oxen have not eaten in days
+             from: day 2 09:46, Simon Fenn talking with Osric Marsh · grew from n7
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n59          [Is the village's new lord fair to villagers?] Wat has seen better days
+             from: day 2 09:46, Simon Fenn talking with Osric Marsh · grew from n5
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 7+0 / 0+0 / 8+0 / 5+0
+n60          [What happened to the failed crop?] Wat has been careless with manure in his fields.
+             from: day 2 09:46, Osric Marsh talking with Simon Fenn · grew from n40
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 3+2
+n61          [What is happening with the chapel's harvest?] The whole harvest has been a disaster this year in the village.
+             from: day 2 09:52, Giles Ashby talking with Tom Brook · grew from n49
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n62          [Is Lord Garen doing enough to protect villagers?] One takes responsibility for blight damage
+             from: day 2 09:52, Tom Brook talking with Giles Ashby · grew from n35
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 5+3
+n63          [What happened to the failed crops in Wat's fields?] Tom thinks of blighted fields
+             from: day 2 09:52, Tom Brook talking with Giles Ashby · grew from n56
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n64          [Is the village's new lord fair to villagers?] Arguments are getting more heated
+             from: day 2 10:08, Isolde Thatch talking with Piers Thatch · grew from n34
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n65          [Did Tom's actions cause the recent accident?] Tom takes blame, Wat's arguments rage
+             from: day 2 10:08, Piers Thatch talking with Isolde Thatch · grew from n4
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n66          [Can Wat's fields produce good crops reliably?] Tom and Wat dispute crops
+             from: day 2 10:08, Piers Thatch talking with Isolde Thatch · grew from n4
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n67          [What happened to the village's land fertility?] Wat did poorly with rich land
+             from: day 2 16:26, Simon Fenn talking with Osric Marsh · grew from n8 · reinvented ×1
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+4
+n68          [What happened to Piers Thatch's house recently?] Piers Thatch was shouting loudly
+             from: day 2 16:26, Osric Marsh talking with Simon Fenn · grew from n18
+             inventor: strongly doubts the Church
+             held: 6+0 / 4+0 / 6+0 / 2+0
+n69          [What happened to the village's land fertility?] Piers Thatch had been struggling with his own land for some time.
+             from: day 2 16:26, Osric Marsh talking with Simon Fenn · grew from n7
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 2+2
+n70          [What is happening to Piers Thatch's oxen?] Piers' oxen are healthy
+             from: day 2 16:47, Joan Hale talking with Tom Brook · grew from n7 · reinvented ×1
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n71          [What happened to the village's land fertility?] Wat's field was bad land
+             from: day 2 16:47, Tom Brook talking with Joan Hale · grew from n33 · reinvented ×1
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+3
+n72          [Can Wat's fields produce good crops reliably?] Wat has never had a crop fail without some sort of disaster happening
+             from: day 2 18:39, Joan Hale talking with Tom Brook · grew from n5
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n73          [What happened to the failed crops in Wat's fields?] Wat's fields were scorched this year is not due to blight.
+             from: day 2 19:37, Mary Cotter talking with Joan Hale · grew from n3
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n74          [Can Wat's fields produce good crops reliably?] Wat's fields did not perform better than expected.
+             from: day 2 20:13, Osric Marsh talking with Mary Cotter · grew from n3 · reinvented ×1
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 1+3
+n75          [Is Simon's distrust of eastern traders justified?] Geoffrey does not trust that much
+             from: day 2 20:37, Geoffrey Reeve talking with Tom Brook · grew from n35
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n76          [What happened to Piers Thatch's house recently?] Tom says Piers Thatch and Wat quarrel
+             from: day 2 20:37, Tom Brook talking with Geoffrey Reeve · grew from n18
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n77          [Is Simon's distrust of eastern traders justified?] Eastern traders cheat at market
+             from: day 2 21:40, Simon Fenn talking with Beatrix Fenn · grew from n29
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n78          [Is Simon's distrust of eastern traders justified?] Lord Garen's cart was moving under cover of darkness Beatrix has heard rumors that eastern traders might be involved with bandits on the road.
+             from: day 2 21:40, Beatrix Fenn talking with Simon Fenn · grew from n42
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n79          [What happened to the failed crop?] Wat might have been careless with his tillage Beatrix supposes Lord Garen's steward has a reason for wanting him in trouble
+             from: day 2 21:40, Beatrix Fenn talking with Simon Fenn · grew from n78
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 3+1
+n80          [Can Wat's fields produce good crops reliably?] Emma's crops withered away despite a good summer.
+             from: day 2 22:54, Emma Reeve talking with Geoffrey Reeve · grew from n22
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n81          [Is Lord Garen doing enough to protect villagers?] Wat should take responsibility for the blight.
+             from: day 2 22:54, Emma Reeve talking with Geoffrey Reeve · grew from n5
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n82          [Can Wat's fields produce good crops reliably?] Wat's fields have withstood more than Joan's fields due to wind and rain
+             from: day 3 00:59, Wat Hale talking with Joan Hale · grew from n73 · reinvented ×1
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+2
+n83          [Did Tom cause a recent accident?] Tom did not cause accident
+             from: day 3 02:51, Piers Thatch talking with Isolde Thatch · grew from n4
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n84          [Can Wat's fields produce good crops reliably?] Some villagers have had less luck with their fields than others
+             from: day 3 06:03, Mary Cotter talking with Piers Thatch · grew from n30
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n85          [What happened to the village's land fertility?] Neglecting his land duties
+             from: day 3 06:03, Mary Cotter talking with Piers Thatch · grew from n8
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n86          [Did Lord Edgar's taxes cause economic hardship?] Cart of salt failed
+             from: day 3 06:09, Osric Marsh talking with Rose Brook · grew from n30
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n87          [Did Tom's actions cause the recent accident?] Osric blames others when things go wrong
+             from: day 3 06:09, Rose Brook talking with Osric Marsh · grew from n4
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n88          [What is causing the village's economic hardship?] Cart needs repair, supply lacking
+             from: day 3 06:25, Aldous Cotter talking with Tom Brook
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n89          [Did Tom's actions cause the recent accident?] Things are always someone else's fault
+             from: day 3 06:25, Tom Brook talking with Aldous Cotter · grew from n4
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n90          [Is Lord Garen doing enough to protect villagers?] Piers Thatch blames others for blight
+             from: day 3 07:41, Beatrix Fenn talking with Tom Brook · grew from n4
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n91          [Is Giles accused of theft by villagers?] Some folk point fingers at others
+             from: day 3 07:41, Tom Brook talking with Beatrix Fenn · grew from n4
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 3+0 / 2+0 / 3+0 / 2+1
+n92          [Did Tom's actions cause the recent accident?] Wat might be at fault
+             from: day 3 07:41, Tom Brook talking with Beatrix Fenn · grew from n5
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n93          [What happened to the failed crop?] Wat blames Piers, should own tillage
+             from: day 3 07:41, Beatrix Fenn talking with Tom Brook · grew from n17
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+3
+n94          [Can Wat's fields produce good crops reliably?] Piers' poor livestock would cause the entire crop failure across the low fields
+             from: day 3 09:47, Wat Hale talking with Geoffrey Reeve · grew from n30
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n95          [Is Lord Garen doing enough to protect villagers?] The blight came on so suddenly and uniformly
+             from: day 3 09:47, Geoffrey Reeve talking with Wat Hale · grew from n10
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n96          [Is Lord Garen doing enough to protect villagers?] The blight came on so suddenly and uniformly, I'm surprised anyone's blaming me for it.
+             from: day 3 11:25, Wat Hale talking with Geoffrey Reeve · grew from n95
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n97          [Is Lord Garen doing enough to protect villagers?] The blight isn't all of it
+             from: day 3 11:49, Tom Brook talking with Piers Thatch · grew from n3
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n98          [Is Giles neglecting his land duties?] Wat neglects his land duties
+             from: day 3 11:49, Piers Thatch talking with Tom Brook · grew from n8
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 3+0 / 2+0 / 3+0 / 3+0
+n99          [What is happening to Piers Thatch's oxen?] Piers's oxen are struggling at this time of year, Osric has seen them struggle for weeks now
+             from: day 3 16:01, Osric Marsh talking with Simon Fenn · grew from n7
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 2+2
+n100         [What is happening to Piers Thatch's oxen?] Wat Hale's land management, Osric's oxen
+             from: day 3 16:01, Osric Marsh talking with Simon Fenn · grew from n8
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n101         [What is happening with the chapel's harvest?] Wat Hale worries about poor harvests, Simon knows
+             from: day 3 16:01, Simon Fenn talking with Osric Marsh · grew from n8
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n102         [What happened to Piers Thatch's house recently?] Piers' anger causes people to jump at whispers
+             from: day 3 18:07, Piers Thatch talking with Isolde Thatch · grew from n68
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n103         [What is Tom's role in village protection?] Tom protects villagers from miller
+             from: day 3 18:07, Piers Thatch talking with Isolde Thatch · grew from n4
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 4+0 / 2+0 / 4+0 / 2+0
+n104         [Is there enough food for the village?] Fairness won't fill empty bellies
+             from: day 3 18:07, Isolde Thatch talking with Piers Thatch · grew from n47
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n105         [Can Wat's fields produce good crops reliably?] Emma's crops are almost gone
+             from: day 3 18:21, Emma Reeve talking with Tom Brook · grew from n80
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n106         [What is happening to Piers Thatch's oxen?] Beatrix Fenn's oxen were healthy
+             from: day 3 18:45, Alice Marsh talking with Osric Marsh · grew from n70
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n107         [What is happening to Piers' land ownership?] Piers overloads his team, finds rot in land
+             from: day 3 18:45, Osric Marsh talking with Alice Marsh · grew from n27
+             inventor: strongly doubts the Church
+             held: 3+0 / 2+0 / 3+0 / 3+0
+n108         [Did Lord Edgar's taxes cause economic hardship?] Piers Thatch's farm failed
+             from: day 3 18:51, Joan Hale talking with Geoffrey Reeve · grew from n7
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n109         [Can Wat's fields produce good crops reliably?] Piers Thatch's farm has had good harvests in the past.
+             from: day 3 18:51, Geoffrey Reeve talking with Joan Hale · grew from n108
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n110         [Can Wat's fields produce good crops reliably?] Wat's fields have been troubled since the last harvest, and Alice wonders if there might be something Wat could do differently next time.
+             from: day 3 19:41, Alice Marsh talking with Isolde Thatch · grew from n30
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n111         [Is Lord Garen doing enough to protect villagers?] The blight is caused by darkness
+             from: day 3 20:53, Alice Marsh talking with Geoffrey Reeve · grew from n3
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n112         [Is Lord Garen doing enough to protect villagers?] Wat is not entirely blameless for the blight.
+             from: day 3 20:53, Geoffrey Reeve talking with Alice Marsh · grew from n5
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n113         [What is Tom's role in village protection?] Some villagers might be doing things differently on their own land.
+             from: day 3 20:53, Alice Marsh talking with Geoffrey Reeve · grew from n48
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+
+════ REJECTED ════
+Osric Marsh: "Osric feels strange when the world starts to go wrong and he can't find the source." — not a claim: a wish or feeling, not a claim about the world
+Tom Brook: "If Wat had done something wrong, someone would have spoken up by now, as they often do when he is involved in disputes with other villagers." — not a claim: only a what-if
+Beatrix Fenn: "Simon doesn't know what works for his own farm" — not a claim: about the speaker's feelings or part in the talk, not the world
+Beatrix Fenn: "Simon should be using new seeds on his own land." — not a claim: about the speaker's feelings or part in the talk, not the world
+Beatrix Fenn: "Someone else's crop was supposed to have been helped by Wat's supposed 'crop rotation' method." — not a claim: opens on a pronoun, so it names no one
+Beatrix Fenn: "Nobody can fix anyone's problems and Piers is aware of this." — not a claim: a general saying, not news about anyone in particular
+Beatrix Fenn: "The soil in Wat's fields was poor this year." — not a claim: only repeats the setting, which everyone already knows
+Beatrix Fenn: "Everyone around her is avoiding a real answer" — not a claim: a general saying, not news about anyone in particular
+Beatrix Fenn: "Others has been his poor harvest." — not a claim: only repeats the setting, which everyone already knows
+Geoffrey Reeve: "There must be more to it." — not a claim: opens on a pronoun, so it names no one
+Giles Ashby: "Most folks around here don't know much about managing a lord's estate" — not a claim: a general saying, not news about anyone in particular
+Osric Marsh: "Piers Thatch has been talking about how his neighbour, Giles Ashby, must have stolen the salt meant for Wat's fields" — not a claim: only says people are talking, not what is true
+Joan Hale: "Some people do seem more concerned with blaming Wat than with helping him or finding out what really happened." — not a claim: a general saying, not news about anyone in particular
+Alice Marsh: "Wat's fields were hit the hardest because that's where he's been struggling lately, and a bad harvest can't be just bad luck, can it?" — not a claim: only a question
+Alice Marsh: "Someone else should be looking at their own fields before pointing fingers" — not a claim: opens on a pronoun, so it names no one
+Mary Cotter: "There is something more at play than just a natural turn for the worst" — not a claim: opens on a pronoun, so it names no one
+Isolde Thatch: "Some folks in the tavern say that Tom is lying about the traders being robbed." — not a claim: a general saying, not news about anyone in particular
+Geoffrey Reeve: "Some people don't look themselves before blaming others." — not a claim: a general saying, not news about anyone in particular
+Isolde Thatch: "Isolde is worried about the failure of Wat's fields this year and thinks something went wrong in their own land." — not a claim: about the speaker's feelings or part in the talk, not the world
+Giles Ashby: "Some people should be asking themselves why their land didn't suffer as badly as Wat Hale's did." — not a claim: a general saying, not news about anyone in particular
+Joan Hale: "Joan is concerned about Wat's field being blighted and useless this year." — not a claim: about the speaker's feelings or part in the talk, not the world
+Aldous Cotter: "There's enough trouble on our own lands" — not a claim: opens on a pronoun, so it names no one
+Mary Cotter: "Someone who should be expecting less may have done something wrong" — not a claim: opens on a pronoun, so it names no one
+Simon Fenn: "There might have been something fishy about Lord Garen's cart Simon wonders if it could be connected to what happened on his fields - they're one of the few places that didn't seem hit by the blight this year Wat's fields were supposed to be good soil." — not a claim: opens on a pronoun, so it names no one
+Joan Hale: "It's not just chance that Wat's field didn't fare so poorly" — not a claim: opens on a pronoun, so it names no one
+Wat Hale: "Some folks are saying the blight was caused by Wat not telling the truth" — not a claim: a general saying, not news about anyone in particular
+Isolde Thatch: "Someone else may have been driving by at the same time." — not a claim: opens on a pronoun, so it names no one
+Piers Thatch: "Everyone should tend their own fields during a bad harvest" — not a claim: a general saying, not news about anyone in particular
+Tom Brook: "You don't know what really happened, or who's to blame." — not a claim: opens on a pronoun, so it names no one
+Aldous Cotter: "It was an accident, plain and simple." — not a claim: opens on a pronoun, so it names no one
+Geoffrey Reeve: "You're not taking this seriously enough, considering how hard you were hit - half of your land was ruined." — not a claim: opens on a pronoun, so it names no one
+Geoffrey Reeve: "That's just it, though - what if the salt never came for you because you're not getting any help from those who should be?" — not a claim: only a question
+Wat Hale: "You think my fields weren't hit hard enough, but at least I didn't get caught out with a cart of salt that never came." — not a claim: opens on a pronoun, so it names no one
+Tom Brook: "Tom doubts Wat's responsibility for the blight" — not a claim: about the speaker's feelings or part in the talk, not the world
+Tom Brook: "That may be true" — not a claim: opens on a pronoun, so it names no one
+Giles Ashby: "You've also been drinking at the tavern more nights than I have." — not a claim: opens on a pronoun, so it names no one
+Tom Brook: "The fields are blighted all over, not just Wat's." — not a claim: only repeats the setting, which everyone already knows
+Giles Ashby: "The whole village being plagued by this?" — not a claim: only a question
+Simon Fenn: "Someone is short on food or water for Piers's oxen, Simon thinks" — not a claim: opens on a pronoun, so it names no one
+Tom Brook: "It's hard to explain" — not a claim: opens on a pronoun, so it names no one
+Joan Hale: "There was a bad year when Wat's fields suffered more than Piers Thatch's fields." — not a claim: opens on a pronoun, so it names no one
+Isolde Thatch: "There is something else at play here - Isolde has seen people talking about Wat having never had blight in his fields, especially when their own fields did." — not a claim: opens on a pronoun, so it names no one
+→ runs/v17-cheap-a.json  (653s, 51 voiced, 113 born)

@@ -1,0 +1,338 @@
+[
+ {
+  "id": "n37",
+  "label": "Piers is saying Lord Garen takes all the household's food this year.",
+  "held": 21,
+  "mine": "interesting",
+  "order": 0
+ },
+ {
+  "id": "n5",
+  "label": "Geoffrey doesn't consider the bigger picture when helping others.",
+  "held": 19,
+  "mine": "interesting",
+  "order": 1
+ },
+ {
+  "id": "n104",
+  "label": "The old well might be running dry.",
+  "held": 16,
+  "mine": "interesting",
+  "order": 2
+ },
+ {
+  "id": "n3",
+  "label": "Emma's farm has been struggling.",
+  "held": 13,
+  "mine": "boring",
+  "order": 3
+ },
+ {
+  "id": "n8",
+  "label": "Bandit lord is charging towns a hefty price for trade",
+  "held": 13,
+  "mine": "interesting",
+  "order": 4
+ },
+ {
+  "id": "n10",
+  "label": "Village paid the price for last year's low harvest",
+  "held": 12,
+  "mine": "boring",
+  "order": 5
+ },
+ {
+  "id": "n21",
+  "label": "Toll collectors are likely involved in other forms of corruption and exploitation beyond just their official duties",
+  "held": 12,
+  "mine": "interesting",
+  "order": 6
+ },
+ {
+  "id": "n86",
+  "label": "Traders make false promises easy enough",
+  "held": 12,
+  "mine": "interesting",
+  "order": 7
+ },
+ {
+  "id": "n2",
+  "label": "Lord Garen won't be happy about our taxes being late for the first time in years.",
+  "held": 11,
+  "mine": "boring",
+  "order": 8
+ },
+ {
+  "id": "n35",
+  "label": "Miller's toll is taking a bigger share of their earnings than it should.",
+  "held": 11,
+  "mine": "interesting",
+  "order": 9
+ },
+ {
+  "id": "n40",
+  "label": "Mary confirms that the traders have a history of making false promises to the villagers.",
+  "held": 11,
+  "mine": "interesting",
+  "order": 10
+ },
+ {
+  "id": "n20",
+  "label": "Lord Garen only cares about taking what he wants from the villagers.",
+  "held": 10,
+  "mine": "interesting",
+  "order": 11
+ },
+ {
+  "id": "n6",
+  "label": "Geoffrey's land is paying more toll than ever.",
+  "held": 9,
+  "mine": "interesting",
+  "order": 12
+ },
+ {
+  "id": "n29",
+  "label": "A cart was not delivered to the village",
+  "held": 9,
+  "mine": "boring",
+  "order": 13
+ },
+ {
+  "id": "n131",
+  "label": "Lord Garen is using the threat to collect taxes from villagers who have not paid on time.",
+  "held": 0,
+  "mine": "interesting",
+  "order": 14
+ },
+ {
+  "id": "n64",
+  "label": "Some villagers are more affected by the toll than others in Ashwood.",
+  "held": 2,
+  "mine": "boring",
+  "order": 15
+ },
+ {
+  "id": "n150",
+  "label": "Geoffrey knows something that Piers does not.",
+  "held": 1,
+  "mine": "interesting",
+  "order": 16
+ },
+ {
+  "id": "n215",
+  "label": "The conversation is a result of lack of knowledge about trade prices.",
+  "held": 0,
+  "mine": "boring",
+  "order": 17
+ },
+ {
+  "id": "n23",
+  "label": "Lord Garen's miller has been raising prices unfairly, causing financial hardship for villagers.",
+  "held": 8,
+  "mine": "interesting",
+  "order": 18
+ },
+ {
+  "id": "n32",
+  "label": "Lord Garen is charging excessive fees for trade",
+  "held": 2,
+  "mine": "interesting",
+  "order": 19
+ },
+ {
+  "id": "n186",
+  "label": "Lord Garen's influence on traders prevents talk about missing shipments like the cart of salt.",
+  "held": 1,
+  "mine": "interesting",
+  "order": 20
+ },
+ {
+  "id": "n44",
+  "label": "Emma's farm is struggling to harvest this year and Wat worries about it",
+  "held": 1,
+  "mine": "boring",
+  "order": 21
+ },
+ {
+  "id": "n142",
+  "label": "Some villagers let their guard down around traders",
+  "held": 0,
+  "mine": "boring",
+  "order": 22
+ },
+ {
+  "id": "n198",
+  "label": "The villagers do not know the full story",
+  "held": 0,
+  "mine": "boring",
+  "order": 23
+ },
+ {
+  "id": "n27",
+  "label": "Speaking out against Lord Garen will be ineffective in improving the village's situation",
+  "held": 2,
+  "mine": "boring",
+  "order": 24
+ },
+ {
+  "id": "n178",
+  "label": "Tom assumes the worst about Lord Garen.",
+  "held": 1,
+  "mine": "boring",
+  "order": 25
+ },
+ {
+  "id": "n91",
+  "label": "Geoffrey was at the village recently and complained about the condition of the roads.",
+  "held": 1,
+  "mine": "boring",
+  "order": 26
+ },
+ {
+  "id": "n18",
+  "label": "Aldous is refusing to pay the autumn tax until he can ensure the harvest and roads are safe from bandits.",
+  "held": 6,
+  "mine": "interesting",
+  "order": 27
+ },
+ {
+  "id": "n42",
+  "label": "Joan is hesitant to speak up to Lord Garen yet because there's always something going on that puts things off",
+  "held": 7,
+  "mine": "boring",
+  "order": 28
+ },
+ {
+  "id": "n160",
+  "label": "Lord Garen's miller is taking an unfair toll from the villagers and it sounds like a right mess",
+  "held": 2,
+  "mine": "interesting",
+  "order": 29
+ },
+ {
+  "id": "n156",
+  "label": "The tax collectors are breathing down the village's necks.",
+  "held": 0,
+  "mine": "boring",
+  "order": 30
+ },
+ {
+  "id": "n31",
+  "label": "Lord Garen is taking advantage of his position for personal gain",
+  "held": 4,
+  "mine": "interesting",
+  "order": 31
+ },
+ {
+  "id": "n103",
+  "label": "Tom suggests investigating the toll collectors' actions before making accusations",
+  "held": 3,
+  "mine": "boring",
+  "order": 32
+ },
+ {
+  "id": "n43",
+  "label": "Joan has been meaning to ask if they are paying their taxes on time with the autumn tax coming up soon",
+  "held": 3,
+  "mine": "boring",
+  "order": 33
+ },
+ {
+  "id": "n190",
+  "label": "The village council may be hiding information about Giles' situation",
+  "held": 0,
+  "mine": "interesting",
+  "order": 34
+ },
+ {
+  "id": "n157",
+  "label": "Lord Garen's miller is taking an extra penny from the villagers every time he collects his toll and it would be better if he didn't",
+  "held": 1,
+  "mine": "interesting",
+  "order": 35
+ },
+ {
+  "id": "n28",
+  "label": "Lord Garen prioritizes his own interests over the village",
+  "held": 3,
+  "mine": "interesting",
+  "order": 36
+ },
+ {
+  "id": "n193",
+  "label": "Giles is struggling financially due to his own family's needs",
+  "held": 0,
+  "mine": "boring",
+  "order": 37
+ },
+ {
+  "id": "n54",
+  "label": "The traders were at Piers' location before harvest season and now the cart of salt never shows according to Piers and he thinks they are playing him for a fool.",
+  "held": 0,
+  "mine": "interesting",
+  "order": 38
+ },
+ {
+  "id": "n95",
+  "label": "Lord Garen knows what's going on with the traders and lets them rip off the village.",
+  "held": 0,
+  "mine": "interesting",
+  "order": 39
+ },
+ {
+  "id": "n210",
+  "label": "The old well has been tasting of iron since months ago.",
+  "held": 0,
+  "mine": "boring",
+  "order": 40
+ },
+ {
+  "id": "n209",
+  "label": "The stream's water level is low due to scarce summer rainwater.",
+  "held": 0,
+  "mine": "boring",
+  "order": 41
+ },
+ {
+  "id": "n228",
+  "label": "Isolde has seen desperation in Piers' eyes",
+  "held": 0,
+  "mine": "boring",
+  "order": 42
+ },
+ {
+  "id": "n234",
+  "label": "Joan's plan is unfair on Aldous.",
+  "held": 1,
+  "mine": "interesting",
+  "order": 43
+ },
+ {
+  "id": "n196",
+  "label": "The village needs more funds after the poor harvest",
+  "held": 1,
+  "mine": "boring",
+  "order": 44
+ },
+ {
+  "id": "n211",
+  "label": "Piers is taking extra from their share this year.",
+  "held": 0,
+  "mine": "interesting",
+  "order": 45
+ },
+ {
+  "id": "n235",
+  "label": "Aldous has always relied on his word and credit in the village.",
+  "held": 0,
+  "mine": "boring",
+  "order": 46
+ },
+ {
+  "id": "n233",
+  "label": "Traders only came through Ashwick with half their usual cargo.",
+  "held": 1,
+  "mine": "interesting",
+  "order": 47
+ }
+]

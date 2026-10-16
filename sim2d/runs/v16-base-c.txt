@@ -1,0 +1,649 @@
+seed 5, 28 villagers, voicing 5% of adult talks, lens "evidence"
+
+── day 0 03:30 · Geoffrey Reeve & Emma Reeve · open · BORN
+   Geoffrey: I don't like the look of this year's harvest, and now my wife is saying the cow's death was some sort of curse from the chapel?
+   Emma: It can't be just a curse, we've had plenty of troubles before without the chapel getting involved. That old well tasting of iron doesn't sit right with me either, it's like something's brewing.
+   Geoffrey: I reckon you're right, trouble has been brewing in this village for a while now, and I don't trust the Church to have our best interests at heart.
+   Emma: You shouldn't speak of that so freely, it's Lord Garen's men who collect the tithe, not some meddling priest.
+   Geoffrey: You know the men who collect the tithe, they're more concerned with their own pockets than with what's good for us villagers.
+   Emma: You can be sure of that. Now if we'd been honest about the tax increase and not all gone along with it like sheep, I reckon things might have turned out differently.
+   ⇒ born      Geoffrey Reeve: "Chapel cursed cow dies"
+   ⇒ born      Geoffrey Reeve: "Trouble brews with the lord"
+   ⇒ born      Emma Reeve: "Tithe collected by Lord Garen's men"
+   ⇒ born      Geoffrey Reeve: "Lord Garen's men are primarily concerned with their own pockets."
+   ⇒ vague     Emma Reeve: "A personal story about the tax increase and how villagers went along with it like sheep."  [not a claim: too short to say anything]
+   ⇒ vague     Emma Reeve: "There have been previous troubles in the village without the chapel getting involved."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Emma Reeve: "If the villagers had been honest about the tax increase, things might have turned out differently."  [not a claim: only a what-if]
+
+── day 0 10:33 · Isolde Thatch & Beatrix Fenn · open · BORN
+   Isolde: I've been thinking about the salt that never arrived, what's going on out there?
+   Beatrix: I heard the traders from the east were talking about a bandit lord who's been blocking trade in some of those towns.
+   Isolde: That doesn't sound right, you're saying they'd just leave their goods unattended like that.
+   Beatrix: I know what I've heard, and it seems too easy for them to make all those towns pay a hefty price if someone wants to stir up trouble.
+   Isolde: You don't sound convinced, but you're not sure either. What's troubling you about it?
+   Beatrix: It troubles me that no one seems to be taking this seriously, just like they never took our low harvest seriously last year and we all paid the price for it.
+   ⇒ born      Isolde Thatch: "Traders leave goods unattended in towns"
+   ⇒ born      Beatrix Fenn: "Village paid the price for last year's low harvest"
+   ⇒ born      Beatrix Fenn: "Bandit lord charges high for trade"
+   ⇒ born      Isolde Thatch: "Bandit lord takes no prisoners"
+   ⇒ vague     Isolde Thatch: "Salt never arrived at the village"  [not a claim: only repeats the setting, which everyone already knows]
+   ⇒ vague     Beatrix Fenn: "Traders from the east are talking about a bandit lord"  [not a claim: only says people are talking, not what is true]
+
+── day 0 15:08 · Joan Hale & Emma Reeve · open · BORN
+   Joan: You're right to be worried about the salt not arriving. It's a bad omen for winter.
+   Emma: That's exactly what I'm worried about - the lord's men are already taking what little we have left from us with this tithe business.
+   Joan: Winter will come hard enough without them squeezing what's left out of us.
+   Emma: If they take everything we've got, where's it going?
+   Joan: The lord must think his men are made of bread and water.
+   Emma: If the lord thinks that, he shouldn't be complaining about the harvest failing. It seems like some of us have failed him already.
+   ⇒ born      Joan Hale: "Winter will come hard enough without further hardship"
+   ⇒ born      Emma Reeve: "Lord fails villagers, Emma accuses"
+   ⇒ born      Joan Hale: "Salt is not arriving; Joan claims"
+   ⇒ born      Emma Reeve: "Lord takes all resources, tithe goes elsewhere"
+   ⇒ born      Joan Hale: "Lord thinks men immune, Joan says lord unaware"
+   ⇒ born      Emma Reeve: "Tithe men take from villagers"
+
+── day 1 06:57 · Aldous Cotter & Giles Ashby · t2 · BORN
+   Aldous: I reckon Lord Garen's troubles are not just local. Those traders from the east, what were they doing here anyway?
+   Giles: Trouble follows us like a shadow, that lot from the east have brought nothing but bad news and empty promises.
+   Aldous: You should be questioning their business, not making up stories. What did they bring with them?
+   Giles: You think I need to ask what they've got in those wagons? The salt that was meant for us didn't arrive, now what good's it to the miller's son when we're facing a poor harvest?
+   Aldous: You're worried sick about your own salt, don't go jumping to conclusions. What if they'd brought something else that would've made more difference?
+   Giles: You should be seeing the look on Widow Thorne's face, the way her eyes cloud when she talks about Lord Garen's steward, collecting tithe and autumn tax even in a year like this. That's what troubles me.
+   ⇒ born      Giles Ashby: "Widow Thorne's eyes cloud when she talks about Lord Garen's steward."
+   ⇒ born      Giles Ashby: "Lord Garen's steward collects tithe and tax"
+   ⇒ born      Giles Ashby: "Trouble follows us like a shadow"
+   ⇒ born      Giles Ashby: "Salt didn't arrive"
+   ⇒ born      Aldous Cotter: "Lord Garen's troubles are not just local."
+   ⇒ vague     Aldous Cotter: "Those traders from the east have brought nothing but bad news and empty promises."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Aldous Cotter: "What good's it to the miller's son when we're facing a poor harvest"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 07:17 · Joan Hale & Emma Reeve · t8 · BORN
+   Joan: Don't know what's caused the trouble, but it feels like Lord Garen's men been taking more than their share lately.
+   Emma: What if they're just doing what Lord Garen told 'em to?
+   Joan: Can't say I've ever heard of a lord trusting his men that much, usually there's some one person they answer to.
+   Emma: Trouble is, we don't always know what goes on behind the scenes.
+   Joan: Some things are hard enough without addin' a bunch of unseen folk takin' our grain.
+   Emma: Don't think it's just men, trouble seems to go all the way up to Lord Garen himself.
+   ⇒ born      Joan Hale: "Some unseen folk are taking grain from the village."
+   ⇒ born      Emma Reeve: "Lord Garen hides behind closed doors"
+   ⇒ born      Emma Reeve: "Lord Garen takes more grain"
+   ⇒ born      Joan Hale: "Lord Garen's men take more grain"
+   ⇒ born      Joan Hale: "A lord does not trust his men that much."
+   ⇒ restated  Emma Reeve: "Lord Garen involved in grain trouble"  ≈ n22 (shares 60% of its words)
+
+── day 1 11:04 · Beatrix Fenn & Tom Brook · open · BORN
+   Beatrix: I've heard the bandits are getting bolder, and that's a bad omen for our livestock this winter.
+   Tom: You think Lord Edgar is doing nothing about it?
+   Beatrix: I don't think he can do much, not with all those taxes coming in soon. This poor harvest isn't going to fill his coffers enough anyway.
+   Tom: You're one of the few who's willing to say what's on your mind - Lord Edgar's tax collectors will be after us all once again, and I'm not sure we'll have anything left.
+   Beatrix: You'd do well to keep that to yourself, it's bound to get back to the collector and cause more trouble.
+   Tom: You're a good one to lecture me on discretion after you've already let it slip in front of our neighbors.
+   ⇒ born      Beatrix Fenn: "Beatrix speaks openly in public"
+   ⇒ born      Tom Brook: "Tom speaks freely about Beatrix"
+   ⇒ born      Beatrix Fenn: "Bandits are getting bolder."
+   ⇒ born      Tom Brook: "Lord Edgar does nothing about bandits"
+   ⇒ born      Beatrix Fenn: "Lord Edgar's coffers are insufficient"
+   ⇒ restated  Tom Brook: "Beatrix and Tom are in trouble"  ≈ n26 (shares 67% of its words)
+
+── day 1 17:08 · Piers Thatch & Tom Brook · t12 · BORN
+   Piers: I've been seeing traders leave their goods just sitting there in the towns, not even locking them up, and I'm starting to think maybe they're not trustworthy after all.
+   Tom: That's a lot of distrust for one winter. We don't need strangers coming into our village looking for trouble.
+   Piers: Trouble? They bring goods we need, that's their business. I'd rather have some unease than go hungry this winter.
+   Tom: You're already at the point of not having food, now you're worrying about strangers coming in here?
+   Piers: You think it's about being hungry? That's the point - we are hungry. If traders aren't trustworthy, then that's a problem with them, not us.
+   Tom: You're right, but what about Lord Edgar not doing anything about the bandits? We've been losing salt and livestock to those thieves for months now. I'm starting to think he's more concerned with collecting his taxes than keeping us safe.
+   ⇒ born      Tom Brook: "Strangers bring trouble now"
+   ⇒ born      Piers Thatch: "Traders lock goods in Ashwood"
+   ⇒ born      Tom Brook: "Lord Edgar neglects safety for taxes"
+   ⇒ restated  Piers Thatch: "Traders bring goods for Ashwood villagers"  ≈ n31 (shares 60% of its words)
+   ⇒ restated  Piers Thatch: "Traders leave goods unsecured in Ashwood"  ≈ n5 (shares 60% of its words)
+   ⇒ vague     Tom Brook: "Piers is worried about the villagers of Ashwood going hungry this winter"  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 1 18:57 · Beatrix Fenn & Giles Ashby · t4 · BORN
+   Beatrix: I've heard some of them are just looking for ways to make a few extra coppers off us struggling farmers, especially now with the harvest poor and winter coming on fast.
+   Giles: You'd think that's enough trouble we're already having with our miller raising his tolls. Do we need some city trader making a quick profit off us too?
+   Beatrix: You should be careful what you say, it's not like the traders to turn on us themselves, unless... unless Lord Garen's coffers are running low and they need more coin from someone.
+   Giles: I'd rather think that if there's trouble with the traders, it's Lord Garen who's got too much gold stashed away somewhere.
+   Beatrix: I've heard some of the traders have been passing through Ashwick before harvest, getting all sorts of fancy goods for a pretty penny - now that I think about it, maybe they're just trying to help Lord Garen make up for what's coming our way.
+   Giles: You're starting to sound like the steward himself, always looking for ways to pin the blame on someone else. First we think it's the traders, now it's Lord Garen's coffers... what do you say to them?
+   ⇒ born      Giles Ashby: "Suspect traders' motives"
+   ⇒ born      Beatrix Fenn: "Traders exploit farmers"
+   ⇒ born      Beatrix Fenn: "Lord Garen owes the village"
+   ⇒ born      Giles Ashby: "The miller raises tolls"
+   ⇒ born      Giles Ashby: "Traders bring fancy goods"
+   ⇒ born      Beatrix Fenn: "Lord Garen's coffers are empty"
+
+── day 1 20:14 · Piers Thatch & Mary Cotter · t2 · BORN
+   Piers: I've been thinking, what's the point of all this talk about Lord Edgar? When we're still worried sick about our own supplies.
+   Mary: You think Lord Edgar's troubles are anyone else's business but your own, that's a hard habit to break when you've been living in the shadow of his manor all these years.
+   Piers: It's not just about our own supplies, it's about why we can't even get decent salt for our winter stores, and now some bandits are taking advantage of that.
+   Mary: You'd think if Lord Edgar had his way, those bandits would've been caught months ago, but I reckon it's just another example of how he's more interested in lining his own pockets than keeping the roads safe.
+   Piers: I'm not sure you're entirely right about that, a bit of salt and some bandits are one thing, but what about all the talk about Lord Edgar's tithe? It seems like it's just an excuse for him to take more from us than he needs to.
+   Mary: You'd do well to focus on your own farm, instead of speculating on what troubles the lord. A hungry winter is coming, and I need my patrons' business to keep the fire burning.
+   ⇒ born      Mary Cotter: "Mary needs patrons' business"
+   ⇒ born      Piers Thatch: "Salt stores are failing"
+   ⇒ born      Mary Cotter: "Lord Edgar's manor casts a shadow"
+   ⇒ born      Piers Thatch: "Lord Edgar troubles Piers and villagers"
+   ⇒ duplicate Piers Thatch: "Lord Edgar takes more tithe"  ≈ n12 (shares 60% of its words)
+   ⇒ duplicate Mary Cotter: "Lord Edgar fails road safety"  ≈ n32 (shares 60% of its words)
+
+── day 2 04:45 · Wat Hale & Joan Hale · t1 · BORN
+   Wat: I don't know why the cow just up and died last night, was there any sickness around that kept us from working it?
+   Joan: I've heard nothing of sickness around, but those strangers who passed through a fortnight ago with the salt, what if they brought disease with them?
+   Wat: I'm not convinced they'd be careless enough to bring in sickness, but I do recall how scarce our salt supply is now. Is it any wonder people might be looking for an excuse?
+   Joan: You should speak up about the widow Thorne's cow; it's the one that died a few days ago at her place, I've heard.
+   Wat: You'd best get on with getting another cow or paying more attention to your own fields. You're not doing much good by speculating about strangers.
+   Joan: You'd do better to focus on our harvest than scolding me for my questions, when there's plenty of work left to be done and the winter is already looking bare.
+   ⇒ born      Joan Hale: "Strangers with salt brought disease"
+   ⇒ born      Wat Hale: "Wat is not doing much good by scolding Joan about her questions and speculations."
+   ⇒ born      Wat Hale: "Wat has not noticed sickness around cow"
+   ⇒ born      Joan Hale: "Thorne's cow died at her place"
+   ⇒ born      Joan Hale: "Joan neglects harvest, winter bare"
+   ⇒ vague     Joan Hale: "He mentioned that the widow Thorne's cow died a few days ago."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Wat Hale: "People in the village are looking for an excuse for their scarce salt supply now."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 2 06:42 · Piers Thatch & Beatrix Fenn · t16 · BORN
+   Piers: I'm not sure I believe all the stories about bandits raiding the road, it seems like anyone can find fault when their own goods are stolen or they're losing business at the market.
+   Beatrix: That's easy for you to say, your goods were stolen from you right under Lord Garen's nose!
+   Piers: I've seen traders leaving their wares unattended in Ashwick myself, why should I think bandits would be any different?
+   Beatrix: You expect me to just ignore the fact that my livestock was found rotting on your land? And you can't even trust the lord's steward not to turn a blind eye if it suits him to do so.
+   Piers: I'd rather face the consequences of bandits than have Lord Garen and his steward pocketing our taxes for their own pockets.
+   Beatrix: You can't just dismiss the warnings, especially with Martinmas two weeks away - if we don't raise the alarm now, who knows what kind of trouble will come knocking on our doors?
+   ⇒ born      Beatrix Fenn: "Beatrix's livestock rots on Piers' land"
+   ⇒ born      Beatrix Fenn: "Trouble will knock on doors now"
+   ⇒ born      Beatrix Fenn: "Lord Garen's goods were stolen from Piers"
+   ⇒ born      Piers Thatch: "Lord Garen and his steward are pocketing taxes"
+   ⇒ restated  Piers Thatch: "Traders leave wares unattended in Ashwick"  ≈ n5 (shares 60% of its words)
+   ⇒ vague     Piers Thatch: "Anyone can find fault when their own goods are stolen or they're losing business at the market."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 2 13:50 · Isolde Thatch & Beatrix Fenn · t9 · BORN
+   Isolde: Salt hasn't been here this year, not even a single cart.
+   Beatrix: That's why I've had trouble storing it for the winter. I suspect those traders from the east charged Lord Garen an exorbitant price.
+   Isolde: It don't feel right that Lord Garen would just turn his back on our stores, especially with a poor harvest comin' down the road.
+   Beatrix: You can hardly trust traders like that; they're always taking advantage of us.
+   Isolde: But some of them did pass through here before harvest, and the lord's steward collected taxes, I wonder if they might've just kept it for themselves.
+   Beatrix: It was supposed to be a safety net, now it's gone. Those traders have no qualms about swindling people like us, what makes you think the lord's steward would do any better?
+   ⇒ born      Isolde Thatch: "Salt hasn't been here this year, not even a single cart."
+   ⇒ restated  Isolde Thatch: "Lord Edgar neglects safety for taxes"  ≈ n32 (shares 100% of its words)
+   ⇒ vague     Beatrix Fenn: "Those traders have no qualms about swindling people like us, what makes you think the lord's steward would do any better?"  [not a claim: only a question]
+   ⇒ vague     Beatrix Fenn: "You can hardly trust traders like that; they're always taking advantage of us."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Isolde Thatch: "Some of them did pass through here before harvest"  [not a claim: only repeats the setting, which everyone already knows]
+   ⇒ vague     Isolde Thatch: "It don't feel right that Lord Garen would just turn his back on our stores"  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Beatrix Fenn: "Those traders from the east charged Lord Garen an exorbitant price."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 14:46 · Piers Thatch & Tom Brook · t22 · BORN
+   Piers: A dozen carts of salt have gone missing in the past year.
+   Tom: This is just what I was worried about - if the cart didn't make it this time, we won't be ready for winter.
+   Piers: Don't even get me started on that. Lord Garen's steward says he'll deliver but I've seen him leave with twice the amount meant for the salt stores.
+   Tom: The lord's steward is a thief, if you ask me. Must be something fishy going on at his manor, that's what keeps me up at night.
+   Piers: Winter will come sooner than we think, and without salt, what good are our stores for? Maybe it's not the steward's fault, maybe it's just hard times.
+   Tom: If there's no salt, how can we expect to pay that autumn tax on time?
+   ⇒ born      Piers Thatch: "Lord Garen's steward stole twice salt stores"
+   ⇒ born      Piers Thatch: "Carts of salt stolen"
+   ⇒ born      Tom Brook: "Lord's steward is a thief"
+   ⇒ born      Piers Thatch: "Winter will come sooner than we think."
+   ⇒ vague     Tom Brook: "If there's no salt, how can we expect to pay that autumn tax on time?"  [not a claim: only a question]
+   ⇒ vague     Tom Brook: "If the cart didn't make it this time, we won't be ready for winter."  [not a claim: only a what-if]
+
+── day 2 18:26 · Alice Marsh & Osric Marsh · t6 · BORN
+   Alice: If we don't have more salt by Martinmas, the market town will charge interest on the taxes that are owed to Lord Garen.
+   Osric: You think it's all just a simple case of Lord Garen being a good lord then? The one who's supposed to keep us safe and provisioned.
+   Alice: That sounds like more gossip than truth, but we do need salt now. It seems like the traders from the east are the only ones brave enough to come this far in the past year.
+   Osric: We'd be safer without Lord Garen if it meant fewer bandits on the eastern road and better food on our tables.
+   Alice: But then we might also lose our land and a roof over our heads. I just don't think the Lord's steward would let that happen if he could help it.
+   Osric: That's easy for you to say with your land in the hillside and your bell tower looking down on us. What about all those who actually have to live off the poor harvest?
+   ⇒ born      Alice Marsh: "Traders from the east are brave"
+   ⇒ born      Osric Marsh: "Poor harvests afflict some villagers"
+   ⇒ born      Alice Marsh: "The Lord's steward would not allow the village to lose its land and roof over its heads."
+   ⇒ born      Alice Marsh: "Lord Garen will charge interest on taxes owed to him if salt is not obtained by Martinmas."
+   ⇒ born      Osric Marsh: "Lord Garen makes roads safer food"
+   ⇒ restated  Osric Marsh: "Lord Garen fails to protect village"  ≈ n35 (shares 60% of its words)
+
+── day 2 19:15 · Isolde Thatch & Alice Marsh · t14 · BORN
+   Isolde: I've been wondering if the lack of salt has something to do with Lord Garen's hoarding, we can't even afford our own stores.
+   Alice: It seems like a problem that might not be just about us. Maybe there's something going on at the manor that's affecting everyone.
+   Isolde: You think Lord Garen's been playing fast and loose with the supplies, but I've heard traders coming through here before, and they never leave anything unattended. It just doesn't add up.
+   Alice: I'm not sure I trust those traders all that much either, their tales of exotic spices and fine silks seem like a thin veil over something more... unsettling.
+   Isolde: You're right, traders aren't just going to leave valuable goods lying about. There's gotta be some truth to the rumors that they're being robbed or smuggled, but I still don't know what to think - it feels like there's a whole story behind this missing salt.
+   Alice: You'd do well to keep an open mind, we can't afford to jump to conclusions, especially not when our own stores are running low.
+   ⇒ born      Alice Marsh: "Traders visit regularly Alice"
+   ⇒ born      Alice Marsh: "Traders may be involved in smuggling or robbery Alice"
+   ⇒ born      Isolde Thatch: "Salt was stolen or smuggled Isolde"
+   ⇒ duplicate Isolde Thatch: "Lord Garen hoards salt supplies"  ≈ n60 (shares 60% of its words)
+   ⇒ restated  Isolde Thatch: "Lord Garen hoards salt"  ≈ n60 (shares 75% of its words)
+   ⇒ vague     Alice Marsh: "Alice advises Isolde to keep an open mind about the situation Alice"  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 20:35 · Osric Marsh & Alice Marsh · t21 · BORN
+   Osric: I think we should be asking why the toll's gone up when traders from the east were here just last week?
+   Alice: It may be a sign of trouble ahead; Lord Garen won't like us questioning his steward's decisions.
+   Osric: Trouble's got nothing to do with it, if we start paying more for the same millwork.
+   Alice: I don't see why we should be so quiet about it, when our harvest is already struggling and a poor winter looms.
+   Osric: You think a few extra pennies will make a difference now that the harvest's in?
+   Alice: It seems the steward has found another way to squeeze out what little we have left.
+   ⇒ born      Osric Marsh: "Toll's gone up"
+   ⇒ born      Alice Marsh: "The steward has found another way to squeeze out what little we have left"
+   ⇒ born      Alice Marsh: "Alice's harvest struggles"
+   ⇒ duplicate Alice Marsh: "Lord Garen dislikes questioning steward"  ≈ n51 (shares 60% of its words)
+   ⇒ duplicate Osric Marsh: "Traders from the east were here"  ≈ n57 (shares 67% of its words)
+   ⇒ vague     Osric Marsh: "A poor winter looms"  [not a claim: only repeats the setting, which everyone already knows]
+
+── day 2 21:07 · Osric Marsh & Tom Brook · t2 · BORN
+   Osric: I don't know what's going on in Lord Garen's favour, that's for sure.
+   Tom: Trouble always seems to start with the lord's steward getting his hands dirty.
+   Osric: That's a suspicious notion, but what do I know? Stewards are supposed to be servants, not masters of their own.
+   Tom: You'd think Lord Garen would want to crack down on corruption if he really cared about the village.
+   Osric: You're right to question that, but what makes you think it's just about corruption? Maybe there's more to it.
+   Tom: You don't know nothing about Lord Garen's actions; he's always been one for show, not substance.
+   ⇒ born      Osric Marsh: "Stewards are not masters of their own actions"
+   ⇒ born      Osric Marsh: "Lord Garen's favour is advantageous"
+   ⇒ born      Tom Brook: "Lord Garen does not want to crack down on corruption in the village."
+   ⇒ born      Tom Brook: "Lord's steward has questionable activities"
+   ⇒ duplicate Tom Brook: "Lord Garen is superficial"  ≈ n21 (shares 67% of its words)
+   ⇒ vague     Osric Marsh: "There may be more to Lord Garen's actions than corruption."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 06:37 · Isolde Thatch & Beatrix Fenn · t26 · BORN
+   Isolde: I've not seen salt in the village stalls for nigh on three months now, and with Martinmas just two weeks away, I'm getting mighty anxious about our stores running out.
+   Beatrix: You're starting to worry yourself sick, aren't you? Probably the bandits are taking it for themselves, they've been raiding all over the road.
+   Isolde: You think that's the only reason, don't you, with traders from the east passing through just before harvest and Lord Garen making sure his steward collects the tithe, I'll be surprised if it wasn't part of their deal, leaving us high and dry.
+   Beatrix: You're starting to sound like a conspiracy theorist now. If you think Lord Garen's steward is playing games with the salt shipment, why isn't he here himself asking about it?
+   Isolde: You'd expect him to care if his own household was running out of salt, wouldn't you?
+   Beatrix: You're thinking Lord Garen's got more important things on his mind, like counting his gold and making sure his tax collectors get their tithe.
+   ⇒ born      Isolde Thatch: "Martinmas salt stores are running low"
+   ⇒ born      Isolde Thatch: "Bandits steal salt, traders deal with Garen"
+   ⇒ born      Beatrix Fenn: "Lord Garen counts gold, collects taxes"
+   ⇒ duplicate Beatrix Fenn: "Lord Garen's steward is involved"  ≈ n15 (shares 75% of its words)
+   ⇒ restated  Isolde Thatch: "Lord Garen runs out of salt"  ≈ n60 (shares 60% of its words)
+   ⇒ vague     Beatrix Fenn: "Isolde is worried excessively about the situation."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 10:22 · Joan Hale & Emma Reeve · t21 · BORN
+   Joan: We don't know the miller's workings yet, two weeks is close, I've got crops that need tending.
+   Emma: What good does knowing will do now?
+   Joan: At least it won't come out of my pockets when the tax is due.
+   Emma: If Lord Garen takes all the tithe and leaves us with scraps.
+   Joan: We have one master who can afford to give away, and another who's collecting it all.
+   Emma: I reckon it's just because they want an excuse to come in here every year.
+   ⇒ born      Emma Reeve: "The miller's workings won't make a difference now"
+   ⇒ born      Joan Hale: "The miller's workings will be insufficient for her needs at this time of year."
+   ⇒ born      Emma Reeve: "Lord Garen takes tithe, leaves little"
+   ⇒ duplicate Emma Reeve: "Lord Garen collects tithe"  ≈ n16 (shares 75% of its words)
+   ⇒ vague     Joan Hale: "There are two masters who can afford to give away, but one is collecting it all instead."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Joan Hale: "Joan is concerned that the miller's workings will result in financial hardship when tax is due."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 3 11:51 · Isolde Thatch & Beatrix Fenn · t9 · BORN
+   Isolde: It's been a month since the traders passed through, and I've yet to see any salt arriving at our doorstep.
+   Beatrix: What do you know about those traders from the east? Are they trustworthy?
+   Isolde: They seemed fine when they were here before harvest, but that's all I've seen.
+   Beatrix: They probably just got their own stores in place and aren't bothered with ours.
+   Isolde: But it doesn't excuse them for leaving our goods unattended, does it?
+   Beatrix: But if they left us high and dry, that means the lord's people must be scrambling to find another source, because those taxes aren't going unpaid.
+   ⇒ born      Isolde Thatch: "Salt has not arrived"
+
+── day 3 16:53 · Beatrix Fenn & Giles Ashby · t11 · BORN
+   Beatrix: Trouble brews when there's more taxes and less grain coming in, don't you think?
+   Giles: You'd better not be one of those who thinks we should just beg for scraps from Lord Garen, I'll eat a bad turnip before that.
+   Beatrix: What's the point of talking about begging if there's no grain left to beg?
+   Giles: At least it would be an honest ask, not just a plea for scraps.
+   Beatrix: It seems to me Lord Garen collects what he can, leaving the rest of us to fend for ourselves.
+   Giles: What's this? You're starting to sound like Widow Thorne herself, always questioning our lord's motives.
+   ⇒ born      Giles Ashby: "Beatrix is starting to sound like Widow Thorne, Giles believes that Beatrix's skepticism about Lord Garen's motives is becoming more pronounced."
+   ⇒ born      Beatrix Fenn: "Lord Garen's taxes are rising, grain falling"
+   ⇒ born      Giles Ashby: "Lord Garen, beggar, unacceptable solution"
+   ⇒ duplicate Giles Ashby: "Lord Garen is stingy"  ≈ n21 (shares 67% of its words)
+   ⇒ restated  Beatrix Fenn: "Lord Garen hoards grain"  ≈ n22 (shares 75% of its words)
+   ⇒ vague     Beatrix Fenn: "There is no grain left in the village of Ashwood to beg for, Beatrix believes that the village's grain stores are depleted."  [not a claim: opens on a pronoun, so it names no one]
+
+
+════ CATALOGUE ════  holders per model: dominant+latent  (gbp / ra / mog / evidence)
+n1           [What happened to the village's cow supply?] Chapel cursed cow dies
+             from: day 0 03:30, Geoffrey Reeve talking with Emma Reeve
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 17+0 / 4+0 / 17+0 / 9+3
+n2           [What is the source of conflict with Lord Edgar?] Trouble brews with the lord
+             from: day 0 03:30, Geoffrey Reeve talking with Emma Reeve
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 24+0 / 1+0 / 24+0 / 13+6
+n3           [What is a tithe, and why is it collected?] Tithe collected by Lord Garen's men
+             from: day 0 03:30, Emma Reeve talking with Geoffrey Reeve
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 15+0 / 5+0 / 15+0 / 4+2
+n4           [What is a tithe, and why is it collected?] Lord Garen's men are primarily concerned with their own pockets.
+             from: day 0 03:30, Geoffrey Reeve talking with Emma Reeve · grew from n3
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 6+5
+n5           [Are traders trustworthy in towns?] Traders leave goods unattended in towns
+             from: day 0 10:33, Isolde Thatch talking with Beatrix Fenn
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 19+0 / 3+0 / 19+0 / 3+3
+n6           [What happened to last year's harvest supply?] Village paid the price for last year's low harvest
+             from: day 0 10:33, Beatrix Fenn talking with Isolde Thatch
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 23+0 / 3+0 / 23+0 / 12+3
+n7           [What is the bandit lord's pricing policy like?] Bandit lord charges high for trade
+             from: day 0 10:33, Beatrix Fenn talking with Isolde Thatch
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 13+0 / 3+0 / 13+0 / 5+1
+n8           [What is the bandit lord's pricing policy like?] Bandit lord takes no prisoners
+             from: day 0 10:33, Isolde Thatch talking with Beatrix Fenn · grew from n7
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+3
+n9           [What is the cause of the village's hardship?] Winter will come hard enough without further hardship
+             from: day 0 15:08, Joan Hale talking with Emma Reeve
+             inventor: welcomes strangers, content with their lot, steady
+             held: 6+0 / 0+0 / 6+0 / 2+0
+n10          [Did Lord's actions cause a village failure?] Lord fails villagers, Emma accuses
+             from: day 0 15:08, Emma Reeve talking with Joan Hale
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 16+0 / 4+0 / 16+0 / 4+0
+n11          [Are salt shipments arriving on schedule?] Salt is not arriving; Joan claims
+             from: day 0 15:08, Joan Hale talking with Emma Reeve
+             inventor: welcomes strangers, content with their lot, steady
+             held: 11+0 / 2+0 / 11+0 / 2+0
+n12          [What is the lord's role in village economy?] Lord takes all resources, tithe goes elsewhere
+             from: day 0 15:08, Emma Reeve talking with Joan Hale · grew from n3 · reinvented ×1
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 18+0 / 2+0 / 18+0 / 13+2
+n13          [What is a tithe, and why is it collected?] Lord thinks men immune, Joan says lord unaware
+             from: day 0 15:08, Joan Hale talking with Emma Reeve · grew from n3
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n14          [Did Lord's actions cause a village failure?] Tithe men take from villagers
+             from: day 0 15:08, Emma Reeve talking with Joan Hale · grew from n3
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 2+2
+n15          [What is the status of Lord Garen's stewardship?] Widow Thorne's eyes cloud when she talks about Lord Garen's steward.
+             from: day 1 06:57, Giles Ashby talking with Aldous Cotter · reinvented ×1
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 17+0 / 8+0 / 17+0 / 1+4
+n16          [What is the lord's role in village economy?] Lord Garen's steward collects tithe and tax
+             from: day 1 06:57, Giles Ashby talking with Aldous Cotter · grew from n3 · reinvented ×1
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n17          [What is happening to the village's crops recently?] Trouble follows us like a shadow
+             from: day 1 06:57, Giles Ashby talking with Aldous Cotter · grew from n2
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 6+0 / 3+0 / 6+0 / 0+1
+n18          [Are salt shipments arriving on schedule?] Salt didn't arrive
+             from: day 1 06:57, Giles Ashby talking with Aldous Cotter · grew from n11
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 3+2
+n19          [What troubles Lord Garen is causing concern.] Lord Garen's troubles are not just local.
+             from: day 1 06:57, Aldous Cotter talking with Giles Ashby · grew from n3
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 4+0 / 1+0 / 4+0 / 2+0
+n20          [Are traders trustworthy in towns?] Some unseen folk are taking grain from the village.
+             from: day 1 07:17, Joan Hale talking with Emma Reeve · grew from n5
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n21          [What is happening to the village's crops recently?] Lord Garen hides behind closed doors
+             from: day 1 07:17, Emma Reeve talking with Joan Hale · grew from n17 · reinvented ×2
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 6+0
+n22          [Does Lord Garen have enough grain stored?] Lord Garen takes more grain
+             from: day 1 07:17, Emma Reeve talking with Joan Hale · grew from n8
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 7+0 / 3+0 / 7+0 / 2+1
+n23          [Does Lord Garen have enough grain stored?] Lord Garen's men take more grain
+             from: day 1 07:17, Joan Hale talking with Emma Reeve · grew from n3
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n24          [Does Lord Edgar's rule bring prosperity to villagers?] A lord does not trust his men that much.
+             from: day 1 07:17, Joan Hale talking with Emma Reeve · grew from n3
+             inventor: welcomes strangers, content with their lot, steady
+             held: 3+0 / 0+0 / 3+0 / 1+1
+n25          [What is the status of Lord Garen's stewardship?] Beatrix speaks openly in public
+             from: day 1 11:04, Beatrix Fenn talking with Tom Brook · grew from n15
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n26          [What is the status of Lord Garen's stewardship?] Tom speaks freely about Beatrix
+             from: day 1 11:04, Tom Brook talking with Beatrix Fenn · grew from n25
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 4+2
+n27          [Are bandits a threat to village safety?] Bandits are getting bolder.
+             from: day 1 11:04, Beatrix Fenn talking with Tom Brook
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 4+0 / 0+0 / 6+0 / 4+1
+n28          [Are bandits a threat to the village safety?] Lord Edgar does nothing about bandits
+             from: day 1 11:04, Tom Brook talking with Beatrix Fenn · grew from n24
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 7+0 / 1+0 / 7+0 / 6+1
+n29          [Are Lord Edgar's coffers sufficient for taxes?] Lord Edgar's coffers are insufficient
+             from: day 1 11:04, Beatrix Fenn talking with Tom Brook · grew from n2
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 8+0 / 1+0 / 8+0 / 7+0
+n30          [What is the cause of the village's hardship?] Strangers bring trouble now
+             from: day 1 17:08, Tom Brook talking with Piers Thatch · grew from n2
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n31          [Are traders trustworthy in towns?] Traders lock goods in Ashwood
+             from: day 1 17:08, Piers Thatch talking with Tom Brook · grew from n5
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n32          [Does Lord Edgar prioritize taxes over safety concerns?] Lord Edgar neglects safety for taxes
+             from: day 1 17:08, Tom Brook talking with Piers Thatch · grew from n28 · reinvented ×1
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 13+0 / 5+0 / 13+0 / 7+1
+n33          [What is the bandit lord's pricing policy like?] Suspect traders' motives
+             from: day 1 18:57, Giles Ashby talking with Beatrix Fenn · grew from n7
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n34          [Are traders and farmers treated fairly in village?] Traders exploit farmers
+             from: day 1 18:57, Beatrix Fenn talking with Giles Ashby · grew from n5
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 8+0 / 1+0 / 8+0 / 4+1
+n35          [Did Lord's actions cause a village failure?] Lord Garen owes the village
+             from: day 1 18:57, Beatrix Fenn talking with Giles Ashby · grew from n21
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 3+2
+n36          [Is the miller's toll fair to villagers?] The miller raises tolls
+             from: day 1 18:57, Giles Ashby talking with Beatrix Fenn
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 3+0 / 1+0 / 3+0 / 1+0
+n37          [Are traders bringing goods of value to village?] Traders bring fancy goods
+             from: day 1 18:57, Giles Ashby talking with Beatrix Fenn · grew from n5
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 5+0 / 1+0 / 6+0 / 4+0
+n38          [Are Lord Edgar's coffers sufficient for taxes?] Lord Garen's coffers are empty
+             from: day 1 18:57, Beatrix Fenn talking with Giles Ashby · grew from n3
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n39          [Is Mary's business failing or succeeding?] Mary needs patrons' business
+             from: day 1 20:14, Mary Cotter talking with Piers Thatch
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 2+0 / 1+0 / 2+0 / 2+0
+n40          [What troubles Lord Garen is causing concern.] Salt stores are failing
+             from: day 1 20:14, Piers Thatch talking with Mary Cotter · grew from n11
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n41          [What is happening to the village's crops recently?] Lord Edgar's manor casts a shadow
+             from: day 1 20:14, Mary Cotter talking with Piers Thatch · grew from n29
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n42          [Did Lord's actions cause a village failure?] Lord Edgar troubles Piers and villagers
+             from: day 1 20:14, Piers Thatch talking with Mary Cotter · grew from n10
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n43          [What is the cause of recent illness outbreaks?] Strangers with salt brought disease
+             from: day 2 04:45, Joan Hale talking with Wat Hale · grew from n11
+             inventor: welcomes strangers, content with their lot, steady
+             held: 6+0 / 4+0 / 6+0 / 3+0
+n44          [What is the status of Lord Garen's stewardship?] Wat is not doing much good by scolding Joan about her questions and speculations.
+             from: day 2 04:45, Wat Hale talking with Joan Hale · grew from n25
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n45          [What happened to the village's cow supply?] Wat has not noticed sickness around cow
+             from: day 2 04:45, Wat Hale talking with Joan Hale · grew from n1
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n46          [What happened to the village's cow supply?] Thorne's cow died at her place
+             from: day 2 04:45, Joan Hale talking with Wat Hale · grew from n1
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n47          [What happened to last year's harvest supply?] Joan neglects harvest, winter bare
+             from: day 2 04:45, Joan Hale talking with Wat Hale · grew from n6
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n48          [What happened to the village's cow supply?] Beatrix's livestock rots on Piers' land
+             from: day 2 06:42, Beatrix Fenn talking with Piers Thatch · grew from n1
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 4+0
+n49          [What is happening to the village's food supply?] Trouble will knock on doors now
+             from: day 2 06:42, Beatrix Fenn talking with Piers Thatch · grew from n30
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 4+0 / 2+0 / 4+0 / 3+0
+n50          [Are traders bringing goods of value to village?] Lord Garen's goods were stolen from Piers
+             from: day 2 06:42, Beatrix Fenn talking with Piers Thatch · grew from n3
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n51          [Does Lord Edgar prioritize taxes over safety concerns?] Lord Garen and his steward are pocketing taxes
+             from: day 2 06:42, Piers Thatch talking with Beatrix Fenn · grew from n15 · reinvented ×1
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 3+2
+n52          [Has salt been delivered to the village recently?] Salt hasn't been here this year, not even a single cart.
+             from: day 2 13:50, Isolde Thatch talking with Beatrix Fenn
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 2+0 / 0+0 / 5+0 / 4+1
+n53          [What is the cause of recent illness outbreaks?] Lord Garen's steward stole twice salt stores
+             from: day 2 14:46, Piers Thatch talking with Tom Brook · grew from n15
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n54          [What is the cause of recent illness outbreaks?] Carts of salt stolen
+             from: day 2 14:46, Piers Thatch talking with Tom Brook · grew from n11
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n55          [What is the status of Lord Garen's stewardship?] Lord's steward is a thief
+             from: day 2 14:46, Tom Brook talking with Piers Thatch · grew from n15
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n56          [Are salt shipments arriving on schedule?] Winter will come sooner than we think.
+             from: day 2 14:46, Piers Thatch talking with Tom Brook · grew from n9
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n57          [Are traders from the east trustworthy?] Traders from the east are brave
+             from: day 2 18:26, Alice Marsh talking with Osric Marsh · grew from n5 · reinvented ×1
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 4+0 / 1+0 / 5+0 / 3+1
+n58          [Did Lord's actions cause a village failure?] Poor harvests afflict some villagers
+             from: day 2 18:26, Osric Marsh talking with Alice Marsh · grew from n10
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n59          [What is the status of Lord Garen's stewardship?] The Lord's steward would not allow the village to lose its land and roof over its heads.
+             from: day 2 18:26, Alice Marsh talking with Osric Marsh · grew from n55
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n60          [What is the cause of recent illness outbreaks?] Lord Garen will charge interest on taxes owed to him if salt is not obtained by Martinmas.
+             from: day 2 18:26, Alice Marsh talking with Osric Marsh · grew from n51 · reinvented ×1
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n61          [What is Lord Garen's role in village prosperity?] Lord Garen makes roads safer food
+             from: day 2 18:26, Osric Marsh talking with Alice Marsh · grew from n21
+             inventor: strongly doubts the Church
+             held: 1+0 / 0+0 / 1+0 / 1+0
+n62          [Are traders visiting regularly a problem?] Traders visit regularly Alice
+             from: day 2 19:15, Alice Marsh talking with Isolde Thatch · grew from n5
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 1+0 / 1+0 / 1+0 / 1+0
+n63          [Are traders involved in smuggling or robbery?] Traders may be involved in smuggling or robbery Alice
+             from: day 2 19:15, Alice Marsh talking with Isolde Thatch · grew from n62
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 2+0 / 2+0 / 2+0 / 1+0
+n64          [Are traders involved in smuggling or robbery?] Salt was stolen or smuggled Isolde
+             from: day 2 19:15, Isolde Thatch talking with Alice Marsh · grew from n54
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n65          [Are bandits a threat to village safety?] Toll's gone up
+             from: day 2 20:35, Osric Marsh talking with Alice Marsh · grew from n27
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n66          [What is the status of Lord Garen's stewardship?] The steward has found another way to squeeze out what little we have left
+             from: day 2 20:35, Alice Marsh talking with Osric Marsh · grew from n26
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n67          [What happened to last year's harvest supply?] Alice's harvest struggles
+             from: day 2 20:35, Alice Marsh talking with Osric Marsh · grew from n6
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n68          [Does Lord Edgar's rule bring prosperity to villagers?] Stewards are not masters of their own actions
+             from: day 2 21:07, Osric Marsh talking with Tom Brook · grew from n4
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n69          [Does Lord Garen's rule benefit the village?] Lord Garen's favour is advantageous
+             from: day 2 21:07, Osric Marsh talking with Tom Brook · grew from n3
+             inventor: strongly doubts the Church
+             held: 1+0 / 0+0 / 3+0 / 3+0
+n70          [Did Lord's actions cause a village failure?] Lord Garen does not want to crack down on corruption in the village.
+             from: day 2 21:07, Tom Brook talking with Osric Marsh · grew from n35
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n71          [What is the status of Lord Garen's stewardship?] Lord's steward has questionable activities
+             from: day 2 21:07, Tom Brook talking with Osric Marsh · grew from n55
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n72          [What is the cause of recent illness outbreaks?] Martinmas salt stores are running low
+             from: day 3 06:37, Isolde Thatch talking with Beatrix Fenn · grew from n40
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n73          [What is the cause of recent illness outbreaks?] Bandits steal salt, traders deal with Garen
+             from: day 3 06:37, Isolde Thatch talking with Beatrix Fenn · grew from n60
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n74          [Does Lord Edgar prioritize taxes over safety concerns?] Lord Garen counts gold, collects taxes
+             from: day 3 06:37, Beatrix Fenn talking with Isolde Thatch · grew from n51
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n75          [Is the miller's toll fair to villagers?] The miller's workings won't make a difference now
+             from: day 3 10:22, Emma Reeve talking with Joan Hale · grew from n36
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n76          [Is the miller's toll fair to villagers?] The miller's workings will be insufficient for her needs at this time of year.
+             from: day 3 10:22, Joan Hale talking with Emma Reeve · grew from n75
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n77          [What is the lord's role in village economy?] Lord Garen takes tithe, leaves little
+             from: day 3 10:22, Emma Reeve talking with Joan Hale · grew from n12
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n78          [Are salt shipments arriving on schedule?] Salt has not arrived
+             from: day 3 11:51, Isolde Thatch talking with Beatrix Fenn · grew from n11
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n79          [What is the status of Lord Garen's stewardship?] Beatrix is starting to sound like Widow Thorne, Giles believes that Beatrix's skepticism about Lord Garen's motives is becoming more pronounced.
+             from: day 3 16:53, Giles Ashby talking with Beatrix Fenn · grew from n26
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n80          [Does Lord Garen have enough grain stored?] Lord Garen's taxes are rising, grain falling
+             from: day 3 16:53, Beatrix Fenn talking with Giles Ashby · grew from n23
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n81          [What is the proposed solution for the beggar?] Lord Garen, beggar, unacceptable solution
+             from: day 3 16:53, Giles Ashby talking with Beatrix Fenn · grew from n21
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 2+0 / 1+0 / 2+0 / 2+0
+
+════ REJECTED ════
+Emma Reeve: "A personal story about the tax increase and how villagers went along with it like sheep." — not a claim: too short to say anything
+Emma Reeve: "There have been previous troubles in the village without the chapel getting involved." — not a claim: opens on a pronoun, so it names no one
+Emma Reeve: "If the villagers had been honest about the tax increase, things might have turned out differently." — not a claim: only a what-if
+Isolde Thatch: "Salt never arrived at the village" — not a claim: only repeats the setting, which everyone already knows
+Beatrix Fenn: "Traders from the east are talking about a bandit lord" — not a claim: only says people are talking, not what is true
+Aldous Cotter: "Those traders from the east have brought nothing but bad news and empty promises." — not a claim: opens on a pronoun, so it names no one
+Aldous Cotter: "What good's it to the miller's son when we're facing a poor harvest" — not a claim: opens on a pronoun, so it names no one
+Tom Brook: "Piers is worried about the villagers of Ashwood going hungry this winter" — not a claim: about the speaker's feelings or part in the talk, not the world
+Joan Hale: "He mentioned that the widow Thorne's cow died a few days ago." — not a claim: opens on a pronoun, so it names no one
+Wat Hale: "People in the village are looking for an excuse for their scarce salt supply now." — not a claim: a general saying, not news about anyone in particular
+Piers Thatch: "Anyone can find fault when their own goods are stolen or they're losing business at the market." — not a claim: a general saying, not news about anyone in particular
+Beatrix Fenn: "Those traders have no qualms about swindling people like us, what makes you think the lord's steward would do any better?" — not a claim: only a question
+Beatrix Fenn: "You can hardly trust traders like that; they're always taking advantage of us." — not a claim: opens on a pronoun, so it names no one
+Isolde Thatch: "Some of them did pass through here before harvest" — not a claim: only repeats the setting, which everyone already knows
+Isolde Thatch: "It don't feel right that Lord Garen would just turn his back on our stores" — not a claim: opens on a pronoun, so it names no one
+Beatrix Fenn: "Those traders from the east charged Lord Garen an exorbitant price." — not a claim: opens on a pronoun, so it names no one
+Tom Brook: "If there's no salt, how can we expect to pay that autumn tax on time?" — not a claim: only a question
+Tom Brook: "If the cart didn't make it this time, we won't be ready for winter." — not a claim: only a what-if
+Alice Marsh: "Alice advises Isolde to keep an open mind about the situation Alice" — not a claim: about the speaker's feelings or part in the talk, not the world
+Osric Marsh: "A poor winter looms" — not a claim: only repeats the setting, which everyone already knows
+Osric Marsh: "There may be more to Lord Garen's actions than corruption." — not a claim: opens on a pronoun, so it names no one
+Beatrix Fenn: "Isolde is worried excessively about the situation." — not a claim: about the speaker's feelings or part in the talk, not the world
+Joan Hale: "There are two masters who can afford to give away, but one is collecting it all instead." — not a claim: opens on a pronoun, so it names no one
+Joan Hale: "Joan is concerned that the miller's workings will result in financial hardship when tax is due." — not a claim: about the speaker's feelings or part in the talk, not the world
+Beatrix Fenn: "There is no grain left in the village of Ashwood to beg for, Beatrix believes that the village's grain stores are depleted." — not a claim: opens on a pronoun, so it names no one
+→ runs/v16-base-c.json  (408s, 21 voiced, 81 born)

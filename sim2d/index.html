@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashwick Belief Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <main id="stage">
+    <canvas id="map"></canvas>
+    <p class="muted small" id="you-hint">You are the stranger in the blue cloak: <b>WASD</b> to walk, <b>E</b> to talk to the villager next to you, <b>Esc</b> to leave the chat box.</p>
+    <div id="focus-bar" hidden></div>
+    <section id="ticker">
+      <div class="ticker-head"><b>Beliefs born and dying</b> <span id="ticker-count" class="muted"></span>
+        <span class="muted">· click a line to see who holds it · drag the bottom-right corner to resize</span></div>
+      <ol id="ticker-log"></ol>
+    </section>
+    <div id="hint">click a villager · click a building to pick someone inside (click again for the next) · ← → cycle · space pauses</div>
+  </main>
+  <div id="resizer" title="Drag to resize the lab"></div>
+  <aside id="panel">
+    <header class="bar">
+      <div>
+        <h1>Ashwick Belief Lab</h1>
+        <div id="clock" class="muted"></div>
+      </div>
+      <div class="controls">
+        <button id="play" title="Play / pause (space)">Pause</button>
+        <select id="rule" title="Which rule for how beliefs work. Switching restarts the village."></select>
+        <select id="speed" title="How fast time passes"></select>
+        <label class="check"><input id="show-names" type="checkbox" checked> names</label>
+        <button id="reset" title="Start the village over from day 0">Restart</button>
+      </div>
+      <div class="births">
+        <label class="check" title="A few real conversations a day are voiced by the LLM; new, in-character claims become beliefs (needs Ollama)">
+          <input id="births-on" type="checkbox"> new beliefs from conversation</label>
+        <span id="births-status" class="muted"></span>
+      </div>
+    </header>
+
+    <nav id="tabs" class="tabbar">
+      <button data-tab="village">Village</button>
+      <button data-tab="people">People</button>
+      <button data-tab="beliefs">Beliefs <span id="beliefs-dot" class="dot" hidden></span></button>
+      <button data-tab="log">Log</button>
+      <button data-tab="settings">Settings</button>
+    </nav>
+
+    <section data-pane="village">
+      <div class="row">
+        <h2>How the village is thinking</h2>
+        <div id="topics" class="tabs"></div>
+      </div>
+      <p class="muted small">How many villagers hold each claim over time, under the rule picked at the top. Pick another rule
+        there to watch the same village under it (that restarts the village).</p>
+      <div id="legend"></div>
+      <div id="compare"></div>
+    </section>
+
+    <section data-pane="people">
+      <div class="row">
+        <h2>Villagers</h2>
+        <div class="picker">
+          <button id="prev" title="Previous villager (←)">◀</button>
+          <select id="who"></select>
+          <button id="next" title="Next villager (→)">▶</button>
+          <button id="pin" title="Keep this villager's card on screen (P)">Pin</button>
+        </div>
+      </div>
+      <p id="who-note" class="muted small">Pin villagers to see them side by side. Cards show what they think under
+        <b id="lens-name"></b>. Click a belief to see who else holds it.</p>
+      <p id="flash-note" class="muted small" hidden></p>
+      <div id="cards"></div>
+    </section>
+
+    <section data-pane="beliefs">
+      <h2>Village catalogue</h2>
+      <details open class="small"><summary><b>The setting</b> <span class="muted">facts every villager knows; real events only, not beliefs. Saved as you type.</span></summary>
+        <textarea id="setting-text" rows="7" style="width:100%;box-sizing:border-box;font:inherit;margin-top:6px"></textarea>
+        <div class="inline" style="margin-top:4px"><button id="setting-save">Save now</button>
+          <button id="setting-default">Back to the original</button> <span id="setting-note" class="muted"></span></div></details>
+      <div class="small"><b>What everyone in Ashwick says</b> <span class="muted">communal beliefs: very hard to shift</span>
+        <ul id="communal-list"></ul></div>
+      <p class="muted small">Every claim in Ashwick and where it came from. <b>Click a claim</b> to light up who holds it on the map. <b>Hide</b> or <b>Keep visible</b> overrides the dormant rule.</p>
+      <label class="field small">Order <select id="cat-sort"><option value="new">Newest first</option><option value="held">Most believed (main view of the most villagers)</option></select></label>
+      <ol id="catalogue"></ol>
+      <details id="dormant-box" hidden><summary class="muted">Dormant claims (<span id="dormant-count">0</span>): held by at most one villager after a day, under the rule you're viewing.
+        They stay in the sim and return if they spread.</summary><ol id="dormant"></ol></details>
+      <h3 class="sub">Voiced conversations</h3>
+      <p class="muted small">Conversations the LLM listened in on, newest first. Click one to read it, click a name to select that villager.</p>
+      <ol id="overheard"></ol>
+    </section>
+
+    <section data-pane="log">
+      <div class="row"><h2>Recent talk</h2>
+        <label class="check"><input id="feed-voiced" type="checkbox"> only voiced 💬</label></div>
+      <p class="muted small">Everything that happens, oldest at the top. Scroll back freely; it follows new lines only while
+        you're at the bottom. ↔ both share their view, → only the speaker does. 💬 the LLM voiced it: click to read.
+        ✺ a belief is born, † one goes dormant, ↺ one comes back, ✝ one leaves the sim for good.</p>
+      <ol id="feed"></ol>
+    </section>
+
+    <section data-pane="settings">
+      <h2>Advanced settings</h2>
+      <p class="small"><a href="extractor.html">Open the extractor bench →</a> <span class="muted">run one conversation through the belief pipeline and see every step</span></p>
+      <p class="muted small">Changes take effect immediately. Press Restart to rerun the village from day 0 with them.</p>
+      <label class="field"><span>World number (same number = same village and same conversations) <i class="tech-inline">random seed</i></span>
+        <input id="seed" type="number" value="1" min="1"></label>
+      <label class="field"><span>How the village starts <i class="tech-inline">applies on Restart; with no starting beliefs, “new beliefs from conversation” is switched on</i></span>
+        <select id="start">
+          <option value="rich">Richer setting, no beliefs: every question comes from talk</option>
+          <option value="empty">Plain one-line setting, no beliefs</option>
+          <option value="blank">The two old topics (Lord Garen, the harvest), no beliefs</option>
+          <option value="normal">The two old topics with four starting beliefs</option>
+          <option value="lore">Richer setting with character lore, no beliefs (current)</option>
+        </select></label>
+      <div id="params"></div>
+      <label class="field">Dialogue model (Ollama)<input id="llm-model" type="text"></label>
+      <label class="field"><span>Who voices villagers when you talk to them <i class="tech-inline">Claude needs an API key in ~/.config/anthropic/key on the laptop; replies capped at 160 tokens</i></span>
+        <select id="llm-chat"><option value="ollama">the local model (free, offline)</option><option value="claude">Claude Haiku (paid, online)</option></select></label>
+      <p class="muted small" id="llm-usage"></p>
+      <label class="field"><span>How voiced conversations are written <i class="tech-inline">turn by turn: one LLM call per line, as that villager</i></span>
+        <select id="turns"><option value="turn-by-turn">turn by turn</option><option value="one-shot">in one go</option></select></label>
+      <fieldset class="field" id="story-opts" style="border:1px solid var(--border);border-radius:6px;padding:8px;display:grid;gap:4px">
+        <legend class="small"><b>Storyline engine</b> <i class="tech-inline">overnight experiment; applies at once</i></legend>
+        <label class="check"><input type="checkbox" data-opt="salience"> People talk about what's on their minds <i class="tech-inline">topics weighted by their own views and how hot a question is</i></label>
+        <label class="check"><input type="checkbox" data-opt="hearsay"> Hearsay <i class="tech-inline">speakers hear what's going round and can take it up, twist it or push back</i></label>
+        <label class="check"><input type="checkbox" data-opt="thoughts"> Private thoughts <i class="tech-inline">worries, wants and secrets colour what they say (lore with the lore start)</i></label>
+        <label class="check"><input type="checkbox" data-opt="hearSaid"> The listener takes in what was said</label>
+        <label class="check"><input type="checkbox" data-opt="director"> Story director <i class="tech-inline">voices clashes between people who disagree about a hot question</i></label>
+        <label class="check"><input type="checkbox" data-opt="gossipCheck"> Gossip check <i class="tech-inline">claims with no blame or secret are born weak</i></label>
+        <label>Shortening <select data-opt="gistStyle"><option value="off">off (as said)</option><option value="faithful">faithful</option><option value="plain">plain</option><option value="edgy">edgy (gossip's edge)</option></select></label>
+        <label>Model for judging claims <input data-opt="judgeModel" type="text" placeholder="same as dialogue model (e.g. qwen2.5:7b)"></label>
+      </fieldset>
+      <label class="field"><span>Beliefs leave the sim after this many days held by at most one villager (0 = never)
+        <i class="tech-inline">“Keep visible” protects a belief; takes effect immediately</i></span><input id="exit-days" type="number" min="0" max="365" value="7"></label>
+      <label class="field"><span>Most conversations waiting for the LLM; extras are skipped
+        <i class="tech-inline">queue cap; Ollama also runs one request at a time</i></span><input id="queue-cap" type="number" min="1" max="20" value="3"></label>
+    </section>
+  </aside>
+</div>
+<div id="boot-error" hidden></div>
+<script>
+  // Plain script so it runs even when the module graph fails to load (e.g. opened via file://).
+  function bootError(msg) {
+    const el = document.getElementById('boot-error');
+    el.hidden = false;
+    el.textContent += msg + '\n';
+  }
+  if (location.protocol === 'file:')
+    bootError('This page must be served over http, not opened as a file.\n' +
+      'In a terminal:  cd sim2d && python3 serve.py\nthen open http://localhost:8765');
+  window.addEventListener('error', e => bootError(`Error: ${e.message} (${(e.filename || '').split('/').pop()}:${e.lineno})`));
+  window.addEventListener('unhandledrejection', e => bootError(`Error: ${e.reason}`));
+</script>
+<script type="module" src="src/main.js" onerror="bootError('Could not load the lab\'s code (src/main.js). Check the connection to the laptop and reload.')"></script>
+<script>
+  // a module that fails to load or parse raises no window error, so watch for the lab never starting
+  // (a tab opened in the background doesn't draw, so the lab can't start there: wait until it's visible)
+  setTimeout(function check() {
+    if (document.hidden) return setTimeout(check, 2000);
+    if (!window.labStarted) bootError('The lab has not started after 8 seconds. Its code may still be loading, or ' +
+      'this browser may not run it. Browser: ' + navigator.userAgent);
+  }, 8000);
+</script>
+</body>
+</html>

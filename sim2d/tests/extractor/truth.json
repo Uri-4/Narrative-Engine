@@ -1,0 +1,21 @@
+{
+ "s1d3k0": [["darkness|heart|forgiv|gaze|lost sight", "Garen is unforgiving / darkness in his heart"], ["lurk|stranger", "east road folk saw strangers lurking near the stores"]],
+ "s1d3k1": [["warehouse|hid", "grain hidden in Garen's warehouses"], ["lurk|last night|saw", "Edith saw the men lurking round the fields last night"], ["greed", "the blight warns Garen's greed will ruin them"]],
+ "s1d3k2": [["lost someone|someone dear|grie|mourn", "the men looked like they'd lost someone dear"]],
+ "s1d3k3": [["magic|dark ways|foreign", "travellers bring dark ways and foreign magic"], ["sickly|sickness|sick", "the travellers looked sickly"], ["wind", "maybe the wind carried the blight"]],
+ "s2d5k0": [["bandit&safe|protect|keep", "Garen's men keep them safe from the bandits"], ["widow|orphan", "Garen's men helped widows and orphans of a raided village"], ["own store|own stores|fillin|filling", "Garen fills his own stores, not theirs"]],
+ "s2d5k1": [["full bell|bellies|ale", "Garen's men have full bellies, drink ale by the fire"], ["hidden|hid|know where", "Garen's men know where the grain is hidden"]],
+ "s2d5k2": [["snoop|question|delivery|market|curious|eager", "the men knew delivery times, snooped, asked questions"], ["bandit&cahoots|smuggl|sell|border|league", "Garen's men are in cahoots with the bandits / smuggle grain"]],
+ "s2d5k3": [["devil", "the bandits were sent by the devil"], ["last year|that village", "something happened to that village last year"], ["pin|blame on us|blame us", "Garen is pinning the blame on the villagers"], ["bandit&punish|sent", "Garen's men sent the bandits to punish them"]],
+ "s3d2k0": [["thriv", "Beatrix's crops are thriving while Wat's failed"], ["disobed", "the blight punishes Wat's disobedience"]],
+ "s3d2k1": [["last spring|spring", "strangers came through last spring"], ["own store|stores|my store|her store", "Garen's men took grain from Mary's own stores"]],
+ "s3d2k2": [["last week|empty|full", "the grain stores were full last week, empty now"], ["tax", "Garen is after more than the taxes"], ["themselves|passing|keep to", "suspicious travellers passing east, keeping to themselves"]],
+ "s3d2k3": [["oak|east field", "a plague in the east field near the old oak"], ["strange|nowhere", "a strange blight came from nowhere"]],
+ "s4d8k0": [["curse|cursed", "the east road has been cursed since the travellers came"], ["table", "Garen cares more for his own table than their bellies"]],
+ "s4d8k1": [["snuck|sneak|night", "one of Garen's lads snuck into the grain stores at night"], ["ripen|rode in", "the strangers rode in just as the crops ripened"], ["pilfer", "the travellers have been pilfering"]],
+ "s4d8k2": [["bandit&business|deal|garen", "the bandits are Garen's business to deal with"]],
+ "s4d8k3": [["merchant&fine|good harvest|lands", "the travelling merchants said their lands were fine"], ["merchant&hid|trouble|smooth", "the merchants were hiding troubles of their own"]],
+ "paste_cousin": [["cousin", "Simon's cousin's son went missing near the road"], ["oath|promise|forsake", "the Lord would not forsake his people / broken oaths"]],
+ "paste_visions": [["vision|prophec", "Father had visions / false prophecies before he died"], ["bandit&sold|sell", "Garen sold the grain to the bandits"]],
+ "paste_soldiers": [["soldier", "the grain went to feed Garen's soldiers"]]
+}

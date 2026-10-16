@@ -1,0 +1,929 @@
+seed 5, 28 villagers, voicing 3.4000000000000004% of adult talks, lens "evidence"
+
+── day 0 02:21 · Osric Marsh & Alice Marsh · open · BORN
+   Osric: I don't see how the chapel's troubles can be connected to our harvest failing so badly this year.
+   Alice: I do hope it's not some sign of trouble for us, too - a bad harvest is bad enough without worrying about what might come after.
+   Osric: It feels strange when the world starts to go wrong and you can't quite find the source.
+   Alice: It does seem like we're looking for answers in the wrong places. I've been thinking about how Wat's fields were hit hardest by the blight - perhaps there's something he should be looking at himself?
+   ⇒ born      Osric Marsh: "Osric knows chapel troubles are not harvest"
+   ⇒ born      Alice Marsh: "A bad harvest is a sign of trouble for them too."
+   ⇒ born      Alice Marsh: "Wat's fields were hit hardest by the blight so there might be something he should look at himself"
+   ⇒ vague     Osric Marsh: "Osric feels strange when the world starts to go wrong and he can't find the source."  [not a claim: a wish or feeling, not a claim about the world]
+
+── day 0 11:55 · Tom Brook & Giles Ashby · t2 · BORN
+   Tom: I don't know about the blight being a punishment, but I've seen Piers talking loudly and boastfully in the tavern lately, claiming his family's land was untouched by the curse.
+   Giles: That Piers Thatch would be quick to blame someone else for his own troubles.
+   Tom: You always were one to think of others before yourself, weren't you?
+   Giles: You know me well enough to see that I'm not one to take sides or go around speaking out of turn. What's your stake in all this, then?
+   ⇒ born      Tom Brook: "Piers Thatch boasts about his land"
+   ⇒ born      Giles Ashby: "Takes sides or speaks out of turn"
+   ⇒ born      Giles Ashby: "Piers Thatch blames others"
+   ⇒ born      Tom Brook: "Thinks of others"
+
+── day 0 14:40 · Beatrix Fenn & Giles Ashby · open · BORN
+   Beatrix: You're out here late again, checking the crops, and I wonder what Piers Thatch would say if he saw you walking all that way in the dark.
+   Giles: That's no business of his.
+   Beatrix: Maybe it's not, but I've seen him making a big show about other people's problems, like Aldous Cotter's tools went missing last week.
+   Giles: People who point fingers at others are usually quick to turn them around on themselves.
+   ⇒ born      Giles Ashby: "Checking crops late at night is none of Piers Thatch's business."
+   ⇒ born      Beatrix Fenn: "Beatrix says Piers Thatch walks alone night"
+   ⇒ born      Beatrix Fenn: "Beatrix has seen Piers Thatch making a show about other people's problems."
+   ⇒ vague     Giles Ashby: "People who point fingers at others are usually quick to turn them around on themselves"  [not a claim: a general saying, not news about anyone in particular]
+
+── day 0 16:10 · Osric Marsh & Simon Fenn · t2 · BORN
+   Osric: I don't know how Wat's fields were worse than ours, but we've had a decent harvest so far this year, at least until the last few days' rain ruined them.
+   Simon: You'd think some of that rain would come your way too if it's supposed to be a general blight.
+   Osric: It could have had something to do with Wat's field fences needing mending, and they were still in a state after last year's repairs.
+   Simon: You might want to make sure those fences are fixed again this time, or whatever's causing the problem could spread to our fields.
+   ⇒ born      Simon Fenn: "Wat's field fences are not in a state after last year's repairs."
+   ⇒ born      Simon Fenn: "Problem spreads to Osric's and Simon's fields"
+   ⇒ born      Osric Marsh: "Wat's fields need fence mending"
+   ⇒ restated  Osric Marsh: "Osric's fields were ruined"  ≈ n12 (shares 67% of its words)
+
+── day 0 23:40 · Alice Marsh & Osric Marsh · t2 · BORN
+   Alice: Perhaps the blight in Wat's fields was just bad luck, something we can't control.
+   Osric: I've seen Wat inspecting his fields before a harvest, making sure everything is spot on. Maybe he didn't notice anything wrong till it was too late.
+   Alice: If he's been that careful, perhaps someone else might have noticed something? I recall Beatrix Fenn came to the chapel a few days after harvest, saying her own crops had been hit by blight and she couldn't find any sign of pests or disease in her fields.
+   Osric: If Beatrix's fields didn't have any signs of it, then maybe Wat should have seen something. But still, I've noticed Piers Thatch was out there last harvest, talking to Wat and some others, saying he'd never seen anything like the blight that hit him. Might be worth asking Piers what he saw.
+   ⇒ born      Alice Marsh: "Beatrix Fenn's crops failed due blight"
+   ⇒ born      Osric Marsh: "Wat inspects fields before harvest"
+   ⇒ born      Alice Marsh: "Alice says bad luck blights Wat's fields"
+   ⇒ duplicate Osric Marsh: "Piers Thatch has never seen blight"  ≈ n10 (shares 60% of its words)
+
+── day 1 07:13 · Piers Thatch & Tom Brook · t3 · BORN
+   Piers: I've not been out of my fields all day and I'm already tired from checking those blasted crops late into the night to see if anyone's trying to sneak a glance at mine.
+   Tom: You seem tired, but it's also like you're rehearsing what you want to say, not just talking about your own fields.
+   Piers: You think you know me so well, don't you? I'm not rehearsing anything for anyone's benefit, I just need to make sure those...crops are secure.
+   Tom: You're more worried about your crops than the fact that some folks in this village have been spreading stories about yours being bigger than the rest.
+   ⇒ born      Tom Brook: "Tom notices Piers rehearsing"
+   ⇒ restated  Piers Thatch: "Piers rehearsing for no one"  ≈ n17 (shares 67% of its words)
+   ⇒ restated  Piers Thatch: "Piers checks crops late at night"  ≈ n8 (shares 80% of its words)
+   ⇒ vague     Tom Brook: "Some folks in the village are spreading stories about Piers' bigger crops."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 1 11:28 · Piers Thatch & Tom Brook · t3 · BORN
+   Piers: I've seen Isolde working hard to keep up the household till now, and I'm still struggling to put food on our table.
+   Tom: You're not used to speaking out, are you? Always the one pointing fingers at others.
+   Piers: You think that's a criticism of me? What I know is that people like the traders who came in last week, they should be speaking out, not just passing through and taking what they want.
+   Tom: You're quick to point fingers, but I wonder if you're making excuses for yourself instead of looking at your own hands.
+   ⇒ born      Piers Thatch: "Piers struggles with food"
+   ⇒ born      Tom Brook: "Piers rarely speaks out."
+   ⇒ vague     Piers Thatch: "People like the traders who came in last week are taking what they want without speaking out."  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Tom Brook: "Tom wonders if Piers is making excuses for himself instead of looking at his own hands"  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 1 12:09 · Wat Hale & Osric Marsh · t2 · BORN
+   Wat: I've been noticing the blight's effects on my own land too. It seems like Wat's crops just got a bit worse than ours this year.
+   Osric: You must have done something wrong, or else you'd be losing the crop entirely, not just getting scorched and useless.
+   Wat: I've been fixing fences and tending my land for years, so it's hard to see where I've gone wrong.
+   Osric: You're not one to get caught out by bad luck, are you? That sort of blight usually comes down to one thing or another - what if the salt that was supposed to come through yesterday didn't make it for a reason?
+   ⇒ born      Osric Marsh: "Salt shipment may not arrive"
+   ⇒ born      Osric Marsh: "Wat must have done something wrong to get a bad crop."
+   ⇒ born      Wat Hale: "Wat fixes fences and tends land"
+   ⇒ born      Wat Hale: "Wat's crops are affected by the blight this year."
+
+── day 1 13:00 · Geoffrey Reeve & Beatrix Fenn · t6 · BORN
+   Geoffrey: I've been watching Wat Hale's fields, and I swear some of them are already getting blown in by the wind, that wheat blight is bad news for us all.
+   Beatrix: You're worried about Wat's crops, but what's that got to do with Piers Thatch's role in village affairs?
+   Geoffrey: I've seen some of the eastern road traders talking about their journeys back from market and how there was a cartload of grain left behind at the old turnpike, near Wat's fields. Looks like someone might be taking grain for themselves.
+   Beatrix: You're starting to look at people you know in a different light, isn't that what this is about?
+   ⇒ born      Geoffrey Reeve: "Cartload of grain left at turnpike"
+   ⇒ born      Geoffrey Reeve: "Wat Hale's wheat fields are blighted"
+   ⇒ born      Beatrix Fenn: "Geoffrey looks at Piers Thatch suspiciously"
+   ⇒ vague     Beatrix Fenn: "There is no clear connection between Wat Hale's crops and Piers Thatch's role in village affairs."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 13:52 · Joan Hale & Emma Reeve · t6 · BORN
+   Joan: I've been watching Piers Thatch all week, and he's been going on about how we owe the lord for the land he tillers next to Wat's field. You think that's what's got him so worked up?
+   Emma: I don't know why he'd care more than the rest of us, especially after all his troubles lately with his well...
+   Joan: I'm not sure it's trouble, exactly. I've seen him pouring something in that old well by dawn every morning this week... seems like a habit to me.
+   Emma: You don't think the lord would have someone digging a new well without a good reason? Sounds more like he's just trying to get out of his own debt.
+   ⇒ born      Emma Reeve: "The lord would not have someone digging a new well without a good reason"
+   ⇒ born      Joan Hale: "Joan knows Piers owes lord land"
+   ⇒ born      Joan Hale: "Piers Thatch pours something into well"
+   ⇒ vague     Emma Reeve: "Emma doesn't know why Piers Thatch cares more than others in the village"  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 1 14:20 · Isolde Thatch & Giles Ashby · t5 · BORN
+   Isolde: I saw Beatrix talking to Piers Thatch by the mill yesterday and I think he was trying to hide how bad the harvests are.
+   Giles: You expect me to trust Beatrix's gossip? She's always spouting rumors and half-truths.
+   Isolde: I saw her with my own eyes, and I think she was asking questions not just spreading rumors. What is it about her gossip that makes you doubt her?
+   Giles: It's not Beatrix's gossip that I doubt, it's the fact that no one else has seen anything that bad going on, and she seems a bit too interested in everyone else's problems lately.
+   ⇒ born      Giles Ashby: "Beatrix spreads false news about Giles"
+   ⇒ born      Giles Ashby: "Beatrix troubles folk with her problems"
+   ⇒ born      Isolde Thatch: "Piers Thatch will fail harvests"
+   ⇒ restated  Isolde Thatch: "Beatrix asks about problems"  ≈ n10 (shares 67% of its words)
+
+── day 1 15:47 · Isolde Thatch & Beatrix Fenn · t5 · BORN
+   Isolde: I saw Wat Hale and his wife arguing in the tavern last night about the failed crops, you still think it's some sort of natural disaster?
+   Beatrix: You do too, then, with Piers Thatch. He's been making a show about other people's problems, first saying Wat's crops are blighted, then saying mine won't come in either.
+   Isolde: You'd think he'd have some news of his own, if we were supposed to trust him. When did you last talk to him?
+   Beatrix: I talked to him yesterday at the market, just before he bought all that salt from the traders, but I don't remember what we discussed after that. He was in a big hurry to get it and didn't seem interested in talking about anything else.
+   ⇒ born      Isolde Thatch: "Wat Hale's wife argues with him"
+   ⇒ born      Beatrix Fenn: "Piers Thatch buys salt"
+   ⇒ duplicate Isolde Thatch: "Wat Hale's crops are blighted"  ≈ n25 (shares 75% of its words)
+   ⇒ restated  Beatrix Fenn: "Piers Thatch has been making a show about other people's problems"  ≈ n10 (shares 100% of its words)
+
+── day 1 17:05 · Joan Hale & Emma Reeve · t6 · BORN
+   Joan: Checking crops late at night is none of Piers Thatch's business, I think, especially when he spends more time talking about the state of the well than the soil itself.
+   Emma: Maybe Wat should be looking closer at his own fields instead of worrying what others are doing.
+   Joan: But isn't it true that Wat's fields were among the worst blighted this year?
+   Emma: If his fields were hit hardest, maybe he's more worried than he lets on.
+   ⇒ born      Emma Reeve: "Wat should look closer at his fields"
+   ⇒ born      Emma Reeve: "Wat is more worried than he lets on."
+   ⇒ born      Joan Hale: "Wat's fields were among the worst blighted this year."
+   ⇒ restated  Joan Hale: "Piers Thatch talks of well state"  ≈ n29 (shares 60% of its words)
+
+── day 1 17:59 · Beatrix Fenn & Giles Ashby · t5 · BORN
+   Beatrix: I don't know about success, really, I think the harvest is blighted everywhere and that's all anyone can be sure of.
+   Giles: The blight's only affecting some people more than others. You've been saying something about seeing Piers Thatch making a show about other people's problems; what makes you think that?
+   Beatrix: I must have mistaken my words entirely, I suppose it was just the stress of this poor harvest that made me say such things. But, if I'm being honest, Wat Hale's fields are among the worst off, and Piers Thatch has been complaining about it nonstop at the tavern.
+   Giles: Stress of this harvest has made everyone short-tempered, but if Piers' complaints only started now, I think he's known Wat's troubles for a while.
+   ⇒ born      Beatrix Fenn: "Beatrix is uncertain about harvest"
+   ⇒ born      Giles Ashby: "Piers Thatch knows Wat Hale's blight troubles"
+   ⇒ born      Beatrix Fenn: "Wat Hale's fields are among worst affected"
+   ⇒ vague     Giles Ashby: "Beatrix has been talking about Piers Thatch complaining about others' problems."  [not a claim: only says people are talking, not what is true]
+
+── day 1 18:23 · Joan Hale & Osric Marsh · t5 · BORN
+   Joan: I've been thinking, and I still can't help but wonder what Giles has planned for our village - it's a lot of talk about a new system, but not much done yet.
+   Osric: I've seen Wat looking at his land before harvest, like he's inspecting something. Maybe that's what this is all about: making sure we're doing everything right.
+   Joan: I think Wat might be a bit more anxious than people let on, and I worry that's going to affect the harvest, not just his own land.
+   Osric: You seem to know Wat better than most, and if he is worried, it might be because...
+   ⇒ born      Joan Hale: "Giles' plans are uncertain and incomplete"
+
+── day 1 19:27 · Joan Hale & Mary Cotter · t5 · BORN
+   Joan: I don't think I've heard Giles talk much about his plan since the harvest was in, and that's always been a bit worrying for me.
+   Mary: I overheard Giles talking to Lettice Ashby about needing more men to help with the new irrigation system, but I didn't think much of it at the time.
+   Joan: You've had those two talking a lot lately. What makes you think that's part of his plan?
+   Mary: I've also noticed Giles has been asking around about the well on the hill, and how it's supposed to be fixed by now. It seems like there's more going on than just irrigation, but I reckon he's trying to spin something else to get people worked up about.
+   ⇒ born      Mary Cotter: "Giles needs more men for irrigation"
+   ⇒ born      Joan Hale: "Giles spins his plan"
+   ⇒ born      Mary Cotter: "Ask about well on hill"
+   ⇒ vague     Joan Hale: "Joan is worried about Giles' plan since the harvest was in."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 07:03 · Isolde Thatch & Beatrix Fenn · t5 · BORN
+   Isolde: I've seen Wat Hale's fields looking good once, and now they're like that too, blighted all over. What's the point in talking about Giles' plan when we can't even talk about what happened to our own harvests?
+   Beatrix: You've seen some of Wat Hale's fields once - I have too, and I remember them looking good. If the point is that Giles' plan doesn't seem to be doing anything about it...
+   Isolde: You think maybe he's just trying to sound good, like Piers Thatch does when he talks about his own fields looking fine when they're not. It's hard to know what to believe when the land itself seems to be against us this year.
+   Beatrix: You don't think for a moment that Giles would care if someone else's harvests were failing, do you?
+   ⇒ born      Isolde Thatch: "Piers Thatch sounds good when talking about his own fields Isolde thinks Piers Thatch sounds good when talking about his own fields looking fine when they are not Isolde thinks that Piers Thatch talks well but probably doesn't tell the truth. It's hard to know what to believe when the land itself seems to be against us this year."
+   ⇒ restated  Beatrix Fenn: "Wat Hale's fields will wither"  ≈ n25 (shares 75% of its words)
+   ⇒ vague     Beatrix Fenn: "Giles would care if someone else's harvests were failing Beatrix believes Giles would care if someone else's harvests were failing and that he probably only cares about his own Isolde doesn't think Giles would care if someone else's harvests were failing. You don't think for a moment that Giles would care if someone else's harvests were failing, do you?"  [not a claim: only a question]
+   ⇒ vague     Isolde Thatch: "Isolde has seen Wat Hale's fields looking good once and now they are blighted all over Isolde sees Wat Hale's fields looking good once and now they are blighted all over Isolde sees Wat Hale's fields looking good once and now they are blighted all over Isolde sees Wat Hale's fields looking good once and now they are blighted all over Isolde has seen Wat Hale's fields looking good once, and now they're like that too, blighted all over. What's the point in talking about Giles' plan when we can't even talk about what happened to our own harvests?"  [not a claim: only a question]
+
+── day 2 08:10 · Osric Marsh & Simon Fenn · t5 · BORN
+   Osric: I've been wondering about Wat's fields, and the fact that Giles seems so confident in his plan but I haven't seen him do much of anything since harvest came in.
+   Simon: You're starting to wonder if maybe Giles knows more than he's letting on about what happened with Wat's fields.
+   Osric: I've also been thinking that maybe Wat should have some blame for the blight, considering how poorly his land looks after a long summer, and maybe Giles' plan isn't just for fixing problems, but also for covering up what's already been done wrong.
+   Simon: I've seen Wat out in his fields on many a night, late into the autumn, making sure everything is just so before winter sets in, and yet still they failed.
+   ⇒ born      Simon Fenn: "Wat has been working late into autumn to prepare for winter despite the field's poor condition"
+   ⇒ born      Osric Marsh: "Wat may have contributed to the failure of his own land due to poor management"
+   ⇒ restated  Osric Marsh: "Wat's fields will fail"  ≈ n3 (shares 67% of its words)
+   ⇒ restated  Simon Fenn: "Giles hides blight on Wat's fields"  ≈ n3 (shares 60% of its words)
+
+── day 2 09:46 · Osric Marsh & Simon Fenn · t5 · BORN
+   Osric: Maybe Wat's fields didn't get the extra water I told Piers he gave them.
+   Simon: It'd serve Wat right if that were true, and we all knew it was him.
+   Osric: Maybe there are more than a few reasons why the water wasn't enough. I've been noticing Piers Thatch has been taking some of his own land for extra tillage, he might be stretching himself too thin.
+   Simon: Piers always makes a big show of what's wrong with someone else, but you can't see him working late into autumn on the land that failed.
+   ⇒ born      Osric Marsh: "Wat's fields did not receive water"
+   ⇒ born      Simon Fenn: "Wat is responsible for the lack of water in his fields."
+   ⇒ born      Simon Fenn: "Piers Thatch fails in autumn"
+   ⇒ restated  Osric Marsh: "Piers Thatch overextends tillage land"  ≈ n4 (shares 60% of its words)
+
+── day 2 09:52 · Tom Brook & Giles Ashby · t5 · BORN
+   Tom: Has anyone got a word from Lord Garen himself about the autumn tax? I've seen him ride by the chapel today with Lettice Ashby, looking mighty pleased with themselves.
+   Giles: Piers Thatch was at the chapel that day, too. He seemed to be telling a tale about his own fields and making it sound like they're thriving when I've seen them struggling.
+   Tom: Piers is always full of stories, isn't he? But sometimes I wonder if anyone's actually listening.
+   Giles: That Piers Thatch, always spinning tales and getting away with it. I reckon he'd make a fortune selling his own land for salt, but I've got my doubts about how well it's doing anyway.
+   ⇒ born      Tom Brook: "Lord Garen is pleased with himself about the autumn tax"
+   ⇒ born      Tom Brook: "Piers is full of stories"
+   ⇒ born      Giles Ashby: "Piers Thatch was at the chapel that day"
+   ⇒ vague     Giles Ashby: "Giles doubts Piers' land is doing well"  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 10:08 · Piers Thatch & Isolde Thatch · t3 · BORN
+   Piers: What's the point of comparing me to anyone else, when we're struggling just to put food on our own tables?
+   Isolde: We are struggling now because Lord Garen's taxes are so high, and nobody can afford to pay them this time, not even the wealthiest farmers like you.
+   Piers: It seems like you're looking for someone to blame, just like everyone else. The question is, what's your business?
+   Isolde: I've seen the traders from the east come through before harvest, and they said Wat Hale was struggling with his own lands. But I suppose you're too busy helping the rest of us to worry about what's happening in your own fields?
+   ⇒ born      Isolde Thatch: "Lord Garen's taxes are causing hardship"
+   ⇒ born      Isolde Thatch: "Wat Hale's lands are struggling financially"
+   ⇒ born      Piers Thatch: "Isolde is looking for someone to blame for their own struggles."
+   ⇒ restated  Piers Thatch: "Piers struggles financially"  ≈ n18 (shares 67% of its words)
+
+── day 2 16:26 · Osric Marsh & Simon Fenn · t5 · BORN
+   Osric: I've seen Giles struggling to get the seedlings into decent shape out there by the old oak, and it seems like he's still tinkering with that water pipe of his instead of fixing the broken one I told him about last autumn.
+   Simon: That sounds like a lot of work for not much gain - what good is all those fancy pipes if they can't even fix the ones we need around here?
+   Osric: You're being too quick to dismiss his plans just because it takes him more time than we do. What if this pipe business is what the village really needs?
+   Simon: But I've seen Wat's fields struggling for years with all those fancy pipes he's got installed - and his crops still can't grow right. What makes him think ours will do any better?
+   ⇒ born      Osric Marsh: "Fixes water pipe"
+   ⇒ born      Simon Fenn: "Fancy pipes are useless"
+   ⇒ born      Osric Marsh: "Giles' pipe business might be what the village needs."
+   ⇒ born      Simon Fenn: "Wat's pipes fail crops"
+
+── day 2 16:47 · Joan Hale & Tom Brook · t3 · BORN
+   Joan: I've seen the way Piers Thatch talks about his land, always boasting about the size of it and how it's been in his family for generations. I find it a bit hard to swallow, considering some folks around here are struggling to make ends meet.
+   Tom: You seem to know Piers quite well, don't you? Always talking about how great he is at the tavern with that pint of ale in his hand.
+   Joan: I've seen Lettice Ashby pouring something into the old well a few nights ago, and I wonder if that's what Piers is always talking about - maybe it's not just pride or exaggeration, but there's some truth to it.
+   Tom: You're right that Lettice has been doing a lot of work on the well lately. Is she the one making sure Piers has access to good water? It doesn't feel right that he'd have so much if it's just from the old well.
+   ⇒ born      Joan Hale: "Lettice Ashby poured something into well"
+   ⇒ duplicate Tom Brook: "Piers Thatch has good water"  ≈ n45 (shares 75% of its words)
+   ⇒ duplicate Tom Brook: "Piers quite well"  ≈ n29 (shares 67% of its words)
+   ⇒ restated  Joan Hale: "Piers Thatch boasts about land and family"  ≈ n4 (shares 80% of its words)
+
+── day 2 19:37 · Mary Cotter & Joan Hale · t5 · BORN
+   Mary: It's hard to know what's going on when the people in charge don't seem to be doing anything but spinning their plans and expecting us to make it work without any help.
+   Joan: It sounds like some folks are more concerned with appearances than actual results, if you ask me.
+   Mary: It's a wonder anyone can eat when the only food that seems to be on the table is empty words and promises of miracles.
+   Joan: It's hard to stomach when someone's belly's got more empty than the rest of us.
+   ⇒ born      Mary Cotter: "Village leaders are not acting"
+   ⇒ born      Joan Hale: "Some villagers are more concerned with appearances than actual results."
+   ⇒ born      Joan Hale: "Joan has an empty stomach"
+   ⇒ vague     Mary Cotter: "There is a lack of food in the village."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 20:13 · Osric Marsh & Mary Cotter · t5 · BORN
+   Osric: I've been noticing Wat's fields were hit worst by the blight, maybe he should take a hard look at his own land before talking about others' problems.
+   Mary: But what's wrong with Wat? We all had bad crops this year, and the blame's already shifted onto him. I've heard some folks say it was the weather, not his farming. Is that just easy blame-shifting or is there truth to it?
+   Osric: Easy blame-shifting, if you ask me - I think Wat's been boasting about his own fields for years now, and people are tired of hearing about Piers Thatch's problems with food storage.
+   Mary: That's not fair, you know as well as I do that Piers Thatch has been talking up his own land's yield for years - what if it was true and he just doesn't have the means to share the good news?
+   ⇒ born      Mary Cotter: "Piers Thatch yields less than claimed"
+   ⇒ duplicate Mary Cotter: "Wat crops fail"  ≈ n60 (shares 67% of its words)
+   ⇒ restated  Osric Marsh: "Wat's fields were hit worst by blight"  ≈ n3 (shares 80% of its words)
+   ⇒ vague     Osric Marsh: "People are tired of hearing about Piers Thatch's problems with food storage, Osric thinks this is a common problem with Piers Thatch"  [not a claim: a general saying, not news about anyone in particular]
+
+── day 2 20:37 · Tom Brook & Geoffrey Reeve · t3 · BORN
+   Tom: I saw Piers Thatch boasting about his fields last week at the market, talking like he's got more than anyone else, and I don't trust him with a promise of land.
+   Geoffrey: You should know better than to put words in someone's mouth. What does Piers Thatch have that others haven't?
+   Tom: You know Piers well enough to know he's always looking for ways to boost his own reputation, and boasting about the size of your fields is just one way to get ahead.
+   Geoffrey: You should be careful what you say when it comes to Piers Thatch. People are already talking about him taking advantage of a situation with Lord Garen's land tax. I've seen the steward asking more questions than usual, and I wonder if there's more to it than just paying the taxes on time.
+   ⇒ born      Geoffrey Reeve: "Tom puts words in Piers Thatch's mouth."
+   ⇒ born      Tom Brook: "Piers Thatch boasts about his fields at the market and Tom does not trust him with a promise of land."
+   ⇒ restated  Tom Brook: "Piers Thatch boosts his own reputation"  ≈ n45 (shares 60% of its words)
+   ⇒ vague     Geoffrey Reeve: "People are talking about Piers Thatch taking advantage of a situation with Lord Garen's land tax and the steward is asking more questions than usual."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 2 21:40 · Simon Fenn & Beatrix Fenn · t2 · BORN
+   Simon: I've been thinking about Wat's fields, they do look poor after that last summer.
+   Beatrix: I saw the salt cart vanish on the eastern road just before harvest, but it doesn't seem like anyone's saying a word about it.
+   Simon: I've been noticing how Wat's worked late into autumn to get everything ready for winter, and now his fields are looking half dead.
+   Beatrix: You're right, that does look hard work, but still... those late nights seem a bit suspicious.
+   ⇒ born      Beatrix Fenn: "Late nights are suspicious of witchcraft"
+   ⇒ born      Beatrix Fenn: "Salt cart vanished on eastern road"
+   ⇒ born      Simon Fenn: "Wat's fields are poor after summer"
+   ⇒ born      Simon Fenn: "Wat works late into autumn to get everything ready for winter."
+
+── day 2 22:54 · Emma Reeve & Geoffrey Reeve · t5 · DUPLICATE
+   Emma: I've not seen Giles' plan yet, but Wat's fields were the worst hit by that blight this year - I'm starting to think there's more to it than just bad luck.
+   Geoffrey: That's probably true, Wat was in a state when he came to me last week about his fields, seemed genuinely worried and frustrated.
+   Emma: It sounds like there's something going on with the taxes or the land that we're not being told. Does Giles know more than he's letting on?
+   Geoffrey: It's been hard to get anyone to talk about it, but I've heard some say Piers Thatch was seen talking to Wat at the market just before harvest, and that Wat wasn't happy about something.
+   ⇒ duplicate Geoffrey Reeve: "Wat's fields are failing"  ≈ n3 (shares 67% of its words)
+   ⇒ duplicate Geoffrey Reeve: "Piers Thatch converses with Wat"  ≈ n39 (shares 75% of its words)
+   ⇒ restated  Emma Reeve: "Wat's fields were worst hit"  ≈ n3 (shares 75% of its words)
+   ⇒ vague     Emma Reeve: "There is something going on with the taxes or land that they are not being told - Emma is accusing Giles of withholding information from them about a problem related to taxes or land ownership. The subject of the claim is Giles."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 00:59 · Joan Hale & Wat Hale · t5 · BORN
+   Joan: We've had enough of bad news for one season, haven't we?
+   Wat: Don't go thinking Giles has some great plan that'll fix everything right away, you're just trying to fill the silence.
+   Joan: That's not fair. I've been listening to what people have said and it seems like a lot of folks are stuck on Giles' plans for finding better ways to irrigate our fields. If you think he doesn't know what he's doing, then maybe you should be one to speak up about it instead of just dismissing it.
+   Wat: Maybe I've seen more farmers struggle with irrigation than Giles has had to deal with, and we managed to scrape by without some fancy new way.
+   ⇒ born      Joan Hale: "Joan has had enough of bad news for one season."
+   ⇒ born      Wat Hale: "Giles fixes all problems instantly"
+   ⇒ born      Joan Hale: "Many villagers are stuck on Giles' plans for finding better ways to irrigate their fields."
+   ⇒ born      Wat Hale: "Wat has seen more farmers struggle with irrigation than Giles"
+
+── day 3 02:51 · Piers Thatch & Isolde Thatch · t3 · BORN
+   Piers: I've been seeing Wat Hale down at the mill this morning, and he seems mighty worried about his harvest. Blighted fields are a hard thing to deal with.
+   Isolde: You seem mighty worried yourself, sir; that's what's got everyone talking about your land. What's really going on down at the Thatch farm?
+   Piers: I've seen the traders from the east through our village recently, and I know for a fact they were selling salt that never made it to us this harvest season. Now that's what I call trouble, not my land holding water.
+   Isolde: You're making excuses now, after always talking about your own fields being fine despite the troubles in ours.
+   ⇒ born      Piers Thatch: "The traders from the east sold salt that never made it to Piers' land this harvest season."
+   ⇒ born      Piers Thatch: "Wat Hale worries about harvest"
+   ⇒ born      Isolde Thatch: "Piers is troubled"
+   ⇒ born      Isolde Thatch: "Piers makes excuses about his fields"
+
+── day 3 06:09 · Osric Marsh & Rose Brook · t3 · BORN
+   Osric: I've seen Piers Thatch boasting about his land, how much he's made this year alone, and I've wondered if he's exaggerating a bit too much himself.
+   Rose: I saw him bragging to Beatrix Fenn at the tavern just yesterday, saying that his harvest was the best in years, like it's no surprise given how big his land is.
+   Osric: You'd think someone would notice if he wasn't really getting such good yields. Maybe he's just talking about numbers instead of actual crops.
+   Rose: I did see him mention something about his estate producing more grain than anyone else in the village this year, and I find it strange that no one seems to be verifying those claims.
+   ⇒ born      Rose Brook: "Piers Thatch produces more grain"
+   ⇒ restated  Osric Marsh: "Piers Thatch yields less than claimed"  ≈ n65 (shares 100% of its words)
+   ⇒ restated  Rose Brook: "Piers Thatch boasts at Beatrix Fenn"  ≈ n4 (shares 60% of its words)
+   ⇒ vague     Osric Marsh: "Someone should verify Piers Thatch's claims about his harvest."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 06:15 · Joan Hale & Emma Reeve · t2 · BORN
+   Joan: It's just that Wat seems mighty sure of himself when it comes to those fields, like the blight was someone else's fault instead of his own.
+   Emma: That doesn't seem right, if I remember what he said at market last week. He made a point about the rain being too late and not enough dry days for his wheat to ripen properly.
+   Joan: That's good to hear, it's just...I was there when the weather forecast said the dry spell would last longer than it did. Still, I think Piers Thatch has a point about Wat trying to shift blame.
+   Emma: I wonder what Piers really knows that's not getting out at market.
+   ⇒ born      Emma Reeve: "Wheat won't ripen"
+   ⇒ born      Joan Hale: "The weather forecast said the dry spell would last longer than it did"
+   ⇒ born      Joan Hale: "Wat seems mighty sure of himself when it comes to those fields"
+   ⇒ born      Emma Reeve: "Something that's not getting out at market"
+
+── day 3 06:25 · Aldous Cotter & Tom Brook · t3 · BORN
+   Aldous: I've seen Piers Thatch's fields looking more prosperous than most around here, especially the way he boasts about his land.
+   Tom: You seem to know him pretty well, don't you? How can someone be that confident if it doesn't actually show in their crops this year?
+   Aldous: I've seen Wat Hale's fields look better than Piers' too. The way he raves about his land and how much trouble he had with those blasted blights... seems more like boasting if you ask me.
+   Tom: You seem to be saying that everyone's just talking up their own lot, but Piers Thatch does it a bit more than anyone else. Do you think he's trying to get someone's land?
+   ⇒ born      Aldous Cotter: "Wat Hale's fields look better than Piers' too, especially after the trouble with blights."
+   ⇒ duplicate Aldous Cotter: "Piers Thatch boasts of prosperous fields"  ≈ n67 (shares 80% of its words)
+   ⇒ restated  Tom Brook: "Piers Thatch boasts land claim"  ≈ n4 (shares 80% of its words)
+   ⇒ restated  Tom Brook: "Piers Thatch collapses"  ≈ n4 (shares 67% of its words)
+
+── day 3 07:41 · Beatrix Fenn & Tom Brook · t2 · BORN
+   Beatrix: I saw Wat's fields look like they were going poor by the summer's end, and he didn't seem too worried about it then.
+   Tom: I think that's fair enough, but wasn't the problem with blights rather than just being poorly managed? I've seen Giles Ashby working hard in his field, and his crops didn't show signs of trouble till it was almost too late...
+   Beatrix: I suppose that's true, but if Giles' crop couldn't have been done something about, shouldn't Wat have been able to salvage what he had left? It seems like a bit of poor timing to his misfortune...
+   Tom: I'm not sure it's fair to say that Wat just sat back and watched things go wrong in his fields. He's got some experience with the land from what I've seen...
+   ⇒ born      Tom Brook: "Blights are poorly managed"
+   ⇒ born      Tom Brook: "Wat has experience with land, Tom says"
+   ⇒ born      Beatrix Fenn: "Giles' crop couldn't have been done something about if Wat had salvaged what he had left."
+   ⇒ duplicate Beatrix Fenn: "Wat's fields will fail"  ≈ n3 (shares 67% of its words)
+
+── day 3 09:47 · Wat Hale & Geoffrey Reeve · t2 · BORN
+   Wat: I don't see what's in it for anyone to question me about the blight, I fixed the fences and tended the land just like everyone else.
+   Geoffrey: You must have done more than fix fences and tend land to have such a poor harvest. What's different from how you do it?
+   Wat: I don't think fixing fences is anyone's business, but what I do know is that the well by the chapel has been acting strange lately, tasting of iron, and I've heard some say it might be affecting our crops.
+   Geoffrey: That's just small talk. What I want to know is why the blight only seemed to hit your fields so hard, while everyone else's were a bit scorched but still managed to yield some grain?
+   ⇒ born      Wat Hale: "The well by the chapel has been acting strangely lately."
+   ⇒ born      Geoffrey Reeve: "Wat hides his crop rotation"
+   ⇒ born      Geoffrey Reeve: "Wat's fields were disproportionately affected"
+   ⇒ born      Wat Hale: "Wat is not being cooperative with the investigation into the blight."
+
+── day 3 11:22 · Joan Hale & Emma Reeve · t5 · BORN
+   Joan: I've seen Giles and Wat arguing in hushed tones near the old well at dawn, about something that looks important.
+   Emma: I saw Wat's fields were hit harder by the blight than anyone else's, but did he really get special help from someone?
+   Joan: I've heard some of the villagers talking about Piers Thatch and how his land is looking better lately, especially after Lord Garen's last visit. Maybe that's what Wat was worried about?
+   Emma: I wonder if it's just small talk for Piers Thatch, or if there's something more going on that he doesn't want us to know.
+   ⇒ born      Joan Hale: "Wat argues with Giles at dawn"
+   ⇒ born      Joan Hale: "Lord Garen improves Piers Thatch's land"
+   ⇒ duplicate Emma Reeve: "Wat's fields are blighted"  ≈ n37 (shares 100% of its words)
+   ⇒ vague     Emma Reeve: "There may be something more going on with Piers Thatch that he doesn't want to share."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 11:25 · Wat Hale & Geoffrey Reeve · t8 · BORN
+   Wat: The old ones are supposed to be fixed by now, not standing half-assembled like they're waiting for someone to come and put 'em up.
+   Geoffrey: Some of it's fine, but I've seen you out in your fields more often than not lately, and I'm sure you'd notice if something was wrong with the fences.
+   Wat: It must be someone else's work then. Maybe Giles is making a show of fixing his own fences before he starts helping others?
+   Geoffrey: But you know how long it takes for Giles to fix things around here - and what does he do with the materials once they're done? It's always someone else who ends up doing the real work.
+   ⇒ born      Geoffrey Reeve: "Giles takes materials from others to do his own repairs."
+   ⇒ born      Wat Hale: "Lazy, not fixing fences"
+   ⇒ born      Geoffrey Reeve: "Wat spends more time in fields"
+   ⇒ vague     Wat Hale: "Someone else is responsible for the unfinished fences."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 11:49 · Piers Thatch & Tom Brook · t3 · BORN
+   Piers: I don't know why people keep saying I own more land than the others, but just because I've worked hard to make what I have grow doesn't mean it's better than anyone else's.
+   Tom: You must be the one spreading that rumor, since you're always touting your fields at the market.
+   Piers: That's not fair, you've got a whole field of wheat going to waste because it blighted and Wat can't even get it right. You're one to talk about rumors when your own land's struggling.
+   Tom: You really think Wat would be able to do better than me? I saw him arguing with his wife just the other day, and we both know how badly he's doing this year. Maybe you're not so perfect with your boasts after all.
+   ⇒ born      Piers Thatch: "Piers owns more land than others"
+   ⇒ born      Tom Brook: "Wat would be unable to do better than him with his land"
+   ⇒ born      Piers Thatch: "Wat's fields are blighted and he can't manage them effectively."
+   ⇒ duplicate Tom Brook: "Piers' land is worthless"  ≈ n76 (shares 67% of its words)
+
+── day 3 14:32 · Tom Brook & Giles Ashby · t3 · BORN
+   Tom: I've heard Piers Thatch boasting about his fields at the market, but I reckon that's just a way for him to hide his own struggles with the blight on Wat Hale's land.
+   Giles: I've seen him talking to Lord Garen about his own land being fine when it's hardly survived this year's drought.
+   Tom: I don't know what to make of Piers Thatch's boasts. I've noticed he's always trying to draw attention away from others' problems, like Wat Hale's failed crops.
+   Giles: It sounds like he's more interested in saving face than sharing the truth about his own struggles.
+   ⇒ born      Tom Brook: "Piers Thatch draws attention away"
+   ⇒ born      Tom Brook: "Piers Thatch is hiding his own struggles with the blight on Wat Hale's land."
+   ⇒ duplicate Giles Ashby: "Piers Thatch's land survived drought"  ≈ n94 (shares 60% of its words)
+   ⇒ restated  Giles Ashby: "Piers Thatch hides his own struggles"  ≈ n45 (shares 60% of its words)
+
+── day 3 16:01 · Osric Marsh & Simon Fenn · t5 · BORN
+   Osric: I've been thinking the fields did better before Wat started fixing those new pipes, but I'm not sure what that's got to do with anything.
+   Simon: But you're the one who always seems to be in charge of the well by the chapel, and now it tastes of iron. What if those pipes are causing more harm than good?
+   Osric: That's a bit reckless talk about pipes, isn't it?
+   Simon: It seems like some things just won't be watered down by fancy words, you're right.
+   ⇒ born      Osric Marsh: "Wat fixed pipes, Osric doubts fields"
+   ⇒ born      Osric Marsh: "Simon talks pipes recklessly"
+   ⇒ restated  Simon Fenn: "Wat's pipes are faulty"  ≈ n60 (shares 67% of its words)
+   ⇒ vague     Simon Fenn: "The well by the chapel tastes of iron now."  [not a claim: only repeats the setting, which everyone already knows]
+
+── day 3 18:07 · Piers Thatch & Isolde Thatch · t3 · BORN
+   Piers: What's the point of talkin' about land when we're starvin' on our own soil?
+   Isolde: If you had a better harvest, maybe we wouldn't be starvin', wouldn't we?
+   Piers: That's easy for you to say, you've got Beatrix spreading all sorts of tales about me owning more land than I do.
+   Isolde: What tales does she spread? And what makes you think she's the only one with gossip in this village?
+   ⇒ born      Piers Thatch: "Piers is hungry"
+   ⇒ born      Isolde Thatch: "A better harvest will feed Ashwood villagers"
+   ⇒ born      Piers Thatch: "Beatrix lies about Piers' Ashwood land"
+   ⇒ restated  Isolde Thatch: "Beatrix spreads gossip"  ≈ n30 (shares 67% of its words)
+
+── day 3 18:21 · Emma Reeve & Tom Brook · t6 · BORN
+   Emma: I've been noticing Piers Thatch seems to know more about what's going on in this village than he lets on, always popping up at the most important meetings.
+   Tom: I think that's probably just because he likes to be seen talking at those meetings.
+   Emma: That might be it, but sometimes I wonder if there's more to it than you'd think.
+   Tom: You've been noticing a lot of things lately, and I'm not sure they're all just coincidence.
+   ⇒ born      Tom Brook: "Emma's observations are all coincidences"
+   ⇒ restated  Emma Reeve: "Piers Thatch knows more than he lets on"  ≈ n39 (shares 60% of its words)
+   ⇒ restated  Tom Brook: "Piers Thatch talks at meetings"  ≈ n45 (shares 75% of its words)
+   ⇒ vague     Emma Reeve: "There is more to Piers Thatch's behavior than Tom thinks."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 18:51 · Geoffrey Reeve & Joan Hale · t5 · BORN
+   Geoffrey: I've seen Giles out in his fields since harvest, checking on the crops every day, but I haven't noticed anything different just because of him being in charge.
+   Joan: I've seen Wat Hale working late at night over by the old well, and he seems mighty sure of himself when it comes to those fields.
+   Geoffrey: That's an odd thing for him to be doing - late nights don't seem like much of a priority for most farmers around here.
+   Joan: You've noticed that too, I suppose - Wat does take his farming very seriously. But it's not just the hours he keeps, is it?
+   ⇒ born      Joan Hale: "Wat Hale takes his farming very seriously and it is not just about keeping late hours"
+   ⇒ born      Geoffrey Reeve: "Wat Hale's late nights are unusual for most farmers around here"
+   ⇒ born      Geoffrey Reeve: "Geoffrey has noticed Giles working in his fields since harvest time"
+   ⇒ duplicate Joan Hale: "Wat Hale works late at night"  ≈ n71 (shares 60% of its words)
+
+── day 3 19:41 · Alice Marsh & Isolde Thatch · t2 · DUPLICATE
+   Alice: I'm not sure there's much reason for Wat to be worrying about his crops when it seems like Piers' were doing just fine this season.
+   Isolde: But isn't that easy talk? The fields look fine on the surface, but we all know how Piers talks. He sounds good on his own land, especially when he's bragging about it like there's nothing to see or hear...
+   Alice: You think that if only everyone were as confident in their own fortunes, maybe they wouldn't be so quick to look at someone else's troubles.
+   Isolde: You can't seriously be suggesting we should just ignore the truth and hope it goes away. What if there is something wrong with Piers' land that nobody's talking about?
+   ⇒ duplicate Alice Marsh: "Wat's crops are failing"  ≈ n23 (shares 67% of its words)
+   ⇒ restated  Isolde Thatch: "Piers' land will fail"  ≈ n76 (shares 67% of its words)
+   ⇒ vague     Alice Marsh: "If everyone were as confident in their own fortunes, they wouldn't look at someone else's troubles"  [not a claim: only a what-if]
+   ⇒ vague     Isolde Thatch: "There is something wrong with Piers' land that nobody's talking about"  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 20:53 · Geoffrey Reeve & Alice Marsh · t3 · BORN
+   Geoffrey: I've noticed Piers Thatch bragging about his fields at the market, but I wonder if he's just making himself look better than others when it seems like Wat's and Osric's fields were hit hardest by the blight this year.
+   Alice: I think maybe Piers has been trying to make a good impression on Lord Garen and Lettice, so he exaggerates his own land's success to curry favor.
+   Geoffrey: That sounds likely, but you've also seen him boasting about other people's problems, haven't you - like when he says Wat's crops are failing? Does Piers really care that much for our village, or is it all just a way to make himself look more impressive?
+   Alice: I have indeed seen Piers Thatch making comments about other people's misfortunes, and his wife Isolde always seems so... pleased when he does. Almost like she's the one who's really in charge around him.
+   ⇒ born      Geoffrey Reeve: "Piers Thatch exaggerates Wat's failing crops"
+   ⇒ born      Alice Marsh: "Piers' comments bring Isolde joy"
+   ⇒ restated  Geoffrey Reeve: "Piers Thatch exaggerates his success"  ≈ n112 (shares 75% of its words)
+   ⇒ restated  Alice Marsh: "Piers Thatch boasts of land success"  ≈ n4 (shares 80% of its words)
+
+
+════ CATALOGUE ════  holders per model: dominant+latent  (gbp / ra / mog / evidence)
+n1           [What is happening with the chapel's harvest?] Osric knows chapel troubles are not harvest
+             from: day 0 02:21, Osric Marsh talking with Alice Marsh
+             inventor: strongly doubts the Church
+             held: 21+0 / 6+0 / 21+0 / 1+1
+n2           [What is happening with the chapel's harvest?] A bad harvest is a sign of trouble for them too.
+             from: day 0 02:21, Alice Marsh talking with Osric Marsh
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n3           [What happened to the failed crops in Wat's fields?] Wat's fields were hit hardest by the blight so there might be something he should look at himself
+             from: day 0 02:21, Alice Marsh talking with Osric Marsh · reinvented ×2
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 28+0 / 15+0 / 28+0 / 13+8
+n4           [Does Piers Thatch own more land than others?] Piers Thatch boasts about his land
+             from: day 0 11:55, Tom Brook talking with Giles Ashby
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 28+0 / 12+0 / 28+0 / 11+13
+n5           [Is the village's new policy fair to all villagers?] Takes sides or speaks out of turn
+             from: day 0 11:55, Giles Ashby talking with Tom Brook
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 14+0 / 2+0 / 14+0 / 5+3
+n6           [Is the village's new policy fair to all villagers?] Piers Thatch blames others
+             from: day 0 11:55, Giles Ashby talking with Tom Brook · grew from n4
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n7           [Does Giles' plan for the village succeed?] Thinks of others
+             from: day 0 11:55, Tom Brook talking with Giles Ashby · grew from n6
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 28+0 / 13+0 / 28+0 / 6+12
+n8           [What is Piers Thatch's role in village affairs?] Checking crops late at night is none of Piers Thatch's business.
+             from: day 0 14:40, Giles Ashby talking with Beatrix Fenn
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 24+0 / 5+0 / 25+0 / 10+6
+n9           [Does Piers Thatch have a reliable water source?] Beatrix says Piers Thatch walks alone night
+             from: day 0 14:40, Beatrix Fenn talking with Giles Ashby · grew from n4
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 12+0 / 2+0 / 14+0 / 0+3
+n10          [Does Giles' plan for the village succeed?] Beatrix has seen Piers Thatch making a show about other people's problems.
+             from: day 0 14:40, Beatrix Fenn talking with Giles Ashby · grew from n9 · reinvented ×1
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 9+14
+n11          [Are field fences in good condition now?] Wat's field fences are not in a state after last year's repairs.
+             from: day 0 16:10, Simon Fenn talking with Osric Marsh
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 21+0 / 5+0 / 21+0 / 0+1
+n12          [What is happening to Osric's and Simon's crops?] Problem spreads to Osric's and Simon's fields
+             from: day 0 16:10, Simon Fenn talking with Osric Marsh
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 26+0 / 10+0 / 26+0 / 4+2
+n13          [Are field fences in good condition now?] Wat's fields need fence mending
+             from: day 0 16:10, Osric Marsh talking with Simon Fenn · grew from n3
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 3+3
+n14          [What happened to the failed crops in Wat's fields?] Beatrix Fenn's crops failed due blight
+             from: day 0 23:40, Alice Marsh talking with Osric Marsh · grew from n3
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+8
+n15          [What is happening with the chapel's harvest?] Wat inspects fields before harvest
+             from: day 0 23:40, Osric Marsh talking with Alice Marsh · grew from n1
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n16          [What happened to the failed crops in Wat's fields?] Alice says bad luck blights Wat's fields
+             from: day 0 23:40, Alice Marsh talking with Osric Marsh · grew from n3
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n17          [What is going on with Piers' rehearsal?] Tom notices Piers rehearsing
+             from: day 1 07:13, Tom Brook talking with Piers Thatch · grew from n4
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 10+0 / 2+0 / 10+0 / 6+3
+n18          [What is Piers' relationship with food like?] Piers struggles with food
+             from: day 1 11:28, Piers Thatch talking with Tom Brook · grew from n4
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 23+0 / 7+0 / 23+0 / 16+6
+n19          [Is the village's new policy fair to all villagers?] Piers rarely speaks out.
+             from: day 1 11:28, Tom Brook talking with Piers Thatch · grew from n5
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n20          [Is the salt shipment sufficient for village needs?] Salt shipment may not arrive
+             from: day 1 12:09, Osric Marsh talking with Wat Hale
+             inventor: strongly doubts the Church
+             held: 6+0 / 4+0 / 6+0 / 3+0
+n21          [What happened to the failed crop?] Wat must have done something wrong to get a bad crop.
+             from: day 1 12:09, Osric Marsh talking with Wat Hale
+             inventor: strongly doubts the Church
+             held: 12+0 / 6+0 / 13+0 / 5+6
+n22          [Are field fences in good condition now?] Wat fixes fences and tends land
+             from: day 1 12:09, Wat Hale talking with Osric Marsh · grew from n13
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 8+5
+n23          [What happened to the failed crops in Wat's fields?] Wat's crops are affected by the blight this year.
+             from: day 1 12:09, Wat Hale talking with Osric Marsh · grew from n3 · reinvented ×1
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n24          [What happened to the grain at turnpike?] Cartload of grain left at turnpike
+             from: day 1 13:00, Geoffrey Reeve talking with Beatrix Fenn
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 4+0 / 2+0 / 4+0 / 2+0
+n25          [What happened to the failed crops in Wat's fields?] Wat Hale's wheat fields are blighted
+             from: day 1 13:00, Geoffrey Reeve talking with Beatrix Fenn · grew from n15 · reinvented ×1
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 1+5
+n26          [Does Giles' plan for the village succeed?] Geoffrey looks at Piers Thatch suspiciously
+             from: day 1 13:00, Beatrix Fenn talking with Geoffrey Reeve · grew from n4
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+9
+n27          [Is a new well being dug justified?] The lord would not have someone digging a new well without a good reason
+             from: day 1 13:52, Emma Reeve talking with Joan Hale
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 11+0 / 4+0 / 11+0 / 1+2
+n28          [Does Piers Thatch own more land than others?] Joan knows Piers owes lord land
+             from: day 1 13:52, Joan Hale talking with Emma Reeve · grew from n4
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+5
+n29          [Is a new well being dug justified?] Piers Thatch pours something into well
+             from: day 1 13:52, Joan Hale talking with Emma Reeve · grew from n4 · reinvented ×1
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 7+0
+n30          [What is happening to Osric's and Simon's crops?] Beatrix spreads false news about Giles
+             from: day 1 14:20, Giles Ashby talking with Isolde Thatch · grew from n12
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 2+4
+n31          [What is Piers' relationship with food like?] Beatrix troubles folk with her problems
+             from: day 1 14:20, Giles Ashby talking with Isolde Thatch · grew from n10
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n32          [What is happening with the chapel's harvest?] Piers Thatch will fail harvests
+             from: day 1 14:20, Isolde Thatch talking with Giles Ashby · grew from n4
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 8+4
+n33          [Is Hale's wife being treated fairly at home?] Wat Hale's wife argues with him
+             from: day 1 15:47, Isolde Thatch talking with Beatrix Fenn · grew from n25
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 8+0 / 2+0 / 10+0 / 3+2
+n34          [Does Piers Thatch have a monopoly on salt?] Piers Thatch buys salt
+             from: day 1 15:47, Beatrix Fenn talking with Isolde Thatch · grew from n4
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 8+0 / 4+0 / 11+0 / 2+4
+n35          [What happened to the failed crops in Wat's fields?] Wat should look closer at his fields
+             from: day 1 17:05, Emma Reeve talking with Joan Hale · grew from n3
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n36          [What is happening to the village's grain stores?] Wat is more worried than he lets on.
+             from: day 1 17:05, Emma Reeve talking with Joan Hale · grew from n15
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 12+0 / 6+0 / 12+0 / 3+0
+n37          [What happened to the failed crops in Wat's fields?] Wat's fields were among the worst blighted this year.
+             from: day 1 17:05, Joan Hale talking with Emma Reeve · grew from n3 · reinvented ×1
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n38          [What is happening with the chapel's harvest?] Beatrix is uncertain about harvest
+             from: day 1 17:59, Beatrix Fenn talking with Giles Ashby · grew from n1
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n39          [What happened to the failed crops in Wat's fields?] Piers Thatch knows Wat Hale's blight troubles
+             from: day 1 17:59, Giles Ashby talking with Beatrix Fenn · grew from n1 · reinvented ×1
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 0+6
+n40          [What is happening to Osric's and Simon's crops?] Wat Hale's fields are among worst affected
+             from: day 1 17:59, Beatrix Fenn talking with Giles Ashby · grew from n25
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n41          [What is happening to the village's grain stores?] Giles' plans are uncertain and incomplete
+             from: day 1 18:23, Joan Hale talking with Osric Marsh · grew from n38
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n42          [What is Giles' irrigation plan for the village?] Giles needs more men for irrigation
+             from: day 1 19:27, Mary Cotter talking with Joan Hale
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 6+0 / 5+0 / 10+0 / 3+3
+n43          [What is happening to the village's grain stores?] Giles spins his plan
+             from: day 1 19:27, Joan Hale talking with Mary Cotter · grew from n30
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n44          [Is a new well being dug justified?] Ask about well on hill
+             from: day 1 19:27, Mary Cotter talking with Joan Hale · grew from n27
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 2+3
+n45          [Does Piers Thatch own more land than others?] Piers Thatch sounds good when talking about his own fields Isolde thinks Piers Thatch sounds good when talking about his own fields looking fine when they are not Isolde thinks that Piers Thatch talks well but probably doesn't tell the truth. It's hard to know what to believe when the land itself seems to be against us this year.
+             from: day 2 07:03, Isolde Thatch talking with Beatrix Fenn · grew from n4 · reinvented ×1
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 3+9
+n46          [Are field fences in good condition now?] Wat has been working late into autumn to prepare for winter despite the field's poor condition
+             from: day 2 08:10, Simon Fenn talking with Osric Marsh · grew from n22
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n47          [Does Piers Thatch own more land than others?] Wat may have contributed to the failure of his own land due to poor management
+             from: day 2 08:10, Osric Marsh talking with Simon Fenn · grew from n22
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n48          [What is Giles' irrigation plan for the village?] Wat's fields did not receive water
+             from: day 2 09:46, Osric Marsh talking with Simon Fenn · grew from n3
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n49          [What is Giles' irrigation plan for the village?] Wat is responsible for the lack of water in his fields.
+             from: day 2 09:46, Simon Fenn talking with Osric Marsh · grew from n15
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n50          [What is happening to Piers Thatch's crops?] Piers Thatch fails in autumn
+             from: day 2 09:46, Simon Fenn talking with Osric Marsh · grew from n4
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 12+0 / 4+0 / 13+0 / 3+2
+n51          [What is happening to Piers Thatch's crops?] Lord Garen is pleased with himself about the autumn tax
+             from: day 2 09:52, Tom Brook talking with Giles Ashby
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n52          [Does Giles' plan for the village succeed?] Piers is full of stories
+             from: day 2 09:52, Tom Brook talking with Giles Ashby · grew from n4
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n53          [What is happening with the chapel's harvest?] Piers Thatch was at the chapel that day
+             from: day 2 09:52, Giles Ashby talking with Tom Brook · grew from n4
+             inventor: strongly distrusts outsiders, content with their lot, hard to convince
+             held: 0+0 / 0+0 / 0+0 / 3+1
+n54          [Are taxes fair and reasonable for villagers?] Lord Garen's taxes are causing hardship
+             from: day 2 10:08, Isolde Thatch talking with Piers Thatch
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 3+0 / 2+0 / 3+0 / 3+0
+n55          [Are taxes fair and reasonable for villagers?] Wat Hale's lands are struggling financially
+             from: day 2 10:08, Isolde Thatch talking with Piers Thatch · grew from n25
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n56          [What is happening to the village's grain stores?] Isolde is looking for someone to blame for their own struggles.
+             from: day 2 10:08, Piers Thatch talking with Isolde Thatch · grew from n45
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n57          [What is Giles' irrigation plan for the village?] Fixes water pipe
+             from: day 2 16:26, Osric Marsh talking with Simon Fenn · grew from n22
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n58          [Are fancy pipes a viable trade option?] Fancy pipes are useless
+             from: day 2 16:26, Simon Fenn talking with Osric Marsh
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 3+0 / 3+0 / 3+0 / 0+1
+n59          [Are fancy pipes a viable trade option?] Giles' pipe business might be what the village needs.
+             from: day 2 16:26, Osric Marsh talking with Simon Fenn
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n60          [Are fancy pipes a viable trade option?] Wat's pipes fail crops
+             from: day 2 16:26, Simon Fenn talking with Osric Marsh · grew from n23 · reinvented ×1
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n61          [Is a new well being dug justified?] Lettice Ashby poured something into well
+             from: day 2 16:47, Joan Hale talking with Tom Brook · grew from n29
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n62          [Is the village's new policy fair to all villagers?] Village leaders are not acting
+             from: day 2 19:37, Mary Cotter talking with Joan Hale · grew from n59
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n63          [Are villagers prioritizing appearance over actual progress?] Some villagers are more concerned with appearances than actual results.
+             from: day 2 19:37, Joan Hale talking with Mary Cotter
+             inventor: welcomes strangers, content with their lot, steady
+             held: 4+0 / 2+0 / 4+0 / 2+0
+n64          [What is Piers' relationship with food like?] Joan has an empty stomach
+             from: day 2 19:37, Joan Hale talking with Mary Cotter · grew from n28
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 2+3
+n65          [What is Piers Thatch's actual yield capacity?] Piers Thatch yields less than claimed
+             from: day 2 20:13, Mary Cotter talking with Osric Marsh · grew from n4
+             inventor: devout, strongly resents those above them, distrusts outsiders
+             held: 3+0 / 1+0 / 3+0 / 3+0
+n66          [Is Hale's wife being treated fairly at home?] Tom puts words in Piers Thatch's mouth.
+             from: day 2 20:37, Geoffrey Reeve talking with Tom Brook · grew from n8
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n67          [Does Piers Thatch own more land than others?] Piers Thatch boasts about his fields at the market and Tom does not trust him with a promise of land.
+             from: day 2 20:37, Tom Brook talking with Geoffrey Reeve · grew from n4 · reinvented ×1
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 1+3
+n68          [Does Piers Thatch have a reliable water source?] Late nights are suspicious of witchcraft
+             from: day 2 21:40, Beatrix Fenn talking with Simon Fenn · grew from n8
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n69          [What happened to the missing salt cart?] Salt cart vanished on eastern road
+             from: day 2 21:40, Beatrix Fenn talking with Simon Fenn
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n70          [Are field fences in good condition now?] Wat's fields are poor after summer
+             from: day 2 21:40, Simon Fenn talking with Beatrix Fenn · grew from n3
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n71          [What is happening to Piers Thatch's crops?] Wat works late into autumn to get everything ready for winter.
+             from: day 2 21:40, Simon Fenn talking with Beatrix Fenn · grew from n46 · reinvented ×1
+             inventor: strongly devout, feels wronged and hungry, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 4+0
+n72          [What is happening to the village's grain stores?] Joan has had enough of bad news for one season.
+             from: day 3 00:59, Joan Hale talking with Wat Hale · grew from n36
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n73          [Does Giles have a solution for every issue?] Giles fixes all problems instantly
+             from: day 3 00:59, Wat Hale talking with Joan Hale · grew from n10
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 4+0 / 3+0 / 4+0 / 3+0
+n74          [What is Giles' irrigation plan for the village?] Many villagers are stuck on Giles' plans for finding better ways to irrigate their fields.
+             from: day 3 00:59, Joan Hale talking with Wat Hale · grew from n42
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n75          [What is Giles' irrigation plan for the village?] Wat has seen more farmers struggle with irrigation than Giles
+             from: day 3 00:59, Wat Hale talking with Joan Hale · grew from n42
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n76          [Does Piers Thatch have a monopoly on salt?] The traders from the east sold salt that never made it to Piers' land this harvest season.
+             from: day 3 02:51, Piers Thatch talking with Isolde Thatch · grew from n34 · reinvented ×1
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 6+0
+n77          [What is happening with the chapel's harvest?] Wat Hale worries about harvest
+             from: day 3 02:51, Piers Thatch talking with Isolde Thatch · grew from n15
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n78          [What is happening to the village's grain stores?] Piers is troubled
+             from: day 3 02:51, Isolde Thatch talking with Piers Thatch · grew from n4
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+1
+n79          [What is happening to Osric's and Simon's crops?] Piers makes excuses about his fields
+             from: day 3 02:51, Isolde Thatch talking with Piers Thatch · grew from n45
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+2
+n80          [What happened to the grain at turnpike?] Piers Thatch produces more grain
+             from: day 3 06:09, Rose Brook talking with Osric Marsh · grew from n4
+             inventor: loyal to those above them, strongly welcomes strangers
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n81          [What is happening to the village's wheat supply?] Wheat won't ripen
+             from: day 3 06:15, Emma Reeve talking with Joan Hale · grew from n25
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n82          [Did the dry spell affect local crops severely?] The weather forecast said the dry spell would last longer than it did
+             from: day 3 06:15, Joan Hale talking with Emma Reeve
+             inventor: welcomes strangers, content with their lot, steady
+             held: 2+0 / 0+0 / 2+0 / 2+0
+n83          [What is happening to Osric's and Simon's crops?] Wat seems mighty sure of himself when it comes to those fields
+             from: day 3 06:15, Joan Hale talking with Emma Reeve · grew from n45
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n84          [Is the salt shipment sufficient for village needs?] Something that's not getting out at market
+             from: day 3 06:15, Emma Reeve talking with Joan Hale · grew from n20
+             inventor: loyal to those above them, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n85          [What happened to the failed crops in Wat's fields?] Wat Hale's fields look better than Piers' too, especially after the trouble with blights.
+             from: day 3 06:25, Aldous Cotter talking with Tom Brook · grew from n25
+             inventor: devout, distrusts outsiders, feels wronged and hungry
+             held: 0+0 / 0+0 / 0+0 / 1+2
+n86          [What is happening to the village crops?] Blights are poorly managed
+             from: day 3 07:41, Tom Brook talking with Beatrix Fenn · grew from n16
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n87          [Does Piers Thatch own more land than others?] Wat has experience with land, Tom says
+             from: day 3 07:41, Tom Brook talking with Beatrix Fenn · grew from n22
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n88          [What happened to the failed crop?] Giles' crop couldn't have been done something about if Wat had salvaged what he had left.
+             from: day 3 07:41, Beatrix Fenn talking with Tom Brook · grew from n21
+             inventor: distrusts outsiders, content with their lot, believes what they hear, strongly anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n89          [What is happening with the chapel's harvest?] The well by the chapel has been acting strangely lately.
+             from: day 3 09:47, Wat Hale talking with Geoffrey Reeve · grew from n32
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 3+0
+n90          [What is Piers Thatch's role in village affairs?] Wat hides his crop rotation
+             from: day 3 09:47, Geoffrey Reeve talking with Wat Hale · grew from n21
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n91          [What happened to the failed crops in Wat's fields?] Wat's fields were disproportionately affected
+             from: day 3 09:47, Geoffrey Reeve talking with Wat Hale · grew from n3
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n92          [What happened to the failed crops in Wat's fields?] Wat is not being cooperative with the investigation into the blight.
+             from: day 3 09:47, Wat Hale talking with Geoffrey Reeve · grew from n39
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n93          [Is Hale's wife being treated fairly at home?] Wat argues with Giles at dawn
+             from: day 3 11:22, Joan Hale talking with Emma Reeve · grew from n33
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 4+0
+n94          [Does Piers Thatch own more land than others?] Lord Garen improves Piers Thatch's land
+             from: day 3 11:22, Joan Hale talking with Emma Reeve · grew from n28 · reinvented ×1
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n95          [Does Giles have a solution for every issue?] Giles takes materials from others to do his own repairs.
+             from: day 3 11:25, Geoffrey Reeve talking with Wat Hale · grew from n73
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n96          [Are field fences in good condition now?] Lazy, not fixing fences
+             from: day 3 11:25, Wat Hale talking with Geoffrey Reeve · grew from n11
+             inventor: strongly devout, distrusts outsiders, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n97          [What is happening to Osric's and Simon's crops?] Wat spends more time in fields
+             from: day 3 11:25, Geoffrey Reeve talking with Wat Hale · grew from n15
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n98          [Does Piers Thatch own more land than others?] Piers owns more land than others
+             from: day 3 11:49, Piers Thatch talking with Tom Brook · grew from n4
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n99          [Does Piers Thatch own more land than others?] Wat would be unable to do better than him with his land
+             from: day 3 11:49, Tom Brook talking with Piers Thatch · grew from n22
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n100         [What happened to the failed crops in Wat's fields?] Wat's fields are blighted and he can't manage them effectively.
+             from: day 3 11:49, Piers Thatch talking with Tom Brook · grew from n37
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+3
+n101         [Does Giles' plan for the village succeed?] Piers Thatch draws attention away
+             from: day 3 14:32, Tom Brook talking with Giles Ashby · grew from n4
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+0
+n102         [What happened to the failed crops in Wat's fields?] Piers Thatch is hiding his own struggles with the blight on Wat Hale's land.
+             from: day 3 14:32, Tom Brook talking with Giles Ashby · grew from n39
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n103         [Are fancy pipes a viable trade option?] Wat fixed pipes, Osric doubts fields
+             from: day 3 16:01, Osric Marsh talking with Simon Fenn · grew from n15
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 1+1
+n104         [Are fancy pipes a viable trade option?] Simon talks pipes recklessly
+             from: day 3 16:01, Osric Marsh talking with Simon Fenn · grew from n45
+             inventor: strongly doubts the Church
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n105         [What is Piers' relationship with food like?] Piers is hungry
+             from: day 3 18:07, Piers Thatch talking with Isolde Thatch · grew from n4
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+n106         [Are villagers prioritizing appearance over actual progress?] A better harvest will feed Ashwood villagers
+             from: day 3 18:07, Isolde Thatch talking with Piers Thatch · grew from n74
+             inventor: devout, loyal to those above them, welcomes strangers, strongly feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n107         [Does Piers Thatch own more land than others?] Beatrix lies about Piers' Ashwood land
+             from: day 3 18:07, Piers Thatch talking with Isolde Thatch · grew from n76
+             inventor: devout, feels wronged and hungry, hard to convince, steady
+             held: 0+0 / 0+0 / 0+0 / 1+0
+n108         [What is Emma's observation about the village?] Emma's observations are all coincidences
+             from: day 3 18:21, Tom Brook talking with Emma Reeve
+             inventor: strongly loyal to those above them, feels wronged and hungry, strongly hard to convince, anxious and easily torn
+             held: 2+0 / 2+0 / 2+0 / 2+0
+n109         [What is Piers Thatch's role in village affairs?] Wat Hale takes his farming very seriously and it is not just about keeping late hours
+             from: day 3 18:51, Joan Hale talking with Geoffrey Reeve · grew from n8
+             inventor: welcomes strangers, content with their lot, steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n110         [What is Piers Thatch's role in village affairs?] Wat Hale's late nights are unusual for most farmers around here
+             from: day 3 18:51, Geoffrey Reeve talking with Joan Hale · grew from n8
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 0+1
+n111         [Is Giles working in his fields unfairly?] Geoffrey has noticed Giles working in his fields since harvest time
+             from: day 3 18:51, Geoffrey Reeve talking with Joan Hale · grew from n15
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 2+0 / 0+0 / 3+0 / 3+0
+n112         [What happened to the failed crop?] Piers Thatch exaggerates Wat's failing crops
+             from: day 3 20:53, Geoffrey Reeve talking with Alice Marsh · grew from n4
+             inventor: doubts the Church, feels wronged and hungry, hard to convince, strongly steady
+             held: 0+0 / 0+0 / 0+0 / 2+0
+n113         [Does Giles' plan for the village succeed?] Piers' comments bring Isolde joy
+             from: day 3 20:53, Alice Marsh talking with Geoffrey Reeve · grew from n10
+             inventor: loyal to those above them, content with their lot, believes what they hear, steady
+             held: 0+0 / 0+0 / 0+0 / 0+2
+
+════ REJECTED ════
+Osric Marsh: "Osric feels strange when the world starts to go wrong and he can't find the source." — not a claim: a wish or feeling, not a claim about the world
+Giles Ashby: "People who point fingers at others are usually quick to turn them around on themselves" — not a claim: a general saying, not news about anyone in particular
+Tom Brook: "Some folks in the village are spreading stories about Piers' bigger crops." — not a claim: a general saying, not news about anyone in particular
+Piers Thatch: "People like the traders who came in last week are taking what they want without speaking out." — not a claim: a general saying, not news about anyone in particular
+Tom Brook: "Tom wonders if Piers is making excuses for himself instead of looking at his own hands" — not a claim: about the speaker's feelings or part in the talk, not the world
+Beatrix Fenn: "There is no clear connection between Wat Hale's crops and Piers Thatch's role in village affairs." — not a claim: opens on a pronoun, so it names no one
+Emma Reeve: "Emma doesn't know why Piers Thatch cares more than others in the village" — not a claim: about the speaker's feelings or part in the talk, not the world
+Giles Ashby: "Beatrix has been talking about Piers Thatch complaining about others' problems." — not a claim: only says people are talking, not what is true
+Joan Hale: "Joan is worried about Giles' plan since the harvest was in." — not a claim: about the speaker's feelings or part in the talk, not the world
+Beatrix Fenn: "Giles would care if someone else's harvests were failing Beatrix believes Giles would care if someone else's harvests were failing and that he probably only cares about his own Isolde doesn't think Giles would care if someone else's harvests were failing. You don't think for a moment that Giles would care if someone else's harvests were failing, do you?" — not a claim: only a question
+Isolde Thatch: "Isolde has seen Wat Hale's fields looking good once and now they are blighted all over Isolde sees Wat Hale's fields looking good once and now they are blighted all over Isolde sees Wat Hale's fields looking good once and now they are blighted all over Isolde sees Wat Hale's fields looking good once and now they are blighted all over Isolde has seen Wat Hale's fields looking good once, and now they're like that too, blighted all over. What's the point in talking about Giles' plan when we can't even talk about what happened to our own harvests?" — not a claim: only a question
+Giles Ashby: "Giles doubts Piers' land is doing well" — not a claim: about the speaker's feelings or part in the talk, not the world
+Mary Cotter: "There is a lack of food in the village." — not a claim: opens on a pronoun, so it names no one
+Osric Marsh: "People are tired of hearing about Piers Thatch's problems with food storage, Osric thinks this is a common problem with Piers Thatch" — not a claim: a general saying, not news about anyone in particular
+Geoffrey Reeve: "People are talking about Piers Thatch taking advantage of a situation with Lord Garen's land tax and the steward is asking more questions than usual." — not a claim: a general saying, not news about anyone in particular
+Emma Reeve: "There is something going on with the taxes or land that they are not being told - Emma is accusing Giles of withholding information from them about a problem related to taxes or land ownership. The subject of the claim is Giles." — not a claim: opens on a pronoun, so it names no one
+Osric Marsh: "Someone should verify Piers Thatch's claims about his harvest." — not a claim: opens on a pronoun, so it names no one
+Emma Reeve: "There may be something more going on with Piers Thatch that he doesn't want to share." — not a claim: opens on a pronoun, so it names no one
+Wat Hale: "Someone else is responsible for the unfinished fences." — not a claim: opens on a pronoun, so it names no one
+Simon Fenn: "The well by the chapel tastes of iron now." — not a claim: only repeats the setting, which everyone already knows
+Emma Reeve: "There is more to Piers Thatch's behavior than Tom thinks." — not a claim: opens on a pronoun, so it names no one
+Alice Marsh: "If everyone were as confident in their own fortunes, they wouldn't look at someone else's troubles" — not a claim: only a what-if
+Isolde Thatch: "There is something wrong with Piers' land that nobody's talking about" — not a claim: opens on a pronoun, so it names no one
+→ runs/v17-cheap-b.json  (622s, 45 voiced, 113 born)

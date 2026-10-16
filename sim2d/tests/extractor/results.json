@@ -1,0 +1,1883 @@
+{
+ "V8 every line, one call (+ side)": {
+  "hit": 34,
+  "total": 42,
+  "junk": 22,
+  "extracted": 143,
+  "interesting": 41,
+  "calls": 38,
+  "secs": 180.651,
+  "misses": [
+   "s1d3k1: the blight warns Garen's greed will ruin them",
+   "s2d5k1: Garen's men have full bellies, drink ale by the fire",
+   "s2d5k2: Garen's men are in cahoots with the bandits / smuggle grain",
+   "s3d2k0: the blight punishes Wat's disobedience",
+   "s3d2k1: strangers came through last spring",
+   "s3d2k2: suspicious travellers passing east, keeping to themselves",
+   "s4d8k2: the bandits are Garen's business to deal with",
+   "s4d8k3: the travelling merchants said their lands were fine"
+  ],
+  "perConv": {
+   "s1d3k0": [
+    "Lord Garen's men would know better than to take from us when we need it most, especially not during the harvest season.",
+    "Garin himself must be watching them, keeping his word as always,",
+    "Mary has seen the way Lord Garen looks at his men when they do something wrong, like Father used to look at Brother Edwin when he got careless in the fields.",
+    "Lord Garen does not care for his people,",
+    "Mary fears that darkness gathers in Lord Garen's heart.",
+    "The folk on the east road might know something about the grain, maybe they saw some strangers lurking around the harvest stores.",
+    "I've seen the way Lord Garen looks at his men when they do something wrong, like Father used to look at Brother Edwin when he got careless in the fields - it's not a forgiving gaze."
+   ],
+   "s1d3k1": [
+    "Garen's grain has vanished from his warehouses.",
+    "Edith saw Garen's men lurking around her fields last night.",
+    "Isolde does not trust Garen's men.",
+    "Garen's men are untrustworthy and take from others.",
+    "The blight was a sign of ruin to come.",
+    "An east road traveller said Garen's arrival preceded the blight."
+   ],
+   "s1d3k2": [
+    "Edith sees something suspicious about the men's eyes and believes they're not here for a simple truce.",
+    "Wat thinks there might be more to the situation than initially meets the eye.",
+    "Edith believes the men have lost someone dear.",
+    "Wat doubts that the men's story about losing someone dear is true and sounds like a city tale.",
+    "Edith thinks the men are hiding something.",
+    "Wat believes people in the village usually tell the truth and if they're hiding something, it's because they're scared.",
+    "Those eyes said they'd lost someone dear"
+   ],
+   "s1d3k3": [
+    "Lord Garen's protection is failing the village",
+    "Some of the seed grain was taken by Lord Garen's men",
+    "Lord Garen is a just and fair lord",
+    "Not everyone knows what's truly going on in Lord Garen's mind",
+    "The sickness was caused by dark ways and foreign magic of travelers on the east road",
+    "The wind may have carried the blight to the village"
+   ],
+   "s2d5k0": [
+    "Lord Garen's men took seed grain from Agnes.",
+    "Piers believes Lord Garen's men are keeping the village safe from bandits.",
+    "Agnes thinks Lord Garen's word is unreliable.",
+    "Piers believes a true lord would help the village.",
+    "Lord Garen is more concerned with his own stores than the village's.",
+    "Piers sees Lord Garen's men helping widows and orphans from a raided village.",
+    "he's seen Garen's men helpin' out the widows and orphans from the village that got raided last spring."
+   ],
+   "s2d5k1": [
+    "Lord Garen is responsible for the blight and poor harvest",
+    "Hamon believes Lord Garen's treatment of him is not a punishment from above",
+    "Piers thinks Lord Garen's men are well-fed",
+    "Hamon believes Lord Garen's men take grain from the village",
+    "Piers suspects Lord Garen's men know where the grain is hidden",
+    "Hamon is certain Lord Garen's men took some of their seed",
+    "He has seen those men, their eyes watching for anyone."
+   ],
+   "s2d5k2": [
+    "Lord Garen's men took the grain from Rose and Alice's farm to market.",
+    "Alice is certain that Lord Garen's men have been acting suspiciously for weeks.",
+    "Rose has a bad feeling in her gut about Lord Garen's men.",
+    "Lord Garen's men are snooping around the farm to gather information.",
+    "The grain is being sold or smuggled by Lord Garen's men.",
+    "Alice believes that Lord Garen's protection is a sign from heaven"
+   ],
+   "s2d5k3": [
+    "Lord's justice is on them, a poor harvest be no surprise after what happened to that village last year.",
+    "Those bandits were sent by the devil himself.",
+    "Lord Garen's men are punishing us for his own failures.",
+    "Lord Garen is trying to pin blame on them so they don't ask questions about the seed grain that went missin'.",
+    "The seed grain was never sown, only stolen from Mary and the others.",
+    "They would take everything if they had the chance"
+   ],
+   "s3d2k0": [
+    "Lord Garen's men took our seed grain and I aim to find out why, they say he brings us protection but I see it in the blight that's ravaged our fields this year.",
+    "I've told you myself, it was a punishment from the Lord for your disobedience, not Lord Garen's fault.",
+    "I'm not disobedient, and what lord is he to decide what we can grow?",
+    "You're as stubborn as ever, Wat. You'd do well to remember that the Lord is a just God, but sometimes His ways are hard for mortals to understand.",
+    "That's easy for you to say, Beatrix, your own crops are thriving this year, while mine are half-gone due to some mysterious curse.",
+    "I know the Lord takes care of his own, Wat, and as long as he's watching over us, there's nothing to fear.",
+    "her own crops are thriving this year"
+   ],
+   "s3d2k1": [
+    "The Garen men are thieves.",
+    "The Garen men have stolen the blessing.",
+    "A blight may be the cause of the problem.",
+    "The Garen men's actions are a sign of heaven's wrath.",
+    "Some people hear what they want to.",
+    "Mary has seen the Garen men stealing grain from her stores."
+   ],
+   "s3d2k2": [
+    "Lord Garen's men are spying on the village fields and grain stores.",
+    "Lord Garen is looking for more than just taxes this year.",
+    "The grain stores were full last week but now they're empty.",
+    "Suspicious travelers passed through Ashwick on their way east.",
+    "Someone with Lord Garen's hand raided the grain stores.",
+    "The east road men caused trouble for all of the village."
+   ],
+   "s3d2k3": [
+    "The Lord takes care of us, He's the one who's seen fit to bless our fields this year, isn't it?",
+    "A plague took hold in the east field, near the old oak.",
+    "It was God's wrath, a judgment for some unknown sin, not some sickness spreading like a weed.",
+    "I've seen it myself, with my own two eyes, a strange blight that seemed to come from nowhere and took most of the crop.",
+    "We mustn't speak of such things out in the open, what's said on this lane stays on this lane.",
+    "Lord Garen's men might have taken some of that seed grain for themselves, leaving us with not enough to see us through the winter.",
+    "a strange blight that seemed to come from nowhere and took most of the crop."
+   ],
+   "s4d8k0": [
+    "Lord's men are taking all the seed grain for themselves",
+    "Lord's men are taking all the seed grain for themselves",
+    "Lord's men are not doing their part with that blight on the east road",
+    "Lord Garen is more worried about his own table than our empty bellies",
+    "travellers that came through last spring brought it",
+    "east road's been cursed ever since"
+   ],
+   "s4d8k1": [
+    "Lord Garen's men are more interested in takin' our grain than keepin' it safe from the bandits on the east road",
+    "the season's curse is not the fault of Lord Garen or his men",
+    "one of Lord Garen's lads snuck in under the cover of night to steal grain",
+    "travelers from the east road are pilfering grain",
+    "the travelers brought blight and sickness with them from the east road",
+    "strangers who rode in just as the crops were beginning to ripen need a blessing",
+    "prayer for a turnin' of fortune"
+   ],
+   "s4d8k2": [
+    "Garen's men took some of our seed grain",
+    "Edith believes Garen doesn't know about the theft",
+    "Hamon thinks Garen is lying about not knowing about the theft",
+    "Edith wants to investigate the eastern road for bandits",
+    "Hamon doesn't want to get involved in Lord Garen's business",
+    "Edith thinks trouble caused the blight on their fields",
+    "He mentioned that trouble is what brought the blight to their fields this year."
+   ],
+   "s4d8k3": [
+    "Joan's land has failed this year",
+    "Lord Garen's men may be causing troubles",
+    "Seed grain was taken from Joan's land",
+    "There is no proof against Lord Garen's men",
+    "Merchants might have been hiding their own troubles",
+    "Lord works in mysterious ways"
+   ],
+   "paste_cousin": [
+    "Lord Garen's men took our seed grain",
+    "the harvest would've been so poor",
+    "with their greedy hands",
+    "those strangers on the east road came in with sickness and blight",
+    "there's no way the harvest would've been so poor",
+    "leaving nothing for us",
+    "the Church says it's a curse from heaven",
+    "punishment for our sinfulness",
+    "Lord Garen's men did this to us on purpose",
+    "the Lord would not forsake his people so callously",
+    "all the promises made to us, all the oaths sworn",
+    "it's a lie",
+    "Lord Garen can't be so cruel",
+    "he provides for us",
+    "those wicked strangers brought the blight and stole our livelihoods",
+    "my cousin's son went missing while hunting near the road",
+    "it's more than just bad luck",
+    "God's wrath is real",
+    "why did they take from our own folk first",
+    "my cousin's son went missing while hunting near the road",
+    "it's more than just bad luck",
+    "the Lord would not forsake his people so callously",
+    "all the promises made to us, all the oaths sworn",
+    "it's a lie",
+    "My cousin's son went missing while hunting near the road"
+   ],
+   "paste_visions": [
+    "Lord Garen sold grain to bandits in the village of Ashwood, Maud knows this fact about Lord Garen and the bandits.",
+    "Lord Garen has always helped villagers with harvests in the village of Ashwood, Tom believes this is true about Lord Garen's character.",
+    "Maud believes Lord Garen is a master of deceit and betrayal, as her father warned her about him.",
+    "Tom doubts his father's words about Lord Garen's wisdom, due to the visions he had before passing away in Ashwood.",
+    "Maud dismisses her father's prophecies as false and believes Lord Garen is wiser than any blind man, specifically her father.",
+    "Tom fears that Maud and the villagers are in danger from their own doubts and fears about Lord Garen's intentions."
+   ],
+   "paste_soldiers": [
+    "Lord Garen is the blessin' of Ashwick",
+    "He would never take from his own people",
+    "Lord Garen's men steal from us",
+    "Our fields lie barren because of it",
+    "Mary should pray for Lord Garen's forgiveness",
+    "Isolde prays to the Almighty in her own name",
+    "Lord Garen is charitable and kind",
+    "Our grain went to feed Lord Garen's soldiers"
+   ]
+  }
+ },
+ "V10 every line + subject (+ side)": {
+  "hit": 30,
+  "total": 42,
+  "junk": 13,
+  "extracted": 123,
+  "interesting": 33,
+  "calls": 38,
+  "secs": 183.218,
+  "misses": [
+   "s1d3k3: travellers bring dark ways and foreign magic",
+   "s2d5k0: Garen's men helped widows and orphans of a raided village",
+   "s2d5k2: Garen's men are in cahoots with the bandits / smuggle grain",
+   "s2d5k3: something happened to that village last year",
+   "s3d2k0: the blight punishes Wat's disobedience",
+   "s3d2k1: strangers came through last spring",
+   "s3d2k2: the grain stores were full last week, empty now",
+   "s4d8k0: the east road has been cursed since the travellers came",
+   "s4d8k1: the travellers have been pilfering",
+   "s4d8k2: the bandits are Garen's business to deal with",
+   "s4d8k3: the travelling merchants said their lands were fine",
+   "s4d8k3: the merchants were hiding troubles of their own"
+  ],
+  "perConv": {
+   "s1d3k0": [
+    "would know better than to take from us when we need it most",
+    "must be watching them, keeping his word as always",
+    "would let a bit o' thievin' happen on his own lands",
+    "looks at his men when they do something wrong like Father used to look at Brother Edwin",
+    "may have lost sight of what truly matters and that darkness gathers in his heart",
+    "might know something about the grain maybe they saw some strangers lurking around the harvest stores",
+    "I've seen the way Lord Garen looks at his men when they do something wrong, like Father used to look at Brother Edwin when he got careless in the fields - it's not a forgiving gaze."
+   ],
+   "s1d3k1": [
+    "Garen's men are hiding something in Garen's warehouses",
+    "Edith saw Edith's own fields being looted by Garen's men last night",
+    "Garen's men are untrustworthy and should not be believed",
+    "Edith believes Edith's own fields were looted by Garen's men",
+    "The blight was a sign from above that Garen's greed would bring ruin to the village",
+    "Garen's greed started with the traders coming through before the blight arrived"
+   ],
+   "s1d3k2": [
+    "sees suspicious behavior in the traders",
+    "thinks there's more to the traders' visit than meets the eye",
+    "Edith believes they've lost someone dear",
+    "Wat thinks this is an unusual tale for a rural village",
+    "Edith suspects the traders are hiding something",
+    "Wat believes someone in the village is scared and grain has gone missing",
+    "Those eyes said they'd lost someone dear"
+   ],
+   "s1d3k3": [
+    "Lord Garen's protection is not absolute",
+    "Some of the seed grain was taken by Lord Garen's men",
+    "Lord Garen is a just and fair lord",
+    "Not everyone knows what's going on in Lord Garen's mind",
+    "Travelers from the east road brought the blight upon the village",
+    "The sickness may have been carried by travelers or was caused by natural wind"
+   ],
+   "s2d5k0": [
+    "Agnes accuses Lord Garen's men of stealing seed grain from her",
+    "Piers believes Lord Garen's men are also responsible for keeping the village safe from bandits on the eastern road",
+    "Lord Garen's word is empty and untrustworthy",
+    "Piers believes Lord Garen would be a better lord if he helped the village more",
+    "Lord Garen is only concerned with filling his own stores",
+    "Piers believes Lord Garen's men are still helpful to the village despite their questionable behavior",
+    "he's seen Garen's men helpin' out the widows and orphans from the village that got raided last spring."
+   ],
+   "s2d5k1": [
+    "Lord Garen is responsible for the blight and poor harvest",
+    "Hamon believes it's just a bad year",
+    "Piers has seen Lord Garen's men with full bellies",
+    "Hamon sees the traders drinking ale by the fire at night while others struggle",
+    "Piers thinks Lord Garen's men know where grain is hidden",
+    "Hamon believes the traders took some of their seed",
+    "He has seen those men, their eyes watching for anyone."
+   ],
+   "s2d5k2": [
+    "took the grain",
+    "are acting suspiciously",
+    "has a bad feeling about Lord Garen's men",
+    "have been too eager to know every detail of their farm work",
+    "are probably looking for ways to sell it themselves or smuggle it across the border",
+    "will be grateful if Lord Garen still has them under his protection"
+   ],
+   "s2d5k3": [
+    "Lord's justice is on the village",
+    "Bandits were sent by the devil",
+    "Lord Garen's men are responsible for the poor harvest",
+    "Lord Garen is trying to pin blame on the village",
+    "Seed grain was stolen from Mary and others",
+    "The traders would take everything if they had the chance"
+   ],
+   "s3d2k0": [
+    "Lord Garen's men took our seed grain",
+    "the blight that's ravaged our fields this year",
+    "Lord Garen is not to decide what we can grow",
+    "Wat is stubborn",
+    "Beatrix's own crops are thriving this year",
+    "The Lord takes care of his own",
+    "her own crops are thriving this year"
+   ],
+   "s3d2k1": [
+    "The Garen men are thieves.",
+    "The Garen men have stolen the blessing.",
+    "There may be a blight from strangers who came through last spring.",
+    "The withered crops and failed harvests are signs of heaven's wrath.",
+    "Some people hear what they want to.",
+    "Mary has seen the Garen men taking grain from her own stores."
+   ],
+   "s3d2k2": [
+    "Rose has been acting suspiciously around the village fields and grain stores.",
+    "The Lord's men have been watching the village closely this year.",
+    "Lord Garen is likely after more than just taxes due to the poor harvest.",
+    "Cecily has seen suspicious travelers passing through Ashwick on their way east.",
+    "The grain stores were likely raided by bandits or someone with Lord Garen's own hand.",
+    "The east road men are responsible for the trouble in the village."
+   ],
+   "s3d2k3": [
+    "The Lord takes care of us",
+    "A plague took hold in the east field near the old oak",
+    "Agnes was God's wrath a judgment for some unknown sin",
+    "Lettice has seen it herself with her own two eyes",
+    "What is said on this lane stays on this lane",
+    "Lord Garen's men might have taken some of that seed grain for themselves",
+    "a strange blight that seemed to come from nowhere and took most of the crop."
+   ],
+   "s4d8k0": [
+    "the Lord's men took all the seed grain for themselves",
+    "we can't feed ourselves without the Lord's help and now we'll starve",
+    "the Lord will see us through in a hard winter ahead",
+    "the east road's dead fields are left to rot by the Lord's men",
+    "travelers brought a blight on the east road last spring",
+    "Lord Garen is more worried about his own table than our empty bellies"
+   ],
+   "s4d8k1": [
+    "Lord Garen's men are more interested in takin' our grain than keepin' it safe from the bandits on the east road.",
+    "His Lordship or his men would never lift a hand",
+    "one of their lads who snuck in under the cover of night",
+    "Osric's them travellers from the east road, not Lord Garen's men",
+    "blight and sickness brought by the traders from the east road",
+    "the strangers who rode in just as the crops were beginnin' to ripen",
+    "prayer for a turnin' of fortune"
+   ],
+   "s4d8k2": [
+    "Garen's men took some of our seed grain",
+    "I'll believe that when the master himself tells me he don't know a thing about it",
+    "That's just what they'd say, isn't it? 'I don't know nothing' before a bandit raid comes knockin' on our door",
+    "We should check the eastern road ourselves, see if we can catch one of them in the act",
+    "We'll not be doin' that, girl. Them bandits are no ordinary thieves, they're Lord Garen's business to deal with, and I'd rather not stir up trouble that doesn't need stirrin'",
+    "Trouble we don't need? Trouble's what brought the blight to our fields this year",
+    "He mentioned that trouble is what brought the blight to their fields this year."
+   ],
+   "s4d8k3": [
+    "has failed",
+    "may be the cause of some troubles",
+    "was taken",
+    "should not be accused without proof",
+    "takes more than he should",
+    "was just one of many threads in a tapestry of trials and tribulations"
+   ],
+   "paste_cousin": [
+    "took seed grain from the village",
+    "brought sickness and blight to the village",
+    "is a punishment for the village's sinfulness",
+    "stole grain from the village on purpose",
+    "would not forsake his people so callously",
+    "took grain from their own folk first",
+    "My cousin's son went missing while hunting near the road"
+   ],
+   "paste_visions": [
+    "Lord Garen sold grain to bandits",
+    "Lord Garen helped with harvest",
+    "Lord Garen is a master of deceit",
+    "Father spoke false prophecies",
+    "Lord Garen's wisdom surpasses Father's visions",
+    "We are in danger from doubts and fears"
+   ],
+   "paste_soldiers": [
+    "is the blessin' of Ashwick",
+    "have taken from anyone he pleases",
+    "should pray for His forgiveness",
+    "wants to pray to the Almighty in her own name",
+    "are about charity and kindness",
+    "went to feed Lord Garen's soldiers"
+   ]
+  }
+ },
+ "V8 every line, one call (+ side) s2": {
+  "hit": 34,
+  "total": 42,
+  "junk": 22,
+  "extracted": 150,
+  "interesting": 38,
+  "calls": 38,
+  "secs": 181.702,
+  "misses": [
+   "s1d3k3: maybe the wind carried the blight",
+   "s3d2k1: strangers came through last spring",
+   "s3d2k2: Garen is after more than the taxes",
+   "s3d2k2: suspicious travellers passing east, keeping to themselves",
+   "s3d2k3: a strange blight came from nowhere",
+   "s4d8k0: the east road has been cursed since the travellers came",
+   "s4d8k2: the bandits are Garen's business to deal with",
+   "s4d8k3: the merchants were hiding troubles of their own"
+  ],
+  "perConv": {
+   "s1d3k0": [
+    "Lord Garen's men would know better than to take from us when we need it most, especially not during the harvest season.",
+    "Garin himself must be watching them, keeping his word as always,",
+    "Mary has seen the way Lord Garen looks at his men when they do something wrong, like Father used to look at Brother Edwin when he got careless in the fields.",
+    "Lord Garen does not care for his people,",
+    "Mary fears that darkness gathers in Lord Garen's heart.",
+    "The folk on the east road might know something about the grain, maybe they saw some strangers lurking around the harvest stores."
+   ],
+   "s1d3k1": [
+    "Garen's men are hiding something in the warehouses of Garen's grain stores that vanished into thin air.",
+    "Edith saw Garen's men lurking around Edith's fields last night.",
+    "Isolde does not believe a word said by Garen's men.",
+    "Garen's men are as useful as the wind, taking from one and leaving another to starve.",
+    "The blight was a sign that Garen's greed would bring ruin to Isolde and others.",
+    "The east road traveller said that Garen's men started the trouble before the blight arrived."
+   ],
+   "s1d3k2": [
+    "Edith sees something suspicious about the men's eyes and believes they are not here for a simple truce.",
+    "Wat thinks there may be more to the situation than initially meets the eye.",
+    "Edith believes the men have lost someone dear.",
+    "Wat doubts that the men's story about losing someone dear is true and sounds like a city legend.",
+    "Edith thinks the men are hiding something.",
+    "Wat believes people in the village hide things because they are scared.",
+    "Those eyes said they'd lost someone dear, I'd wager."
+   ],
+   "s1d3k3": [
+    "Lord Garen's protection is being tested by the harvest failure of the past year in the village of Aldous' residence (Aldous' home).",
+    "Some of Lord Garen's men took some of the villagers' seed grain.",
+    "Lord Garen is a just and fair lord, but his men are not always trustworthy (Aldous believes).",
+    "Not many people know what's truly going on in Lord Garen's mind when he gives orders.",
+    "The sickness that afflicted the village was caused by travelers from the east road with dark ways and foreign magic (Aldous accuses).",
+    "It's possible that the wind carried the blight to the village, rather than the travelers themselves (Emma suggests)."
+   ],
+   "s2d5k0": [
+    "Lord Garen's men took seed grain from Agnes",
+    "Piers believes Lord Garen's men are keeping the village safe from bandits",
+    "Agnes thinks Lord Garen's word is unreliable",
+    "Piers believes a true lord would not leave the villagers in poverty",
+    "Agnes accuses Lord Garen of prioritizing his own stores over the village's needs",
+    "Piers sees Lord Garen's men helping widows and orphans from a raided village",
+    "he's seen Garen's men helpin' out the widows and orphans from the village that got raided last spring"
+   ],
+   "s2d5k1": [
+    "Lord Garen is responsible for the blight and poor harvest in the village of Ashwood",
+    "Hamon believes that Lord Garen's treatment of him is not a punishment from above",
+    "Piers has observed Lord Garen's men eating well at the manor house",
+    "Lord Garen's men are more concerned with drinking ale than helping the villagers",
+    "Piers thinks that Lord Garen's men know where the grain is hidden in the village",
+    "Hamon believes that Lord Garen's men took some of the seed from the village",
+    "I've seen those men, their eyes watching for anyone."
+   ],
+   "s2d5k2": [
+    "Lord Garen's men took the grain from Rose and Alice's farm to market at some point in the past",
+    "Alice believes Lord Garen's men have been acting suspiciously for weeks about their business with Rose and Alice",
+    "Rose has a bad feeling about Lord Garen's men being trustworthy due to their curiosity",
+    "Alice thinks Lord Garen's men are snooping around the farm for reasons unrelated to Lord Garen's business",
+    "Rose suspects that Lord Garen's men might be trying to sell or smuggle grain across the border with bandits",
+    "Alice believes that Lord Garen's men are in cahoots with bandits and that the blight is a sign of divine protection"
+   ],
+   "s2d5k3": [
+    "Lord's justice is on the village",
+    "poor harvest is no surprise after last year's event",
+    "Mary",
+    "bandits were sent by the devil himself",
+    "Rose",
+    "Lord Garen's men are responsible for the bandits",
+    "Lord Garen is trying to pin blame on the village",
+    "seed grain was stolen from Mary and others",
+    "bandits would take everything if they had the chance"
+   ],
+   "s3d2k0": [
+    "Lord Garen's men took our seed grain and I aim to find out why",
+    "Wat sees blight in the fields this year",
+    "Wat is concerned about the grain taken by Lord Garen's men",
+    "Beatrix says it was a punishment from the Lord for Wat's disobedience",
+    "Lord Garen has no right to decide what Wat can grow",
+    "Wat is stubborn and refuses to accept Lord Garen's authority",
+    "Beatrix's crops are thriving this year while Wat's are failing due to a curse",
+    "Beatrix believes the Lord will always take care of her own"
+   ],
+   "s3d2k1": [
+    "The Garen men are thieves.",
+    "The Garen men have stolen the blessing.",
+    "A blight may be the cause of the problem.",
+    "The Garen men's actions are a sign of heaven's wrath.",
+    "Some people hear what they want to hear.",
+    "Mary has seen the Garen men stealing grain from her stores"
+   ],
+   "s3d2k2": [
+    "Lord Garen's men are snooping around the fields and grain stores of Rose's village.",
+    "Lord Garen is watching the village with suspicion.",
+    "The grain stores were full last week but now they're empty.",
+    "Suspicious travelers passed through Ashwick on their way east.",
+    "Someone raided the grain stores with Lord Garen's hand.",
+    "The east road men are causing trouble for all of Rose's village."
+   ],
+   "s3d2k3": [
+    "The Lord takes care of us, He's the one who's seen fit to bless our fields this year, isn't it?",
+    "A plague took hold in the east field, near the old oak.",
+    "God's wrath, a judgment for some unknown sin, not some sickness spreading like a weed.",
+    "Lord Garen's men might have taken some of that seed grain for themselves, leaving us with not enough to see us through the winter.",
+    "We mustn't speak of such things out in the open, what's said on this lane stays on this lane.",
+    "Lord Garen's men might have taken some of that seed grain for themselves, leaving us with not enough to see us through the winter."
+   ],
+   "s4d8k0": [
+    "Lord's men are taking all the seed grain for themselves",
+    "village cannot feed itself without Lord's help",
+    "Lord will see village through hard winter",
+    "east road is not being tended to due to blight",
+    "travellers brought the blight to east road",
+    "Lord Garen is more concerned with his own table than village's needs"
+   ],
+   "s4d8k1": [
+    "Lord Garen's men are more interested in takin' our grain than keepin' it safe from the bandits on the east road.",
+    "The season's curse is not the fault of Lord Garen or his men.",
+    "One of Lord Garen's lads snuck in under the cover of night to steal grain.",
+    "Lord Garen's men are not responsible for any pilfering.",
+    "The travellers from the east road brought blight and sickness with them.",
+    "The strangers who rode in need a blessing."
+   ],
+   "s4d8k2": [
+    "Garen's men took some of our seed grain",
+    "seed grain was taken from Hamon's farm",
+    "Hamon believes Garen's men stole his seed grain",
+    "Edith doubts the truth of Hamon's claim",
+    "bandits are likely to strike when they say they don't know anything",
+    "Edith thinks bandits might be stealing grain on the eastern road",
+    "Hamon believes Garen should handle the situation with his men",
+    "the blight is likely caused by trouble in the village"
+   ],
+   "s4d8k3": [
+    "Joan's land has failed this year",
+    "Joan's land has failed this year",
+    "Lord Garen's men may be causing troubles",
+    "Seed grain was taken from Joan's land",
+    "Merchant's tale about their lands being fine might not be true",
+    "Lord Garen is taking more than he should",
+    "Wat will pray for guidance"
+   ],
+   "paste_cousin": [
+    "Lord Garen's men took our seed grain",
+    "the harvest was poor",
+    "it's the Lord Garen's men",
+    "there's no way",
+    "Joan",
+    "our seed grain",
+    "Lord Garen's men took our seed grain",
+    "those strangers on the east road came in with sickness and blight",
+    "there's no way",
+    "the harvest was poor",
+    "Joan",
+    "strangers on the east road",
+    "it's a curse from heaven",
+    "Lord Garen's men did this to us on purpose",
+    "Joan",
+    "the Church says",
+    "Lord Garen can't be so cruel",
+    "he provides for us",
+    "Simon",
+    "Lord Garen's men didn't steal our grain",
+    "the Lord would not forsake his people so callously",
+    "Joan",
+    "all the promises made to us",
+    "oaths sworn",
+    "my cousin's son went missing while hunting near the road",
+    "Simon",
+    "it's more than just bad luck",
+    "My cousin's son went missing while hunting near the road"
+   ],
+   "paste_visions": [
+    "Lord Garen sold grain to bandits in the village of Ashwood at harvest time",
+    "Lord Garen has always helped villagers with their harvest in the village of Ashwood",
+    "Lord Garen is a master of deceit and betrayal",
+    "Maud remembers her father speaking about Lord Garen's deceitful nature before his death",
+    "Lord Garen has shown greater wisdom than the blind man who had visions in Ashwood village",
+    "Tom fears that Maud and others are in danger from their own doubts and fears in the village of Ashwood",
+    "The visions"
+   ],
+   "paste_soldiers": [
+    "Lord Garen is the blessin' of Ashwick",
+    "Lord Garen would never take from his own people",
+    "Lord Garen's men steal from us",
+    "Our fields lie barren because of it",
+    "Mary should pray for Lord Garen's forgiveness",
+    "Isolde prays to the Almighty in her own name",
+    "Lord Garen is charitable and kind",
+    "Our grain went to feed Lord Garen's soldiers"
+   ]
+  }
+ },
+ "V10 every line + subject (+ side) s2": {
+  "hit": 31,
+  "total": 42,
+  "junk": 7,
+  "extracted": 117,
+  "interesting": 32,
+  "calls": 38,
+  "secs": 178.951,
+  "misses": [
+   "s1d3k0: east road folk saw strangers lurking near the stores",
+   "s1d3k3: travellers bring dark ways and foreign magic",
+   "s2d5k0: Garen's men keep them safe from the bandits",
+   "s2d5k2: Garen's men are in cahoots with the bandits / smuggle grain",
+   "s2d5k3: something happened to that village last year",
+   "s3d2k1: strangers came through last spring",
+   "s3d2k2: the grain stores were full last week, empty now",
+   "s3d2k3: a strange blight came from nowhere",
+   "s4d8k0: the east road has been cursed since the travellers came",
+   "s4d8k3: the travelling merchants said their lands were fine",
+   "s4d8k3: the merchants were hiding troubles of their own"
+  ],
+  "perConv": {
+   "s1d3k0": [
+    "would know better than to take from us when we need it most",
+    "must be watching them, keeping his word as always",
+    "would let a bit o' thievin' happen on his own lands",
+    "is savagin' his people instead of lookin' after them",
+    "may have lost sight of what truly matters",
+    "might know something about the grain"
+   ],
+   "s1d3k1": [
+    "Isolde accuses Garen of hiding something in his warehouses",
+    "Edith saw Garen's men lurking around her fields last night",
+    "Isolde doubts the honesty of Garen's men",
+    "Edith says Garen's men are as useful as the wind",
+    "The blight was a sign that Garen's greed would bring ruin to them all",
+    "Edith believes the east road traveller said Garen's men started the trouble before the blight arrived"
+   ],
+   "s1d3k2": [
+    "Edith sees the look in their eyes",
+    "Wat says it doesn't mean they're not here for that either",
+    "Edith thinks those eyes said they'd lost someone dear",
+    "Wat says it sounds like a tale from the city",
+    "Edith thinks they're hiding something",
+    "Wat says folks don't hide anything 'round here",
+    "Those eyes said they'd lost someone dear, I'd wager."
+   ],
+   "s1d3k3": [
+    "Lord Garen's protection is not absolute.",
+    "Some of the village's seed grain was taken by Lord Garen's men.",
+    "Lord Garen is a just and fair lord.",
+    "Not everyone knows what's truly going on in Lord Garen's mind when he gives orders.",
+    "Travelers from the east road brought a blight upon the village.",
+    "The sickness may have been carried by travelers or was caused by natural wind."
+   ],
+   "s2d5k0": [
+    "Agnes accuses Lord Garen's men of stealing seed grain from her",
+    "Piers thinks Lord Garen's men should check their pockets more often",
+    "Piers believes a true lord would not leave the villagers in poverty",
+    "Agnes accuses Lord Garen of being more concerned with his own stores than the village's",
+    "Piers has seen Lord Garen's men helping widows and orphans from a raided village",
+    "he's seen Garen's men helpin' out the widows and orphans from the village that got raided last spring"
+   ],
+   "s2d5k1": [
+    "Lord Garen is responsible for the blight and poor harvest",
+    "Hamon believes it's just a bad year",
+    "Piers has seen Lord Garen's men with full bellies",
+    "Hamon sees the traders (Lord Garen's men) sipping ale by the fire at night",
+    "Piers thinks Lord Garen's men know where the grain is hidden",
+    "Hamon believes Lord Garen's men took some of their seed",
+    "I've seen those men, their eyes watching for anyone."
+   ],
+   "s2d5k2": [
+    "took the grain",
+    "are acting suspiciously",
+    "has a bad feeling about Lord Garen's men",
+    "have been snooping for reasons other than business",
+    "are looking to sell or smuggle the grain",
+    "will be grateful that Lord Garen protects them"
+   ],
+   "s2d5k3": [
+    "Lord's justice is on them",
+    "Bandits were sent by the devil himself",
+    "Lord Garen's men are punishing them",
+    "Lord Garen is trying to pin blame on them",
+    "Seed grain was stolen from Mary and others",
+    "The traders would take everything if they had the chance"
+   ],
+   "s3d2k0": [
+    "Lord Garen's men took our seed grain",
+    "a punishment from the Lord for your disobedience",
+    "Lord Garen is not to decide what we can grow",
+    "You're as stubborn as ever",
+    "Beatrix's own crops are thriving this year",
+    "the Lord takes care of his own"
+   ],
+   "s3d2k1": [
+    "The Garen men are thieves.",
+    "The Garen men have stolen the blessing.",
+    "There may be a blight from strangers who came through last spring.",
+    "The withered crops and failed harvests are signs of heaven's wrath.",
+    "Some people hear what they want to.",
+    "The Garen men have taken grain from her own stores."
+   ],
+   "s3d2k2": [
+    "Rose has been acting suspiciously around the village fields and grain stores.",
+    "The Lord's men have been watching the villagers' activities with suspicion.",
+    "Lord Garen is likely after more than just taxes due to the poor harvest.",
+    "Cecily has seen suspicious travelers passing through Ashwick on their way east.",
+    "The grain stores were likely raided by bandits or someone with Lord Garen's own hand.",
+    "The east road men are responsible for the trouble in the village."
+   ],
+   "s3d2k3": [
+    "The Lord takes care of us",
+    "A plague took hold in the east field near the old oak",
+    "Agnes was God's wrath a judgment for some unknown sin",
+    "I've seen it myself with my own two eyes",
+    "Lord Garen's men might have taken some of that seed grain for themselves"
+   ],
+   "s4d8k0": [
+    "Lord's men took all the seed grain for themselves",
+    "the village will starve without help from Lord Garen",
+    "Lord Garen will see them through the hard winter ahead",
+    "the east road is being left to rot due to lack of action from Lord Garen's men",
+    "the travellers who passed through last spring brought the blight to the east road",
+    "Lord Garen is more concerned with his own table than helping the village"
+   ],
+   "s4d8k1": [
+    "Lord Garen's men are more interested in takin' their grain than keepin' it safe from the bandits on the east road.",
+    "His Lordship or his men would never lift a hand.",
+    "One of Lord Garen's lads snuck in under the cover of night to steal grain.",
+    "The travellers from the east road are pilfering grain.",
+    "The traders brought blight and sickness with them from the east road.",
+    "The strangers who rode in from the east road need a turnin' of fortune."
+   ],
+   "s4d8k2": [
+    "Hamon accuses Garen's men of taking seed grain from the village.",
+    "Edith doubts Hamon's claim about the stolen seed grain.",
+    "Hamon believes Garen's men are likely to be involved in a bandit raid.",
+    "Edith suggests checking the eastern road for evidence of bandits.",
+    "Hamon advises Edith not to investigate further into the matter.",
+    "Edith believes the blight is connected to trouble caused by bandits"
+   ],
+   "s4d8k3": [
+    "Joan's land has failed this year",
+    "Lord Garen's men may be causing troubles",
+    "The seed grain was taken by Lord Garen's men",
+    "There is no proof against Lord Garen's men",
+    "Lord Garen takes more than he should",
+    "Wat will pray for guidance"
+   ],
+   "paste_cousin": [
+    "took seed grain",
+    "brought sickness and blight",
+    "said it's a curse from heaven",
+    "did this to us on purpose",
+    "would not forsake his people so callously",
+    "took from our own folk first",
+    "My cousin's son went missing while hunting near the road"
+   ],
+   "paste_visions": [
+    "Lord Garen sold grain to bandits",
+    "Lord Garen helped with harvest",
+    "Lord Garen is a master of deceit",
+    "Father spoke false prophecies",
+    "Lord Garen's wisdom surpasses Father's visions",
+    "Doubts and fears threaten the village",
+    "The visions"
+   ],
+   "paste_soldiers": [
+    "is the blessin' of Ashwick",
+    "lie barren because of Lord Garen's actions",
+    "spread malice",
+    "steal from the villagers",
+    "are about charity and kindness",
+    "went to feed Lord Garen's soldiers"
+   ]
+  }
+ },
+ "V11 every line, schema": {
+  "hit": 32,
+  "total": 42,
+  "junk": 11,
+  "extracted": 123,
+  "interesting": 34,
+  "calls": 19,
+  "secs": 100.356,
+  "misses": [
+   "s1d3k3: travellers bring dark ways and foreign magic",
+   "s2d5k1: Garen's men have full bellies, drink ale by the fire",
+   "s3d2k0: Beatrix's crops are thriving while Wat's failed",
+   "s3d2k0: the blight punishes Wat's disobedience",
+   "s3d2k1: strangers came through last spring",
+   "s3d2k1: Garen's men took grain from Mary's own stores",
+   "s3d2k2: Garen is after more than the taxes",
+   "s4d8k1: the travellers have been pilfering",
+   "s4d8k2: the bandits are Garen's business to deal with",
+   "s4d8k3: the travelling merchants said their lands were fine"
+  ],
+  "perConv": {
+   "s1d3k0": [
+    "Lord Garen's men would know better than to take from us when we need it most, especially not during the harvest season.",
+    "Garin himself must be watching them, keeping his word as always,",
+    "Mary has seen the way Lord Garen looks at his men when they do something wrong, like Father used to look at Brother Edwin when he got careless in the fields.",
+    "Lord Garen is not a man who cares for his people,",
+    "Mary fears that Lord Garen may have lost sight of what truly matters,",
+    "The folk on the east road might know something about the grain, maybe they saw some strangers lurking around the harvest stores."
+   ],
+   "s1d3k1": [
+    "Garen's men are hiding something in the warehouses of Garen",
+    "Edith saw Edith's fields being looted by Garen's men last night",
+    "Isolde does not trust Garen's men",
+    "Garen's men are useless and take from one while leaving another to starve",
+    "The blight was a sign that Garen's greed would bring ruin to the village",
+    "The east road traveller said that Garen's men arrived just before the blight arrived"
+   ],
+   "s1d3k2": [
+    "Edith sees something suspicious about the men's eyes and knows their intentions are not what they seem.",
+    "Wat thinks there may be more to the situation than initially meets the eye.",
+    "Edith believes the men have lost someone dear.",
+    "Wat doubts that the men's story about losing someone is a common tale in the village.",
+    "Edith suspects the men are hiding something.",
+    "Wat thinks the villagers might be afraid to hide information"
+   ],
+   "s1d3k3": [
+    "Lord Garen's protection is failing the village",
+    "Some of the seed grain was taken by Lord Garen's men",
+    "Lord Garen is a just and fair lord",
+    "Not many people know what's truly going on in Lord Garen's mind",
+    "Travelers from the east road brought the blight upon the village",
+    "The wind may have carried the sickness to the village"
+   ],
+   "s2d5k0": [
+    "Lord Garen's men took seed grain from Agnes.",
+    "Piers believes Lord Garen's men are keeping the village safe from bandits.",
+    "Agnes thinks Lord Garen's word is unreliable.",
+    "Piers believes a true lord would help the village.",
+    "Agnes thinks Lord Garen is more concerned with his own stores than the village's.",
+    "Piers has seen Lord Garen's men helping widows and orphans from a raided village."
+   ],
+   "s2d5k1": [
+    "Lord Garen is responsible for the blight and poor harvest",
+    "Hamon believes Lord Garen's treatment of him is not a punishment from above",
+    "Piers thinks Lord Garen's men are well-fed",
+    "Hamon believes Lord Garen's men take grain from the village",
+    "Piers suspects Lord Garen's men know where the grain is hidden",
+    "Hamon is certain that Lord Garen's men took some of their seed"
+   ],
+   "s2d5k2": [
+    "Lord Garen's men took the grain from Rose and Alice's farm to market at some point in the past (specifically, when they were delivering it to market).",
+    "Alice believes Lord Garen's men have been acting suspiciously for weeks, always asking questions about their business.",
+    "Rose has a bad feeling in her gut about Lord Garen's men and their curiosity.",
+    "Alice thinks Lord Garen's men are snooping around the farm to gather information for reasons unrelated to Lord Garen's business.",
+    "Rose suspects that Lord Garen's men are looking for ways to sell or smuggle grain, possibly in collaboration with bandits who have been raiding their road.",
+    "Alice believes that Lord Garen's men are in cahoots with the bandits and that the blight is a sign from heaven that they should be grateful for Lord Garen's protection."
+   ],
+   "s2d5k3": [
+    "Lord's justice is on them, a poor harvest be no surprise after what happened to that village last year.",
+    "Those bandits were sent by the devil himself.",
+    "Lord Garen's men are punishing us for his own failures.",
+    "Lord Garen is trying to pin blame on them so they don't ask questions about the seed grain that went missin'.",
+    "The seed grain was never sown, only stolen from Mary and the others.",
+    "They would take everything if they had the chance"
+   ],
+   "s3d2k0": [
+    "Lord Garen's men took our seed grain and I aim to find out why, they say he brings us protection but I see it in the blight that's ravaged our fields this year.",
+    "I've told you myself, it was a punishment from the Lord for your disobedience, not Lord Garen's fault.",
+    "I'm not disobedient, and what lord is he to decide what we can grow?",
+    "You're as stubborn as ever, Wat. You'd do well to remember that the Lord is a just God, but sometimes His ways are hard for mortals to understand.",
+    "That's easy for you to say, Beatrix, your own crops are thriving this year, while mine are half-gone due to some mysterious curse.",
+    "I know the Lord takes care of his own, Wat, and as long as he's watching over us, there's nothing to fear."
+   ],
+   "s3d2k1": [
+    "The Garen men are thieves.",
+    "The Garen men have stolen the blessing.",
+    "A blight may be the cause of the problem.",
+    "The Garen men have cursed the land.",
+    "Some people do not know what they want to hear.",
+    "Mary has seen proof of wrongdoing from God's hand."
+   ],
+   "s3d2k2": [
+    "Lord Garen's men are snooping around Rose's fields and grain stores.",
+    "Lord Garen is watching Cecily's farm with suspicion.",
+    "Rose's grain stores were full last week but now they're empty.",
+    "Cecily has seen suspicious travelers passing through Ashwick on their way east.",
+    "Someone with Lord Garen's hand raided Rose's grain stores.",
+    "The east road men caused trouble for all of Cecily."
+   ],
+   "s3d2k3": [
+    "The Lord provides for the village's crops this year.",
+    "A plague occurred in the east field near the old oak.",
+    "God's wrath is a judgment for some unknown sin.",
+    "Lettice saw a strange blight in the east field.",
+    "The village should not discuss certain topics openly.",
+    "Lord Garen's men might have taken some seed grain for themselves."
+   ],
+   "s4d8k0": [
+    "Lord's men are taking all the seed grain for themselves",
+    "seed grain is being taken by Lord's men",
+    "Lord's men are taking all the seed grain",
+    "Lord Garen is not doing his part with the blight on the east road",
+    "Lord will see them through",
+    "east road has been cursed by travellers",
+    "travellers brought the blight to the east road",
+    "Lord Garen is more worried about his own table than their empty bellies"
+   ],
+   "s4d8k1": [
+    "Lord Garen's men are more interested in takin' our grain than keepin' it safe from the bandits on the east road.",
+    "The season's curse is not the fault of Lord Garen or his men.",
+    "One of Lord Garen's lads snuck in under the cover of night to steal grain.",
+    "It was the travellers from the east road who were pilfering grain.",
+    "The travellers brought blight and sickness with them from the east road.",
+    "The strangers who rode in just as the crops were beginning to ripen need a blessing."
+   ],
+   "s4d8k2": [
+    "Garen's men took some of our seed grain",
+    "Edith believes Garen doesn't know about the theft",
+    "Hamon thinks Garen is lying about not knowing about the theft",
+    "Edith wants to investigate the eastern road for bandits",
+    "Hamon doesn't want to get involved in Lord Garen's business",
+    "Edith thinks trouble caused the blight on their fields"
+   ],
+   "s4d8k3": [
+    "Joan's land has failed this year",
+    "Lord Garen's men may be causing troubles",
+    "Seed grain was taken from Joan's land",
+    "There is no proof against Lord Garen's men",
+    "Merchants might have been hiding their own troubles",
+    "Lord Garen works in mysterious ways"
+   ],
+   "paste_cousin": [
+    "Lord Garen's men took our seed grain",
+    "strangers on the east road brought sickness and blight",
+    "the Church says it's a curse from heaven",
+    "Lord Garen can't be so cruel",
+    "The Lord would not forsake his people callously",
+    "my cousin's son went missing while hunting near the road"
+   ],
+   "paste_visions": [
+    "Lord Garen sold our grain to the bandits, I know it.",
+    "Lord Garen has always helped us with the harvest, surely he would not betray us now?",
+    "Betrayal is what Lord Garen is good at, a master of deceit, just like Father said.",
+    "Father... he was troubled with the visions before he passed away, perhaps his words were wrong?",
+    "The visions? You mean those false prophecies he spoke in the last days? Ha! Lord Garen's wisdom far surpasses that of any blind man.",
+    "Maud, I fear we are in danger, not from bandits alone... but from our own doubts and fears."
+   ],
+   "paste_soldiers": [
+    "Lord Garen is the blessin' of Ashwick",
+    "He would never take from his own people",
+    "Lord Garen's men steal from us",
+    "Our fields lie barren because of it",
+    "Mary should pray for Lord Garen's forgiveness",
+    "Some folk spread malice",
+    "Isolde prays to the Almighty in her own name",
+    "Lord Garen's men steal from us",
+    "Mary remembers Lord Garen's teachings about charity and kindness",
+    "Some folk are charitable to those who hold power over us",
+    "Isolde thinks our grain went to feed Lord Garen's soldiers",
+    "Our grain was stolen by Lord Garen's men",
+    "Lord Garen's soldiers"
+   ]
+  }
+ },
+ "V12 every line, numbered text": {
+  "hit": 31,
+  "total": 42,
+  "junk": 1,
+  "extracted": 107,
+  "interesting": 32,
+  "calls": 19,
+  "secs": 34.678,
+  "misses": [
+   "s1d3k0: east road folk saw strangers lurking near the stores",
+   "s1d3k3: maybe the wind carried the blight",
+   "s2d5k0: Garen's men helped widows and orphans of a raided village",
+   "s2d5k0: Garen fills his own stores, not theirs",
+   "s2d5k3: something happened to that village last year",
+   "s3d2k0: the blight punishes Wat's disobedience",
+   "s3d2k1: Garen's men took grain from Mary's own stores",
+   "s3d2k2: Garen is after more than the taxes",
+   "s3d2k3: a strange blight came from nowhere",
+   "s4d8k0: the east road has been cursed since the travellers came",
+   "s4d8k3: the merchants were hiding troubles of their own"
+  ],
+  "perConv": {
+   "s1d3k0": [
+    "Lord Garen's men would know better than to take from us when we need it most, especially not during the harvest season.",
+    "Garin himself must be watching them, keeping his word as always,",
+    "Mary has seen the way Lord Garen looks at his men when they do something wrong,",
+    "The folk on the east road might know something about the grain,",
+    "Darkness gathers in Lord Garen's heart."
+   ],
+   "s1d3k1": [
+    "Isolde: Garen's men must be hiding something in those warehouses of his, that grain just vanished into thin air.",
+    "Edith: I know it was his men who took the seed, I saw them myself, lurking around our fields last night.",
+    "Isolde: Those men were always suspicious, why should we believe a word they say?",
+    "Edith: They're as useful as the wind, taking from one and leaving another to starve.",
+    "Isolde: The blight was a sign, a warning from above that Garen's greed would bring ruin to us all.",
+    "Edith: Garen's greed is nothing new, but that east road traveller said it started with them coming through, just before the blight arrived."
+   ],
+   "s1d3k2": [
+    "Edith sees the look in the men's eyes.",
+    "Wat thinks there may be more to their presence than meets the eye.",
+    "Edith believes those men have lost someone dear.",
+    "Wat doubts that a tale of loss is typical for villagers.",
+    "Edith suspects the men are hiding something.",
+    "Wat fears the seed grain has gone missing."
+   ],
+   "s1d3k3": [
+    "Aldous: May the harvest of the past year not have been a test for our village's faith in Lord Garen's protection, but",
+    "Emma: ...I think it was just as much a test for his men to take some of our seed grain.",
+    "Aldous: Lord Garen's men would do no such thing, he is a just and fair lord, the hand of heaven itself must have smitten us.",
+    "Emma: I wonder how many people know what's truly going on in that man's mind when he gives orders.",
+    "Aldous: I'll wager it's been travelers on the east road who brought this blight upon us, strangers with their dark ways and foreign magic.",
+    "Emma: I've seen some of those travellers myself, they looked as sickly as any one of our own villagers after a few days' journey."
+   ],
+   "s2d5k0": [
+    "Agnes accuses Lord Garen of being dishonest.",
+    "Piers acknowledges the importance of Lord Garen's men in protecting the village from bandits.",
+    "Agnes believes Lord Garen is not a reliable leader.",
+    "Piers thinks that if Lord Garen were a true lord, the village would be better off.",
+    "Agnes claims that Lord Garen prioritizes his own interests over the village's needs.",
+    "Piers observes that Lord Garen's men have helped other villages in need."
+   ],
+   "s2d5k1": [
+    "Lord Garen's men have full bellies.",
+    "Hamon has been treated unfairly by Lord Garen.",
+    "Lord Garen's men always seem to have full bellies.",
+    "Lord Garen's men took some of their seed.",
+    "Lord Garen's men know where the grain is hidden."
+   ],
+   "s2d5k2": [
+    "Lord Garen's men took the grain.",
+    "Lord Garen's men have been acting suspiciously for weeks.",
+    "Lord Garen's men are not doing their job honestly.",
+    "Lord Garen's men were snooping for reasons unrelated to Lord Garen's business.",
+    "Lord Garen's men are in cahoots with the bandits who raid our road."
+   ],
+   "s2d5k3": [
+    "Lord Garen's justice is on the village.",
+    "The devil sent bandits to cause trouble.",
+    "Lord Garen's men are responsible for the poor harvest.",
+    "Lord Garen is trying to pin blame on the villagers.",
+    "The seed grain was stolen from Mary and others.",
+    "Bandits would take everything if they had the chance."
+   ],
+   "s3d2k0": [
+    "Lord Garen's men took our seed grain",
+    "Beatrix told Wat that it was a punishment from the Lord",
+    "Wat accused Lord Garen of deciding what they can grow",
+    "Beatrix said Wat is stubborn and forgets God's ways",
+    "Beatrix claimed her crops are thriving due to divine care"
+   ],
+   "s3d2k1": [
+    "Cecily accuses the Garen men of being thieve-like.",
+    "Mary believes that the grain shortage is also a lack of blessing.",
+    "Cecily thinks it might be the blight from strangers who came through last spring.",
+    "Mary claims to have seen signs of heaven's wrath, such as withered crops and failed harvests.",
+    "Cecily doubts some people's perceptions of reality.",
+    "Mary asserts that she will not think a curse until she sees proof of wrongdoing from God's hand."
+   ],
+   "s3d2k2": [
+    "Lord Garen's men have been acting suspiciously around Rose's fields and grain stores.",
+    "The east road men are causing trouble for all of the villagers in Ashwick.",
+    "The grain stores were full last week but are now empty.",
+    "Suspicious travelers passed through Ashwick on their way east, keeping to themselves.",
+    "Lord Garen himself is likely behind the raid on Rose's grain stores."
+   ],
+   "s3d2k3": [
+    "The Lord takes care of us.",
+    "A plague took hold in the east field near the old oak.",
+    "God's wrath is a judgment for some unknown sin.",
+    "Lettice has seen it with her own two eyes.",
+    "Lord Garen's men might have taken some seed grain for themselves."
+   ],
+   "s4d8k0": [
+    "Osric accuses Lord Garen of being selfish.",
+    "Tom asserts that the village is unable to feed themselves without Lord Garen's help.",
+    "Osric believes that Lord Garen will see the village through a hard winter.",
+    "Tom accuses Lord Garen of not doing his part in dealing with the blight on the east road.",
+    "Osric claims that travelers brought the blight to the east road last spring.",
+    "Tom accuses Lord Garen of being more concerned with his own table than the villagers' empty bellies."
+   ],
+   "s4d8k1": [
+    "Lord Garen's men are more interested in takin' our grain than keepin' it safe from the bandits on the east road.",
+    "The fault of His Lordship or his men is not a season's curse.",
+    "One of Lord Garen's lads snuck into the grain stores under the cover of night.",
+    "Travelers from the east road are more likely to be pilfering than Lord Garen's men.",
+    "Blight and sickness were brought with them from the east road.",
+    "The strangers who rode in need a turnin' of fortune."
+   ],
+   "s4d8k2": [
+    "Hamon accuses Garen's men of taking seed grain.",
+    "Edith believes the master will tell her if he knows anything about it.",
+    "Hamon thinks Garen's men are lying when they deny involvement in a bandit raid.",
+    "Edith suggests checking the eastern road to catch one of Garen's men in the act.",
+    "Hamon advises against investigating, as it may stir up trouble with Lord Garen.",
+    "Edith believes that trouble will bring more blight to their fields this year."
+   ],
+   "s4d8k3": [
+    "Joan accuses Lord Garen's men of taking some of their seed grain.",
+    "Wat believes that Lord Garen's men may be the cause of troubles.",
+    "The travelling merchants who came in before the blight said they were fine, had brought a good harvest from their own lands.",
+    "Wat advises against accusing Lord Garen's men without proof.",
+    "Joan warns that when a lord is too willing to help his subjects, he takes more for himself than he should.",
+    "Wat prays for guidance on what course to take."
+   ],
+   "paste_cousin": [
+    "Lord Garen's men stole the seed grain.",
+    "The strangers on the east road brought sickness and blight.",
+    "The Church says it's a curse from heaven.",
+    "Lord Garen is cruel to his people.",
+    "God would not forsake his people so callously.",
+    "Simon's cousin's son went missing while hunting near the road."
+   ],
+   "paste_visions": [
+    "Lord Garen sold our grain to the bandits.",
+    "Lord Garen has always helped us with the harvest.",
+    "Lord Garen is a master of deceit.",
+    "Father spoke false prophecies before he passed away.",
+    "Maud's words are not based on wisdom.",
+    "Tom fears they are in danger from their own doubts and fears."
+   ],
+   "paste_soldiers": [
+    "Lord Garen is the blessin' of Ashwick.",
+    "Lord Garen has taken from anyone he pleases.",
+    "Lord Garen's men have stolen from the villagers.",
+    "Lord Garen is charitable to those who hold power over them.",
+    "The grain went to feed Lord Garen's soldiers, not the poor of Ashwick."
+   ]
+  }
+ },
+ "V11 every line, schema s2": {
+  "hit": 31,
+  "total": 42,
+  "junk": 4,
+  "extracted": 148,
+  "interesting": 31,
+  "calls": 19,
+  "secs": 108.635,
+  "misses": [
+   "s2d5k3: Garen is pinning the blame on the villagers",
+   "s3d2k1: strangers came through last spring",
+   "s3d2k1: Garen's men took grain from Mary's own stores",
+   "s3d2k2: Garen is after more than the taxes",
+   "s3d2k2: suspicious travellers passing east, keeping to themselves",
+   "s4d8k0: the east road has been cursed since the travellers came",
+   "s4d8k2: the bandits are Garen's business to deal with",
+   "s4d8k3: the merchants were hiding troubles of their own",
+   "paste_cousin: Simon's cousin's son went missing near the road",
+   "paste_cousin: the Lord would not forsake his people / broken oaths",
+   "paste_visions: Father had visions / false prophecies before he died"
+  ],
+  "perConv": {
+   "s1d3k0": [
+    "Lord Garen's men would know better than to take from us when we need it most, especially not during the harvest season.",
+    "Garin himself must be watching them, keeping his word as always,",
+    "Mary has seen the way Lord Garen looks at his men when they do something wrong, like Father used to look at Brother Edwin when he got careless in the fields.",
+    "Lord Garen does not care for his people,",
+    "Mary fears that darkness gathers in Lord Garen's heart.",
+    "The folk on the east road might know something about the grain, maybe they saw some strangers lurking around the harvest stores."
+   ],
+   "s1d3k1": [
+    "Garen's men are hiding something in the warehouses of Garen's grain stores that vanished into thin air.",
+    "Edith saw Garen's men lurking around Edith's fields last night.",
+    "Isolde does not believe a word said by Garen's men.",
+    "Garen's men are as useful as the wind and take from one while leaving another to starve.",
+    "The blight was a sign that Garen's greed would bring ruin to Isolde.",
+    "An east road traveller said that Garen's men started the trouble just before the blight arrived."
+   ],
+   "s1d3k2": [
+    "Edith sees something suspicious about the men's eyes and believes they are not here for a simple truce.",
+    "Wat thinks there may be more to the situation than initially meets the eye.",
+    "Edith believes the men have lost someone dear.",
+    "Wat doubts that the men's story about losing someone dear is true and sounds like a city legend.",
+    "Edith thinks the men are hiding something.",
+    "Wat believes people in the village are not likely to be hiding anything, but if they are, it's because they're scared."
+   ],
+   "s1d3k3": [
+    "Lord Garen's protection is being tested by the harvest failure of the past year",
+    "Some of our seed grain was taken by Lord Garen's men",
+    "Lord Garen is a just and fair lord",
+    "Not many people know what's truly going on in Lord Garen's mind when he gives orders",
+    "Travelers from the east road brought the blight upon us with their dark ways and foreign magic",
+    "The wind may have carried the sickness to our village"
+   ],
+   "s2d5k0": [
+    "Lord Garen's men took seed grain from Agnes",
+    "Piers believes Lord Garen's men are keeping the village safe from bandits",
+    "Agnes thinks Lord Garen's word is unreliable",
+    "Piers believes a true lord would not leave the villagers in poverty",
+    "Agnes accuses Lord Garen of prioritizing his own stores over the village's needs",
+    "Piers sees Lord Garen's men helping widows and orphans from a raided village"
+   ],
+   "s2d5k1": [
+    "Lord Garen is responsible for the blight and poor harvest in the village of Ashwood",
+    "Hamon believes that Lord Garen's treatment of him is not a punishment from above",
+    "Piers has observed Lord Garen's men eating well at the manor house",
+    "Hamon knows that Lord Garen's men are drinking ale by the fire at night while villagers struggle to feed their families",
+    "Lord Garen's men may know where grain is hidden in the village of Ashwood",
+    "Hamon is certain that Lord Garen's men took some of the village seed, not just a few careless sacks full"
+   ],
+   "s2d5k2": [
+    "Lord Garen's men took the grain from Rose and Alice's farm to market at some point in the past",
+    "Alice is certain that Lord Garen's men have been acting suspiciously for weeks",
+    "Rose has a bad feeling about Lord Garen's men being trustworthy",
+    "Lord Garen's men are too eager to know every detail of Rose and Alice's farm work",
+    "Rose thinks that Lord Garen's men might be looking for ways to sell the grain themselves or smuggle it across the border",
+    "Alice believes that Lord Garen's men are in cahoots with bandits who raid Rose and Alice's road"
+   ],
+   "s2d5k3": [
+    "Lord's justice is on the village, a poor harvest will occur after last year's event at another village (the village of Lord Garen's men).",
+    "Bandits were sent by the devil to cause trouble in the village.",
+    "Lord Garen's men are responsible for the poor harvest due to their own failures.",
+    "Lord Garen is trying to blame the village for his own failure to account for the missing seed grain.",
+    "The seed grain was stolen from Mary and others in the village.",
+    "Bandits will take everything if they have the chance."
+   ],
+   "s3d2k0": [
+    "Lord Garen's men took our seed grain and I aim to find out why",
+    "Wat sees blight in the fields",
+    "Wat is concerned about the grain",
+    "Wat is angry",
+    "Beatrix told Wat that it was a punishment from God",
+    "Beatrix believes in the Lord's justice",
+    "Beatrix is calm and wise",
+    "Wat denies being disobedient",
+    "Wat questions Lord Garen's authority",
+    "Wat is stubborn",
+    "Wat is angry",
+    "Beatrix says Wat would benefit from remembering God's ways",
+    "Beatrix is wise and experienced",
+    "Wat is stubborn",
+    "Wat accuses Beatrix of having thriving crops",
+    "Wat sees a curse in his own fields",
+    "Wat is angry and frustrated",
+    "Beatrix believes God takes care of her crops",
+    "Beatrix trusts in the Lord's protection",
+    "Wat is uncertain and worried"
+   ],
+   "s3d2k1": [
+    "The Garen men are thieves.",
+    "The Garen men have stolen the blessing.",
+    "A blight may be the cause of the problem.",
+    "The Garen men's actions are a sign of heaven's wrath.",
+    "Some people hear what they want to.",
+    "Mary has seen proof of wrongdoing from the Garen men"
+   ],
+   "s3d2k2": [
+    "Lord Garen's men are spying on the village fields and grain stores",
+    "Lord Garen is watching the village with suspicion",
+    "The grain stores were full last week but now they're empty",
+    "Suspicious travelers passed through Ashwick on their way east",
+    "Someone raided the grain stores with Lord Garen's hand",
+    "The east road men caused trouble for all of the village"
+   ],
+   "s3d2k3": [
+    "The Lord provides for the village's crops this year.",
+    "A plague took hold in the east field near the old oak.",
+    "God's wrath is a judgment for some unknown sin.",
+    "Lettice saw a strange blight on her own two eyes.",
+    "What's said on the lane stays on the lane.",
+    "Lord Garen's men might have taken some seed grain for themselves."
+   ],
+   "s4d8k0": [
+    "Lord's men are taking all the seed grain for themselves",
+    "village cannot feed itself without Lord's help",
+    "Lord will see village through hard winter",
+    "east road is not being tended to due to blight",
+    "travellers brought blight to east road last spring",
+    "Lord Garen is more concerned with his own table than village's needs"
+   ],
+   "s4d8k1": [
+    "Lord Garen's men are more interested in takin' our grain than keepin' it safe from the bandits on the east road.",
+    "The season's curse is not the fault of Lord Garen or his men.",
+    "One of Lord Garen's lads snuck in under the cover of night to steal grain.",
+    "The travellers from the east road are pilfering grain, not Lord Garen's men.",
+    "The travellers brought blight and sickness with them from the east road.",
+    "The strangers who rode in from the east road need a turnin' of fortune"
+   ],
+   "s4d8k2": [
+    "Garen's men took some of our seed grain",
+    "seed grain was taken from Hamon's farm",
+    "Hamon believes Garen's men stole his seed grain",
+    "Edith doubts the truth of Hamon's claim",
+    "Hamon thinks Garen would deny taking the grain",
+    "bandits are stealing grain from Edith's village",
+    "Hamon believes trouble should be handled by Lord Garen",
+    "Edith thinks trouble will bring a blight to the fields"
+   ],
+   "s4d8k3": [
+    "Joan's land has failed this year",
+    "Joan's land has failed this year",
+    "Lord Garen's men may be causing troubles",
+    "Seed grain was taken from Joan's land",
+    "Merchant's tale about their lands being fine might be false",
+    "Lord Garen is taking more than he should",
+    "Merchant's tale was just one of many threads in a tapestry of trials and tribulations"
+   ],
+   "paste_cousin": [
+    "Lord Garen's men took our seed grain",
+    "the harvest would've been so poor",
+    "with their greedy hands",
+    "there's no way",
+    "it was done on purpose",
+    "Lord Garen's men did this to us",
+    "to our people",
+    "on our land",
+    "in our village",
+    "at the right time",
+    "with the right tools",
+    "and with the right knowledge",
+    "to make it happen",
+    "and to get away with it",
+    "without getting caught",
+    "or facing consequences",
+    "such as punishment or fines",
+    "or even imprisonment",
+    "for a long time",
+    "or forced to pay restitution",
+    "to the village or the lord"
+   ],
+   "paste_visions": [
+    "Lord Garen sold grain to bandits in the village of Ashwood during harvest season",
+    "Lord Garen has always helped villagers with their harvest in the past",
+    "Lord Garen is a master of deceit and betrayal",
+    "Maud remembers her father speaking about Lord Garen's deceitful nature before his death",
+    "Lord Garen's wisdom surpasses that of any blind man in the village",
+    "Tom fears they are in danger due to their own doubts and fears"
+   ],
+   "paste_soldiers": [
+    "Lord Garen is the blessin' of Ashwick",
+    "He would never take from his own people",
+    "Lord Garen's men steal from us",
+    "Our fields lie barren because of it",
+    "Mary should pray for Lord Garen's forgiveness",
+    "Isolde prays to the Almighty in her own name",
+    "Lord Garen is charitable and kind",
+    "Our grain went to feed Lord Garen's soldiers"
+   ]
+  }
+ },
+ "V12 every line, numbered text s2": {
+  "hit": 32,
+  "total": 42,
+  "junk": 4,
+  "extracted": 108,
+  "interesting": 32,
+  "calls": 19,
+  "secs": 31.995,
+  "misses": [
+   "s1d3k0: Garen is unforgiving / darkness in his heart",
+   "s1d3k3: travellers bring dark ways and foreign magic",
+   "s1d3k3: the travellers looked sickly",
+   "s2d5k2: Garen's men are in cahoots with the bandits / smuggle grain",
+   "s2d5k3: something happened to that village last year",
+   "s3d2k1: strangers came through last spring",
+   "s3d2k1: Garen's men took grain from Mary's own stores",
+   "s3d2k2: the grain stores were full last week, empty now",
+   "s4d8k1: one of Garen's lads snuck into the grain stores at night",
+   "s4d8k1: the travellers have been pilfering"
+  ],
+  "perConv": {
+   "s1d3k0": [
+    "Lord Garen's men would know better than to take from us when we need it most, especially not during the harvest season.",
+    "Garin himself must be watching them, keeping his word as always,",
+    "I've seen the way Lord Garen looks at his men when they do something wrong, like Father used to look at Brother Edwin when he got careless in the fields - it's not a forgiving gaze.",
+    "That don't sound like no man who cares for his people, if he's savagin' them instead.",
+    "I fear Lord Garen may have lost sight of what truly matters, and that darkness gathers in his heart.",
+    "The folk on the east road might know something about the grain, maybe they saw some strangers lurking around the harvest stores."
+   ],
+   "s1d3k1": [
+    "Garen's men are hiding something in those warehouses of his.",
+    "Edith saw Garen's men taking the seed from their fields last night.",
+    "Isolde does not believe a word that Garen's men say.",
+    "Edith thinks Garen's men are as useful as the wind, taking from one and leaving another to starve.",
+    "The blight was a sign that Garen's greed would bring ruin to them all.",
+    "The east road traveller said that Garen's men came through just before the blight arrived."
+   ],
+   "s1d3k2": [
+    "Edith sees the look in their eyes.",
+    "Wat thinks there's more to it than meets the eye.",
+    "Edith believes those men lost someone dear.",
+    "Wat doubts that's a tale from the village.",
+    "Edith suspects they're hiding something.",
+    "Wat fears the seed grain has gone missin'."
+   ],
+   "s1d3k3": [
+    "Lord Garen's men would do no such thing",
+    "The hand of heaven itself must have smitten us",
+    "Some people know what's truly going on in Lord Garen's mind when he gives orders",
+    "Travelers on the east road brought this blight upon us",
+    "The wind carried the blight to us"
+   ],
+   "s2d5k0": [
+    "Lord Garen's men took the seed grain from Agnes.",
+    "Piers believes Lord Garen's men are keeping them safe from bandits.",
+    "Lord Garen's word is unreliable.",
+    "Piers thinks a true lord would not leave villagers in poverty.",
+    "Lord Garen is more concerned with filling his own stores than theirs.",
+    "Piers has seen Lord Garen's men helping widows and orphans."
+   ],
+   "s2d5k1": [
+    "Lord Garen's men are always sipping ale by the fire at night.",
+    "Piers has seen Lord Garen's men come and go from his manor.",
+    "Hamon has seen those men, their eyes watching for anyone.",
+    "Lord Garen's men know where the grain is hidden.",
+    "Some of our seed was taken by Lord Garen's men."
+   ],
+   "s2d5k2": [
+    "Lord Garen's men took the grain.",
+    "Alice is certain that happened.",
+    "Rose doesn't trust Lord Garen's men.",
+    "Alice believes they were snooping for personal gain.",
+    "The grain was likely stolen to sell or smuggle.",
+    "Alice thinks Lord Garen protects them from bandits."
+   ],
+   "s2d5k3": [
+    "The Lord's justice is on the village.",
+    "Bandits were sent by the devil himself.",
+    "Lord Garen's men are responsible for the poor harvest.",
+    "Lord Garen is trying to pin blame on the villagers.",
+    "The seed grain was stolen from Mary and the others.",
+    "The bandits would take everything if they had the chance."
+   ],
+   "s3d2k0": [
+    "Lord Garen's men took our seed grain.",
+    "Beatrix told Wat that it was a punishment from the Lord for his disobedience.",
+    "Wat believes Lord Garen is not entitled to decide what they can grow.",
+    "Beatrix thinks Wat is stubborn and should remember the Lord's ways are hard for mortals to understand.",
+    "Wat accuses Beatrix of having thriving crops despite her claim that the Lord takes care of his own."
+   ],
+   "s3d2k1": [
+    "The Garen men are thieves.",
+    "The grain is missing and the blessing is absent.",
+    "A blight may have caused the withered crops.",
+    "Mary has seen signs of heaven's wrath.",
+    "Some people hear what they want to.",
+    "Mary believes she will see proof of wrongdoing from God's hand."
+   ],
+   "s3d2k2": [
+    "Lord Garen's men have been acting suspiciously around Rose's fields and grain stores.",
+    "Lord Garen is likely after more than just taxes due to the poor harvest.",
+    "The grain stores were emptied like a thief in the night.",
+    "Suspicious travelers passed through Ashwick on their way east, keeping to themselves.",
+    "Someone with Lord Garen's own hand raided the grain stores.",
+    "The east road men are likely responsible for the raid."
+   ],
+   "s3d2k3": [
+    "The Lord takes care of us.",
+    "A plague took hold in the east field near the old oak.",
+    "God's wrath is a judgment for some unknown sin.",
+    "Lettice has seen a strange blight with her own two eyes.",
+    "Lord Garen's men might have taken some seed grain for themselves."
+   ],
+   "s4d8k0": [
+    "Lord's men are taking all the seed grain for themselves.",
+    "The village cannot feed itself without Lord Garen's help.",
+    "Osric believes the Lord will see the village through a hard winter.",
+    "The east road is being left to rot due to the blight.",
+    "Tom accuses the travellers who came through last spring of bringing the curse.",
+    "Lord Garen is more concerned with his own table than the village's empty bellies."
+   ],
+   "s4d8k1": [
+    "Ralph accuses Lord Garen's men of being more interested in taking grain than keeping it safe.",
+    "Osric asserts that a season's curse is the cause of the failed harvest, not Lord Garen or his men.",
+    "Ralph claims to have seen suspicious happenings with the grain stores and suspects one of Lord Garen's lads.",
+    "Osric denies that Lord Garen's men are responsible for any thefts and accuses travelers from the east road instead.",
+    "Ralph believes that the travelers from the east road brought blight and sickness with them.",
+    "Osric predicts that it is not the harvest that needs blessing, but rather the strangers who rode in just as the crops were ripening."
+   ],
+   "s4d8k2": [
+    "Hamon accuses Lord Garen of taking seed grain.",
+    "Edith believes Master Garen is telling the truth about not knowing anything about the missing grain.",
+    "Hamon thinks Lord Garen would deny involvement in a bandit raid.",
+    "Edith suggests checking the eastern road to catch one of the bandits in the act.",
+    "Hamon advises against investigating the matter himself, thinking it's Lord Garen's business.",
+    "Edith believes trouble is what brought the blight to their fields this year."
+   ],
+   "s4d8k3": [
+    "Lord Garen's men took some of the seed grain for themselves.",
+    "The travelling merchants who came in before the blight said their lands were fine.",
+    "Joan saw the merchant's tale about their lands being fine seemed too smooth.",
+    "A lord is too willing to help his subjects but then takes more for himself than he should.",
+    "Wat will pray for guidance on what course to take."
+   ],
+   "paste_cousin": [
+    "Lord Garen's men took our seed grain.",
+    "The strangers on the east road brought sickness and blight.",
+    "The Church says it's a curse from heaven.",
+    "Lord Garen is cruel.",
+    "God would not forsake his people so callously.",
+    "Simon's cousin's son went missing while hunting near the road."
+   ],
+   "paste_visions": [
+    "Lord Garen sold our grain to the bandits.",
+    "Lord Garen has always helped us with the harvest.",
+    "Lord Garen is a master of deceit.",
+    "Father spoke false prophecies before he passed away.",
+    "Maud's words are based on her father's false prophecies.",
+    "Tom fears they are in danger from their own doubts and fears."
+   ],
+   "paste_soldiers": [
+    "Lord Garen is the blessin' of Ashwick.",
+    "Lord Garen has taken from anyone he pleases.",
+    "Lord Garen's men have stolen from the villagers.",
+    "Lord Garen is charitable to those who hold power over them.",
+    "The grain went to feed Lord Garen's soldiers, not the poor of Ashwick."
+   ]
+  }
+ },
+ "V11 every line, schema s3": {
+  "hit": 30,
+  "total": 42,
+  "junk": 19,
+  "extracted": 139,
+  "interesting": 34,
+  "calls": 19,
+  "secs": 110.649,
+  "misses": [
+   "s1d3k3: the travellers looked sickly",
+   "s1d3k3: maybe the wind carried the blight",
+   "s3d2k0: Beatrix's crops are thriving while Wat's failed",
+   "s3d2k0: the blight punishes Wat's disobedience",
+   "s3d2k1: strangers came through last spring",
+   "s3d2k1: Garen's men took grain from Mary's own stores",
+   "s3d2k2: Garen is after more than the taxes",
+   "s4d8k0: the east road has been cursed since the travellers came",
+   "s4d8k1: one of Garen's lads snuck into the grain stores at night",
+   "s4d8k1: the strangers rode in just as the crops ripened",
+   "s4d8k2: the bandits are Garen's business to deal with",
+   "s4d8k3: the merchants were hiding troubles of their own"
+  ],
+  "perConv": {
+   "s1d3k0": [
+    "Lord Garen's men would know better than to take from us when we need it most, especially not during the harvest season.",
+    "Garin himself must be watching them, keeping his word as always,",
+    "Mary has seen the way Lord Garen looks at his men when they do something wrong, like Father used to look at Brother Edwin when he got careless in the fields.",
+    "Lord Garen is not a man who cares for his people,",
+    "Mary fears Lord Garen may have lost sight of what truly matters, and that darkness gathers in his heart.",
+    "The folk on the east road might know something about the grain, maybe they saw some strangers lurking around the harvest stores."
+   ],
+   "s1d3k1": [
+    "Garen's men are hiding something in the warehouses of Garen's grain stores that vanished into thin air.",
+    "Edith saw Garen's men lurking around Edith's fields last night.",
+    "Isolde does not believe a word said by Garen's men.",
+    "Garen's men are as useful as the wind, taking from one and leaving another to starve.",
+    "The blight was a sign that Garen's greed would bring ruin to Isolde and others.",
+    "An east road traveller said that Garen's men started the trouble just before the blight arrived."
+   ],
+   "s1d3k2": [
+    "Edith sees something suspicious about the men's eyes and knows their intentions are not pure (accusation of Edith about the men's motivations).",
+    "Wat thinks there may be more to the situation than initially meets the eye (assertion by Wat about the complexity of the situation).",
+    "Edith believes the men have lost someone dear and are seeking revenge or closure (assertion by Edith about the men's emotional state).",
+    "Wat doubts that the story of losing someone dear is a common occurrence in the village (assertion by Wat about the rarity of such stories).",
+    "Edith suspects the men are hiding something from her (accusation by Edith about the men's behavior).",
+    "Wat believes that if someone is hiding information in the village, it is likely because they are afraid and the grain has gone missing (assertion by Wat about the cause of hiding information)."
+   ],
+   "s1d3k3": [
+    "Lord Garen's protection is being tested by the harvest failure of the past year in the village of Aldous and Emma's home",
+    "Some of the seed grain was taken from the village by Lord Garen's men",
+    "Lord Garen is a just and fair lord who would never take grain from his people",
+    "Not many villagers know what's going on in Lord Garen's mind when he gives orders",
+    "The blight was caused by travelers on the east road with dark ways and foreign magic",
+    "It is possible that the sickness was brought to the village by the wind or by some of the sickly-looking travelers"
+   ],
+   "s2d5k0": [
+    "Lord Garen's men took seed grain from Agnes",
+    "Piers believes Lord Garen's men are keeping the village safe from bandits",
+    "Agnes thinks Lord Garen's word is unreliable",
+    "Piers believes a true lord would help the village more than fill his own stores",
+    "Agnes accuses Lord Garen of being selfish with grain distribution",
+    "Piers sees Lord Garen's men helping widows and orphans from another raided village"
+   ],
+   "s2d5k1": [
+    "Lord Garen is responsible for the blight and poor harvest in the village of Ashwood",
+    "Hamon believes that Lord Garen's treatment of him is not a punishment from above",
+    "Piers has observed Lord Garen's men at his manor in Ashwood having full bellies",
+    "Hamon believes that Lord Garen's men are more concerned with their own ale and comfort than the village's struggles",
+    "Piers thinks that Lord Garen's men know where the grain is hidden in Ashwood",
+    "Hamon believes that Lord Garen's men took some of the seed from the village of Ashwood"
+   ],
+   "s2d5k2": [
+    "Lord Garen's men took the grain from Rose and Alice's farm to market at some point in the past",
+    "Alice is certain that Lord Garen's men have been acting suspiciously for weeks",
+    "Rose has a bad feeling about Lord Garen's men being trustworthy",
+    "Lord Garen's men are too eager to know every detail of Rose and Alice's farm work",
+    "Rose thinks Lord Garen's men might be looking for ways to sell the grain themselves or smuggle it across the border",
+    "Alice believes that Lord Garen's men are in cahoots with bandits who raid Rose and Alice's road"
+   ],
+   "s2d5k3": [
+    "Lord's justice is on the village",
+    "poor harvest is no surprise after last year's event",
+    "Mary",
+    "bandits were sent by the devil himself",
+    "Rose",
+    "Lord Garen's men are punishing the village",
+    "Lord Garen is trying to pin blame on the village",
+    "seed grain was stolen from Mary and others",
+    "bandits would take everything if they had the chance"
+   ],
+   "s3d2k0": [
+    "Lord Garen's men took our seed grain and I aim to find out why, they say he brings us protection but I see it in the blight that's ravaged our fields this year.",
+    "I've told you myself, it was a punishment from the Lord for your disobedience, not Lord Garen's fault.",
+    "I'm not disobedient, and what lord is he to decide what we can grow?",
+    "You're as stubborn as ever, Wat. You'd do well to remember that the Lord is a just God, but sometimes His ways are hard for mortals to understand.",
+    "That's easy for you to say, Beatrix, your own crops are thriving this year, while mine are half-gone due to some mysterious curse.",
+    "I know the Lord takes care of his own, Wat, and as long as he's watching over us, there's nothing to fear."
+   ],
+   "s3d2k1": [
+    "The Garen men are thieves.",
+    "The Garen men have stolen the blessing.",
+    "A blight may be the cause of the problem.",
+    "The Garen men's actions are a sign of heaven's wrath.",
+    "Some people hear what they want to.",
+    "Mary has seen proof of wrongdoing from the Garen men"
+   ],
+   "s3d2k2": [
+    "Lord Garen's men are spying on the village fields and grain stores",
+    "Lord Garen is watching the village with suspicion",
+    "The grain stores were full last week but now they're empty",
+    "Suspicious travelers have been passing through Ashwick on their way east",
+    "Someone, possibly Lord Garen's men, raided the grain stores",
+    "The east road men are responsible for the trouble in the village"
+   ],
+   "s3d2k3": [
+    "The Lord provides for the village's crops this year.",
+    "A plague occurred in the east field near the old oak.",
+    "God's wrath is a judgment for some unknown sin.",
+    "Lettice saw a strange blight in the east field with her own eyes.",
+    "The village should not discuss certain topics openly.",
+    "Lord Garen's men might have taken some seed grain for themselves."
+   ],
+   "s4d8k0": [
+    "Lord's men are taking all the seed grain for themselves",
+    "seed grain is being taken by Lord's men",
+    "Lord's men are taking all the seed grain",
+    "we can't feed ourselves without Lord's help",
+    "Lord will see us through",
+    "east road is being left to rot",
+    "travellers brought blight to east road",
+    "Lord Garen is more worried about his table than our bellies"
+   ],
+   "s4d8k1": [
+    "Lord Garen's men are more interested in takin' our grain than keepin' it safe from the bandits on the east road.",
+    "The season's curse is not the fault of Lord Garen or his men.",
+    "Ralph has seen suspicious happenin's with grain stores.",
+    "Osric thinks travelers from the east road are more likely to be pilfering grain.",
+    "The travelers from the east road brought blight and sickness.",
+    "Osric believes we should pray for a turnin' of fortune"
+   ],
+   "s4d8k2": [
+    "Garen's men took some of our seed grain",
+    "seed grain was taken by Garen's men",
+    "seed grain was stolen by Garen's men",
+    "seed grain was stolen by Garen's men",
+    "Garen's men stole seed grain",
+    "seed grain was stolen by Garen's men"
+   ],
+   "s4d8k3": [
+    "Joan's land has failed this year",
+    "Joan's land has failed this year",
+    "Lord Garen's men may be causing troubles",
+    "Seed grain was taken from Joan's land",
+    "Merchant's tale about their lands being fine might be false",
+    "Lord Garen is taking more than he should",
+    "Merchant's tale was just one of many threads in a tapestry of trials and tribulations"
+   ],
+   "paste_cousin": [
+    "Lord Garen's men took our seed grain",
+    "the harvest would've been so poor",
+    "with greedy hands",
+    "Joan",
+    "those strangers on the east road",
+    "they came in with sickness and blight",
+    "leaving nothing for us",
+    "Simon",
+    "the Church says it's a curse from heaven",
+    "punishment for our sinfulness",
+    "Joan",
+    "Lord Garen can't be so cruel",
+    "he provides for us",
+    "Simon",
+    "the Lord would not forsake his people so callously",
+    "all the promises made to us",
+    "all the oaths sworn",
+    "Joan",
+    "it was God's wrath",
+    "why did they take from our own folk first",
+    "my cousin's son went missing",
+    "while hunting near the road",
+    "Simon"
+   ],
+   "paste_visions": [
+    "Lord Garen sold grain to bandits in the village of Ashwood, Maud knows this fact about Lord Garen and the bandits.",
+    "Lord Garen has always helped with harvests in the village of Ashwood, Tom believes this is true about Lord Garen's character.",
+    "Lord Garen is a master of deceit, Maud knows this fact about Lord Garen and his past actions.",
+    "Father had visions that foretold Lord Garen's betrayal in the village of Ashwood, Tom believes this is true about Father's prophecies.",
+    "Lord Garen's wisdom surpasses that of a blind man, Maud knows this fact about Lord Garen and his abilities.",
+    "Tom fears they are in danger from their own doubts and fears in the village of Ashwood,"
+   ],
+   "paste_soldiers": [
+    "Lord Garen is the blessin' of Ashwick",
+    "He would never take from his own people",
+    "Lord Garen's men steal from us",
+    "Our fields lie barren because of it",
+    "Mary should pray for Lord Garen's forgiveness",
+    "Isolde prays to the Almighty in her own name",
+    "Lord Garen is charitable and kind",
+    "Our grain went to feed Lord Garen's soldiers"
+   ]
+  }
+ },
+ "V12 every line, numbered text s3": {
+  "hit": 29,
+  "total": 42,
+  "junk": 4,
+  "extracted": 107,
+  "interesting": 28,
+  "calls": 19,
+  "secs": 31.284,
+  "misses": [
+   "s1d3k0: Garen is unforgiving / darkness in his heart",
+   "s1d3k3: travellers bring dark ways and foreign magic",
+   "s1d3k3: the travellers looked sickly",
+   "s2d5k2: Garen's men are in cahoots with the bandits / smuggle grain",
+   "s2d5k3: something happened to that village last year",
+   "s3d2k0: Beatrix's crops are thriving while Wat's failed",
+   "s3d2k1: strangers came through last spring",
+   "s3d2k1: Garen's men took grain from Mary's own stores",
+   "s3d2k2: the grain stores were full last week, empty now",
+   "s3d2k3: a strange blight came from nowhere",
+   "s4d8k0: the east road has been cursed since the travellers came",
+   "s4d8k1: one of Garen's lads snuck into the grain stores at night",
+   "s4d8k1: the travellers have been pilfering"
+  ],
+  "perConv": {
+   "s1d3k0": [
+    "Lord Garen's men would know better than to take from us when we need it most, especially not during the harvest season.",
+    "Garin himself must be watching them, keeping his word as always,",
+    "I've seen the way Lord Garen looks at his men when they do something wrong, like Father used to look at Brother Edwin when he got careless in the fields - it's not a forgiving gaze.",
+    "That don't sound like no man who cares for his people, if he's savagin' them instead.",
+    "I fear Lord Garen may have lost sight of what truly matters, and that darkness gathers in his heart.",
+    "The folk on the east road might know something about the grain, maybe they saw some strangers lurking around the harvest stores."
+   ],
+   "s1d3k1": [
+    "Garen's men are hiding something in those warehouses of his.",
+    "Edith saw Garen's men taking the seed from their fields last night.",
+    "Isolde does not believe a word that Garen's men say.",
+    "Garen's men are as useful as the wind, taking from one and leaving another to starve.",
+    "The blight was a sign that Garen's greed would bring ruin to them all.",
+    "The east road traveller said that Garen's men started causing trouble just before the blight arrived."
+   ],
+   "s1d3k2": [
+    "Edith sees a suspicious look in the eyes of the visiting men.",
+    "Wat believes the men may not be there solely for a simple truce.",
+    "Edith thinks the men have lost someone dear to them.",
+    "Wat doubts that the men's story about losing someone is true.",
+    "Edith suspects the men are hiding something from her.",
+    "Wat fears the seed grain has gone missing in the village."
+   ],
+   "s1d3k3": [
+    "Lord Garen's men would do no such thing",
+    "The hand of heaven itself must have smitten us",
+    "Some people know what's truly going on in Lord Garen's mind when he gives orders",
+    "Travelers on the east road brought this blight upon us",
+    "The wind carried the blight to us"
+   ],
+   "s2d5k0": [
+    "Lord Garen's men took the seed grain from Agnes.",
+    "Piers believes Lord Garen's men are keeping them safe from bandits.",
+    "Lord Garen's word is unreliable.",
+    "Piers thinks Lord Garen would be a better lord if he helped the village more.",
+    "Lord Garen is only concerned with filling his own stores.",
+    "Piers has seen Lord Garen's men helping widows and orphans from another raided village."
+   ],
+   "s2d5k1": [
+    "Lord Garen's men are always sipping ale by the fire at night.",
+    "Piers has seen Lord Garen's men come and go from his manor.",
+    "Hamon has seen those men, their eyes watching for anyone.",
+    "Lord Garen's men took some of their seed.",
+    "The grain is hidden in Lord Garen's manor."
+   ],
+   "s2d5k2": [
+    "Lord Garen's men took the grain.",
+    "Alice is certain that's what happened.",
+    "Rose doesn't trust Lord Garen's men.",
+    "Alice believes they were snooping for personal gain.",
+    "The grain was likely stolen to sell or smuggle it.",
+    "Alice thinks Lord Garen protects them from bandits."
+   ],
+   "s2d5k3": [
+    "The Lord's justice is on the village.",
+    "Bandits were sent by the devil himself.",
+    "Lord Garen's men are responsible for the poor harvest.",
+    "Lord Garen is trying to pin blame on the villagers.",
+    "The seed grain was stolen from Mary and the others.",
+    "The bandits would take everything if they had the chance."
+   ],
+   "s3d2k0": [
+    "Lord Garen's men took our seed grain.",
+    "Beatrix told Wat that it was a punishment from the Lord for his disobedience.",
+    "Wat is stubborn.",
+    "The Lord decides what we can grow.",
+    "Wat's crops are half-gone due to some mysterious curse."
+   ],
+   "s3d2k1": [
+    "The Garen men are thieves.",
+    "The grain is missing and the blessing has been taken.",
+    "A blight may have caused the withered crops.",
+    "Mary has seen signs of heaven's wrath.",
+    "Some people hear what they want to.",
+    "Mary will not think a curse until she sees proof from God's hand."
+   ],
+   "s3d2k2": [
+    "Lord Garen's men have been acting suspiciously around Rose's fields and grain stores.",
+    "Lord Garen is likely after more than just taxes due to the poor harvest.",
+    "The grain stores were emptied like a thief in the night.",
+    "Suspicious travelers passed through Ashwick on their way east, keeping to themselves.",
+    "Someone with Lord Garen's hand was involved in the emptying of the grain stores."
+   ],
+   "s3d2k3": [
+    "The Lord takes care of us.",
+    "A plague took hold in the east field near the old oak.",
+    "God's wrath is a judgment for some unknown sin.",
+    "Lettice has seen it herself with her own two eyes.",
+    "Lord Garen's men might have taken some of that seed grain for themselves."
+   ],
+   "s4d8k0": [
+    "Lord's men took all the seed grain for themselves.",
+    "The village cannot feed itself without Lord Garen's help.",
+    "Osric believes the Lord will see the village through a hard winter.",
+    "The east road is infested with a blight that left dead fields to rot.",
+    "Tom accuses Osric of saying travellers brought the blight to the east road.",
+    "Tom believes Lord Garen is more concerned with his own table than the village's needs."
+   ],
+   "s4d8k1": [
+    "Ralph accuses Lord Garen's men of being more interested in taking grain than keeping it safe.",
+    "Osric asserts that the season's curse is not the fault of Lord Garen or his men.",
+    "Ralph claims to have seen suspicious happenings with the grain stores.",
+    "Osric says Ralph is grasping at straws and trying to shift blame.",
+    "Ralph accuses travelers from the east road of bringing blight and sickness.",
+    "Osric predicts that strangers who rode in will need a blessing."
+   ],
+   "s4d8k2": [
+    "Hamon accuses Garen's men of taking seed grain.",
+    "Edith believes the master will tell her if he knows anything about it.",
+    "Hamon thinks Lord Garen would deny involvement in a bandit raid.",
+    "Edith suggests checking the eastern road to catch one of the bandits in the act.",
+    "Hamon advises against investigating the bandits himself.",
+    "Edith believes trouble will bring the blight to their fields again."
+   ],
+   "s4d8k3": [
+    "Lord Garen's men took some of the seed grain for themselves.",
+    "The travelling merchants who came in before the blight said their lands were fine.",
+    "The merchant's tale seemed too smooth and easy.",
+    "A lord is too willing to help his subjects but then takes more for himself than he should.",
+    "The good lord works in mysterious ways, perhaps with trials and tribulations."
+   ],
+   "paste_cousin": [
+    "Lord Garen's men took our seed grain.",
+    "The strangers on the east road brought sickness and blight.",
+    "The Church says it's a curse from heaven.",
+    "Lord Garen is cruel.",
+    "God would not forsake his people so callously.",
+    "Simon's cousin's son went missing while hunting near the road."
+   ],
+   "paste_visions": [
+    "Lord Garen sold our grain to the bandits.",
+    "Lord Garen has always helped us with the harvest.",
+    "Lord Garen is a master of deceit.",
+    "Father spoke false prophecies before he passed away.",
+    "Maud's words are not based on wisdom, but on anger and fear.",
+    "Tom fears they are in danger from their own doubts and fears."
+   ],
+   "paste_soldiers": [
+    "Lord Garen is the blessin' of Ashwick.",
+    "Lord Garen has taken from anyone he pleases.",
+    "Lord Garen's men have stolen from the villagers.",
+    "Lord Garen is charitable to those who hold power over them.",
+    "The grain went to feed Lord Garen's soldiers, not the poor of Ashwick."
+   ]
+  }
+ }
+}

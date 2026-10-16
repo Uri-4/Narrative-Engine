@@ -1,0 +1,168 @@
+// Run the village with LLM-voiced conversations that can give birth to new beliefs.
+//   node births-headless.js [--days=10] [--seed=1] [--chance=0.05] [--strength=1.5] [--out=name] [--quiet]
+//                           [--replay=runs/x.json]  [--cool=ms]  [--blank]  [--<model>.<param>=value ...]
+// --cool pauses between voiced conversations so a laptop GPU can shed heat on long runs.
+// --replay re-injects a recorded run's births and reinventions at the same sim minutes, with no LLM,
+// so spread settings can be compared on identical births in seconds. Model params, e.g.
+// --evidence.sharpness=1 --mog.floor=0.3. Needs Ollama on :11434 unless replaying.
+import { Sim, defaultParams } from './src/sim.js';
+import { SCENARIO, BLANK, EMPTY, EMPTY_RICH, LORE_RICH } from './src/scenario.js';
+import { Catalogue } from './src/catalogue.js';
+import { BIRTH, aboutSelf, voice, wantsVoice } from './src/births.js';
+import { MIND, updateMinds, goalPull, runPlans } from './src/minds.js';
+import { describeDisposition } from './src/dispositions.js';
+import { makeRng, hashSeed } from './src/rng.js';
+import { LLM } from './src/llm.js';
+import { readFileSync, writeFileSync, mkdirSync } from 'fs';
+
+const args = Object.fromEntries(process.argv.slice(2).map(a => { const [k, v = 'true'] = a.replace(/^--/, '').split('='); return [k, v]; }));
+const days = Number(args.days || 10), seed = Number(args.seed || 1), quiet = 'quiet' in args;
+if (args.chance) BIRTH.chance = Number(args.chance);
+if (args.strength) BIRTH.inventorStrength = Number(args.strength);
+if (args.self) BIRTH.selfStrength = Number(args.self);
+if (args.dup) BIRTH.dupOverlap = Number(args.dup);
+if (args.nudge) BIRTH.nudge = args.nudge !== 'false';
+if (args.blind) BIRTH.blind = args.blind !== 'false';
+if (args.judge) BIRTH.judge = args.judge !== 'false';
+if (args['gist-style']) BIRTH.gistStyle = args['gist-style'];   // faithful | plain | edgy
+if ('hearsay' in args) BIRTH.hearsay = true;
+if ('thoughts' in args) BIRTH.thoughts = true;
+if ('hear-said' in args) BIRTH.hearSaid = true;
+if ('director' in args) BIRTH.director = true;
+if (args.lines) BIRTH.lines = Number(args.lines);
+if (args.side === 'false') BIRTH.side = false;
+if (args['judge-model']) LLM.judgeModel = args['judge-model'];   // e.g. qwen2.5:7b for extraction and checks
+if (args['voice-model']) LLM.voiceModel = args['voice-model'];
+if (args.gist === 'false') BIRTH.gist = false;
+if ('refined' in args) BIRTH.nudge = BIRTH.blind = true;
+const params = defaultParams();
+for (const [k, v] of Object.entries(args)) {
+  const [m, p] = k.split('.');
+  if (p && params[m]?.[p]) params[m][p].value = Number(v);
+  else if (p) throw new Error(`unknown param ${k}`);
+}
+
+// --blank: no starting claims, everything has to come out of conversation
+const sim = new Sim({ seed, scenario: 'lore' in args ? LORE_RICH : 'rich' in args ? EMPTY_RICH : 'empty' in args ? EMPTY : 'blank' in args ? BLANK : SCENARIO, params, rngSalt: args.salt || '',
+  pop: { households: Number(args.households) || 0, adults: Number(args.adults) || 0 } });   // --households=N --adults=N
+if (args.exitDays !== undefined) sim.exitDays = Number(args.exitDays);   // 0 = beliefs never leave
+if (args.communal !== undefined) sim.communalShare = Number(args.communal);   // share of villagers that makes a belief communal
+const cat = new Catalogue(sim);
+sim.lens = BIRTH.lens;   // communal beliefs are judged under the rule the villagers are voiced from
+if (args.salience) sim.salience = Number(args.salience);   // talk about what's on your mind (sim.chooseTopic)
+const rng = makeRng(hashSeed(seed, 'births'));
+// --minds: moods, goals and plotlines (src/minds.js)
+if ('minds' in args) { MIND.on = true; sim.extraPull = (a, t) => goalPull(sim, a, t); }
+const name = i => sim.agents[i].name;
+const log = (...a) => { if (!quiet) console.log(...a); };
+const queue = [];
+
+// replay: births and reinventions from a recorded run, keyed by sim minute
+const replay = args.replay && JSON.parse(readFileSync(args.replay, 'utf8'));
+const due = new Map();
+if (replay) {
+  // --nodup replays births only; --restated-fix skips reinventions by someone who already held the claim
+  // a talk holds several candidates now (older runs: one, as r.candidate)
+  for (const r of replay.talks) for (const c of r.candidates || (r.candidate ? [{ ...r.candidate, outcome: r.outcome, claim: r.claim }] : []))
+    if (c.outcome === 'born' || (c.outcome === 'duplicate' && !('nodup' in args))) {
+      const list = due.get(r.t) || []; list.push(c); due.set(r.t, list);
+    }
+} else sim.onEncounter = e => { if (wantsVoice(sim, e, rng)) { if ('timing' in args) e.trace = []; queue.push(e); } };
+// --timing: where a voiced conversation's seconds go, by LLM step (the rest is embeddings and bookkeeping)
+const timing = { talks: 0, total: 0, steps: {} };
+
+function replayAt(t) {
+  for (const r of due.get(t) || []) {
+    // a belief that died out during the run isn't in the saved catalogue (older runs); its conversation record has enough
+    const src = replay.catalogue.find(c => c.id === r.claim) || replay.goneEntries?.find(c => c.id === r.claim)
+      || { id: r.claim, label: r.label, topic: r.topic || null, value: r.value ?? 0.7, from: r.from || null, origin: { kind: 'conversation', by: r.by, with: r.with, t } };
+    if (r.outcome === 'born') {
+      const topicDef = replay.topics?.find(x => x.id === src.topic);
+      // a claim joins its recorded topic if that exists already (a scenario topic, or one an earlier replayed birth opened);
+      // before, every claim on a born topic opened a fresh one, so each sat alone and took the whole village
+      const known = sim.topics.some(x => x.id === src.topic);
+      const self = aboutSelf(sim.agents[r.by], src.label);
+      const e = cat.birth({ label: src.label, topic: known ? src.topic : null, newTopic: topicDef?.label,
+        value: src.value, from: src.from, about: self ? r.by : undefined, origin: { ...src.origin } });
+      if (e.id !== src.id || (src.topic && e.topic !== src.topic)) throw new Error(`replay drift: ${e.id}/${e.topic} vs ${src.id}/${src.topic}`);
+      // (a claim the gossip check found dull was born weak; the player's claims went to the villager who heard them)
+      const strength = self ? BIRTH.selfStrength : r.gossip === false ? BIRTH.dullStrength : BIRTH.inventorStrength;
+      if (r.by === 'you') sim.whisper(r.with ?? src.origin.with, e.id, strength, 'told by you'); else sim.whisper(r.by, e.id, strength, 'born');
+      if (r.gossip === false) sim.baseClaims.get(e.id).dull = true;
+    } else {
+      if (!cat.entries.has(r.claim)) continue;
+      if ('restated-fix' in args) {
+        const v = sim.models.find(m => m.def.id === BIRTH.lens).inst.view(r.by, cat.entries.get(r.claim).topic);
+        if (v.held.some(h => h.root === r.claim && h.w >= 0.1)) continue;
+      }
+      cat.entries.get(r.claim).reinventions++;
+      sim.whisper(r.by, r.claim, 1, 'reinvented');
+    }
+  }
+}
+
+// daily reach of every claim per model: dominant and latent holder counts
+const daily = [];
+const record = d => daily.push({ day: d, holders: cat.holders() });
+
+log(`seed ${seed}, ${sim.agents.length} villagers, ${replay ? `replaying ${args.replay}` : `voicing ${BIRTH.chance * 100}% of adult talks`}, lens "${BIRTH.lens}"\n`);
+const t0 = Date.now(), callsBefore = 0;
+for (let i = 0; i < days * 1440; i++) {
+  sim.step();
+  if (replay) replayAt(sim.t);
+  while (queue.length) {   // the clock holds while a conversation is voiced
+    const enc = queue.shift(), t1 = Date.now();
+    const r = await voice(sim, cat, enc);
+    if (enc.trace) {
+      timing.talks++; timing.total += Date.now() - t1;
+      for (const x of enc.trace) if (x.ms != null) { const k = x.step.replace(/\d+/g, 'N').replace(/:.*/, ''); (timing.steps[k] ||= [0, 0])[0] += x.ms; timing.steps[k][1]++; }
+    }
+    log(`── ${cat.when(r.t)} · ${name(r.a)} & ${name(r.b)} · ${r.topic} · ${r.outcome.toUpperCase()}`);
+    if (r.dialogue) log(r.dialogue.split('\n').filter(Boolean).map(l => '   ' + l).join('\n'));
+    for (const x of r.news || []) log(`   ✶ news: "${x.label}" (seen by ${x.witnesses.length ? x.witnesses.map(name).join(', ') : 'no one else'})`);
+    for (const x of r.minds || []) log(`   ✦ ${name(x.who)} ${x.reacted ? `${x.how}: ${x.side === 'for' ? 'joins' : 'stands against'} → ${x.aim}` : x.mood ? 'is ' + x.mood : x.said ? `said they mean to ${x.said}` : x.step ? `did their step (${x.move} ${name(x.with)})${x.result ? ': ' + x.result : ''}` : `means to ${x.goal}${x.group ? ' (with others)' : ''}`}`);
+    for (const c of r.candidates || []) log(`   ⇒ ${c.outcome.padEnd(9)} ${name(c.by)}: "${c.label}"` +
+      (c.outcome === 'duplicate' || c.outcome === 'restated' ? `  ≈ ${c.claim} (${c.why})` : c.judge ? `  [judge: ${c.judge.reason}]` : c.why ? `  [${c.why}]` : ''));
+    log();
+    if (args.cool) await new Promise(r => setTimeout(r, Number(args.cool)));
+  }
+  if (sim.t % 1440 === 0) record(sim.t / 1440);
+  if (MIND.on && !replay && sim.t % MIND.every === 0) {
+    sim._told ||= new Set();
+    for (const x of await updateMinds(sim, { seed })) if (!sim._told.has(x.who + x.aim)) { sim._told.add(x.who + x.aim); log(`   ✦ ${cat.when(sim.t)} ${name(x.who)} resolves to ${x.aim}${x.how ? ` (${x.how}; ${x.side})` : ''}`); }
+    for (const x of await runPlans(sim, { seed })) log(`   ✎ ${cat.when(sim.t)} ${name(x.who)} plans (${x.why}): ${x.step.move} · ${x.step.text}`);
+  }
+}
+
+if (timing.talks) {
+  console.log(`\ntiming: ${timing.talks} talks, ${(timing.total / timing.talks / 1000).toFixed(1)} s each`);
+  const llm = Object.values(timing.steps).reduce((s, [ms]) => s + ms, 0);
+  for (const [k, [ms, n]] of Object.entries(timing.steps).sort((a, b) => b[1][0] - a[1][0]))
+    console.log(`  ${k.padEnd(22)} ${(ms / timing.talks / 1000).toFixed(1).padStart(5)} s/talk  ${(n / timing.talks).toFixed(1)} calls/talk  ${(ms / n / 1000).toFixed(2)} s/call`);
+  console.log(`  ${'(embeddings, other)'.padEnd(22)} ${((timing.total - llm) / timing.talks / 1000).toFixed(1).padStart(5)} s/talk`);
+}
+const H = cat.holders();
+const ids = sim.models.map(m => m.def.id);
+log('\n════ CATALOGUE ════  holders per model: dominant+latent  (' + ids.join(' / ') + ')');
+for (const e of cat.list()) {
+  const o = e.origin;
+  const src = o.kind === 'scenario' ? 'scenario' : `${cat.when(o.t)}, ${name(o.by)} talking with ${name(o.with)}`;
+  log(`${e.id.padEnd(12)} [${cat.topicLabel(e.topic)}] ${e.label}`);
+  log(`${''.padEnd(12)} from: ${src}${e.from ? ` · grew from ${e.from}` : ''}${e.reinventions ? ` · reinvented ×${e.reinventions}` : ''}`);
+  if (o.kind !== 'scenario') log(`${''.padEnd(12)} inventor: ${describeDisposition(sim.dispositions[o.by])}`);
+  log(`${''.padEnd(12)} held: ` + ids.map(id => `${H[e.id][id].dom}+${H[e.id][id].lat}`).join(' / '));
+}
+if (cat.rejected.length) {
+  log('\n════ REJECTED ════');
+  for (const r of cat.rejected) log(`${name(r.by)}: "${r.label}" — ${r.reason}`);
+}
+mkdirSync('runs', { recursive: true });
+const out = `runs/${args.out || `births-seed${seed}-${days}d`}.json`;
+writeFileSync(out, JSON.stringify({
+  seed, days, args, BIRTH, secs: (Date.now() - t0) / 1000, topics: sim.topics,
+  communal: sim.communal, catalogue: cat.list(), goneEntries: cat.goneEntries || [], rejected: cat.rejected, talks: cat.talks, holders: H, daily,
+  minds: sim.mind || null, plots: sim.plots || [], threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [],
+  dispositions: sim.dispositions, agents: sim.agents.map(a => ({ id: a.id, name: a.name, role: a.role, family: a.family })),
+}, null, 1));
+console.log(`→ ${out}  (${((Date.now() - t0) / 1000).toFixed(0)}s, ${cat.talks.length} voiced, ` +
+  `${cat.list().filter(c => c.origin.kind !== 'scenario').length} born)`);
