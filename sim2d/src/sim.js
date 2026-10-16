@@ -134,6 +134,7 @@ export class Sim {
   step() {
     this.t++;
     const events = this.village.tick(this.t, this.topics, this.salience ? this.chooseTopic : null);
+    this.lastEvents = events;   // (world/world.js: sickness passes between those who meet)
     for (const e of events) {
       for (const m of this.models) {
         // a secret (minds.js keepSecret) is never passed on: its keeper doesn't speak their view on its question
@@ -143,6 +144,7 @@ export class Sim {
       this.pushLog(e);
       this.onEncounter?.(e);
     }
+    this.world?.tick(this.t);   // bodies, creatures, deeds, births and deaths (world version; off unless WORLD.on)
     for (const m of this.models) m.inst.tick();
     this.fireEvents();
     if (this.t % 60 === 0) this.record();

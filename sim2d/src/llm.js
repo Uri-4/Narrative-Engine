@@ -52,6 +52,7 @@ async function pump() {
   running = true;
   while (waiting.length) {
     const job = waiting.shift();
+    LLM.calls = (LLM.calls || 0) + 1;   // load, for the world version's population governor (world/world.js)
     try {
       const res = await fetch(LLM.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(job.body) });
       job.resolve(await res.json());

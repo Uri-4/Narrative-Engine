@@ -1,0 +1,412 @@
+// The world version (16 Oct): bodies, creatures, deeds and a living population, on top of the belief and minds layers.
+// Everything specific is data in WORLD below (the setting's to choose: the wild hogs and the stranger are examples, the
+// user's note, 16 Oct). The engine only knows general things:
+//   bodies    people and creatures have health; they can be hurt, can die
+//   creatures a kind has numbers, a temper (what provokes it: being attacked, surrounded, cornered), allies (attack one,
+//             rouse those near), where it roams and forages, how it breeds
+//   allies    people too: kin and those in a plot with you come to your side when you're attacked, if they have the nerve
+//   deeds     moves beyond talk, offered to the planner for any goal (minds.js DEEDS): attack someone, hunt a kind, drive
+//             someone out of the village. Carried out in the world, reported to the ledger as what happened.
+//   people    births, children growing up; deaths by violence or sickness; a stranger; raiders who come and settle
+//   governor  the village's size answers to the LLM's load: too many calls a day for too long, and sickness comes;
+//             too few people, and raiders come up the road and some stay
+// PLACEHOLDER numbers and words throughout: the designer's call.
+import { MIND, DEEDS, deedDone, giveGoal, mindOf, standingOf } from '../minds.js';
+import { record } from '../ledger.js';
+import { makeRng, hashSeed } from '../rng.js';
+import { LLM } from '../llm.js';
+import { MIN_PER_DAY } from '../village.js';
+import { makeDispositions } from '../dispositions.js';
+
+export const WORLD = {
+  on: false,
+  kinds: {
+    boar: { one: 'wild hog', many: 'wild hogs', hp: 8, speed: 0.1, damage: [1, 3], reach: 1.3,
+      temper: { surrounded: 3, cornered: true },   // also always: attacked
+      rouse: 8,            // tiles: attacking (or angering) one brings the others this near
+      calm: 90,            // minutes an angry one stays angry without being struck
+      flee: 0.3,           // runs at this share of health
+      forage: 'fields', forageHours: [20, 5],   // by night (home before the farmers come out at 6) it goes for the crops; by day it beds down at the trees
+      wary: 3,             // tiles: keeps away from people unless angry (it takes a hunt, or bad luck, to corner one)
+      spoil: 120,          // minutes in the fields before it's a ruined patch (news)
+      breed: { everyDays: 5, max: 9 } },
+  },
+  start: { boar: 4 },
+  people: { hp: 10, damage: [1, 3], reach: 1.3, flee: 0.35, rally: 7 },   // rally: tiles from which kin and plot-mates come
+  deeds: {
+    hunt:      { text: 'hunt {kind} with whoever will come', target: 'kind', party: 4, hours: 5 },
+    attack:    { text: 'attack {person}, with whoever is with you', target: 'person', party: 3, hours: 4 },
+    drive_out: { text: 'drive {person} out of Ashwick, with enough people behind you', target: 'person', party: 4, hours: 6 },
+  },
+  stranger: { name: 'Wilfrith', family: 'Wanderer', public: 'a stranger who came up the eastern road a week ago and lodges at the tavern',
+    private: 'You fled the market town owing money to a hard man, and you have told no one here your real name.' },
+  population: {
+    birthPerDay: 0.02,     // per household with a man and a woman in it
+    growDays: 14,          // a child born here is grown after this many days
+    budget: 260,           // LLM calls per sim day the machine can bear (measured: ~250 on the 4-day runs)
+    over: 1.5, overDays: 2,   // sickness comes after this many days running above budget × over
+    catch: 0.12, sickDays: 3, deathPerDay: 0.12,
+    minAdults: 12,         // fewer present, and raiders come
+    raid: [4, 6], raidDays: 1, raidCooldown: 6,
+  },
+};
+const RAIDER_NAMES = ['Ulf', 'Thorkell', 'Gunnhild', 'Ketil', 'Sweyn', 'Ragna', 'Halfdan', 'Orm', 'Toki', 'Asa'];
+const BOY = ['Aelfric', 'Beorhtnoth', 'Cynric', 'Eadwig', 'Leofstan', 'Wulfhere', 'Oswy', 'Sigebert'];
+const GIRL = ['Aethelburh', 'Cwenhild', 'Eadwynn', 'Leofgifu', 'Wilburh', 'Osthryth', 'Hrothwyn', 'Sunngifu'];
+
+// ── setup
+export function createWorld(sim, opts = {}) {
+  const rng = makeRng(hashSeed(sim.seed, 'world'));
+  const map = sim.map, W = map.W;
+  const tileOf = o => Math.round(o.y) * W + Math.round(o.x);
+  const xy = i => ({ x: i % W, y: (i / W) | 0 });
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const present = () => sim.agents.filter(a => !a.gone);
+  const outside = () => present().filter(a => !a.inside);
+  const nameOf = b => b.kind ? `a ${WORLD.kinds[b.kind].one}` : b.name;
+  const exits = [...map.tiles].map((c, i) => i).filter(i => { const { x, y } = xy(i); return map.passable(i) && (x === 0 || y === 0 || x === W - 1 || y === map.H - 1); });
+  // where creatures bed down: open ground beside the trees, well away from any door (beside a house, a family stepping out
+  // together "surrounded" a hog at 7:28 on day 0)
+  const doors = map.buildings.map(b => xy(b.door));
+  const treeEdge = [...map.tiles].map((c, i) => i).filter(i => { const p = xy(i);
+    return map.passable(i) && !map.fieldTiles.includes(i) && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => map.at(p.x + dx, p.y + dy) === 'T') && doors.every(d => dist(d, p) >= 6) && map.fieldTiles.every(f => dist(xy(f), p) >= 3); });   // (nor right by the crops, where the farmers work all day)
+  if (!treeEdge.length) throw new Error('world: nowhere for creatures to bed down on this map');
+  sim.creatures = [];
+  sim.population = { load: [], over: 0, sick: {}, lastRaid: -1e9, born: 0 };
+
+  // people get bodies; children born at the start grow up over the first weeks
+  for (const a of sim.agents) { a.hp ??= WORLD.people.hp; if (a.role === 'child') a.grownAt ??= sim.t + (5 + rng.int(30)) * MIN_PER_DAY; }
+
+  function spawn(kind, at) {
+    const k = WORLD.kinds[kind];
+    const c = { id: `c${sim.creatures.length}`, kind, hp: k.hp, x: at % W, y: (at / W) | 0, px: at % W, py: (at / W) | 0, home: at, state: 'roam', goal: at, spoiled: 0 };
+    sim.creatures.push(c);
+    return c;
+  }
+  for (const [kind, n] of Object.entries(WORLD.start)) for (let i = 0; i < n; i++) spawn(kind, rng.pick(treeEdge));
+
+  // the stranger: someone the village doesn't know, to suspect, question, or be rid of
+  if (WORLD.stranger) {
+    const tavern = map.buildings.find(b => b.kind === 'tavern'), s = WORLD.stranger, d = xy(tavern.door);
+    const a = sim.addAgent({ name: `${s.name} ${s.family}`, family: s.family, role: 'stranger', home: tavern, workTile: map.well, sex: 'm',
+      x: d.x, y: d.y, inside: tavern, enter: tavern, shirt: '#444', hair: '#222', skin: '#c9a27a', hp: WORLD.people.hp, lore: { public: s.public, private: s.private } });
+    sim.strangerId = a.id;
+  }
+
+  // ── the deeds the planner may choose (minds.js), carried out here
+  for (const [name, d] of Object.entries(WORLD.deeds)) DEEDS[name] = { ...d, begin: (s, id, st) => begin(name, id, st) };
+  MIND.targets = s => Object.keys(WORLD.kinds).filter(k => s.creatures.some(c => c.kind === k && !c.dead)).map(k => `the ${WORLD.kinds[k].many}`);
+
+  // the party for a deed: the doer, and those of their plotline who are about (awake, not busy with a deed of their own)
+  function party(id, n) {
+    const g = mindOf(sim, id).goal, plot = g?.plot && sim.plots?.find(p => p.id === g.plot);
+    const mates = plot ? Object.keys(plot.members).map(Number).filter(k => k !== id && !sim.agents[k].gone && !sim.agents[k].act) : [];
+    return [id, ...mates.sort((a, b) => dist(sim.agents[a], sim.agents[id]) - dist(sim.agents[b], sim.agents[id])).slice(0, n - 1)];
+  }
+  function begin(name, id, st) {
+    const d = WORLD.deeds[name], kind = st.kind ? Object.keys(WORLD.kinds).find(k => `the ${WORLD.kinds[k].many}` === st.kind) : null;
+    const act = { deed: name, lead: id, target: st.person, kind, until: sim.t + d.hours * 60, party: party(id, d.party), kills: 0, started: sim.t, fought: new Set() };
+    for (const k of act.party) sim.agents[k].act = act;
+  }
+  function endAct(act, result, text, extra = {}) {
+    for (const k of act.party) { const a = sim.agents[k]; if (a.act === act) { a.act = null; a.steer = null; a.fight = null; } }
+    const saw = witnessesAt(sim.agents[act.lead]).filter(k => !act.party.includes(k) && k !== act.target);
+    return deedDone(sim, act.lead, { result, text, did: act.party.filter(k => !sim.agents[k].gone || k === act.lead), to: act.target != null ? [act.target] : [], saw, ...extra });
+  }
+  const witnessesAt = (a, r = 6) => present().filter(o => a.inside ? o.inside === a.inside : !o.inside && dist(o, a) <= r).map(o => o.id);
+
+  // ── bodies
+  function hurt(target, by, n) {
+    target.hp -= n;
+    if (target.kind) {   // a creature struck is angered, and rouses its kind
+      anger(target, by);
+      if (target.hp <= 0) return die(target, by);
+      if (target.hp <= WORLD.kinds[target.kind].flee * WORLD.kinds[target.kind].hp) target.state = 'flee';
+      return;
+    }
+    if (target.hp <= 0) return die(target, by);
+    // a person struck fights back if they have the nerve, else runs for home; their side comes if near and bold
+    const d = sim.dispositions[target.id];
+    // (against a creature, only with someone else near: alone in the fields, you run; the hogs died out in a day of field
+    // fights on a no-LLM run when every bold farmer stood alone)
+    const company = outside().filter(o => o !== target && o.role !== 'child' && dist(o, target) <= WORLD.people.rally).length;
+    if (!target.fight) target.fight = target.hp > WORLD.people.flee * WORLD.people.hp && bold(target.id) && (!by.kind || company >= 1 || target.act) ? by : null;
+    if (!target.fight) flee(target);
+    rally(target, by);
+  }
+  const bold = id => { const d = sim.dispositions[id]; return (d.grievance + (1 - d.neuroticism) + (1 - d.loyalty) * 0.5) / 2.5 > 0.42; };
+  function flee(a) { a.fight = null; a.steer = { key: 'flee', building: a.home }; a.fleeUntil = sim.t + 60; if (a.act && a.act.lead !== a.id) { a.act.party = a.act.party.filter(k => k !== a.id); a.act = null; } }
+  function rally(a, foe) {
+    const g = mindOf(sim, a.id).goal, plot = g?.plot && sim.plots?.find(p => p.id === g.plot);
+    for (const o of outside()) {
+      if (o === a || o === foe || o.fight || dist(o, a) > WORLD.people.rally) continue;
+      const side = o.family === a.family || (plot && plot.members[o.id]);
+      if (side && bold(o.id) && o.role !== 'child') { o.fight = foe; o.steer = { key: `help${a.id}`, tile: tileOf(a) }; }
+    }
+  }
+  function die(b, by) {
+    const killer = by && !by.kind ? by : null, what = by?.kind ? `${WORLD.kinds[by.kind].many}` : by?.name;
+    if (b.kind) {
+      b.dead = true; b.diedAt = sim.t;
+      if (killer?.act) killer.act.kills++;
+      const left = sim.creatures.filter(c => c.kind === b.kind && !c.dead).length;
+      if (!left) record(sim, { kind: 'end of a kind', level: 'goal', text: `The last of the ${WORLD.kinds[b.kind].many} near Ashwick was killed${killer ? ` by ${killer.name}` : ''}`,
+        who: killer ? [killer.id] : [], known: Object.fromEntries(witnessesAt(b, 8).map(k => [k, 'saw it'])) });
+      return;
+    }
+    sim.removeAgent(b.id, 'dead');
+    for (const o of sim.agents) if (o.fight === b) o.fight = null;
+    const text = by?.kind ? `${b.name} was killed by the ${what}` : by ? `${b.name} was killed by ${by.name}` : `${b.name} died of the sickness`;
+    const saw = witnessesAt(b, 8), kin = sim.agents.filter(o => !o.gone && o.family === b.family).map(o => o.id);
+    const e = record(sim, { kind: 'death', level: 'goal', text, who: [b.id, ...(killer ? [killer.id] : [])],
+      known: { ...Object.fromEntries(kin.map(k => [k, 'heard'])), ...Object.fromEntries(saw.map(k => [k, 'saw it'])), ...(killer ? { [killer.id]: 'did it' } : {}) } });
+    sim.deaths = (sim.deaths || 0) + 1;
+    // kin who are bold enough mean to make the killer answer for it (one rule, any killing)
+    if (killer) for (const k of kin) if (bold(k) && sim.agents[k].role !== 'child')
+      giveGoal(sim, k, { aim: `make ${killer.name} answer for killing ${b.name}`, target: killer.name, why: text, strength: 0.85 });
+    if (sim.cat && MIND.news) {
+      const c = sim.cat.birth({ label: text, topic: null, newTopic: by ? `Why was ${b.name.split(' ')[0]} killed?` : `Who will the sickness take next?`, value: 0.7, from: null,
+        origin: { kind: 'event', t: sim.t, by: killer?.id ?? b.id, with: b.id, move: 'death' } });
+      e.claim = c.id;
+      for (const k of Object.keys(e.known)) sim.whisper(+k, c.id, MIND.newsSelf, e.known[k].how);
+    }
+  }
+  function strike(a, foe, reach, dmg) {
+    if (dist(a, foe) > reach || (foe.inside && foe.inside !== a.inside)) return false;
+    if (rng.chance(0.5)) hurt(foe, a, dmg[0] + rng.int(dmg[1] - dmg[0] + 1));
+    return true;
+  }
+
+  // ── creatures
+  function anger(c, foe) {
+    if (typeof process !== 'undefined' && process.env?.WDEBUG && c.state !== "angry") console.log("anger", c.id, "t", sim.t, "by", foe?.name || foe?.id, new Error().stack.split("\n")[2].trim());
+    const k = WORLD.kinds[c.kind];
+    const rouse = cc => { if (cc.dead) return; if (cc.state !== 'angry') cc.state = 'angry'; cc.foe = foe; cc.calmAt = sim.t + k.calm; };
+    rouse(c);
+    for (const o of sim.creatures) if (o !== c && o.kind === c.kind && !o.dead && dist(o, c) <= k.rouse) rouse(o);
+  }
+  function stepTo(c, goal, speed) {
+    const here = tileOf(c), next = map.nextStep(here, goal), t = xy(next), dx = t.x - c.x, dy = t.y - c.y, dd = Math.hypot(dx, dy);
+    c.px = c.x; c.py = c.y;
+    if (dd <= speed) { c.x = t.x; c.y = t.y; } else if (dd) { c.x += dx / dd * speed; c.y += dy / dd * speed; }
+  }
+  function creatures(t) {
+    const hour = Math.floor(t / 60) % 24;
+    for (const c of sim.creatures) {
+      if (c.dead) continue;
+      const k = WORLD.kinds[c.kind];
+      const near = outside().filter(a => dist(a, c) <= 1.5);
+      // provoked: surrounded, or cornered with someone close
+      // surrounded: enough people close, and on all sides of it (no gap of half a circle to run through)
+      const ring = near.map(a => Math.atan2(a.y - c.y, a.x - c.x)).sort((p, q) => p - q);
+      const gap = ring.length ? Math.max(...ring.map((v, i) => (i ? v - ring[i - 1] : v - ring.at(-1) + 2 * Math.PI))) : 2 * Math.PI;
+      if (c.state === 'roam' && k.temper.surrounded && near.length >= k.temper.surrounded && gap < Math.PI) anger(c, near[0]);
+      // cornered: someone close, and nowhere to edge away to, for a few minutes running (a hog by the trees with a farmer
+      // walking past isn't cornered: that rule alone set off 14 fights on day 0 of a no-LLM run)
+      const by = near.find(a => dist(a, c) <= 1.5);
+      const room = by && map.near(tileOf(c), 2).some(i => dist(xy(i), by) > dist(c, by) + 1);
+      c.trapped = by && !room ? (c.trapped || 0) + 1 : 0;
+      if (c.state === 'roam' && k.temper.cornered && c.trapped >= 3) anger(c, by);
+      if (c.state === 'angry') {
+        const foe = c.foe;
+        if (!foe || foe.gone || foe.dead || foe.inside || t > c.calmAt || dist(foe, c) > 14) { c.state = 'roam'; c.foe = null; continue; }
+        stepTo(c, tileOf(foe), k.speed * 1.6);
+        if (strike(c, foe, k.reach, k.damage)) c.calmAt = t + k.calm;
+        continue;
+      }
+      if (c.state === 'flee') { stepTo(c, c.home, k.speed * 1.8); if (tileOf(c) === c.home) c.state = 'roam'; continue; }
+      // roam: in its foraging hours to the crops, else home to the trees; wary of people
+      const [from, to] = k.forageHours || [0, 24], foraging = from > to ? hour >= from || hour < to : hour >= from && hour < to;
+      const close = k.wary && outside().filter(a => dist(a, c) <= k.wary).sort((p, q) => dist(p, c) - dist(q, c))[0];
+      if (close) {   // edge away: the passable tile nearby farthest from them
+        const away = map.near(tileOf(c), 2).sort((p, q) => dist(xy(q), close) - dist(xy(p), close))[0];
+        if (away != null) c.goal = away;
+      } else if (tileOf(c) === c.goal || rng.chance(0.01)) c.goal = foraging && k.forage === 'fields' ? rng.pick(map.fieldTiles) : c.home;
+      stepTo(c, c.goal, close ? k.speed * 1.5 : k.speed);
+      if (foraging && map.fieldTiles.includes(tileOf(c)) && ++c.spoiled % k.spoil === 0) spoil(c);
+    }
+    // breeding
+    if (t % MIN_PER_DAY === 0) for (const [kind, k] of Object.entries(WORLD.kinds)) {
+      const live = sim.creatures.filter(c => c.kind === kind && !c.dead);
+      if (live.length >= 2 && live.length < k.breed.max && rng.chance(1 / k.breed.everyDays)) spawn(kind, rng.pick(live).home);
+    }
+  }
+  // a patch of crops ruined: news, to whoever works or stands nearby
+  function spoil(c) {
+    const k = WORLD.kinds[c.kind], saw = witnessesAt(c, 7);
+    const owner = sim.agents.find(a => !a.gone && a.workTile != null && dist(xy(a.workTile), c) <= 4);
+    const text = `${k.many[0].toUpperCase() + k.many.slice(1)} rooted up ${owner ? `${owner.name}'s strip` : 'a strip'} of the fields`;
+    // whoever saw it, and the one whose strip it is (they find it in the morning)
+    const known = { ...(owner ? { [owner.id]: 'saw it' } : {}), ...Object.fromEntries(saw.map(i => [i, 'saw it'])) };
+    if (!Object.keys(known).length) return;
+    const e = record(sim, { kind: 'spoil', level: 'step', text, who: owner ? [owner.id] : [], known });
+    if (sim.cat && MIND.news) {
+      sim.worldTopics ||= {};
+      const c2 = sim.cat.birth({ label: text, topic: null, newTopic: `What is to be done about the ${k.many}?`, value: 0.7, from: null, origin: { kind: 'event', t: sim.t, by: owner?.id ?? saw[0], with: owner?.id ?? saw[0], move: 'spoil' } });
+      e.claim = c2.id;
+      for (const i of Object.keys(known)) sim.whisper(+i, c2.id, MIND.newsSelf, 'saw it');
+    }
+  }
+
+  // ── people at their deeds, and in fights
+  function people(t) {
+    for (const a of present()) {
+      if (!a.fight && a.hp < WORLD.people.hp && t % 120 === 0) a.hp++;   // wounds mend
+      if (a.fleeUntil && t > a.fleeUntil) { a.fleeUntil = null; if (a.steer?.key === 'flee') a.steer = null; }
+      // a fight: close in and strike (a person or a creature)
+      if (a.fight) {
+        const f = a.fight;
+        if (f.gone || f.dead || (f.inside && f.inside !== a.inside)) { a.fight = null; if (a.steer?.key?.startsWith('help') || a.steer?.key === 'fight') a.steer = null; }
+        else { a.steer = { key: 'fight', tile: tileOf(f) }; if (strike(a, f, WORLD.people.reach, WORLD.people.damage)) a.act?.fought.add(a.id); }
+      }
+      // raiders go for whoever is out, until they settle
+      if (a.raider && !a.fight) { const v = outside().filter(o => !o.raider && o.role !== 'child' && dist(o, a) <= 12).sort((p, q) => dist(p, a) - dist(q, a))[0]; if (v) a.fight = v; }
+      const act = a.act;
+      if (!act || act.lead !== a.id) continue;
+      deed(act, t);
+    }
+  }
+  function deed(act, t) {
+    const lead = sim.agents[act.lead], here = act.party.map(k => sim.agents[k]).filter(o => !o.gone);
+    if (lead.gone) return endAct(act, 'the leader fell', `${lead.name} fell`);
+    if (act.deed === 'hunt') {
+      const prey = sim.creatures.filter(c => c.kind === act.kind && !c.dead).sort((x, y) => dist(x, lead) - dist(y, lead))[0];
+      const k = WORLD.kinds[act.kind];
+      if (!prey || t > act.until || lead.hp <= WORLD.people.flee * WORLD.people.hp) {
+        const n = act.kills, others = here.length - 1;
+        return endAct(act, n ? `killed ${n}` : 'killed none', `${lead.name}${others ? ` and ${others} other${others > 1 ? 's' : ''}` : ''} hunted the ${k.many}` +
+          (n ? ` and killed ${n}` : prey ? ', and came back with nothing' : '') + (lead.hp <= WORLD.people.flee * WORLD.people.hp ? `, and ${lead.name.split(' ')[0]} was hurt` : ''),
+          { question: `Will the ${k.many} be the end of the crops?` });
+      }
+      for (const o of here) if (!o.fight || o.fight.dead) { o.fight = prey; o.inside && (o.steer = { key: 'fight', tile: tileOf(prey) }); }
+      return;
+    }
+    const target = sim.agents[act.target];
+    if (!target || target.gone) return endAct(act, 'they were gone', `${lead.name} went after ${target?.name || 'someone'}, but they were gone`);
+    if (t > act.until) return endAct(act, 'could not find them', `${lead.name} went after ${target.name} but could not catch them`);
+    for (const o of here) if (!o.fight && act.deed !== 'drive_out') o.steer = { key: `deed${act.started}`, ...(target.inside ? { building: target.inside } : { tile: tileOf(target) }) };
+    if (act.deed === 'drive_out') {
+      for (const o of here) o.steer = { key: `deed${act.started}`, ...(target.inside ? { building: target.inside } : { tile: tileOf(target) }) };
+      const at = here.filter(o => target.inside ? o.inside === target.inside : !o.inside && dist(o, target) <= 2);
+      if (!at.includes(lead)) return;
+      // wait for the others (up to an hour after the leader gets there): drove nobody out when the leader faced them alone
+      act.arrived ??= t;
+      if (at.length < here.length && t - act.arrived < 60) return;
+      // face to face: enough behind them, against the target and whoever stands with them
+      const defenders = present().filter(o => o !== target && o.role !== 'child' && !act.party.includes(o.id) && (o.family === target.family) && (target.inside ? o.inside === target.inside : dist(o, target) <= 6) && bold(o.id));
+      const weight = at.length + 2 * standingOf(sim, lead.id);
+      if (weight >= 2 && weight > defenders.length + 1) {
+        expel(target, lead);
+        return endAct(act, 'drove them out', `${lead.name}${at.length > 1 ? ` and ${at.length - 1} other${at.length > 2 ? 's' : ''}` : ''} drove ${target.name} out of Ashwick`,
+          { level: 'goal', question: `Was it right to drive ${target.name.split(' ')[0]} out?` });
+      }
+      return endAct(act, 'they stood their ground', `${lead.name} tried to drive ${target.name} out, but ${defenders.length ? `${target.name.split(' ')[0]}'s kin stood with them` : `${target.name.split(' ')[0]} would not go`}`);
+    }
+    if (act.deed === 'attack') {
+      for (const o of here) o.fight ||= target;
+      if (lead.hp <= WORLD.people.flee * WORLD.people.hp) return endAct(act, 'beaten off', `${lead.name} attacked ${target.name} and was beaten off`, { level: 'goal' });
+      if (target.fleeUntil && target.inside) return endAct(act, 'they got away', `${lead.name} attacked ${target.name}, who got away`);
+      if (target.hp < WORLD.people.hp * 0.5 && !target.fight) return endAct(act, 'hurt them', `${lead.name} attacked ${target.name} and hurt them badly`, { level: 'goal' });
+    }
+  }
+  // driven out: they walk to the edge of the village and are gone
+  function expel(target, by) {
+    target.fight = null; target.act = null;
+    const exit = exits.sort((p, q) => dist(xy(p), target) - dist(xy(q), target))[0];
+    target.steer = { key: 'leave', tile: exit }; target.leaving = { by: by.id, exit };
+  }
+  function leavers() {
+    for (const a of present()) if (a.leaving && (tileOf(a) === a.leaving.exit || sim.t - (a.leavingSince ??= sim.t) > 240)) sim.removeAgent(a.id, 'driven out');
+  }
+
+  // ── people: born, grown, sick; raiders
+  function population(t) {
+    const P = WORLD.population, pop = sim.population;
+    // sickness spreads by meeting
+    for (const e of sim.lastEvents || []) {
+      const [x, y] = [sim.agents[e.speaker], sim.agents[e.listener]];
+      if (!x || !y) continue;
+      for (const [s, o] of [[x, y], [y, x]]) if (pop.sick[s.id] && !pop.sick[o.id] && !o.immune && rng.chance(P.catch)) pop.sick[o.id] = t + P.sickDays * MIN_PER_DAY;
+    }
+    if (t % MIN_PER_DAY) return;
+    // the day's load: how hard the LLM worked; too hard for too long, and sickness comes
+    const calls = (LLM.calls || 0) - (pop.callsAt ?? (LLM.calls || 0)); pop.callsAt = LLM.calls || 0;
+    const load = opts.load ? opts.load(sim) : calls;
+    pop.load.push(load);
+    pop.over = load > P.budget * P.over ? pop.over + 1 : 0;
+    if (pop.over >= P.overDays && !Object.keys(pop.sick).length) plague();
+    for (const [id, until] of Object.entries(pop.sick)) {
+      const a = sim.agents[id];
+      if (a.gone) { delete pop.sick[id]; continue; }
+      if (rng.chance(P.deathPerDay)) { delete pop.sick[id]; die(a, null); continue; }
+      if (t >= until) { delete pop.sick[id]; a.immune = true; }
+    }
+    // births and growing up
+    for (const house of new Set(present().map(a => a.home))) {
+      const here = present().filter(a => a.home === house && a.role !== 'child' && a.role !== 'stranger' && !a.raider);
+      const m = here.find(a => sexOf(a) === 'm'), f = here.find(a => sexOf(a) === 'f');
+      if (m && f && rng.chance(P.birthPerDay)) born(house, m, f);
+    }
+    for (const a of present()) if (a.role === 'child' && a.grownAt != null && t >= a.grownAt) { a.role = 'farmer'; a.workTile = rng.pick(map.fieldTiles); }
+    // too few: raiders
+    const adults = present().filter(a => a.role !== 'child').length;
+    if (adults < P.minAdults && t - pop.lastRaid > P.raidCooldown * MIN_PER_DAY) raid();
+    for (const a of present()) if (a.raider && t >= a.raider.settleAt) settle(a);
+  }
+  const sexOf = a => a.sex || (sim.agents.indexOf(a) % 2 ? 'f' : 'm');   // the old name lists alternate man, woman
+  function born(house, m, f) {
+    const sex = rng.chance(0.5) ? 'm' : 'f', given = rng.pick(sex === 'm' ? BOY : GIRL), d = xy(house.door);
+    const c = sim.addAgent({ name: `${given} ${m.family}`, family: m.family, role: 'child', sex, home: house, workTile: map.well, x: d.x, y: d.y, inside: house, enter: house,
+      shirt: m.shirt, hair: m.hair, skin: m.skin, hp: WORLD.people.hp, grownAt: sim.t + WORLD.population.growDays * MIN_PER_DAY,
+      disposition: Object.fromEntries(Object.keys(sim.dispositions[m.id]).map(k => [k, Math.max(0, Math.min(1, (sim.dispositions[m.id][k] + sim.dispositions[f.id][k]) / 2 + rng.normal() * 0.15))])) });
+    sim.population.born++;
+    record(sim, { kind: 'birth', level: 'step', text: `A child, ${given}, was born to ${m.name} and ${f.name}`, who: [m.id, f.id, c.id],
+      known: Object.fromEntries(present().filter(a => a.home === house).map(a => [a.id, 'was there'])) });
+  }
+  function plague() {
+    const pool = present().filter(a => !a.immune), first = [rng.pick(pool), rng.pick(pool)];
+    for (const a of first) sim.population.sick[a.id] = sim.t + WORLD.population.sickDays * MIN_PER_DAY;
+    sim.population.plagues = (sim.population.plagues || 0) + 1;
+    // a sickness is seen by all: everyone knows it has come (goal level: into the setting)
+    record(sim, { kind: 'sickness', level: 'goal', text: `A sickness came to Ashwick, ${first[0].name} among the first to take it`,
+      who: first.map(a => a.id), known: Object.fromEntries(present().map(a => [a.id, 'saw it'])) });
+  }
+  function raid() {
+    const P = WORLD.population, n = P.raid[0] + rng.int(P.raid[1] - P.raid[0] + 1), road = exits.filter(i => xy(i).x === W - 1);
+    sim.population.lastRaid = sim.t;
+    const band = [];
+    for (let i = 0; i < n; i++) {
+      const at = xy(rng.pick(road.length ? road : exits)), name = RAIDER_NAMES[(sim.population.raids || 0) * 3 + i % RAIDER_NAMES.length] || rng.pick(RAIDER_NAMES);
+      const a = sim.addAgent({ name: `${name} Seafarer`, family: 'Seafarer', role: 'raider', sex: i % 2 ? 'f' : 'm', home: map.buildings.find(b => b.kind === 'tavern'), workTile: map.well,
+        x: at.x, y: at.y, inside: null, shirt: '#7a2a2a', hair: '#c8b070', skin: '#d8b090', hp: WORLD.people.hp + 2,
+        disposition: { piety: 0.2, loyalty: 0.3, wariness: 0.8, grievance: 0.7, credulity: 0.4, neuroticism: 0.3 },
+        raider: { settleAt: sim.t + P.raidDays * MIN_PER_DAY }, lore: { public: 'one of the raiders who came up the eastern road', private: 'Your band came for food and a place to winter. If you cannot take it, you will make it yours.' } });
+      band.push(a);
+    }
+    sim.population.raids = (sim.population.raids || 0) + 1;
+    // the band goes for whoever is out
+    for (const a of band) { const v = outside().filter(o => !o.raider && o.role !== 'child').sort((p, q) => dist(p, a) - dist(q, a))[0]; if (v) a.fight = v; }
+    record(sim, { kind: 'raid', level: 'goal', text: `Raiders came up the eastern road: ${band.map(a => a.name.split(' ')[0]).join(', ')}`,
+      who: band.map(a => a.id), known: Object.fromEntries(present().map(a => [a.id, 'saw it'])) });
+  }
+  // raiders who live through it stay: an empty house if there is one, else the tavern; they're villagers now
+  function settle(a) {
+    const empty = map.buildings.filter(b => b.kind === 'house' && !present().some(o => o.home === b && !o.raider));
+    const house = empty[0] || a.home;
+    a.raider = null; a.role = 'farmer'; a.home = house; a.fight = null; a.steer = null; a.workTile = rng.pick(map.fieldTiles);
+    a.lore = { public: 'came with the raiders, and stayed', private: 'You came with the raiders and stayed. Some here will never forgive it; some need your hands for the spring.' };
+    if (!sim.population.settled?.[house.id]) {
+      (sim.population.settled ||= {})[house.id] = true;
+      record(sim, { kind: 'settled', level: 'goal', text: `Raiders who stayed have taken ${empty[0] ? 'an empty house' : 'lodging at the tavern'} in Ashwick`,
+        who: [a.id], known: Object.fromEntries(present().map(o => [o.id, 'saw it'])) });
+    }
+  }
+
+  return {
+    tick(t) {
+      if (!WORLD.on) return;
+      creatures(t); people(t); leavers(); population(t);
+    },
+    spawn, plague, raid, expel,
+  };
+}

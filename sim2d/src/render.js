@@ -87,7 +87,7 @@ export function drawFrame(g, bg, sim, lens, alpha) {
 
   // occupants of buildings: one pixel each above the door, coloured by their belief
   const occupants = new Map();
-  for (const a of sim.agents) if (a.inside) {
+  for (const a of sim.agents) if (a.inside && !a.gone) {
     const list = occupants.get(a.inside) || [];
     list.push(a); occupants.set(a.inside, list);
   }
@@ -154,6 +154,7 @@ function drawFocus(g, sim, lens, alpha) {
   g.fillRect(0, 0, g.canvas.width, g.canvas.height);
   const inside = new Map();
   for (const a of sim.agents) {
+    if (a.gone) continue;   // dead, driven out, left (world version)
     const s = stance(a);
     if (!s) continue;
     if (a.inside) { inside.set(a.inside, (inside.get(a.inside) || []).concat(s)); continue; }
@@ -176,6 +177,7 @@ function drawFocus(g, sim, lens, alpha) {
 export function pick(sim, mx, my, alpha) {
   let best = null, bestD = 7;
   for (const a of sim.agents) {
+    if (a.gone) continue;   // dead, driven out, left (world version)
     if (a.inside) continue;
     const { cx, cy } = agentScreenPos(a, alpha);
     const d = Math.hypot(mx - cx, my - (cy - 2));

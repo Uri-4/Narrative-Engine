@@ -346,11 +346,18 @@ const MOVES = {
   ask: 'ask {person} what they know about {about}',
   confront: 'confront {person} about {about}',
   tell: 'tell {person}, who has authority, about {about}',
+  question: 'question {person} hard about {about}, to get out what they hide',
   done: 'stop: your aim is met, or you have done all that talking can do',
 };
 // not offered yet: they need moves the sim can't make (all 12 plans on run v21-seek-c were "watch", and went stale)
 //   watch: 'watch {person} or {place} at a time, to find something out',  meet: 'call those with you to meet at {place}',
-const TALK_MOVES = new Set(['convince', 'ask', 'confront', 'tell']);
+const TALK_MOVES = new Set(['convince', 'ask', 'confront', 'tell', 'question']);
+// ── deeds (world version): moves that aren't talk, registered by a world module (world/world.js) as data:
+//   DEEDS[name] = { text: 'what it is, with {person} / {kind} / {about}', target: 'person' | 'kind', begin(sim, id, step) }
+// The planner offers them beside the talk moves; MIND.targets(sim) adds what can be named besides villagers (a kind of
+// creature: "the wild hogs"). The world carries a deed out and reports back with deedDone().
+export const DEEDS = {};
+const movesNow = () => { const { done, ...talk } = MOVES; return { ...talk, ...Object.fromEntries(Object.entries(DEEDS).map(([k, d]) => [k, d.text])), done }; };
 const PLACES = ['the tavern', 'the chapel', 'the manor', 'the smithy', 'the old well', 'the mill', 'the low fields', 'the eastern road', 'home'];
 export function planPrompt(sim, id) {
   const a = sim.agents[id], m = mindOf(sim, id), g = m.goal;
@@ -379,13 +386,13 @@ export function planPrompt(sim, id) {
     (g.group && withMe.length < 3 ? `This needs others, and you have ${withMe.length ? 'only ' + withMe.length : 'no one'} with you: ` +
       `unless something more pressing has happened, your next step is to convince someone to join you` +
       (same.length ? `, best one of those who think as you do` : `, someone who isn't against you and hasn't refused`) + ` (not someone already with you).\n` : '') +
-    `Choose your next step, one of:\n${Object.entries(MOVES).map(([k, t]) => `- ${k}: ${t}`).join('\n')}\n` +
+    `Choose your next step, one of:\n${Object.entries(movesNow()).map(([k, t]) => `- ${k}: ${t.replace('{kind}', '{person}')}`).join('\n')}\n` +
     `person: who it involves (a name from the villagers, or "none"); place: where, if it matters; about: what, in a few words; ` +
     `step: the step in at most 12 words, as you'd put it to yourself ("get Simon to stand with me at the reeve's door").` }];
 }
 const planSchema = (sim, deep) => ({ type: 'object', properties: {
   ...(deep ? { thinking: { type: 'string' } } : {}),
-  move: { type: 'string', enum: Object.keys(MOVES) }, person: { type: 'string', enum: [...sim.agents.filter(x => !x.gone && x.role !== 'child').map(x => x.name), 'none'] },
+  move: { type: 'string', enum: Object.keys(movesNow()) }, person: { type: 'string', enum: [...new Set([...sim.agents.filter(x => !x.gone && x.role !== 'child').map(x => x.name), ...(MIND.targets?.(sim) || []), 'none'])] },
   place: { type: 'string', enum: [...PLACES, 'none'] }, about: { type: 'string' }, step: { type: 'string' } },
   required: [...(deep ? ['thinking'] : []), 'move', 'person', 'place', 'about', 'step'] });
 // ── the objective: one thing that must come true next to bring the outcome closer (a state of affairs, not an action).
@@ -430,6 +437,12 @@ export async function planStep(sim, id, opts = {}) {
   const r = await generate(msgs, { format: planSchema(sim, deep), temperature: 0.3, seed: opts.seed, model: MIND.planModel || undefined, max: deep ? 400 : undefined });
   if (r?.move === 'done') return { move: 'done', text: r.step?.trim() || 'stop', t: sim.t };
   if (!r?.step?.trim()) return null;
+  if (DEEDS[r.move]) {   // a deed: at a villager, or at a kind of thing the world has
+    const d = DEEDS[r.move], who = sim.agents.find(x => x.name === r.person && x.id !== id && !x.gone), kind = (MIND.targets?.(sim) || []).includes(r.person) ? r.person : null;
+    if (d.target === 'person' ? !who : !kind && !who) return null;
+    if (who && aboutSelf(sim.agents[id], who.name)) return null;
+    return { move: r.move, deed: true, person: who?.id ?? null, kind: who ? null : kind, about: r.about?.trim() || '', text: r.step.trim().replace(/\.$/, ''), t: sim.t, status: 'open' };
+  }
   const person = sim.agents.find(x => x.name === r.person && x.id !== id);
   if (TALK_MOVES.has(r.move) && !person) return null;   // a talk step needs someone to talk to (checked first: run v21-seek-i crashed)
   // asked within the day with no answer: Emma asked Wat 8 times running on run v21-seek-d
@@ -573,6 +586,7 @@ export async function runPlans(sim, opts = {}) {
       m.goal.step = st; out.push({ who: id, why, step: st });
       // a talk step: go and find them (village.js), for up to a day
       if (TALK_MOVES.has(st.move)) sim.agents[id].seek = { target: st.person, until: sim.t + 1440 };
+      else if (st.deed) DEEDS[st.move].begin(sim, id, st);   // the world carries it out, and calls deedDone
     }
   }
   sim.planQueue?.clear();
@@ -605,7 +619,40 @@ export async function joinVerdict(dialogue, asker, asked, aim, opts = {}) {
   return r?.answer === 'no' ? 'refused' : r?.answer === 'yes' ? 'agreed' : 'undecided';
 }
 
-const MOVE_SEEN = { confront: 'confront', tell: 'go to', ask: 'questioning', convince: 'trying to win over' };
+// a deed is over (world/world.js calls this): the step is done, the doer remembers it, the village learns of it through
+// the ledger and its news (born into those who did it, had it done to them, or saw it), and the doer plans again
+export function deedDone(sim, id, { result = '', text, did = [id], to = [], saw = [], level = 'step', question }) {
+  const m = mindOf(sim, id), g = m.goal, st = g?.step;
+  if (st?.deed) { st.status = 'done'; st.done = sim.t; st.result = result; }
+  remember(sim, id, `On ${when(sim.t)} ${text.replace(new RegExp(`^${sim.agents[id].name}\\b`), 'you')}.`);
+  const known = { ...Object.fromEntries(saw.map(k => [k, 'saw it'])), ...Object.fromEntries(to.map(k => [k, 'was there'])), ...Object.fromEntries(did.map(k => [k, 'did it'])) };
+  const e = record(sim, { kind: st?.move || 'deed', level, text, who: [...did, ...to], goal: g ? goalShot(sim, id, g) : null, cause: g ? causeOf(sim, id) : null, after: g?.last || null, known });
+  if (g) g.last = e.id;
+  spread(sim, sim.cat, e, id, question || `What happened when ${text.split(' ').slice(0, 6).join(' ')}?`, g?.from);
+  for (const k of to) remember(sim, k, `On ${when(sim.t)} ${text}.`);
+  if (g) needPlan(sim, id, `deed done${result ? ` (${result})` : ''}`);
+  return e;
+}
+// a world module gives someone a goal (a kin's vengeance, a raider's purpose): the same rules as any goal
+export const giveGoal = (sim, id, g) => setGoal(sim, id, { strength: 0.7, group: true, topic: null, from: null, ...g });
+const MOVE_SEEN = { confront: 'confront', tell: 'go to', ask: 'questioning', convince: 'trying to win over', question: 'questioning' };
+// questioned hard, someone may give up a secret (keepSecret): likelier the more standing the questioner has and the more
+// of their side are there, less the warier the questioned. The questioner then knows it; it's no longer kept from them.
+// PLACEHOLDER weights
+function pressSecret(sim, x, y) {
+  const kept = Object.entries(sim.secrets?.[y] || {});
+  if (!kept.length) return null;
+  const plot = mindOf(sim, x).goal?.plot && sim.plots?.find(p => p.id === mindOf(sim, x).goal.plot);
+  const with_ = plot ? witnesses(sim, x, y).filter(k => plot.members[k]).length : 0;
+  const p = Math.max(0.05, 0.25 + 0.3 * standingOf(sim, x) + 0.15 * with_ - 0.3 * sim.dispositions[y].wariness);
+  if (!makeRng(hashSeed(sim.seed, `press ${sim.t} ${x} ${y}`)).chance(p)) return null;
+  const [topic, sec] = kept[0];
+  delete sim.secrets[y][topic];
+  const e = sim.ledger?.find(l => l.id === sec.entry);
+  if (e) know(e, x, 'was told', sim.t);
+  remember(sim, y, `On ${when(sim.t)} ${sim.agents[x].name} got it out of you: ${sec.text}.`);
+  return sec.text;
+}
 async function stepOutcome(sim, rec, opts, cat) {
   for (const [x, y] of [[rec.a, rec.b], [rec.b, rec.a]]) {
     const m = mindOf(sim, x), st = m.goal?.step;
@@ -637,7 +684,8 @@ async function stepOutcome(sim, rec, opts, cat) {
     const reply = rec.dialogue.split('\n').filter(l => l.toLowerCase().startsWith(first(Y).toLowerCase() + ':')).map(l => l.slice(l.indexOf(':') + 1).trim());
     const words = reply.length ? ` ${first(Y)} said: "${reply.join(' ').split(/\s+/).slice(0, 30).join(' ')}${reply.join(' ').split(/\s+/).length > 30 ? '...' : ''}"` : '';
     remember(sim, x, `On ${when(sim.t)} you ${st.text.replace(/^./, c => c.toLowerCase())}${result ? `: ${first(Y)} ${result}` : ''}.${words}`);
-    if (st.move !== 'convince') remember(sim, y, `On ${when(sim.t)} ${X.name} came to you: ${st.move === 'confront' ? 'confronted you' : st.move === 'ask' ? 'asked what you knew' : 'told you'} about ${st.about || m.goal.aim}.`);
+    if (st.move === 'question') { const got = pressSecret(sim, x, y); result = got ? `admitted that ${got.replace(/^./, c => c.toLowerCase())}` : 'gave nothing away'; }
+    if (st.move !== 'convince') remember(sim, y, `On ${when(sim.t)} ${X.name} came to you: ${st.move === 'confront' ? 'confronted you' : st.move === 'ask' ? 'asked what you knew' : st.move === 'question' ? 'questioned you hard' : 'told you'} about ${st.about || m.goal.aim}.`);
     rec.minds.push({ who: x, step: st.text, move: st.move, with: y, result });
     if (cat) for (const w of news(sim, cat, rec, x, y, st, result, m.goal) || []) {
       const r = await react(sim, w, goalShot(sim, x, m.goal), w === y ? `${X.name} came to you to ${m.goal.aim}` : `saw ${X.name} ${MOVE_SEEN[st.move]} ${Y.name}`);
@@ -661,7 +709,8 @@ function news(sim, cat, rec, x, y, st, result, goal) {
   if (!MIND.news) return;
   const X = sim.agents[x].name, Y = sim.agents[y].name, about = st.about || goal.aim;
   const [label, question] =
-    st.move === 'confront' ? [`${X} confronted ${Y} about ${about}`, `Why did ${first(sim.agents[x])} confront ${first(sim.agents[y])}?`]
+    st.move === 'question' ? [`${X} questioned ${Y} hard about ${about}${/^admitted/.test(result) ? `, and ${first(sim.agents[y])} ${result}` : ''}`, `What did ${first(sim.agents[x])} want out of ${first(sim.agents[y])}?`]
+    : st.move === 'confront' ? [`${X} confronted ${Y} about ${about}`, `Why did ${first(sim.agents[x])} confront ${first(sim.agents[y])}?`]
     : st.move === 'tell' ? [`${X} went to ${Y} about ${about}`, `What did ${first(sim.agents[x])} tell ${first(sim.agents[y])}?`]
     : st.move === 'ask' ? [`${X} has been asking ${Y} about ${about}`, `Why is ${first(sim.agents[x])} asking about ${about}?`]
     : result === 'agreed' ? [`${Y} has joined ${X} to ${goal.aim}`, `What are ${first(sim.agents[x])} and ${first(sim.agents[y])} planning?`]

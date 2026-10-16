@@ -26,6 +26,7 @@ export const LORE = {
 import { NAMES, oe } from './village.js';
 let oeLore = null;
 const lore = () => NAMES.style === 'oe' ? (oeLore ||= Object.fromEntries(Object.entries(LORE).map(([k, v]) => [oe(k), { public: oe(v.public), private: oe(v.private) }]))) : LORE;
-export const loreOf = a => lore()[a.name] || null;
+// (someone who arrived mid-run carries their own: a.lore, world version)
+export const loreOf = a => a.lore || lore()[a.name] || null;
 // the "People" paragraph for the setting: what everyone knows about each other
-export const peopleText = agents => agents.filter(a => lore()[a.name]).map(a => `${a.name}: ${lore()[a.name].public}`).join('; ');
+export const peopleText = agents => agents.filter(a => !a.gone && loreOf(a)).map(a => `${a.name}: ${loreOf(a).public}`).join('; ');

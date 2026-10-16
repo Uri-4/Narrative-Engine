@@ -157,6 +157,7 @@ export function createVillage(map, seed, pop = {}) {
         : { key: `seek${sought.id}`, tile: Math.round(sought.y) * map.W + Math.round(sought.x) }) : a.steer ? { key: `steer${a.steer.key}`, ...a.steer } : scheduleFor(a, hour, weekday);
       if (plan.key !== a.goalKey) setGoal(a, plan);
       else if (sought && !sought.inside && !a.inside) a.goal = a.anchor = Math.round(sought.y) * map.W + Math.round(sought.x);   // follow
+      else if (!sought && a.steer?.tile != null && !a.inside) a.goal = a.anchor = a.steer.tile;   // a moving mark (a fight)
       if (a.busy > 0 && --a.busy === 0) a.talkingWith = -1;
       moveAgent(a);
     }
@@ -170,7 +171,7 @@ export function createVillage(map, seed, pop = {}) {
     }
 
     // outdoor encounters: proximity
-    const out = live.filter(a => !a.inside && !a.acting);   // (acting: busy with a deed, world/acts.js)
+    const out = live.filter(a => !a.inside && !a.act && !a.fight && !a.leaving);   // (not in the middle of a deed or a fight: world/world.js)
     for (let i = 0; i < out.length; i++) {
       const a = out[i];
       if (a.busy) continue;
