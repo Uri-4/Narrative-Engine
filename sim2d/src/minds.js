@@ -458,8 +458,21 @@ export async function planStep(sim, id, opts = {}) {
     const d = DEEDS[r.move], who = sim.agents.find(x => x.name === r.person && x.id !== id && !x.gone), kind = (MIND.targets?.(sim) || []).includes(r.person) ? r.person : null;
     if (d.target === 'person' ? !who : !kind && !who) return null;
     if (who && aboutSelf(sim.agents[id], who.name)) return null;
+    // a step worded as talk is talk, whatever move was picked (run w5: "convince Hild to join in driving out the hogs"
+    // came as drive_out, and Aldred drove his own kinswoman out of Ashwick)
+    const talk = who && TALK_WORDS.find(([re]) => re.test(r.step.trim()));
+    if (talk) return planTalk(sim, id, { ...r, move: talk[1] });
+    // harm to your own kin or those with you only if the aim names them
+    const plot = g0(sim, id)?.plot && sim.plots.find(p => p.id === g0(sim, id).plot);
+    if (who && d.harms && (who.family === sim.agents[id].family || plot?.members[who.id]) && !new RegExp(`\\b${first(who)}\\b`, 'i').test(g0(sim, id).aim)) return null;
     return { move: r.move, deed: true, person: who?.id ?? null, kind: who ? null : kind, about: r.about?.trim() || '', text: r.step.trim().replace(/\.$/, ''), t: sim.t, status: 'open' };
   }
+  return planTalk(sim, id, r);
+}
+const g0 = (sim, id) => mindOf(sim, id).goal;
+const TALK_WORDS = [[/^(convince|persuade|urge|beg|plead with|win over|get \w+( \w+)? to)\b/i, 'convince'], [/^(ask|find out)\b/i, 'ask'],
+  [/^confront\b/i, 'confront'], [/^question\b/i, 'question'], [/^(tell|warn|explain|talk|speak|discuss)\b/i, 'tell']];
+function planTalk(sim, id, r) {
   const person = sim.agents.find(x => x.name === r.person && x.id !== id);
   if (TALK_MOVES.has(r.move) && !person) return null;   // a talk step needs someone to talk to (checked first: run v21-seek-i crashed)
   // asked within the day with no answer: Emma asked Wat 8 times running on run v21-seek-d
@@ -495,7 +508,9 @@ function endGoal(sim, id, how, met = false, cat = null, opts = {}) {
   const m = mindOf(sim, id), g = m.goal; if (!g) return;
   remember(sim, id, met ? `On ${when(sim.t)} what you wanted came about: ${g.aim}.` : `On ${when(sim.t)} you stopped trying to ${g.aim}: ${how}.`);
   (sim.goalsDone ||= []).push({ t: sim.t, who: id, aim: g.aim, how, met, plot: g.plot, objectives: g.objectives });
-  const plot = g.plot && sim.plots.find(p => p.id === g.plot), starts = plot && plot.members[id]?.part === 'started it';
+  // a plotline met by any of its members is met for all (run w5: Hild, Godwin and Godgifu each recorded "Aldred drove
+  // Hild out" as their own outcome, at 06:00, 12:00 and 18:00)
+  const plot = g.plot && sim.plots.find(p => p.id === g.plot && p.status !== 'over'), starts = plot && (plot.members[id]?.part === 'started it' || met);
   // in the ledger: a plotline's end is news (it spreads); a lone villager's end, or a member leaving, stays with them
   const X = sim.agents[id].name, text = met ? (opts.news || `${X} got what they wanted: to ${g.aim}`) : `${X} gave up trying to ${g.aim}`;
   const known = starts ? circle(sim, id) : { [id]: 'did it' };

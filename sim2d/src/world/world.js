@@ -31,14 +31,16 @@ export const WORLD = {
       wary: 3,             // tiles: keeps away from people unless angry (it takes a hunt, or bad luck, to corner one)
       spoil: 120,          // minutes in the fields before it's a ruined patch (news)
       breed: { everyDays: 5, max: 9 },
-      comeBack: { afterDays: 4, count: 3 } },   // gone from these parts, more come out of the woods after a while (w2: hunted out on day 1, never back)
+      comeBack: { afterDays: 4, count: 3 },   // gone from these parts, more come out of the woods after a while (w2: hunted out on day 1, never back)
+      scatter: true,       // one of them killed, the rest near break and run (w5: one hunt killed 3 of 4 on day 1, the herd fought to the last)
+      hide: 12 },          // hours a hog that ran home lies low in the thicket, past finding
   },
   start: { boar: 4 },
   people: { hp: 10, damage: [1, 3], reach: 1.3, flee: 0.5, rally: 7 },   // flee: run at half health (0.35: hogs killed 3 on day 1 of w3)   // rally: tiles from which kin and plot-mates come
   deeds: {
     hunt:      { text: 'hunt {kind} with whoever will come', target: 'kind', party: 4, hours: 5 },
-    attack:    { text: 'attack {person}, with whoever is with you', target: 'person', party: 3, hours: 4 },
-    drive_out: { text: 'drive {person} out of Ashwick, with enough people behind you', target: 'person', party: 4, hours: 6 },
+    attack:    { text: 'attack {person}, with whoever is with you', target: 'person', harms: true, party: 3, hours: 4 },
+    drive_out: { text: 'drive {person} out of Ashwick, with enough people behind you', target: 'person', harms: true, party: 4, hours: 6 },
   },
   stranger: { name: 'Wilfrith', family: 'Wanderer', public: 'a stranger who came up the eastern road a week ago and lodges at the tavern',
     private: 'You fled the market town owing money to a hard man, and you have told no one here your real name.' },
@@ -152,6 +154,7 @@ export function createWorld(sim, opts = {}) {
       b.dead = true; b.diedAt = sim.t;
       if (killer?.act) killer.act.kills++;
       const left = sim.creatures.filter(c => c.kind === b.kind && !c.dead).length;
+      if (WORLD.kinds[b.kind].scatter) for (const c of sim.creatures) if (c.kind === b.kind && !c.dead && dist(c, b) <= WORLD.kinds[b.kind].rouse) { c.state = 'flee'; c.foe = null; }
       if (!left) record(sim, { kind: 'end of a kind', level: 'goal', text: `The last of the ${WORLD.kinds[b.kind].many} near Ashwick was killed${killer ? ` by ${killer.name}` : ''}`,
         who: killer ? [killer.id] : [], known: Object.fromEntries(witnessesAt(b, 8).map(k => [k, 'saw it'])) });
       return;
@@ -217,7 +220,8 @@ export function createWorld(sim, opts = {}) {
         if (strike(c, foe, k.reach, k.damage)) { c.calmAt = t + k.calm; if (foe.hp < hp0 && k.hitAndRun && rng.chance(k.hitAndRun)) { c.state = 'flee'; c.foe = null; } }
         continue;
       }
-      if (c.state === 'flee') { stepTo(c, c.home, k.speed * 1.8); if (tileOf(c) === c.home) c.state = 'roam'; continue; }
+      if (c.state === 'flee') { stepTo(c, c.home, k.speed * 1.8); if (tileOf(c) === c.home) { c.state = k.hide ? 'hidden' : 'roam'; c.hiddenUntil = t + (k.hide || 0) * 60; } continue; }
+      if (c.state === 'hidden') { if (t < c.hiddenUntil) continue; c.state = 'roam'; }
       // roam: in its foraging hours to the crops, else home to the trees; wary of people
       const [from, to] = k.forageHours || [0, 24], foraging = from > to ? hour >= from || hour < to : hour >= from && hour < to;
       const close = k.wary && outside().filter(a => dist(a, c) <= k.wary).sort((p, q) => dist(p, c) - dist(q, c))[0];
@@ -282,7 +286,7 @@ export function createWorld(sim, opts = {}) {
     const lead = sim.agents[act.lead], here = act.party.map(k => sim.agents[k]).filter(o => !o.gone);
     if (lead.gone) return endAct(act, 'the leader fell', `${lead.name} fell`);
     if (act.deed === 'hunt') {
-      const prey = sim.creatures.filter(c => c.kind === act.kind && !c.dead).sort((x, y) => dist(x, lead) - dist(y, lead))[0];
+      const prey = sim.creatures.filter(c => c.kind === act.kind && !c.dead && c.state !== 'hidden').sort((x, y) => dist(x, lead) - dist(y, lead))[0];
       const k = WORLD.kinds[act.kind];
       if (!prey || t > act.until || lead.hp <= WORLD.people.flee * WORLD.people.hp) {
         const n = act.kills, others = here.length - 1;
