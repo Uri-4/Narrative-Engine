@@ -1,0 +1,118 @@
+seed 5, 28 villagers, voicing 3.4000000000000004% of adult talks, lens "evidence"
+
+── day 0 02:21 · Osric Marsh & Alice Marsh · open · BORN
+   Osric: I'm troubled by the state of Wat's fields, their crops so blighted this year it's a wonder he'll make ends meet come winter.
+   Alice: I did notice Wat's cow was dead last night, must be a sign of hard times coming for him, perhaps we should offer some help.
+   Osric: I'd like to know who might have taken the animal in the first place, if it wasn't just eaten by wolves.
+   Alice: You look concerned about Wat's fields and his livelihood; that poor man is struggling enough without losing his only cow.
+   ⇒ born      Alice Marsh: "Wat's cow was dead last night."
+   ⇒ vague     Osric Marsh: "Wat's fields are blighted this year."  [not a claim: only repeats the setting, which everyone already knows]
+   ⇒ vague     Osric Marsh: "Someone took the animal before it died from wolves."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Alice Marsh: "Alice is concerned about Wat's struggles."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 0 11:55 · Tom Brook & Giles Ashby · t1 · BORN
+   Tom: I don't know what's going on with that cow, but I did see Piers Thatch's dogs barking loud near the Ashby place last night, and Wat Hale was already out by the well this morning before it died.
+   Giles: That sounds like trouble. You're sure those dogs weren't just chasing a stray rabbit?
+   Tom: I don't know about rabbits, but I've seen Piers's dogs around here for weeks now; they always seem to be looking for something.
+   Giles: You can't be sure what those dogs were after, but if they're always sneaking onto my land, it's likely they found out why the well is tasting of iron.
+   ⇒ born      Tom Brook: "Tom knows Piers has lost dogs"
+   ⇒ born      Giles Ashby: "Wat Hale found out why the well is tasting of iron."
+   ⇒ born      Tom Brook: "Piers Thatch's dogs were barking loud"
+
+── day 0 14:40 · Beatrix Fenn & Giles Ashby · open · BORN
+   Beatrix: What's that business about Tom saying Piers has lost dogs, you think there's truth in it?
+   Giles: Don't know much about what Tom says, always been a gossipmonger.
+   Beatrix: It sounds like a bit of spiteful talk to me. What would make Piers lose dogs anyway?
+   Giles: Maybe it's not the only reason, though; I did see Piers and Tom talking near the stream yesterday, and Wat Hale was there too, whispering to Piers by himself.
+   ⇒ born      Beatrix Fenn: "Wat Hale was with Piers near stream"
+   ⇒ born      Giles Ashby: "Tom is a gossipmonger."
+   ⇒ born      Giles Ashby: "Piers and Tom talk alone"
+   ⇒ duplicate Beatrix Fenn: "Piers has lost dogs."  ≈ n2 (shares 100% of its words)
+
+── day 1 03:06 · Simon Fenn & Beatrix Fenn · t1 · BORN
+   Simon: I saw Wat just now, he was muttering something about his fields and I think he might've been trying to hide something, what do you make of it?
+   Beatrix: I wonder if that has anything to do with the well tasting so iron-like by the chapel, Wat's always seemed a bit too quiet about things around here.
+   Simon: I don't know about the well, but the only thing I'm certain of is that Wat's farm is in shambles this year and I'm surprised anyone would be thinking of complaining about something else.
+   Beatrix: You'd think Piers Thatch would be complaining loudly about his fields too, but he's the one who's been talking about Wat being guilty, like that would come as a surprise.
+   ⇒ born      Simon Fenn: "Wat's farm is in shambles"
+   ⇒ born      Simon Fenn: "Simon saw something"
+   ⇒ born      Beatrix Fenn: "Wat is guilty."
+   ⇒ vague     Beatrix Fenn: "The well tastes iron-like at the chapel."  [not a claim: only repeats the setting, which everyone already knows]
+
+── day 1 06:00 · Lettice Ashby & Giles Ashby · t2 · BORN
+   Lettice: Can't say I've noticed anything different about the well myself, just heard some folks saying it's always been a bit murky in there.
+   Giles: Murky, is it? Some folks say Wat Hale was with Piers Thatch near the stream last week, right before this happened.
+   Lettice: Some people might be trying to stir up trouble where none exists, don't you think?
+   Giles: It's hard to keep a straight head when people are talking about something like this, and the more they say it, the less I believe them.
+   ⇒ born      Giles Ashby: "Has a hard head"
+   ⇒ born      Lettice Ashby: "The well is murky."
+   ⇒ restated  Giles Ashby: "Wat Hale was near the stream last week."  ≈ n5 (shares 67% of its words)
+   ⇒ vague     Lettice Ashby: "Some people are trying to stir up trouble."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 1 07:00 · Piers Thatch & Beatrix Fenn · t1 · BORN
+   Piers: I've asked Wat Hale about his fields and he just shook his head, said the crops were too far gone to save anyway.
+   Beatrix: That's hard on him, but if the crops really are that bad, it doesn't help anyone.
+   Piers: It's true, though - I've seen Wat trying to salvage what he can in his other fields. Still, sometimes I think traders come through here and take more than they pay for.
+   Beatrix: You seem rather keen on blaming the traders, but if we're being honest, isn't it just common sense that when you bring in a heavy load of goods, some of them bound to get damaged or go missing?
+   ⇒ born      Beatrix Fenn: "The traders take more than they pay for in the village."
+   ⇒ born      Piers Thatch: "Traders bring in heavy loads of goods that bound to get damaged or go missing."
+   ⇒ born      Beatrix Fenn: "Common sense dictates that some goods will be lost when brought into a new location."
+   ⇒ born      Piers Thatch: "Wat Hale's crops are too far gone to save."
+
+── day 1 07:13 · Piers Thatch & Tom Brook · t3 · BORN
+   Piers: I've been seeing Wat Hale around the stream lately and he's not exactly one for idle chit-chat, so I don't know what to make of all these rumors about him being with me.
+   Tom: You seem a bit shaken by it, as if you think this might be something to do with your wife Rose.
+   Piers: I'm not sure why you'd jump to conclusions like that. I'm just saying, Wat's a hard man to read, and the stream was one of our usual meeting spots when we were farming the low fields together.
+   Tom: You're being a bit too evasive for my liking - what's going on at that stream that you need to be so secretive about?
+   ⇒ born      Tom Brook: "Piers' wife Rose might be involved in the rumors about Wat Hale."
+   ⇒ born      Piers Thatch: "Wat Hale is a hard man to read."
+   ⇒ duplicate Tom Brook: "Piers hides at stream"  ≈ n5 (shares 67% of its words)
+   ⇒ restated  Piers Thatch: "Piers sees Wat Hale around stream"  ≈ n5 (shares 67% of its words)
+
+── day 1 10:18 · Piers Thatch & Isolde Thatch · t1 · BORN
+   Piers: I've been out in the stream all morning and I could swear I saw Wat near there yesterday, and I was alone then.
+   Isolde: You look at me with a serious expression, your eyes narrowing slightly.
+   Piers: I'm not saying it means anything, but the stream's been swollen since the rain came, it could've washed him in.
+   Isolde: You seem troubled by something and I don't know if it's related or not, but it feels like there's more to what you're saying than you're letting on.
+   ⇒ born      Isolde Thatch: "Piers' expression, Isolde notices serious"
+   ⇒ born      Piers Thatch: "Rain swelled the stream"
+   ⇒ born      Isolde Thatch: "Piers hides something"
+   ⇒ restated  Piers Thatch: "Piers saw Wat near stream"  ≈ n5 (shares 80% of its words)
+
+── day 1 11:15 · Piers Thatch & Beatrix Fenn · t1 · BORN
+   Piers: I've seen nothing, just the usual noise from Wat Hale's fields this morning - too much work for anyone to be slacking off.
+   Beatrix: You seem a bit... anxious about it all, considering Wat didn't even take his own crops in this poor harvest season.
+   Piers: It's not just Wat's fields that are suffering, it's the whole village. I'd rather not speculate on what might have happened to some poor cow when there's so much food going hungry already.
+   Beatrix: You seem too quick to let things slide, considering you're a farmer who's lost livestock himself - what if it's not just about the cow?
+   ⇒ born      Beatrix Fenn: "Piers lets things slide too quickly"
+   ⇒ born      Piers Thatch: "Poor harvest season"
+   ⇒ born      Beatrix Fenn: "Piers is anxious about the situation"
+   ⇒ born      Piers Thatch: "Wat Hale has been slacking off."
+
+── day 1 11:28 · Piers Thatch & Tom Brook · t3 · BORN
+   Piers: I've been busy trying to salvage what's left of the harvest, not having much time for dogs lately.
+   Tom: You look a bit frazzled, like you could use some extra hands around your farm right now. What must be eating into your time so much?
+   Piers: It's the miller, always demanding his due, and the villagers expect me to have food on their table.
+   Tom: You're not used to having a business partner like him, are you? Always wanting more and asking less in return. I've seen how that miller has been treating everyone else, maybe he's just trying to level the playing field.
+   ✦ Tom Brook is angry
+   ⇒ born      Tom Brook: "The miller levels the playing field"
+   ⇒ born      Tom Brook: "The miller treats everyone unfairly"
+   ⇒ born      Piers Thatch: "Piers will provide food"
+   ⇒ born      Piers Thatch: "Piers owes more to miller"
+
+   ✦ day 1 12:00 Isolde Thatch resolves to see Piers punished
+   ✦ day 1 12:00 Emma Reeve resolves to see Piers punished
+   ✦ day 1 12:00 Beatrix Fenn resolves to see Piers punished
+   ✦ day 1 12:00 Tom Brook resolves to see Piers punished
+   ✎ day 1 12:00 Isolde Thatch now works toward: Find proof of Piers' wrongdoing
+   ✎ day 1 12:00 Isolde Thatch plans (Tom Brook joined): ask · find out if Wat knows Piers' location
+── day 1 12:09 · Wat Hale & Osric Marsh · t1 · BORN
+   Wat: I reckon it's just the usual gossip, some folks trying to cause trouble for us.
+   Osric: I don't know, you've been acting mighty strange lately yourself, selling off your livestock in hasty batches and leaving town on nights when most folk are still out.
+   Wat: You'd think a man's own business is private, what with our taxes due soon and Lord Garen's men eyeing every penny we have.
+   Osric: I'm not one for spreading rumors, but it seems like the Lord's men are making life very difficult for you all, and now your livestock is gone. Is that a part of the problem?
+   ⇒ born      Wat Hale: "Lord's men trouble him"
+   ⇒ born      Wat Hale: "Lord Garen's men are troublesome for Wat"
+   ⇒ born      Osric Marsh: "Wat has been leaving town on nights when most folk are still out."
+   ⇒ born      Osric Marsh: "Wat has been selling livestock in batches"
+

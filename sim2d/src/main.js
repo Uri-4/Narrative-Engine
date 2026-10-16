@@ -10,6 +10,8 @@ import { LLM, villagerReply } from './llm.js';
 import { chatSystem, toneNote } from './chat.js';
 import { Catalogue } from './catalogue.js';
 import { BIRTH, voice, wantsVoice, capture, hearChat } from './births.js';
+import { MIND, mindOf, goalPull, updateMinds, runPlans } from './minds.js';
+import { isCommon } from './ledger.js';
 import { describeDisposition } from './dispositions.js';
 import { makeRng, hashSeed } from './rng.js';
 
@@ -46,6 +48,9 @@ const chats = new Map();
 const queueCap = () => Math.max(1, Math.min(20, Number($('#queue-cap').value) || 3));
 // belief births: voiced conversations queue up here; the clock keeps running while the LLM works
 let cat, voiceRng, talkQueue = [], voicing = false, birthsOn = false, epoch = 0, topicCount = 0, catDirty = true;
+// minds (minds.js): every MIND.every sim minutes goals are looked at and planned, in the same queue as voiced talks
+// (Ollama runs one request at a time)
+let mindsDue = false, nextMinds = 0, mindsBusy = false, mindsSig = '';
 let tab = store.get('tab') || 'village', needsDraw = true, lastDraw = 0, feedHover = false;
 // Dormant claims: still in the sim (latent, they can come back), only tucked away in the catalogue, bios and charts.
 // Rule: a day old and held by at most one villager (main view or doubt) under the rule being viewed, so the
@@ -99,6 +104,8 @@ function reset(days = 390 / 1440) {
   cat = new Catalogue(sim);
   voiceRng = makeRng(hashSeed(sim.seed, 'births'));
   talkQueue = []; epoch++; catDirty = true;
+  mindsDue = false; nextMinds = Math.ceil((sim.t + 1) / MIND.every) * MIND.every; mindsSig = '';
+  sim.extraPull = (a, t) => goalPull(sim, a, t);
   // with nothing to start from, nothing happens unless conversations can make beliefs
   if (!scenario.claims.length && !$('#births-on').checked) { $('#births-on').checked = true; $('#births-on').dispatchEvent(new Event('change')); }
   // at most 3 waiting: at high speed the village talks faster than the LLM can listen, so extras are skipped
@@ -368,6 +375,7 @@ function bioHtml(a) {
     <p><b>Temperament</b> <span class="muted">(placeholder traits)</span>: ${esc(describeDisposition(d))}</p>
     <p class="tech-line">${Object.entries(d).map(([k, v]) => `${k} ${v.toFixed(2)}`).join(' · ')}</p>
     <p><b>Household</b>: the ${esc(a.family)} family, ${esc(a.role)}${kin ? `. Kin: ${kin}` : ''}</p>
+    ${MIND.on ? mindBio(a) : ''}
     <p><b>Believes now</b> <span class="muted">under ${esc(lensModel().def.name)}</span></p>
     ${now ? `<ul>${now}</ul>` : '<p class="muted">No opinions yet.</p>'}
     <p><b>Came up with</b></p>${made ? `<ul>${made}</ul>` : '<p class="muted">Nothing of their own yet.</p>'}
@@ -375,6 +383,14 @@ function bioHtml(a) {
     <p><b>Conversations overheard</b></p>${talks ? `<ul class="bio-talks">${talks}</ul>` : '<p class="muted">None voiced yet.</p>'}`;
 }
 
+function mindBio(a) {
+  const m = mindOf(sim, a.id), known = (sim.ledger || []).filter(e => e.known[a.id]);
+  return `<p><b>Mind</b>${m.mood ? ` <span class="muted">· ${esc(m.mood.kind)}</span>` : ''}</p>` +
+    (m.goal ? `<div class="small" style="margin-left:1em">${goalHtml(a.id, m.goal)}</div>` : '<p class="muted small">No goal.</p>') +
+    (m.memory.length ? `<details class="small"><summary class="muted">Remembers (${m.memory.length})</summary><ul>${m.memory.map(x => `<li>${esc(x.text)}</li>`).join('')}</ul></details>` : '') +
+    (known.length ? `<details class="small"><summary class="muted">Knows of ${known.length} thing${known.length > 1 ? 's' : ''} that happened</summary><ul>${known.slice(-8).reverse().map(e =>
+      `<li><span class="t">${fmtTime(e.t)}</span> ${esc(e.text)} <span class="muted">(${esc(HOW[e.known[a.id].how] || e.known[a.id].how)})</span></li>`).join('')}</ul></details>` : '');
+}
 function whereText(a) {
   if (you.talking === a.id && a.busy > 0) return 'talking with you';
   if (a.inside) return PLACES[a.inside.kind] || `in the ${a.inside.kind}`;
@@ -574,6 +590,13 @@ function feedLine(e) {
   } else if (e.kind === 'reinvented') {
     li.className = 'belief-ev';
     body = `✺ <b>${name(e.listener)}</b> arrived at “${esc(claimLabel(e.claim))}” on their own <i class="tech-inline">reinvented</i>`;
+  } else if (e.kind === 'ledger') {
+    li.className = 'belief-ev born';
+    body = `📜 ${esc(e.text)} <i class="tech-inline">happened</i>`;
+  } else if (e.kind === 'mind') {
+    li.className = 'belief-ev';
+    body = e.ev === 'react' ? `✦ <b>${name(e.who)}</b> ${e.side === 'for' ? 'joins' : 'stands against'}: ${esc(e.aim)} <i class="tech-inline">${esc(e.how)}</i>`
+      : `✦ <b>${name(e.who)}</b> resolves to ${esc(e.aim)}${e.plot ? ` <i class="tech-inline">plotline ${esc(e.plot)}</i>` : ''}`;
   } else if (e.speaker === undefined) {
     body = `✦ <b>${name(e.listener)}</b> was told “${esc(claimLabel(e.claim))}” <i class="tech-inline">${esc(e.kind)}</i>`;
   } else {
@@ -688,7 +711,15 @@ async function voiceQueue() {
   voicing = true;
   const mine = epoch;
   // paused means paused: nothing is voiced (and nothing born) until the clock runs again
-  while (talkQueue.length && mine === epoch && playing) {
+  while ((talkQueue.length || mindsDue) && mine === epoch && playing) {
+    if (mindsDue) {
+      mindsDue = false; mindsBusy = true;
+      try { await updateMinds(sim, { seed: sim.seed, cat }); if (mine === epoch) await runPlans(sim, { seed: sim.seed, cat }); }
+      catch (err) { console.error('minds', err); }
+      mindsBusy = false;
+      if (mine !== epoch) break;
+      continue;
+    }
     // a talk queued more than a sim day ago is stale: the village has moved on, drop it
     while (talkQueue.length && sim.t - talkQueue[0].t > MIN_PER_DAY) talkQueue.shift();
     if (!talkQueue.length) break;
@@ -713,6 +744,7 @@ function birthsStatus() {
   const e = talkQueue[0];
   const fails = cat.talks.slice(-3).filter(r => r.outcome === 'failed').length;
   $('#births-status').innerHTML = !birthsOn ? 'off'
+    : mindsBusy ? 'minds: looking at goals and planning…'
     : e ? `listening to ${first(e.speaker)} and ${first(e.listener)}… (${talkQueue.length - 1} of ${queueCap() - 1} more waiting)`
     : fails >= 2 ? `the LLM isn't answering. Is Ollama running <b>${esc(LLM.model)}</b>?`
     : `on: ${cat.list().filter(c => c.origin.kind !== 'scenario').length} born so far`;
@@ -814,7 +846,45 @@ function refreshPane() {
   else if (tab === 'people') updateCards();
   else if (tab === 'log') updateFeed();
   else if (tab === 'beliefs') renderCatalogue();
+  else if (tab === 'minds') renderMinds();
 }
+
+// ---------- minds: goals, plotlines, the ledger ----------
+const pct = x => `${Math.round(x * 100)}%`;
+const HOW = { 'did it': 'did it', 'was there': 'was there', 'saw it': 'saw it', 'with them': 'were with them', heard: 'heard it told' };
+function goalHtml(id, g) {
+  const st = g.step, plot = g.plot && sim.plots?.find(p => p.id === g.plot);
+  return `<b>${esc(g.aim)}</b> <span class="muted">· ${pct(g.strength)} set on it${plot ? ` · in plotline ${esc(plot.id)}` : ''}${g.vs ? ' · a stand against' : ''}</span>` +
+    (g.objective ? `<div><span class="muted">Working toward:</span> ${esc(g.objective)}</div>` : '') +
+    (st ? `<div><span class="muted">${st.status === 'open' ? 'Next step' : 'Last step'}:</span> ${esc(st.text)}${st.person != null ? ` <span class="muted">(${esc(st.move)} ${who(st.person)})</span>` : ''}${st.status === 'done' ? ' <span class="muted">· done</span>' : ''}</div>` : '') +
+    ((g.objectives || []).length ? `<div class="muted small">Before: ${g.objectives.map(o => `${o.status === 'got' ? '✓' : '✗'} ${esc(o.text)}`).join(' · ')}</div>` : '');
+}
+function ledgerHtml(e) {
+  const adults = sim.agents.filter(a => a.role !== 'child').length;
+  const by = {};
+  for (const [i, k] of Object.entries(e.known)) (by[k.how] ||= []).push(+i);
+  const n = Object.keys(e.known).length;
+  return `<li><span class="t">${fmtTime(e.t)}</span> ${isCommon(sim, e) ? '★ ' : ''}${esc(e.text)} <span class="muted">· ${esc(e.kind)}</span>
+    <details><summary class="muted small">known by ${n} of ${adults}</summary><div class="small">${Object.entries(by).map(([k, ids]) =>
+      `<div><span class="muted">${esc(HOW[k] || k)}:</span> ${ids.map(i => who(i)).join(', ')}</div>`).join('')}</div></details></li>`;
+}
+function renderMinds() {
+  $('#minds-off').hidden = MIND.on;
+  const goals = Object.entries(sim.mind || {}).filter(([, m]) => m.goal);
+  const sig = [sim.ledger?.length, sim.planLog?.length, sim.plots?.length, goals.map(([i, m]) => i + m.goal.aim + m.goal.objective + m.goal.step?.status + Math.round(m.goal.strength * 20)).join()].join('|');
+  if (sig === mindsSig) return;
+  mindsSig = sig;
+  $('#minds-goals').innerHTML = goals.length ? goals.sort((a, b) => b[1].goal.strength - a[1].goal.strength).map(([i, m]) =>
+    `<li data-k="g${i}">${who(+i, sim.agents[+i].name)}${m.mood ? ` <span class="muted">(${esc(m.mood.kind)})</span>` : ''}: ${goalHtml(+i, m.goal)}</li>`).join('')
+    : '<li class="muted">No one has a goal yet. Goals come from strong beliefs (held by 30% of the village), from saying a plan out loud, or from reacting to someone else\'s.</li>';
+  $('#minds-plots').innerHTML = (sim.plots || []).length ? [...sim.plots].reverse().map(p =>
+    `<li data-k="${esc(p.id)}"><b>${esc(p.id)}</b> ${esc(p.aim)} <span class="muted">· ${esc(p.status)}${p.vs ? ' · a stand against' : ''}${p.ended ? ` · ${p.ended.met ? 'came about' : 'ended: ' + esc(p.ended.how)}` : ''}</span>
+      <div class="small">${Object.entries(p.members).map(([i, x]) => `${who(+i)} <span class="muted">(${esc(x.part)})</span>`).join(', ')}` +
+      `${Object.keys(p.refused || {}).length ? ` <span class="muted">· refused:</span> ${Object.keys(p.refused).map(i => who(+i)).join(', ')}` : ''}</div></li>`).join('')
+    : '<li class="muted">None yet. A goal that needs others becomes a plotline once someone joins.</li>';
+  $('#ledger').innerHTML = (sim.ledger || []).length ? [...sim.ledger].reverse().map(ledgerHtml).join('') : '<li class="muted">Nothing has happened yet.</li>';
+}
+document.querySelector('[data-pane="minds"]').addEventListener('click', e => { const w = e.target.closest('.who'); if (w) select(Number(w.dataset.id)); });
 
 // ---------- the setting, editable ----------
 // Your own text for each start (kept in this browser) replaces the scenario's setting. It takes effect for the next
@@ -938,7 +1008,8 @@ function frame(now) {
     let n = 0;
     while (acc >= 1 && n < 3000) { sim.step(); acc -= 1; n++; }
     if (acc >= 1) acc = 0;   // fell behind: drop time rather than spiral
-    if (talkQueue.length) voiceQueue();   // (also resumed here after a pause)
+    if (MIND.on && sim.t >= nextMinds) { mindsDue = true; nextMinds = (Math.floor(sim.t / MIND.every) + 1) * MIND.every; }
+    if (talkQueue.length || mindsDue) voiceQueue();   // (also resumed here after a pause)
   }
   const alpha = playing ? Math.min(1, acc) : 1;
   if (moveYou(dt)) needsDraw = true;
@@ -970,12 +1041,14 @@ if (q.get('seed')) $('#seed').value = q.get('seed');
 $('#queue-cap').value = store.get('queueCap') || 3;
 $('#turns').value = BIRTH.turns = store.get('turns') || BIRTH.turns;
 // storyline engine switches (remembered in this browser). Defaults = the overnight version (16 Oct): everything on.
-const STORY_DEFAULTS = { salience: true, hearsay: true, thoughts: true, hearSaid: true, director: true, gossipCheck: true, gistStyle: 'plain' };
+const STORY_DEFAULTS = { salience: true, hearsay: true, thoughts: true, hearSaid: true, director: true, gossipCheck: true, gistStyle: 'plain', minds: false };
 { const read = () => { try { return JSON.parse(localStorage.getItem('storyOpts') || '{}'); } catch { return {}; } };
   const apply = o => {
     o = { ...STORY_DEFAULTS, ...o };
     BIRTH.hearsay = !!o.hearsay; BIRTH.thoughts = !!o.thoughts; BIRTH.hearSaid = !!o.hearSaid; BIRTH.director = !!o.director;
     BIRTH.gossipCheck = o.gossipCheck ?? true;
+    MIND.on = !!o.minds; mindsSig = '';
+    if (MIND.on && sim) nextMinds = Math.max(nextMinds, Math.ceil((sim.t + 1) / MIND.every) * MIND.every);
     BIRTH.gist = (o.gistStyle ?? 'plain') !== 'off'; BIRTH.gistStyle = o.gistStyle && o.gistStyle !== 'off' ? o.gistStyle : 'plain';
     LLM.judgeModel = o.judgeModel?.trim() || null;
     if (sim) sim.salience = o.salience ? 1 : 0;

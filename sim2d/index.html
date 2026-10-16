@@ -44,6 +44,7 @@
       <button data-tab="village">Village</button>
       <button data-tab="people">People</button>
       <button data-tab="beliefs">Beliefs <span id="beliefs-dot" class="dot" hidden></span></button>
+      <button data-tab="minds">Minds</button>
       <button data-tab="log">Log</button>
       <button data-tab="settings">Settings</button>
     </nav>
@@ -93,6 +94,20 @@
       <ol id="overheard"></ol>
     </section>
 
+    <section data-pane="minds">
+      <h2>Minds</h2>
+      <p class="muted small" id="minds-off">Off. Switch on <b>Goals, plots and the ledger</b> under Settings → Storyline engine (needs Ollama,
+        and the planner model <b>qwen2.5:7b</b>). Goals are checked every 6 sim hours; the clock keeps running while they're planned.</p>
+      <h3 class="sub">Goals</h3>
+      <p class="muted small">What each villager wants to come about, what they're working toward now, and their next step. Click a name to select them.</p>
+      <ol id="minds-goals" class="minds-list"></ol>
+      <h3 class="sub">Plotlines</h3>
+      <ol id="minds-plots" class="minds-list"></ol>
+      <h3 class="sub">The ledger</h3>
+      <p class="muted small">What has actually happened, newest first, and who knows it: by doing it, being there, seeing it, or hearing
+        it told. Villagers are told only what they know; what nearly everyone knows (★) goes into the setting.</p>
+      <ol id="ledger" class="minds-list"></ol>
+    </section>
     <section data-pane="log">
       <div class="row"><h2>Recent talk</h2>
         <label class="check"><input id="feed-voiced" type="checkbox"> only voiced 💬</label></div>
@@ -130,6 +145,7 @@
         <label class="check"><input type="checkbox" data-opt="thoughts"> Private thoughts <i class="tech-inline">worries, wants and secrets colour what they say (lore with the lore start)</i></label>
         <label class="check"><input type="checkbox" data-opt="hearSaid"> The listener takes in what was said</label>
         <label class="check"><input type="checkbox" data-opt="director"> Story director <i class="tech-inline">voices clashes between people who disagree about a hot question</i></label>
+        <label class="check"><input type="checkbox" data-opt="minds"> Goals, plots and the ledger <i class="tech-inline">strong beliefs give goals; villagers plan steps, act on them, and react to what they see and hear (Minds tab)</i></label>
         <label class="check"><input type="checkbox" data-opt="gossipCheck"> Gossip check <i class="tech-inline">claims with no blame or secret are born weak</i></label>
         <label>Shortening <select data-opt="gistStyle"><option value="off">off (as said)</option><option value="faithful">faithful</option><option value="plain">plain</option><option value="edgy">edgy (gossip's edge)</option></select></label>
         <label>Model for judging claims <input data-opt="judgeModel" type="text" placeholder="same as dialogue model (e.g. qwen2.5:7b)"></label>
