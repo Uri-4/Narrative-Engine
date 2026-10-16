@@ -3,7 +3,12 @@
 // Villagers know only part of it: what they did, were there for, saw, or heard. Hearing is the rumour system's job: an
 // entry with a news claim is known to anyone who has come to hold that claim (MIND.heldShare of what they hold on its
 // question); an entry without one (an objective, a lone villager giving up) stays with those it names.
-// Only what nearly everyone knows goes into the setting (LEDGER.common).
+// Two levels: 'step' (one villager went to another: "Isolde confronted Piers about the noises") and 'goal' (an objective
+// got or lost, a goal come about or given up: "Isolde found out where Piers was that night"). Each entry carries its
+// cause (the goal it was for, and who held it) and the entry before it in that goal's chain. Only those in on the goal
+// are told the cause; to everyone else it's just what happened.
+// Only goal-level entries that nearly everyone knows go into the setting (LEDGER.common): what the village as a whole
+// knows has happened, not who asked whom what.
 // PLACEHOLDER thresholds, the designer's call.
 export const LEDGER = {
   common: 0.9,     // share of adults who must know an entry for it to be in the setting, as common knowledge
@@ -11,9 +16,9 @@ export const LEDGER = {
   shown: 5,        // most entries shown to a villager at once
 };
 
-export function record(sim, { kind, text, who = [], claim = null, goal = null, known = {} }) {
+export function record(sim, { kind, level = 'step', text, who = [], claim = null, goal = null, cause = null, after = null, known = {} }) {
   sim.ledger ||= [];
-  const e = { id: `L${sim.ledger.length + 1}`, t: sim.t, kind, text, who, claim, goal, known: {} };
+  const e = { id: `L${sim.ledger.length + 1}`, t: sim.t, kind, level, text, who, claim, goal, cause, after, known: {} };
   for (const [id, how] of Object.entries(known)) e.known[id] = { how, t: sim.t };
   sim.ledger.push(e);
   sim.pushLog?.({ t: sim.t, kind: 'ledger', entry: e.id, text });
@@ -38,13 +43,18 @@ export function hearLedger(sim, view, share) {
   return out;
 }
 
+// is this villager in on the goal behind an entry (they hold it, or are in its plot)?
+export const inOnIt = (sim, e, id) => !!e.cause && (e.cause.by === id || !!(e.cause.plot && sim.plots?.find(p => p.id === e.cause.plot)?.members[id]));
+// the entry as a villager knows it: with its cause only if they're in on it
+export const asKnown = (sim, e, id) => e.text + (inOnIt(sim, e, id) && e.cause.by !== id && !e.text.includes(e.cause.aim) ? `, for ${sim.agents[e.cause.by].name.split(' ')[0]}'s aim to ${e.cause.aim}` : '');
 // what a villager knows has happened lately, leaving out what they took part in (their own memory has that, in their words)
 export function knownText(sim, id) {
-  const es = (sim.ledger || []).filter(e => e.known[id] && !e.who.includes(id) && sim.t - e.t < LEDGER.recent * 1440 && !isCommon(sim, e));
-  return es.slice(-LEDGER.shown).map(e => `${e.text} (${e.known[id].how === 'saw it' ? 'you saw it' : 'you heard'})`).join('; ');
+  const es = (sim.ledger || []).filter(e => e.known[id] && !e.who.includes(id) && sim.t - e.t < LEDGER.recent * 1440 && !(e.level === 'goal' && isCommon(sim, e)));   // (those are in the setting)
+  const how = { 'saw it': 'you saw it', 'with them': 'you were with them', 'was there': 'you were there' };
+  return es.slice(-LEDGER.shown).map(e => `${asKnown(sim, e, id)} (${how[e.known[id].how] || 'you heard'})`).join('; ');
 }
 export const isCommon = (sim, e) => Object.keys(e.known).filter(i => sim.agents[+i]?.role !== 'child').length >= LEDGER.common * adults(sim).length;
 // the setting's line: what everyone knows has happened
 export function commonText(sim) {
-  return (sim.ledger || []).filter(e => isCommon(sim, e)).slice(-6).map(e => e.text).join('; ');
+  return (sim.ledger || []).filter(e => e.level === 'goal' && isCommon(sim, e)).slice(-6).map(e => e.text).join('; ');
 }

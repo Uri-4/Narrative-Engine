@@ -864,7 +864,8 @@ function ledgerHtml(e) {
   const by = {};
   for (const [i, k] of Object.entries(e.known)) (by[k.how] ||= []).push(+i);
   const n = Object.keys(e.known).length;
-  return `<li><span class="t">${fmtTime(e.t)}</span> ${isCommon(sim, e) ? '★ ' : ''}${esc(e.text)} <span class="muted">· ${esc(e.kind)}</span>
+  return `<li data-k="${e.id}"${e.level === 'goal' ? ' class="goal-level"' : ''}><span class="t">${fmtTime(e.t)} ${e.id}</span> ${isCommon(sim, e) && e.level === 'goal' ? '★ ' : ''}${esc(e.text)} <span class="muted">· ${esc(e.kind)}</span>
+    ${e.cause ? `<div class="muted small">for ${who(e.cause.by)}'s aim to ${esc(e.cause.aim)}${e.after ? ` · follows ${esc(e.after)}` : ''}</div>` : ''}
     <details><summary class="muted small">known by ${n} of ${adults}</summary><div class="small">${Object.entries(by).map(([k, ids]) =>
       `<div><span class="muted">${esc(HOW[k] || k)}:</span> ${ids.map(i => who(i)).join(', ')}</div>`).join('')}</div></details></li>`;
 }

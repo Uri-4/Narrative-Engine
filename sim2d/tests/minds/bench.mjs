@@ -60,7 +60,7 @@ if (!only || only === 'plan') {
       const keep = MIND.planModel; MIND.planModel = model; const t0 = Date.now();
       const o = await planObjective(sim, id, { seed }); if (o?.next && o.status !== 'open') m.goal.objective = o.next;
       const st = await planStep(sim, id, { seed }); MIND.planModel = keep;
-      console.log(`  ${c.who}: ${c.aim}${c.with.length ? ` (with ${c.with.join(', ')})` : ''}\n     objective: ${o ? `[${o.status}${o.met ? ', outcome met' : ''}] ${m.goal.objective}` : '(failed)'}\n     → ${st ? `${st.move} ${st.person != null ? sim.agents[st.person].name : ''}${st.place ? ' @ ' + st.place : ''}: ${st.text}` : '(none)'}  [${((Date.now() - t0) / 1000).toFixed(1)} s]`);
+      console.log(`  ${c.who}: ${c.aim}${c.with.length ? ` (with ${c.with.join(', ')})` : ''}\n     objective: ${o ? `[${o.status}${o.met ? ', outcome met' : ''}] ${m.goal.objective}` : '(failed)'}${o?.news ? `\n     ledger: ${o.news}` : ''}\n     → ${st ? `${st.move} ${st.person != null ? sim.agents[st.person].name : ''}${st.place ? ' @ ' + st.place : ''}: ${st.text}` : '(none)'}  [${((Date.now() - t0) / 1000).toFixed(1)} s]`);
     }
   }
 }

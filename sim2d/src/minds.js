@@ -48,7 +48,7 @@ export const MIND = {
   heldShare: 0.3,      // you know of a step once its news is at least this share of what you hold on its question
   targetStrength: 0.7, // the one a goal is aimed at sets against it at this strength
   kinConviction: 0.6,
-  maxThwarted: 3,      // objectives lost before the goal is given up  // kin of the target lean against it, of the goal's holder for it, as if this sure
+  patience: 3,         // setbacks taken before giving up, for a middling villager holding a goal at 0.5; see patienceOf  // kin of the target lean against it, of the goal's holder for it, as if this sure
 };
 
 const DECLARE = /\b(i'm going to|i am going to|i'll|i will|i mean to|i want to|i intend|i've a mind to|let's|let us|meet me|come with me|join me|we're going to|we will|we'll|i've been meaning to|i've been thinking we should|i aim to|i mean to find)\b/i;
@@ -216,6 +216,15 @@ async function setGoal(sim, id, g) {
 // ── every MIND.every minutes: moods and goals fade; strong threads grant goals to their surest believers
 // the wronged and the angry act; the content and the loyal hold back
 export const driveOf = (conviction, d, mood) => conviction * (0.5 + 0.5 * d.grievance) * (mood?.kind === 'angry' ? 1 + 0.5 * mood.strength : 1) * (1.2 - 0.4 * d.loyalty);
+// how many setbacks (objectives lost, steps that got nowhere) a villager takes before giving a goal up: more for the
+// wronged and the angry and those set hard on it, fewer for the anxious, the afraid and the grieving (the user's rule, 16 Oct)
+// PLACEHOLDER weights
+export function patienceOf(sim, id) {
+  const d = sim.dispositions[id], m = mindOf(sim, id), g = m.goal, mood = m.mood;
+  const moodF = !mood ? 1 : mood.kind === 'angry' ? 1 + 0.4 * mood.strength : mood.kind === 'afraid' ? 1 - 0.3 * mood.strength : 1 - 0.2 * mood.strength;
+  const x = MIND.patience * (0.5 + (g?.strength ?? 0.5)) * (0.8 + 0.6 * d.grievance - 0.4 * d.neuroticism) * moodF;
+  return Math.max(1, Math.min(6, Math.round(x)));
+}
 // what someone sure of a strong thread would want to come of it, asked once per thread: the outcome, not the first step
 // (the aims used to come out as talk errands, "ask Wat Hale about iron taste": the prompt asked what they'd do, and forbade
 // any charge the belief didn't name. Both dropped on the user's call, 16 Oct)
@@ -354,7 +363,8 @@ const planSchema = sim => ({ type: 'object', properties: {
 // forms. Whether the outcome itself has come about is judged here too. No storyline is laid out ahead (an ordered list of
 // milestones was tried and dropped as a hard-coded storyline, the user's call, 16 Oct).
 const OBJ = { type: 'object', properties: { evidence: { type: 'string' }, objective_now: { type: 'string', enum: ['got it', 'lost it', 'still open'] },
-  outcome_come_about: { type: 'boolean' }, next_objective: { type: 'string' } }, required: ['evidence', 'objective_now', 'outcome_come_about', 'next_objective'] };
+  outcome_evidence: { type: 'string' }, outcome_come_about: { type: 'boolean' }, what_happened: { type: 'string' }, next_objective: { type: 'string' } },
+  required: ['evidence', 'objective_now', 'outcome_evidence', 'outcome_come_about', 'what_happened', 'next_objective'] };
 export async function planObjective(sim, id, opts = {}) {
   const a = sim.agents[id], m = mindOf(sim, id), g = m.goal, known = knownText(sim, id);
   const r = await generate([{ role: 'user', content: `In the medieval village of Ashwick, ${a.name} wants to ${g.aim}.` +
@@ -365,15 +375,19 @@ export async function planObjective(sim, id, opts = {}) {
     (g.objective ? `evidence: copy the words above that show "${g.objective}" has come true or can't, or "" if none do.\n` : `evidence: "".\n`) +
     (g.objective ? `objective_now: going only by the evidence, has "${g.objective}" come true (got it), become impossible or been ` +
       `refused for good (lost it), or neither yet (still open)?\n` : `objective_now: "still open".\n`) +
-    `outcome_come_about: going only by what has happened, has "${g.aim}" itself come about?\n` +
+    `outcome_evidence: copy the words above that show "${g.aim}" has itself fully come about (not just a step toward it), or "" if none do.\n` +
+    `outcome_come_about: going only by the outcome evidence, has it come about? A clue or a suspicion is not enough.\n` +
+    `what_happened: if the objective was got or lost, or the outcome came about: one plain sentence in the past tense, as the village ` +
+    `would tell it, saying what came about and who brought it about or stood in the way, by name. Otherwise "".\n` +
     ((g.objectives || []).length ? `Already done or failed: ${g.objectives.map(o => `${o.text} (${o.status === 'got' ? 'got' : 'failed'})`).join('; ')}.\n` : '') +
     `next_objective: the one thing that must come true next to bring it closer, and a step further than what is already got (not the same thing in other words): a state of affairs, not an action (who knows ` +
     `something, who believes it, who has taken a side, who has been made to answer, what has been found out), at most 12 words. ` +
     (g.objective ? `If objective_now is "still open", repeat the objective.` : '') }],
     { format: OBJ, temperature: 0.3, seed: opts.seed, model: MIND.planModel || undefined });
   if (!r) return null;
-  return { status: g.objective ? ({ 'got it': 'got', 'lost it': 'lost' }[r.objective_now] || 'open') : 'none', met: !!r.outcome_come_about,
-    next: (r.next_objective || '').trim().replace(/\.$/, '') };
+  // (met needs the evidence quoted: asked bare, Beatrix "found out who took the salt cart" from one sighting, tests/minds plan)
+  return { status: g.objective ? ({ 'got it': 'got', 'lost it': 'lost' }[r.objective_now] || 'open') : 'none', met: !!r.outcome_come_about && (r.outcome_evidence || '').trim().length > 10,
+    news: (r.what_happened || '').trim().replace(/\.$/, ''), next: (r.next_objective || '').trim().replace(/\.$/, '') };
 }
 // those who share a goal's news without a news claim (an objective): the holder and their plot
 const circle = (sim, id) => { const g = mindOf(sim, id).goal, plot = g?.plot && sim.plots?.find(p => p.id === g.plot);
@@ -392,7 +406,9 @@ export async function planStep(sim, id, opts = {}) {
   const g = mindOf(sim, id).goal, last = g.step;
   if (last?.status === 'done' && last.move === r.move && last.person === person?.id) {
     g.repeats = (g.repeats || 0) + 1;
-    if (g.repeats >= 2) return { move: 'done', text: `nothing more to gain from going to ${person.name} again`, t: sim.t };
+    // a setback, not the end: the objective counts as lost and a new one forms (ending the goal here cut Isolde's plot on
+    // run v24-ledger-a while she had objectives left)
+    if (g.repeats >= 2) { g.repeats = 0; return { move: 'setback', text: `going to ${person.name} again got nowhere`, t: sim.t }; }
   } else g.repeats = 0;
   const plot = mindOf(sim, id).goal.plot && sim.plots.find(p => p.id === mindOf(sim, id).goal.plot);
   if (r.move === 'convince' && plot && (plot.members[person.id] || plot.refused?.[person.id] != null)) return null;   // already in, or said no
@@ -402,21 +418,25 @@ export async function planStep(sim, id, opts = {}) {
   return { move: r.move, person: person?.id ?? null, place: r.place === 'none' ? null : r.place, about: r.about?.trim() || '', text: r.step.trim().replace(/\.$/, ''), t: sim.t, status: 'open' };
 }
 // a goal is over: remembered by its holder (and, for a plot's starter, by every member: the plot ends)
-function endGoal(sim, id, how, met = false, cat = null) {
+// what a ledger entry was for: the goal behind it (only those in on the goal are told this; see ledger.js knownText)
+const causeOf = (sim, id) => { const g = mindOf(sim, id).goal; return g ? { by: id, aim: g.aim, plot: g.plot || null } : null; };
+// a goal-level entry becomes news: a claim born into those who know it, so it spreads by talk like any other
+function spread(sim, cat, e, by, question, from) {
+  if (!cat || !MIND.news) return;
+  const c = cat.birth({ label: e.text, topic: null, newTopic: question, value: 0.7, from: from || null, origin: { kind: 'event', t: sim.t, by, with: by, move: e.kind } });
+  e.claim = c.id;
+  for (const k of Object.keys(e.known)) sim.whisper(+k, c.id, MIND.newsSelf, 'was there');
+}
+function endGoal(sim, id, how, met = false, cat = null, opts = {}) {
   const m = mindOf(sim, id), g = m.goal; if (!g) return;
   remember(sim, id, met ? `On ${when(sim.t)} what you wanted came about: ${g.aim}.` : `On ${when(sim.t)} you stopped trying to ${g.aim}: ${how}.`);
   (sim.goalsDone ||= []).push({ t: sim.t, who: id, aim: g.aim, how, met, plot: g.plot, objectives: g.objectives });
   const plot = g.plot && sim.plots.find(p => p.id === g.plot), starts = plot && plot.members[id]?.part === 'started it';
   // in the ledger: a plotline's end is news (it spreads); a lone villager's end, or a member leaving, stays with them
-  const X = sim.agents[id].name, text = met ? `${X}${starts ? ' and those with them' : ''} got what they wanted: to ${g.aim}` : `${X} gave up trying to ${g.aim}`;
+  const X = sim.agents[id].name, text = met ? (opts.news || `${X} got what they wanted: to ${g.aim}`) : `${X} gave up trying to ${g.aim}`;
   const known = starts ? circle(sim, id) : { [id]: 'did it' };
-  const e = record(sim, { kind: met ? 'outcome' : 'gave up', text, who: Object.keys(known).map(Number), known });
-  if (starts && cat && MIND.news) {
-    const c = cat.birth({ label: text, topic: null, newTopic: `What came of ${first(sim.agents[id])}'s plan to ${g.aim}?`, value: 0.7, from: g.from || null,
-      origin: { kind: 'event', t: sim.t, by: id, with: id, move: met ? 'outcome' : 'gave up' } });
-    e.claim = c.id;
-    for (const k of Object.keys(known)) sim.whisper(+k, c.id, MIND.newsSelf, 'was there');
-  }
+  const e = record(sim, { kind: met ? 'outcome' : 'gave up', level: 'goal', text, who: Object.keys(known).map(Number), known, cause: causeOf(sim, id), after: g.last || null });
+  if (starts) spread(sim, cat, e, id, `What came of ${first(sim.agents[id])}'s plan to ${g.aim}?`, g.from);
   if (starts) {
     plot.status = 'over'; plot.ended = { t: sim.t, how, met };
     for (const k of Object.keys(plot.members).map(Number).filter(k => k !== id)) {
@@ -428,32 +448,45 @@ function endGoal(sim, id, how, met = false, cat = null) {
   // the thread that gave it isn't handed out again to them
   if (g.from) ((sim.goalOver ||= {})[g.from] ||= {})[id] = sim.t;
 }
+// an objective got or lost: into the ledger (as news, worded as the village would tell it), into memory; a loss is a
+// setback, and past the villager's patience the goal is given up. Returns true if the goal ended.
+function settle(sim, id, status, news, cat, out, why, how = '') {
+  const m = mindOf(sim, id), g = m.goal, X = sim.agents[id].name;
+  const text = news || (status === 'got' ? `${X} brought about: ${g.objective}` : `${X} failed to bring about: ${g.objective}${how ? ` (${how})` : ''}`);
+  const e = record(sim, { kind: status === 'got' ? 'objective got' : 'setback', level: 'goal', text, who: [id], known: circle(sim, id), cause: causeOf(sim, id), after: g.last || null });
+  g.last = e.id;
+  if (status === 'got' || news) spread(sim, cat, e, id, `How did ${first(sim.agents[id])} come to ${status === 'got' ? 'it' : 'fail'}?`, g.from);
+  remember(sim, id, `On ${when(sim.t)} you ${status === 'got' ? 'got' : 'failed to get'}: ${g.objective}.`);
+  (g.objectives ||= []).push({ text: g.objective, status, t: sim.t, how });
+  out.push({ who: id, why, objective: g.objective, status });
+  const lost = g.objectives.filter(x => x.status === 'lost').length, limit = patienceOf(sim, id);
+  g.objective = null;
+  if (status === 'lost' && lost >= limit) { endGoal(sim, id, `set back ${lost} times`, false, cat); return true; }
+  return false;
+}
 // run the queued planner calls (at updateMinds: one model load for the batch); stale steps are planned again
 export async function runPlans(sim, opts = {}) {
   for (const [id, m] of Object.entries(sim.mind || {})) {
     const st = m.goal?.step;
     if (st?.status === 'open' && sim.t - st.t >= MIND.staleDays * 1440) needPlan(sim, +id, 'stale');
   }
-  const out = [];
+  const out = [], later = [];
   for (const [id, why] of sim.planQueue || []) {
     const m = mindOf(sim, id);
     if (!m.goal) continue;
     const t0 = Date.now(), g = m.goal, o = await planObjective(sim, id, opts);
-    if (o?.met) { out.push({ who: id, why, outcome: g.aim }); endGoal(sim, id, 'it came about', true, opts.cat); continue; }
-    if (o && (o.status === 'got' || o.status === 'lost')) {
-      const X = sim.agents[id].name;
-      record(sim, { kind: 'objective', text: o.status === 'got' ? `${X} got what they were after: ${g.objective}` : `${X} failed to bring about: ${g.objective}`,
-        who: [id], known: circle(sim, id) });
-      remember(sim, id, `On ${when(sim.t)} you ${o.status === 'got' ? 'got' : 'failed to get'}: ${g.objective}.`);
-      (g.objectives ||= []).push({ text: g.objective, status: o.status, t: sim.t });
-      out.push({ who: id, why, objective: g.objective, status: o.status });
-      if (o.status === 'lost' && g.objectives.filter(x => x.status === 'lost').length >= MIND.maxThwarted) { endGoal(sim, id, 'thwarted at every turn', false, opts.cat); continue; }
-      g.objective = null;
-    }
+    if (o?.met) { out.push({ who: id, why, outcome: g.aim }); endGoal(sim, id, 'it came about', true, opts.cat, { news: o.news }); continue; }
+    if (o && (o.status === 'got' || o.status === 'lost') && settle(sim, id, o.status, o.news, opts.cat, out, why)) continue;
     if (o?.next && (!g.objective || o.status !== 'open')) { g.objective = o.next; out.push({ who: id, why, newObjective: o.next }); }
     const st = await planStep(sim, id, opts);
     (sim.planLog ||= []).push({ t: sim.t, who: id, why, aim: g.aim, objective: g.objective, judged: o, step: st, ms: Date.now() - t0 });
-    if (st?.move === 'done') { out.push({ who: id, why, step: st }); endGoal(sim, id, st.text, false, opts.cat); continue; }
+    // the planner saying "done", or the same step again getting nowhere, is a setback: given up only past their patience
+    if (st?.move === 'done' || st?.move === 'setback') {
+      out.push({ who: id, why, step: st });
+      if (g.objective && settle(sim, id, 'lost', '', opts.cat, out, why, st.text)) continue;
+      if (!g.objective) { endGoal(sim, id, st.text, false, opts.cat); continue; }
+      later.push(id); continue;   // planned again at the next look (the queue is cleared below)
+    }
     if (st) {
       m.goal.step = st; out.push({ who: id, why, step: st });
       // a talk step: go and find them (village.js), for up to a day
@@ -461,6 +494,7 @@ export async function runPlans(sim, opts = {}) {
     }
   }
   sim.planQueue?.clear();
+  for (const id of later) needPlan(sim, id, 'setback');
   return out;
 }
 // should this meeting be voiced because one of them has a step naming the other?
@@ -560,8 +594,9 @@ function news(sim, cat, rec, x, y, st, result, goal) {
   const seen = witnesses(sim, x, y);
   for (const w of seen) sim.whisper(w, e.id, MIND.newsWitness, 'saw it');
   // the ledger: what happened, and who knows it so far (more will, by hearing, as the news claim spreads)
-  record(sim, { kind: st.move, text: label, who: [x, y], claim: e.id, goal: goalShot(sim, x, goal),
+  const le = record(sim, { kind: st.move, level: 'step', text: label, who: [x, y], claim: e.id, goal: goalShot(sim, x, goal), cause: causeOf(sim, x), after: goal.last || null,
     known: { [x]: 'did it', [y]: 'was there', ...Object.fromEntries(seen.map(w => [w, 'saw it'])) } });
+  goal.last = le.id;
   (rec.news ||= []).push({ claim: e.id, label: e.label, again: !!known, witnesses: seen });
   return [y, ...seen];
 }

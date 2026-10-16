@@ -204,3 +204,4 @@ h3.sub { font-size: 13px; margin: 12px 0 0; }
 .minds-list li { border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; line-height: 1.45; }
 .minds-list .t { font-family: var(--mono); color: var(--muted); margin-right: 6px; font-size: 11px; }
 .minds-list details summary { cursor: pointer; }
+.minds-list li.goal-level { border-color: var(--accent); font-weight: 600; } .minds-list li.goal-level div { font-weight: 400; }
