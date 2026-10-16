@@ -219,13 +219,14 @@ export const driveOf = (conviction, d, mood) => conviction * (0.5 + 0.5 * d.grie
 // what someone sure of a strong thread would want to come of it, asked once per thread: the outcome, not the first step
 // (the aims used to come out as talk errands, "ask Wat Hale about iron taste": the prompt asked what they'd do, and forbade
 // any charge the belief didn't name. Both dropped on the user's call, 16 Oct)
+// (the examples of outcomes were dropped: run v24-ledger-a turned a belief about the stream into "find out who fouled the well",
+// word for word from them)
 export async function threadAim(label, opts = {}) {
   const r = await generate([{ role: 'user', content: `In a medieval village, many people now believe: "${label}"\n\n` +
     `Some of them are sure enough to want something to come of it. What outcome would they want?\n` +
     `who: the person or group it is about, by name, or "none". outcome: what the believers want to bring about, as they would put it, ` +
-    `4 to 10 words, starting with a verb and naming who it is about. Outcomes differ: "find out who fouled the well", ` +
-    `"see Aldous made to answer for it", "drive the steward out of Ashwick", "clear Agnes's name", "warn the village about the bandits", ` +
-    `"stop the miller cheating the poor".\n` +
+    `4 to 10 words, starting with a verb and naming who it is about (no "them" or "their": name them). It might be finding out the truth, ` +
+    `someone made to answer for it, someone stopped or driven out, a wrong put right, a name cleared, or the village warned.\n` +
     `needs_others: does it need several villagers together?` }], { format: GOAL, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined });   // once per thread: the bigger model
   if (!r?.outcome?.trim()) return null;
   let aim = r.outcome.trim().replace(/\.$/, '').replace(/^to\s+/i, ''), who = r.who?.trim();
@@ -233,8 +234,19 @@ export async function threadAim(label, opts = {}) {
   // the model drops the subject ("driven out of the village", "be made to answer"): see who it's about made so
   if (who && /^(be |made |driven |stopped |brought |forced |punished |exposed |cast )/i.test(aim)) aim = `see ${who} ${aim.replace(/^be /i, '')}`;
   // "see them punished" with who = Piers → "see Piers punished"
-  if (who && !aim.toLowerCase().includes(who.toLowerCase())) aim = aim.replace(/\b(them|him|her)\b/i, who);
-  return { aim: aim.charAt(0).toLowerCase() + aim.slice(1), target: who, group: !!r.needs_others };
+  // ...and "clear his name" → "clear Giles Ashby's name"; an aim that still doesn't say who gets "about <who>" ("find out the truth")
+  // (who is sometimes the whole belief: used only when it's a name or two; named means any of its words is in the aim)
+  if (who && who.split(/\s+/).length > 3) who = null;
+  const names = who ? who.toLowerCase().split(/\s+/).filter(w => w.length > 2 && !['the', 'and'].includes(w)) : [];
+  if (who && !names.some(w => aim.toLowerCase().includes(w.replace(/s$/, '')))) {
+    const was = aim;
+    aim = aim.replace(/\b(his|their)\b/i, `${who}'s`);
+    if (aim === was) aim = aim.replace(/\b(them|him|her|she|he|they)\b/i, who);
+    if (aim === was && aim.split(/\s+/).length <= 5 && !/\babout\b/i.test(aim)) aim = `${aim} about ${who}`;
+  }
+  // a verb starts lower case; a name doesn't ("aldous faces justice")
+  if (!(opts.names || []).some(n => aim.startsWith(n))) aim = aim.charAt(0).toLowerCase() + aim.slice(1);
+  return { aim, target: who, group: !!r.needs_others };
 }
 const GOAL = { type: 'object', properties: { who: { type: 'string' }, outcome: { type: 'string' }, needs_others: { type: 'boolean' } }, required: ['who', 'outcome', 'needs_others'] };
 export async function updateMinds(sim, opts = {}) {
@@ -354,7 +366,8 @@ export async function planObjective(sim, id, opts = {}) {
     (g.objective ? `objective_now: going only by the evidence, has "${g.objective}" come true (got it), become impossible or been ` +
       `refused for good (lost it), or neither yet (still open)?\n` : `objective_now: "still open".\n`) +
     `outcome_come_about: going only by what has happened, has "${g.aim}" itself come about?\n` +
-    `next_objective: the one thing that must come true next to bring it closer: a state of affairs, not an action (who knows ` +
+    ((g.objectives || []).length ? `Already done or failed: ${g.objectives.map(o => `${o.text} (${o.status === 'got' ? 'got' : 'failed'})`).join('; ')}.\n` : '') +
+    `next_objective: the one thing that must come true next to bring it closer, and a step further than what is already got (not the same thing in other words): a state of affairs, not an action (who knows ` +
     `something, who believes it, who has taken a side, who has been made to answer, what has been found out), at most 12 words. ` +
     (g.objective ? `If objective_now is "still open", repeat the objective.` : '') }],
     { format: OBJ, temperature: 0.3, seed: opts.seed, model: MIND.planModel || undefined });

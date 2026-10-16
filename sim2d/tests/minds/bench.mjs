@@ -28,7 +28,7 @@ if (!only || only === 'reads') {
 }
 if (!only || only === 'threads') {
   console.log('\nthreads:');
-  for (const l of C.threads) { const g = await threadAim(l, { seed }); console.log(`  “${l}”\n     → ${g ? g.aim + (g.group ? ' [with others]' : ' [alone]') : '(none)'}`); }
+  for (const l of C.threads) { const g = await threadAim(l, { seed, names: ['Aldous', 'Giles', 'Piers', 'Tom', 'Lettice', 'Wat', 'Fenn'] }); console.log(`  “${l}”\n     → ${g ? g.aim + (g.group ? ' [with others]' : ' [alone]') : '(none)'}`); }
 }
 if (!only || only === 'drive') {
   console.log('\ndrive (conviction × temperament; takes the goal at 0.45+):');
