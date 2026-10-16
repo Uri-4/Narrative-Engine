@@ -1,0 +1,57 @@
+seed 7, 29 villagers, voicing 3.4000000000000004% of adult talks, lens "evidence"
+
+── day 0 00:03 · Tostig Brook & Osgyth Brook · open · BORN
+   Tostig: I heard Sigeric Fenn was seen talking to Leofrun Ashby yesterday about the missing salt cart.
+   Osgyth: That doesn't sound good; if it's true, and she's taking credit for the tax, then we'll all be in trouble.
+   Tostig: You must ask her directly, make sure you hear the truth from her lips.
+   Osgyth: I'll talk to her, but I've seen how Leofrun talks, and I'm not sure what she's thinking.
+   ⇒ born      Tostig Brook: "Salt cart missing"
+   ⇒ born      Osgyth Brook: "Leofrun Ashby takes tax credit"
+   ⇒ born      Tostig Brook: "Osgyth will talk to Leofrun Ashby"
+   ⇒ born      Osgyth Brook: "Leofrun Ashby talks in riddles"
+
+── day 0 18:57 · Oswin Thatch & Godgifu Thatch · t1 · BORN
+   Oswin: I'm worried sick about the salt cart, I've heard traders from the east say it's always a good sign when they pass through on time, but if it's not here now...
+   Godgifu: You don't know what you're talking about, it's just one cart of salt, who needs all that much?
+   Oswin: But it's not just the salt itself, it's what it means for our winter provisions and keeping the prices down. If traders aren't getting their shipments in on time, something must be amiss.
+   Godgifu: You'd think the traders would know better than to miss a shipment by now, especially not just this one cart of salt.
+   ⇒ born      Oswin Thatch: "Traders miss shipment on time"
+   ⇒ restated  Godgifu Thatch: "Traders miss shipment"  ≈ n5 (shares 100% of its words)
+   ⇒ vague     Godgifu Thatch: "Oswin doesn't know what he's talking about."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+   ⇒ vague     Oswin Thatch: "Oswin is worried about the salt cart."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 0 21:04 · Oswin Thatch & Godgifu Thatch · open · BORN
+   Oswin: The salt cart was never supposed to be late this time of year, and now I'm starting to wonder if it's even still on its way.
+   Godgifu: That's just like Leofrun Ashby saying her tithe is paid, but we all know the autumn tax has been falling short this year already.
+   Oswin: Maybe it's more than that - maybe she's trying to shift some of our troubles onto the cart. We can't afford the extra burden now, especially with harvests going bad all around us.
+   Godgifu: But if that's true, then I reckon Leofrun Ashby is more worried about keeping her own family fed than worrying about us.
+   ⇒ born      Oswin Thatch: "Oswin: The cart shifts troubles"
+   ⇒ born      Oswin Thatch: "Oswin: The salt cart will not arrive"
+   ⇒ born      Godgifu Thatch: "Leofrun Ashby starves her own kin"
+   ⇒ born      Godgifu Thatch: "Godgifu: Leofrun Ashby's tithe is unpaid"
+
+═ day 1 · 0 plotlines: none
+═   people 29 (0 born, 0 died, 0 driven out, 0 raids, 0 sicknesses) · 4 wild hogs · load 0 calls
+═   goals 0 · ended 0 (0 met) · ledger 0 · secrets 0 · communal 0 · live beliefs 9
+   ◇ day 1 00:03 Wild hogs rooted up Eadgyth Cotter's strip of the fields  [spoil; 1 know]
+   ◇ day 1 01:26 Wild hogs rooted up Aldred Cotter's strip of the fields  [spoil; 1 know]
+── day 1 06:44 · Godgifu Thatch & Sigeric Fenn · t2 · BORN
+   Godgifu: I don't know who's spreading that rumor about Leofrun Ashby taking tax credit, it seems like a lot of idle chatter to me.
+   Sigeric: I think someone at the tavern might be stirring it up.
+   Godgifu: You'd best look closer at Hild, not spread rumors just because she's always drinking there.
+   Sigeric: I'll keep my eyes on her, but if she is talking about Leofrun Ashby, I've seen her shouting at Aldred for being cheap. Maybe someone takes it out on him that way?
+   ⇒ born      Godgifu Thatch: "Hild spreads rumors about Leofrun Ashby"
+   ⇒ restated  Sigeric Fenn: "Leofrun Ashby is a gossip"  ≈ n2 (shares 67% of its words)
+   ⇒ restated  Godgifu Thatch: "Leofrun Ashby takes tax credit"  ≈ n2 (shares 100% of its words)
+   ⇒ vague     Sigeric Fenn: "Someone may take out their frustration on Aldred because of Hild's behavior."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 09:34 · Oswin Thatch & Sigeric Fenn · t1 · BORN
+   Oswin: What's the point in speculating? Leofrun Ashby must have a reason for not paying the tax yet.
+   Sigeric: We've heard reasons like that before and they never seemed to get us any salt.
+   Oswin: Perhaps if we had believed them, too. If there's nothing to be done about it now, what good is thinking?
+   Sigeric: Maybe Leofrun Ashby has good reason for not paying... yet.
+   ⇒ born      Sigeric Fenn: "Leofrun Ashby has not sent salt"
+   ⇒ born      Oswin Thatch: "Oswin: Leofrun Ashby's excuses are pointless now"
+   ⇒ restated  Sigeric Fenn: "Leofrun Ashby owes no tax yet"  ≈ n2 (shares 60% of its words)
+   ⇒ restated  Oswin Thatch: "Leofrun Ashby owes tax"  ≈ n2 (shares 75% of its words)
+

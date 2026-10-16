@@ -24,6 +24,8 @@ export const MIND = {
   goalFade: 0.85,      // goal strength kept per day (unless something feeds it)
   moodFade: 0.5,       // mood strength kept per day
   declared: 0.8,       // strength of a goal the villager said out loud
+  switchMargin: 0.15,  // PLACEHOLDER: a new goal must be this much stronger to replace the one held (at 0, long-a's villagers
+                       // swapped between 4 near-equal goals every 6 hours from day 17 and took no step: 2 plans on day 24)
   topicWeight: 3,      // how strongly a goal pulls talk toward its question (like salience)
   every: 360,          // sim minutes between looks for strong threads
   plotMin: 2,          // members for a group goal to count as a plotline
@@ -208,7 +210,7 @@ export async function readMind(name, lines, opts = {}) {
 // a villager takes up a goal: kept if stronger than the one they have; a group goal joins (or starts) a plotline
 async function setGoal(sim, id, g) {
   const m = mindOf(sim, id);
-  if (m.goal && m.goal.strength > g.strength && m.goal.aim !== g.aim) return false;
+  if (m.goal && m.goal.aim !== g.aim && g.strength < m.goal.strength + (g.part ? 0 : MIND.switchMargin)) return false;   // (won over in talk: no margin)
   // a refresh keeps what the goal has been through (step, repeats, said): rebuilt bare every 6 hours, its repeat count
   // never reached the limit and Isolde asked Wat the same thing 6 times (run v21-seek-g)
   const same = m.goal?.aim === g.aim;
