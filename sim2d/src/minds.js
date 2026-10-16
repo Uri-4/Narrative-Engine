@@ -140,7 +140,7 @@ export async function hearMinds(sim, rec, opts = {}, cat = null) {
     if (!lines.length) continue;
     const m = mindOf(sim, who.id);
     if (MIND.gate && !DECLARE.test(lines.join(' ')) && !m.goal && !sureBeliever(sim, who.id)) { rec.mindsSkipped = (rec.mindsSkipped || 0) + 1; continue; }
-    const r = await readMind(first(who), lines, opts);
+    const r = await readMind(first(who), lines, { ...opts, names: sim.agents.map(first) });
     rec.mindsRead = (rec.mindsRead || 0) + 1;
     if (!r) continue;
     if (r.feeling) {
@@ -198,7 +198,10 @@ export async function readMind(name, lines, opts = {}) {
   // the model's own aim was mostly one word ("Monitor", "Gather")
   const own = (r.plan_quote || '').trim().replace(/[.!?]+$/, '').replace(/^.*?\b(i'm going to|i am going to|i'll|i will|i mean to|i want to|i intend to|i've a mind to|let's|let us|we're going to|we will|we'll|i've been meaning to|we should)\s+/i, '');
   const a = own.split(/\s+/).length >= 3 && !/^(i|we|you)\b/i.test(own) ? own : r.aim?.trim().replace(/\.$/, '') || '';
-  const aim = DECLARE.test(said) && quoted && a.split(/\s+/).length >= 3 && !/^(yes|no|none|tell you|say|admit|ask you)\b/i.test(a) ? a.charAt(0).toLowerCase() + a.slice(1) : null;
+  // ...and says what or whom it's about: "give them that", "clear their names" became plotlines on the 40-day run (16 Oct):
+  // an aim leaning on them / that / it with no villager named in it is the talk's, not a goal
+  const vague = /\b(them|their|they|him|her|his|it|that|this|those|these)\b/i.test(a) && !(opts.names || []).some(n => new RegExp(`\\b${n}\\b`).test(a));
+  const aim = DECLARE.test(said) && quoted && !vague && a.split(/\s+/).length >= 3 && !/^(yes|no|none|tell you|say|admit|ask you)\b/i.test(a) ? a.charAt(0).toLowerCase() + a.slice(1) : null;
   return { feeling, aim, group: !!(aim && r.needs_others), quote: r.plan_quote?.trim() || '' };
 }
 
@@ -260,7 +263,8 @@ export async function threadAim(label, opts = {}) {
     `Some of them are sure enough to want something to come of it. What outcome would they want?\n` +
     `who: the person or group it is about, by name, or "none". outcome: what the believers want to bring about, as they would put it, ` +
     `4 to 10 words, starting with a verb and naming who it is about (no "them" or "their": name them). It might be finding out the truth, ` +
-    `someone made to answer for it, someone stopped or driven out, a wrong put right, a name cleared, or the village warned.\n` +
+    `someone made to answer for it, someone stopped or driven out, a wrong put right, a name cleared, the village warned, or a danger ` +
+    `or a pest got rid of. Only finding out the truth if the truth is really in doubt.\n` +
     `needs_others: does it need several villagers together?` }], { format: GOAL, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined });   // once per thread: the bigger model
   if (!r?.outcome?.trim()) return null;
   let aim = r.outcome.trim().replace(/\.$/, '').replace(/^to\s+/i, ''), who = r.who?.trim();
@@ -357,7 +361,11 @@ const TALK_MOVES = new Set(['convince', 'ask', 'confront', 'tell', 'question']);
 // The planner offers them beside the talk moves; MIND.targets(sim) adds what can be named besides villagers (a kind of
 // creature: "the wild hogs"). The world carries a deed out and reports back with deedDone().
 export const DEEDS = {};
-const movesNow = () => { const { done, ...talk } = MOVES; return { ...talk, ...Object.fromEntries(Object.entries(DEEDS).map(([k, d]) => [k, d.text])), done }; };
+// (a deed at a kind names what's there: "hunt {person}" read as hunting a villager, and the planner never chose it)
+const movesNow = sim => { const { done, ...talk } = MOVES, kinds = (sim && MIND.targets?.(sim)) || [];
+  // (deeds first: listed after the talk moves, Qwen took "convince" every time, tests 16 Oct)
+  return { ...Object.fromEntries(Object.entries(DEEDS).filter(([, d]) => d.target !== 'kind' || kinds.length)
+    .map(([k, d]) => [k, d.target === 'kind' ? d.text.replace('{kind}', `${kinds.join(' or ')} (person: ${kinds.join(' / ')})`) : d.text])), ...talk, done }; };
 const PLACES = ['the tavern', 'the chapel', 'the manor', 'the smithy', 'the old well', 'the mill', 'the low fields', 'the eastern road', 'home'];
 export function planPrompt(sim, id) {
   const a = sim.agents[id], m = mindOf(sim, id), g = m.goal;
@@ -383,16 +391,20 @@ export function planPrompt(sim, id) {
     (m.memory.length ? `What has happened so far: ${m.memory.map(x => x.text).join(' ')}\n` : '') +
     (knownText(sim, id) ? `What else you know has happened: ${knownText(sim, id)}.\n` : '') +
     `Villagers: ${people}.\n\n` +
-    (g.group && withMe.length < 3 ? `This needs others, and you have ${withMe.length ? 'only ' + withMe.length : 'no one'} with you: ` +
+    // (alone only: with the push at fewer than 3, the planner chose "convince" every time, even with a deed to hand)
+    (g.group && withMe.length < 1 ? `This needs others, and you have no one with you: ` +
       `unless something more pressing has happened, your next step is to convince someone to join you` +
       (same.length ? `, best one of those who think as you do` : `, someone who isn't against you and hasn't refused`) + ` (not someone already with you).\n` : '') +
-    `Choose your next step, one of:\n${Object.entries(movesNow()).map(([k, t]) => `- ${k}: ${t.replace('{kind}', '{person}')}`).join('\n')}\n` +
-    `person: who it involves (a name from the villagers, or "none"); place: where, if it matters; about: what, in a few words; ` +
+    (withMe.length >= 2 ? `You have ${withMe.length} with you: enough to act now, not just gather more.\n` : '') +
+    (Object.keys(DEEDS).length ? `Talk is not the only way: when talking has done what it can, or the matter is a deed, not a word, choose a deed.\n` : '') +
+    `Choose your next step, one of:\n${Object.entries(movesNow(sim)).map(([k, t]) => `- ${k}: ${t}`).join('\n')}\n` +
+    `person: who or what it is aimed at (a name from the villagers${(MIND.targets?.(sim) || []).length ? `, or one of: ${MIND.targets(sim).join(', ')}` : ''}, or "none"); the move must be the one the step is: ` +
+    `if the step is a hunt, the move is hunt; place: where, if it matters; about: what, in a few words; ` +
     `step: the step in at most 12 words, as you'd put it to yourself ("get Simon to stand with me at the reeve's door").` }];
 }
 const planSchema = (sim, deep) => ({ type: 'object', properties: {
   ...(deep ? { thinking: { type: 'string' } } : {}),
-  move: { type: 'string', enum: Object.keys(movesNow()) }, person: { type: 'string', enum: [...new Set([...sim.agents.filter(x => !x.gone && x.role !== 'child').map(x => x.name), ...(MIND.targets?.(sim) || []), 'none'])] },
+  move: { type: 'string', enum: Object.keys(movesNow(sim)) }, person: { type: 'string', enum: [...new Set([...sim.agents.filter(x => !x.gone && x.role !== 'child').map(x => x.name), ...(MIND.targets?.(sim) || []), 'none'])] },
   place: { type: 'string', enum: [...PLACES, 'none'] }, about: { type: 'string' }, step: { type: 'string' } },
   required: [...(deep ? ['thinking'] : []), 'move', 'person', 'place', 'about', 'step'] });
 // ── the objective: one thing that must come true next to bring the outcome closer (a state of affairs, not an action).
