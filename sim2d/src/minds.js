@@ -251,7 +251,9 @@ export async function threadAim(label, opts = {}) {
     const was = aim;
     aim = aim.replace(/\b(his|their)\b/i, `${who}'s`);
     if (aim === was) aim = aim.replace(/\b(them|him|her|she|he|they)\b/i, who);
-    if (aim === was && aim.split(/\s+/).length <= 5 && !/\babout\b/i.test(aim)) aim = `${aim} about ${who}`;
+    // ...unless it already names a villager ("find Piers' whereabouts" with who = Isolde became "... about Isolde Thatch", run v25)
+    const namesSomeone = (opts.names || []).some(n => new RegExp(`\\b${n}\\b`).test(aim));
+    if (aim === was && !namesSomeone && aim.split(/\s+/).length <= 5 && !/\babout\b/i.test(aim)) aim = `${aim} about ${who}`;
   }
   // a verb starts lower case; a name doesn't ("aldous faces justice")
   if (!(opts.names || []).some(n => aim.startsWith(n))) aim = aim.charAt(0).toLowerCase() + aim.slice(1);
@@ -483,8 +485,9 @@ export async function runPlans(sim, opts = {}) {
     // the planner saying "done", or the same step again getting nowhere, is a setback: given up only past their patience
     if (st?.move === 'done' || st?.move === 'setback') {
       out.push({ who: id, why, step: st });
-      if (g.objective && settle(sim, id, 'lost', '', opts.cat, out, why, st.text)) continue;
-      if (!g.objective) { endGoal(sim, id, st.text, false, opts.cat); continue; }
+      // (settle clears the objective: checking it afterwards ended every goal at its first setback, run v25-patience-a)
+      if (g.objective) { if (settle(sim, id, 'lost', '', opts.cat, out, why, st.text)) continue; }
+      else { endGoal(sim, id, st.text, false, opts.cat); continue; }
       later.push(id); continue;   // planned again at the next look (the queue is cleared below)
     }
     if (st) {
