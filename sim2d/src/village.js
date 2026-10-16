@@ -6,6 +6,7 @@ import { makeRng } from './rng.js';
 
 export const MIN_PER_DAY = 1440;
 const WALK_SPEED = 0.5;      // tiles per tick (1 tick = 1 sim minute)
+const RUN_SPEED = 1;         // fleeing (world version): a hog's charge is 0.16, so a walk at 0.5 stayed in its reach for minutes
 const TALK_TICKS = 8;
 const PAIR_COOLDOWN = 90;
 
@@ -122,9 +123,9 @@ export function createVillage(map, seed, pop = {}) {
     }
     const next = map.nextStep(here, a.goal);
     const tx = next % map.W, ty = (next / map.W) | 0;
-    const dx = tx - a.x, dy = ty - a.y, dist = Math.hypot(dx, dy);
-    if (dist <= WALK_SPEED) { a.x = tx; a.y = ty; }
-    else { a.x += dx / dist * WALK_SPEED; a.y += dy / dist * WALK_SPEED; }
+    const dx = tx - a.x, dy = ty - a.y, dist = Math.hypot(dx, dy), v = a.steer?.key === 'flee' ? RUN_SPEED : WALK_SPEED;   // running for it
+    if (dist <= v) { a.x = tx; a.y = ty; }
+    else { a.x += dx / dist * v; a.y += dy / dist * v; }
     a.walkPhase++;
   }
 

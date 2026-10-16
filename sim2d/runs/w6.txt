@@ -1,0 +1,684 @@
+seed 5, 29 villagers, voicing 3.4000000000000004% of adult talks, lens "evidence"
+
+── day 0 02:21 · Osric Marsh & Aelfwynn Marsh · open · BORN
+   Osric: I'm still trying to make sense of that strange taste in the old well - has anyone else noticed it's got a metallic flavour now?
+   Aelfwynn: I saw Aldred Cotter drinking from it last week, and his skin looked pale after.
+   Osric: That does seem suspicious, but is he the only one who's been taking water from there?
+   Aelfwynn: You'd better tell Godwin Thatch about that, he's always so quick to jump to conclusions.
+   ⇒ born      Osric Marsh: "Osric notices metallic flavor in well"
+   ⇒ born      Aelfwynn Marsh: "Aldred Cotter drank from old well"
+   ⇒ born      Aelfwynn Marsh: "Godwin Thatch will jump conclusions"
+   ⇒ restated  Osric Marsh: "Aldred Cotter takes water from well"  ≈ n2 (shares 60% of its words)
+
+   ◇ day 0 04:47 Wild hogs rooted up Aldred Cotter's strip of the fields  [spoil; 1 know]
+── day 0 11:08 · Tostig Brook & Cuthbert Ashby · t4 · BORN
+   Tostig: I don't know what's more of a problem, the hogs or Godwin Thatch's talk about who might've let them in.
+   Cuthbert: You seem to think that's the root of it, but I saw Aldred Cotter's men trying to repair his fence yesterday and I wondered if they didn't do a proper job.
+   Tostig: You think Aldred's men might have let them in? That doesn't sound right to me, what with Godwin Thatch yapping on about how his own boy saw the hogs rooting up a bit of his land that wasn't even fenced off proper.
+   Cuthbert: You think Aldred's men might have let them in? That doesn't sound right. I've seen what they're capable of with their hands, and I'm not sure Godwin Thatch is telling the whole truth about his boy seeing those hogs when he was just out there looking for work.
+   ⇒ born      Tostig Brook: "Godwin Thatch lies about his boy"
+   ⇒ born      Cuthbert Ashby: "Cuthbert's fence was damaged"
+   ⇒ born      Tostig Brook: "Godwin Thatch has been lying about hogs"
+   ⇒ vague     Cuthbert Ashby: "Cuthbert doubts Godwin Thatch's story about his son seeing the hogs."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 0 14:15 · Osric Marsh & Sigeric Fenn · t3 · BORN
+   Osric: If Godwin's conclusion is that the harvest was cursed, then I'd rather blame the eastern traders for paying us so poorly this year.
+   Sigeric: If they were so desperate to get our crops, why did they leave when it rained?
+   Osric: If they were in such a hurry, perhaps someone else was already waiting for them, or maybe Godwin knows more about these traders than he's letting on.
+   Sigeric: That's what troubles me - Godwin seems like an honest man, but I've seen him argue with the eastern traders in the tavern after they left. Maybe his temper is what led him to say that?
+   ⇒ born      Osric Marsh: "Godwin's conclusion that the harvest was cursed is true."
+   ⇒ born      Sigeric Fenn: "Eastern traders left when it rained"
+   ⇒ restated  Sigeric Fenn: "Godwin's temper cursed harvest"  ≈ n8 (shares 75% of its words)
+   ⇒ vague     Osric Marsh: "Someone else may have been waiting for them before they arrived."  [not a claim: opens on a pronoun, so it names no one]
+
+═ day 1 · 0 plotlines: none
+═   people 29 (0 born, 0 died, 0 driven out, 0 raids, 0 sicknesses) · 4 wild hogs · load 0 calls
+═   goals 0 · ended 0 (0 met) · ledger 1 · secrets 0 · communal 0 · live beliefs 9
+   ◇ day 1 03:18 Wild hogs rooted up Aldred Cotter's strip of the fields  [spoil; 1 know]
+   ◇ day 1 04:16 Wild hogs rooted up Aldred Cotter's strip of the fields  [spoil; 1 know]
+   ◇ day 1 04:18 Wild hogs rooted up Hild Cotter's strip of the fields  [spoil; 1 know]
+   ✦ day 1 06:00 Aldred Cotter resolves to drive wild hogs away
+   ✎ day 1 06:00 Aldred Cotter now works toward: Aldred Cotter must find a way to drive the wild hogs away from his field
+   ✎ day 1 06:00 Aldred Cotter plans (new goal): convince · get Wulfstan to join the hunt
+── day 1 06:08 · Hild Cotter & Godgifu Thatch · t4 · BORN
+   Hild: I'm not one for idle gossip, but this wild hog business seems like a case of someone's fields being spoiled again, and I keep wondering what they did with it all, leaving their crops to rot.
+   Godgifu: You're right about the crops, that part worries me too, especially now we can't even get a decent harvest this year. Is Aldred saying he actually had hogs?
+   Hild: You know how farmers are always looking for an easy way out, I think someone's trying to shift the blame for their own failures onto those with a better field or two.
+   Godgifu: I'd rather be suspicious of Godwin Thatch, if we're going to accuse people of doing something. He's been acting so nervous about his hogs this harvest season... I've seen him come in late with the tillings, and when he does bring them in, they look like they've got some sort of sickness on them.
+   ⇒ born      Hild Cotter: "Farmers look for an easy way out."
+   ⇒ restated  Godgifu Thatch: "Godwin Thatch has hogs"  ≈ n7 (shares 100% of its words)
+   ⇒ vague     Hild Cotter: "Someone's fields were spoiled by hogs."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Godgifu Thatch: "He had hogs."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 06:35 · Aldred Cotter & Wulfstan Hale · t4 · BORN
+   Aldred: It's clear they've been rooting up the fields of anyone who can't defend their own land.
+   Wulfstan: What makes you think that? Was it not the low lands where I farm that was hardest hit?
+   Aldred: We both know what the low lands looked like this harvest; blighted fields and rotting grain - you're the one who's still standing, with a half acre of decent earth. What are the chances those hogs would leave your farm untouched?
+   Wulfstan: They'd be foolish enough to do that, but I'm not sure Godwin Thatch told us the whole truth about the hogs' numbers and where they came from.
+   ✶ news: "Aldred Cotter tried to get Wulfstan Hale to drive wild hogs away" (seen by Eadmund Reeve)
+   ✦ Aldred Cotter is angry
+   ✦ Aldred Cotter did their step (convince Wulfstan Hale): undecided
+   ⇒ born      Wulfstan Hale: "Godwin Thatch would be foolish to leave his farm untouched."
+   ⇒ born      Aldred Cotter: "The hogs ravage the low lands"
+   ⇒ restated  Aldred Cotter: "Hogs are rooting fields"  ≈ n4 (shares 67% of its words)
+   ⇒ vague     Wulfstan Hale: "Wulfstan wonders if Godwin Thatch told the truth about the hogs' numbers and origin."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 1 06:52 · Aldred Cotter & Osric Marsh · t4 · BORN
+   Aldred: I've heard Godwin Thatch was supposed to take care of the land this year, but his farm is looking a bit neglected.
+   Osric: You're starting to sound like Godwin himself, always jumping to conclusions and blaming everyone else for his own failures. What's that supposed to do, make me think it's not worth speaking up?
+   Aldred: It doesn't look good when a man who's supposed to take care of the land himself can't be bothered, and leaves his neighbor struggling.
+   Osric: You're being unfair, it's not like Godwin has no right to work hard or make decisions for himself. What I've heard is that he's been looking at those hogs all wrong - perhaps they're just after the old salt that never made it up from the market town?
+   ✦ Aldred Cotter is angry
+   ⇒ born      Osric Marsh: "Aldred fails, blames others"
+   ⇒ born      Aldred Cotter: "Godwin struggles with land"
+   ⇒ born      Osric Marsh: "Godwin looks at hogs wrongly"
+   ⇒ born      Aldred Cotter: "Godwin Thatch's farm is neglected."
+
+── day 1 08:51 · Godgifu Thatch & Cuthbert Ashby · t4 · BORN
+   Godgifu: I've been meaning to ask you, have you heard that Aldred Cotter's strip of fields was trampled up?
+   Cuthbert: I did hear it was the hogs. Must've been a big problem for him.
+   Godgifu: I don't know what happened, but if those were indeed hogs, someone should be speaking out about it, especially Aldred Cotter, who was working on credit with us.
+   Cuthbert: You seem to think the fault lies with someone for not speaking up, but if those were indeed wild hogs, they're probably just doing what comes naturally. I've been meaning to ask you, have you seen anything unusual in your fields lately?
+   ✦ Godgifu Thatch is angry
+   ⇒ born      Cuthbert Ashby: "Cuthbert has seen strange things"
+   ⇒ restated  Cuthbert Ashby: "Hogs damaged Cotter's fields"  ≈ n4 (shares 75% of its words)
+   ⇒ restated  Godgifu Thatch: "Aldred Cotter's fields were trampled"  ≈ n4 (shares 75% of its words)
+   ⇒ vague     Godgifu Thatch: "Someone should speak out about the problem with Aldred Cotter's fields."  [not a claim: opens on a pronoun, so it names no one]
+
+   ✦ day 1 12:00 Godwin Thatch resolves to drive wild hogs away
+   ✦ day 1 12:00 Godgifu Thatch resolves to drive wild hogs away
+   ✎ day 1 12:00 Aldred Cotter plans (Godgifu Thatch joined): hunt · gather hunters for dawn
+   ◇ day 1 13:22 Aldred Cotter and 2 others hunted the wild hogs and killed 3  [hunt; 3 know]
+── day 1 14:41 · Osric Marsh & Eadmund Reeve · t4 · BORN
+   Osric: I've seen Godwin Thatch inspecting his hogs in the dead of night, that's where my suspicions lie, you must know more than he lets on.
+   Eadmund: I've heard Aldred Cotter trying to get Wulfstan Hale to drive those hogs away, not exactly knowing what they'd do, but...
+   Osric: I don't trust Aldred's tale, he's always looking for someone else to fix his problems.
+   Eadmund: I've seen Godwin Thatch doing that too, at night, and sometimes by day when Hild Cotter isn't around. It looks like an excuse to get out of helping others around here.
+   ⇒ born      Osric Marsh: "Aldred's tale is false"
+   ⇒ born      Eadmund Reeve: "Hild Cotter was not around when Godwin Thatch worked on his land by day."
+   ⇒ duplicate Osric Marsh: "Godwin Thatch inspecting hogs at night"  ≈ n7 (shares 60% of its words)
+   ⇒ restated  Eadmund Reeve: "Aldred Cotter tried Wulfstan Hale"  ≈ n14 (shares 100% of its words)
+
+── day 1 15:25 · Godgifu Thatch & Werburh Fenn · t4 · BORN
+   Godgifu: I've been seeing more and more people saying that wild hogs rooted up both Aldred's and Hild's fields, not just yours. What do you make of it?
+   Werburh: I think it might be a mistake, though - I only know what happened to my own fields, but if others are saying... maybe we should ask Wulfrun and Tostig, they're always talking about their crops. Did you hear that Godwin was at Aldred's place the day before the fields were trampled?
+   Godgifu: I've been seeing some folks say it might be an excuse for what happened, if they're not telling the truth.
+   Werburh: You don't seem like one to spread rumors or make up excuses, so I'm not sure why you'd think that's what's going on here.
+   ⇒ born      Werburh Fenn: "Godgifu is not one to spread rumors or make up excuses."
+   ⇒ born      Godgifu Thatch: "Godgifu has seen people saying that wild hogs rooted up both Aldred's and Hild's fields."
+   ⇒ vague     Godgifu Thatch: "Some folks are saying it might be an excuse for what happened."  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Werburh Fenn: "It might be a mistake about what happened to his own fields."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 1 17:44 · Godwin Thatch & Godgifu Thatch · t4 · BORN
+   Godwin: I don't know how they got past our watch post; those traders must have come through without so much as a nod to Aldred Cotter.
+   Godgifu: You seem more worried about the traders than the hogs themselves.
+   Godwin: The traders are hungry too, and we've been too poor to feed our own family all season; I don't think they're here for trade.
+   Godgifu: You know how people talk when you won't listen, what if Aldred Cotter is trying to be the one to protect his land?
+   ⇒ born      Godwin Thatch: "Traders are poor like their family"
+   ⇒ born      Godwin Thatch: "Aldred Cotter protects his land"
+   ⇒ vague     Godgifu Thatch: "Godgifu warns that people talk when Godwin won't listen about potential threats from Aldred Cotter."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+   ✎ day 1 18:00 Aldred Cotter plans (deed done (killed 3)): hunt · gather more hunters for the low fields
+   ◇ day 1 18:01 Aldred Cotter and 2 others hunted the wild hogs  [hunt; 9 know]
+── day 1 18:41 · Wulfstan Hale & Hild Cotter · t3 · BORN
+   Wulfstan: I think Godwin's conclusion is likely true - the hogs can't be hiding in plain sight and causing all that damage, and Aldred must have been at it again with his fancy ideas about clearing the fields by himself.
+   Hild: That may be easy for you to say, but what if he is right this time? What if farmers are making excuses and not wanting to pay their taxes?
+   Wulfstan: I'm not so sure it's about making excuses, more like a shortage of good farmhands. You know who might be getting out of paying their share...
+   Hild: You'd better not point fingers at the ones with the most fields and fewest hands, we've seen enough trouble already, especially when it comes to my husband's land.
+   ⇒ born      Wulfstan Hale: "Farmers are making excuses for not paying taxes"
+   ⇒ born      Hild Cotter: "Wulfstan might point fingers at landowners with many fields and few hands."
+   ⇒ born      Wulfstan Hale: "Godwin's conclusion: hogs can't hide in plain sight"
+   ⇒ vague     Hild Cotter: "What if Aldred is right this time?"  [not a claim: only a question]
+
+── day 1 20:23 · Wilfrith Wanderer & Tostig Brook · t4 · BORN
+   Wilfrith: Something don't feel right about all this, like someone's stirring it up.
+   Tostig: It seems a bit of talk to me too, but what good has come from it? Only that Godwin Thatch gets louder and more agitated by the minute.
+   Wilfrith: I think if we just got to the bottom of what's really eating away at you, instead of pointing fingers and stirring up trouble.
+   Tostig: It seems to me that someone might be using it for their own advantage. Godwin Thatch is always quick with a tale and his boy's got nothing to do with the hogs, I'm sure of it.
+   ⇒ born      Tostig Brook: "Godwin Thatch gets louder and more agitated"
+   ⇒ born      Tostig Brook: "Godwin Thatch's boy has nothing to do with the hogs."
+   ⇒ born      Wilfrith Wanderer: "Godwin Thatch stirs trouble"
+   ⇒ vague     Wilfrith Wanderer: "Someone might be using it for their own advantage."  [not a claim: opens on a pronoun, so it names no one]
+
+═ day 2 · 1 plotlines: drive wild hogs away (3)
+═   people 29 (0 born, 0 died, 0 driven out, 0 raids, 0 sicknesses) · 1 wild hogs · load 129 calls
+═   goals 3 · ended 0 (0 met) · ledger 7 · secrets 1 · communal 0 · live beliefs 35
+   ✦ day 2 00:00 Aldred Cotter resolves to wild hogs caught and driven out
+   ✦ day 2 00:00 Godwin Thatch resolves to wild hogs caught and driven out
+   ✦ day 2 00:00 Godgifu Thatch resolves to wild hogs caught and driven out
+   ✦ day 2 00:00 Wilfrith Wanderer resolves to wild hogs caught and driven out
+   ✎ day 2 00:00 Aldred Cotter now works toward: The low lands remain unprotected
+   ✎ day 2 00:00 Aldred Cotter plans (Wilfrith Wanderer joined): confront · find out his concerns and gain his support
+── day 2 00:16 · Aldred Cotter & Hild Cotter · t20 · BORN
+   Aldred: Those hogs will be the end of our crops if we don't do something about them - I've seen what damage they can do on my own land already!
+   Hild: They'll not be the only ones to blame, then. The steward's been collecting half the winter's taxes already. If that's what it takes to make us pay attention...
+   Aldred: We need to focus on catching those hogs, not blaming everyone else for our misfortunes - Leofrun Brook saw them rooting around the low lands where Wulfrun's farm was hit worst.
+   Hild: Leofrun may have seen them, but did she check her own fields, or is that what got her 'help' with taxes this year?
+   ⇒ born      Aldred Cotter: "Wulfrun's farm"
+   ⇒ born      Hild Cotter: "The steward collects half winter taxes already"
+   ⇒ born      Aldred Cotter: "Aldred's crops are damaged"
+   ⇒ duplicate Hild Cotter: "Hild's fields are untended"  ≈ n26 (shares 67% of its words)
+
+── day 2 06:00 · Werburh Fenn & Sigeric Fenn · t4 · BORN
+   Werburh: It's not right, what those wild hogs are doing now - Aldred Cotter was telling me this morning his strip of the fields is gone.
+   Sigeric: If it's not true that wild hogs rooted up the whole field, Godwin Thatch must have made a mistake. I've seen how he gets worked up over nothing before.
+   Werburh: That doesn't sound like much of a lie, does it - if you'd have been careful, the whole field wouldn't be gone?
+   Sigeric: It sounds like someone needs to blame Godwin Thatch for his own trouble; I think I know who might've had a good reason to be out in those fields when Aldred wasn't...
+   ⇒ born      Werburh Fenn: "Godwin Thatch has been lying about wild hogs rooting up his field."
+   ⇒ duplicate Sigeric Fenn: "Godwin Thatch gets worked up over nothing"  ≈ n24 (shares 60% of its words)
+   ⇒ vague     Werburh Fenn: "If Sigeric had been careful, the whole field wouldn't be gone."  [not a claim: only a what-if]
+   ⇒ vague     Sigeric Fenn: "Someone has been having a good reason to destroy Aldred Cotter's field."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 06:13 · Aldred Cotter & Godwin Thatch · t20 · BORN
+   Aldred: Foolishness, leaving those lands unplanted and vulnerable like that! What makes you think the hogs won't just move on down the road?
+   Godwin: But what if they don't?
+   Aldred: If they do, then we'll have hogs in our fields instead of yours.
+   Godwin: You're not thinking about your own farm here. What if those lands are all that's left for us when the harvest fails?
+   ⇒ born      Godwin Thatch: "Something unknown might happen."
+   ⇒ born      Godwin Thatch: "The lands left unplanted are crucial for their survival when harvest fails."
+   ⇒ restated  Aldred Cotter: "Godwin is foolish."  ≈ n15 (shares 100% of its words)
+   ⇒ vague     Aldred Cotter: "If the hogs move on, they will find hogs in their fields instead."  [not a claim: only a what-if]
+
+── day 2 06:39 · Aldred Cotter & Wulfstan Hale · t20 · BORN
+   Aldred: I've come out here because I don't want the hogs to ruin what's left of our harvest, and I know it's not just me who thinks that.
+   Wulfstan: I don't blame you for wanting to protect your land. But are we sure those hogs aren't just a symptom of something else?
+   Aldred: It doesn't make sense if they're not the cause - I've seen my own fields ravaged by them, and Godwin's land is already struggling.
+   Wulfstan: You should think more about who might be getting rich off our struggles, rather than just blaming the hogs.
+   ✶ news: "Aldred Cotter confronted Wulfstan Hale about why he doubts the hunt" (seen by Osric Marsh, Eadmund Reeve)
+   ✦ Aldred Cotter did their step (confront Wulfstan Hale)
+   ⇒ born      Aldred Cotter: "Hogs ruin harvest"
+   ⇒ born      Wulfstan Hale: "The hogs are a sign of darkness"
+   ⇒ restated  Aldred Cotter: "Aldred's fields are ravaged by hogs"  ≈ n26 (shares 75% of its words)
+   ⇒ vague     Wulfstan Hale: "Someone is getting rich off their struggles."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 07:11 · Wynflaed Hale & Tostig Brook · t4 · BORN
+   Wynflaed: I've seen those hogs rooting up Godwin Thatch's strip of the fields myself, you can't just ignore them and expect us to suffer.
+   Tostig: I've been watching Aldred Cotter's strip too, I thought it was just a fence that got damaged, but maybe there are hogs in the woods.
+   Wynflaed: I think we're looking at more than just random damage, if you've been watching Aldred's strip like I have. Those trees weren't broken by chance.
+   Tostig: You must be saying Godwin Thatch has been lying about how many hogs there are, not just that his fields got damaged. If Aldred's strip shows signs of being dug up, and it wasn't a fence like mine did...
+   ⇒ born      Tostig Brook: "Tostig watches Aldred Cotter being dug"
+   ⇒ restated  Wynflaed Hale: "Godwin Thatch has hogs"  ≈ n7 (shares 100% of its words)
+   ⇒ restated  Tostig Brook: "Godwin Thatch lies about hogs"  ≈ n5 (shares 75% of its words)
+   ⇒ vague     Wynflaed Hale: "Those trees weren't broken by chance at Aldred Cotter's strip."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 07:40 · Osric Marsh & Sigeric Fenn · t4 · BORN
+   Osric: It's strange that the hogs seem to have started causing trouble after Aldred had a talk with Wulfstan.
+   Sigeric: You think he might be right, but Godwin Thatch would jump at anything to shift blame.
+   Osric: I don't trust Godwin's conclusion that the harvest was cursed - I've seen him struggling to keep his own land from withering away. If he thinks it's because of the hogs, maybe there's more to it than just wild animals.
+   Sigeric: You seem troubled by Godwin's words, but shouldn't we at least consider that Wulfstan might have planted some of those hogs in the first place? His fields blighted and all.
+   ⇒ born      Osric Marsh: "Godwin's land withers, he struggles"
+   ⇒ born      Sigeric Fenn: "Godwin Thatch shifts blame easily"
+   ⇒ restated  Osric Marsh: "Aldred spoke with Wulfstan"  ≈ n14 (shares 67% of its words)
+   ⇒ vague     Sigeric Fenn: "Sigeric: You seem troubled by Godwin's words, but shouldn't we at least consider that Wulfstan might have planted some of those hogs in the first place?"  [not a claim: only a question]
+
+── day 2 08:33 · Godwin Thatch & Werburh Fenn · t20 · BORN
+   Godwin: What are you saying, it's just a handful of wild hogs ruining the one good patch of land?
+   Werburh: Wild things ruin our best spots all the time. I'd trust Aldred and his hunters more than your words about what he does on his own land.
+   Godwin: If we trust him, perhaps that's what should happen here - people who take care of their own lands shouldn't be looking to others for help.
+   Werburh: If only you'd keep to your own lands, they wouldn't be plagued by them.
+   ⇒ born      Godwin Thatch: "Godwin: People who take care of their own lands shouldn't be looking to others for help."
+   ⇒ born      Werburh Fenn: "Werburh: If only you'd keep to your own lands, they wouldn't be plagued by them."
+   ⇒ born      Werburh Fenn: "Wild things ruin our best spots"
+   ⇒ born      Godwin Thatch: "Godwin: Wild hogs ruin good land"
+
+   ✦ day 2 12:00 Eadburh Reeve resolves to stand against Aldred Cotter's plan to drive wild hogs away (heard that Aldred Cotter and 2 others hunted the wild hogs; against)
+   ✎ day 2 12:00 Aldred Cotter plans (step done): convince · get Eadburh to support driving out hogs
+   ✎ day 2 12:00 Eadburh Reeve now works toward: Eadburh Reeve must gather support from the villagers
+   ✎ day 2 12:00 Eadburh Reeve plans (new goal): confront · find out Aldred's true intentions
+── day 2 12:12 · Aldred Cotter & Hild Cotter · t20 · BORN
+   Aldred: Those hogs are already doing damage; I'm not sure what's going on behind them.
+   Hild: People think it was a hunt gone wrong, that you and two others tracked the hogs and they escaped.
+   Aldred: They must have, but if people are talking about a hunt, I'm starting to wonder who's hunting - is it just me or someone else out there trying to protect our crops?
+   Hild: If they're thinking you and others did that, maybe we should be looking closer at the ones with more land, can hide their fields better.
+   ⇒ born      Hild Cotter: "Hild thinks a hunt gone wrong"
+   ⇒ born      Aldred Cotter: "Aldred asserts someone else hunts crops"
+   ⇒ born      Hild Cotter: "Hild suggests fields are hidden better"
+   ⇒ vague     Aldred Cotter: "Aldred is accusing hogs are causing damage."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 12:32 · Aldred Cotter & Eadburh Reeve · t20 · BORN
+   Aldred: If Godwin's boy isn't mixed up in this, I think it's clear those hogs are eating away at our crops - your farm's not spared either.
+   Eadburh: But you're one to speak of crop damage, when I've been struggling to keep food on the table since Godwin just let my own household go short and Eadmund turned a blind eye to how little we're getting in taxes.
+   Aldred: It's true your family has suffered, but I didn't see you speaking out when the miller raised his toll on grain. When everyone was struggling, that extra price still went up, and it hit us hardest too - my ironwork owes me for half a winter's worth of labor now.
+   Eadburh: That miller's toll didn't happen on your doorstep alone; I've heard Godwin Thatch saying he couldn't pay the tax this autumn because his hogs aren't what they used to be, and that sounds like trouble too.
+   ✶ news: "Aldred Cotter tried to get Eadburh Reeve to wild hogs caught and driven out" (seen by Hild Cotter, Eadgyth Cotter, Hereward Hale, Osric Marsh, Oswin Thatch, Cyneburh Thatch, Osgyth Brook, Leofrun Ashby, Hereswith Ashby, Wilfrith Wanderer)
+   ✶ news: "Eadburh Reeve confronted Aldred Cotter about hunting wild hogs" (seen by Hild Cotter, Eadgyth Cotter, Hereward Hale, Osric Marsh, Oswin Thatch, Cyneburh Thatch, Wulfric Fenn, Osgyth Brook, Leofrun Ashby, Hereswith Ashby, Wilfrith Wanderer)
+   ✦ Aldred Cotter did their step (convince Eadburh Reeve): undecided
+   ✦ Hild Cotter saw Aldred Cotter trying to win over Eadburh Reeve: joins → wild hogs caught and driven out
+   ✦ Eadburh Reeve did their step (confront Aldred Cotter)
+   ⇒ born      Eadburh Reeve: "Eadburh's household has been let short of food."
+   ⇒ born      Aldred Cotter: "The miller raises tolls on grain"
+   ⇒ born      Aldred Cotter: "Godwin's boy"
+   ⇒ born      Eadburh Reeve: "Godwin Thatch cannot pay tax"
+
+── day 2 13:02 · Aldred Cotter & Wilfrith Wanderer · t20 · BORN
+   Aldred: They're a symptom of something else, all right - lack of care in the land and a steward who doesn't know his duties.
+   Wilfrith: That's hard to say, when you're one of them who helps fix things with your hammer.
+   Aldred: People like us should be fixing those problems, not just mending what's been broken.
+   Wilfrith: I've seen Leofrun and Tostig working hard in their own fields, still managing to eke out a living after the blight. Maybe it's about listening to each other and sharing what we know, rather than just pointing fingers at someone else's land or duty.
+   ⇒ born      Wilfrith Wanderer: "Knowledge sharing is key"
+   ⇒ born      Wilfrith Wanderer: "Wilfrith fixes broken things with hammer"
+   ⇒ born      Aldred Cotter: "Land steward has been lack of care."
+   ⇒ vague     Aldred Cotter: "People like him should fix problems."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 2 13:53 · Wynflaed Hale & Eadburh Reeve · t19 · BORN
+   Wynflaed: I've seen Osric by the stream every day since harvest, and he's been too busy fixing his fence for a break, I reckon.
+   Eadburh: That sounds like hard work for one person, you must be worried about your own crops being affected by it.
+   Wynflaed: I've been tending to the lower fields myself, and the blight this year was bad - I've seen Osric's field look better.
+   Eadburh: I'm worried sick about my own crops too, what with the salt cart never showing up and all; I think it's because Godwin Thatch isn't paying enough on his land.
+   ✦ Wynflaed Hale is angry
+   ✦ Eadburh Reeve is angry
+   ⇒ born      Wynflaed Hale: "Wynflaed's field is better than Osric's"
+   ⇒ born      Eadburh Reeve: "Eadburh's crops are affected by blight"
+   ⇒ born      Wynflaed Hale: "Osric fixes fence"
+   ⇒ duplicate Eadburh Reeve: "Godwin Thatch owes more taxes"  ≈ n33 (shares 60% of its words)
+
+── day 2 15:24 · Wynflaed Hale & Eadburh Reeve · t19 · BORN
+   Wynflaed: I've seen the traders from the east pass through before harvest, they seem to be struggling just like us.
+   Eadburh: But it's not just them, it's our own prices that are going up because of the miller's higher tolls.
+   Wynflaed: I've noticed the miller raising his tolls just now, and I saw him arguing with Aldred Cotter yesterday.
+   Eadburh: You think that's all it is, just the miller taking advantage of us?
+   ⇒ born      Eadburh Reeve: "Tolls rise, prices follow"
+   ⇒ born      Eadburh Reeve: "The miller takes advantage of villagers"
+   ⇒ born      Wynflaed Hale: "Traders from the east are struggling financially"
+   ⇒ born      Wynflaed Hale: "Aldred Cotter tolls rise"
+
+── day 2 15:32 · Godwin Thatch & Cuthbert Ashby · t20 · BORN
+   Godwin: The hogs can't hide in plain sight, that's why we've seen them rooting up the fields all around us.
+   Cuthbert: But what if they're not just here by chance? What if someone let them in, or...?
+   Godwin: If someone did let them in, it's because that person is trying to ruin our harvest and leave us with nothing. I'm thinking of people who would do such a thing out of spite or desperation, not from any love for our land.
+   Cuthbert: That sounds like a lot of blame going around - someone's bound to get caught in the middle.
+   ✦ Godwin Thatch is angry
+   ⇒ born      Godwin Thatch: "The miller ruins the harvest"
+   ⇒ restated  Godwin Thatch: "Hogs are rooting fields"  ≈ n4 (shares 67% of its words)
+   ⇒ vague     Cuthbert Ashby: "Someone let wild hogs into the village."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Cuthbert Ashby: "Cuthbert warns that someone will get caught in the middle of the blame."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+
+── day 2 16:56 · Osric Marsh & Sigeric Fenn · t27 · BORN
+   Osric: I don't know what Aldred's after, but Godwin Thatch seems to think he's looking for something to blame besides his own luck with the harvest.
+   Sigeric: I suspect it might be the case, if that's what we're hearing.
+   Osric: You always were one to trust your instincts about Godwin Thatch's temper, but I've noticed he doesn't seem too worried about his own failing crops.
+   Sigeric: You can be right about Godwin Thatch, though; I think he'd jump at the chance to say it was Aldred's fault if he could just shift blame that far.
+   ⇒ born      Osric Marsh: "Godwin Thatch fails crops"
+   ⇒ born      Osric Marsh: "Godwin Thatch blames Aldred"
+   ⇒ born      Sigeric Fenn: "Godwin Thatch has a short temper"
+   ⇒ restated  Sigeric Fenn: "Godwin Thatch blames Aldred"  ≈ n73 (shares 100% of its words)
+
+   ✦ day 2 18:00 Eadburh Reeve resolves to wild hogs caught and driven out
+   ✦ day 2 18:00 Hild Cotter resolves to stop Aldred Cotter
+   ✦ day 2 18:00 Osric Marsh resolves to stop Aldred Cotter
+   ✦ day 2 18:00 Eadburh Reeve resolves to stop Aldred Cotter
+   ✦ day 2 18:00 Wilfrith Wanderer resolves to stop Aldred Cotter
+   ✎ day 2 18:00 Aldred Cotter plans (Eadburh Reeve joined): convince · get Wulfrun to join the hunt and protect the low lands
+   ✎ day 2 18:00 Eadburh Reeve now works toward: Aldred Cotter must be made to answer
+   ✎ day 2 18:00 Eadburh Reeve plans (step done): confront · question him hard about his intentions
+   ✎ day 2 18:00 Hild Cotter now works toward: Eadburh Reeve must not be won over by Aldred
+   ✎ day 2 18:00 Hild Cotter plans (Wilfrith Wanderer joined): confront · confront Aldred about his scheme with Eadburh
+── day 2 18:11 · Hild Cotter & Aldred Cotter · t27 · BORN
+   Hild: I've heard Godwin Thatch say that people who point fingers at the wild hogs aren't doing enough to help themselves. You think your idea of getting Eadburh Reeve to do it is a better one?
+   Aldred: You're letting Godwin's words get in your head again; maybe instead of blaming others for our problems, we should be working together and seeing who's really behind this pestilence that's ruining our harvests.
+   Hild: You think you're so clever with your ideas, but it seems like the ones who have nothing to lose are the only ones who want to take action - isn't that convenient?
+   Aldred: You're not thinking about the families of the farmers whose fields these hogs have ruined. My idea may start with one person, but it's possible we could get more involved if we worked together from the start.
+   ✶ news: "Hild Cotter confronted Aldred Cotter about your attempt to win Eadburh over" (seen by Eadgyth Cotter, Aelfwynn Marsh, Hereswith Ashby, Wilfrith Wanderer)
+   ✦ Hild Cotter did their step (confront Aldred Cotter)
+   ⇒ born      Aldred Cotter: "Pestilence ruins harvests"
+   ⇒ born      Aldred Cotter: "Aldred's idea may start with one person, but it's possible we could get more involved if we worked together from the start."
+   ⇒ born      Hild Cotter: "Those with nothing lose, take action"
+   ⇒ restated  Hild Cotter: "Godwin Thatch points fingers at hogs"  ≈ n7 (shares 60% of its words)
+
+── day 2 18:34 · Aelfwynn Marsh & Hild Cotter · t27 · BORN
+   Aelfwynn: The talk around Aldred is getting hotter by the day; I think it's more likely he's looking for an excuse to raise his prices on iron tools.
+   Hild: It seems too convenient that his problems come just as the tax is due.
+   Aelfwynn: That does seem a bit suspicious. And with Wulfstan's fields blighted and all, some of our folk might be in dire need of new tools - perhaps Aldred sees an opportunity.
+   Hild: That's no excuse for blaming others' troubles on wild hogs or the land itself.
+   ✦ Hild Cotter is angry
+   ⇒ born      Aelfwynn Marsh: "Aldred raises prices on iron tools"
+   ⇒ born      Hild Cotter: "Aldred's problems arise at tax time"
+   ⇒ born      Aelfwynn Marsh: "Wulfstan's fields are blighted"
+   ⇒ vague     Hild Cotter: "It's unfair to blame others' troubles on wild hogs or the land itself."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 18:47 · Wilfrith Wanderer & Hild Cotter · t27 · BORN
+   Wilfrith: This Aldred Cotter's always stirring trouble somehow.
+   Hild: But what's the profit in his trouble-making?
+   Wilfrith: There's something about the way Godwin Thatch talks about hogs that doesn't sound right.
+   Hild: People like Godwin have a knack for pointing fingers at others when they're afraid of their own problems.
+   ✦ Hild Cotter is afraid
+   ⇒ born      Wilfrith Wanderer: "Aldred Cotter stirs trouble"
+   ⇒ restated  Wilfrith Wanderer: "Godwin Thatch talks deceit about hogs"  ≈ n7 (shares 60% of its words)
+   ⇒ vague     Hild Cotter: "There is no profit in Godwin Thatch's trouble-making for himself."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Hild Cotter: "People like Godwin Thatch point fingers at others when they are afraid of their own problems."  [not a claim: a general saying, not news about anyone in particular]
+
+── day 2 18:50 · Aldred Cotter & Wulfrun Brook · t20 · BORN
+   Aldred: I mean to get those wild hogs out of our land, and I'll not rest till the low fields are safe again.
+   Wulfrun: You seem more confident than I thought about just how big a problem they pose, but what's the plan exactly?
+   Aldred: We've already lost three of them. What we need now is for someone with some fields nearby to help us drive them out once and for all. Can I count on your support?
+   Wulfrun: I'm willing to help, but I'm also thinking about how this might affect our farm. If we're going to be driving hogs around, that means we'll need to be prepared to chase them down or they might end up on our own land. Have you thought of how we'd deal with that?
+   ✶ news: "Wulfrun Brook has joined Aldred Cotter to wild hogs caught and driven out" (seen by Tostig Brook, Osgyth Brook, Beorn Brook)
+   ✦ Aldred Cotter did their step (convince Wulfrun Brook): agreed
+   ⇒ born      Wulfrun Brook: "Hogs invade farm"
+   ⇒ born      Aldred Cotter: "Three hogs have already been lost"
+   ⇒ born      Wulfrun Brook: "Wulfrun doubts plan effectiveness"
+   ⇒ restated  Aldred Cotter: "Aldred will kill hogs"  ≈ n4 (shares 67% of its words)
+
+── day 2 18:58 · Eadburh Reeve & Aldred Cotter · t27 · BORN
+   Eadburh: I mean to know the truth about those hogs, not what you're hiding from us.
+   Aldred: I'm trying to uncover it too, but we all know Godwin's fields have been untouched since harvest began. Can't help but wonder if someone's playing both sides or just not willing to share what they know.
+   Eadburh: You're right that Godwin's fields are spared, but I'll not believe his boy is innocent unless I see some proof. What do you mean by 'not sharing what they know'? Is there something specific?
+   Aldred: You're thinking about how Godwin's boy has been spotted near the woods that are said to be infested with hogs. His presence keeps showing up at odd times, and I've wondered if maybe he's more involved than we think.
+   ✶ news: "Eadburh Reeve confronted Aldred Cotter about hunting wild hogs" (seen by no one else)
+   ✦ Eadburh Reeve did their step (confront Aldred Cotter)
+   ⇒ born      Eadburh Reeve: "Godwin's fields are untouched"
+   ⇒ born      Aldred Cotter: "Godwin's boy has been spotted near woods infested with hogs."
+   ⇒ born      Eadburh Reeve: "Eadburh will not believe Godwin's boy is innocent unless she sees proof."
+   ⇒ vague     Aldred Cotter: "Someone is playing both sides or not willing to share information about the hogs."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 19:15 · Cuthbert Ashby & Hild Cotter · t27 · BORN
+   Cuthbert: Maybe they're just trying to make something of the damage my fence got, last week.
+   Hild: You probably did let your dog loose in the field again, and now Aldred Cotter's looking for a scapegoat.
+   Cuthbert: I didn't tell anyone I let Rufus run free that day, and even if I had, you'd know better than to spread that kind of thing.
+   Hild: If it wasn't your dog's fault, then who was out in my fields last week with a pitchfork?
+   ✦ Hild Cotter is angry
+   ⇒ born      Cuthbert Ashby: "Dog incident"
+   ⇒ duplicate Hild Cotter: "Aldred Cotter scapegoat"  ≈ n2 (shares 67% of its words)
+   ⇒ restated  Cuthbert Ashby: "Cuthbert's fence was damaged."  ≈ n6 (shares 100% of its words)
+   ⇒ vague     Hild Cotter: "Someone was in Hild's fields with a pitchfork."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 19:43 · Wilfrith Wanderer & Eadburh Reeve · t27 · BORN
+   Wilfrith: I've been hearing that Aldred Cotter's trying to drive those wild hogs off the land, and I'm not sure what's driving him to do that, but it seems like someone around here wants them gone, for whatever reason.
+   Eadburh: It sounds like Aldred's trying to cover his tracks now, saying it's about the crops and Godwin's fields being untouched. What if he's more worried about what people think than a real problem?
+   Wilfrith: It seems like Aldred might be trying to shift the blame away from himself for what happened to his own strip of fields.
+   Eadburh: I've seen him arguing with Godwin Thatch about hogs before - he says it's a problem now because his own farm is struggling. But I haven't heard him say that just now...
+   ⇒ born      Wilfrith Wanderer: "Aldred Cotter shifts blame on farm"
+   ⇒ born      Eadburh Reeve: "Godwin Thatch is being told that the problem with his fields is not a real issue."
+   ⇒ born      Eadburh Reeve: "Aldred Cotter and Godwin Thatch quarrel over hogs"
+   ⇒ duplicate Wilfrith Wanderer: "Aldred Cotter drives away hogs"  ≈ n14 (shares 80% of its words)
+
+── day 2 19:57 · Aelfwynn Marsh & Aldred Cotter · t20 · BORN
+   Aelfwynn: I'm not sure what's more concerning, the possibility of wild hogs ruining the crops or that some of us are so quick to jump at every excuse for a failed harvest.
+   Aldred: It's easy to see why you'd think that - when your household's own fields haven't fared much better than the rest this year. But I'll tell you one thing: if those hogs do finish off what's left of our crops, there'll be an even bigger problem on our hands, and we can't afford to ignore it just because some folks are hesitant to see the truth.
+   Aelfwynn: I think you're right, if the hogs cause further damage, someone will have to speak out about what's happening.
+   Aldred: But perhaps it would be wiser not to jump to conclusions either way. Let's not forget the miller's increased tolls, or how some folks are claiming they've seen nothing out of the ordinary. If we're going to speak truth to our situation, shouldn't we at least consider all the possible factors?
+   ⇒ born      Aldred Cotter: "Aldred predicts hogs destroy crops"
+   ⇒ duplicate Aelfwynn Marsh: "Wild hogs ruin crops"  ≈ n51 (shares 75% of its words)
+   ⇒ vague     Aldred Cotter: "His household's fields have not fared well this year."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 2 21:06 · Aelfwynn Marsh & Eadburh Reeve · t27 · BORN
+   Aelfwynn: I think Hild said something that wasn't quite right. It's a lot of talk about Aldred and wild hogs, isn't it?
+   Eadburh: It sounds like most of the people in the village are suspicious of Aldred now. I think that's because we're all worried about how our own crops will survive the winter - and it seems to me Godwin Thatch might know more than he's letting on, what with his fields always looking so healthy...
+   Aelfwynn: You're thinking too much about Aldred, but what about Godwin? He has been a bit quiet lately, hasn't he?
+   Eadburh: I don't want him to be quiet, I think. If there's something wrong with his fields, he should say so, not just keep it to himself like that.
+   ⇒ born      Eadburh Reeve: "Most villagers are suspicious of Aldred due to crop concerns."
+   ⇒ born      Aelfwynn Marsh: "Hild speaks inaccurately about Aldred"
+   ⇒ duplicate Eadburh Reeve: "Godwin struggles with fields"  ≈ n18 (shares 67% of its words)
+   ⇒ restated  Aelfwynn Marsh: "Godwin Thatch has been quiet"  ≈ n3 (shares 67% of its words)
+
+── day 2 22:05 · Leofrun Ashby & Cuthbert Ashby · t4 · BORN
+   Leofrun: I've seen Aldred trying to get Eadburh Reeve to help him catch those hogs, but I reckon it's better if he just gets on with his work and leaves the hunting to them that do it properly.
+   Cuthbert: I've seen Aldred working hard every day, and now all of a sudden you're saying he shouldn't be doing it? That doesn't sound right.
+   Leofrun: I'm just saying, if he's not getting the help he needs from Eadburh Reeve, maybe we should look elsewhere for someone who can lend a hand.
+   Cuthbert: You're worried about Eadburh helping Aldred because she's always so quick to talk. What if you were?
+   ⇒ born      Cuthbert Ashby: "Eadburh Reeve talks quickly and is worried about being spoken to similarly."
+   ⇒ born      Cuthbert Ashby: "Cuthbert says Aldred works hard daily"
+   ⇒ born      Leofrun Ashby: "Aldred seeks Eadburh Reeve's help"
+   ⇒ restated  Leofrun Ashby: "Eadburh Reeve hunts with Aldred"  ≈ n55 (shares 75% of its words)
+
+── day 2 22:29 · Tostig Brook & Wulfrun Brook · t20 · BORN
+   Tostig: But can't we trust Aldred Cotter's hunting skills, especially after he was paid in advance by Godwin Thatch?
+   Wulfrun: Yes, of course Aldred is capable with a bow, but hasn't the lord's tax come due yet?
+   Tostig: Maybe it has nothing to do with who paid him in advance, you might be right.
+   Wulfrun: Still, someone needs to help Godwin Thatch protect his low lands before the harvest is lost.
+   ⇒ born      Tostig Brook: "Tostig doubts Wulfrun on Aldred"
+   ⇒ born      Wulfrun Brook: "Godwin Thatch's lands will be lost"
+   ⇒ born      Wulfrun Brook: "The lord's tax has not been paid yet."
+   ⇒ born      Tostig Brook: "Aldred Cotter's skills questioned, Godwin Thatch paid"
+
+═ day 3 · 3 plotlines: drive wild hogs away (7); stand against Aldred Cotter's plan to drive wild hogs away (1, against); stop Aldred Cotter (4)
+═   people 29 (0 born, 0 died, 0 driven out, 0 raids, 0 sicknesses) · 1 wild hogs · load 386 calls
+═   goals 8 · ended 0 (0 met) · ledger 13 · secrets 13 · communal 0 · live beliefs 103
+   ✦ day 3 00:00 Osric Marsh resolves to prove Aldred innocent
+   ✦ day 3 00:00 Eadmund Reeve resolves to get Aldred to confess
+   ✎ day 3 00:00 Hild Cotter ✗ lost: Eadburh Reeve must not be won over by Aldred
+   ✎ day 3 00:00 Hild Cotter now works toward: Hild must prevent Eadburh from changing her stance
+   ✎ day 3 00:00 Wilfrith Wanderer ⚡ broke away from Hild Cotter's plotline
+   ✎ day 3 00:00 Hild Cotter plans (step done): confront · question him harder about his intentions
+   ✎ day 3 00:00 Aldred Cotter plans (step done (agreed)): confront · explain the plan and its importance to Eadburh
+   ✎ day 3 00:00 Eadburh Reeve plans (step done): confront · question him hard about his true motives
+   ✎ day 3 00:00 Osric Marsh now works toward: Aldred Cotter did not drink from the old well
+   ✎ day 3 00:00 Osric Marsh plans (Eadmund Reeve joined): confront · question Aldred hard about drinking from the well
+   ✎ day 3 00:00 Wilfrith Wanderer now works toward: Wilfrith must convince Hild to join in stopping Aldred
+   ✎ day 3 00:00 Wilfrith Wanderer plans (broke away): confront · talk Hild into joining my cause
+   ◆ day 3 00:00 Aldred Cotter won over Eadburh Reeve in their dispute about the wild hogs  [setback; 4 know]
+   ◆ day 3 00:00 Wilfrith Wanderer broke with Hild Cotter over how to stop Aldred Cotter  [split; 4 know]
+── day 3 00:01 · Hild Cotter & Aldred Cotter · t27 · BORN
+   Hild: I'm not buying the idea that we should work together and see who's behind the pestilence. You're one of the first ones to point fingers at farmers like Godwin Thatch, but you're quick to turn it around on us when it suits you.
+   Aldred: I think I'm just trying to protect what's left of our harvest. If we don't work together, someone will end up losing everything anyway.
+   Hild: You've been doing some pretty selective remembering about how your own crops and livelihood are affected by the pestilence, especially when it comes to fields that aren't even yours.
+   Aldred: You've got a point there, but I don't need to pretend I'm not struggling just because I'm willing to take action against something that's harming us all. At least I'm not trying to shift the blame onto people who are already vulnerable, like Godwin Thatch's household.
+   ✶ news: "Hild Cotter confronted Aldred Cotter about your attempt to win Eadburh over" (seen by Edric Cotter, Eadgyth Cotter)
+   ✦ Hild Cotter is angry
+   ✦ Aldred Cotter is angry
+   ✦ Hild Cotter did their step (confront Aldred Cotter)
+   ⇒ born      Aldred Cotter: "Hild shifts blame onto vulnerable folk"
+   ⇒ born      Hild Cotter: "Aldred remembers struggles with pestilence"
+   ⇒ born      Aldred Cotter: "Harvest protection requires collective effort"
+   ⇒ duplicate Hild Cotter: "Godwin Thatch will fall"  ≈ n3 (shares 67% of its words)
+
+── day 3 01:51 · Tostig Brook & Wulfrun Brook · t20 · BORN
+   Tostig: I've been thinking about Godwin Thatch saying that hogs can't hide in plain sight... does he know what he's looking for?
+   Wulfrun: Maybe if Godwin had taken better care of his fences, those hogs wouldn't be able to just waltz onto someone else's land.
+   Tostig: That's a good point, but I'm not sure that would have stopped them from finding us in the first place.
+   Wulfrun: I've been noticing that some of my own crops were looking a bit trampled before this mess happened...
+   ✦ Wulfrun Brook is angry
+   ⇒ born      Wulfrun Brook: "Wulfrun's crops were trampled"
+   ⇒ born      Tostig Brook: "The hogs would still have found a way to get onto someone's land even with better fences."
+   ⇒ born      Wulfrun Brook: "Godwin Thatch has neglected fences"
+   ⇒ born      Tostig Brook: "Godwin Thatch hides in plain sight"
+
+── day 3 01:54 · Aelfwynn Marsh & Osric Marsh · t6 · BORN
+   Aelfwynn: It's strange that nobody knows for certain who did the damage, but Godwin Thatch is always quick to point fingers, isn't he?
+   Osric: That's because he usually does know what he's talking about.
+   Aelfwynn: That's a comfort for those who want an answer, but doesn't necessarily mean it's the truth.
+   Osric: Godwin Thatch has been blaming Aldred Cotter's poor crops for the damage too, and I've seen his fields looking a bit neglected lately.
+   ⇒ born      Aelfwynn Marsh: "Godwin Thatch points fingers"
+   ⇒ born      Osric Marsh: "Godwin Thatch knows his business"
+   ⇒ born      Aelfwynn Marsh: "Aldred Cotter's crops are failing"
+   ⇒ duplicate Osric Marsh: "Godwin Thatch neglects his fields"  ≈ n92 (shares 75% of its words)
+
+   ✎ day 3 06:00 Hild Cotter ✗ lost: Hild must prevent Eadburh from changing her stance
+   ✎ day 3 06:00 Hild Cotter now works toward: Hild must prevent Aldred Cotter from continuing his plan to drive out the wild hogs
+   ✎ day 3 06:00 Hild Cotter plans (step done): setback · going to Aldred Cotter again got nowhere
+   ✎ day 3 06:00 Hild Cotter ✗ lost: Hild must prevent Aldred Cotter from continuing his plan to drive out the wild hogs
+   ✎ day 3 06:00 Aldred Cotter now works toward: Wild hogs must be caught and driven out
+   ✎ day 3 06:00 Aldred Cotter plans (new goal): hunt · lead hunt to show strength
+   ◆ day 3 06:00 Eadburh did not change her stance and confronted Aldred about driving out wild hogs  [setback; 3 know]
+   ◆ day 3 06:00 Hild Cotter failed to bring about: Hild must prevent Aldred Cotter from continuing his plan to drive out the wild hogs (going to Aldred Cotter again got nowhere)  [setback; 3 know]
+── day 3 06:07 · Eadburh Reeve & Aldred Cotter · t27 · BORN
+   Eadburh: What's true is that Godwin's fields have been untouched since harvest began - now I think someone's playing both sides or just not telling us the whole truth.
+   Aldred: Someone who plays both sides is more likely to be the one we don't know what to make of, rather than the one with an empty field.
+   Eadburh: We all want a simple answer now that Godwin's fields are untouched, but until I see proof that it's not his fault, or someone else we know, I'll keep an open mind about who might be playing both sides.
+   Aldred: The truth is hard enough when you're looking at the one doing the damaging, but it's a lot harder still when everyone's hiding their own dirt.
+   ✶ news: "Eadburh Reeve confronted Aldred Cotter about hunting wild hogs" (seen by Hild Cotter, Edric Cotter, Eadgyth Cotter, Wulfstan Hale, Hereward Hale, Godwin Thatch, Godgifu Thatch, Oswin Thatch, Cyneburh Thatch, Eadmund Reeve, Wigmund Reeve)
+   ✦ Eadburh Reeve said they mean to keep an open mind
+   ✦ Eadburh Reeve did their step (confront Aldred Cotter)
+   ⇒ born      Aldred Cotter: "The one doing the damaging"
+   ⇒ born      Eadburh Reeve: "Godwin's fault"
+   ⇒ restated  Eadburh Reeve: "Godwin's fields are untouched"  ≈ n87 (shares 100% of its words)
+   ⇒ vague     Aldred Cotter: "Someone who plays both sides is more likely to be the one we don't know what to make of."  [not a claim: opens on a pronoun, so it names no one]
+
+   ◆ day 3 06:09 The last of the wild hogs near Ashwick was killed by Godwin Thatch  [end of a kind; 16 know]
+── day 3 06:09 · Sigeric Fenn & Wulfrun Brook · t20 · BORN
+   Sigeric: I've heard Godwin's saying that the hogs are just a symptom of what's really wrong with our harvest - and I wonder if he's right about that, but I'm not sure what could have gone so wrong in the first place.
+   Wulfrun: It sounds like Godwin might know more than he's letting on.
+   Sigeric: You seem to think so too, but it's hard to see Godwin jumping to conclusions without some truth behind them. Have you noticed anything strange about the harvest this year?
+   Wulfrun: You've seen how the crops were trampled, like someone - or something - was going through our fields when we weren't looking.
+   ⇒ born      Sigeric Fenn: "Crops trampled in Sigeric's fields"
+   ⇒ born      Wulfrun Brook: "Godwin knows more than he lets on"
+   ⇒ born      Sigeric Fenn: "Godwin's hogs are a bad harvest"
+   ⇒ vague     Wulfrun Brook: "Someone or something was going through Sigeric's fields at night."  [not a claim: opens on a pronoun, so it names no one]
+
+   ◇ day 3 06:10 Aldred Cotter and 3 others hunted the wild hogs and killed 1  [hunt; 14 know]
+── day 3 06:13 · Hild Cotter & Wulfstan Hale · t27 · BORN
+   Hild: It's all about the taxes and who owes what, isn't it? Godwin Thatch is always quick to point fingers at those with land but few hands.
+   Wulfstan: You seem to think that's just a part of his business, but I've seen him arguing with Eadburh Reeve over the taxes too, and that's about something he has control over.
+   Hild: You're not saying it's just about being quick to point fingers, are you?
+   Wulfstan: It seems like Godwin Thatch is using his wit to deflect from the fact that some folks aren't paying their fair share.
+   ⇒ born      Hild Cotter: "Godwin Thatch deflected blame for unpaid taxes"
+   ⇒ born      Wulfstan Hale: "Godwin Thatch argues with Eadburh Reeve over tax payments."
+   ⇒ born      Hild Cotter: "Godwin Thatch owes more taxes than he collects."
+   ⇒ restated  Wulfstan Hale: "Some villagers are not paying taxes"  ≈ n30 (shares 67% of its words)
+
+── day 3 06:17 · Osric Marsh & Aldred Cotter · t2 · RESTATED
+   Osric: I've been watching that old well, and I'm telling you, someone's gone back there lately.
+   Aldred: That doesn't surprise me. People are always looking for ways to get out of doing their work on the well.
+   Osric: You've been out here working all day, and I notice you were by the old well yesterday, after your shift at the mill. What do you think drew you back there?
+   Aldred: I went back because of what I heard, not just about drinking from it like some folks are saying. There's been a lot of talk about the old well being contaminated or poisoned, and it seems like a convenient excuse for people who don't want to do their part in fixing the mill.
+   ✶ news: "Osric Marsh confronted Aldred Cotter about drinking from the well" (seen by Hild Cotter, Eadgyth Cotter, Wulfstan Hale, Hereward Hale, Godwin Thatch, Godgifu Thatch, Eadburh Reeve, Wigmund Reeve, Werburh Fenn, Tostig Brook)
+   ✦ Osric Marsh did their step (confront Aldred Cotter)
+   ⇒ restated  Aldred Cotter: "The old well is poisoned"  ≈ n2 (shares 67% of its words)
+   ⇒ restated  Osric Marsh: "Aldred was at old well"  ≈ n2 (shares 100% of its words)
+   ⇒ vague     Aldred Cotter: "People are avoiding their work on the mill."  [not a claim: a general saying, not news about anyone in particular]
+   ⇒ vague     Osric Marsh: "Someone has been to the old well recently."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 06:33 · Wilfrith Wanderer & Hild Cotter · t27 · BORN
+   Wilfrith: I think it's clear what Aldred is after - a way to get out of paying his share of the taxes this year.
+   Hild: You're starting with small stones, but you'd do well to look deeper than just the surface. What's at stake here that would make someone like Aldred think he can just hunt his own solution?
+   Wilfrith: You know the village better than most, and I've seen farmers struggling to get by - if this is about survival, not just taxes, it could be a matter of life and death for some families.
+   Hild: If it's survival, why did he try to win Eadburh over, like she's his only ally?
+   ✶ news: "Wilfrith Wanderer confronted Hild Cotter about Aldred's plan for wild hogs" (seen by Aldred Cotter, Hereward Hale, Osric Marsh, Wigmund Reeve, Sigeric Fenn, Tostig Brook)
+   ✦ Wilfrith Wanderer did their step (confront Hild Cotter)
+   ⇒ born      Hild Cotter: "The village's financial struggles are a deeper issue than just tax evasion."
+   ⇒ born      Wilfrith Wanderer: "Some families are on brink starvation"
+   ⇒ born      Wilfrith Wanderer: "Aldred avoids tax payment"
+   ⇒ restated  Hild Cotter: "Aldred deceived Eadburh"  ≈ n55 (shares 67% of its words)
+
+── day 3 06:41 · Wynflaed Hale & Eadburh Reeve · t27 · BORN
+   Wynflaed: If we had better fences up in the low fields, perhaps those hogs wouldn't have found a way to get onto someone's land in the first place, would they?
+   Eadburh: Those fence repairs were Osric Marsh's job, and he said it was done, but I think we can all agree that wasn't enough.
+   Wynflaed: Maybe it wouldn't have made much difference either way, if the hogs weren't so well-organized.
+   Eadburh: The wild hogs seem like an organized problem, and if Aldred Cotter thinks they're behind this, then it's likely he knows more than just his farm being affected.
+   ⇒ born      Eadburh Reeve: "Osric Marsh's repairs were insufficient"
+   ⇒ born      Wynflaed Hale: "Wynflaed: Maybe it wouldn't have made much difference either way, if the hogs weren't so well-organized."
+   ⇒ born      Eadburh Reeve: "Aldred Cotter's farm is affected"
+   ⇒ vague     Wynflaed Hale: "Wynflaed: If we had better fences up in the low fields, perhaps those hogs wouldn't have found a way to get onto someone's land in the first place, would they?"  [not a claim: only a question]
+
+── day 3 10:34 · Wynflaed Hale & Tostig Brook · t20 · BORN
+   Wynflaed: I've seen Godwin kill that last hog himself, not Aldred Cotter and two others, it seems.
+   Tostig: I saw Wulfrun Brook working with Aldred, though, digging a pit to catch them - you know how hard they've been at it?
+   Wynflaed: That's true, you did see Wulfrun working with him. But was she working just for fun or because Aldred said so?
+   Tostig: You're asking if it matters what Wulfrun wants? Doesn't that mean Godwin's making trouble over nothing again?
+   ⇒ born      Tostig Brook: "Tostig Godwin's making trouble over nothing"
+   ⇒ born      Wynflaed Hale: "Wulfrun works for fun or Aldred"
+   ⇒ born      Tostig Brook: "Tostig: Wulfrun Brook caught them digging a pit"
+   ⇒ born      Wynflaed Hale: "Wynflaed: Godwin killed that last hog himself, not Aldred Cotter and two others."
+
+── day 3 10:50 · Wynflaed Hale & Cuthbert Ashby · t4 · BORN
+   Wynflaed: I think Godwin Thatch knows more about those hogs than he's letting on, you're not seeing the whole truth there.
+   Cuthbert: I'm not saying Godwin does, but some folk seem mighty quick to believe him when it comes to his boy.
+   Wynflaed: I saw Godwin kill that last hog myself.
+   Cuthbert: You've seen your share of hunting, but not the ones on our own land.
+   ⇒ born      Cuthbert Ashby: "Godwin's son"
+   ⇒ born      Cuthbert Ashby: "Wynflaed's hunting fails; Godwin succeeds"
+   ⇒ duplicate Wynflaed Hale: "Godwin Thatch hides hog info"  ≈ n112 (shares 60% of its words)
+   ⇒ restated  Wynflaed Hale: "Godwin Thatch killed a hog"  ≈ n137 (shares 75% of its words)
+
+── day 3 11:04 · Godwin Thatch & Werburh Fenn · t20 · BORN
+   Godwin: I've seen the way Eadburh Reeve is looking at Aldred Cotter, like she suspects he's not telling her the whole truth about why he's been driving out those wild hogs.
+   Werburh: That's just what I want to hear - if Eadburh knows there's more to it than Aldred's saying, maybe that means the salt cart really did disappear and not just someone else's fault.
+   Godwin: If Eadburh knows something, that just makes me think she should know what happened to the salt cart too - but nobody seems willing to talk about it.
+   Werburh: You're starting to sound like a wise old man, saying that's how it usually goes with these things: when people start asking questions, someone always starts digging into their business.
+   ⇒ born      Werburh Fenn: "Salt cart, thief, and devil"
+   ⇒ duplicate Godwin Thatch: "Eadburh suspects Aldred of hogs"  ≈ n55 (shares 75% of its words)
+   ⇒ restated  Godwin Thatch: "Salt cart gone"  ≈ n140 (shares 67% of its words)
+   ⇒ vague     Werburh Fenn: "People usually start digging into each other's business when they start asking questions."  [not a claim: a general saying, not news about anyone in particular]
+
+   ✦ day 3 12:00 Aldred Cotter resolves to stop hunting wild hogs
+   ✦ day 3 12:00 Hild Cotter resolves to stop hunting wild hogs
+   ✦ day 3 12:00 Wulfstan Hale resolves to stop hunting wild hogs
+   ✦ day 3 12:00 Godwin Thatch resolves to stop hunting wild hogs
+   ✦ day 3 12:00 Godgifu Thatch resolves to stop hunting wild hogs
+   ✦ day 3 12:00 Eadmund Reeve resolves to stop hunting wild hogs
+   ✦ day 3 12:00 Eadburh Reeve resolves to stop hunting wild hogs
+   ✦ day 3 12:00 Sigeric Fenn resolves to find out the truth about Aldred's plan
+   ✦ day 3 12:00 Tostig Brook resolves to find out the truth about Aldred's plan
+   ✎ day 3 12:00 Hild Cotter now works toward: Eadburh Reeve must not be convinced by Aldred
+   ✎ day 3 12:00 Hild Cotter plans (setback): confront · talk Eadburh into seeing Aldred's true intentions
+   ✎ day 3 12:00 Eadburh Reeve now works toward: Eadburh Reeve must find evidence against Aldred Cotter
+   ✎ day 3 12:00 Eadburh Reeve plans (step done): question · find evidence against Aldred Cotter
+   ✎ day 3 12:00 Aldred Cotter now works toward: Aldred must convince the others in Ashwick to stop hunting wild hogs
+   ✎ day 3 12:00 Aldred Cotter plans (Eadmund Reeve joined): confront · get Eadburh to open up about her true motives
+   ✎ day 3 12:00 Osric Marsh plans (step done): question · find out if Aldred was near the well when it matters
+   ✎ day 3 12:00 Wilfrith Wanderer plans (step done): convince · get Eadburh to see Aldred's true intentions
+   ✎ day 3 12:00 Sigeric Fenn now works toward: Sigeric Fenn learns Wilfrith Wanderer's account of the confrontation
+   ✎ day 3 12:00 Sigeric Fenn plans (Tostig Brook joined): ask · find out Wilfrith's account
+── day 3 12:16 · Wilfrith Wanderer & Eadburh Reeve · t27 · RESTATED
+   Wilfrith: I've heard Aldred is after driving out the wild hogs on someone's land.
+   Eadburh: That's just what Hild Cotter was saying before you came here - that Aldred wants to drive them away.
+   Wilfrith: I think I saw those two having a bit of a dispute about it, and now I'm not so sure what's really going on.
+   Eadburh: It sounds like the truth has gotten muddy in your head. What do you think Aldred is after?
+   ✶ news: "Wilfrith Wanderer tried to get Eadburh Reeve to stop Aldred Cotter" (seen by Wynflaed Hale, Hereward Hale)
+   ✦ Wilfrith Wanderer did their step (convince Eadburh Reeve): undecided
+   ⇒ restated  Wilfrith Wanderer: "Aldred and Hild Cotter dispute"  ≈ n75 (shares 75% of its words)
+   ⇒ restated  Eadburh Reeve: "Aldred wants to drive away hogs"  ≈ n14 (shares 80% of its words)
+   ⇒ restated  Wilfrith Wanderer: "Aldred drives out hogs"  ≈ n55 (shares 75% of its words)
+   ⇒ vague     Eadburh Reeve: "About Aldred."  [not a claim: too short to say anything]
+
+── day 3 12:26 · Hild Cotter & Eadburh Reeve · t43 · BORN
+   Hild: You're not thinking of blaming Aldred for this, are you? The hogs were here long before he came up with any plan.
+   Eadburh: We can't just accept that they're harmless now because one person suggests so.
+   Hild: Blaming Aldred is the least of it - what's the point of having a reeve if we're not going to speak out against this landowner who seems more concerned with saving face than actually fixing the problem?
+   Eadburh: The miller's taken advantage of us all, raising his tolls on grain. Maybe Aldred's just trying to find a way to get some credit for it instead of being passed on down the line.
+   ✶ news: "Hild Cotter confronted Eadburh Reeve about Aldred's plan to drive out wild hogs" (seen by Wynflaed Hale, Hereward Hale, Cuthbert Ashby, Wilfrith Wanderer)
+   ✦ Eadburh Reeve is angry
+   ✦ Hild Cotter did their step (confront Eadburh Reeve)
+   ✦ Wynflaed Hale saw Hild Cotter confront Eadburh Reeve: stands against → stand against Hild Cotter's plan to stop hunting wild hogs
+   ⇒ born      Hild Cotter: "Aldred saves face, not fixes issue"
+   ⇒ born      Eadburh Reeve: "Hogs are not harmless now"
+   ⇒ duplicate Hild Cotter: "Aldred blames others for problem"  ≈ n17 (shares 75% of its words)
+   ⇒ restated  Eadburh Reeve: "The miller raises grain tolls"  ≈ n58 (shares 100% of its words)
+
+── day 3 12:39 · Aldred Cotter & Eadburh Reeve · t43 · BORN
+   Aldred: We both know that if the wild hogs continue to ravage our crops, it won't be the end of it. It's already happened to Hild Cotter, her strip of fields ruined, and now she's blaming others for not stopping them sooner.
+   Eadburh: That doesn't sound right to me - I'm pretty sure it was Osric Marsh who said that before the wild hogs even came, just a few weeks ago.
+   Aldred: That may be true, but if we all wait for someone else to do something about it, we'll end up with no crops at all and nothing to pay the tax on, and who's going to foot that bill?
+   Eadburh: I mean to know why you're so eager for us all to just give up hunting them and wait for Godwin Thatch to deal with it again - your fields aren't untouched like everyone's saying.
+   ✶ news: "Aldred Cotter confronted Eadburh Reeve about her intentions behind hunting wild hogs" (seen by Hild Cotter, Edric Cotter, Eadgyth Cotter, Wynflaed Hale, Hereward Hale, Osric Marsh, Mildrith Marsh, Godwin Thatch, Eadmund Reeve, Saethryth Fenn, Wulfric Fenn, Osgyth Brook, Beorn Brook, Leofrun Ashby, Cuthbert Ashby, Hereswith Ashby, Wilfrith Wanderer)
+   ✶ news: "Eadburh Reeve questioned Aldred Cotter hard about your true motives for hunting the wild hogs, and Aldred admitted that aldred Cotter tried to get Eadburh Reeve to wild hogs caught and driven out" (seen by Hild Cotter, Edric Cotter, Eadgyth Cotter, Wynflaed Hale, Osric Marsh, Godwin Thatch, Godgifu Thatch, Eadmund Reeve, Cuthbert Ashby, Wilfrith Wanderer)
+   ✦ Eadburh Reeve is angry
+   ✦ Aldred Cotter did their step (confront Eadburh Reeve)
+   ✦ Eadburh Reeve did their step (question Aldred Cotter): admitted that aldred Cotter tried to get Eadburh Reeve to wild hogs caught and driven out
+   ⇒ born      Aldred Cotter: "Wild hogs ravage crops"
+   ⇒ duplicate Eadburh Reeve: "Wild hogs came"  ≈ n4 (shares 67% of its words)
+   ⇒ duplicate Eadburh Reeve: "Godwin Thatch has dealt with wild hogs"  ≈ n39 (shares 80% of its words)
+   ⇒ vague     Aldred Cotter: "If no one acts, there will be no crops and nothing to pay tax on."  [not a claim: only a what-if]
+
+── day 3 12:55 · Osric Marsh & Godwin Thatch · t2 · BORN
+   Osric: I've had my share of doubts about the old well lately, and I keep hearing that someone drank from it recently, but what if there's a more reasonable explanation for this metallic taste?
+   Godwin: Maybe we don't need to jump to conclusions, just yet. Has Aldred Cotter said anything about his recent activities by the old well?
+   Osric: I've actually seen him arguing with Eadburh Reeve over some wild hogs that were causing trouble on his farm, and now he's always a bit distant after that.
+   Godwin: You seem just as suspicious of Aldred Cotter as I am, but shouldn't we be looking for other explanations too? Maybe there's something to the rumors about the well itself...
+   ⇒ born      Godwin Thatch: "The well collapses"
+   ⇒ born      Osric Marsh: "Osric doubts old well"
+   ⇒ restated  Godwin Thatch: "Aldred Cotter distant, Eadburh Reeve hogs"  ≈ n55 (shares 83% of its words)
+   ⇒ vague     Osric Marsh: "Someone drank from the old well recently."  [not a claim: opens on a pronoun, so it names no one]
+
+── day 3 12:57 · Sigeric Fenn & Wilfrith Wanderer · t46 · BORN
+   Sigeric: I didn't see anyone being wronged by Aldred's plan, just a lot of trouble and wasted work for Wulfstan Hale.
+   Wilfrith: You can't find it in yourself to blame someone who's lost their livelihood.
+   Sigeric: What good is losing one's livelihood if the land that was supposed to provide for them has been ravaged beyond recognition?
+   Wilfrith: But does Wulfstan have nothing to say about his own losses?
+   ✶ news: "Sigeric Fenn has been asking Wilfrith Wanderer about Aldred's plan for wild hogs" (seen by Aldred Cotter, Edric Cotter, Eadgyth Cotter, Wynflaed Hale, Hereward Hale, Aelfwynn Marsh, Osric Marsh, Mildrith Marsh, Godwin Thatch, Godgifu Thatch, Oswin Thatch, Eadmund Reeve, Saethryth Fenn, Wulfric Fenn, Osgyth Brook, Beorn Brook, Leofrun Ashby, Cuthbert Ashby, Hereswith Ashby)
+   ✦ Sigeric Fenn did their step (ask Wilfrith Wanderer)
+   ⇒ born      Sigeric Fenn: "Losing one's livelihood is pointless if the land that was supposed to provide for them has been ravaged beyond recognition."
+   ⇒ born      Sigeric Fenn: "Aldred wastes work in Wulfstan"
+   ⇒ born      Wilfrith Wanderer: "Sigeric has lost livelihood"
+   ⇒ born      Wilfrith Wanderer: "Wulfstan Hale has lost everything"
+
+── day 3 13:06 · Osric Marsh & Godgifu Thatch · t2 · BORN
+   Osric: I'm not sure I believe we're talking about a failure of the well, when people's alibis for being near it seem so... convenient.
+   Godgifu: I think Aldred Cotter might be able to shed some light on that - his strip of fields did take some damage last week, and I recall him saying something about wild hogs.
+   Osric: That doesn't sound like a coincidence at all. Wild hogs causing trouble in the low fields, right under Aldred's nose?
+   Godgifu: You think that just because it sounds convenient for people to be near the well when it fails, that must be the case? I'm not saying it's definitely wild hogs, but perhaps we should look into what Aldred Cotter might have done instead.
+   ⇒ born      Osric Marsh: "Wild hogs causing trouble in low fields"
+   ⇒ restated  Godgifu Thatch: "Aldred Cotter's fields were damaged"  ≈ n4 (shares 75% of its words)
+   ⇒ restated  Osric Marsh: "Aldred Cotter is dishonest."  ≈ n2 (shares 67% of its words)
+   ⇒ vague     Godgifu Thatch: "People's convenient alibis for being near the well are suspicious."  [not a claim: a general saying, not news about anyone in particular]
+

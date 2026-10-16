@@ -26,14 +26,16 @@ export const WORLD = {
       rouse: 8,            // tiles: attacking (or angering) one brings the others this near
       calm: 90,            // minutes an angry one stays angry without being struck
       flee: 0.3,           // runs at this share of health
-      hitAndRun: 0.5,      // after landing a blow, the chance it breaks off and makes for the trees (a boar charges, gores, runs)
+      hitAndRun: 0.3,      // after landing a blow, the chance it breaks off and makes for the trees (a boar charges, gores, runs)
       forage: 'fields', forageHours: [20, 5],   // by night (home before the farmers come out at 6) it goes for the crops; by day it beds down at the trees
       wary: 3,             // tiles: keeps away from people unless angry (it takes a hunt, or bad luck, to corner one)
       spoil: 120,          // minutes in the fields before it's a ruined patch (news)
       breed: { everyDays: 5, max: 9 },
       comeBack: { afterDays: 4, count: 3 },   // gone from these parts, more come out of the woods after a while (w2: hunted out on day 1, never back)
-      scatter: true,       // one of them killed, the rest near break and run (w5: one hunt killed 3 of 4 on day 1, the herd fought to the last)
-      hide: 12 },          // hours a hog that ran home lies low in the thicket, past finding
+      run: 0.8,            // tiles a minute when it runs unhurt, slower as it's wounded (people walk 0.5: at 0.18, w6, no hog that broke away ever got away; at 0.8 flat, none was ever killed)
+      scatter: 20,         // tiles: one of them killed, the rest this near break and run (w5: one hunt killed 3 of 4 on day 1, the herd fought to the last)
+      hide: 12,            // hours a hog that ran home lies low in the thicket, past finding
+      gang: 2 },           // at most this many of them on one person
   },
   start: { boar: 4 },
   people: { hp: 10, damage: [1, 3], reach: 1.3, flee: 0.5, rally: 7 },   // flee: run at half health (0.35: hogs killed 3 on day 1 of w3)   // rally: tiles from which kin and plot-mates come
@@ -134,7 +136,9 @@ export function createWorld(sim, opts = {}) {
     // (against a creature, only with someone else near: alone in the fields, you run; the hogs died out in a day of field
     // fights on a no-LLM run when every bold farmer stood alone)
     const company = outside().filter(o => o !== target && o.role !== 'child' && dist(o, target) <= WORLD.people.rally).length;
-    if (!target.fight) target.fight = target.hp > WORLD.people.flee * WORLD.people.hp && bold(target.id) && (!by.kind || company >= 1 || target.act) ? by : null;
+    // badly hurt, you run, even mid-fight (w6 tests: Wulfstan fought on at 3 health and two hogs killed him)
+    if (target.hp <= WORLD.people.flee * WORLD.people.hp) target.fight = null;
+    else if (!target.fight) target.fight = bold(target.id) && (!by.kind || company >= 1 || target.act) ? by : null;
     if (!target.fight) flee(target);
     rally(target, by);
   }
@@ -154,13 +158,15 @@ export function createWorld(sim, opts = {}) {
       b.dead = true; b.diedAt = sim.t;
       if (killer?.act) killer.act.kills++;
       const left = sim.creatures.filter(c => c.kind === b.kind && !c.dead).length;
-      if (WORLD.kinds[b.kind].scatter) for (const c of sim.creatures) if (c.kind === b.kind && !c.dead && dist(c, b) <= WORLD.kinds[b.kind].rouse) { c.state = 'flee'; c.foe = null; }
+      if (WORLD.kinds[b.kind].scatter) for (const c of sim.creatures) if (c.kind === b.kind && !c.dead && dist(c, b) <= WORLD.kinds[b.kind].scatter) { c.state = 'flee'; c.foe = null; }
       if (!left) record(sim, { kind: 'end of a kind', level: 'goal', text: `The last of the ${WORLD.kinds[b.kind].many} near Ashwick was killed${killer ? ` by ${killer.name}` : ''}`,
         who: killer ? [killer.id] : [], known: Object.fromEntries(witnessesAt(b, 8).map(k => [k, 'saw it'])) });
       return;
     }
     sim.removeAgent(b.id, 'dead');
     for (const o of sim.agents) if (o.fight === b) o.fight = null;
+    // a deed whose leader fell is over (seed-24 test hunt: Aldred died leading it and it never ended)
+    if (b.act?.lead === b.id) endAct(b.act, 'the leader fell', `${b.name} fell, and the rest gave it up`);
     const text = by?.kind ? `${b.name} was killed by the ${what}` : by ? `${b.name} was killed by ${by.name}` : `${b.name} died of the sickness`;
     const saw = witnessesAt(b, 8), kin = sim.agents.filter(o => !o.gone && o.family === b.family).map(o => o.id);
     const e = record(sim, { kind: 'death', level: 'goal', text, who: [b.id, ...(killer ? [killer.id] : [])],
@@ -186,7 +192,16 @@ export function createWorld(sim, opts = {}) {
   function anger(c, foe) {
     if (typeof process !== 'undefined' && process.env?.WDEBUG && c.state !== "angry") console.log("anger", c.id, "t", sim.t, "by", foe?.name || foe?.id, new Error().stack.split("\n")[2].trim());
     const k = WORLD.kinds[c.kind];
-    const rouse = cc => { if (cc.dead) return; if (cc.state !== 'angry') cc.state = 'angry'; cc.foe = foe; cc.calmAt = sim.t + k.calm; };
+    // no more than k.gang of them on one person: the rest take another of that side near, or hang back (w6 tests: all four
+    // hogs on Eadgyth, up to 16 a minute, and three of a hunting party of four died)
+    const rouse = cc => { if (cc.dead || cc.state === 'hidden') return;
+      let f = foe;
+      if (foe && !foe.kind && sim.creatures.filter(x => x !== cc && !x.dead && x.state === 'angry' && x.foe === foe).length >= (k.gang || 2)) {
+        f = outside().filter(o => o !== foe && o.role !== 'child' && dist(o, foe) <= 4 && sim.creatures.filter(x => x !== cc && !x.dead && x.state === 'angry' && x.foe === o).length < (k.gang || 2))
+          .sort((p, q) => dist(p, cc) - dist(q, cc))[0];
+        if (!f) return;
+      }
+      if (cc.state !== 'angry') cc.state = 'angry'; cc.foe = f; cc.calmAt = sim.t + k.calm; };
     rouse(c);
     for (const o of sim.creatures) if (o !== c && o.kind === c.kind && !o.dead && dist(o, c) <= k.rouse) rouse(o);
   }
@@ -220,10 +235,14 @@ export function createWorld(sim, opts = {}) {
         if (strike(c, foe, k.reach, k.damage)) { c.calmAt = t + k.calm; if (foe.hp < hp0 && k.hitAndRun && rng.chance(k.hitAndRun)) { c.state = 'flee'; c.foe = null; } }
         continue;
       }
-      if (c.state === 'flee') { stepTo(c, c.home, k.speed * 1.8); if (tileOf(c) === c.home) { c.state = k.hide ? 'hidden' : 'roam'; c.hiddenUntil = t + (k.hide || 0) * 60; } continue; }
+      if (c.state === 'flee') { stepTo(c, c.home, (k.run || k.speed * 1.8) * (0.4 + 0.6 * c.hp / k.hp)); if (tileOf(c) === c.home) { c.state = k.hide ? 'hidden' : 'roam'; c.hiddenUntil = t + (k.hide || 0) * 60; } continue; }
       if (c.state === 'hidden') { if (t < c.hiddenUntil) continue; c.state = 'roam'; }
       // roam: in its foraging hours to the crops, else home to the trees; wary of people
-      const [from, to] = k.forageHours || [0, 24], foraging = from > to ? hour >= from || hour < to : hour >= from && hour < to;
+      const [from, to] = k.forageHours || [0, 24];
+      // it sets off home in time to be there by the end of its hours (w6: hogs leaving the west fields at 5, at 6 tiles
+      // an hour, crossed the village among the farmers at 6 and killed two Fenns)
+      const left = (to * 60 - t % MIN_PER_DAY + MIN_PER_DAY) % MIN_PER_DAY, homeBy = dist(c, xy(c.home)) * 1.4 / k.speed + 30;
+      const foraging = (from > to ? hour >= from || hour < to : hour >= from && hour < to) && left > homeBy;
       const close = k.wary && outside().filter(a => dist(a, c) <= k.wary).sort((p, q) => dist(p, c) - dist(q, c))[0];
       if (close) {   // edge away: the passable tile nearby farthest from them
         const away = map.near(tileOf(c), 2).sort((p, q) => dist(xy(q), close) - dist(xy(p), close))[0];
@@ -272,7 +291,7 @@ export function createWorld(sim, opts = {}) {
       // a fight: close in and strike (a person or a creature)
       if (a.fight) {
         const f = a.fight;
-        if (f.gone || f.dead || (f.inside && f.inside !== a.inside)) { a.fight = null; if (a.steer?.key?.startsWith('help') || a.steer?.key === 'fight') a.steer = null; }
+        if (f.gone || f.dead || f.state === 'hidden' || (f.inside && f.inside !== a.inside)) { a.fight = null; if (a.steer?.key?.startsWith('help') || a.steer?.key === 'fight') a.steer = null; }
         else { a.steer = { key: 'fight', tile: tileOf(f) }; if (strike(a, f, WORLD.people.reach, WORLD.people.damage)) a.act?.fought.add(a.id); }
       }
       // raiders go for whoever is out, until they settle
@@ -294,7 +313,7 @@ export function createWorld(sim, opts = {}) {
           (n ? ` and killed ${n}` : prey ? ', and came back with nothing' : '') + (lead.hp <= WORLD.people.flee * WORLD.people.hp ? `, and ${lead.name.split(' ')[0]} was hurt` : ''),
           { question: `Will the ${k.many} be the end of the crops?` });
       }
-      for (const o of here) if (!o.fight || o.fight.dead) { o.fight = prey; o.inside && (o.steer = { key: 'fight', tile: tileOf(prey) }); }
+      for (const o of here) if (!o.fight || o.fight.dead || o.fight.state === 'hidden') { o.fight = prey; o.inside && (o.steer = { key: 'fight', tile: tileOf(prey) }); }
       return;
     }
     const target = sim.agents[act.target];

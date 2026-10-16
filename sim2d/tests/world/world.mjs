@@ -55,6 +55,21 @@ console.log('a hunt (a deed, for any goal)');
   check('...in the ledger, as what happened, for the goal behind it', e?.cause?.aim === 'rid Ashwick of the wild hogs', e?.text);
   check('hogs died, or the hunters were hurt (they fight back)', s.creatures.some(c => c.dead) || [lead, m1, m2].some(x => x.hp < 30)); }
 
+{ // many hunts: one rarely takes the whole herd, and most hunters come home (w5/w6: 3 of 4 hogs in one hunt; 3 of 4 hunters dead)
+  const kills = [], dead = [];
+  for (let seed = 1; seed <= 8; seed++) {
+    const s = new Sim({ seed, scenario: LORE_RICH }); s.world = createWorld(s); while (s.t < 12 * 60) s.step();
+    const P = adults(s).slice(0, 4), [lead] = P;
+    s.plots = [{ id: 'p1', aim: 'rid Ashwick of the wild hogs', status: 'gathering', members: Object.fromEntries(P.map((x, i) => [x.id, { part: i ? 'joined' : 'started it' }])) }];
+    for (const x of P) { mindOf(s, x.id).goal = { aim: 'rid Ashwick of the wild hogs', strength: 0.8, plot: 'p1', t: s.t }; Object.assign(s.dispositions[x.id], { grievance: 0.8, neuroticism: 0.2 }); }
+    const st = { move: 'hunt', deed: true, kind: 'the wild hogs', person: null, text: 'hunt', t: s.t, status: 'open' };
+    mindOf(s, lead.id).goal.step = st; DEEDS.hunt.begin(s, lead.id, st);
+    for (let i = 0; i < 7 * 60 && st.status !== 'done'; i++) s.step();
+    kills.push(s.creatures.filter(c => c.dead).length); dead.push(P.filter(x => x.gone).length);
+  }
+  check('8 hunts: none takes the whole herd', kills.every(n => n < WORLD.start.boar), kills.join(' '));
+  check('...and hunters mostly live (at most 1 dead in 4 hunts)', dead.reduce((a, b) => a + b) <= 2, dead.join(' ')); }
+
 console.log('attack: a killing, and the kin');
 { const s = make(), A = adults(s), lead = A[0], victim = A.find(a => a.family !== lead.family && A.some(k => k !== a && k.family === a.family));
   lead.hp = 40; victim.hp = 3;
