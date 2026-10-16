@@ -74,11 +74,27 @@ export class Sim {
     this.record();
   }
 
+  // world version: someone new in the village (born, or arrived): their own beliefs start empty; the models grow for them
+  addAgent(spec) {
+    const a = { id: this.agents.length, busy: 0, talkingWith: -1, loiter: 0, tavernTonight: false, wellToday: false, walkPhase: 0, goalKey: '', ...spec };
+    a.px ??= a.x; a.py ??= a.y; a.goal ??= Math.round(a.y) * this.map.W + Math.round(a.x); a.anchor ??= a.goal;
+    this.agents.push(a);
+    this.dispositions[a.id] = spec.disposition || makeDispositions([a], hashSeed(this.seed, 'newcomer', a.id))[0];
+    this.minds[a.id] = [];
+    return a;
+  }
+  // someone leaves the village's life for good: dead, driven out, gone away
+  removeAgent(id, how) {
+    const a = this.agents[id];
+    if (!a || a.gone) return;
+    a.gone = how; a.goneAt = this.t; a.busy = 0; a.talkingWith = -1; a.seek = null; a.steer = null;
+    for (const o of this.agents) if (o.seek?.target === id) o.seek = null;
+  }
   resolve(who, salt) {
     const rng = makeRng(hashSeed(this.seed, 'who', salt));
     if (who.startsWith('family:')) return this.agents.filter(a => a.family === who.slice(7)).map(a => a.id);
     if (who.startsWith('random:')) {
-      const pool = this.agents.filter(a => a.role !== 'child').map(a => a.id);
+      const pool = this.agents.filter(a => !a.gone && a.role !== 'child').map(a => a.id);
       const out = [];
       for (let k = Number(who.slice(7)); k > 0 && pool.length; k--) out.push(pool.splice(rng.int(pool.length), 1)[0]);
       return out;
@@ -143,13 +159,14 @@ export class Sim {
         const dom = Object.fromEntries(roots.map(r => [r, 0]));
         const lat = Object.fromEntries(roots.map(r => [r, 0]));
         let undecided = 0;
-        for (const a of this.agents) {
+        const here = this.agents.filter(a => !a.gone);
+        for (const a of here) {
           const v = m.inst.view(a.id, topic.id);
           if (!v.dominant) { undecided++; continue; }
           dom[v.dominant]++;
           for (const h of v.held) if (h.root !== v.dominant && h.w >= AWARE) lat[h.root]++;
         }
-        const n = this.agents.length;
+        const n = here.length || 1;
         for (const r of roots) { dom[r] /= n; lat[r] /= n; }
         out[m.def.id][topic.id] = { dom, lat, undecided: undecided / n };
       }
@@ -219,7 +236,7 @@ export class Sim {
   }
 
   noteMinds() {
-    for (const m of this.models) for (const a of this.agents) for (const topic of this.topics) {
+    for (const m of this.models) for (const a of this.agents.filter(a => !a.gone)) for (const topic of this.topics) {
       const key = `${m.def.id}|${a.id}|${topic.id}`, now = m.inst.view(a.id, topic.id).dominant;
       const before = this.lastMind[key] ?? null;
       if (now !== before) this.minds[a.id].push({ t: this.t, model: m.def.id, topic: topic.id, from: before, to: now });

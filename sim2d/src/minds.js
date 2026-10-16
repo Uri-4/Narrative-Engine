@@ -356,7 +356,7 @@ export function planPrompt(sim, id) {
   const a = sim.agents[id], m = mindOf(sim, id), g = m.goal;
   const plot = g.plot && sim.plots.find(p => p.id === g.plot);
   const lens = lensOf(sim), names = i => sim.agents[i].name;
-  const adults = sim.agents.filter(x => x.role !== 'child' && x.id !== id);
+  const adults = sim.agents.filter(x => !x.gone && x.role !== 'child' && x.id !== id);
   const withMe = plot ? Object.keys(plot.members).map(Number).filter(i => i !== id) : [];
   const v = g.topic ? lens.inst.view(id, g.topic) : null;
   const same = g.topic ? adults.filter(x => !withMe.includes(x.id) && lens.inst.view(x.id, g.topic).dominant === v?.dominant).map(x => x.name) : [];
@@ -385,7 +385,7 @@ export function planPrompt(sim, id) {
 }
 const planSchema = (sim, deep) => ({ type: 'object', properties: {
   ...(deep ? { thinking: { type: 'string' } } : {}),
-  move: { type: 'string', enum: Object.keys(MOVES) }, person: { type: 'string', enum: [...sim.agents.filter(x => x.role !== 'child').map(x => x.name), 'none'] },
+  move: { type: 'string', enum: Object.keys(MOVES) }, person: { type: 'string', enum: [...sim.agents.filter(x => !x.gone && x.role !== 'child').map(x => x.name), 'none'] },
   place: { type: 'string', enum: [...PLACES, 'none'] }, about: { type: 'string' }, step: { type: 'string' } },
   required: [...(deep ? ['thinking'] : []), 'move', 'person', 'place', 'about', 'step'] });
 // ── the objective: one thing that must come true next to bring the outcome closer (a state of affairs, not an action).

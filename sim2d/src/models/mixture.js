@@ -27,8 +27,9 @@ export const MOG = {
     floor:     { value: 0.15, min: 0, max: 1, step: 0.01, label: 'weakest a faded opinion can get (it never drops below this)', tech: 'latent weight floor' },
   },
   create({ n, topics, claims, rng, p }) {
-    const st = Array.from({ length: n }, () => ({}));
-    const S = (i, topic) => st[i][topic] ??= [];
+    // grows as people are born or arrive mid-run (world version): one entry per villager id, kept dense
+    const st = Array.from({ length: n }, () => ({})), grow = i => { while (st.length <= i) st.push({}); return st[i]; };
+    const S = (i, topic) => grow(i)[topic] ??= [];
 
     function observe(modes, y, v, weight) {
       let best = null, bestD = Infinity;

@@ -22,8 +22,9 @@ export const GBP = {
     commVar:   { value: 0.2, min: 0.01, max: 2, step: 0.01, label: 'how much gets lost in each retelling', tech: 'communication noise variance' },
   },
   create({ n, topics, claims, p }) {
-    const st = Array.from({ length: n }, () => ({}));
-    const S = (i, topic) => st[i][topic] ??= {
+    // grows as people are born or arrive mid-run (world version): one entry per villager id, kept dense
+    const st = Array.from({ length: n }, () => ({})), grow = i => { while (st.length <= i) st.push({}); return st[i]; };
+    const S = (i, topic) => grow(i)[topic] ??= {
       uEta: 0, uLam: p.priorPrec.value, eta: 0, lam: p.priorPrec.value, inbox: new Map(),
     };
     const recompute = s => {

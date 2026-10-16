@@ -25,7 +25,7 @@ export function record(sim, { kind, level = 'step', text, who = [], claim = null
   return e;
 }
 export function know(e, id, how, t) { if (!e.known[id]) { e.known[id] = { how, t }; return true; } return false; }
-const adults = sim => sim.agents.filter(a => a.role !== 'child');
+const adults = sim => sim.agents.filter(a => !a.gone && a.role !== 'child');
 
 // who has come to hold an entry's news since the last look: they know it now, by hearing. Returns [[id, entry]] newly known.
 export function hearLedger(sim, view, share) {

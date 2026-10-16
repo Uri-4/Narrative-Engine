@@ -24,8 +24,9 @@ export const RA = {
     undecided: { value: 1.2, min: 0.2, max: 2, step: 0.05, label: 'open-mindedness above which someone counts as undecided', tech: 'undecided threshold on u' },
   },
   create({ n, topics, claims, p }) {
-    const st = Array.from({ length: n }, () => ({}));
-    const S = (i, topic) => st[i][topic] ??= { x: 0, u: p.uInit.value };
+    // grows as people are born or arrive mid-run (world version): one entry per villager id, kept dense
+    const st = Array.from({ length: n }, () => ({})), grow = i => { while (st.length <= i) st.push({}); return st[i]; };
+    const S = (i, topic) => grow(i)[topic] ??= { x: 0, u: p.uInit.value };
     const view = (i, topic) => {
       const s = S(i, topic);
       const conviction = Math.max(0, 1 - s.u / 2);

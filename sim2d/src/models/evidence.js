@@ -42,8 +42,9 @@ export const EVIDENCE = {
     newsDays:   { value: 3, min: 0.25, max: 14, step: 0.25, label: 'days a story still counts as news to someone', tech: 'news window since the teller first heard it' },
   },
   create({ n, topics, claims, rng, p, disp }) {
-    const st = Array.from({ length: n }, () => ({}));
-    const S = (i, topic) => st[i][topic] ??= new Map();
+    // grows as people are born or arrive mid-run (world version): one entry per villager id, kept dense
+    const st = Array.from({ length: n }, () => ({})), grow = i => { while (st.length <= i) st.push({}); return st[i]; };
+    const S = (i, topic) => grow(i)[topic] ??= new Map();
     let now = 0;   // sim minutes, counted by tick()
     const weight = e => e.fast + p.visibility.value * e.slow;
 

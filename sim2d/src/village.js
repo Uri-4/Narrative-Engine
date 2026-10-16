@@ -139,20 +139,22 @@ export function createVillage(map, seed, pop = {}) {
   function tick(t, topics, choose) {
     const events = [];
     const hour = Math.floor(t / 60) % 24, day = Math.floor(t / MIN_PER_DAY), weekday = day % 7;
+    // the gone (dead, driven out, left: world version) are out of the village's life
+    const live = agents.filter(a => !a.gone);
 
     if (t % MIN_PER_DAY === 0) {
-      for (const a of agents) {
+      for (const a of live) {
         a.tavernTonight = rng.chance(RATES.tavernGoer);
         a.wellToday = rng.chance(RATES.wellAtNoon);
       }
     }
-    for (const a of agents) {
+    for (const a of live) {
       // seeking someone out (a.seek = { target, until }, set by minds.js for a talk step): while awake, go where they are,
       // into the building they're in, or after them in the open
-      const sought = a.seek && t < a.seek.until && hour >= 6 && hour < 21 ? agents[a.seek.target] : null;
+      const sought = a.seek && t < a.seek.until && hour >= 6 && hour < 21 && !agents[a.seek.target]?.gone ? agents[a.seek.target] : null;
       if (a.seek && !sought && t >= a.seek.until) a.seek = null;
       const plan = sought ? (sought.inside ? { key: `seek${sought.id}@${sought.inside.door}`, building: sought.inside }
-        : { key: `seek${sought.id}`, tile: Math.round(sought.y) * map.W + Math.round(sought.x) }) : scheduleFor(a, hour, weekday);
+        : { key: `seek${sought.id}`, tile: Math.round(sought.y) * map.W + Math.round(sought.x) }) : a.steer ? { key: `steer${a.steer.key}`, ...a.steer } : scheduleFor(a, hour, weekday);
       if (plan.key !== a.goalKey) setGoal(a, plan);
       else if (sought && !sought.inside && !a.inside) a.goal = a.anchor = Math.round(sought.y) * map.W + Math.round(sought.x);   // follow
       if (a.busy > 0 && --a.busy === 0) a.talkingWith = -1;
@@ -160,15 +162,15 @@ export function createVillage(map, seed, pop = {}) {
     }
 
     // a seeker who has reached the one they sought starts the talk (no dice, no cooldown)
-    for (const a of agents) {
+    for (const a of live) {
       const b = a.seek && agents[a.seek.target];
-      if (!b || a.busy || b.busy) continue;
+      if (!b || b.gone || a.busy || b.busy) continue;
       const together = a.inside ? a.inside === b.inside : !b.inside && Math.hypot(a.x - b.x, a.y - b.y) <= RATES.talkRadius;
       if (together) { a.seek = null; startTalk(a, b, t, 'sought', topics, events, choose); }
     }
 
     // outdoor encounters: proximity
-    const out = agents.filter(a => !a.inside);
+    const out = live.filter(a => !a.inside && !a.acting);   // (acting: busy with a deed, world/acts.js)
     for (let i = 0; i < out.length; i++) {
       const a = out[i];
       if (a.busy) continue;
@@ -185,7 +187,7 @@ export function createVillage(map, seed, pop = {}) {
     for (const b of map.buildings) {
       const rate = RATES.indoor[b.kind] || 0;
       if (!rate || !rng.chance(rate)) continue;
-      const inside = agents.filter(a => a.inside === b && !a.busy);
+      const inside = live.filter(a => a.inside === b && !a.busy);
       if (inside.length < 2) continue;
       const x = rng.pick(inside);
       const y = rng.pick(inside.filter(a => a !== x));
@@ -197,12 +199,14 @@ export function createVillage(map, seed, pop = {}) {
       const priest = agents.find(a => a.role === 'priest');
       if (priest && priest.inside === chapel) {
         const topic = choose ? choose(priest.id, -1) : rng.pick(topics).id;
-        for (const a of agents)
+        for (const a of live)
           if (a !== priest && a.inside === chapel) events.push({ t, kind: 'sermon', speaker: priest.id, listener: a.id, topic, mutual: false });
       }
     }
     return events;
   }
 
-  return { agents, tick, rng };
+  // world version: a world module can steer someone (a deed, fleeing, leaving) by setting a.steer = { tile } or { building };
+  // it overrides their schedule while set
+  return { agents, tick, rng, setGoal };
 }
