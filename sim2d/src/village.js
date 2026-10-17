@@ -47,6 +47,16 @@ export function kinText(agents, a) {
   if (sibs.length) out.push(`${w(a, 'brother', 'sister')} of ${names(sibs.map(tag))}`);
   return out.join('; ');
 }
+// how someone of an age talks (the user, 17 Oct: talk like their age and character); temperament says the rest
+export function ageVoice(age) {
+  if (age == null) return '';
+  if (age < 8) return 'You are a small child: very short, simple sentences, you ask "why", mix up what grown-ups say, and know little of grown-up matters.';
+  if (age < 13) return 'You are a child: simple words, eager or shy, you repeat what you have overheard from grown-ups without quite understanding it.';
+  if (age < 20) return 'You are young: quick, blunt, sure of yourself, quick to take sides, a little impatient with your elders.';
+  if (age < 50) return '';
+  if (age < 65) return 'You are getting on in years: you speak with weight, and measure things against how they used to be.';
+  return 'You are old: you speak slowly, recall the old days and the old lord, reach for sayings, and are hard to hurry.';
+}
 // the old names in a text, as the current style has them
 export const oe = text => NAMES.style === 'oe' && typeof text === 'string' ? text.replace(RENAME_RE, m => RENAME[m]) : text;
 // a whole scenario (setting, questions, claims), renamed
@@ -94,6 +104,18 @@ export function createVillage(map, seed, pop = {}) {
     if (ad[1]) { ad[0].spouse = ad[1].id; ad[1].spouse = ad[0].id; }
     for (const x of ad.slice(2)) x.siblingOf = ad[0].id;
     for (const c of here.filter(a => a.role === 'child')) c.parents = ad.slice(0, 2).map(a => a.id);
+  }
+  // ages (the user, 17 Oct): from a stream of their own, so the rest of the village comes out as before. The couple near
+  // in age, a brother or sister within a few years, children up to 14, born once the younger parent was 18. PLACEHOLDER spread
+  const ageRng = makeRng(seed ^ 0x5eed);
+  for (const house of houses) {
+    const here = agents.filter(a => a.home === house), ad = here.filter(a => a.role !== 'child');
+    if (!ad.length) continue;
+    ad[0].age = 22 + ageRng.int(38);
+    if (ad[1]) ad[1].age = Math.max(18, ad[0].age - 6 + ageRng.int(10));
+    for (const x of ad.slice(2)) x.age = Math.max(16, ad[0].age - 8 + ageRng.int(17));
+    const young = Math.min(...ad.slice(0, 2).map(a => a.age));
+    for (const c of here.filter(a => a.role === 'child')) c.age = 1 + ageRng.int(Math.max(1, Math.min(14, young - 18)));
   }
   // make sure every special role exists even if the coin flips missed some
   for (const role of specialRoles) {

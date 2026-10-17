@@ -15,6 +15,7 @@
 import { generate, embed } from './llm.js';
 import { makeRng, hashSeed } from './rng.js';
 import { record, know, hearLedger, knownText } from './ledger.js';
+import { mentionsName, PCNAME } from './pcname.js';
 
 export const MIND = {
   on: false,
@@ -73,7 +74,7 @@ export function mindOf(sim, id) {
   return sim.mind[id] ||= { mood: null, goal: null, memory: [] };
 }
 // (a leader with standing remembers more: up to 12 lines)
-const remember = (sim, id, text) => { const m = mindOf(sim, id); m.memory.push({ t: sim.t, text }); if (m.memory.length > 6 + Math.round(6 * standingOf(sim, id))) m.memory.shift(); };
+export const remember = (sim, id, text) => { const m = mindOf(sim, id); m.memory.push({ t: sim.t, text }); if (m.memory.length > 6 + Math.round(6 * standingOf(sim, id))) m.memory.shift(); };
 // ── standing (the user's rule, 16 Oct): the one who leads a strong plan becomes a fuller, abler character, more so the longer
 // the plan runs. 0..1, from how hard they hold it, how many are with them, how long it has run, and their influence (a belief
 // they started becoming what the village says: sim.js promoteCommunal). It buys them more compute and more weight:
@@ -197,8 +198,10 @@ export async function hearMinds(sim, rec, opts = {}, cat = null) {
   await stepOutcome(sim, rec, opts, cat);
 }
 // how widely a belief must be held to be a strong thread: less for one the player started or keeps telling, by their weight
-const fromPC = (sim, cid) => sim.baseClaims.get(cid)?.by === 'you' || !!sim.cat?.entries?.get(cid)?.pursued;
-export const hotShareOf = (sim, cid) => fromPC(sim, cid) ? (MIND.pcWeight > 0 ? Math.min(0.95, Math.max(0.05, MIND.hotShare / MIND.pcWeight)) : Infinity) : MIND.hotShare;
+const fromPC = (sim, cid) => sim.baseClaims.get(cid)?.by === 'you' || !!sim.cat?.entries?.get(cid)?.pursued || mentionsName(sim, sim.baseClaims.get(cid)?.label);   // (or names the stranger: pcname.js)
+export const hotShareOf = (sim, cid) => { if (!fromPC(sim, cid)) return MIND.hotShare;
+  const w = MIND.pcWeight * (mentionsName(sim, sim.baseClaims.get(cid)?.label) ? PCNAME.strength : 1);   // (about the stranger by name: stronger still)
+  return w > 0 ? Math.min(0.95, Math.max(0.05, MIND.hotShare / w)) : Infinity; };
 const sureBeliever = (sim, id) => {
   const lens = lensOf(sim), snap = sim.history.at(-1)?.snap?.[lens.def.id] || {};
   return sim.topics.some(t => { if (t.open) return false; const v = lens.inst.view(id, t.id);

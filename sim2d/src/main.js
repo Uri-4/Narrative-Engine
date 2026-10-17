@@ -7,7 +7,8 @@ import { TILE } from './map.js';
 import { buildBackground, drawFrame, drawNames, drawBuildings, pick, CLAIM_COLORS } from './render.js';
 import { drawChart, hoverIndex } from './chart.js';
 import { LLM, villagerReply } from './llm.js';
-import { chatSystem, toneNote } from './chat.js';
+import { nameIn, tellName } from './pcname.js';
+import { chatSystem, toneNote, takeOffence, refuses, GRUDGE, grudgeOf, walkOffAt } from './chat.js';
 import { Catalogue } from './catalogue.js';
 import { BIRTH, voice, wantsVoice, capture, hearChat } from './births.js';
 import { MIND, mindOf, goalPull, updateMinds, runPlans, standingOf } from './minds.js';
@@ -463,7 +464,7 @@ function renderCards() {
     const a = sim.agents[id];
     return `<div class="vcard${id === lens.selected ? ' selected' : ''}" data-id="${id}">
       <div class="vcard-head">
-        <div><h3 title="Select">${esc(a.name)}</h3><div class="where">${esc(a.role)} · <span data-where></span></div></div>
+        <div><h3 title="Select">${esc(a.name)}</h3><div class="where">${esc(a.role)}${a.age != null ? `, ${a.age}` : ''} · <span data-where></span></div></div>
         <button class="x" data-pin title="${lens.pinned.has(id) ? 'Unpin' : 'Pin'}">${lens.pinned.has(id) ? '×' : 'Pin'}</button>
       </div>
       <div class="card-sec" data-mindnow></div>
@@ -518,7 +519,7 @@ function renderCards() {
       let p = null;
       // (what was said goes through the extractor like any village talk: sayTo)
       await sayTo(a, text, (mine, theirs) => {
-        if (mine) { tr.insertAdjacentHTML('beforeend', mine); p = document.createElement('p'); p.textContent = `${first}: …`; tr.append(p); }
+        if (mine) { tr.insertAdjacentHTML('beforeend', mine); if (!mine.includes('class="muted"')) { p = document.createElement('p'); p.textContent = `${first}: …`; tr.append(p); } }
         if (theirs) p.innerHTML = theirs;
         tr.scrollTop = tr.scrollHeight;
       });
@@ -556,6 +557,7 @@ function mindNowHtml(a) {
   const doubt = plot && Object.keys(plot.doubts || {}).length ? Object.keys(plot.doubts).map(i => who(+i)).join(', ') : '';
   return `<details class="sec" data-k="sec-mind" open><summary><b>Mind</b>${m.mood ? ` <span class="muted">· ${esc(m.mood.kind)}</span>` : ''}${g ? ` <span class="muted">· ${esc(g.aim)}</span>` : ''}</summary>` +
     (g ? `<div class="small">${goalHtml(a.id, g)}</div>` : '<p class="muted small">No goal.</p>') +
+    (grudgeOf(sim, a.id) > 0.05 ? `<div class="small" style="color:#ff8a7a">Angry with you: ${pct(grudgeOf(sim, a.id))} <span class="muted">(walks off at ${pct(walkOffAt(sim.dispositions[a.id]))}${refuses(sim, a) ? ', won\'t talk to you now' : ''})</span></div>` : '') +
     (plot ? `<div class="small"><span class="muted">Plotline ${esc(plot.id)} (${esc(plot.status)}${plot.vs ? ', a stand against another' : ''}${plot.splitFrom ? `, split from ${esc(plot.splitFrom)}` : ''}):</span> ${mates || '<span class="muted">alone</span>'}${doubt ? `<div class="muted">Doubting the lead: ${doubt}</div>` : ''}</div>` : '') +
     (m.memory.length ? `<details class="small" data-k="mem"><summary class="muted">Remembers (${m.memory.length})</summary><ul>${m.memory.slice(-8).reverse().map(x => `<li>${esc(x.text)}</li>`).join('')}</ul></details>` : '') +
     (Object.keys(sim.secrets?.[a.id] || {}).length ? `<p class="small"><b>Keeps secret:</b> ${Object.values(sim.secrets[a.id]).map(x => esc(x.text)).join('; ')}</p>` : '') + '</details>';
@@ -1060,7 +1062,13 @@ function updateHud() {
   el.style.color = you.hp <= you.maxHp * 0.3 ? '#ff6b5b' : '';
 }
 function talkTo(a) {
+  if (a.age != null && a.age < 3) return flashNote(`${a.name.split(' ')[0]} is ${a.age ? 'a toddler' : 'a baby'}: they only stare at you.`);
   if (you.talking >= 0 && you.talking !== a.id) leaveTalk();   // (the one before goes back to their day)
+  if (refuses(sim, a)) {   // still angry with you: they won't stop for you
+    select(a.id); openGameChat(a);
+    $('#game-chat-log').insertAdjacentHTML('beforeend', `<p class="muted"><i>${esc(a.name.split(' ')[0])} turns away from you and won't talk.</i></p>`); $('#game-chat-log').scrollTop = 1e9;
+    return;
+  }
   you.talking = a.id;
   a.busy = Math.max(a.busy, 45); a.talkingWith = -1;   // they stop to talk with you
   select(a.id);
@@ -1094,10 +1102,24 @@ function leaveTalk() { const a = sim.agents[you.talking]; if (a) a.busy = Math.m
 async function sayTo(a, text, show) {
   const hist = chats.get(a.id) || []; chats.set(a.id, hist);
   const first = a.name.split(' ')[0];
+  if (refuses(sim, a)) { show(`<p class="you">You: ${esc(text)}</p>`, null); show(null, `<i class="muted">${esc(first)} won't answer you.</i>`); return null; }
   show(`<p class="you">You: ${esc(text)}</p>`, null);
-  const reply = await villagerReply(a, chatSystem(sim, cat, a, { where: whereText(a), turns: hist.length / 2 }), hist, text, toneNote(text, sim.dispositions[a.id]));
+  // how they take it first: if this is the line that ends it, their reply is a last word (the user, 17 Oct)
+  const off = await takeOffence(sim, a, text, hist), tone = toneNote(text, sim.dispositions[a.id]);
+  if (off.note) { tone.note = `${tone.note || ''} (${off.note})`.trim(); tone.maxTokens = off.maxTokens; }   // (their mood sets the length)
+  // a child talks like one: said on every message, where the small model heeds it (in the system text alone an 8-year-old
+  // answered like the reeve, test 17 Oct)
+  if (a.age != null && a.age < 13) { tone.note = `${tone.note || ''} (You are ${a.age}: answer as a child that age would, in a few plain words.)`.trim(); tone.maxTokens = Math.min(tone.maxTokens || 999, a.age < 8 ? 30 : 50); }
+  if (off.leave) tone.note = `${tone.note || ''} (You have had enough of this stranger. Say one short last word, in your own manner, and turn your back on them.)`.trim();
+  const reply = await villagerReply(a, chatSystem(sim, cat, a, { where: whereText(a), turns: hist.length / 2 }), hist, text, tone);
   show(null, `<b>${esc(first)}:</b> ${esc(reply)}`);
+  const nm = nameIn(text);   // you told them your name
+  if (nm) { tellName(sim, cat, a, nm); show(`<p class="muted"><i>${esc(first)} will remember you as ${esc(nm)}.</i></p>`, null); }
   if (reply !== '...') hearChat(sim, cat, a, [text, reply]).then(() => { chartsDirty = true; updateCards(); });
+  if (off.leave) {
+    show(`<p class="muted"><i>${esc(first)} turns away and won't talk to you any more.</i></p>`, null);
+    if (you.talking === a.id) leaveTalk();
+  }
   return reply;
 }
 $('#game-chat-input').addEventListener('keydown', async e => {
@@ -1111,7 +1133,7 @@ $('#game-chat-input').addEventListener('keydown', async e => {
   const text = e.target.value.trim(); e.target.value = '';
   const log = $('#game-chat-log'); let pending = null;
   await sayTo(a, text, (mine, theirs) => {
-    if (mine) { log.insertAdjacentHTML('beforeend', mine); pending = document.createElement('p'); pending.innerHTML = `<b>${esc(a.name.split(' ')[0])}:</b> …`; log.append(pending); }
+    if (mine) { log.insertAdjacentHTML('beforeend', mine); if (!mine.includes('class="muted"')) { pending = document.createElement('p'); pending.innerHTML = `<b>${esc(a.name.split(' ')[0])}:</b> …`; log.append(pending); } }
     if (theirs) pending.innerHTML = theirs;
     log.scrollTop = 1e9;
   });

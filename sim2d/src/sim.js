@@ -113,6 +113,7 @@ export class Sim {
   }
 
   whisper(agentId, claimId, strength = 1, note = 'whisper') {
+    strength *= this.whisperBoost?.(agentId, claimId) ?? 1;   // (pcname.js: beliefs about the stranger, by name, in those who know it)
     for (const m of this.models) m.inst.seed(agentId, m.claims.get(claimId), strength);
     this.pushLog({ t: this.t, kind: note, listener: agentId, claim: claimId });
     if (this.t > 0) this.marks.push({ t: this.t, claim: claimId, note });

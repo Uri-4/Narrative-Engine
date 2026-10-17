@@ -14,7 +14,8 @@ import { describeDisposition } from './dispositions.js';
 import { overlap, closestTopic, stems, Meaning } from './catalogue.js';
 import { embed } from './llm.js';
 import { loreOf, peopleText } from './lore.js';
-import { kinText } from './village.js';
+import { kinText, ageVoice } from './village.js';
+import { nameLine } from './pcname.js';
 import { MIND, mindText, hearMinds, mindOf, stepNow, stepMeeting, standingOf } from './minds.js';
 import { commonText } from './ledger.js';
 
@@ -130,10 +131,12 @@ export const PROMPTS = {
       (BIRTH.thoughts ? `On your mind, privately: ${thoughts(sim, me)} Never say this outright; let it shape what you say, what you notice and whom you blame. ` +
         `Talk about particular people and things: what you saw, heard or suspect of someone, not general sayings about life.\n\n` : '') +
       (BIRTH.hearsay && hearsay(sim, topic) ? `${hearsay(sim, topic)} You may take this up, add to it, twist it, or push back on it, as suits you.\n\n` : '') +
+      (nameLine(sim, me.id) ? `${nameLine(sim, me.id)}\n\n` : '') +
       ([mindText(sim, me), stepNow(sim, me, other)].filter(Boolean).join(' ') ? [mindText(sim, me), stepNow(sim, me, other)].filter(Boolean).join(' ') + '\n\n' : '') +
-      `You are talking with ${other.name}, ${other.role === 'farmer' ? 'a farmer' : `the village ${other.role}`}, ${PLACE[kind] || 'in the village'}, about ${topicWords(topic)}. ` +
+      `You are talking with ${other.name}${other.age != null ? `, ${other.age}` : ''}, ${other.role === 'child' ? 'a child' : other.role === 'farmer' ? 'a farmer' : `the village ${other.role}`}, ${PLACE[kind] || 'in the village'}, about ${topicWords(topic)}. ` +
       `${first(other)} is right there in front of you: speak to them as "you", never about them in the third person ("${first(other)} did…", "she…", "he…"). ` +
-      `You only know your own mind, not theirs. Speak as yourself: one or two short sentences of plain speech, from your own temperament and what you hold, ` +
+      `You only know your own mind, not theirs. Speak as yourself: one or two short sentences of plain speech, as someone of your age and temperament, from what you hold, ` +
+      (ageVoice(me.age) ? `${ageVoice(me.age)} ` : '') +
       `reacting to what they just said. You may guess at a cause or blame someone, if it suits you. ` +
       (BIRTH.nudge ? `Don't just repeat what you already hold; if a thought of your own comes to you, say it. ` : '') +
       `Reply with your spoken words only: no name, no quotes, no narration.` },
@@ -251,7 +254,7 @@ function person(sim, i) {
   const a = sim.agents[i];
   const role = a.role === 'child' ? 'a child' : a.role === 'farmer' ? 'a farmer' : `the village ${a.role}`;
   const kin = kinText(sim.agents, a);
-  return `${a.name}, ${role} of the ${a.family} household${kin ? ` (${kin})` : ''}. ` +
+  return `${a.name}, ${a.age != null ? `${a.age} years old, ` : ''}${role} of the ${a.family} household${kin ? ` (${kin})` : ''}. ` +
     `Temperament: ${describeDisposition(sim.dispositions[i])}. Currently ${heldText(sim, i)}.`;
 }
 

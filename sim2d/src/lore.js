@@ -72,6 +72,7 @@ export function applyLore(sim, set = 'full') {
   for (const a of sim.agents) if (a.role !== 'child' && a.family) {
     const slot = Object.keys(L.slots).find(k => who(k) === a);
     a.lore = slot ? { public: fill(L.slots[slot].public, a), private: fill(L.slots[slot].private, a) } : null;
+    if (a.lore && /\byoung\b/.test(a.lore.public) && a.age > 26) { a.age = 19 + (a.id % 6); const sp = a.spouse != null && sim.agents[a.spouse]; if (sp && sp.age > 30) sp.age = a.age + (sp.id % 5); }   // ("a young farmer" is young)
   }
 }
 // the "People" paragraph for the setting: what everyone knows about each other

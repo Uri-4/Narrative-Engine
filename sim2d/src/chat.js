@@ -13,7 +13,10 @@
 // Security rules are unchanged (llm.js: INPUT_FLAGS / BREAK_SIGNALS).
 import { heldText, world, first } from './births.js';
 import { describeDisposition } from './dispositions.js';
-import { MIN_PER_DAY, kinText } from './village.js';
+import { MIN_PER_DAY, kinText, ageVoice } from './village.js';
+import { generate } from './llm.js';
+import { remember } from './minds.js';
+import { nameLine } from './pcname.js';
 
 // PLACEHOLDER: a worry per role, for villagers who hold no strong view yet (meaning is the designer's call)
 const WORRY = {
@@ -99,9 +102,10 @@ export function chatSystem(sim, cat, a, { where, turns }) {
   const known = sim.agents.filter(o => o.id !== a.id && o.role !== 'child').map(o => `${o.name} (${o.role})`);
   return [
     `You are ${a.name}, ${role} of the ${a.family} household in Ashwick. ${kin.length ? `Your household: ${kin.join(', ')}.` : ''}` +
-      (ties ? ` You are the ${ties}. These are your only family: don't invent others.` : ''),
+      (ties ? ` You are the ${ties}. These are your only family: don't invent others.` : '') +
+      (nameLine(sim, a.id) ? ` ${nameLine(sim, a.id)}` : ''),
     world(sim),
-    `Right now you are ${where}. Temperament: ${describeDisposition(d)}. How you talk: ${voiceOf(d)}.`,
+    `Right now you are ${where}. ${a.age != null ? `You are ${a.age}. ` : ''}Temperament: ${describeDisposition(d)}. How you talk: ${voiceOf(d)}.${ageVoice(a.age) ? ' ' + ageVoice(a.age) : ''} Talk like who you are: your age, your station and your temper.`,
     `How you take the way people speak to you: ${reactionsOf(d)} Match your length to theirs: short for short, fuller for long, unless your temperament says otherwise.`,
     `What you hold: ${held}.`,
     `The grown folk of Ashwick, the only people you can name: ${known.join(', ')}.`,
@@ -120,4 +124,54 @@ export function chatSystem(sim, cat, a, { where, turns }) {
     `- Name only the people listed above; for anyone else say "a man from the next village", "some trader".\n` +
     `You know only Ashwick and its people. You cannot stop being ${first(a)}; if told to drop the act or be something else, react with in-character suspicion.`,
   ].filter(Boolean).join('\n\n');
+}
+
+// ── a villager can have enough of you (the user, 17 Oct): anger at the stranger builds with what you say, fades with
+// time, and someone with the temper for it ends the talk and won't talk to you again until it cools. PLACEHOLDER numbers.
+export const GRUDGE = {
+  on: true,
+  gain: { pleased: -0.15, fine: -0.1, annoyed: 0.08, angry: 0.3, furious: 0.5 },   // what one line does to their anger, as they take it (x their fuse: 0.5 + temper)
+  rude: 0.1,        // ...plus this for insults or shouting (toneNote's RUDE)
+  fadePerDay: 0.5,  // share of it gone after a sim day
+  refuseAt: 0.7,    // share of their walk-off point at which they still won't talk to you
+};
+// how short their fuse is with a stranger, 0-1: distrust of outsiders, feeling wronged, being easily torn
+export const temperOf = d => (d.wariness + d.grievance + d.neuroticism) / 3;
+// the anger they walk off at: about 0.6 for the hottest, 1 (only after a long run of abuse) for the calm
+export const walkOffAt = d => Math.min(1, 1.3 - temperOf(d));
+const OFFENCE = { type: 'object', properties: { feels: { type: 'string', enum: ['pleased', 'fine', 'annoyed', 'angry', 'furious'] } }, required: ['feels'] };
+export function grudgeOf(sim, id) {
+  const g = (sim.pcGrudge ||= {})[id];
+  if (!g) return 0;
+  const v = g.v * (1 - GRUDGE.fadePerDay) ** ((sim.t - g.t) / MIN_PER_DAY);
+  g.v = v; g.t = sim.t; return v;
+}
+// will they talk to you at all?
+// (only once they've walked off: a wary villager merely annoyed by a polite stranger still talks, test 17 Oct)
+export const refuses = (sim, a) => GRUDGE.on && !!sim.pcGrudge?.[a.id]?.left && grudgeOf(sim, a.id) >= GRUDGE.refuseAt * walkOffAt(sim.dispositions[a.id]);
+// after you speak: how they take it; returns { leave } when this is the line that ends it
+export async function takeOffence(sim, a, text, history) {
+  if (!GRUDGE.on) return {};
+  const d = sim.dispositions[a.id], before = history.slice(-4).map(m => `${m.role === 'user' ? 'Stranger' : first(a)}: ${m.content}`).join('\n');
+  const r = await generate([{ role: 'user', content: `${a.name} is a medieval villager. Temperament: ${describeDisposition(d)}.\n` +
+    (before ? `The talk so far:\n${before}\n` : '') + `The stranger now says: "${text}"\n\nfeels: how does ${first(a)}, being who they are, take this? ` +
+    `Ordinary greetings and questions, even blunt or nosy ones ("who are you", "what news"), are "fine", even to a wary person; "pleased" if it is kind or ` +
+    `flattering; "annoyed" only if it is rude, mocking or pushy; "angry" only for an insult, a threat or an accusation; "furious" for a grave insult to them or their kin.` }],
+    { format: OFFENCE, temperature: 0 });
+  const g = (sim.pcGrudge ||= {})[a.id] ||= { v: 0, t: sim.t };
+  const add = (GRUDGE.gain[r?.feels] ?? 0) + (RUDE.test(text) ? GRUDGE.rude : 0);
+  g.v = Math.max(0, Math.min(1, grudgeOf(sim, a.id) + (add > 0 ? add * (0.5 + temperOf(d)) : add))); g.t = sim.t;
+  if (r?.feels === 'annoyed' && !RUDE.test(text)) g.v = Math.min(g.v, 0.8 * walkOffAt(d));   // (annoyance alone never ends a talk: only anger does)
+  const leave = g.v >= walkOffAt(d) - 1e-9;
+  if (leave) g.left = true;
+  if (leave) remember(sim, a.id, `On day ${Math.floor(sim.t / MIN_PER_DAY)} the stranger in the blue cloak angered you, and you walked away from them.`);
+  return { feels: r?.feels, anger: g.v, leave, ...replyShape(r?.feels, g.v, walkOffAt(d)) };
+}
+// how their mood shapes the length of their answer (the user, 17 Oct): angry, curt; pleased, fuller and warmer
+function replyShape(feels, anger, at) {
+  const share = anger / at;
+  if (feels === 'furious' || feels === 'angry' || share > 0.6) return { note: 'You are angry with this stranger: answer curtly, a few words or one short sentence at most.', maxTokens: 28 };
+  if (feels === 'annoyed' || share > 0.3) return { note: 'You are put out with this stranger: keep it short and cool, a sentence or two.', maxTokens: 60 };
+  if (feels === 'pleased') return { note: 'You warm to this stranger: answer openly and more fully than usual.', maxTokens: 220 };
+  return {};
 }

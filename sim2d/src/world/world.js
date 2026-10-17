@@ -417,7 +417,7 @@ export function createWorld(sim, opts = {}) {
   const sexOf = a => a.sex || (sim.agents.indexOf(a) % 2 ? 'f' : 'm');   // the old name lists alternate man, woman
   function born(house, m, f) {
     const sex = rng.chance(0.5) ? 'm' : 'f', given = rng.pick(sex === 'm' ? BOY : GIRL), d = xy(house.door);
-    const c = sim.addAgent({ name: `${given} ${m.family}`, family: m.family, role: 'child', sex, parents: [m.id, f.id], home: house, workTile: map.well, x: d.x, y: d.y, inside: house, enter: house,
+    const c = sim.addAgent({ name: `${given} ${m.family}`, family: m.family, role: 'child', sex, parents: [m.id, f.id], age: 0, home: house, workTile: map.well, x: d.x, y: d.y, inside: house, enter: house,
       shirt: m.shirt, hair: m.hair, skin: m.skin, hp: WORLD.people.hp, grownAt: sim.t + WORLD.population.growDays * MIN_PER_DAY,
       disposition: Object.fromEntries(Object.keys(sim.dispositions[m.id]).map(k => [k, Math.max(0, Math.min(1, (sim.dispositions[m.id][k] + sim.dispositions[f.id][k]) / 2 + rng.normal() * 0.15))])) });
     sim.population.born++;

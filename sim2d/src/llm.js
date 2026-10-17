@@ -125,6 +125,11 @@ export async function villagerReply(agent, system, history, playerText, tone = {
   if (reply === null) return '...';
   // stage directions the model adds anyway ("(pauses)", "*smiles*"), and a sentence cut off by the length cap
   reply = reply.replace(/\([^)]*\)|\*[^*]*\*/g, ' ').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, ' ').trim();
+  // speech in quotes with narration round it ('"Ah, I am Werburh," I say with a gentle smile, "daughter of..."', the
+  // user, 17 Oct): only the spoken words
+  const quoted = reply.match(/["“][^"”]+["”]/g);
+  if (quoted && /\b(I|she|he)\s+(say|says|said|reply|replies|replied|ask|asks|asked|smile|smiles|smiled|add|adds|added|mutter|mutters|nod|nods|sigh|sighs|shrug|shrugs)\b/i.test(reply.replace(/["“][^"”]+["”]/g, ' ')))
+    reply = quoted.map(q => q.slice(1, -1).trim().replace(/,$/, '.')).join(' ').replace(/\s+/g, ' ').trim();
   const cut = reply.match(/^[\s\S]*[.!?…]["'”’]?(?=\s|$)/);
   if (cut && cut[0].length > reply.length * 0.5) reply = cut[0];
   if (!reply) return '...';
