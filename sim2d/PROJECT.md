@@ -1,0 +1,196 @@
+# Ashwick: project notes (state at 17 Oct 2026)
+
+A handover document. If the laptop dies or a new session starts cold, start here. `README.md`
+covers how to run the belief lab; this file covers what the project is for, what exists now,
+how it got here, what's still open, and how Uri and Claude split the work.
+
+---
+
+## 1. What this is
+
+Ashwick is a medieval village sim. The goal is an **emergent narrative layer**, where beliefs,
+rumours, goals, plotlines, feuds, deaths and a village's shared story come out of the sim running
+instead of being written by hand. Uri's original brief is `../NARRATIVE_LAYER_BRIEF.md`. The
+3D Three.js engine in the repo root (`engine.js`, `world.js`, `npc.js`, …) is the eventual home.
+All current work is in **`sim2d/`**, a 2D pixel rebuild made for fast iteration (29 Sep).
+
+Layers, bottom to top:
+
+| layer | what it does | files |
+|---|---|---|
+| Village | map, households, schedules, who meets whom. Knows nothing about beliefs | `map.js`, `village.js` |
+| Belief rules | what a meeting does to beliefs. 4 rules run side by side on the same meetings | `models/*.js`, `sim.js` |
+| Births | a fraction of meetings are voiced by an LLM; new claims are pulled out and born as beliefs | `births.js`, `catalogue.js` |
+| Questions | claims are sorted into questions the village argues over (by meaning, via embeddings) | `births.js`, `claims.js` |
+| Minds | mood, one goal at a time, next step, plotlines (group goals), leader standing, pushback, fracturing | `minds.js` |
+| Ledger | what actually happened, who knows it (did/there/saw/heard). Setting = only what ~everyone knows | `ledger.js` |
+| World | bodies, health, creatures (hogs), deeds (harm/drive out), sickness, births, deaths, burials, raids | `world/world.js` |
+| Player | chat with villagers, grudges, player's name, player's narrative weight, fighting | `chat.js`, `pcname.js`, `main.js` |
+
+Three layers of "truth" (Uri's rule): **setting** = real events only; **communal beliefs** = "what
+everyone in Ashwick says"; **individual beliefs**. Belief never becomes setting.
+
+---
+
+## 2. Roles: who decides what
+
+- **Uri owns meaning.** Content, lore, what counts as interesting, thresholds that shape the story,
+  which model to use, whether a behaviour exists at all.
+- **Claude builds mechanism**, marks every meaning-bearing number or text as `PLACEHOLDER` in the
+  code, and makes behaviours toggles so Uri can switch them off.
+- Claude doesn't settle open design forks on its own; it proposes, tests, and reports.
+- Style Uri asked for: plain language, short replies, one step at a time, rapid tests (replays and
+  2-day runs) over long sims, check in before big builds.
+- Uri tests by playing the lab and sending quick feedback (often pasted chats or cards). Each note
+  becomes one small commit.
+
+### Hard rules from Uri (still in force)
+- Never handle the Wi-Fi password or the Anthropic API key. The key goes in
+  `~/.config/anthropic/key`, and only Uri puts it there.
+- Ollama stays on `127.0.0.1:11434`. `serve.py` proxies only `POST /ollama/api/chat`,
+  `/ollama/api/embed` and `/claude/messages`.
+- Don't reload Uri's own lab tab. Browser tests only in tabs Claude opens.
+- "Try not to brick my computer": run long jobs under `nice`/`ionice`/`timeout`. Use `--cool=750`
+  on LLM runs. Uri accepted CPU temps in the 90s.
+- Never push. Commits are local, end with the Co-Authored-By / Claude-Session lines.
+- Uri's own uncommitted edits in the repo root (`engine.js`, `llm.js`, `player.js`) are his.
+  Don't commit them. (One commit swept them in by mistake, `git commit -a`. Uri was told and
+  offered an undo, with no answer yet.)
+
+---
+
+## 3. Where things are
+
+- **Branches:** `narrative-lab` (main worktree `~/Projects/engine`) and `world` (worktree
+  `~/Projects/engine-world`). They are currently the **same commit** (`d1d90bf`). After each commit
+  on narrative-lab: `cd ../engine-world && git merge --ff-only narrative-lab`. `master` is the
+  old pre-lab base. `~/Projects/engine-long` is a detached worktree used for the stopped long-b
+  run (it can be removed).
+- **Labs:** `python3 serve.py 8765` in `engine/sim2d` (main) and `python3 serve.py 8766` in
+  `engine-world/sim2d`. Open `http://localhost:8765`. The World switch is in Settings.
+- **Headless:** `node births-headless.js --days=2 --seed=13 [flags]`. Useful flags: `--world`,
+  `--minds`, `--lore`, `--lore-small`, `--kin-hear=false`, `--pc-weight=`, `--aggression=`,
+  `--households= --adults=`, `--cool=750`, `--replay=runs/x.json` (no LLM, seconds), `--timing`,
+  plus any model param as `--rule.param=value`.
+- **Runs:** `runs/*.json` are gitignored. Long runs are kept in `runs/keep/` (long-a: 40 days,
+  long-b: 26 days). Analysis tools are `tests/storyline.py`, `tests/threads.py`,
+  `tests/threadlog.py`, `tests/storylines.mjs`.
+- **Tests (mechanical, no LLM):** `node tests/minds/standing.mjs`, `node tests/minds/ledger.mjs`,
+  `node tests/world/world.mjs`. These need the LLM: `tests/minds/gone.mjs` (6/7), `tests/minds/bench.mjs`,
+  `tests/extractor/*`, `tests/topic/topic.mjs`, `tests/chat/*`.
+- **Models:** Ollama `llama3.2:3b` (voicing, extraction, judges) and `nomic-embed-text`
+  (sorting by meaning). `qwen2.5:7b` was tried: about 3× slower, subtler. A Claude Haiku route for
+  player chat is built but untested (no key on the machine).
+- **Lab report** (Claude Doc): https://claude.ai/code/artifact/57cde695-8198-4a39-b091-f297a0cd1b3b
+  has findings through 16 Oct. It doesn't yet cover minds/ledger/world in depth.
+- **Gossip marking page:** https://claude.ai/artifact/DHitKS4R5KZRgwF2xbXRxK
+
+### Config objects (every knob lives in one of these)
+`BIRTH` + `PROMPTS` (births.js) · `MIND` + `DEEDS` (minds.js) · `LEDGER` (ledger.js) ·
+`WORLD` (world/world.js) · `GRUDGE` (chat.js) · `PCNAME` (pcname.js) · `LORE` (lore.js) ·
+`RATES`, `NAMES` (village.js) · `TRAITS` (dispositions.js) · `SCENARIO`/`RICH`/`EMPTY`/`LORE_SMALL`
+(scenario.js) · `LLM` (llm.js) · `STORY_DEFAULTS` (main.js: lab defaults).
+
+---
+
+## 4. How each piece works (short)
+
+**Births.** About 3–4% of adult meetings get voiced (4 lines, cheap). Each line goes through
+extraction (one claim per line), gist (≤6 words, kept if close in meaning), dedupe (meaning ≥0.7
+→ LLM same-check), and a question match (by meaning, 0.3; else the LLM writes a new question).
+Born questions carry a built-in "there's nothing to it" doubt. The judge and clash checks are
+off. The gossip check ("blames or secret", dull claims born weak) is on but **flagged to
+rethink**: it was never checked against Uri's marks.
+
+**Story director.** It decides which meetings get voiced. If two people who hold opposite answers
+to a hot question meet (≥15% of the village firmly cares, both conviction >0.3), that meeting is
+voiced 6× as often and is about that question. With minds on, meetings that carry out someone's
+plan step are voiced, and people with goals raise them (boosted by standing). The 6× and 15% are
+placeholders.
+
+**Minds.** One LLM read per speaker per voiced talk gives mood and a stated plan (checked against
+quotes). A widely held thread grants a goal ("aim") to driven people (conviction × grievance ×
+anger × low loyalty). Goals are outcomes, one objective at a time: got / lost / open, then
+re-formed. Uri rejected milestone lists as "hardcoded storylines". Shared goals form
+**plotlines** with a leader. Leader standing, pushback, and fracturing are in (a split is
+possible, not guaranteed, at most once per 3 days: `fractureGap`). Leaving a goal takes you off
+the plotline, the lead passes on, and an empty plotline "came to nothing". The gone don't plan,
+and an aim met by someone leaving is seen as met. A vague-aim filter is a growing word list:
+**ask Uri** whether an LLM judge should replace it.
+
+**Ledger.** Records events with harm and who knows them. Intensity = harm 0.5 + plot size 0.3 +
+plot age 0.2. The setting bar falls with intensity (common 0.9 → 0.5 for the most intense).
+Kin hear of harms and deaths at once (toggle `MIND.kinHear`).
+
+**World (switch, off by default).** Creatures and deeds are data, not hard-coded. Hogs forage,
+scatter and hide, and attack by the aggression dial. Deeds come from goals (harm, drive out),
+refused against kin/allies unless the aim names them. Sickness is bounded (≤3 deaths, a week
+apart). Births become full NPCs: no lore until grown, then age 16, and the household's lore.
+There's no marriage yet (offered to Uri). The dead are buried next morning and that reaches the
+setting. Raids come when adults drop below 75% of the start, with bands ¼–⅜ of the village. They
+go house to house for food, fight at the door, and camp by the road at night. Names never repeat.
+
+**Player.** Chats go through the same extractor, so the player can seed rumours at
+`MIND.pcWeight`. Villagers know their kin explicitly ("only family"), events they've heard of, and
+who is gone. The grudge system: each line is judged pleased/fine/annoyed/angry/furious and scaled
+by temper (wariness + grievance + neuroticism). A villager walks off past a point and refuses
+until it fades (50%/day). Mood sets reply length. Ages: children talk like children, babies
+don't. Telling your name forms a belief "the stranger is called X", and villagers link X to you.
+The player can strike creatures (F), be hurt, and black out at the tavern.
+
+**Lab UI.** Fullscreen map, building labels, house click highlights the household, villager card
+with live conversation and mind (foldable), draggable persistent chat window, in-game
+play/time/walk dials, settings for every toggle above, choice of village size, dismissable errors.
+
+---
+
+## 5. History (one line per milestone)
+
+- 29 Sep: 2D rebuild; 4 belief rules side by side (GBP, relative agreement, mixture, evidence).
+- 14 Oct: LLM belief births, catalogue, dispositions, lab report.
+- 15 Oct: questions instead of axes; sorting by meaning; communal layer; player chat; gists; lore.
+- 15–16 Oct overnight: the amount of voiced talk sets how much story; features set what it's about.
+  Cheap 4-line talks became the default.
+- 16 Oct: minds layer, ledger, git (baseline `15fc3e3`). Uri's 12-note backlog
+  (names, witnessed events, secrets, standing/fracture, hogs, plague/raids, PC weight, …).
+- 16–17 Oct: world version. long-a (40 days) showed zombie plotlines → fixed (leave plot, lead
+  passes, switch margin). w13/w14 were the best runs. Uri liked **the Hild Cotter story** (w14,
+  seed 13: a plot to "stop Hild's interference" drove her out on day 9, and a counter-plot "Hild
+  returns home safely" formed).
+- 17 Oct evening: Uri played the lab and gave feedback. That led to around 25 commits: setting bar
+  by intensity, PC weight, fullscreen/chat UI, half-village lore, grudges, ages, names, attacking
+  hogs, burials, raids, household highlight. world was merged into narrative-lab.
+
+---
+
+## 6. Open: waiting on Uri
+
+- **Placeholders to set:** fractureGap, LEDGER.commonIntense + intensity weights, MIND.pcWeight,
+  WORLD.aggression, GRUDGE numbers, PCNAME.strength, burial hour, raid shares, birthPerDay, age
+  spread, director boost/heat, all lore text.
+- **Gossip check:** rethink (his note 3). It hasn't been touched.
+- **Vague-aim filter:** word list vs an LLM judge.
+- **Marriage / new households** for grown children: offered, not asked for yet.
+- Whether to undo the commit that swept in his root edits.
+- **Note 9 (write your own setting / procedural generation with chunking) is for version 2.**
+- **Note 12 (long runs):** a separate version focused on notes 5, 8, 6 to keep narrative going
+  over long runs. Partly done through the world fixes, with no fresh long run since.
+
+## 7. Open: Claude's queue
+
+- Knob sweep plus bug hunt across the project (cheap replays), written into the lab report doc.
+  Don't compete with Uri's play for the GPU.
+- Update the lab report with minds/ledger/world/player findings.
+- Known weak spots: aims built on false rumours (e.g. "answer for X's disappearance" while X is
+  alive), talk-step aims, few goals met in short runs, speed (one GPU; Uri: "might need a bigger
+  gpu").
+
+## 8. Restarting cold
+
+```
+cd ~/Projects/engine/sim2d && python3 serve.py 8765        # lab
+ollama serve   # if not already running (127.0.0.1:11434)
+node tests/minds/standing.mjs && node tests/minds/ledger.mjs && node tests/world/world.mjs
+git log --oneline -15                                       # what changed last
+```
+Claude's memory for this project: `~/.claude/projects/-home-uri-Projects-engine/memory/`.
