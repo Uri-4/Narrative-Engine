@@ -89,10 +89,15 @@ $('#llm-chat').addEventListener('change', e => { LLM.chat = e.target.value; try 
 setInterval(() => { const u = LLM.usage; $('#llm-usage').textContent = u.calls ? `Claude this session: ${u.calls} replies, ${u.input} tokens in, ${u.output} out` : ''; }, 3000);
 $('#show-names').addEventListener('change', e => { showNames = e.target.checked; });
 
+// how many villagers (the user, 17 Oct): households × adults each, plus 1-2 children per house; applies on Restart
+const popChoice = () => ({ households: Math.max(1, Math.min(8, Number($('#pop-households').value) || 8)), adults: Math.max(1, Math.min(6, Number($('#pop-adults').value) || 2)) });
+function popEstimate() { const p = popChoice(); $('#pop-estimate').textContent = `≈ ${p.households * (p.adults + 1)}–${p.households * (p.adults + 2)} villagers (+1, the stranger, with the world on)`; }
+$('#pop-households').value = store.get('popHouseholds') || 8; $('#pop-adults').value = store.get('popAdults') || 2; popEstimate();
+for (const [id, k] of [['#pop-households', 'popHouseholds'], ['#pop-adults', 'popAdults']]) $(id).addEventListener('change', () => { const p = popChoice(); $('#pop-households').value = p.households; $('#pop-adults').value = p.adults; store.set(k, $(id).value); popEstimate(); });
 // starts at 06:30 by default: at midnight everyone is asleep indoors and the map looks dead
 function reset(days = 390 / 1440) {
   const scenario = STARTS[$('#start').value] || EMPTY_RICH;
-  sim = new Sim({ seed: Number($('#seed').value) || 1, scenario, params, only: [rule] });
+  sim = new Sim({ seed: Number($('#seed').value) || 1, scenario, params, only: [rule], pop: popChoice() });
   BIRTH.lens = rule;   // the LLM voices villagers from what they believe under this rule
   sim.lens = rule;     // and communal beliefs are judged under it
   window.storyOpts?.();
@@ -1044,6 +1049,16 @@ function openGameChat(a) {
   setTimeout(() => $('#game-chat-input').focus(), 30);
 }
 function closeGameChat() { $('#game-chat').hidden = true; $('#game-chat-input').blur(); you.talking = -1; }
+// the window stays until you close it (the user, 17 Oct); walking off only ends the talk: they go back to their day
+function leaveTalk() { you.talking = -1; $('#game-chat-input').blur(); }
+// ...and you can move it: drag the title bar (within the map)
+{ const box = $('#game-chat'), head = box.querySelector('.gc-head'); let drag = null;
+  head.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; const r = box.getBoundingClientRect(), w = $('#map-wrap').getBoundingClientRect();
+    drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, w }; head.setPointerCapture(e.pointerId); e.preventDefault(); });
+  head.addEventListener('pointermove', e => { if (!drag) return; const { w } = drag;
+    const x = Math.max(0, Math.min(w.width - box.offsetWidth, e.clientX - w.left - drag.dx)), y = Math.max(0, Math.min(w.height - box.offsetHeight, e.clientY - w.top - drag.dy));
+    Object.assign(box.style, { left: x + 'px', top: y + 'px', bottom: 'auto', transform: 'none' }); });
+  head.addEventListener('pointerup', () => { drag = null; }); }
 // one message to a villager, from the game box or their card: their reply, then what was said goes through the extractor
 async function sayTo(a, text, show) {
   const hist = chats.get(a.id) || []; chats.set(a.id, hist);
@@ -1057,9 +1072,11 @@ async function sayTo(a, text, show) {
 $('#game-chat-input').addEventListener('keydown', async e => {
   e.stopPropagation();
   const a = sim.agents[Number($('#game-chat').dataset.id)];
-  if (e.key === 'Escape') { closeGameChat(); return; }   // back to walking
+  if (e.key === 'Escape') { leaveTalk(); return; }   // back to walking; the window stays
   if (e.key !== 'Enter' || !e.target.value.trim() || !a) return;
-  if (you.talking === a.id) a.busy = Math.max(a.busy, 45);   // they keep standing with you
+  if (you.talking !== a.id && Math.hypot(a.x - you.x, a.y - you.y) <= YOU_REACH + 1 && !a.gone) you.talking = a.id;   // back with them
+  if (you.talking !== a.id) { $('#game-chat-log').insertAdjacentHTML('beforeend', `<p class="muted">${esc(a.name.split(' ')[0])} is too far away to hear you. Walk back to them (E).</p>`); $('#game-chat-log').scrollTop = 1e9; return; }
+  a.busy = Math.max(a.busy, 45);   // they keep standing with you
   const text = e.target.value.trim(); e.target.value = '';
   const log = $('#game-chat-log'); let pending = null;
   await sayTo(a, text, (mine, theirs) => {
@@ -1124,7 +1141,7 @@ function frame(now) {
   if (moveYou(dt)) needsDraw = true;
   const near = nearestToYou();
   if (near !== you.near) { you.near = near; needsDraw = true; }
-  if (you.talking >= 0 && sim.agents[you.talking].busy > 0 && Math.hypot(sim.agents[you.talking].x - you.x, sim.agents[you.talking].y - you.y) > YOU_REACH + 1) closeGameChat();   // walked off
+  if (you.talking >= 0 && sim.agents[you.talking].busy > 0 && Math.hypot(sim.agents[you.talking].x - you.x, sim.agents[you.talking].y - you.y) > YOU_REACH + 1) leaveTalk();   // walked off (the window stays)
   if (playing || needsDraw || now - lastDraw > 500) {
     needsDraw = false; lastDraw = now;
     drawFrame(bctx, bg, sim, lens, alpha);

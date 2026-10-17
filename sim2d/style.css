@@ -216,7 +216,7 @@ h3.sub { font-size: 13px; margin: 12px 0 0; }
 #fullscreen:hover { opacity: 1; }
 #game-chat { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); width: min(560px, 92%); line-height: normal;
   background: rgba(12, 12, 10, 0.88); border: 1px solid var(--accent); border-radius: 8px; padding: 8px 10px; font-size: 14px; }
-#game-chat .gc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; color: var(--accent); }
+#game-chat .gc-head { cursor: move; user-select: none; display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; color: var(--accent); }
 #game-chat .gc-head button { padding: 0 6px; }
 #game-chat-log { max-height: 30vh; overflow-y: auto; }
 #game-chat-log p { margin: 3px 0; }

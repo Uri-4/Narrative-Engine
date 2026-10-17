@@ -18,9 +18,9 @@
         <label title="How fast you walk">Walk <input id="hud-walk" type="range" min="1" max="12" step="1"> <span id="hud-walk-val"></span></label>
       </div>
       <div id="game-chat" hidden>
-        <div class="gc-head"><b id="game-chat-who"></b> <button id="game-chat-close" title="Stop talking (Esc)">×</button></div>
+        <div class="gc-head" title="Drag to move"><b id="game-chat-who"></b> <button id="game-chat-close" title="Close">×</button></div>
         <div id="game-chat-log"></div>
-        <input id="game-chat-input" type="text" placeholder="Say something… Enter to speak, Esc to walk on" autocomplete="off">
+        <input id="game-chat-input" type="text" placeholder="Say something… Enter to speak, Esc to walk (the window stays)" autocomplete="off">
       </div>
     </div>
     <p class="muted small" id="you-hint">You are the stranger in the blue cloak: <b>WASD</b> to walk, <b>E</b> to talk to the villager next to you, <b>Esc</b> to leave the chat box.</p>
@@ -138,6 +138,10 @@
       <p class="muted small">Changes take effect immediately. Press Restart to rerun the village from day 0 with them.</p>
       <label class="field"><span>World number (same number = same village and same conversations) <i class="tech-inline">random seed</i></span>
         <input id="seed" type="number" value="1" min="1"></label>
+      <label class="field"><span>How many villagers <i class="tech-inline">applies on Restart; households (up to the 8 houses on the map) × adults each, plus 1–2 children per house</i></span>
+        <span class="inline">Households <input id="pop-households" type="number" min="1" max="8" value="8" style="width:4em">
+          Adults each <input id="pop-adults" type="number" min="1" max="6" value="2" style="width:4em">
+          <b id="pop-estimate" class="muted"></b></span></label>
       <label class="field"><span>How the village starts <i class="tech-inline">applies on Restart; with no starting beliefs, “new beliefs from conversation” is switched on</i></span>
         <select id="start">
           <option value="rich">Richer setting, no beliefs: every question comes from talk</option>
