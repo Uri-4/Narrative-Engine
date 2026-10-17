@@ -1030,6 +1030,7 @@ function drawYou(g) {
   }
 }
 function talkTo(a) {
+  if (you.talking >= 0 && you.talking !== a.id) leaveTalk();   // (the one before goes back to their day)
   you.talking = a.id;
   a.busy = Math.max(a.busy, 45); a.talkingWith = -1;   // they stop to talk with you
   select(a.id);
@@ -1048,9 +1049,9 @@ function openGameChat(a) {
   $('#game-chat-log').scrollTop = 1e9;
   setTimeout(() => $('#game-chat-input').focus(), 30);
 }
-function closeGameChat() { $('#game-chat').hidden = true; $('#game-chat-input').blur(); you.talking = -1; }
+function closeGameChat() { $('#game-chat').hidden = true; leaveTalk(); }
 // the window stays until you close it (the user, 17 Oct); walking off only ends the talk: they go back to their day
-function leaveTalk() { you.talking = -1; $('#game-chat-input').blur(); }
+function leaveTalk() { const a = sim.agents[you.talking]; if (a) a.busy = Math.min(a.busy, 1); you.talking = -1; $('#game-chat-input').blur(); }   // (they go back to their day)
 // ...and you can move it: drag the title bar (within the map)
 { const box = $('#game-chat'), head = box.querySelector('.gc-head'); let drag = null;
   head.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; const r = box.getBoundingClientRect(), w = $('#map-wrap').getBoundingClientRect();
@@ -1072,7 +1073,7 @@ async function sayTo(a, text, show) {
 $('#game-chat-input').addEventListener('keydown', async e => {
   e.stopPropagation();
   const a = sim.agents[Number($('#game-chat').dataset.id)];
-  if (e.key === 'Escape') { leaveTalk(); return; }   // back to walking; the window stays
+  if (e.key === 'Escape') { e.target.blur(); return; }   // back to the keys; the talk goes on (closing the window or walking off ends it)
   if (e.key !== 'Enter' || !e.target.value.trim() || !a) return;
   if (you.talking !== a.id && Math.hypot(a.x - you.x, a.y - you.y) <= YOU_REACH + 1 && !a.gone) you.talking = a.id;   // back with them
   if (you.talking !== a.id) { $('#game-chat-log').insertAdjacentHTML('beforeend', `<p class="muted">${esc(a.name.split(' ')[0])} is too far away to hear you. Walk back to them (E).</p>`); $('#game-chat-log').scrollTop = 1e9; return; }
@@ -1141,6 +1142,9 @@ function frame(now) {
   if (moveYou(dt)) needsDraw = true;
   const near = nearestToYou();
   if (near !== you.near) { you.near = near; needsDraw = true; }
+  // whoever you're talking to stays with you, whatever the sim speed (the user, 17 Oct): held every frame, not for a
+  // number of sim minutes that ran out in a blink at speed
+  if (you.talking >= 0) { const t = sim.agents[you.talking]; if (t && !t.gone) { t.busy = Math.max(t.busy, 1e6); t.talkingWith = -1; } }
   if (you.talking >= 0 && sim.agents[you.talking].busy > 0 && Math.hypot(sim.agents[you.talking].x - you.x, sim.agents[you.talking].y - you.y) > YOU_REACH + 1) leaveTalk();   // walked off (the window stays)
   if (playing || needsDraw || now - lastDraw > 500) {
     needsDraw = false; lastDraw = now;
