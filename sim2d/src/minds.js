@@ -49,6 +49,7 @@ export const MIND = {
   fractureBase: 0.015, // chance per plan that a middling member breaks with the leader (fractureCheck); pushback is likelier
   fractureGap: 3,      // days after a split before the same plotline (or its splinter) can split again: w12 and long-b split one plot 3-4 times in 2-3 days, leaving one-person splinters. PLACEHOLDER
   secretBase: 0.1,     // chance someone who did or saw a step keeps it to themselves, before what's at stake for them (keepSecret)
+  kinHear: true,       // the kin of someone killed, driven out or harmed know of it at once (the user, 17 Oct: a toggle; --kin-hear=false)
   urge: true,          // plot starters are told to say plainly what they mean to do and ask others to join
   react: true,         // learning of someone's goal (being there, seeing it, hearing it told, or hearing them say it) can make
                        // you join it or set yourself against it: one rule however you learned it (the user's rule, 16 Oct)
@@ -718,7 +719,7 @@ export function deedDone(sim, id, { result = '', text, did = [id], to = [], saw 
   remember(sim, id, `On ${when(sim.t)} ${text.replace(new RegExp(`^${sim.agents[id].name}\\b`), 'you')}.`);
   // the kin of whoever it was done to hear of a harm at once, as of a death (the user, 17 Oct: in w14 Hild's husband never
   // heard she had been driven out)
-  const harm = !!DEEDS[st?.move]?.harms, kin = harm ? sim.agents.filter(o => !o.gone && to.some(k => k !== o.id && sim.agents[k].family === o.family)).map(o => o.id) : [];
+  const harm = !!DEEDS[st?.move]?.harms, kin = harm && MIND.kinHear ? sim.agents.filter(o => !o.gone && to.some(k => k !== o.id && sim.agents[k].family === o.family)).map(o => o.id) : [];
   const known = { ...Object.fromEntries(kin.map(k => [k, 'heard'])), ...Object.fromEntries(saw.map(k => [k, 'saw it'])), ...Object.fromEntries(to.map(k => [k, 'was there'])), ...Object.fromEntries(did.map(k => [k, 'did it'])) };
   const e = record(sim, { kind: st?.move || 'deed', level, harm, text, who: [...did, ...to], goal: g ? goalShot(sim, id, g) : null, cause: g ? causeOf(sim, id) : null, after: g?.last || null, known });
   if (g) g.last = e.id;

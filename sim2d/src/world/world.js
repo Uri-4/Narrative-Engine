@@ -172,9 +172,9 @@ export function createWorld(sim, opts = {}) {
     // a deed whose leader fell is over (seed-24 test hunt: Aldred died leading it and it never ended)
     if (b.act?.lead === b.id) endAct(b.act, 'the leader fell', `${b.name} fell, and the rest gave it up`);
     const text = by?.kind ? `${b.name} was killed by the ${what}` : by ? `${b.name} was killed by ${by.name}` : `${b.name} died of the sickness`;
-    const saw = witnessesAt(b, 8), kin = sim.agents.filter(o => !o.gone && o.family === b.family).map(o => o.id);
+    const saw = witnessesAt(b, 8), kin = sim.agents.filter(o => !o.gone && o.family === b.family).map(o => o.id), told = MIND.kinHear ? kin : [];
     const e = record(sim, { kind: 'death', level: 'goal', text, who: [b.id, ...(killer ? [killer.id] : [])],
-      known: { ...Object.fromEntries(kin.map(k => [k, 'heard'])), ...Object.fromEntries(saw.map(k => [k, 'saw it'])), ...(killer ? { [killer.id]: 'did it' } : {}) } });
+      known: { ...Object.fromEntries(told.map(k => [k, 'heard'])), ...Object.fromEntries(saw.map(k => [k, 'saw it'])), ...(killer ? { [killer.id]: 'did it' } : {}) } });
     sim.deaths = (sim.deaths || 0) + 1;
     // kin who are bold enough mean to make the killer answer for it (one rule, any killing)
     if (killer) for (const k of kin) if (bold(k) && sim.agents[k].role !== 'child')

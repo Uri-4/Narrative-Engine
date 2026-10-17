@@ -73,8 +73,11 @@ console.log('the setting\'s bar falls with intensity; kin hear of a harm');
   mindOf(s3, doer.id).goal = { aim: 'x', strength: 0.8, t: s3.t, step: { deed: true, move: 'test_harm', status: 'open' } };
   MIND.news = false;
   const e = deedDone(s3, doer.id, { text: `${doer.name} harmed ${victim.name}`, to: [victim.id] });
-  delete DEEDS.test_harm;
   check('the victim\'s kin know of it at once', !!e.known[spouse.id], spouse.name);
+  MIND.kinHear = false; mindOf(s3, doer.id).goal.step = { deed: true, move: 'test_harm', status: 'open' };
+  const e2 = deedDone(s3, doer.id, { text: `${doer.name} harmed ${victim.name} again`, to: [victim.id] });
+  MIND.kinHear = true; delete DEEDS.test_harm;
+  check('...unless the toggle is off', !e2.known[spouse.id]);
 }
 console.log(fails ? `\n${fails} failed` : '\nall passed');
 process.exit(fails ? 1 : 0);
