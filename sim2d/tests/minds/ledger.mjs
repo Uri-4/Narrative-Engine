@@ -1,8 +1,8 @@
 // Mechanical checks of the ledger and of patience (no LLM): node tests/minds/ledger.mjs
 import { Sim } from '../../src/sim.js';
 import { LORE_RICH } from '../../src/scenario.js';
-import { MIND, mindOf, patienceOf } from '../../src/minds.js';
-import { record, hearLedger, knownText, commonText, LEDGER } from '../../src/ledger.js';
+import { MIND, mindOf, patienceOf, deedDone, DEEDS } from '../../src/minds.js';
+import { record, hearLedger, knownText, commonText, LEDGER, isCommon, intensityOf } from '../../src/ledger.js';
 let fails = 0;
 const check = (name, ok, got) => { if (!ok) fails++; console.log(`${ok ? '  ok ' : '  ✗  '} ${name}${got !== undefined ? `: ${got}` : ''}`); };
 MIND.on = true;
@@ -59,6 +59,22 @@ console.log('secrets: a kept secret is not passed on in talk');
   talk(); check('the keeper talks with someone 20 times: they learn nothing', !heldBy());
   s2.secrets = {};
   talk(); check('without the secret, the same talk passes it on', heldBy());
+}
+console.log('the setting\'s bar falls with intensity; kin hear of a harm');
+{ const s3 = new Sim({ seed: 5, scenario: LORE_RICH }); while (s3.t < 600) s3.step();
+  const ad = s3.agents.filter(a => !a.gone && a.role !== 'child'), half = Object.fromEntries(ad.slice(0, Math.ceil(ad.length * 0.6)).map(a => [a.id, 'heard']));
+  s3.plots = [{ id: 'p1', aim: 'drive Godwin out', t: s3.t - 6 * 1440, members: Object.fromEntries(ad.slice(0, Math.ceil(ad.length / 3)).map(a => [a.id, { part: 'joined' }])) }];
+  const plain = record(s3, { kind: 'outcome', level: 'goal', text: 'a small thing', known: half });
+  const fierce = record(s3, { kind: 'drive_out', level: 'goal', text: 'a big thing', harm: true, cause: { by: ad[0].id, aim: 'x', plot: 'p1' }, known: half });
+  check('a plain entry known by 60% is not in the setting', !isCommon(s3, plain), intensityOf(s3, plain).toFixed(2));
+  check('a harm by a big, long plotline known by 60% is', isCommon(s3, fierce), intensityOf(s3, fierce).toFixed(2));
+  DEEDS.test_harm = { text: 'harm {person}', target: 'person', harms: true };
+  const victim = ad.find(a => ad.some(o => o.id !== a.id && o.family === a.family)), spouse = ad.find(o => o.id !== victim.id && o.family === victim.family), doer = ad.find(a => a.family !== victim.family);
+  mindOf(s3, doer.id).goal = { aim: 'x', strength: 0.8, t: s3.t, step: { deed: true, move: 'test_harm', status: 'open' } };
+  MIND.news = false;
+  const e = deedDone(s3, doer.id, { text: `${doer.name} harmed ${victim.name}`, to: [victim.id] });
+  delete DEEDS.test_harm;
+  check('the victim\'s kin know of it at once', !!e.known[spouse.id], spouse.name);
 }
 console.log(fails ? `\n${fails} failed` : '\nall passed');
 process.exit(fails ? 1 : 0);

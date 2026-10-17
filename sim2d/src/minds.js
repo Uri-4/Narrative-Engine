@@ -716,8 +716,11 @@ export function deedDone(sim, id, { result = '', text, did = [id], to = [], saw 
   const m = mindOf(sim, id), g = m.goal, st = g?.step;
   if (st?.deed) { st.status = 'done'; st.done = sim.t; st.result = result; }
   remember(sim, id, `On ${when(sim.t)} ${text.replace(new RegExp(`^${sim.agents[id].name}\\b`), 'you')}.`);
-  const known = { ...Object.fromEntries(saw.map(k => [k, 'saw it'])), ...Object.fromEntries(to.map(k => [k, 'was there'])), ...Object.fromEntries(did.map(k => [k, 'did it'])) };
-  const e = record(sim, { kind: st?.move || 'deed', level, text, who: [...did, ...to], goal: g ? goalShot(sim, id, g) : null, cause: g ? causeOf(sim, id) : null, after: g?.last || null, known });
+  // the kin of whoever it was done to hear of a harm at once, as of a death (the user, 17 Oct: in w14 Hild's husband never
+  // heard she had been driven out)
+  const harm = !!DEEDS[st?.move]?.harms, kin = harm ? sim.agents.filter(o => !o.gone && to.some(k => k !== o.id && sim.agents[k].family === o.family)).map(o => o.id) : [];
+  const known = { ...Object.fromEntries(kin.map(k => [k, 'heard'])), ...Object.fromEntries(saw.map(k => [k, 'saw it'])), ...Object.fromEntries(to.map(k => [k, 'was there'])), ...Object.fromEntries(did.map(k => [k, 'did it'])) };
+  const e = record(sim, { kind: st?.move || 'deed', level, harm, text, who: [...did, ...to], goal: g ? goalShot(sim, id, g) : null, cause: g ? causeOf(sim, id) : null, after: g?.last || null, known });
   if (g) g.last = e.id;
   spread(sim, sim.cat, e, id, question || `What happened when ${text.split(' ').slice(0, 6).join(' ')}?`, g?.from);
   for (const k of to) remember(sim, k, `On ${when(sim.t)} ${text}.`);

@@ -11,14 +11,17 @@
 // knows has happened, not who asked whom what.
 // PLACEHOLDER thresholds, the designer's call.
 export const LEDGER = {
-  common: 0.9,     // share of adults who must know an entry for it to be in the setting, as common knowledge
+  common: 0.9,     // share of adults who must know an entry for it to be in the setting, as common knowledge...
+  commonIntense: 0.5,   // ...falling to this for the most intense (intensityOf): the user, 17 Oct, "lower the bar for setting in
+                        // relation to the intensity of a plot" (w14: Hild driven out by a plot of 8, known by 13 of 17, not in)
+  intensity: { harm: 0.5, size: 0.3, days: 0.2, fullSize: 0.33, fullDays: 5 },   // what makes an entry intense, and when each counts in full
   recent: 3,       // days an entry stays in a villager's "what you know has happened"
   shown: 5,        // most entries shown to a villager at once
 };
 
-export function record(sim, { kind, level = 'step', text, who = [], claim = null, goal = null, cause = null, after = null, known = {} }) {
+export function record(sim, { kind, level = 'step', text, who = [], claim = null, goal = null, cause = null, after = null, known = {}, harm = false }) {
   sim.ledger ||= [];
-  const e = { id: `L${sim.ledger.length + 1}`, t: sim.t, kind, level, text, who, claim, goal, cause, after, known: {} };
+  const e = { id: `L${sim.ledger.length + 1}`, t: sim.t, kind, level, text, who, claim, goal, cause, after, known: {}, ...(harm ? { harm } : {}) };
   for (const [id, how] of Object.entries(known)) e.known[id] = { how, t: sim.t };
   sim.ledger.push(e);
   sim.pushLog?.({ t: sim.t, kind: 'ledger', entry: e.id, text });
@@ -53,7 +56,15 @@ export function knownText(sim, id) {
   const how = { 'saw it': 'you saw it', 'with them': 'you were with them', 'was there': 'you were there' };
   return es.slice(-LEDGER.shown).map(e => `${asKnown(sim, e, id)} (${how[e.known[id].how] || 'you heard'})`).join('; ');
 }
-export const isCommon = (sim, e) => Object.keys(e.known).filter(i => sim.agents[+i]?.role !== 'child').length >= LEDGER.common * adults(sim).length;
+// how intense an entry is, 0 to 1: someone harmed (a death, a harmful deed), and how big and how long-running the plotline
+// behind it (its members, and those who left it, against the village's adults; days since it began). PLACEHOLDER weights
+export function intensityOf(sim, e) {
+  const I = LEDGER.intensity, p = e.cause?.plot && sim.plots?.find(x => x.id === e.cause.plot);
+  const size = p ? (Object.keys(p.members).length + Object.keys(p.left || {}).length) / Math.max(1, adults(sim).length) : 0, days = p ? (e.t - (p.t ?? e.t)) / 1440 : 0;
+  return Math.min(1, I.harm * !!(e.harm || e.kind === 'death') + I.size * Math.min(1, size / I.fullSize) + I.days * Math.min(1, days / I.fullDays));
+}
+export const isCommon = (sim, e) => Object.keys(e.known).filter(i => sim.agents[+i]?.role !== 'child').length >=
+  (LEDGER.common - (LEDGER.common - LEDGER.commonIntense) * intensityOf(sim, e)) * adults(sim).length;
 // the setting's line: what everyone knows has happened
 export function commonText(sim) {
   // (each told once: long-a's setting had "Wynflaed Hale refused to reveal..." twice)
