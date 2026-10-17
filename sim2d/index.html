@@ -149,6 +149,8 @@
         <label class="check"><input type="checkbox" data-opt="director"> Story director <i class="tech-inline">voices clashes between people who disagree about a hot question</i></label>
         <label class="check"><input type="checkbox" data-opt="minds"> Goals, plots and the ledger <i class="tech-inline">strong beliefs give goals; villagers plan steps, act on them, and react to what they see and hear (Minds tab)</i></label>
         <label class="check"><input type="checkbox" data-opt="world"> The world: bodies, creatures, deeds, births and deaths <i class="tech-inline">on Restart; wild hogs and a stranger, as examples; needs Goals on to plan deeds</i></label>
+        <label>Your narrative weight <input data-opt="pcWeight" type="range" min="0" max="3" step="0.25" style="vertical-align:middle"> <b id="pc-weight-val"></b>
+          <i class="tech-inline">how hard what you tell villagers lands, and how few must believe a story you started (or keep telling) before it gives goals; 1 = like anyone, 0 = you don't count</i></label>
         <label class="check"><input type="checkbox" data-opt="gossipCheck"> Gossip check <i class="tech-inline">claims with no blame or secret are born weak</i></label>
         <label>Shortening <select data-opt="gistStyle"><option value="off">off (as said)</option><option value="faithful">faithful</option><option value="plain">plain</option><option value="edgy">edgy (gossip's edge)</option></select></label>
         <label>Model for judging claims <input data-opt="judgeModel" type="text" placeholder="same as dialogue model (e.g. qwen2.5:7b)"></label>

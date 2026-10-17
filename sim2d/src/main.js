@@ -1094,12 +1094,13 @@ if (q.get('seed')) $('#seed').value = q.get('seed');
 $('#queue-cap').value = store.get('queueCap') || 3;
 $('#turns').value = BIRTH.turns = store.get('turns') || BIRTH.turns;
 // storyline engine switches (remembered in this browser). Defaults = the overnight version (16 Oct): everything on.
-const STORY_DEFAULTS = { salience: true, hearsay: true, thoughts: true, hearSaid: true, director: true, gossipCheck: true, gistStyle: 'plain', minds: false, world: false };
+const STORY_DEFAULTS = { salience: true, hearsay: true, thoughts: true, hearSaid: true, director: true, gossipCheck: true, gistStyle: 'plain', minds: false, world: false, pcWeight: 1 };
 { const read = () => { try { return JSON.parse(localStorage.getItem('storyOpts') || '{}'); } catch { return {}; } };
   const apply = o => {
     o = { ...STORY_DEFAULTS, ...o };
     BIRTH.hearsay = !!o.hearsay; BIRTH.thoughts = !!o.thoughts; BIRTH.hearSaid = !!o.hearSaid; BIRTH.director = !!o.director;
     BIRTH.gossipCheck = o.gossipCheck ?? true;
+    MIND.pcWeight = Number(o.pcWeight ?? 1); $('#pc-weight-val').textContent = `×${MIND.pcWeight}`;
     MIND.on = !!o.minds; mindsSig = '';
     WORLD.on = !!o.world;   // (takes hold on Restart: the world is set up at the start)
     if (MIND.on && sim) nextMinds = Math.max(nextMinds, Math.ceil((sim.t + 1) / MIND.every) * MIND.every);

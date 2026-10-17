@@ -360,7 +360,7 @@ async function sameClaim(a, b, opts) {
 // You, the player, in a conversation: not a villager, so nothing is stored in your head. What you say is heard by the
 // villager you're talking to, more readily the more credulous and the less wary of strangers they are (placeholder).
 export const STRANGER = { id: 'you', name: 'Stranger', role: 'stranger', family: '' };
-const tellStrength = (sim, to) => { const d = sim.dispositions[to]; return BIRTH.strangerStrength * (0.5 + d.credulity) * (1.5 - d.wariness); };
+const tellStrength = (sim, to) => { const d = sim.dispositions[to]; return BIRTH.strangerStrength * MIND.pcWeight * (0.5 + d.credulity) * (1.5 - d.wariness); };   // (× the player's narrative weight)
 
 // A chat with the player, through the same extractor and checks as a village conversation: the villager's claims are
 // born in their head, the player's are heard by the villager. exchange: [player line, villager reply].

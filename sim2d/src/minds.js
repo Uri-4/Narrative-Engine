@@ -49,6 +49,8 @@ export const MIND = {
   fractureBase: 0.015, // chance per plan that a middling member breaks with the leader (fractureCheck); pushback is likelier
   fractureGap: 3,      // days after a split before the same plotline (or its splinter) can split again: w12 and long-b split one plot 3-4 times in 2-3 days, leaving one-person splinters. PLACEHOLDER
   secretBase: 0.1,     // chance someone who did or saw a step keeps it to themselves, before what's at stake for them (keepSecret)
+  pcWeight: 1,         // the player's narrative weight (the user's note 7, 17 Oct): how hard what you tell a villager lands, and how few
+                       // need hold a story you started or keep telling for it to give goals (hotShare / weight). 0 = you don't count. PLACEHOLDER
   kinHear: true,       // the kin of someone killed, driven out or harmed know of it at once (the user, 17 Oct: a toggle; --kin-hear=false)
   urge: true,          // plot starters are told to say plainly what they mean to do and ask others to join
   react: true,         // learning of someone's goal (being there, seeing it, hearing it told, or hearing them say it) can make
@@ -194,10 +196,13 @@ export async function hearMinds(sim, rec, opts = {}, cat = null) {
   }
   await stepOutcome(sim, rec, opts, cat);
 }
+// how widely a belief must be held to be a strong thread: less for one the player started or keeps telling, by their weight
+const fromPC = (sim, cid) => sim.baseClaims.get(cid)?.by === 'you' || !!sim.cat?.entries?.get(cid)?.pursued;
+export const hotShareOf = (sim, cid) => fromPC(sim, cid) ? (MIND.pcWeight > 0 ? Math.min(0.95, Math.max(0.05, MIND.hotShare / MIND.pcWeight)) : Infinity) : MIND.hotShare;
 const sureBeliever = (sim, id) => {
   const lens = lensOf(sim), snap = sim.history.at(-1)?.snap?.[lens.def.id] || {};
   return sim.topics.some(t => { if (t.open) return false; const v = lens.inst.view(id, t.id);
-    return v.dominant && v.conviction >= MIND.minConviction && (snap[t.id]?.dom?.[v.dominant] || 0) >= MIND.hotShare; });
+    return v.dominant && v.conviction >= MIND.minConviction && (snap[t.id]?.dom?.[v.dominant] || 0) >= hotShareOf(sim, v.dominant); });
 };
 
 // Asked as separate plain questions, quote first: one long instruction with a feeling list made the small model tag
@@ -342,7 +347,7 @@ export async function updateMinds(sim, opts = {}) {
   const granted = [];
   for (const t of sim.topics.filter(t => !t.open)) for (const [cid, share] of Object.entries(snap[t.id]?.dom || {})) {
     const c = sim.baseClaims.get(cid);
-    if (share < MIND.hotShare || !c || c.doubt || c.dull || c.gone) continue;
+    if (share < hotShareOf(sim, cid) || !c || c.doubt || c.dull || c.gone) continue;
     // one aim per thread, asked once: what someone who believes this would want done
     if (!(cid in sim.threadGoals)) {
       const g = await threadAim(c.label, { ...opts, names: sim.agents.map(first) });
