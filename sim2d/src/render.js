@@ -201,6 +201,20 @@ export function pick(sim, mx, my, alpha) {
 
 // Names are drawn on the full-resolution canvas after the pixel frame is scaled up, so text stays crisp.
 // `scale` = display pixels per native pixel (already multiplied by devicePixelRatio).
+// Building labels (the user, 17 Oct): a house by the family who live there, the rest by what they are
+export function drawBuildings(g, sim, scale) {
+  const dpr = window.devicePixelRatio || 1, size = Math.round(Math.max(9, Math.min(13, scale / dpr * 3)) * dpr);
+  g.font = `italic 600 ${size}px system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.lineJoin = 'round'; g.lineWidth = Math.max(2, size / 4); g.strokeStyle = 'rgba(0,0,0,0.8)'; g.fillStyle = 'rgba(255,236,190,0.92)';
+  const W = sim.map.W, KIND = { manor: 'Manor', chapel: 'Chapel', tavern: 'Tavern', smithy: 'Smithy' };
+  for (const b of sim.map.buildings) {
+    const fam = b.kind === 'house' ? sim.agents.find(a => a.home === b && !a.gone && a.role !== 'stranger')?.family : null;
+    const label = b.kind === 'house' ? (fam ? `${fam} house` : 'Empty house') : KIND[b.kind] || b.kind;
+    const xs = b.tiles.map(i => i % W), ys = b.tiles.map(i => (i / W) | 0);
+    const x = (Math.min(...xs) + Math.max(...xs) + 1) / 2 * TILE * scale, y = (Math.min(...ys) + 0.5) * TILE * scale;
+    g.strokeText(label, x, y); g.fillText(label, x, y);
+  }
+}
 export function drawNames(g, sim, lens, alpha, scale) {
   const size = Math.round(Math.max(10, Math.min(14, scale / (window.devicePixelRatio || 1) * 3.4)) * (window.devicePixelRatio || 1));
   g.font = `600 ${size}px system-ui, sans-serif`;

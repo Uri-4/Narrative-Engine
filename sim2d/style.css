@@ -209,3 +209,20 @@ h3.sub { font-size: 13px; margin: 12px 0 0; }
 .minds-list .t { font-family: var(--mono); color: var(--muted); margin-right: 6px; font-size: 11px; }
 .minds-list details summary { cursor: pointer; }
 .minds-list li.goal-level { border-color: var(--accent); font-weight: 600; } .minds-list li.goal-level div { font-weight: 400; }
+
+/* the map with its overlays: fullscreen button, in-game chat (17 Oct) */
+#map-wrap { position: relative; line-height: 0; }
+#fullscreen { position: absolute; top: 6px; right: 6px; line-height: normal; font-size: 12px; opacity: 0.75; }
+#fullscreen:hover { opacity: 1; }
+#game-chat { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); width: min(560px, 92%); line-height: normal;
+  background: rgba(12, 12, 10, 0.88); border: 1px solid var(--accent); border-radius: 8px; padding: 8px 10px; font-size: 14px; }
+#game-chat .gc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; color: var(--accent); }
+#game-chat .gc-head button { padding: 0 6px; }
+#game-chat-log { max-height: 30vh; overflow-y: auto; }
+#game-chat-log p { margin: 3px 0; }
+#game-chat-log .you { color: #9cc4ff; }
+#game-chat-input { width: 100%; box-sizing: border-box; margin-top: 6px; }
+#stage:fullscreen, #stage.full { background: #000; justify-content: center; padding: 4px; }
+#stage.full { position: fixed; inset: 0; z-index: 50; }
+#stage:fullscreen #ticker, #stage:fullscreen #hint, #stage:fullscreen #you-hint, #stage:fullscreen #focus-bar,
+#stage.full #ticker, #stage.full #hint, #stage.full #you-hint, #stage.full #focus-bar { display: none; }

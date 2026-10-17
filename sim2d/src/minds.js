@@ -165,7 +165,7 @@ export const goalPull = (sim, id, topic) => {
 export async function hearMinds(sim, rec, opts = {}, cat = null) {
   if (!MIND.on || !rec.dialogue) return;
   rec.minds = [];
-  for (const who of [rec.a, rec.b].map(i => sim.agents[i])) {
+  for (const who of [rec.a, rec.b].map(i => sim.agents[i]).filter(Boolean)) {   // (the player has no mind here: a chat with 'you' threw)
     const lines = rec.dialogue.split('\n').filter(l => l.toLowerCase().startsWith(first(who).toLowerCase() + ':'));
     if (!lines.length) continue;
     const m = mindOf(sim, who.id);

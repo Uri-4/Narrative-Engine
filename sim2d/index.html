@@ -9,7 +9,15 @@
 <body>
 <div id="app">
   <main id="stage">
-    <canvas id="map"></canvas>
+    <div id="map-wrap">
+      <canvas id="map"></canvas>
+      <button id="fullscreen" title="The map alone, full screen (Esc leaves)">⛶ fullscreen</button>
+      <div id="game-chat" hidden>
+        <div class="gc-head"><b id="game-chat-who"></b> <button id="game-chat-close" title="Stop talking (Esc)">×</button></div>
+        <div id="game-chat-log"></div>
+        <input id="game-chat-input" type="text" placeholder="Say something… Enter to speak, Esc to walk on" autocomplete="off">
+      </div>
+    </div>
     <p class="muted small" id="you-hint">You are the stranger in the blue cloak: <b>WASD</b> to walk, <b>E</b> to talk to the villager next to you, <b>Esc</b> to leave the chat box.</p>
     <div id="focus-bar" hidden></div>
     <section id="ticker">
@@ -166,9 +174,13 @@
 <script>
   // Plain script so it runs even when the module graph fails to load (e.g. opened via file://).
   function bootError(msg) {
+    // dismissable (the user, 17 Oct: errors got in the way); the same error again doesn't stack up; the console keeps them all
     const el = document.getElementById('boot-error');
+    if (!el.querySelector('button')) { el.innerHTML = '<button title="Dismiss" style="float:right">× dismiss</button><pre style="margin:0;white-space:pre-wrap"></pre>';
+      el.querySelector('button').onclick = () => { el.hidden = true; el.querySelector('pre').textContent = ''; }; }
+    const pre = el.querySelector('pre');
+    if (!pre.textContent.includes(msg)) pre.textContent += msg + '\n';
     el.hidden = false;
-    el.textContent += msg + '\n';
   }
   if (location.protocol === 'file:')
     bootError('This page must be served over http, not opened as a file.\n' +

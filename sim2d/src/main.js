@@ -4,7 +4,7 @@ import { SCENARIO, BLANK, EMPTY, EMPTY_RICH, LORE_RICH } from './scenario.js';
 const STARTS = { rich: EMPTY_RICH, empty: EMPTY, blank: BLANK, normal: SCENARIO, lore: LORE_RICH };
 import { MODELS } from './models/index.js';
 import { TILE } from './map.js';
-import { buildBackground, drawFrame, drawNames, pick, CLAIM_COLORS } from './render.js';
+import { buildBackground, drawFrame, drawNames, drawBuildings, pick, CLAIM_COLORS } from './render.js';
 import { drawChart, hoverIndex } from './chart.js';
 import { LLM, villagerReply } from './llm.js';
 import { chatSystem, toneNote } from './chat.js';
@@ -134,7 +134,8 @@ function reset(days = 390 / 1440) {
 
 function fitCanvas() {
   const stage = $('#stage');
-  const availW = stage.clientWidth - 32, availH = window.innerHeight - 80 - ($('#ticker')?.offsetHeight || 0);
+  const full = document.fullscreenElement === stage || stage.classList.contains('full');
+  const availW = stage.clientWidth - (full ? 8 : 32), availH = full ? window.innerHeight - 8 : window.innerHeight - 80 - ($('#ticker')?.offsetHeight || 0);
   let s = Math.min(availW / buf.width, availH / buf.height);
   if (s >= 2) s = Math.floor(s);            // whole-number zoom keeps pixels even
   s = Math.max(0.5, s);
@@ -144,6 +145,17 @@ function fitCanvas() {
   displayScale = s * dpr;
 }
 window.addEventListener('resize', () => { fitCanvas(); chartsDirty = true; });
+// fullscreen: the map alone, with the in-game chat over it (the user, 17 Oct)
+// (if the browser refuses real fullscreen, the map fills the window instead)
+const isFull = () => document.fullscreenElement === $('#stage') || $('#stage').classList.contains('full');
+function fullChanged() { $('#fullscreen').textContent = isFull() ? '✕ exit fullscreen' : '⛶ fullscreen'; fitCanvas(); needsDraw = true; }
+$('#fullscreen').addEventListener('click', async () => {
+  if (document.fullscreenElement) return document.exitFullscreen();
+  if ($('#stage').classList.contains('full')) { $('#stage').classList.remove('full'); return fullChanged(); }
+  try { await $('#stage').requestFullscreen(); } catch { $('#stage').classList.add('full'); fullChanged(); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#stage').classList.contains('full') && document.activeElement.id !== 'game-chat-input') { $('#stage').classList.remove('full'); fullChanged(); } });
+document.addEventListener('fullscreenchange', fullChanged);
 // the beliefs terminal can be dragged taller (its bottom-right corner); the map shrinks to fit, and the height is remembered
 { const log = $('#ticker-log'), h = Number(store.get('tickerH'));
   if (h >= 60) log.style.height = h + 'px';
@@ -498,15 +510,14 @@ function renderCards() {
       if (e.key === 'Enter' && you.talking === a.id) a.busy = Math.max(a.busy, 45);   // they keep standing with you
       if (e.key !== 'Enter' || !e.target.value.trim()) return;
       const text = e.target.value.trim(); e.target.value = '';
-      const hist = chats.get(a.id) || []; chats.set(a.id, hist);
-      tr.insertAdjacentHTML('beforeend', `<p class="you">You: ${esc(text)}</p>`);
-      const p = document.createElement('p'); p.textContent = `${first}: …`; tr.append(p);
-      const reply = await villagerReply(a, chatSystem(sim, cat, a, { where: whereText(a), turns: hist.length / 2 }), hist, text, toneNote(text, sim.dispositions[a.id]));
-      p.textContent = `${first}: ${reply}`;
-      tr.scrollTop = tr.scrollHeight;
-      // what was said goes through the extractor like any village talk: their claims are born in their head, yours
-      // are heard by them (in the background, behind your chats in the LLM queue)
-      if (reply !== '...') hearChat(sim, cat, a, [text, reply]).then(() => { chartsDirty = true; updateCards(); });
+      let p = null;
+      // (what was said goes through the extractor like any village talk: sayTo)
+      await sayTo(a, text, (mine, theirs) => {
+        if (mine) { tr.insertAdjacentHTML('beforeend', mine); p = document.createElement('p'); p.textContent = `${first}: …`; tr.append(p); }
+        if (theirs) p.innerHTML = theirs;
+        tr.scrollTop = tr.scrollHeight;
+      });
+      if (!$('#game-chat').hidden && $('#game-chat').dataset.id === String(a.id)) openGameChat(a);
     });
   });
   updateCards();
@@ -1015,14 +1026,49 @@ function drawYou(g) {
 function talkTo(a) {
   you.talking = a.id;
   a.busy = Math.max(a.busy, 45); a.talkingWith = -1;   // they stop to talk with you
-  select(a.id); showTab('people');
-  setTimeout(() => {
-    const box = document.querySelector(`.vcard[data-id="${a.id}"] [data-chat]`);
-    if (!box) return;
-    const fold = box.closest('details'); if (fold) fold.open = true;   // the chat sits in a folded "Talk to them"
-    box.focus(); box.scrollIntoView({ block: 'nearest' });
-  }, 60);
+  select(a.id);
+  openGameChat(a);   // the chat is in the game, over the map (the user, 17 Oct); the card's "Talk to them" shares it
 }
+// ---------- in-game chat ----------
+function gameChatLines(a) {
+  const first = a.name.split(' ')[0];
+  return (chats.get(a.id) || []).slice(-8).map(m => m.role === 'user' ? `<p class="you">You: ${esc(m.content)}</p>` : `<p><b>${esc(first)}:</b> ${esc(m.content)}</p>`).join('');
+}
+function openGameChat(a) {
+  const box = $('#game-chat');
+  box.hidden = false; box.dataset.id = a.id;
+  $('#game-chat-who').textContent = `${a.name}, ${a.role}`;
+  $('#game-chat-log').innerHTML = gameChatLines(a) || `<p class="muted">${esc(a.name.split(' ')[0])} stops to hear you out.</p>`;
+  $('#game-chat-log').scrollTop = 1e9;
+  setTimeout(() => $('#game-chat-input').focus(), 30);
+}
+function closeGameChat() { $('#game-chat').hidden = true; $('#game-chat-input').blur(); you.talking = -1; }
+// one message to a villager, from the game box or their card: their reply, then what was said goes through the extractor
+async function sayTo(a, text, show) {
+  const hist = chats.get(a.id) || []; chats.set(a.id, hist);
+  const first = a.name.split(' ')[0];
+  show(`<p class="you">You: ${esc(text)}</p>`, null);
+  const reply = await villagerReply(a, chatSystem(sim, cat, a, { where: whereText(a), turns: hist.length / 2 }), hist, text, toneNote(text, sim.dispositions[a.id]));
+  show(null, `<b>${esc(first)}:</b> ${esc(reply)}`);
+  if (reply !== '...') hearChat(sim, cat, a, [text, reply]).then(() => { chartsDirty = true; updateCards(); });
+  return reply;
+}
+$('#game-chat-input').addEventListener('keydown', async e => {
+  e.stopPropagation();
+  const a = sim.agents[Number($('#game-chat').dataset.id)];
+  if (e.key === 'Escape') { closeGameChat(); return; }   // back to walking
+  if (e.key !== 'Enter' || !e.target.value.trim() || !a) return;
+  if (you.talking === a.id) a.busy = Math.max(a.busy, 45);   // they keep standing with you
+  const text = e.target.value.trim(); e.target.value = '';
+  const log = $('#game-chat-log'); let pending = null;
+  await sayTo(a, text, (mine, theirs) => {
+    if (mine) { log.insertAdjacentHTML('beforeend', mine); pending = document.createElement('p'); pending.innerHTML = `<b>${esc(a.name.split(' ')[0])}:</b> …`; log.append(pending); }
+    if (theirs) pending.innerHTML = theirs;
+    log.scrollTop = 1e9;
+  });
+  updateCards();
+});
+$('#game-chat-close').addEventListener('click', closeGameChat);
 addEventListener('keyup', e => you.keys.delete(e.key.toLowerCase()));
 addEventListener('blur', () => you.keys.clear());
 
@@ -1068,13 +1114,14 @@ function frame(now) {
   if (moveYou(dt)) needsDraw = true;
   const near = nearestToYou();
   if (near !== you.near) { you.near = near; needsDraw = true; }
-  if (you.talking >= 0 && sim.agents[you.talking].busy > 0 && Math.hypot(sim.agents[you.talking].x - you.x, sim.agents[you.talking].y - you.y) > YOU_REACH + 1) you.talking = -1;   // walked off
+  if (you.talking >= 0 && sim.agents[you.talking].busy > 0 && Math.hypot(sim.agents[you.talking].x - you.x, sim.agents[you.talking].y - you.y) > YOU_REACH + 1) closeGameChat();   // walked off
   if (playing || needsDraw || now - lastDraw > 500) {
     needsDraw = false; lastDraw = now;
     drawFrame(bctx, bg, sim, lens, alpha);
     drawYou(bctx);
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(buf, 0, 0, canvas.width, canvas.height);
+    drawBuildings(ctx, sim, displayScale);
     if (showNames) drawNames(ctx, sim, lens, alpha, displayScale);
   }
   if (now - lastUi > 200) {
