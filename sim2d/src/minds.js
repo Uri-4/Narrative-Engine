@@ -383,7 +383,7 @@ export async function actionable(aim, opts = {}) {
 }
 
 // ── steps: planned by the bigger model, only when something changed
-function needPlan(sim, id, why) { (sim.planQueue ||= new Map()).set(id, why); }
+function needPlan(sim, id, why) { if (!sim.agents[id]?.gone) (sim.planQueue ||= new Map()).set(id, why); }   // (the gone don't plan: w14, Hild planned on after she was driven out)
 
 const MOVES = {
   convince: 'talk {person} into joining you',
@@ -654,7 +654,7 @@ export async function runPlans(sim, opts = {}) {
   const out = [], later = [];
   for (const [id, why] of sim.planQueue || []) {
     const m = mindOf(sim, id);
-    if (!m.goal) continue;
+    if (!m.goal || sim.agents[id].gone) continue;
     const t0 = Date.now(), g = m.goal, o = (await goneMeets(sim, id, opts)) || await planObjective(sim, id, opts);
     if (o?.met) { out.push({ who: id, why, outcome: g.aim }); endGoal(sim, id, 'it came about', true, opts.cat, { news: o.news }); continue; }
     if (o && (o.status === 'got' || o.status === 'lost') && settle(sim, id, o.status, o.news, opts.cat, out, why)) continue;
