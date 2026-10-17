@@ -106,10 +106,12 @@ console.log('people: births, growing up');
   check('and grows up', child.role === 'farmer'); }
 
 console.log('the governor: too much load brings sickness; too few people bring raiders');
-{ const s = make({ load: () => 10000 }); run(s, 4 * 24 * 60);
+{ const s = make({ load: () => 10000 }); run(s, 8 * 24 * 60);
   check('sickness comes after days over budget', (s.population.plagues || 0) >= 1);
   check('...and the whole village knows (a goal-level entry, in the setting)', s.ledger.some(x => x.kind === 'sickness'));
-  check('some die of it', s.ledger.some(x => x.kind === 'death' && /sickness/.test(x.text)), s.ledger.filter(x => /sickness/.test(x.text) && x.kind === 'death').length); }
+  const sickDead = s.ledger.filter(x => x.kind === 'death' && /sickness/.test(x.text)).length;
+  check('some die of it', sickDead > 0, sickDead);
+  check('...but no more than its cap each time, and not again within the week', sickDead <= WORLD.population.maxDeaths * s.population.plagues && s.population.plagues <= 2, `${s.population.plagues} sicknesses`); }
 { const s = make(); for (const a of adults(s).slice(0, adults(s).length - 8)) s.removeAgent(a.id, 'dead');
   const before = s.agents.length; run(s, 50 * 60);
   const raiders = s.agents.slice(before).filter(a => a.family === 'Seafarer');

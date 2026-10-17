@@ -50,9 +50,12 @@ export const WORLD = {
   population: {
     birthPerDay: 0.02,     // per household with a man and a woman in it
     growDays: 14,          // a child born here is grown after this many days
-    budget: 260,           // LLM calls per sim day the machine can bear (measured: ~250 on the 4-day runs)
+    budget: 400,           // LLM calls per sim day the machine can bear (~250 on the 4-day runs without the world; 300-800 a day
+                           // with it, w8-w11: at 260, sickness came every run and on w11 took 8 of 31)
     over: 1.5, overDays: 2,   // sickness comes after this many days running above budget × over
-    catch: 0.12, sickDays: 3, deathPerDay: 0.12,
+    catch: 0.05, sickDays: 3, deathPerDay: 0.12,   // catch: per talk with someone sick (0.12 swept the village, w11)
+    maxDeaths: 3,          // a sickness takes at most this many; the rest recover
+    sickCooldown: 7,       // days before another can come
     minAdults: 12,         // fewer present, and raiders come
     raid: [4, 6], raidDays: 1, raidCooldown: 6,
   },
@@ -370,11 +373,11 @@ export function createWorld(sim, opts = {}) {
     const load = opts.load ? opts.load(sim) : calls;
     pop.load.push(load);
     pop.over = load > P.budget * P.over ? pop.over + 1 : 0;
-    if (pop.over >= P.overDays && !Object.keys(pop.sick).length) plague();
+    if (pop.over >= P.overDays && !Object.keys(pop.sick).length && t - (pop.lastPlague ?? -1e9) >= P.sickCooldown * MIN_PER_DAY) plague();
     for (const [id, until] of Object.entries(pop.sick)) {
       const a = sim.agents[id];
       if (a.gone) { delete pop.sick[id]; continue; }
-      if (rng.chance(P.deathPerDay)) { delete pop.sick[id]; die(a, null); continue; }
+      if ((pop.sickDeaths || 0) < P.maxDeaths && rng.chance(P.deathPerDay)) { delete pop.sick[id]; pop.sickDeaths = (pop.sickDeaths || 0) + 1; die(a, null); continue; }
       if (t >= until) { delete pop.sick[id]; a.immune = true; }
     }
     // births and growing up
@@ -402,7 +405,7 @@ export function createWorld(sim, opts = {}) {
   function plague() {
     const pool = present().filter(a => !a.immune), first = [rng.pick(pool), rng.pick(pool)];
     for (const a of first) sim.population.sick[a.id] = sim.t + WORLD.population.sickDays * MIN_PER_DAY;
-    sim.population.plagues = (sim.population.plagues || 0) + 1;
+    sim.population.plagues = (sim.population.plagues || 0) + 1; sim.population.lastPlague = sim.t; sim.population.sickDeaths = 0;
     // a sickness is seen by all: everyone knows it has come (goal level: into the setting)
     record(sim, { kind: 'sickness', level: 'goal', text: `A sickness came to Ashwick, ${first[0].name} among the first to take it`,
       who: first.map(a => a.id), known: Object.fromEntries(present().map(a => [a.id, 'saw it'])) });
