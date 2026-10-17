@@ -53,6 +53,7 @@ export const WORLD = {
   population: {
     birthPerDay: 0.02,     // per household with a married couple in it
     bearUntil: 45,         // the wife's age (PLACEHOLDER)
+    birthGap: 10,          // days before a mother bears again (run: two babies three days apart) PLACEHOLDER
     growDays: 14,          // a child born here is grown after this many days
     budget: 400,           // LLM calls per sim day the machine can bear (~250 on the 4-day runs without the world; 300-800 a day
                            // with it, w8-w11: at 260, sickness came every run and on w11 took 8 of 31)
@@ -438,7 +439,7 @@ export function createWorld(sim, opts = {}) {
     if (!(t % 60)) for (const house of new Set(present().map(a => a.home))) {
       const here = present().filter(a => a.home === house && a.role !== 'child' && a.role !== 'stranger' && !a.raider);
       // a married couple, the wife young enough (any man and woman under one roof could be father and daughter)
-      const f = here.find(a => sexOf(a) === 'f' && a.spouse != null && (a.age ?? 30) <= P.bearUntil && here.includes(sim.agents[a.spouse])), m = f && sim.agents[f.spouse];
+      const f = here.find(a => sexOf(a) === 'f' && a.spouse != null && (a.age ?? 30) <= P.bearUntil && t - (a.bore ?? -1e9) >= P.birthGap * MIN_PER_DAY && here.includes(sim.agents[a.spouse])), m = f && sim.agents[f.spouse];
       if (m && f && rng.chance(P.birthPerDay / 24)) born(house, m, f);
     }
     if (t % MIN_PER_DAY) return;
@@ -475,7 +476,7 @@ export function createWorld(sim, opts = {}) {
     const c = sim.addAgent({ name: `${given} ${m.family}`, family: m.family, role: 'child', sex, parents: [m.id, f.id], age: 0, lore: null, home: house, workTile: map.well, x: d.x, y: d.y, inside: house, enter: house,
       shirt: m.shirt, hair: m.hair, skin: m.skin, hp: WORLD.people.hp, grownAt: sim.t + WORLD.population.growDays * MIN_PER_DAY,
       disposition: Object.fromEntries(Object.keys(sim.dispositions[m.id]).map(k => [k, Math.max(0, Math.min(1, (sim.dispositions[m.id][k] + sim.dispositions[f.id][k]) / 2 + rng.normal() * 0.15))])) });
-    sim.population.born++;
+    sim.population.born++; f.bore = sim.t;
     record(sim, { kind: 'birth', level: 'step', text: `A child, ${given}, was born to ${m.name} and ${f.name}`, who: [m.id, f.id, c.id],
       known: Object.fromEntries(present().filter(a => a.home === house).map(a => [a.id, 'was there'])) });
   }
