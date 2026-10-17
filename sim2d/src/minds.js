@@ -314,7 +314,8 @@ export async function threadAim(label, opts = {}) {
     // ...unless it already names a villager ("find Piers' whereabouts" with who = Isolde became "... about Isolde Thatch", run v25)
     const namesSomeone = (opts.names || []).some(n => new RegExp(`\\b${n}\\b`).test(aim));
     // (and only to a bare aim: "drive out the wild hogs" got "about Osric Marsh", run w3)
-    if (aim === was && !namesSomeone && aim.split(/\s+/).length <= 3 && !/\babout\b/i.test(aim)) aim = `${aim} about ${who}`;
+    // (and only to one about knowing: "stop taking strangers" became "... about Aldred Cotter", run w13)
+    if (aim === was && !namesSomeone && aim.split(/\s+/).length <= 3 && !/\babout\b/i.test(aim) && /^(find out|learn|discover|uncover|know|get to the bottom of|expose|reveal|tell)\b/i.test(aim)) aim = `${aim} about ${who}`;
   }
   // aims that say nothing: no goal from them ("confrontation resolved", "resolve the dispute", "find out the truth": run w2)
   // (also an outcome with nothing in it but a vague noun, "about" whoever: "clear up misunderstandings about Wynflaed",
