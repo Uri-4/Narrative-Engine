@@ -985,7 +985,8 @@ $('#setting-default').addEventListener('click', () => {
 // A stranger you walk around with WASD. Next to a villager, E opens their chat box (they stop walking while you talk);
 // Esc in the chat box hands the keys back to walking. You move in real time, whatever the sim speed.
 const you = { x: 0, y: 0, keys: new Set(), step: 0, near: null, talking: -1 };
-const YOU_SPEED = 4, YOU_REACH = 1.8;   // tiles per second; how close a villager must be to talk
+const YOU_REACH = 1.8;   // how close a villager must be to talk
+let youSpeed = Number(store.get('youSpeed')) || 4;   // tiles per second (the in-game dial)
 function placeYou() {
   const m = sim.map, spots = m.near(m.well, 2).filter(i => m.passable(i));
   const at = spots[0] ?? m.well;
@@ -994,7 +995,7 @@ function placeYou() {
 function moveYou(dt) {
   const m = sim.map, dx = (you.keys.has('d') - you.keys.has('a')), dy = (you.keys.has('s') - you.keys.has('w'));
   if (!dx && !dy) return false;
-  const len = Math.hypot(dx, dy), step = YOU_SPEED * dt / len;
+  const len = Math.hypot(dx, dy), step = youSpeed * dt / len;
   const free = (x, y) => { const tx = Math.round(x), ty = Math.round(y);
     return tx >= 0 && ty >= 0 && tx < m.W && ty < m.H && m.passable(ty * m.W + tx); };
   if (free(you.x + dx * step, you.y)) you.x += dx * step;   // each axis on its own, so you slide along walls
@@ -1073,9 +1074,18 @@ addEventListener('keyup', e => you.keys.delete(e.key.toLowerCase()));
 addEventListener('blur', () => you.keys.clear());
 
 // ---------- controls ----------
-function setPlaying(v) { playing = v; $('#play').textContent = v ? 'Pause' : 'Play'; }
+function setPlaying(v) { playing = v; $('#play').textContent = v ? 'Pause' : 'Play'; $('#hud-play').textContent = v ? '⏸' : '▶'; }
 $('#play').addEventListener('click', () => setPlaying(!playing));
-$('#speed').addEventListener('change', e => { speed = Number(e.target.value); });
+function setSpeed(i) { speed = i; $('#speed').value = String(i); $('#hud-sim').value = String(i); $('#hud-sim-val').textContent = SPEEDS[i].label; store.set('speed', i); }
+$('#speed').addEventListener('change', e => setSpeed(Number(e.target.value)));
+// the in-game dials over the map (the user, 17 Oct): play/pause, sim speed, walking speed; there in fullscreen too
+$('#hud-sim').max = String(SPEEDS.length - 1);
+$('#hud-sim').addEventListener('input', e => setSpeed(Number(e.target.value)));
+$('#hud-walk').value = String(youSpeed); $('#hud-walk-val').textContent = `${youSpeed} tiles/s`;
+$('#hud-walk').addEventListener('input', e => { youSpeed = Number(e.target.value); $('#hud-walk-val').textContent = `${youSpeed} tiles/s`; store.set('youSpeed', youSpeed); });
+$('#hud-play').addEventListener('click', () => setPlaying(!playing));
+for (const el of document.querySelectorAll('#hud input')) { el.addEventListener('keydown', e => e.stopPropagation()); el.addEventListener('change', () => el.blur()); }   // (arrows move the dial; let go and WASD walks again)
+{ const saved = Number(store.get('speed')); setSpeed(Number.isInteger(saved) && SPEEDS[saved] && store.get('speed') !== null ? saved : speed); }
 $('#reset').addEventListener('click', () => reset());
 document.addEventListener('keydown', e => {
   if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;

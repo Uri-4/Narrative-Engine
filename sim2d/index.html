@@ -12,6 +12,11 @@
     <div id="map-wrap">
       <canvas id="map"></canvas>
       <button id="fullscreen" title="The map alone, full screen (Esc leaves)">⛶ fullscreen</button>
+      <div id="hud">
+        <button id="hud-play" title="Play / pause (Space)">▶</button>
+        <label title="How fast time passes">Time <input id="hud-sim" type="range" min="0" step="1"> <span id="hud-sim-val"></span></label>
+        <label title="How fast you walk">Walk <input id="hud-walk" type="range" min="1" max="12" step="1"> <span id="hud-walk-val"></span></label>
+      </div>
       <div id="game-chat" hidden>
         <div class="gc-head"><b id="game-chat-who"></b> <button id="game-chat-close" title="Stop talking (Esc)">×</button></div>
         <div id="game-chat-log"></div>

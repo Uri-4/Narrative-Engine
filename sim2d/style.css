@@ -226,3 +226,8 @@ h3.sub { font-size: 13px; margin: 12px 0 0; }
 #stage.full { position: fixed; inset: 0; z-index: 50; }
 #stage:fullscreen #ticker, #stage:fullscreen #hint, #stage:fullscreen #you-hint, #stage:fullscreen #focus-bar,
 #stage.full #ticker, #stage.full #hint, #stage.full #you-hint, #stage.full #focus-bar { display: none; }
+#hud { position: absolute; top: 6px; left: 6px; display: flex; gap: 10px; align-items: center; line-height: normal; font-size: 12px;
+  background: rgba(12, 12, 10, 0.75); border-radius: 6px; padding: 3px 8px; opacity: 0.8; }
+#hud:hover { opacity: 1; }
+#hud input[type=range] { width: 80px; vertical-align: middle; }
+#hud span { display: inline-block; min-width: 6.5em; color: var(--text-2); }
