@@ -78,3 +78,5 @@ export const COMMON_RICH = { ...EMPTY_RICH, name: 'Ashwick, richer setting, a fe
 // the richer setting plus character lore (lore.js): who everyone is goes into the setting; their private thoughts are used
 // when BIRTH.thoughts is on. Placeholder, overnight experiment.
 export const LORE_RICH = { ...EMPTY_RICH, name: 'Ashwick, richer setting with character lore', lore: true };
+// half the village (4 households), with lore written for these 8 adults (lore.js LORE_SETS.small)
+export const LORE_SMALL = { ...LORE_RICH, name: 'Ashwick, half the village, with character lore', loreSet: 'small', pop: { households: 4, adults: 2 } };

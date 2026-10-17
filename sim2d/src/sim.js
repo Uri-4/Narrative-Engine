@@ -4,6 +4,7 @@ import { makeRng, hashSeed } from './rng.js';
 import { parseMap } from './map.js';
 import { createVillage, MIN_PER_DAY, oeScenario } from './village.js';
 import { Claims } from './claims.js';
+import { applyLore } from './lore.js';
 import { MODELS } from './models/index.js';
 import { makeDispositions } from './dispositions.js';
 
@@ -22,8 +23,9 @@ export class Sim {
     this.scenario = scenario;
     this.params = params;
     this.map = parseMap();
-    this.village = createVillage(this.map, hashSeed(seed, 'village'), pop);
+    this.village = createVillage(this.map, hashSeed(seed, 'village'), scenario.pop || pop);   // (a start written for a village size brings it)
     this.agents = this.village.agents;
+    if (scenario.lore) applyLore(this, scenario.loreSet || 'full');   // lore by household slot, any world number
     this.dispositions = makeDispositions(this.agents, seed);
     this.topics = [...scenario.topics];   // grows when a conversation opens a new topic
     this.baseClaims = new Claims(scenario.claims);

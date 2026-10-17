@@ -6,7 +6,7 @@
 // so spread settings can be compared on identical births in seconds. Model params, e.g.
 // --evidence.sharpness=1 --mog.floor=0.3. Needs Ollama on :11434 unless replaying.
 import { Sim, defaultParams } from './src/sim.js';
-import { SCENARIO, BLANK, EMPTY, EMPTY_RICH, LORE_RICH } from './src/scenario.js';
+import { SCENARIO, BLANK, EMPTY, EMPTY_RICH, LORE_RICH, LORE_SMALL } from './src/scenario.js';
 import { Catalogue } from './src/catalogue.js';
 import { BIRTH, aboutSelf, voice, wantsVoice } from './src/births.js';
 import { MIND, updateMinds, goalPull, runPlans } from './src/minds.js';
@@ -45,7 +45,7 @@ for (const [k, v] of Object.entries(args)) {
 }
 
 // --blank: no starting claims, everything has to come out of conversation
-const sim = new Sim({ seed, scenario: 'lore' in args ? LORE_RICH : 'rich' in args ? EMPTY_RICH : 'empty' in args ? EMPTY : 'blank' in args ? BLANK : SCENARIO, params, rngSalt: args.salt || '',
+const sim = new Sim({ seed, scenario: 'lore-small' in args ? LORE_SMALL : 'lore' in args ? LORE_RICH : 'rich' in args ? EMPTY_RICH : 'empty' in args ? EMPTY : 'blank' in args ? BLANK : SCENARIO, params, rngSalt: args.salt || '',
   pop: { households: Number(args.households) || 0, adults: Number(args.adults) || 0 } });   // --households=N --adults=N
 if (args.exitDays !== undefined) sim.exitDays = Number(args.exitDays);   // 0 = beliefs never leave
 if (args.communal !== undefined) sim.communalShare = Number(args.communal);   // share of villagers that makes a belief communal

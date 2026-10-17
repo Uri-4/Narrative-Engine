@@ -231,3 +231,5 @@ h3.sub { font-size: 13px; margin: 12px 0 0; }
 #hud:hover { opacity: 1; }
 #hud input[type=range] { width: 80px; vertical-align: middle; }
 #hud span { display: inline-block; min-width: 6.5em; color: var(--text-2); }
+.vcard details.sec { margin-top: 6px; }
+.vcard details.sec > summary { color: var(--text); }

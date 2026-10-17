@@ -13,7 +13,7 @@
 // Security rules are unchanged (llm.js: INPUT_FLAGS / BREAK_SIGNALS).
 import { heldText, world, first } from './births.js';
 import { describeDisposition } from './dispositions.js';
-import { MIN_PER_DAY } from './village.js';
+import { MIN_PER_DAY, kinText } from './village.js';
 
 // PLACEHOLDER: a worry per role, for villagers who hold no strong view yet (meaning is the designer's call)
 const WORRY = {
@@ -91,14 +91,15 @@ function lately(sim, cat, a) {
 
 export function chatSystem(sim, cat, a, { where, turns }) {
   const d = sim.dispositions[a.id];
-  const kin = sim.agents.filter(o => o.family === a.family && o.id !== a.id).map(o => `${first(o)} (${o.role})`);
+  const kin = sim.agents.filter(o => o.family === a.family && o.id !== a.id && !o.gone).map(o => `${first(o)} (${o.role})`), ties = kinText(sim.agents, a);
   const role = a.role === 'child' ? 'a child' : a.role === 'farmer' ? 'a farmer' : `the village ${a.role}`;
   const held = heldText(sim, a.id);
   const talk = lately(sim, cat, a);
   // the real villagers, so they name them and not made-up ones ("Old Man Jenkins", "Father Thomas": test run 1)
   const known = sim.agents.filter(o => o.id !== a.id && o.role !== 'child').map(o => `${o.name} (${o.role})`);
   return [
-    `You are ${a.name}, ${role} of the ${a.family} household in Ashwick. ${kin.length ? `Your household: ${kin.join(', ')}.` : ''}`,
+    `You are ${a.name}, ${role} of the ${a.family} household in Ashwick. ${kin.length ? `Your household: ${kin.join(', ')}.` : ''}` +
+      (ties ? ` You are the ${ties}. These are your only family: don't invent others.` : ''),
     world(sim),
     `Right now you are ${where}. Temperament: ${describeDisposition(d)}. How you talk: ${voiceOf(d)}.`,
     `How you take the way people speak to you: ${reactionsOf(d)} Match your length to theirs: short for short, fuller for long, unless your temperament says otherwise.`,

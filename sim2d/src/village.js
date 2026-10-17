@@ -32,6 +32,21 @@ const OE = ['Aldred', 'Hild', 'Edric', 'Eadgyth', 'Wulfstan', 'Wynflaed', 'Herew
   'Beorn', 'Leofrun', 'Cuthbert', 'Hereswith', 'Dunstan', 'Bebba', 'Ordgar', 'Tova', 'Ceolwulf', 'Frideswide', 'Brihtric', 'Ealhswith'];
 const RENAME = { ...Object.fromEntries(GIVEN.map((n, i) => [n, OE[i]])), Garen: 'Wulfhere' };
 const RENAME_RE = new RegExp(`\\b(${Object.keys(RENAME).join('|')})\\b`, 'g');
+// a villager's sex, from their given name (GIVEN and OE alternate man, woman); null for a name in neither
+export const sexOf = a => { const n = a.name.split(' ')[0], i = Math.max(GIVEN.indexOf(n), OE.indexOf(n)); return a.sex || (i < 0 ? null : i % 2 ? 'f' : 'm'); };
+// a villager's family ties in plain words: "wife of Aldred Cotter; mother of Edric and Eadgyth". Those gone say so.
+export function kinText(agents, a) {
+  const by = id => agents[id], tag = o => o.name + (o.gone ? ` (${o.gone === 'dead' ? 'dead' : o.gone})` : ''), w = (o, m, f) => sexOf(o) === 'f' ? f : m;
+  const names = list => list.length > 1 ? `${list.slice(0, -1).join(', ')} and ${list.at(-1)}` : list[0];
+  const out = [];
+  if (a.spouse != null && by(a.spouse)) out.push(`${w(a, 'husband', 'wife')} of ${tag(by(a.spouse))}`);
+  if (a.parents?.length) out.push(`${w(a, 'son', 'daughter')} of ${names(a.parents.map(i => tag(by(i))))}`);
+  const kids = agents.filter(o => o.parents?.includes(a.id));
+  if (kids.length) out.push(`${w(a, 'father', 'mother')} of ${names(kids.map(tag))}`);
+  const sibs = agents.filter(o => o !== a && ((a.parents?.length && o.parents?.length && o.parents.some(p => a.parents.includes(p))) || o.siblingOf === a.id || a.siblingOf === o.id || (a.siblingOf != null && o.siblingOf === a.siblingOf)));
+  if (sibs.length) out.push(`${w(a, 'brother', 'sister')} of ${names(sibs.map(tag))}`);
+  return out.join('; ');
+}
 // the old names in a text, as the current style has them
 export const oe = text => NAMES.style === 'oe' && typeof text === 'string' ? text.replace(RENAME_RE, m => RENAME[m]) : text;
 // a whole scenario (setting, questions, claims), renamed
@@ -72,6 +87,14 @@ export function createVillage(map, seed, pop = {}) {
       });
     }
   });
+  // who is whose (the user, 17 Oct: explicit, so the model doesn't make kin up): in each house the first two adults are
+  // married, further adults are the first one's brothers and sisters, the children are the couple's
+  for (const house of houses) {
+    const here = agents.filter(a => a.home === house), ad = here.filter(a => a.role !== 'child');
+    if (ad[1]) { ad[0].spouse = ad[1].id; ad[1].spouse = ad[0].id; }
+    for (const x of ad.slice(2)) x.siblingOf = ad[0].id;
+    for (const c of here.filter(a => a.role === 'child')) c.parents = ad.slice(0, 2).map(a => a.id);
+  }
   // make sure every special role exists even if the coin flips missed some
   for (const role of specialRoles) {
     const a = agents.find(a => a.role === 'farmer');

@@ -14,6 +14,7 @@ import { describeDisposition } from './dispositions.js';
 import { overlap, closestTopic, stems, Meaning } from './catalogue.js';
 import { embed } from './llm.js';
 import { loreOf, peopleText } from './lore.js';
+import { kinText } from './village.js';
 import { MIND, mindText, hearMinds, mindOf, stepNow, stepMeeting, standingOf } from './minds.js';
 import { commonText } from './ledger.js';
 
@@ -249,7 +250,8 @@ export function heldText(sim, i) {
 function person(sim, i) {
   const a = sim.agents[i];
   const role = a.role === 'child' ? 'a child' : a.role === 'farmer' ? 'a farmer' : `the village ${a.role}`;
-  return `${a.name}, ${role} of the ${a.family} household. ` +
+  const kin = kinText(sim.agents, a);
+  return `${a.name}, ${role} of the ${a.family} household${kin ? ` (${kin})` : ''}. ` +
     `Temperament: ${describeDisposition(sim.dispositions[i])}. Currently ${heldText(sim, i)}.`;
 }
 

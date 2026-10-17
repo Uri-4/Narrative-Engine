@@ -12,7 +12,7 @@
 //             too few people, and raiders come up the road and some stay
 // PLACEHOLDER numbers and words throughout: the designer's call.
 import { MIND, DEEDS, deedDone, giveGoal, mindOf, standingOf } from '../minds.js';
-import { record } from '../ledger.js';
+import { record, know } from '../ledger.js';
 import { makeRng, hashSeed } from '../rng.js';
 import { LLM } from '../llm.js';
 import { MIN_PER_DAY } from '../village.js';
@@ -276,9 +276,16 @@ export function createWorld(sim, opts = {}) {
     const owner = sim.agents.find(a => !a.gone && a.workTile != null && dist(xy(a.workTile), c) <= 4);
     const text = `${k.many[0].toUpperCase() + k.many.slice(1)} rooted up ${owner ? `${owner.name}'s strip` : 'a strip'} of the fields`;
     // whoever saw it, and the one whose strip it is (they find it in the morning)
-    const known = { ...(owner ? { [owner.id]: 'saw it' } : {}), ...Object.fromEntries(saw.map(i => [i, 'saw it'])) };
+    // (and their household, who eat from it: the user, 17 Oct, after a ledger of the same strips rooted over and over)
+    const house = owner ? sim.agents.filter(a => !a.gone && a.home === owner.home && a.id !== owner.id && a.role !== 'child').map(a => a.id) : [];
+    const known = { ...Object.fromEntries(house.map(i => [i, 'heard'])), ...(owner ? { [owner.id]: 'saw it' } : {}), ...Object.fromEntries(saw.map(i => [i, 'saw it'])) };
     if (!Object.keys(known).length) return;
+    // one strip rooted again the same night is the same news, not another entry and another rumour
+    const key = owner ? `o${owner.id}` : `t${Math.round(c.x / 4)},${Math.round(c.y / 4)}`, last = (sim.lastSpoil ||= {})[key];
+    if (last && sim.t - last.t < 12 * 60) { for (const [i, how] of Object.entries(known)) know(last.e, +i, how, sim.t); last.t = sim.t;
+      if (last.e.claim) for (const i of saw) sim.whisper(i, last.e.claim, MIND.newsSelf, 'saw it'); return; }
     const e = record(sim, { kind: 'spoil', level: 'step', text, who: owner ? [owner.id] : [], known });
+    sim.lastSpoil[key] = { t: sim.t, e };
     if (sim.cat && MIND.news) {
       sim.worldTopics ||= {};
       const c2 = sim.cat.birth({ label: text, topic: null, newTopic: `What is to be done about the ${k.many}?`, value: 0.7, from: null, origin: { kind: 'event', t: sim.t, by: owner?.id ?? saw[0], with: owner?.id ?? saw[0], move: 'spoil' } });
@@ -395,7 +402,7 @@ export function createWorld(sim, opts = {}) {
   const sexOf = a => a.sex || (sim.agents.indexOf(a) % 2 ? 'f' : 'm');   // the old name lists alternate man, woman
   function born(house, m, f) {
     const sex = rng.chance(0.5) ? 'm' : 'f', given = rng.pick(sex === 'm' ? BOY : GIRL), d = xy(house.door);
-    const c = sim.addAgent({ name: `${given} ${m.family}`, family: m.family, role: 'child', sex, home: house, workTile: map.well, x: d.x, y: d.y, inside: house, enter: house,
+    const c = sim.addAgent({ name: `${given} ${m.family}`, family: m.family, role: 'child', sex, parents: [m.id, f.id], home: house, workTile: map.well, x: d.x, y: d.y, inside: house, enter: house,
       shirt: m.shirt, hair: m.hair, skin: m.skin, hp: WORLD.people.hp, grownAt: sim.t + WORLD.population.growDays * MIN_PER_DAY,
       disposition: Object.fromEntries(Object.keys(sim.dispositions[m.id]).map(k => [k, Math.max(0, Math.min(1, (sim.dispositions[m.id][k] + sim.dispositions[f.id][k]) / 2 + rng.normal() * 0.15))])) });
     sim.population.born++;

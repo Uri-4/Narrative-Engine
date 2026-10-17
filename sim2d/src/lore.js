@@ -23,10 +23,56 @@ export const LORE = {
 };
 
 // lore is written with the old names; with Old English names (village.js NAMES) it is renamed once, keys and text
-import { NAMES, oe } from './village.js';
+import { NAMES, oe, sexOf, kinText } from './village.js';
 let oeLore = null;
 const lore = () => NAMES.style === 'oe' ? (oeLore ||= Object.fromEntries(Object.entries(LORE).map(([k, v]) => [oe(k), { public: oe(v.public), private: oe(v.private) }]))) : LORE;
-// (someone who arrived mid-run carries their own: a.lore, world version)
-export const loreOf = a => a.lore || lore()[a.name] || null;
+// (someone who arrived mid-run, or a lore start, carries their own: a.lore; null = none, not looked up by name)
+export const loreOf = a => ('lore' in a ? a.lore : lore()[a.name]) || null;
+
+// ── lore by household slot (the user, 17 Oct: lore that works with half as many). Keyed by name, the lore fitted only
+// world 5: on world 13 half the adults had none, since names follow the children born before them. A slot is a family and
+// its nth adult; {Hale.0} in a text is that person's full name, {Hale.0.first} their first name. Roles a slot's lore
+// gives (the smith, the priest...) are given to that villager. PLACEHOLDER content, the designer's call.
+const SLOT_OF = {}, FAMS = ['Cotter', 'Hale', 'Marsh', 'Thatch', 'Reeve', 'Fenn', 'Brook', 'Ashby'];
+Object.keys(LORE).forEach((name, i) => { SLOT_OF[name] = `${FAMS[i >> 1]}.${i & 1}`; });
+// kin words follow who holds the slot: {self.wife} is wife or husband by their sex, {Ashby.0.sister} / {Ashby.0.she} by that
+// slot's (the lore was written for world 5, where every slot's sex matches; elsewhere "Mildrith, the priest's brother")
+const KIN = [[/'s (wife|husband)\b/g, "'s {self.wife}"], [/'s brother\b/g, "'s {self.brother}"], [/\byour sister\b/g, 'your {Ashby.0.sister}'],
+  [/\bshe is hiding\b/g, '{Ashby.0.she} is hiding'], [/^You are with child\b/, '{self.withchild}']];
+const tokenize = text => KIN.reduce((t, [re, to]) => t.replace(re, to), Object.entries(SLOT_OF).reduce((t, [name, slot]) =>
+  t.replace(new RegExp(`\\b${name}\\b`, 'g'), `{${slot}}`).replace(new RegExp(`\\b${name.split(' ')[0]}\\b`, 'g'), `{${slot}.first}`), text));
+const WORDS = { wife: ['husband', 'wife'], brother: ['brother', 'sister'], sister: ['brother', 'sister'], she: ['he', 'she'], withchild: ['Your wife is with child', 'You are with child'] };
+export const LORE_SETS = {
+  // the 16 of the full village (8 households x 2 adults), from LORE above
+  full: { roles: { 'Cotter.0': 'smith', 'Cotter.1': 'tavernkeeper', 'Marsh.0': 'priest', 'Ashby.0': 'steward' },
+    slots: Object.fromEntries(Object.entries(LORE).map(([name, v]) => [SLOT_OF[name], { public: tokenize(v.public), private: tokenize(v.private) }])) },
+  // half the village (4 households x 2 adults): the same threads, among only these 8; the steward is a Thatch
+  small: { roles: { 'Cotter.0': 'smith', 'Cotter.1': 'tavernkeeper', 'Marsh.0': 'priest', 'Thatch.0': 'steward' }, slots: {
+    'Cotter.0': { public: 'the smith; does work on credit for half the village', private: 'Half the village owes you for ironwork and you need the coin before Martinmas. You suspect {Thatch.0} has been paying the lord\'s debts out of the village store.' },
+    'Cotter.1': { public: "keeps the tavern; {Cotter.0.first}'s {self.wife}", private: 'The tavern larder is nearly empty and you are hungry most days; you worry the winter will be worse. You overheard the steward and a stranger arguing about salt in your back room.' },
+    'Hale.0': { public: 'farms the low fields that blighted worst', private: 'Your wheat is ruined and you cannot pay the tax. You have been thinking of slipping away east before Martinmas, and have told no one.' },
+    'Hale.1': { public: "{Hale.0.first}'s {self.wife}; the village midwife", private: 'You fear {Hale.0.first} is planning something rash. You saw {Thatch.0} at the old well at dawn, pouring something in.' },
+    'Marsh.0': { public: 'the priest of the chapel', private: 'The chapel bell cracked last month and you have told no one; you fear the village will read it as an omen. You think Lord Garen is losing God\'s favour.' },
+    'Marsh.1': { public: "farms by the stream; the priest's {self.brother}", private: 'You sold your seed grain to the eastern traders in secret for coin, and now you have none for spring. You think {Thatch.1} saw you with them.' },
+    'Thatch.0': { public: "Lord Garen's steward; collects the tithe and the autumn tax", private: 'Lord Garen has ordered you to collect the full tax whatever the harvest, and you dread it. You have been moving grain from the village store to the manor at night on his orders.' },
+    'Thatch.1': { public: "the steward's {self.wife}; sharp-eyed, misses nothing", private: 'You saw a cart with the lord\'s colours on the eastern road the night the salt cart vanished, and {Thatch.0.first} came home late that night. You are afraid to ask.' },
+  } },
+};
+// give each adult their slot's lore (names filled in from who is there) and its role; adults with no slot get none
+export function applyLore(sim, set = 'full') {
+  const L = LORE_SETS[set], at = {};
+  for (const a of sim.agents) if (a.role !== 'child' && a.family) (at[a.family] ||= []).push(a);
+  const who = slot => { const [f, k] = slot.split('.'); return at[f]?.[+k]; };
+  const word = (x, w) => WORDS[w][sexOf(x) === 'f' ? 1 : 0];
+  const fill = (t, self) => oe(t).replace(/\{self\.(\w+)\}/g, (m, w) => word(self, w))
+    .replace(/\{(\w+)\.(\d)(?:\.(\w+))?\}/g, (m, f, k, w) => { const x = who(`${f}.${k}`); return !x ? 'someone' : !w ? x.name : w === 'first' ? x.name.split(' ')[0] : word(x, w); });
+  for (const [slot, role] of Object.entries(L.roles)) { const x = who(slot); if (!x) continue;
+    for (const o of sim.agents) if (o.role === role && o !== x) o.role = 'farmer';   // (one of each)
+    x.role = role; }
+  for (const a of sim.agents) if (a.role !== 'child' && a.family) {
+    const slot = Object.keys(L.slots).find(k => who(k) === a);
+    a.lore = slot ? { public: fill(L.slots[slot].public, a), private: fill(L.slots[slot].private, a) } : null;
+  }
+}
 // the "People" paragraph for the setting: what everyone knows about each other
-export const peopleText = agents => agents.filter(a => !a.gone && loreOf(a)).map(a => `${a.name}: ${loreOf(a).public}`).join('; ');
+export const peopleText = agents => agents.filter(a => !a.gone && loreOf(a)).map(a => { const k = kinText(agents, a); return `${a.name}: ${loreOf(a).public}${k ? ` (${k})` : ''}`; }).join('; ');   // (with who is whose: the user, 17 Oct)

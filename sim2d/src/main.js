@@ -1,7 +1,7 @@
 import { Sim, defaultParams } from './sim.js';
 import { MIN_PER_DAY } from './village.js';
-import { SCENARIO, BLANK, EMPTY, EMPTY_RICH, LORE_RICH } from './scenario.js';
-const STARTS = { rich: EMPTY_RICH, empty: EMPTY, blank: BLANK, normal: SCENARIO, lore: LORE_RICH };
+import { SCENARIO, BLANK, EMPTY, EMPTY_RICH, LORE_RICH, LORE_SMALL } from './scenario.js';
+const STARTS = { rich: EMPTY_RICH, empty: EMPTY, blank: BLANK, normal: SCENARIO, lore: LORE_RICH, loreSmall: LORE_SMALL };
 import { MODELS } from './models/index.js';
 import { TILE } from './map.js';
 import { buildBackground, drawFrame, drawNames, drawBuildings, pick, CLAIM_COLORS } from './render.js';
@@ -406,7 +406,7 @@ function bioHtml(a) {
 
 function mindBio(a) {
   const m = mindOf(sim, a.id), known = (sim.ledger || []).filter(e => e.known[a.id]);
-  return `<p><b>Mind</b>${m.mood ? ` <span class="muted">· ${esc(m.mood.kind)}</span>` : ''}</p>` +
+  return `<details class="sec" data-k="sec-mind" open><summary><b>Mind</b>${m.mood ? ` <span class="muted">· ${esc(m.mood.kind)}</span>` : ''}${g ? ` <span class="muted">· ${esc(g.aim)}</span>` : ''}</summary>` +
     (m.goal ? `<div class="small" style="margin-left:1em">${goalHtml(a.id, m.goal)}</div>` : '<p class="muted small">No goal.</p>') +
     (m.memory.length ? `<details class="small"><summary class="muted">Remembers (${m.memory.length})</summary><ul>${m.memory.map(x => `<li>${esc(x.text)}</li>`).join('')}</ul></details>` : '') +
     (Object.keys(sim.secrets?.[a.id] || {}).length ? `<p class="small"><b>Keeps secret:</b> ${Object.values(sim.secrets[a.id]).map(x => esc(x.text)).join('; ')}</p>` : '') +
@@ -528,6 +528,10 @@ function renderCards() {
   updateCards();
 }
 
+// card sections you folded stay folded, on every card, until you open them (the user, 17 Oct)
+const closedSecs = new Set(JSON.parse(store.get('closedSecs') || '[]'));
+document.addEventListener('toggle', e => { const d = e.target; if (!d.classList?.contains('sec')) return;
+  if (d.open) closedSecs.delete(d.dataset.k); else closedSecs.add(d.dataset.k); store.set('closedSecs', JSON.stringify([...closedSecs])); }, true);
 // what someone is saying right now, and their last voiced conversations (the user, 17 Oct: see an NPC's conversation
 // in real time by clicking them). A talk shows its lines as the LLM writes them (rec.partial, turn by turn).
 function liveTalkHtml(a) {
@@ -541,7 +545,7 @@ function liveTalkHtml(a) {
     : `<p class="muted small">Not talking right now.</p>`;
   const past = mine.filter(r => r.dialogue && r !== (live ? cur : null)).slice(-4).reverse().map(r =>
     `<details data-k="talk-${r.t}-${r.a}-${r.b}"><summary>${head(r)}</summary><pre>${esc(r.dialogue)}</pre></details>`).join('');
-  return `<p><b>Conversation</b></p>${now}${past ? `<div class="small">${past}</div>` : ''}`;
+  return `<details class="sec" data-k="sec-conv" open><summary><b>Conversation</b></summary>${now}${past ? `<div class="small">${past}</div>` : ''}</details>`;
 }
 // goals, intents, plotline, mood and standing, always shown (the user, 17 Oct: under People)
 function mindNowHtml(a) {
@@ -550,11 +554,11 @@ function mindNowHtml(a) {
   const m = mindOf(sim, a.id), g = m.goal, plot = g?.plot && sim.plots?.find(p => p.id === g.plot);
   const mates = plot ? Object.entries(plot.members).filter(([i]) => +i !== a.id).map(([i, x]) => `${who(+i)} <span class="muted">(${esc(x.part)})</span>`).join(', ') : '';
   const doubt = plot && Object.keys(plot.doubts || {}).length ? Object.keys(plot.doubts).map(i => who(+i)).join(', ') : '';
-  return `<p><b>Mind</b>${m.mood ? ` <span class="muted">· ${esc(m.mood.kind)}</span>` : ''}</p>` +
+  return `<details class="sec" data-k="sec-mind" open><summary><b>Mind</b>${m.mood ? ` <span class="muted">· ${esc(m.mood.kind)}</span>` : ''}${g ? ` <span class="muted">· ${esc(g.aim)}</span>` : ''}</summary>` +
     (g ? `<div class="small">${goalHtml(a.id, g)}</div>` : '<p class="muted small">No goal.</p>') +
     (plot ? `<div class="small"><span class="muted">Plotline ${esc(plot.id)} (${esc(plot.status)}${plot.vs ? ', a stand against another' : ''}${plot.splitFrom ? `, split from ${esc(plot.splitFrom)}` : ''}):</span> ${mates || '<span class="muted">alone</span>'}${doubt ? `<div class="muted">Doubting the lead: ${doubt}</div>` : ''}</div>` : '') +
     (m.memory.length ? `<details class="small" data-k="mem"><summary class="muted">Remembers (${m.memory.length})</summary><ul>${m.memory.slice(-8).reverse().map(x => `<li>${esc(x.text)}</li>`).join('')}</ul></details>` : '') +
-    (Object.keys(sim.secrets?.[a.id] || {}).length ? `<p class="small"><b>Keeps secret:</b> ${Object.values(sim.secrets[a.id]).map(x => esc(x.text)).join('; ')}</p>` : '');
+    (Object.keys(sim.secrets?.[a.id] || {}).length ? `<p class="small"><b>Keeps secret:</b> ${Object.values(sim.secrets[a.id]).map(x => esc(x.text)).join('; ')}</p>` : '') + '</details>';
 }
 function updateCards() {
   $('#cards').querySelectorAll('.vcard').forEach(card => {
@@ -566,7 +570,7 @@ function updateCards() {
       if (el.dataset.html !== html) {
         const open = new Set([...el.querySelectorAll('details[open]')].map(d => d.dataset.k));
         el.dataset.html = html; el.innerHTML = html;
-        el.querySelectorAll('details[data-k]').forEach(d => { if (open.has(d.dataset.k)) d.open = true; });
+        el.querySelectorAll('details[data-k]').forEach(d => { if (open.has(d.dataset.k)) d.open = true; if (d.classList.contains('sec')) d.open = !closedSecs.has(d.dataset.k); });
       }
     }
   });
