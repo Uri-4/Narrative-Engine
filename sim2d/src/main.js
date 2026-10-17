@@ -4,7 +4,7 @@ import { SCENARIO, BLANK, EMPTY, EMPTY_RICH, LORE_RICH, LORE_SMALL } from './sce
 const STARTS = { rich: EMPTY_RICH, empty: EMPTY, blank: BLANK, normal: SCENARIO, lore: LORE_RICH, loreSmall: LORE_SMALL };
 import { MODELS } from './models/index.js';
 import { TILE } from './map.js';
-import { buildBackground, drawFrame, drawNames, drawBuildings, pick, CLAIM_COLORS } from './render.js';
+import { buildBackground, drawFrame, drawNames, drawBuildings, drawHousehold, pick, CLAIM_COLORS } from './render.js';
 import { drawChart, hoverIndex } from './chart.js';
 import { LLM, villagerReply } from './llm.js';
 import { nameIn, tellName } from './pcname.js';
@@ -583,6 +583,17 @@ canvas.addEventListener('click', e => {
   const r = canvas.getBoundingClientRect();
   const hit = pick(sim, (e.clientX - r.left) * buf.width / r.width, (e.clientY - r.top) * buf.height / r.height, Math.min(1, acc));
   if (hit?.agent) { buildingCycle = { building: null, index: -1 }; select(hit.agent.id); return; }
+  lens.household = null;
+  if (hit?.building?.kind === 'house') {   // a house: its household lit up on the map, and who is where (the user, 17 Oct)
+    const fam = sim.agents.filter(a => a.home === hit.building && !a.gone);
+    lens.household = hit.building; needsDraw = true;
+    if (!fam.length) { flashNote('Nobody lives in this house now.'); return; }
+    flashNote(`The ${fam[0].family} household: ${fam.map(a => `${a.name.split(' ')[0]} (${a.role === 'child' ? `child, ${a.age}` : a.role}, ${whereText(a)})`).join('; ')}. Click a name on the map, or the house again for whoever's inside.`);
+    const inside = fam.filter(a => a.inside === hit.building);
+    if (buildingCycle.building === hit.building && inside.length) { const i = (buildingCycle.index + 1) % inside.length; buildingCycle = { building: hit.building, index: i }; select(inside[i].id); }
+    else buildingCycle = { building: hit.building, index: -1 };
+    return;
+  }
   if (hit?.building) {
     const inside = sim.agents.filter(a => a.inside === hit.building);
     const place = hit.building.kind === 'house' ? 'this house' : `the ${hit.building.kind}`;
@@ -1213,6 +1224,7 @@ function frame(now) {
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(buf, 0, 0, canvas.width, canvas.height);
     drawBuildings(ctx, sim, displayScale);
+    drawHousehold(ctx, sim, lens.household, alpha, displayScale);
     if (showNames) drawNames(ctx, sim, lens, alpha, displayScale);
   }
   if (now - lastUi > 200) {

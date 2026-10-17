@@ -201,6 +201,19 @@ export function pick(sim, mx, my, alpha) {
 
 // Names are drawn on the full-resolution canvas after the pixel frame is scaled up, so text stays crisp.
 // `scale` = display pixels per native pixel (already multiplied by devicePixelRatio).
+// A household picked by clicking its house (the user, 17 Oct): the house outlined, and a ring round each of them who is
+// out and about, with their names; those indoors elsewhere are named where they are by the lab's note
+export function drawHousehold(g, sim, house, alpha, scale) {
+  if (!house) return;
+  const W = sim.map.W, xs = house.tiles.map(i => i % W), ys = house.tiles.map(i => (i / W) | 0);
+  g.strokeStyle = '#7fd4ff'; g.lineWidth = Math.max(2, scale * 0.6);
+  g.strokeRect(Math.min(...xs) * TILE * scale, Math.min(...ys) * TILE * scale, (Math.max(...xs) - Math.min(...xs) + 1) * TILE * scale, (Math.max(...ys) - Math.min(...ys) + 1) * TILE * scale);
+  for (const a of sim.agents) {
+    if (a.gone || a.home !== house || a.inside) continue;
+    const { cx, cy } = agentScreenPos(a, alpha);
+    g.beginPath(); g.arc(cx * scale, (cy - 3) * scale, 7 * scale, 0, Math.PI * 2); g.stroke();
+  }
+}
 // Building labels (the user, 17 Oct): a house by the family who live there, the rest by what they are
 export function drawBuildings(g, sim, scale) {
   const dpr = window.devicePixelRatio || 1, size = Math.round(Math.max(9, Math.min(13, scale / dpr * 3)) * dpr);
