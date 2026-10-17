@@ -408,7 +408,8 @@ export function createWorld(sim, opts = {}) {
       const m = here.find(a => sexOf(a) === 'm'), f = here.find(a => sexOf(a) === 'f');
       if (m && f && rng.chance(P.birthPerDay)) born(house, m, f);
     }
-    for (const a of present()) if (a.role === 'child' && a.grownAt != null && t >= a.grownAt) { a.role = 'farmer'; a.workTile = rng.pick(map.fieldTiles); }
+    for (const a of present()) if (a.role === 'child' && a.grownAt != null && t >= a.grownAt) { a.role = 'farmer'; a.age = 16;   // (sim time runs fast for growing up)
+      a.workTile = rng.pick(map.fieldTiles); }
     // too few: raiders
     const adults = present().filter(a => a.role !== 'child').length;
     if (adults < P.minAdults && t - pop.lastRaid > P.raidCooldown * MIN_PER_DAY) raid();

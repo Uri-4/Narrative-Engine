@@ -2,10 +2,10 @@ import * as THREE from 'three';
 import { scene, camera, renderer } from './core.js';
 import { cubes, ramps, ground } from './world.js';
 import { WEAPONS, NPC_SWING_INTERVAL, NPC_SWING_DURATION } from './weapons.js';
-import { bubble, bubble2, bubble3, bubble4, bioPanel, interactPrompt, followEl } from './ui.js';
+import { bubble, bubble2, bioPanel, interactPrompt, followEl } from './ui.js';
 import { updateNPC, canSee, NPC_INTERACT_DIST, npcs } from './npc.js';
 import { ps, keys, downRay, lookRay, hRay, _center, _forward, _right, _moveVec, _pushDir,
-         PLAYER_HEIGHT, GRAVITY, JUMP_SPEED, frict, showBubble, ALL_BUBBLES } from './player.js';
+         PLAYER_HEIGHT, GRAVITY, JUMP_SPEED, frict, showBubble } from './player.js';
 
 const collidables  = [ground, ...cubes, ...ramps];
 const npcGroundRay = new THREE.Raycaster(new THREE.Vector3(), new THREE.Vector3(0, -1, 0), 0, 5);
@@ -110,13 +110,14 @@ function animate() {
     const greeter = npcs.find(n => n.mesh === ps.bubbleNPC);
     const isGreeting     = greeter && greeter.state.state === 'greet';
     const isPlayerSpeech = ps.bioNPC && ps.bioNPC.mesh === ps.bubbleNPC;
-    ALL_BUBBLES.forEach((b, i) => { if (now > ps.bubbleExpiries[i]) b.style.display = 'none'; });
-    const allHidden = ALL_BUBBLES.every(b => b.style.display === 'none');
+    if (now > ps.bubbleExpiry)  bubble.style.display  = 'none';
+    if (now > ps.bubble2Expiry) bubble2.style.display = 'none';
+    const allHidden = bubble.style.display === 'none' && bubble2.style.display === 'none';
     if ((!isGreeting && !isPlayerSpeech) || allHidden) {
       ps.bubbleNPC = null;
     } else {
       let prevRect = null, prevLeft = null;
-      for (const b of ALL_BUBBLES) {
+      for (const b of [bubble, bubble2]) {
         if (b.style.display === 'none') continue;
         if (!prevRect) {
           b.style.transform = 'translate(-50%, -140%)';

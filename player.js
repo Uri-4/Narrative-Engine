@@ -2,8 +2,7 @@ import * as THREE from 'three';
 import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
 import { scene, camera, renderer } from './core.js';
 import { WEAPONS } from './weapons.js';
-import { crosshair, pauseMenu, bioPanel, bioTextarea, showBioPanel, btnResume,
-         bubble, bubble2, bubble3, bubble4, chatInput } from './ui.js';
+import { crosshair, pauseMenu, bioPanel, bioTextarea, showBioPanel, btnResume, bubble, bubble2, chatInput } from './ui.js';
 import { npcSpeak, npcChat } from './llm.js';
 import { npcs, NPC_INTERACT_DIST } from './npc.js';
 
@@ -14,8 +13,6 @@ export const JUMP_SPEED    = 8;
 export const frict         = 0.2;
 const DEFAULT_SPEED        = 7;
 
-export const ALL_BUBBLES = [bubble, bubble2, bubble3, bubble4];
-
 export const ps = {
   MAX_SPEED: DEFAULT_SPEED,
   equippedItem: null,
@@ -23,48 +20,28 @@ export const ps = {
   flying: true,
   yVelocity: 0, forwardVelocity: 0, rightVelocity: 0,
   swingTimer: 0, swinging: false,
-  bioNPC: null, bubbleNPC: null,
-  bubbleExpiries: [Infinity, Infinity, Infinity, Infinity],
+  bioNPC: null, bubbleNPC: null, bubbleExpiry: Infinity, bubble2Expiry: Infinity,
   paused: false,
   lastTime: performance.now(),
 };
 
 const BUBBLE_CHAR_LIMIT = 120;
 
-function splitChunks(text) {
-  const chunks = [];
-  let remaining = text;
-  while (remaining && chunks.length < 4) {
-    if (remaining.length <= BUBBLE_CHAR_LIMIT) { chunks.push(remaining); break; }
-    const cut = remaining.lastIndexOf(' ', BUBBLE_CHAR_LIMIT);
-    const end = cut > 0 ? cut : BUBBLE_CHAR_LIMIT;
-    chunks.push(remaining.slice(0, end));
-    remaining = remaining.slice(end).trim();
-  }
-  return chunks;
-}
-
 export function showBubble(npcMesh, text) {
-  const chunks = splitChunks(text);
-  ps.bubbleNPC = npcMesh;
-  let t = performance.now();
-  ALL_BUBBLES.forEach((b, i) => {
-    if (i < chunks.length) {
-      b.textContent   = chunks[i];
-      b.style.display = 'block';
-      const words = chunks[i].trim().split(/\s+/).length;
-      t = i === 0 ? t + Math.max(4000, words * 500) : t + 2000;
-      ps.bubbleExpiries[i] = t;
-    } else {
-      b.style.display = 'none';
-      ps.bubbleExpiries[i] = Infinity;
-    }
-  });
-}
-
-function resetBubbles() {
-  ALL_BUBBLES.forEach(b => { b.style.display = 'none'; });
-  ps.bubbleExpiries = [Infinity, Infinity, Infinity, Infinity];
+  let p1 = text, p2 = '';
+  if (text.length > BUBBLE_CHAR_LIMIT) {
+    const cut = text.lastIndexOf(' ', BUBBLE_CHAR_LIMIT);
+    p1 = text.slice(0, cut > 0 ? cut : BUBBLE_CHAR_LIMIT);
+    p2 = text.slice(p1.length).trim();
+  }
+  ps.bubbleNPC         = npcMesh;
+  bubble.textContent   = p1;
+  bubble.style.display = 'block';
+  bubble2.textContent   = p2;
+  bubble2.style.display = p2 ? 'block' : 'none';
+  const p1Words = p1.trim().split(/\s+/).length;
+  ps.bubbleExpiry  = performance.now() + Math.max(4000, p1Words * 500);
+  ps.bubble2Expiry = p2 ? ps.bubbleExpiry + 2000 : ps.bubbleExpiry;
 }
 
 export const keys = {};
@@ -85,7 +62,8 @@ export const _pushDir = new THREE.Vector3();
 export function closePanel() {
   if (ps.bioNPC) { ps.bioNPC.state.frozen = false; ps.bioNPC = null; }
   bioPanel.style.display = 'none';
-  resetBubbles();
+  bubble.style.display   = 'none';
+  bubble2.style.display  = 'none';
   ps.bubbleNPC = null;
   chatInput.blur();
 }
@@ -97,11 +75,12 @@ chatInput.addEventListener('keydown', e => {
   if (!ps.bioNPC) return;
   const text = chatInput.value.trim();
   chatInput.value = '';
-  bubble.textContent   = '...';
-  bubble.style.display = 'block';
-  [bubble2, bubble3, bubble4].forEach(b => { b.style.display = 'none'; });
-  ps.bubbleNPC = ps.bioNPC.mesh;
-  ps.bubbleExpiries = [Infinity, Infinity, Infinity, Infinity];
+  bubble.textContent    = '...';
+  bubble.style.display  = 'block';
+  bubble2.style.display = 'none';
+  ps.bubbleNPC    = ps.bioNPC.mesh;
+  ps.bubbleExpiry = Infinity;
+  ps.bubble2Expiry = Infinity;
   const chatMesh = ps.bubbleNPC;
   npcChat(ps.bioNPC, text).then(reply => { showBubble(chatMesh, reply); });
 });
@@ -143,6 +122,7 @@ document.addEventListener('keydown', e => {
   if (k === 'g') ps.MAX_SPEED += 5;
   if (k === 'r') ps.MAX_SPEED = DEFAULT_SPEED;
 
+  // focus chat input on Enter when panel is open
   if (e.key === 'Enter' && ps.bioNPC && document.activeElement !== chatInput) {
     chatInput.focus();
     return;
@@ -162,11 +142,12 @@ document.addEventListener('keydown', e => {
           ps.bioNPC = n;
           showBioPanel(n);
           chatInput.value = '';
-          bubble.textContent   = '...';
-          bubble.style.display = 'block';
-          [bubble2, bubble3, bubble4].forEach(b => { b.style.display = 'none'; });
-          ps.bubbleNPC = n.mesh;
-          ps.bubbleExpiries = [Infinity, Infinity, Infinity, Infinity];
+          bubble.textContent    = '...';
+          bubble.style.display  = 'block';
+          bubble2.style.display = 'none';
+          ps.bubbleNPC     = n.mesh;
+          ps.bubbleExpiry  = Infinity;
+          ps.bubble2Expiry = Infinity;
           npcSpeak(n).then(text => { showBubble(n.mesh, text); });
           break;
         }
