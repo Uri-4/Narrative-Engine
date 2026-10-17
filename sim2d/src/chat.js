@@ -17,6 +17,7 @@ import { MIN_PER_DAY, kinText, ageVoice } from './village.js';
 import { generate } from './llm.js';
 import { remember } from './minds.js';
 import { nameLine } from './pcname.js';
+import { knownText } from './ledger.js';
 
 // PLACEHOLDER: a worry per role, for villagers who hold no strong view yet (meaning is the designer's call)
 const WORRY = {
@@ -108,6 +109,10 @@ export function chatSystem(sim, cat, a, { where, turns }) {
     `Right now you are ${where}. ${a.age != null ? `You are ${a.age}. ` : ''}Temperament: ${describeDisposition(d)}. How you talk: ${voiceOf(d)}.${ageVoice(a.age) ? ' ' + ageVoice(a.age) : ''} Talk like who you are: your age, your station and your temper.`,
     `How you take the way people speak to you: ${reactionsOf(d)} Match your length to theirs: short for short, fuller for long, unless your temperament says otherwise.`,
     `What you hold: ${held}.`,
+    // what they know has happened, and who is gone (the user's chat, 17 Oct: Werburh said the raiders killed no one, then
+    // that Gunnhild killed Wilfrith; she had neither in her prompt and made both up)
+    knownText(sim, a.id) ? `What you know has happened lately: ${knownText(sim, a.id)}.` : '',
+    sim.agents.some(o => o.gone && o.role !== 'child') ? `No longer in Ashwick: ${sim.agents.filter(o => o.gone && o.role !== 'child').map(o => `${o.name} (${o.gone === 'dead' ? 'dead' : o.gone})`).join('; ')}. Of how it came about you know only what is above.` : '',
     `The grown folk of Ashwick, the only people you can name: ${known.join(', ')}.`,
     talk.length ? `Lately:\n${talk.join('\n')}` : '',
     `What's been on your mind: ${held.startsWith('no firm') ? WORRY[a.role] || WORRY.farmer : `${WORRY[a.role] || WORRY.farmer}, and the talk going round`}.`,

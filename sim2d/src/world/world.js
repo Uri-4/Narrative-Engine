@@ -362,9 +362,13 @@ export function createWorld(sim, opts = {}) {
     if (dist(a, xy(h.door)) <= 1.2 && !band.looted.includes(h.id)) {
       band.looted.push(h.id);
       const fam = present().filter(o => o.home === h && !o.raider), who = h.kind === 'house' ? (fam[0] ? `the ${fam[0].family} household's stores` : 'an empty house') : `the ${h.kind}'s stores`;
-      const saw = witnessesAt(xy(h.door), 8);
-      record(sim, { kind: 'raided', level: 'goal', harm: true, text: `Raiders took food from ${who}`, who: [a.id, ...fam.map(o => o.id)],
-        known: { ...Object.fromEntries(fam.map(o => [o.id, 'heard'])), ...Object.fromEntries(saw.map(k => [k, 'saw it'])) } });
+      const saw = witnessesAt(xy(h.door), 8), known = { ...Object.fromEntries(fam.map(o => [o.id, 'heard'])), ...Object.fromEntries(saw.map(k => [k, 'saw it'])) };
+      // one entry for the raid's looting, growing house by house (ten "Raiders took food from..." crowded out the rest of
+      // what a villager knew, and in chat Aldred missed his own house being robbed)
+      (band.stores ||= []).push(who);
+      const text = `Raiders went from house to house taking food: ${band.stores.length > 1 ? `${band.stores.slice(0, -1).join(', ')} and ${band.stores.at(-1)}` : band.stores[0]}`;
+      if (!band.entry) band.entry = record(sim, { kind: 'raided', level: 'goal', harm: true, text, who: [a.id, ...fam.map(o => o.id)], known });
+      else { band.entry.text = text; band.entry.who.push(...fam.map(o => o.id)); for (const [k, how] of Object.entries(known)) know(band.entry, +k, how, sim.t); }
     }
   }
   function deed(act, t) {
