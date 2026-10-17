@@ -59,8 +59,9 @@ export const WORLD = {
     catch: 0.05, sickDays: 3, deathPerDay: 0.12,   // catch: per talk with someone sick (0.12 swept the village, w11)
     maxDeaths: 3,          // a sickness takes at most this many; the rest recover
     sickCooldown: 7,       // days before another can come
-    minAdults: 12,         // fewer present, and raiders come
-    raid: [4, 6], raidDays: 1, raidCooldown: 6,
+    minAdults: 0.75,       // fewer present than this share of the adults at the start, and raiders come (was 12 flat: a village
+                           // chosen at 8 adults was raided at once and every 6 days, 4-6 at a time, the user, 17 Oct)
+    raid: [0.25, 0.375], raidDays: 1, raidCooldown: 6,   // raid: the band, as a share of the adults at the start (16 adults: 4-6)
   },
 };
 const RAIDER_NAMES = ['Ulf', 'Thorkell', 'Gunnhild', 'Ketil', 'Sweyn', 'Ragna', 'Halfdan', 'Orm', 'Toki', 'Asa'];
@@ -427,7 +428,7 @@ export function createWorld(sim, opts = {}) {
       a.workTile = rng.pick(map.fieldTiles); }
     // too few: raiders
     const adults = present().filter(a => a.role !== 'child').length;
-    if (adults < P.minAdults && t - pop.lastRaid > P.raidCooldown * MIN_PER_DAY) raid();
+    if (adults < P.minAdults * startAdults() && t - pop.lastRaid > P.raidCooldown * MIN_PER_DAY) raid();
     for (const a of present()) if (a.raider && t >= a.raider.settleAt) settle(a);
   }
   const sexOf = a => a.sex || (sim.agents.indexOf(a) % 2 ? 'f' : 'm');   // the old name lists alternate man, woman
@@ -449,8 +450,10 @@ export function createWorld(sim, opts = {}) {
     record(sim, { kind: 'sickness', level: 'goal', text: `A sickness came to Ashwick, ${first[0].name} among the first to take it`,
       who: first.map(a => a.id), known: Object.fromEntries(present().map(a => [a.id, 'saw it'])) });
   }
+  // the adults the village began with (the raid rules are shares of it)
+  const startAdults = () => (sim.population.startAdults ??= sim.agents.filter(a => a.role !== 'child' && a.role !== 'stranger' && !a.raider).length);
   function raid() {
-    const P = WORLD.population, n = P.raid[0] + rng.int(P.raid[1] - P.raid[0] + 1), road = exits.filter(i => xy(i).x === W - 1);
+    const P = WORLD.population, lo = Math.max(1, Math.round(P.raid[0] * startAdults())), hi = Math.max(lo, Math.round(P.raid[1] * startAdults())), n = lo + rng.int(hi - lo + 1), road = exits.filter(i => xy(i).x === W - 1);
     sim.population.lastRaid = sim.t;
     const band = [];
     for (let i = 0; i < n; i++) {
@@ -480,6 +483,7 @@ export function createWorld(sim, opts = {}) {
     }
   }
 
+  startAdults();   // (counted now, before anyone dies)
   return {
     tick(t) {
       if (!WORLD.on) return;
