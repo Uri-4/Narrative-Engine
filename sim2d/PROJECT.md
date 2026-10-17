@@ -160,6 +160,9 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
 - 17 Oct evening: Uri played the lab and gave feedback. That led to around 25 commits: setting bar
   by intensity, PC weight, fullscreen/chat UI, half-village lore, grudges, ages, names, attacking
   hogs, burials, raids, household highlight. world was merged into narrative-lab.
+- 17–18 Oct night ("keep refining world"): run w16 (seed 17, 3 days: 80 born, no plots yet). Fixes: only a
+  married couple bears (wife ≤45, 10-day gap), births at any hour, baby names never repeat, lines opening
+  on "there/someone" kept if they name a villager. Next: a 5-day world run once the laptop is plugged in.
 
 ---
 
