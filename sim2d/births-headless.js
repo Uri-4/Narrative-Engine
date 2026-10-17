@@ -186,7 +186,7 @@ if (cat.rejected.length) {
 save();
 function save() {
 mkdirSync('runs', { recursive: true });
-const out = `runs/${args.out || `births-seed${seed}-${days}d`}.json`;
+const out = `runs/${String(args.out || `births-seed${seed}-${days}d`).replace(/^runs\//, "").replace(/\.json$/, "")}.json`;   // (--out=runs/x.json too)
 const H = cat.holders();
 writeFileSync(out, JSON.stringify({
   seed, days, args, BIRTH, secs: (Date.now() - t0) / 1000, topics: sim.topics,
@@ -197,6 +197,6 @@ writeFileSync(out, JSON.stringify({
 }, null, 1));
 return out;
 }
-const out = `runs/${args.out || `births-seed${seed}-${days}d`}.json`;
+const out = `runs/${String(args.out || `births-seed${seed}-${days}d`).replace(/^runs\//, "").replace(/\.json$/, "")}.json`;   // (--out=runs/x.json too)
 console.log(`→ ${out}  (${((Date.now() - t0) / 1000).toFixed(0)}s, ${cat.talks.length} voiced, ` +
   `${cat.list().filter(c => c.origin.kind !== 'scenario').length} born)`);

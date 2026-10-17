@@ -434,6 +434,13 @@ export function createWorld(sim, opts = {}) {
       if (!x || !y) continue;
       for (const [s, o] of [[x, y], [y, x]]) if (pop.sick[s.id] && !pop.sick[o.id] && !o.immune && rng.chance(P.catch)) pop.sick[o.id] = t + P.sickDays * MIN_PER_DAY;
     }
+    // births, at any hour (checked once a day, every birth came at midnight: run w16)
+    if (!(t % 60)) for (const house of new Set(present().map(a => a.home))) {
+      const here = present().filter(a => a.home === house && a.role !== 'child' && a.role !== 'stranger' && !a.raider);
+      // a married couple, the wife young enough (any man and woman under one roof could be father and daughter)
+      const f = here.find(a => sexOf(a) === 'f' && a.spouse != null && (a.age ?? 30) <= P.bearUntil && here.includes(sim.agents[a.spouse])), m = f && sim.agents[f.spouse];
+      if (m && f && rng.chance(P.birthPerDay / 24)) born(house, m, f);
+    }
     if (t % MIN_PER_DAY) return;
     // the day's load: how hard the LLM worked; too hard for too long, and sickness comes
     const calls = (LLM.calls || 0) - (pop.callsAt ?? (LLM.calls || 0)); pop.callsAt = LLM.calls || 0;
@@ -447,13 +454,7 @@ export function createWorld(sim, opts = {}) {
       if ((pop.sickDeaths || 0) < P.maxDeaths && rng.chance(P.deathPerDay)) { delete pop.sick[id]; pop.sickDeaths = (pop.sickDeaths || 0) + 1; die(a, null); continue; }
       if (t >= until) { delete pop.sick[id]; a.immune = true; }
     }
-    // births and growing up
-    for (const house of new Set(present().map(a => a.home))) {
-      const here = present().filter(a => a.home === house && a.role !== 'child' && a.role !== 'stranger' && !a.raider);
-      // a married couple, the wife young enough (any man and woman under one roof could be father and daughter)
-      const f = here.find(a => sexOf(a) === 'f' && a.spouse != null && (a.age ?? 30) <= P.bearUntil && here.includes(sim.agents[a.spouse])), m = f && sim.agents[f.spouse];
-      if (m && f && rng.chance(P.birthPerDay)) born(house, m, f);
-    }
+    // growing up
     for (const a of present()) if (a.role === 'child' && a.grownAt != null && t >= a.grownAt) { a.role = 'farmer'; a.age = 16;   // (sim time runs fast for growing up)
       // grown up here: who they are is where they come from (PLACEHOLDER: the designer's call what more a grown child carries)
       const par = (a.parents || []).map(i => sim.agents[i]).filter(Boolean);
@@ -467,8 +468,10 @@ export function createWorld(sim, opts = {}) {
   }
   const sexOf = a => a.sex || (sim.agents.indexOf(a) % 2 ? 'f' : 'm');   // the old name lists alternate man, woman
   // (a baby has no lore of its own yet, lore: null, so none is looked up by name)
+  // a name no one living here has (two girls were both Wilburh, run w16); when all are taken, any
+  const freeName = list => { const used = new Set(sim.agents.filter(o => !o.gone).map(o => o.name.split(' ')[0])), free = list.filter(n => !used.has(n)); return rng.pick(free.length ? free : list); };
   function born(house, m, f) {
-    const sex = rng.chance(0.5) ? 'm' : 'f', given = rng.pick(sex === 'm' ? BOY : GIRL), d = xy(house.door);
+    const sex = rng.chance(0.5) ? 'm' : 'f', given = freeName(sex === 'm' ? BOY : GIRL), d = xy(house.door);
     const c = sim.addAgent({ name: `${given} ${m.family}`, family: m.family, role: 'child', sex, parents: [m.id, f.id], age: 0, lore: null, home: house, workTile: map.well, x: d.x, y: d.y, inside: house, enter: house,
       shirt: m.shirt, hair: m.hair, skin: m.skin, hp: WORLD.people.hp, grownAt: sim.t + WORLD.population.growDays * MIN_PER_DAY,
       disposition: Object.fromEntries(Object.keys(sim.dispositions[m.id]).map(k => [k, Math.max(0, Math.min(1, (sim.dispositions[m.id][k] + sim.dispositions[f.id][k]) / 2 + rng.normal() * 0.15))])) });
