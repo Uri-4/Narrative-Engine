@@ -42,7 +42,7 @@ export const WORLD = {
       gang: 2 },           // at most this many of them on one person
   },
   start: { boar: 4 },
-  people: { hp: 10, damage: [1, 3], reach: 1.3, flee: 0.5, rally: 7 },   // flee: run at half health (0.35: hogs killed 3 on day 1 of w3)   // rally: tiles from which kin and plot-mates come
+  people: { hp: 10, damage: [1, 3], reach: 1.3, flee: 0.5, rally: 7, burial: 9 },   // burial: the hour the morning after a death when the village buries them and all learn of it (null: by gossip only; the user, 17 Oct: deaths never reached the setting). PLACEHOLDER   // flee: run at half health (0.35: hogs killed 3 on day 1 of w3)   // rally: tiles from which kin and plot-mates come
   deeds: {
     hunt:      { text: 'hunt {kind} with whoever will come', target: 'kind', party: 4, hours: 5 },
     attack:    { text: 'attack {person}, with whoever is with you', target: 'person', harms: true, party: 3, hours: 4 },
@@ -195,6 +195,17 @@ export function createWorld(sim, opts = {}) {
         origin: { kind: 'event', t: sim.t, by: killer?.id ?? saw.find(k => k !== b.id) ?? kin[0] ?? b.id, with: b.id, move: 'death' } });   // (told first by whoever saw it)
       e.claim = c.id;
       for (const k of Object.keys(e.known)) sim.whisper(+k, c.id, MIND.newsSelf, e.known[k].how);
+    }
+  }
+  // the morning after, the dead are buried: every adult there learns of it (and holds the news), so a death is common
+  // knowledge, in the setting, rather than left to gossip that never got round (17 Oct)
+  function burials(t) {
+    const h = WORLD.people.burial;
+    if (h == null || t % MIN_PER_DAY !== h * 60) return;
+    for (const e of sim.ledger || []) {
+      if (e.kind !== 'death' || e.buried || t - e.t < 6 * 60) continue;   // (died in the small hours: buried the next day)
+      e.buried = true;
+      for (const a of present()) if (a.role !== 'child' && know(e, a.id, 'at the burial', t) && e.claim) sim.whisper(a.id, e.claim, MIND.newsWitness ?? 1, 'at the burial');
     }
   }
   function strike(a, foe, reach, dmg) {
@@ -409,6 +420,10 @@ export function createWorld(sim, opts = {}) {
       if (m && f && rng.chance(P.birthPerDay)) born(house, m, f);
     }
     for (const a of present()) if (a.role === 'child' && a.grownAt != null && t >= a.grownAt) { a.role = 'farmer'; a.age = 16;   // (sim time runs fast for growing up)
+      // grown up here: who they are is where they come from (PLACEHOLDER: the designer's call what more a grown child carries)
+      const par = (a.parents || []).map(i => sim.agents[i]).filter(Boolean);
+      a.lore = { public: `born and raised in Ashwick${par.length ? `, child of ${par.map(p => p.name.split(' ')[0]).join(' and ')}` : ''}; newly grown`,
+        private: `You are newly grown and want to be taken seriously by the grown folk.${par.some(p => p.gone) ? ` You still grieve for ${par.filter(p => p.gone).map(p => p.name.split(' ')[0]).join(' and ')}.` : ''}` };
       a.workTile = rng.pick(map.fieldTiles); }
     // too few: raiders
     const adults = present().filter(a => a.role !== 'child').length;
@@ -418,7 +433,7 @@ export function createWorld(sim, opts = {}) {
   const sexOf = a => a.sex || (sim.agents.indexOf(a) % 2 ? 'f' : 'm');   // the old name lists alternate man, woman
   function born(house, m, f) {
     const sex = rng.chance(0.5) ? 'm' : 'f', given = rng.pick(sex === 'm' ? BOY : GIRL), d = xy(house.door);
-    const c = sim.addAgent({ name: `${given} ${m.family}`, family: m.family, role: 'child', sex, parents: [m.id, f.id], age: 0, home: house, workTile: map.well, x: d.x, y: d.y, inside: house, enter: house,
+    const c = sim.addAgent({ name: `${given} ${m.family}`, family: m.family, role: 'child', sex, parents: [m.id, f.id], age: 0, lore: null,   // (no lore of their own yet: never looked up by name) home: house, workTile: map.well, x: d.x, y: d.y, inside: house, enter: house,
       shirt: m.shirt, hair: m.hair, skin: m.skin, hp: WORLD.people.hp, grownAt: sim.t + WORLD.population.growDays * MIN_PER_DAY,
       disposition: Object.fromEntries(Object.keys(sim.dispositions[m.id]).map(k => [k, Math.max(0, Math.min(1, (sim.dispositions[m.id][k] + sim.dispositions[f.id][k]) / 2 + rng.normal() * 0.15))])) });
     sim.population.born++;
@@ -467,7 +482,7 @@ export function createWorld(sim, opts = {}) {
   return {
     tick(t) {
       if (!WORLD.on) return;
-      creatures(t); people(t); leavers(); population(t);
+      creatures(t); people(t); leavers(); population(t); burials(t);
     },
     spawn, plague, raid, expel,
     // the player: set who they are; strike the nearest creature within reach (true if one was there)
