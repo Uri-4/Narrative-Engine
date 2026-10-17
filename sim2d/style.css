@@ -62,6 +62,10 @@ button.on { border-color: var(--accent); color: var(--accent); }
 .vcard-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
 .vcard-head h3 { cursor: pointer; }
 .vcard .where { font-size: 12px; color: var(--muted); }
+.vcard .card-sec { margin-top: 8px; font-size: 12.5px; }
+.vcard .card-sec > p { margin: 4px 0; }
+.vcard .card-sec pre, .vcard .live-talk pre { white-space: pre-wrap; font: inherit; margin: 4px 0; padding: 6px 8px; border-left: 3px solid var(--border); }
+.vcard .live-talk pre { border-left-color: var(--accent, #c80); }
 .x { padding: 0 8px; line-height: 1.5; }
 .belief { margin-top: 8px; }
 .belief .topic { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }

@@ -387,7 +387,7 @@ export async function voice(sim, cat, enc) {
   // 1. voice (enc.dialogue, if given, is used as-is: for testing the later steps on a known exchange)
   if (enc.dialogue) rec.dialogue = enc.dialogue;
   else if (BIRTH.turns === 'turn-by-turn') {
-    const lines = [];
+    const lines = rec.partial = [];   // (shown as they come: the lab's villager card)
     for (let i = 0; i < BIRTH.lines; i++) {
       const me = i % 2 ? B : A, other = i % 2 ? A : B;
       const said = await ask(`line ${i + 1}: ${first(me)}`, PROMPTS.turn(sim, me, other, topic, enc.kind, who_, lines), { ...opts, temperature: 0.9 });
@@ -396,9 +396,10 @@ export async function voice(sim, cat, enc) {
       const words = said.split('\n').map(l => l.trim()).filter(Boolean)[0]?.replace(new RegExp(`^${first(me)}\\s*:\\s*`, 'i'), '').replace(/^["“]|["”]$/g, '').trim();
       if (words) lines.push(`${first(me)}: ${words}`);
     }
-    rec.dialogue = lines.join('\n');
+    rec.dialogue = lines.join('\n'); delete rec.partial;
   } else rec.dialogue = await ask('write the conversation', PROMPTS.dialogue(sim, A, B, topic, enc.kind, who_), { ...opts, temperature: 0.9 });
   if (!rec.dialogue) { rec.outcome = 'failed'; return rec; }
+  Object.defineProperty(rec, 'voicedAt', { value: Date.now(), enumerable: false });   // (the lab shows a talk as live for a while after; not saved)
   // Small models run long; keep the first six spoken lines by these two people.
   const speakers = [first(A), first(B)].map(s => s.toLowerCase());
   rec.dialogue = rec.dialogue.split('\n').map(l => l.replace(/^\*+|\*+(?=:)/g, '').trim())

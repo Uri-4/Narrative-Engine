@@ -340,6 +340,7 @@ function togglePin(id) {
 
 function select(id) {
   lens.selected = id; needsDraw = true;
+  if (id >= 0 && tab !== 'people') showTab('people');   // clicking someone shows them
   $('#who').value = String(id);
   renderCards();
 }
@@ -448,7 +449,9 @@ function renderCards() {
         <div><h3 title="Select">${esc(a.name)}</h3><div class="where">${esc(a.role)} · <span data-where></span></div></div>
         <button class="x" data-pin title="${lens.pinned.has(id) ? 'Unpin' : 'Pin'}">${lens.pinned.has(id) ? '×' : 'Pin'}</button>
       </div>
-      <div data-beliefs></div>
+      <div class="card-sec" data-mindnow></div>
+      <div class="card-sec" data-live></div>
+      <details><summary>Beliefs</summary><div data-beliefs></div></details>
       <details><summary>Tell them a rumour</summary>
         <div class="inline"><select data-rumour>${claimOpts}</select>
           <button data-whisper>Tell</button></div>
@@ -474,6 +477,9 @@ function renderCards() {
     card.querySelector('[data-beliefs]').addEventListener('click', e => {
       const p = e.target.closest('[data-claim]');
       if (p) focusClaim(p.dataset.claim);
+    });
+    for (const sel of ['[data-live]', '[data-mindnow]']) card.querySelector(sel).addEventListener('click', e => {
+      const w = e.target.closest('.who'); if (w) { e.preventDefault(); select(Number(w.dataset.id)); }
     });
     card.querySelector('h3').addEventListener('click', () => select(a.id));
     card.querySelector('[data-pin]').addEventListener('click', () => togglePin(a.id));
@@ -506,11 +512,47 @@ function renderCards() {
   updateCards();
 }
 
+// what someone is saying right now, and their last voiced conversations (the user, 17 Oct: see an NPC's conversation
+// in real time by clicking them). A talk shows its lines as the LLM writes them (rec.partial, turn by turn).
+function liveTalkHtml(a) {
+  const mine = cat.talks.filter(r => r.a === a.id || r.b === a.id);
+  const lines = r => r.dialogue || (r.partial?.length ? r.partial.join('\n') + '\n…' : '');
+  const head = r => `<span class="t">${fmtTime(r.t)}</span> with ${who(r.a === a.id ? r.b : r.a)} <span class="muted">on ${esc(cat.topicLabel(r.topic))}</span>`;
+  const cur = mine.at(-1), live = cur && (!cur.dialogue || Date.now() - (cur.voicedAt || 0) < 60000);   // (voiced a while after it happened: live by the clock on the wall)
+  const now = live
+    ? `<div class="live-talk"><div>🗣 ${head(cur)}${cur.dialogue ? '' : ' <span class="muted">· being voiced…</span>'}</div>${lines(cur) ? `<pre>${esc(lines(cur))}</pre>` : ''}</div>`
+    : a.busy && a.talkingWith >= 0 ? `<p class="muted small">Talking with ${who(a.talkingWith)} (not voiced: the sim moves their beliefs without words).</p>`
+    : `<p class="muted small">Not talking right now.</p>`;
+  const past = mine.filter(r => r.dialogue && r !== (live ? cur : null)).slice(-4).reverse().map(r =>
+    `<details data-k="talk-${r.t}-${r.a}-${r.b}"><summary>${head(r)}</summary><pre>${esc(r.dialogue)}</pre></details>`).join('');
+  return `<p><b>Conversation</b></p>${now}${past ? `<div class="small">${past}</div>` : ''}`;
+}
+// goals, intents, plotline, mood and standing, always shown (the user, 17 Oct: under People)
+function mindNowHtml(a) {
+  if (!MIND.on) return '<p class="muted small">Minds are off (Settings → Storyline engine).</p>';
+  if (a.gone) return `<p class="muted small">Gone from Ashwick (${esc(a.gone)}, ${fmtTime(a.goneAt)}).</p>`;
+  const m = mindOf(sim, a.id), g = m.goal, plot = g?.plot && sim.plots?.find(p => p.id === g.plot);
+  const mates = plot ? Object.entries(plot.members).filter(([i]) => +i !== a.id).map(([i, x]) => `${who(+i)} <span class="muted">(${esc(x.part)})</span>`).join(', ') : '';
+  const doubt = plot && Object.keys(plot.doubts || {}).length ? Object.keys(plot.doubts).map(i => who(+i)).join(', ') : '';
+  return `<p><b>Mind</b>${m.mood ? ` <span class="muted">· ${esc(m.mood.kind)}</span>` : ''}</p>` +
+    (g ? `<div class="small">${goalHtml(a.id, g)}</div>` : '<p class="muted small">No goal.</p>') +
+    (plot ? `<div class="small"><span class="muted">Plotline ${esc(plot.id)} (${esc(plot.status)}${plot.vs ? ', a stand against another' : ''}${plot.splitFrom ? `, split from ${esc(plot.splitFrom)}` : ''}):</span> ${mates || '<span class="muted">alone</span>'}${doubt ? `<div class="muted">Doubting the lead: ${doubt}</div>` : ''}</div>` : '') +
+    (m.memory.length ? `<details class="small" data-k="mem"><summary class="muted">Remembers (${m.memory.length})</summary><ul>${m.memory.slice(-8).reverse().map(x => `<li>${esc(x.text)}</li>`).join('')}</ul></details>` : '') +
+    (Object.keys(sim.secrets?.[a.id] || {}).length ? `<p class="small"><b>Keeps secret:</b> ${Object.values(sim.secrets[a.id]).map(x => esc(x.text)).join('; ')}</p>` : '');
+}
 function updateCards() {
   $('#cards').querySelectorAll('.vcard').forEach(card => {
     const a = sim.agents[Number(card.dataset.id)];
     card.querySelector('[data-where]').textContent = whereText(a);
     card.querySelector('[data-beliefs]').innerHTML = beliefHtml(a);
+    for (const [sel, html] of [['[data-mindnow]', mindNowHtml(a)], ['[data-live]', liveTalkHtml(a)]]) {
+      const el = card.querySelector(sel);
+      if (el.dataset.html !== html) {
+        const open = new Set([...el.querySelectorAll('details[open]')].map(d => d.dataset.k));
+        el.dataset.html = html; el.innerHTML = html;
+        el.querySelectorAll('details[data-k]').forEach(d => { if (open.has(d.dataset.k)) d.open = true; });
+      }
+    }
   });
 }
 
