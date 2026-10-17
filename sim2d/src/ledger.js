@@ -56,5 +56,6 @@ export function knownText(sim, id) {
 export const isCommon = (sim, e) => Object.keys(e.known).filter(i => sim.agents[+i]?.role !== 'child').length >= LEDGER.common * adults(sim).length;
 // the setting's line: what everyone knows has happened
 export function commonText(sim) {
-  return (sim.ledger || []).filter(e => e.level === 'goal' && isCommon(sim, e)).slice(-6).map(e => e.text).join('; ');
+  // (each told once: long-a's setting had "Wynflaed Hale refused to reveal..." twice)
+  return [...new Set((sim.ledger || []).filter(e => e.level === 'goal' && isCommon(sim, e)).map(e => e.text))].slice(-6).join('; ');
 }
