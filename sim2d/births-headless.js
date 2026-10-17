@@ -55,6 +55,7 @@ if (args.salience) sim.salience = Number(args.salience);   // talk about what's 
 const rng = makeRng(hashSeed(seed, 'births'));
 // --minds: moods, goals and plotlines (src/minds.js)
 if ('minds' in args) { MIND.on = true; sim.extraPull = (a, t) => goalPull(sim, a, t); }
+if (args.aggression !== undefined) WORLD.aggression = Number(args.aggression);   // creatures' temper (WORLD.aggression)
 if (args['pc-weight'] !== undefined) MIND.pcWeight = Number(args['pc-weight']);   // the player's narrative weight (MIND.pcWeight)
 if (args['kin-hear'] !== undefined) MIND.kinHear = args['kin-hear'] !== 'false';   // --kin-hear=false: kin learn of a death or harm by talk, like anyone
 // --world: bodies, creatures, deeds, births and deaths (src/world/world.js); needs --minds for deeds to be planned

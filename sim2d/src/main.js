@@ -113,7 +113,7 @@ function reset(days = 390 / 1440) {
   mindsDue = false; nextMinds = Math.ceil((sim.t + 1) / MIND.every) * MIND.every; mindsSig = '';
   sim.extraPull = (a, t) => goalPull(sim, a, t);
   sim.cat = cat;   // (deeds and deaths are news)
-  if (WORLD.on) sim.world = createWorld(sim);   // creatures, the stranger, bodies: placed at the start
+  if (WORLD.on) { sim.world = createWorld(sim); sim.world.setPlayer(you); you.hp = you.maxHp; you.down = false; } updateHud();   // creatures, the stranger, bodies: placed at the start; you can fight them
   // with nothing to start from, nothing happens unless conversations can make beliefs
   if (!scenario.claims.length && !$('#births-on').checked) { $('#births-on').checked = true; $('#births-on').dispatchEvent(new Event('change')); }
   // at most 3 waiting: at high speed the village talks faster than the LLM can listen, so extras are skipped
@@ -993,7 +993,7 @@ $('#setting-default').addEventListener('click', () => {
 // ---------- you, on the map ----------
 // A stranger you walk around with WASD. Next to a villager, E opens their chat box (they stop walking while you talk);
 // Esc in the chat box hands the keys back to walking. You move in real time, whatever the sim speed.
-const you = { x: 0, y: 0, keys: new Set(), step: 0, near: null, talking: -1 };
+const you = { x: 0, y: 0, keys: new Set(), step: 0, near: null, talking: -1, hp: 20, maxHp: 20 };   // (hp: creatures can fight you, world version)
 const YOU_REACH = 1.8;   // how close a villager must be to talk
 let youSpeed = Number(store.get('youSpeed')) || 4;   // tiles per second (the in-game dial)
 function placeYou() {
@@ -1027,11 +1027,37 @@ function drawYou(g) {
   px(cx - 2, top, '#e0b48c', 4, 4); px(cx - 3, top - 1, '#2f5fb3', 6, 2);   // face under a hood
   px(cx - 1, top + 2, '#222', 1, 1); px(cx + 1, top + 2, '#222', 1, 1);
   g.strokeStyle = '#ffe066'; g.lineWidth = 1; g.strokeRect(cx - 4.5, top - 2.5, 10, cy - top + 8);
+  const hog = sim.world?.near(you);
+  if (hog) {   // "F" above a creature you can strike
+    const hx = Math.round(hog.x * TILE + TILE / 2), hy = Math.round(hog.y * TILE + TILE / 2) - 10;
+    px(hx - 3, hy - 4, '#e0503a', 7, 7);
+    g.fillStyle = '#fff'; g.font = 'bold 6px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('F', hx + 0.5, hy);
+  }
+  if (you.hurtFlash > performance.now()) { g.fillStyle = 'rgba(220,40,30,0.45)'; g.fillRect(cx - 4, top - 2, 9, cy - top + 7); }
   if (you.near) {   // "E" above the villager you can talk to
     const a = you.near, ax = Math.round(a.x * TILE + TILE / 2), ay = Math.round(a.y * TILE + TILE / 2) - 16;
     px(ax - 3, ay - 4, '#ffe066', 7, 7);
     g.fillStyle = '#222'; g.font = 'bold 6px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('E', ax + 0.5, ay);
   }
+}
+// F: strike the creature next to you (the user, 17 Oct); it fights back, and its kind may join in
+let lastStrike = 0;
+function strikeHog() {
+  if (!sim.world) return flashNote('There are no creatures: switch on The world (Settings → Storyline engine) and Restart.');
+  if (you.down) return;
+  if (performance.now() - lastStrike < 600) return;   // a blow every 0.6 s
+  lastStrike = performance.now();
+  const c = sim.world.near(you);
+  if (!c) return flashNote('No wild hog within reach.');
+  const hp0 = c.hp; sim.world.playerStrike(you);
+  const k = WORLD.kinds[c.kind];
+  flashNote(c.dead ? `You killed the ${k.one}.` : c.hp < hp0 ? `You struck the ${k.one} (${c.hp}/${k.hp}).${c.state === 'flee' ? ' It runs.' : ''}` : `You missed. The ${k.one} turns on you.`);
+  needsDraw = true; updateHud();
+}
+function updateHud() {
+  const el = $('#hud-hp'); if (!el) return;
+  el.hidden = !sim.world; el.textContent = `♥ ${Math.max(0, you.hp)}/${you.maxHp}`;
+  el.style.color = you.hp <= you.maxHp * 0.3 ? '#ff6b5b' : '';
 }
 function talkTo(a) {
   if (you.talking >= 0 && you.talking !== a.id) leaveTalk();   // (the one before goes back to their day)
@@ -1113,6 +1139,7 @@ document.addEventListener('keydown', e => {
   if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
   const k = e.key.toLowerCase();
   if ('wasd'.includes(k) && k.length === 1) { e.preventDefault(); you.keys.add(k); return; }
+  if (k === 'f') { e.preventDefault(); strikeHog(); return; }
   if (k === 'e') { if (you.near) { e.preventDefault(); talkTo(you.near); } else flashNote('Walk up to a villager (WASD) to talk to them.'); return; }
   if (e.code === 'Space') { e.preventDefault(); setPlaying(!playing); }
   else if (e.key === 'ArrowRight') { e.preventDefault(); cycle(1); }
@@ -1143,6 +1170,13 @@ function frame(now) {
     if (talkQueue.length || mindsDue) voiceQueue();   // (also resumed here after a pause)
   }
   const alpha = playing ? Math.min(1, acc) : 1;
+  if (sim.world && you.hurtAt !== you.seenHurt) { you.seenHurt = you.hurtAt; you.hurtFlash = performance.now() + 250; updateHud(); needsDraw = true; }
+  if (you.down) {   // gored to nothing: you black out and come to at the tavern
+    you.down = false; you.hp = Math.ceil(you.maxHp / 2); closeGameChat();
+    const tv = sim.map.buildings.find(b => b.kind === 'tavern'); if (tv) { you.x = tv.door % sim.map.W; you.y = ((tv.door / sim.map.W) | 0) + 1; }
+    flashNote('The hogs gored you and you blacked out. You come to by the tavern.'); updateHud(); needsDraw = true;
+  }
+  if (sim.world && you.hp < you.maxHp && sim.t - (you.hurtAt ?? -1e9) > 120 && sim.t % 60 === 0 && you.healedAt !== sim.t) { you.healedAt = sim.t; you.hp++; updateHud(); }   // wounds mend, a point an hour
   if (moveYou(dt)) needsDraw = true;
   const near = nearestToYou();
   if (near !== you.near) { you.near = near; needsDraw = true; }
@@ -1176,12 +1210,13 @@ if (q.get('seed')) $('#seed').value = q.get('seed');
 $('#queue-cap').value = store.get('queueCap') || 3;
 $('#turns').value = BIRTH.turns = store.get('turns') || BIRTH.turns;
 // storyline engine switches (remembered in this browser). Defaults = the overnight version (16 Oct): everything on.
-const STORY_DEFAULTS = { salience: true, hearsay: true, thoughts: true, hearSaid: true, director: true, gossipCheck: true, gistStyle: 'plain', minds: false, world: false, pcWeight: 1 };
+const STORY_DEFAULTS = { salience: true, hearsay: true, thoughts: true, hearSaid: true, director: true, gossipCheck: true, gistStyle: 'plain', minds: false, world: false, pcWeight: 1, aggression: 1 };
 { const read = () => { try { return JSON.parse(localStorage.getItem('storyOpts') || '{}'); } catch { return {}; } };
   const apply = o => {
     o = { ...STORY_DEFAULTS, ...o };
     BIRTH.hearsay = !!o.hearsay; BIRTH.thoughts = !!o.thoughts; BIRTH.hearSaid = !!o.hearSaid; BIRTH.director = !!o.director;
     BIRTH.gossipCheck = o.gossipCheck ?? true;
+    WORLD.aggression = Number(o.aggression ?? 1); $('#aggression-val').textContent = `×${WORLD.aggression}`;
     MIND.pcWeight = Number(o.pcWeight ?? 1); $('#pc-weight-val').textContent = `×${MIND.pcWeight}`;
     MIND.on = !!o.minds; mindsSig = '';
     WORLD.on = !!o.world;   // (takes hold on Restart: the world is set up at the start)

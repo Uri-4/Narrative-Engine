@@ -20,6 +20,9 @@ import { makeDispositions } from '../dispositions.js';
 
 export const WORLD = {
   on: false,
+  aggression: 1,   // creatures' temper, 0-3 (the user, 17 Oct, a dial in Settings; --aggression): how readily they turn on people
+                   // (surrounded, cornered), how long they stay angry, how soon they break off; above 1 they may charge
+                   // unprovoked, at 0 only a blow sets them off. PLACEHOLDER
   kinds: {
     boar: { one: 'wild hog', many: 'wild hogs', hp: 12, speed: 0.2, damage: [1, 4], reach: 1.3,   // (hp 8: four hunters killed 2 in minutes, w2)
       temper: { surrounded: 3, cornered: true },   // also always: attacked
@@ -126,8 +129,10 @@ export function createWorld(sim, opts = {}) {
   const witnessesAt = (a, r = 6) => present().filter(o => a.inside ? o.inside === a.inside : !o.inside && dist(o, a) <= r).map(o => o.id);
 
   // ── bodies
+  let player = null;   // the stranger you walk as (the lab sets it): not a villager, but creatures can fight them
   function hurt(target, by, n) {
     target.hp -= n;
+    if (target === player) { player.hurtAt = sim.t; if (player.hp <= 0) { player.down = true; for (const c of sim.creatures) if (c.foe === player) { c.state = 'roam'; c.foe = null; } } return; }
     if (target.kind) {   // a creature struck is angered, and rouses its kind
       anger(target, by);
       if (target.hp <= 0) return die(target, by);
@@ -157,9 +162,15 @@ export function createWorld(sim, opts = {}) {
     }
   }
   function die(b, by) {
-    const killer = by && !by.kind ? by : null, what = by?.kind ? `${WORLD.kinds[by.kind].many}` : by?.name;
+    const killer = by && !by.kind && by !== player ? by : null, what = by?.kind ? `${WORLD.kinds[by.kind].many}` : by?.name;
     if (b.kind) {
       b.dead = true; b.diedAt = sim.t;
+      if (by === player) {   // the stranger killed one: village news, from whoever saw it
+        const saw = witnessesAt(b, 8), text = `The stranger in the blue cloak killed a ${WORLD.kinds[b.kind].one}`;
+        if (saw.length) { const e = record(sim, { kind: 'kill', level: 'step', text, who: [], known: Object.fromEntries(saw.map(k => [k, 'saw it'])) });
+          if (sim.cat && MIND.news) { const c2 = sim.cat.birth({ label: text, topic: null, newTopic: 'What does the stranger want in Ashwick?', value: 0.7, from: null,
+            origin: { kind: 'event', t: sim.t, by: saw[0], with: saw[0], move: 'kill' } }); e.claim = c2.id; for (const i of saw) sim.whisper(i, c2.id, MIND.newsSelf, 'saw it'); } }
+      }
       if (killer?.act) killer.act.kills++;
       const left = sim.creatures.filter(c => c.kind === b.kind && !c.dead).length;
       if (WORLD.kinds[b.kind].scatter) for (const c of sim.creatures) if (c.kind === b.kind && !c.dead && dist(c, b) <= WORLD.kinds[b.kind].scatter) { c.state = 'flee'; c.foe = null; }
@@ -205,7 +216,7 @@ export function createWorld(sim, opts = {}) {
           .sort((p, q) => dist(p, cc) - dist(q, cc))[0];
         if (!f) return;
       }
-      if (cc.state !== 'angry') cc.state = 'angry'; cc.foe = f; cc.calmAt = sim.t + k.calm; };
+      if (cc.state !== 'angry') cc.state = 'angry'; cc.foe = f; cc.calmAt = sim.t + k.calm * Math.max(0.25, WORLD.aggression); };
     rouse(c);
     for (const o of sim.creatures) if (o !== c && o.kind === c.kind && !o.dead && dist(o, c) <= k.rouse) rouse(o);
   }
@@ -224,19 +235,23 @@ export function createWorld(sim, opts = {}) {
       // surrounded: enough people close, and on all sides of it (no gap of half a circle to run through)
       const ring = near.map(a => Math.atan2(a.y - c.y, a.x - c.x)).sort((p, q) => p - q);
       const gap = ring.length ? Math.max(...ring.map((v, i) => (i ? v - ring[i - 1] : v - ring.at(-1) + 2 * Math.PI))) : 2 * Math.PI;
-      if (c.state === 'roam' && k.temper.surrounded && near.length >= k.temper.surrounded && gap < Math.PI) anger(c, near[0]);
+      const agg = WORLD.aggression;
+      if (c.state === 'roam' && agg > 0 && k.temper.surrounded && near.length >= Math.max(1, Math.round(k.temper.surrounded / agg)) && gap < Math.PI) anger(c, near[0]);
       // cornered: someone close, and nowhere to edge away to, for a few minutes running (a hog by the trees with a farmer
       // walking past isn't cornered: that rule alone set off 14 fights on day 0 of a no-LLM run)
       const by = near.find(a => dist(a, c) <= 1.5);
       const room = by && map.near(tileOf(c), 2).some(i => dist(xy(i), by) > dist(c, by) + 1);
       c.trapped = by && !room ? (c.trapped || 0) + 1 : 0;
-      if (c.state === 'roam' && k.temper.cornered && c.trapped >= 3) anger(c, by);
+      if (c.state === 'roam' && agg > 0 && k.temper.cornered && c.trapped >= 3 / agg) anger(c, by);
+      // a bad-tempered one charges whoever comes too close, unprovoked (above 1 only)
+      if (c.state === 'roam' && agg > 1) { const v = [...outside(), ...(player && !player.down ? [player] : [])].filter(a => a.role !== 'child' && dist(a, c) <= 3)[0];
+        if (v && rng.chance((agg - 1) * 0.003)) anger(c, v); }
       if (c.state === 'angry') {
         const foe = c.foe;
         if (!foe || foe.gone || foe.dead || foe.inside || t > c.calmAt || dist(foe, c) > 14) { c.state = 'roam'; c.foe = null; continue; }
         stepTo(c, tileOf(foe), k.speed * 1.6);
         const hp0 = foe.hp;
-        if (strike(c, foe, k.reach, k.damage)) { c.calmAt = t + k.calm; if (foe.hp < hp0 && k.hitAndRun && rng.chance(k.hitAndRun)) { c.state = 'flee'; c.foe = null; } }
+        if (strike(c, foe, k.reach, k.damage)) { c.calmAt = t + k.calm * Math.max(0.25, agg); if (foe.hp < hp0 && k.hitAndRun && rng.chance(Math.min(1, k.hitAndRun / Math.max(0.25, agg)))) { c.state = 'flee'; c.foe = null; } }
         continue;
       }
       if (c.state === 'flee') { stepTo(c, c.home, (k.run || k.speed * 1.8) * (0.4 + 0.6 * c.hp / k.hp)); if (tileOf(c) === c.home) { c.state = k.hide ? 'hidden' : 'roam'; c.hiddenUntil = t + (k.hide || 0) * 60; } continue; }
@@ -247,7 +262,7 @@ export function createWorld(sim, opts = {}) {
       // an hour, crossed the village among the farmers at 6 and killed two Fenns)
       const left = (to * 60 - t % MIN_PER_DAY + MIN_PER_DAY) % MIN_PER_DAY, homeBy = dist(c, xy(c.home)) * 1.4 / k.speed + 30;
       const foraging = (from > to ? hour >= from || hour < to : hour >= from && hour < to) && left > homeBy;
-      const close = k.wary && outside().filter(a => dist(a, c) <= k.wary).sort((p, q) => dist(p, c) - dist(q, c))[0];
+      const close = k.wary && outside().filter(a => dist(a, c) <= (agg > 1 ? k.wary / agg : k.wary)).sort((p, q) => dist(p, c) - dist(q, c))[0];
       if (close) {   // edge away: the passable tile nearby farthest from them
         const away = map.near(tileOf(c), 2).sort((p, q) => dist(xy(q), close) - dist(xy(p), close))[0];
         if (away != null) c.goal = away;
@@ -454,5 +469,13 @@ export function createWorld(sim, opts = {}) {
       creatures(t); people(t); leavers(); population(t);
     },
     spawn, plague, raid, expel,
+    // the player: set who they are; strike the nearest creature within reach (true if one was there)
+    setPlayer(p) { player = p; },
+    near(p, reach = 1.6) { return sim.creatures.filter(c => !c.dead && c.state !== 'hidden' && dist(c, p) <= reach).sort((a, b) => dist(a, p) - dist(b, p))[0] || null; },
+    playerStrike(p, dmg = [2, 5]) {
+      const c = this.near(p); if (!c) return null;
+      if (rng.chance(0.75)) hurt(c, p, dmg[0] + rng.int(dmg[1] - dmg[0] + 1)); else anger(c, p);
+      return c;
+    },
   };
 }
