@@ -51,7 +51,8 @@ export const WORLD = {
   stranger: { name: 'Wilfrith', family: 'Wanderer', public: 'a stranger who came up the eastern road a week ago and lodges at the tavern',
     private: 'You fled the market town owing money to a hard man, and you have told no one here your real name.' },
   population: {
-    birthPerDay: 0.02,     // per household with a man and a woman in it
+    birthPerDay: 0.02,     // per household with a married couple in it
+    bearUntil: 45,         // the wife's age (PLACEHOLDER)
     growDays: 14,          // a child born here is grown after this many days
     budget: 400,           // LLM calls per sim day the machine can bear (~250 on the 4-day runs without the world; 300-800 a day
                            // with it, w8-w11: at 260, sickness came every run and on w11 took 8 of 31)
@@ -449,7 +450,8 @@ export function createWorld(sim, opts = {}) {
     // births and growing up
     for (const house of new Set(present().map(a => a.home))) {
       const here = present().filter(a => a.home === house && a.role !== 'child' && a.role !== 'stranger' && !a.raider);
-      const m = here.find(a => sexOf(a) === 'm'), f = here.find(a => sexOf(a) === 'f');
+      // a married couple, the wife young enough (any man and woman under one roof could be father and daughter)
+      const f = here.find(a => sexOf(a) === 'f' && a.spouse != null && (a.age ?? 30) <= P.bearUntil && here.includes(sim.agents[a.spouse])), m = f && sim.agents[f.spouse];
       if (m && f && rng.chance(P.birthPerDay)) born(house, m, f);
     }
     for (const a of present()) if (a.role === 'child' && a.grownAt != null && t >= a.grownAt) { a.role = 'farmer'; a.age = 16;   // (sim time runs fast for growing up)
