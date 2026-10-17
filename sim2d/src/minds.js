@@ -47,6 +47,7 @@ export const MIND = {
   standingDays: 3,     // days a plan must run for its leader's standing to count in full (standingOf)
   deliberate: 0.5,     // standing from which a leader's planner thinks it through first (more tokens, a better plan)
   fractureBase: 0.015, // chance per plan that a middling member breaks with the leader (fractureCheck); pushback is likelier
+  fractureGap: 3,      // days after a split before the same plotline (or its splinter) can split again: w12 and long-b split one plot 3-4 times in 2-3 days, leaving one-person splinters. PLACEHOLDER
   secretBase: 0.1,     // chance someone who did or saw a step keeps it to themselves, before what's at stake for them (keepSecret)
   urge: true,          // plot starters are told to say plainly what they mean to do and ask others to join
   react: true,         // learning of someone's goal (being there, seeing it, hearing it told, or hearing them say it) can make
@@ -223,7 +224,9 @@ export async function readMind(name, lines, opts = {}) {
   // the aim in the speaker's own words where they're enough ("I'll keep an eye on everyone" → "keep an eye on everyone"):
   // the model's own aim was mostly one word ("Monitor", "Gather")
   const own = (r.plan_quote || '').trim().replace(/[.!?]+$/, '').replace(/^.*?\b(i'm going to|i am going to|i'll|i will|i mean to|i want to|i intend to|i've a mind to|let's|let us|we're going to|we will|we'll|i've been meaning to|we should)\s+/i, '');
-  const a = own.split(/\s+/).length >= 3 && !/^(i|we|you)\b/i.test(own) ? own : r.aim?.trim().replace(/\.$/, '') || '';
+  // (but not when the own words name no one and the model's aim does: "find out what happened" over "find Wynflaed", run w12)
+  const named = t => (opts.names || []).some(n => new RegExp(`\\b${n}\\b`).test(t || ''));
+  const a = own.split(/\s+/).length >= 3 && !/^(i|we|you)\b/i.test(own) && (named(own) || !named(r.aim)) ? own : r.aim?.trim().replace(/\.$/, '') || '';
   // ...and says what or whom it's about: "give them that", "clear their names" became plotlines on the 40-day run (16 Oct):
   // an aim leaning on them / that / it with no villager named in it is the talk's, not a goal
   const vague = /\b(them|their|they|him|her|his|it|that|this|those|these)\b/i.test(a) && !(opts.names || []).some(n => new RegExp(`\\b${n}\\b`).test(a));
@@ -586,6 +589,7 @@ function settle(sim, id, status, news, cat, out, why, how = '') {
 export async function fractureCheck(sim, lead, opts) {
   const g = mindOf(sim, lead).goal, plot = g?.plot && sim.plots?.find(p => p.id === g.plot), out = [];
   if (!plot || Object.keys(plot.members).length < 3) return out;   // a leader and one other don't fracture
+  if (sim.t - (plot.lastSplit ?? -1e9) < MIND.fractureGap * 1440) return out;
   const L = sim.agents[lead].name, setbacks = (g.objectives || []).filter(o => o.status === 'lost').length, st = standingOf(sim, lead);
   const temper = i => { const d = sim.dispositions[i]; return (d.neuroticism + (1 - d.loyalty) + d.grievance) / 1.5; };   // 1 for a middling villager
   const roll = (i, what) => makeRng(hashSeed(sim.seed, `${what} ${sim.t} ${plot.id} ${i}`)).next();
@@ -598,7 +602,7 @@ export async function fractureCheck(sim, lead, opts) {
       delete plot.members[i]; delete plot.doubts?.[i];
       const X = sim.agents[i].name, m = mindOf(sim, i);
       const own = { id: `p${sim.plots.length + 1}`, aim: g.aim, from: g.from, topic: g.topic, members: { [i]: { part: 'started it', t: sim.t } }, t: sim.t, status: 'forming', splitFrom: plot.id, vs: plot.vs };
-      sim.plots.push(own);
+      sim.plots.push(own); plot.lastSplit = own.lastSplit = sim.t;
       m.goal = { ...m.goal, plot: own.id, step: null, objective: null, objectives: [], t: sim.t, group: true };
       remember(sim, i, `On ${when(sim.t)} you broke with ${L}: you mean to ${g.aim} your own way.`);
       remember(sim, lead, `On ${when(sim.t)} ${X} broke with you and went their own way.`);
@@ -615,6 +619,7 @@ export async function fractureCheck(sim, lead, opts) {
         out.push({ who: k, follows: i });
       }
       if (Object.keys(own.members).length >= MIND.plotMin) own.status = 'gathering';
+      break;   // one break at a time
     } else if (r < 4 * p && !plot.doubts?.[i]) {
       // pushback: they doubt the leader's way, and say so
       (plot.doubts ||= {})[i] = sim.t;

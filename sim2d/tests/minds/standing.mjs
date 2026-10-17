@@ -52,6 +52,17 @@ check('temperamental ones sometimes do, but not always', hot.splits > 0.02 && ho
 check('setbacks make it likelier', hotHurt.splits > hot.splits);
 check('a leader with standing holds them better', hotStrong.splits < hotHurt.splits);
 check('pushback comes more often than a break', hot.doubts > hot.splits);
+{ const s = fresh(), A = s.agents.filter(a => a.role !== 'child'), L = A[0], M = A.slice(1, 6), was = MIND.fractureBase;
+  s.plots = [{ id: 'p1', aim: 'x', status: 'gathering', members: { [L.id]: { part: 'started it' } } }];
+  mindOf(s, L.id).goal = { aim: 'x', strength: 0.5, plot: 'p1', t: s.t, objectives: [] };
+  for (const m of M) { s.plots[0].members[m.id] = { part: 'joined' }; mindOf(s, m.id).goal = { aim: 'x', strength: 0.7, plot: 'p1', t: s.t }; }
+  MIND.fractureBase = 1;   // every roll breaks
+  await fractureCheck(s, L.id, {}); const one = s.plots.length;
+  s.t += 1440; await fractureCheck(s, L.id, {}); const day = s.plots.length;
+  s.t += 3 * 1440; await fractureCheck(s, L.id, {});
+  MIND.fractureBase = was;
+  check('one break at a time, and not again for a few days', one === 2 && day === 2 && s.plots.length === 3, `${one} ${day} ${s.plots.length}`);
+}
 console.log('leaving a plotline');
 { const s = fresh(), [a, b, c] = s.agents.filter(x => x.role !== 'child');
   MIND.news = false;   // (no claims born: no catalogue here)
