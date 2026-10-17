@@ -3183,3 +3183,15 @@ seed 9, 31 villagers, voicing 3.4000000000000004% of adult talks, lens "evidence
    ⇒ restated  Hereswith Ashby: "Aldred hides something in mix-up"  ≈ n159 (shares 75% of its words)
    ⇒ vague     Aelfwynn Marsh: "If Aldred were hiding something, he wouldn't be so quick to tell everyone else about it."  [not a claim: only a what-if]
 
+── day 7 13:26 · Wigmund Reeve & Aelfwynn Marsh · t176 · BORN
+   Wigmund: I think silence does serve those who hide something, but I'm not convinced it's what you're doing now.
+   Aelfwynn: It's a lot easier to be silent when someone else is hiding.
+   Wigmund: It sounds like you may be trying to convince yourself of something that isn't entirely clear. What is it that you're looking for?
+   Aelfwynn: Maybe I'm searching for the truth in a place where some folks would rather not find it.
+   ✶ news: "Wigmund Reeve confronted Aelfwynn Marsh about the mix-up and barrel contents" (seen by no one else)
+   ✦ Wigmund Reeve did their step (confront Aelfwynn Marsh)
+   ⇒ born      Aelfwynn Marsh: "Silence hides a secret soul"
+   ⇒ born      Wigmund Reeve: "Aelfwynn may be trying to convince herself of a unclear truth."
+   ⇒ vague     Aelfwynn Marsh: "Someone in the village is searching for the truth about a hidden place."  [not a claim: opens on a pronoun, so it names no one]
+   ⇒ vague     Wigmund Reeve: "Wigmund accuses Aelfwynn that she is hiding something."  [not a claim: about the speaker's feelings or part in the talk, not the world]
+

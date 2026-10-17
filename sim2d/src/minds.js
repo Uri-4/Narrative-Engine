@@ -285,7 +285,7 @@ export function patienceOf(sim, id) {
 // any charge the belief didn't name. Both dropped on the user's call, 16 Oct)
 // (the examples of outcomes were dropped: run v24-ledger-a turned a belief about the stream into "find out who fouled the well",
 // word for word from them)
-const VAGUE_AIM = /^(clear up|clear|resolve|settle|address|handle|deal with|sort out|ease|calm|end|smooth over|put to rest|fix|mend)( the| their| any| all| some)? (\w+ )?(misunderstandings?|tensions?|issues?|matters?|problems?|things|disputes?|conflicts?|differences?|concerns?|troubles?|rumou?rs?|situation|air|confusion|bad blood)( (about|over|between|with|among|in) \S+( \S+)?)?( (publicly|openly|quietly|peacefully|for good|at last))?$/i;   // a tail of a name or two is still vague; "over the mill boundary" isn't
+const VAGUE_AIM = /^(clear up|clear|resolve|settle|address|handle|deal with|sort out|ease|calm|end|smooth over|put to rest|fix|mend)( the| their| our| this| that| any| all| some)? (\w+ )?(misunderstandings?|mix-ups?|muddle|quarrels?|arguments?|disagreements?|tensions?|issues?|matters?|problems?|things|disputes?|conflicts?|differences?|concerns?|troubles?|rumou?rs?|situation|air|confusion|bad blood)( (about|over|between|with|among|in) \S+( \S+)?)?( (publicly|openly|quietly|peacefully|for good|at last))?$/i;   // a tail of a name or two is still vague; "over the mill boundary" isn't
 export async function threadAim(label, opts = {}) {
   const r = await generate([{ role: 'user', content: `In a medieval village, many people now believe: "${label}"\n\n` +
     `Some of them are sure enough to want something to come of it. What outcome would they want?\n` +
