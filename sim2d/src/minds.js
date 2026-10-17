@@ -407,6 +407,9 @@ const movesNow = sim => { const { done, ...talk } = MOVES, kinds = (sim && MIND.
   return { ...Object.fromEntries(Object.entries(DEEDS).filter(([, d]) => d.target !== 'kind' || kinds.length)
     .map(([k, d]) => [k, d.target === 'kind' ? d.text.replace('{kind}', `${kinds.join(' or ')} (person: ${kinds.join(' / ')})`) : d.text])), ...talk, done }; };
 const PLACES = ['the tavern', 'the chapel', 'the manor', 'the smithy', 'the old well', 'the mill', 'the low fields', 'the eastern road', 'home'];
+// who has left the village for good: run w14, the plotters drove Hild out and went on planning to drive her out, and the
+// outcome check never saw that "stop Hild's interference" had come about
+const goneText = sim => sim.agents.filter(x => x.gone && x.role !== 'child').map(x => `${x.name} (${x.gone}, ${when(x.goneAt)})`).join('; ');
 export function planPrompt(sim, id) {
   const a = sim.agents[id], m = mindOf(sim, id), g = m.goal;
   const plot = g.plot && sim.plots.find(p => p.id === g.plot);
@@ -431,7 +434,7 @@ export function planPrompt(sim, id) {
     (m.memory.length ? `What has happened so far: ${m.memory.map(x => x.text).join(' ')}\n` : '') +
     ((m.moves || []).slice(-2).length === 2 && m.moves.at(-1) === m.moves.at(-2) ? `Your last two steps were both "${m.moves.at(-1)}": unless it is plainly working, try another way.\n` : '') +
     (knownText(sim, id) ? `What else you know has happened: ${knownText(sim, id)}.\n` : '') +
-    `Villagers: ${people}.\n\n` +
+    `Villagers: ${people}.\n` + (goneText(sim) ? `No longer in Ashwick: ${goneText(sim)}.\n` : '') + '\n' +
     // (alone only: with the push at fewer than 3, the planner chose "convince" every time, even with a deed to hand)
     (g.group && withMe.length < 1 ? `This needs others, and you have no one with you: ` +
       `unless something more pressing has happened, your next step is to convince someone to join you` +
@@ -461,11 +464,12 @@ export async function planObjective(sim, id, opts = {}) {
     (g.why && g.why !== 'said it' ? ` People are saying: "${g.why}".` : '') + '\n' +
     (g.objective ? `What ${first(a)} has been working toward: ${g.objective}.\n` : '') +
     (m.memory.length ? `What has happened to ${first(a)}: ${m.memory.map(x => x.text.replace(/\byou\b/g, first(a)).replace(/\byour\b/g, `${first(a)}'s`)).join(' ')}\n` : '') +
-    (known ? `What else ${first(a)} knows has happened: ${known.replace(/\(you (saw it|heard)\)/g, '')}.\n` : '') + '\n' +
+    (known ? `What else ${first(a)} knows has happened: ${known.replace(/\(you (saw it|heard)\)/g, '')}.\n` : '') +
+    (goneText(sim) ? `No longer in Ashwick: ${goneText(sim)}. They are gone for good and can do nothing more in Ashwick: whatever needed them gone, stopped or silenced has come about; whatever needed them here can't.\n` : '') + '\n' +
     (g.objective ? `evidence: copy the words above that show "${g.objective}" has come true or can't, or "" if none do.\n` : `evidence: "".\n`) +
     (g.objective ? `objective_now: going only by the evidence, has "${g.objective}" come true (got it), become impossible or been ` +
       `refused for good (lost it), or neither yet (still open)?\n` : `objective_now: "still open".\n`) +
-    `outcome_evidence: copy the words above that show "${g.aim}" has itself fully come about (not just a step toward it), or "" if none do.\n` +
+    `outcome_evidence: copy the words above (including who is no longer in Ashwick) that show "${g.aim}" has itself fully come about (not just a step toward it), or "" if none do.\n` +
     `outcome_come_about: going only by the outcome evidence, has it come about? A clue or a suspicion is not enough.\n` +
     `what_happened: if the objective was got or lost, or the outcome came about: one plain sentence in the past tense, as the village ` +
     `would tell it, saying what came about and who brought it about or stood in the way, by name. Otherwise "".\n` +
@@ -630,6 +634,17 @@ export async function fractureCheck(sim, lead, opts) {
   }
   return out;
 }
+// someone the aim names is gone for good (driven out, dead): asked plainly whether that is the aim come about. Inside the
+// whole planner prompt the 7B model saw it 1 time in 4 (run w14: Hild driven out, "stop Hild's interference" planned on)
+async function goneMeets(sim, id, opts) {
+  const g = mindOf(sim, id).goal, x = sim.agents.find(a => a.gone && a.id !== id && a.goneAt > (g.t ?? 0) && !(g.goneAsked || []).includes(a.id) && new RegExp(`\\b${first(a)}\\b`).test(g.aim));
+  if (!x) return null;
+  (g.goneAsked ||= []).push(x.id);   // once each
+  const r = await generate([{ role: 'user', content: `In a medieval village, ${sim.agents[id].name} wanted to ${g.aim}. Now ${x.name} is gone from the village for good (${x.gone}).\n\nanswer: is ${first(x)} being gone itself what ${first(sim.agents[id])} wanted (${first(x)} stopped, removed, or made to pay)? ` +
+    `No if the aim was to find something out, to help or protect ${first(x)}, or for ${first(x)} to do or say something.` }],
+    { format: JOIN, temperature: 0, seed: opts.seed });
+  return r?.answer === 'yes' ? { met: true, news: `${x.name} was ${x.gone === 'dead' ? 'dead' : x.gone}, and with that ${first(sim.agents[id])} had what they wanted: to ${g.aim}` } : null;
+}
 // run the queued planner calls (at updateMinds: one model load for the batch); stale steps are planned again
 export async function runPlans(sim, opts = {}) {
   for (const [id, m] of Object.entries(sim.mind || {})) {
@@ -640,7 +655,7 @@ export async function runPlans(sim, opts = {}) {
   for (const [id, why] of sim.planQueue || []) {
     const m = mindOf(sim, id);
     if (!m.goal) continue;
-    const t0 = Date.now(), g = m.goal, o = await planObjective(sim, id, opts);
+    const t0 = Date.now(), g = m.goal, o = (await goneMeets(sim, id, opts)) || await planObjective(sim, id, opts);
     if (o?.met) { out.push({ who: id, why, outcome: g.aim }); endGoal(sim, id, 'it came about', true, opts.cat, { news: o.news }); continue; }
     if (o && (o.status === 'got' || o.status === 'lost') && settle(sim, id, o.status, o.news, opts.cat, out, why)) continue;
     if (o?.next && (!g.objective || o.status !== 'open')) { g.objective = o.next; out.push({ who: id, why, newObjective: o.next }); }
