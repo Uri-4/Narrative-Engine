@@ -30,7 +30,7 @@ const SPEEDS = [
 const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sabbath'];
 const PLACES = { house: 'at home', tavern: 'in the tavern', chapel: 'in the chapel', manor: 'at the manor', smithy: 'in the smithy' };
 const DOING = { sleep: 'asleep', mass: 'going to church', tavern: 'going to the tavern', evening: 'heading home',
-  well: 'at the well', play: 'playing', work: 'working' };
+  well: 'at the well', play: 'playing', work: 'working', steerraid: 'raiding the houses', steercamp: "at the raiders' camp by the road", steerfight: 'fighting', steerflee: 'running for home', steerleave: 'leaving Ashwick' };
 
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },

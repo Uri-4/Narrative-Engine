@@ -61,10 +61,13 @@ export const WORLD = {
     sickCooldown: 7,       // days before another can come
     minAdults: 0.75,       // fewer present than this share of the adults at the start, and raiders come (was 12 flat: a village
                            // chosen at 8 adults was raided at once and every 6 days, 4-6 at a time, the user, 17 Oct)
-    raid: [0.25, 0.375], raidDays: 1, raidCooldown: 6,   // raid: the band, as a share of the adults at the start (16 adults: 4-6)
+    raid: [0.25, 0.375], raidDays: 1, raidCooldown: 6,
+    raiders: { guard: 2.5, nightCamp: true },   // how a band behaves while it raids (the user, 17 Oct: raider walk logic): by day it
+                           // goes house to house taking food, and fights whoever stands within this many tiles of the door it's at, or
+                           // strikes at them; by night it camps by the road it came in on. PLACEHOLDER   // raid: the band, as a share of the adults at the start (16 adults: 4-6)
   },
 };
-const RAIDER_NAMES = ['Ulf', 'Thorkell', 'Gunnhild', 'Ketil', 'Sweyn', 'Ragna', 'Halfdan', 'Orm', 'Toki', 'Asa'];
+const RAIDER_NAMES = ['Ulf', 'Thorkell', 'Gunnhild', 'Ketil', 'Sweyn', 'Ragna', 'Halfdan', 'Orm', 'Toki', 'Asa', 'Bjorn', 'Sigrid', 'Hakon', 'Thyra', 'Eirik', 'Ingrid', 'Gorm', 'Astrid', 'Knut', 'Freydis'];
 const BOY = ['Aelfric', 'Beorhtnoth', 'Cynric', 'Eadwig', 'Leofstan', 'Wulfhere', 'Oswy', 'Sigebert'];
 const GIRL = ['Aethelburh', 'Cwenhild', 'Eadwynn', 'Leofgifu', 'Wilburh', 'Osthryth', 'Hrothwyn', 'Sunngifu'];
 
@@ -332,11 +335,36 @@ export function createWorld(sim, opts = {}) {
         if (f.gone || f.dead || f.state === 'hidden' || (f.inside && f.inside !== a.inside)) { a.fight = null; if (a.steer?.key?.startsWith('help') || a.steer?.key === 'fight') a.steer = null; }
         else { a.steer = { key: 'fight', tile: tileOf(f) }; if (strike(a, f, WORLD.people.reach, WORLD.people.damage)) a.act?.fought.add(a.id); }
       }
-      // raiders go for whoever is out, until they settle
-      if (a.raider && !a.fight) { const v = outside().filter(o => !o.raider && o.role !== 'child' && dist(o, a) <= 12).sort((p, q) => dist(p, a) - dist(q, a))[0]; if (v) a.fight = v; }
+      // raiders at their raid (was: going for whoever was out within 12 tiles, all day: a village of 8 lost most of its
+      // adults to two raids, the user, 17 Oct)
+      if (a.raider && !a.fight) raiderStep(a, t);
       const act = a.act;
       if (!act || act.lead !== a.id) continue;
       deed(act, t);
+    }
+  }
+  // a raider's day: the band goes house to house for food; whoever stands at the door (or strikes at them) they fight;
+  // at night they camp by the road they came in on
+  function raiderStep(a, t) {
+    const R = WORLD.population.raiders, band = a.raider.band, hour = Math.floor(t / 60) % 24;
+    if (R.nightCamp && (hour >= 21 || hour < 6)) { a.steer = { key: 'camp', tile: band.camp }; return; }
+    let h = band.target && map.buildings[band.target];
+    if (!h || band.looted.includes(h.id)) {
+      const left = map.buildings.filter(b => (b.kind === 'house' || b.kind === 'tavern' || b.kind === 'manor') && !band.looted.includes(b.id));
+      h = left.sort((p, q) => dist(xy(p.door), a) - dist(xy(q.door), a))[0];
+      band.target = h?.id ?? null;
+      if (!h) { a.steer = { key: 'camp', tile: band.camp }; return; }
+    }
+    a.steer = { key: 'raid', tile: h.door };
+    // whoever stands in the way at the door
+    const v = outside().filter(o => !o.raider && o.role !== 'child' && dist(o, xy(h.door)) <= R.guard && dist(o, a) <= R.guard + 2)[0];
+    if (v) { a.fight = v; return; }
+    if (dist(a, xy(h.door)) <= 1.2 && !band.looted.includes(h.id)) {
+      band.looted.push(h.id);
+      const fam = present().filter(o => o.home === h && !o.raider), who = h.kind === 'house' ? (fam[0] ? `the ${fam[0].family} household's stores` : 'an empty house') : `the ${h.kind}'s stores`;
+      const saw = witnessesAt(xy(h.door), 8);
+      record(sim, { kind: 'raided', level: 'goal', harm: true, text: `Raiders took food from ${who}`, who: [a.id, ...fam.map(o => o.id)],
+        known: { ...Object.fromEntries(fam.map(o => [o.id, 'heard'])), ...Object.fromEntries(saw.map(k => [k, 'saw it'])) } });
     }
   }
   function deed(act, t) {
@@ -455,18 +483,19 @@ export function createWorld(sim, opts = {}) {
   function raid() {
     const P = WORLD.population, lo = Math.max(1, Math.round(P.raid[0] * startAdults())), hi = Math.max(lo, Math.round(P.raid[1] * startAdults())), n = lo + rng.int(hi - lo + 1), road = exits.filter(i => xy(i).x === W - 1);
     sim.population.lastRaid = sim.t;
-    const band = [];
+    const band = [], camp = rng.pick(road.length ? road : exits), bandState = { camp, looted: [], target: null };
     for (let i = 0; i < n; i++) {
-      const at = xy(rng.pick(road.length ? road : exits)), name = RAIDER_NAMES[(sim.population.raids || 0) * 3 + i % RAIDER_NAMES.length] || rng.pick(RAIDER_NAMES);
+      // (a name nobody here has had: two raids both brought a Ketil, and one Ketil was to answer for killing the other)
+      const used = new Set(sim.agents.map(o => o.name.split(' ')[0])), free = RAIDER_NAMES.filter(n => !used.has(n));
+      const at = xy(rng.pick(road.length ? road : exits)), name = free.length ? free[0] : `${rng.pick(RAIDER_NAMES)} the ${['Younger', 'Elder', 'Red', 'Tall'][i % 4]}`;
       const a = sim.addAgent({ name: `${name} Seafarer`, family: 'Seafarer', role: 'raider', sex: i % 2 ? 'f' : 'm', home: map.buildings.find(b => b.kind === 'tavern'), workTile: map.well,
         x: at.x, y: at.y, inside: null, shirt: '#7a2a2a', hair: '#c8b070', skin: '#d8b090', hp: WORLD.people.hp + 2,
         disposition: { piety: 0.2, loyalty: 0.3, wariness: 0.8, grievance: 0.7, credulity: 0.4, neuroticism: 0.3 },
-        raider: { settleAt: sim.t + P.raidDays * MIN_PER_DAY }, lore: { public: 'one of the raiders who came up the eastern road', private: 'Your band came for food and a place to winter. If you cannot take it, you will make it yours.' } });
+        raider: { settleAt: sim.t + P.raidDays * MIN_PER_DAY, band: bandState }, lore: { public: 'one of the raiders who came up the eastern road', private: 'Your band came for food and a place to winter. If you cannot take it, you will make it yours.' } });
       band.push(a);
     }
     sim.population.raids = (sim.population.raids || 0) + 1;
-    // the band goes for whoever is out
-    for (const a of band) { const v = outside().filter(o => !o.raider && o.role !== 'child').sort((p, q) => dist(p, a) - dist(q, a))[0]; if (v) a.fight = v; }
+    // (they go for the houses, raiderStep; they fight whoever stands in the way)
     record(sim, { kind: 'raid', level: 'goal', text: `Raiders came up the eastern road: ${band.map(a => a.name.split(' ')[0]).join(', ')}`,
       who: band.map(a => a.id), known: Object.fromEntries(present().map(a => [a.id, 'saw it'])) });
   }
