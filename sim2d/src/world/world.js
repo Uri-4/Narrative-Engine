@@ -116,7 +116,7 @@ export function createWorld(sim, opts = {}) {
     for (const k of act.party) sim.agents[k].act = act;
   }
   function endAct(act, result, text, extra = {}) {
-    for (const k of act.party) { const a = sim.agents[k]; if (a.act === act) { a.act = null; a.steer = null; a.fight = null; } }
+    for (const k of act.party) { const a = sim.agents[k]; if (a.act === act) { a.act = null; if (a.steer?.key !== 'flee') a.steer = null; a.fight = null; } }   // (a hurt leader keeps running: w10, Hild and Sigeric were killed a minute after their hunts ended)
     const saw = witnessesAt(sim.agents[act.lead]).filter(k => !act.party.includes(k) && k !== act.target);
     return deedDone(sim, act.lead, { result, text, did: act.party.filter(k => !sim.agents[k].gone || k === act.lead), to: act.target != null ? [act.target] : [], saw, ...extra });
   }

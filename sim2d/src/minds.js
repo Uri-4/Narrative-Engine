@@ -315,9 +315,10 @@ export async function threadAim(label, opts = {}) {
   }
   // aims that say nothing: no goal from them ("confrontation resolved", "resolve the dispute", "find out the truth": run w2)
   // (also an outcome with nothing in it but a vague noun, "about" whoever: "clear up misunderstandings about Wynflaed",
-  // run w8; or nothing but a pronoun: "give them that", run long-a)
+  // run w8; or nothing but a pronoun: "give them that", run long-a; or one about them / their with no one named: "find out
+  // their intentions", w10)
   if (/^(resolve|settle|address|handle|deal with|sort out) the (\w+ )?(issue|dispute|matter|problem|situation|question)$|^find out the truth$|^\w+(tion|ment|ness)\b/i.test(aim.trim()) ||
-    VAGUE_AIM.test(aim.trim()) || /^\w+( \w+)? (them|him|her|it|that|this)( \w+)?$/i.test(aim.trim())) return null;
+    VAGUE_AIM.test(aim.trim()) || (/\b(them|their|they|him|his|her)\b/i.test(aim) && !(opts.names || []).some(n => new RegExp(`\\b${n}\\b`).test(aim))) || /^\w+( \w+)? (them|him|her|it|that|this)( \w+)?$/i.test(aim.trim())) return null;
   // a verb starts lower case; a name doesn't ("aldous faces justice")
   if (!(opts.names || []).some(n => aim.startsWith(n))) aim = aim.charAt(0).toLowerCase() + aim.slice(1);
   return { aim, target: who, group: !!r.needs_others };
