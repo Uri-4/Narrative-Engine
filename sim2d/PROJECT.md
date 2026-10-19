@@ -182,6 +182,10 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
 - **FLAGGED by Uri (19 Oct): goals must be able to form from one person or a small group.** The 30% bar
   (`MIND.hotShare`) is too weak a gate: w17/w18 had no gossip goals by day 4. Real plots start with 2-3 people.
   Not built yet.
+- **FLAGGED by Uri (19 Oct): widen the interest filter (gossip check).** "Blames or secret" misses fear, love,
+  grief, ambition, opportunity; "Godwin meets traders" came out dull though it could be suspicious. Proposed
+  direction: ask "does this claim create fear, opportunity, suspicion, or conflict?" (BIRTH.gossipCheck).
+  Not built yet; check against Uri's marks (tests/interest/marks.json, marking page) when it is.
 - Uri's design threads (19 Oct, to discuss/build): story director improvements; belief tiers above "communal"
   (does a tradition ever touch the setting?); ledger/setting/knowledge layers (World / History / Recent /
   ledger / personal knowledge / beliefs; History permanent); leadership challenge + lasting reputation;
