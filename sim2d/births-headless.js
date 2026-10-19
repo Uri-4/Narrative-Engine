@@ -8,7 +8,7 @@
 import { Sim, defaultParams } from './src/sim.js';
 import { SCENARIO, BLANK, EMPTY, EMPTY_RICH, LORE_RICH, LORE_SMALL } from './src/scenario.js';
 import { Catalogue } from './src/catalogue.js';
-import { BIRTH, aboutSelf, voice, wantsVoice } from './src/births.js';
+import { BIRTH, aboutSelf, voice, wantsVoice, settleFamilies } from './src/births.js';
 import { MIND, updateMinds, goalPull, runPlans } from './src/minds.js';
 import { commonText } from './src/ledger.js';
 import { WORLD, createWorld } from './src/world/world.js';
@@ -16,6 +16,7 @@ import { describeDisposition } from './src/dispositions.js';
 import { makeRng, hashSeed } from './src/rng.js';
 import { LLM } from './src/llm.js';
 import { FOND } from './src/fondness.js';
+import { playTurn } from './src/play.js';
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 
 const args = Object.fromEntries(process.argv.slice(2).map(a => { const [k, v = 'true'] = a.replace(/^--/, '').split('='); return [k, v]; }));
@@ -132,7 +133,7 @@ function told(enc, r, t1) {
   log(`── ${cat.when(r.t)} · ${name(r.a)} & ${name(r.b)} · ${r.topic} · ${r.outcome.toUpperCase()}`);
   if (r.dialogue) log(r.dialogue.split('\n').filter(Boolean).map(l => '   ' + l).join('\n'));
   for (const x of r.news || []) log(`   ✶ news: "${x.label}" (seen by ${x.witnesses.length ? x.witnesses.map(name).join(', ') : 'no one else'})`);
-  for (const x of r.minds || []) log(`   ✦ ${name(x.who)} ${x.reacted ? `${x.how}: hears of the plan (${x.heard})` : x.mood ? 'is ' + x.mood : x.said ? `said they mean to ${x.said}` : x.step ? `did their step (${x.move} ${name(x.with)})${x.result ? ': ' + x.result : ''}` : x.wanted ? `came to want: ${x.goal}` : `means to ${x.goal}${x.group ? ' (with others)' : ''}`}`);
+  for (const x of r.minds || []) log(`   ✦ ${name(x.who)} ${x.reacted ? `${x.how}: hears of the plan (${x.heard})` : x.mood ? 'is ' + x.mood : x.said ? `said they mean to ${x.said}${x.ungrounded ? ' (not about the matter: not taken as a plan)' : ''}` : x.step ? `did their step (${x.move} ${name(x.with)})${x.result ? ': ' + x.result : ''}` : x.wanted ? `came to want: ${x.goal}` : `means to ${x.goal}${x.group ? ' (with others)' : ''}`}`);
   for (const x of r.warmth || []) log(`   ♥ ${name(x.who)} came away ${x.how} toward ${name(x.to)}`);
   for (const x of r.slipped || []) log(`   ✦ ${name(x.who)} let slip to ${name(x.to)}: ${x.secret}`);
   for (const c of r.candidates || []) log(`   ⇒ ${c.outcome.padEnd(9)} ${name(c.by)}: "${c.label}"` +
@@ -140,6 +141,7 @@ function told(enc, r, t1) {
   log();
 }
 const PARALLEL = Math.max(1, Number(args.parallel) || 2), flying = new Set();
+const play = { n: 0, chats: new Map(), last: null };
 const t0 = Date.now(), callsBefore = 0;
 for (let i = 0; i < days * 1440; i++) {
   sim.step();
@@ -156,6 +158,14 @@ for (let i = 0; i < days * 1440; i++) {
     if (flying.size >= PARALLEL) await Promise.race(flying);
   }
   if (flying.size && (sim.t % MIND.every === 0 || sim.t % 1440 === 0 || i === days * 1440 - 1)) await Promise.all(flying);
+  // --play=DIR: a player turn every --play-every sim minutes by day (7:00-20:00); the clock holds while you talk (src/play.js)
+  if (args.play && sim.t % (Number(args['play-every']) || 180) === 0 && Math.floor(sim.t / 60) % 24 >= 7 && Math.floor(sim.t / 60) % 24 < 20) {
+    await Promise.all(flying);
+    const r = await playTurn(sim, cat, args.play, play.n++, play.chats, play.last);
+    if (r.quit) break;
+    play.last = r;
+    for (const x of r.said || []) log(`   ☞ you → ${r.to}: ${x.you}\n   ☞ ${r.to?.split(' ')[0]}: ${x.them}${x.left ? ' [walks off]' : ''}${x.claims.length ? '\n' + x.claims.map(c => '     ⇒ ' + c).join('\n') : ''}`);
+  }
   if (sim.t % 1440 === 0) {
     record(sim.t / 1440);
     // the day's story, in one block (for long runs: do storylines last, change, or start anew?)
@@ -169,11 +179,15 @@ for (let i = 0; i < days * 1440; i++) {
         `communal ${sim.communal.length} · live beliefs ${cat.list().filter(c => !sim.baseClaims.get(c.id)?.gone).length}`);
       const fond = Object.entries(sim.fond || {}).flatMap(([x, m]) => Object.entries(m).filter(([, v]) => v >= FOND.at).map(([y, v]) => `${name(+x)} → ${name(+y)} ${v.toFixed(2)}`));
       log(`═   fond: ${fond.join('; ') || 'none'} · wed ${(sim.ledger || []).filter(e => e.kind === 'wedding').length}`);
+      if (sim.memeCharge) { const fams = {}; for (const e of cat.list()) if (e.family) (fams[e.family] ||= []).push(e.rel);
+        const top = Object.entries(fams).sort((a, b) => b[1].length - a[1].length).slice(0, 3).map(([f, r]) => `"${cat.entries.get(f)?.label}" +${r.length} (${r.filter(x => x === 'sharper').length} sharper)`);
+        log(`═   meme families with children ${Object.keys(fams).length}: ${top.join('; ') || 'none'}` + (sim.attention ? ` · attention ${Object.values(sim.attention).reduce((a, b) => a + b, 0)}` : '')); }
       const common = commonText(sim); if (common) log(`═   setting: ${common}`);
     }
     if ('checkpoint' in args) save();   // a long run loses at most a day if it stops
   }
   if (MIND.on && !replay && sim.t % MIND.every === 0) {
+    const lookT0 = Date.now();
     sim._told ||= new Set();
     for (const x of await updateMinds(sim, { seed, cat })) {
       const key = x.who + (x.nudged || x.aim || x.joined || x.against || x.left || x.split || x.follows);
@@ -181,13 +195,17 @@ for (let i = 0; i < days * 1440; i++) {
       log(`   ✦ ${cat.when(sim.t)} ${name(x.who)} ` + (x.nudged ? `is nudged: ${x.nudged}` : x.joined ? `came to be for plotline ${x.joined}, joins` : x.against ? `came to be against plotline ${x.against}` :
         x.left ? `no longer for plotline ${x.left}, leaves` : x.split ? `⚡ broke away from ${name(x.from)}'s plotline` : x.follows != null ? `⚡ follows ${name(x.follows)}` : x.heard ? `${x.how}: hears of the plan (${x.heard})` : `resolves to ${x.aim}`));
     }
+    // claims waiting in a meme family, settled while the bigger model is loaded for planning (memes.js)
+    for (const c of await settleFamilies(sim, cat)) log(`   ⇒ ${c.outcome.padEnd(9)} ${name(c.by)}: "${c.label}"  [settled: ${c.child ? `a ${c.child.rel} child meme of ${c.child.parent}` : c.why}]`);
     for (const x of await runPlans(sim, { seed, cat })) log(`   ✎ ${cat.when(sim.t)} ${name(x.who)} ` + (x.split ? `⚡ broke away from ${name(x.from)}'s plotline` : x.follows != null ? `⚡ follows ${name(x.follows)}` : x.doubts != null ? `doubts ${name(x.doubts)}'s way` : x.outcome ? `★ got what they wanted: ${x.outcome}`
       : x.objective ? `${x.status === 'got' ? '✓ got' : '✗ lost'}: ${x.objective}` : x.newObjective ? `now works toward: ${x.newObjective}` : `plans (${x.why}): ${x.step.move} · ${x.step.text}`));
+    timing.looks = (timing.looks || 0) + Date.now() - lookT0; timing.lookN = (timing.lookN || 0) + 1;
   }
 }
 
 if (timing.talks) {
   console.log(`\ntiming: ${timing.talks} talks, ${(timing.total / timing.talks / 1000).toFixed(1)} s each`);
+  if (timing.lookN) console.log(`minds looks (moods, nudges, family settling, planning): ${timing.lookN}, ${(timing.looks / 1000).toFixed(0)} s in all, ${(timing.looks / timing.lookN / 1000).toFixed(1)} s each · wall ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   const llm = Object.values(timing.steps).reduce((s, [ms]) => s + ms, 0);
   for (const [k, [ms, n, inT, outT, rd, wr]] of Object.entries(timing.steps).sort((a, b) => b[1][0] - a[1][0]))
     console.log(`  ${k.padEnd(22)} ${(ms / timing.talks / 1000).toFixed(1).padStart(5)} s/talk  ${(n / timing.talks).toFixed(1)} calls/talk  ${(ms / n / 1000).toFixed(2)} s/call` +

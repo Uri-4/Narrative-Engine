@@ -10,7 +10,7 @@ import { LLM, villagerReply } from './llm.js';
 import { nameIn, tellName } from './pcname.js';
 import { chatSystem, toneNote, takeOffence, leftYou, GRUDGE, grudgeOf, walkOffAt } from './chat.js';
 import { Catalogue } from './catalogue.js';
-import { BIRTH, voice, wantsVoice, capture, hearChat } from './births.js';
+import { BIRTH, voice, wantsVoice, capture, hearChat, settleFamilies } from './births.js';
 import { MIND, mindOf, goalPull, updateMinds, runPlans, standingOf } from './minds.js';
 import { isCommon } from './ledger.js';
 import { WORLD, createWorld } from './world/world.js';
@@ -793,7 +793,7 @@ async function voiceQueue() {
   while ((talkQueue.length || mindsDue) && mine === epoch && playing) {
     if (mindsDue) {
       mindsDue = false; mindsBusy = true;
-      try { await updateMinds(sim, { seed: sim.seed, cat }); if (mine === epoch) await runPlans(sim, { seed: sim.seed, cat }); }
+      try { await updateMinds(sim, { seed: sim.seed, cat }); if (mine === epoch) { await settleFamilies(sim, cat); await runPlans(sim, { seed: sim.seed, cat }); } }   // (meme families: births.js)
       catch (err) { console.error('minds', err); }
       mindsBusy = false;
       if (mine !== epoch) break;

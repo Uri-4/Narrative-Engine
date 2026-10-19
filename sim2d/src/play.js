@@ -1,0 +1,46 @@
+// Headless player (19 Oct, Uri: "next run, interact as the player and see what happens"). births-headless.js --play=DIR
+// pauses the clock at player turns (every --play-every sim minutes, by day) and writes DIR/turn-N.json: the hour, where
+// everyone is, what the village is saying, the plots, and the last replies. It waits for DIR/move-N.json:
+//   { "to": "Hild Cotter", "say": ["first line", "a second line, after her answer"] }   or   { "pass": true }   or   { "quit": true }
+// Each line goes the way it does in the lab (main.js sayTo): how they take it, their reply in character, then the
+// exchange through the extractor (births.js hearChat), so what you say can become what the village says.
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'fs';
+import { villagerReply, LLM } from './llm.js';
+import { chatSystem, toneNote, takeOffence, leftYou } from './chat.js';
+import { hearChat } from './births.js';
+import { commonText } from './ledger.js';
+
+const PLACES = { tavern: 'in the tavern', chapel: 'in the chapel', manor: 'at the manor', smithy: 'at the smithy', house: 'at home' };
+const whereOf = a => a.inside ? PLACES[a.inside.kind] || `in the ${a.inside.kind}` : a.busy && a.talkingWith >= 0 ? 'talking with someone' : a.goalKey || 'about';
+export function playState(sim, cat, n, last) {
+  const live = (sim.plots || []).filter(p => p.status !== 'over');
+  const top = cat.list().map(e => [e, Object.values(sim.history.at(-1)?.snap?.[sim.lens]?.[e.topic]?.dom || {}).length ? (sim.history.at(-1).snap[sim.lens][e.topic].dom[e.id] || 0) : 0])
+    .sort((a, b) => b[1] - a[1]).slice(0, 8).map(([e, sh]) => `${e.label} (${Math.round(sh * 100)}% hold it)`);
+  return { turn: n, time: `day ${Math.floor(sim.t / 1440)} ${String(Math.floor(sim.t / 60) % 24).padStart(2, '0')}:${String(sim.t % 60).padStart(2, '0')}`,
+    people: sim.agents.filter(a => !a.gone && a.role !== 'child').map(a => `${a.name} (${a.role}), ${whereOf(a)}`),
+    setting: commonText(sim), saying: top, plots: live.map(p => `${p.aim} (${Object.keys(p.members).length})`), attention: sim.attention || {}, last };
+}
+export async function playTurn(sim, cat, dir, n, chats, last) {
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(`${dir}/turn-${n}.json`, JSON.stringify(playState(sim, cat, n, last), null, 1));
+  const file = `${dir}/move-${n}.json`;
+  while (!existsSync(file)) await new Promise(r => setTimeout(r, 1000));
+  await new Promise(r => setTimeout(r, 200));   // (the file written whole)
+  const mv = JSON.parse(readFileSync(file, 'utf8'));
+  if (mv.quit) return { quit: true };
+  if (mv.pass || !mv.to) return { said: [] };
+  const a = sim.agents.find(x => x.name === mv.to || x.name.split(' ')[0] === mv.to);
+  if (!a) return { said: [], error: `no one called ${mv.to}` };
+  const hist = chats.get(a.id) || []; chats.set(a.id, hist);
+  const said = [];
+  for (const text of [].concat(mv.say || [])) {
+    const off = await takeOffence(sim, a, text, hist), tone = toneNote(text, sim.dispositions[a.id]);
+    if (off.note) { tone.note = `${tone.note || ''} (${off.note})`.trim(); tone.maxTokens = off.maxTokens; }
+    const reply = await villagerReply(a, chatSystem(sim, cat, a, { where: whereOf(a), turns: hist.length / 2 }), hist, text, tone);
+    const left = LLM.left;
+    const rec = reply !== '...' ? await hearChat(sim, cat, a, [text, reply]) : null;
+    said.push({ you: text, them: reply, left: !!left, claims: (rec?.candidates || []).map(c => `${c.outcome}: ${c.label}`) });
+    if (left) { leftYou(sim, a); break; }
+  }
+  return { to: a.name, said };
+}

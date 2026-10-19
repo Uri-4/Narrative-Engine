@@ -7,6 +7,7 @@ import { Claims } from './claims.js';
 import { applyLore } from './lore.js';
 import { createLord } from './lord.js';
 import { drinkLore, tickDrink } from './drink.js';
+import { reshape, noteTalk } from './memes.js';
 import { noteFondness, fadeFondness, seekFondly } from './fondness.js';
 import { MODELS } from './models/index.js';
 import { makeDispositions } from './dispositions.js';
@@ -53,7 +54,9 @@ export class Sim {
         const heat = Object.entries(snap[t.id]?.dom || {}).filter(([id]) => id !== t.doubt).reduce((s, [, x]) => s + x, 0);
         return 0.1 + this.salience * ((v.dominant ? v.conviction : 0) + 2 * heat) + (this.extraPull?.(a, t.id) || 0);   // extraPull: a goal's question (minds.js)
       });
-      return this.topics[this.topicRng.weighted(w)].id;
+      // (memetics, world branch: charge, novelty, attention, recency, the forefront cap: memes.js)
+      const w2 = reshape(this, this.agents[a], this.topics, w, tid => m.inst.view(a, tid));
+      return this.topics[this.topicRng.weighted(w2)].id;
     };
     this.t = 0;
     this.log = [];
@@ -154,6 +157,7 @@ export class Sim {
       this.pushLog(e);
       this.onEncounter?.(e);
     }
+    noteTalk(this, events);   // (when each question was last talked about: memes.js recency)
     noteFondness(this, events);
     tickDrink(this);   // (the tavern of an evening: drink.js)   // unmarried villagers who keep meeting may grow fond (fondness.js)
     this.world?.tick(this.t);   // bodies, creatures, deeds, births and deaths (world version; off unless WORLD.on)

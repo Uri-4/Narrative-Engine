@@ -21,6 +21,7 @@ import { describeDisposition } from './dispositions.js';
 import { fondText, unwed, canFond, FOND } from './fondness.js';
 import { drinkText } from './drink.js';
 import { heftOf, isLord } from './lord.js';
+import { MEME, planCharge, pull, chargeLook, progressPull, moodPull } from './memes.js';
 
 export const MIND = {
   on: false,
@@ -80,6 +81,7 @@ export const MIND = {
   heldShare: 0.3,      // you know of a step once its news is at least this share of what you hold on its question
   targetStrength: 0.7, // the one a goal is aimed at sets against it at this strength
   kinConviction: 0.6,
+  impossibleAfter: 2,  // looks in a row with no step the planner can name: the aim is dropped (PLACEHOLDER)
   patience: 3,         // setbacks taken before giving up, for a middling villager holding a goal at 0.5; see patienceOf  // kin of the target lean against it, of the goal's holder for it, as if this sure
 };
 
@@ -221,6 +223,9 @@ export async function hearMinds(sim, rec, opts = {}, cat = null) {
     // saying a plan out loud: someone who already has a goal is only strengthened in it (their stated words were mostly that
     // goal in passing, and taken as new aims they split Emma's plot in two: "get to the bottom", "not jump off at ... straw
     // dogs"); only someone without a goal takes up what they said
+    // (perception, 19 Oct: a plan heard must be about the matter talked of: it names someone, a household or a creature, or shares a
+    // word with the question. "Go get some work done" was read as a plan on w22 and four joined it)
+    if (r.aim && !grounded(sim, r.aim, rec)) { rec.minds.push({ who: who.id, said: r.aim, ungrounded: true }); r.aim = null; }
     if (r.aim && m.goal) { m.goal.strength = Math.max(m.goal.strength, MIND.declared); m.goal.said = (m.goal.said || 0) + 1; rec.minds.push({ who: who.id, said: r.aim }); }
     else if (r.aim && !(await actionable(r.aim, { ...opts, sim })).ok) { (sim.unactionable ||= []).push({ t: sim.t, who: who.id, aim: r.aim }); rec.minds.push({ who: who.id, said: r.aim, unactionable: true }); }
     else if (r.aim) {
@@ -400,7 +405,10 @@ export async function updateMinds(sim, opts = {}) {
   for (const [id, m] of Object.entries(sim.mind || {})) {
     if (m.mood && (m.mood.strength *= MIND.moodFade ** k) < 0.15) m.mood = null;
     // (ended, not dropped: dropped, its plotline never heard of it)
-    if (m.goal && (m.goal.strength *= MIND.goalFade ** k) < MIND.goalFloor) endGoal(sim, +id, 'it faded', false, opts.cat, { passOn: true });
+    // (a goal being pursued, with a step taken in the last staleDays, doesn't fade: given up only past patience. Uri, 19 Oct: good
+    // aims were fading too fast)
+    const pursued = m.goal?.step?.t != null && sim.t - m.goal.step.t < MIND.staleDays * 1440;
+    if (m.goal && !pursued && (m.goal.strength *= MIND.goalFade ** k) < MIND.goalFloor) endGoal(sim, +id, 'it faded', false, opts.cat, { passOn: true });
   }
   const lens = lensOf(sim), snap = sim.history.at(-1)?.snap?.[lens.def.id] || {};
   sim.threadGoals ||= {};
@@ -434,6 +442,7 @@ export async function updateMinds(sim, opts = {}) {
     }
   }
   await resolveLook(sim, granted);
+  if (MEME.on) await chargeLook(sim, opts.cat || sim.cat);   // (plans' and memes' charge: memes.js)
   if (MIND.news) granted.push(...(await reactToNews(sim)));
   granted.push(...(await planLook(sim, opts)));
   return granted;
@@ -832,7 +841,11 @@ export async function runPlans(sim, opts = {}) {
     if (o?.next && (!g.objective || o.status !== 'open')) { g.objective = o.next; out.push({ who: id, why, newObjective: o.next }); }
     // an unusable answer is asked again once, then left for the next look (w3: three goals sat a day after one)
     const st = (await planStep(sim, id, opts)) || (await planStep(sim, id, { ...opts, seed: (opts.seed || 0) + 7 }));
-    if (!st) later.push(id);
+    // (Uri, 19 Oct: an impossible aim, for which the planner can name no real step, look after look, drops fast; a stalled one,
+    // with steps that haven't worked yet, goes on and is given up only past their patience, as before)
+    if (!st) { if ((m.goal.noStep = (m.goal.noStep || 0) + 1) >= MIND.impossibleAfter) { endGoal(sim, id, 'there was no way to go about it', false, opts.cat); out.push({ who: id, why, objective: g.aim, status: 'lost' }); continue; }
+      later.push(id); }
+    else m.goal.noStep = 0;
     (sim.planLog ||= []).push({ t: sim.t, who: id, why, aim: g.aim, objective: g.objective, judged: o, step: st, ms: Date.now() - t0 });
     // the planner saying "done", or the same step again getting nowhere, is a setback: given up only past their patience
     if (st?.move === 'done' || st?.move === 'setback') {
@@ -901,6 +914,13 @@ export function deedDone(sim, id, { result = '', text, did = [id], to = [], saw 
 export const giveGoal = (sim, id, g) => setGoal(sim, id, { strength: 0.7, group: true, topic: null, from: null, ...g });
 // a nudge from something that happened (a kinsman killed...): what someone in their place might want, in their prompt for a few
 // days (MIND.nudgeDays); whether they take it up is theirs (the user, 19 Oct: goals are not handed out)
+const STOP = new Set('a an the to of in on at for and or but is are was be it its this that with about from by as go get make do done some any find out see tell ask talk let us we i my me you your our their them they he she his her who what why how when where all more much'.split(' '));
+const words = t => (t.toLowerCase().match(/[a-z']+/g) || []).map(w => w.replace(/'s$/, '').replace(/s$/, '')).filter(w => w.length > 2 && !STOP.has(w));
+export function grounded(sim, aim, rec) {
+  if (namesIn(sim, aim).length) return true;
+  const q = new Set(words(sim.topics.find(t => t.id === rec.topic)?.label || ''));
+  return words(aim).some(w => q.has(w));
+}
 // a step toward taking an aim as one's own: adds gain (more for anger or grief) to their resolve toward it; a different aim
 // takes over only once it has gathered more. Returns the goal to set once resolve reaches MIND.resolve, else null
 function resolveToward(sim, id, n, gain) {
@@ -1096,9 +1116,11 @@ export async function react(sim, id, g, how) {
   if (!plot || !planQuestions(sim, plot)) return null;
   const aimed = named(a, plot.target ?? g.target);
   // the lord's plan (a decree, or heard of): their loyalty to those above them leans them for it or against it (lord.js)
+  // (memetics: a plan pulls its hearers as hard as it is charged; a dull one barely recruits: memes.js)
+  const ph = MIND.planHeard * (MEME.on ? pull(planCharge(sim, plot, h)) * progressPull(sim, plot) * moodPull(sim, g.by) : 1);   // (and the further it has got, and the teller's mood)
   if (isLord(sim.agents[g.by]) && !aimed) { const l = sim.dispositions[id]?.loyalty ?? 0.5;
-    sim.whisper(id, plot.q.for, 2 * MIND.planHeard * l, how); sim.whisper(id, plot.q.against, 2 * MIND.planHeard * (1 - l), how); }
-  else sim.whisper(id, aimed ? plot.q.against : plot.q.for, MIND.planHeard, how);
+    sim.whisper(id, plot.q.for, 2 * ph * l, how); sim.whisper(id, plot.q.against, 2 * ph * (1 - l), how); }
+  else sim.whisper(id, aimed ? plot.q.against : plot.q.for, ph, how);
   return { who: id, heard: plot.id, how };
 }
 // ── a plan as a belief (the user, 19 Oct). Each plotline has two questions, born with it, spread by talk like any other:

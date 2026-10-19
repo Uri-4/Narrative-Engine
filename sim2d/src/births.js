@@ -19,6 +19,7 @@ import { nameLine } from './pcname.js';
 import { warmth } from './fondness.js';
 import { LORD, isLord } from './lord.js';
 import { DRINK } from './drink.js';
+import { MEME, childOf, chargeLook, chargeOf, pull, noteAttention, attentionOf, moodPull } from './memes.js';
 import { MIND, mindText, hearMinds, mindOf, stepNow, stepMeeting, standingOf, voiceWeight, slips } from './minds.js';
 import { commonText } from './ledger.js';
 
@@ -479,12 +480,17 @@ async function checkClaims(sim, cat, rec, raw, A, B, who_, opts) {
       // the listener heard it said: what was actually said passes to them (BIRTH.hearSaid), not only to the one who said it
       const heard = cand.with ?? (cand.by === A.id ? B.id : A.id);
       if (BIRTH.hearSaid && cand.claim && ['born', 'duplicate', 'restated'].includes(cand.outcome) && cand.by !== 'you' && typeof heard === 'number' && sim.baseClaims.get(cand.claim))
-        sim.whisper(heard, cand.claim, BIRTH.heardStrength * (cand.gossip === false ? 0.5 : 1) * (isLord(sim.agents[cand.by]) ? 1 + LORD.heft : 1), 'heard said');   // (the lord's word lands harder: lord.js)
+        sim.whisper(heard, cand.claim, BIRTH.heardStrength * (cand.gossip === false ? 0.5 : 1) * (isLord(sim.agents[cand.by]) ? 1 + LORD.heft : 1)   // (the lord's word lands harder: lord.js)
+          * (MEME.on ? pull(chargeOf(sim, cand.claim)) * (1 + MEME.attention * Math.log1p(attentionOf(sim, cat, cand.claim))) * moodPull(sim, cand.by) : 1), 'heard said');   // (charge, attention, the teller's mood: memes.js)
     }
   }
   // the talk's headline outcome is its best candidate's
-  const RANK = ['born', 'duplicate', 'restated', 'rejected', 'vague', 'unchecked', 'failed'];
+  const RANK = ['born', 'duplicate', 'restated', 'pending', 'rejected', 'vague', 'unchecked', 'failed'];
   if (MIND.on) rec.slipped = slips(sim, rec);   // a secret let slip in what was said (minds.js)
+  if (MEME.on) {
+    await chargeLook(sim, cat);   // (new memes' charge, at once)
+    if (rec.a === 'you' || rec.b === 'you') noteAttention(sim, cat, rec.candidates.filter(c => c.claim).map(c => c.claim));   // the player engaged with these
+  }
   rec.candidates.sort((p, q) => RANK.indexOf(p.outcome) - RANK.indexOf(q.outcome));
   const best = rec.candidates[0];
   if (best) {
@@ -610,7 +616,16 @@ async function assess(sim, cat, rec, x, A, B, who_, opts) {
   if (BIRTH.dupEmbed) {
     const d = await (cat.dups ||= new Dups(sim, BIRTH.dupEmbed)).nearest(cat, cand.label);
     if (d) cand.nearDup = { id: d.entry.id, label: d.entry.label, score: +d.score.toFixed(2) };
+    // (memetics: in its meme family, the same story or a child of it? Asked of the bigger model in a batch at the next minds
+    // look, when it's loaded for planning anyway: memes.js; until then the claim waits, unborn)
+    if (MEME.on && MEME.familyJudge && d && d.score >= MEME.childAt) {
+      (cat.pendingFamily ||= []).push({ cand, x, near, who, A, B, who_, rec, parent: d.entry, score: d.score });
+      cand.outcome = 'pending'; cand.why = `in the meme family of "${d.entry.label}" (${d.score.toFixed(2)}): same, or a child? asked at the next look`;
+      return cand;
+    }
     if (d && d.score >= BIRTH.dupAt) return reinvent(sim, cat, cand, d.entry, `close in meaning (${d.score.toFixed(2)}), about the same one`);
+    // close, about the same one, but not the same: a child meme in its parent's meme family, on its question (memes.js)
+    cand.child = await childOf(cat, cand, d);
   }
   if (near.score >= BIRTH.askOverlap) {
     const why = await sameClaim(cand.label, near.entry.label, opts);
@@ -627,6 +642,39 @@ async function assess(sim, cat, rec, x, A, B, who_, opts) {
     }
   }
 
+  return finish(sim, cat, rec, cand, x, near, who, A, B, who_, opts);
+}
+// Settle the claims waiting in a meme family (memes.js): one question each to the bigger model, all at once ("B retells A:
+// higher, lower or the same stakes?", 25/26 on the labelled family pairs with qwen2.5:7b; the 3B called every pair
+// changed). The same story: it's that meme, said again. Higher or lower: a child meme, sharper or softer, born on its
+// parent's question in its meme family. Called at the minds look, when the planner has the bigger model loaded
+const STAKES = { type: 'object', properties: { stakes: { type: 'string', enum: ['same', 'higher', 'lower'] } }, required: ['stakes'] };
+export async function settleFamilies(sim, cat) {
+  const todo = cat.pendingFamily || [];
+  if (!todo.length) return [];
+  cat.pendingFamily = [];
+  const release = await checkTurn(cat);
+  try {
+    const asks = await Promise.all(todo.map(p => generate([{ role: 'user', content: `A: "${p.parent.label}"\nB: "${p.cand.label}"\n\n` +
+      `B retells A. stakes: "higher" if B makes it more serious than A, "lower" if less serious, "same" if B only rewords A.` }],
+      { format: STAKES, temperature: 0, model: MEME.familyJudge })));
+    const out = [];
+    for (const [i, p] of todo.entries()) {
+      const r = asks[i]?.stakes, { cand } = p;
+      if (!r || r === 'same' || !cat.entries.has(p.parent.id) || !sim.topics.some(t => t.id === p.parent.topic)) reinvent(sim, cat, cand, p.parent, `the same story as "${p.parent.label}" (${p.score.toFixed(2)})`);
+      else { cand.child = { parent: p.parent.id, family: p.parent.family ?? p.parent.id, topic: p.parent.topic, rel: r === 'higher' ? 'sharper' : 'softer', score: p.score };
+        await finish(sim, cat, p.rec, cand, p.x, p.near, p.who, p.A, p.B, p.who_, { seed: BIRTH.seed + i }); }
+      const heard = cand.with ?? (cand.by === p.A.id ? p.B.id : p.A.id);   // (the listener heard it said, as at the talk: checkClaims)
+      if (BIRTH.hearSaid && cand.claim && ['born', 'duplicate', 'restated'].includes(cand.outcome) && cand.by !== 'you' && typeof heard === 'number' && sim.baseClaims.get(cand.claim))
+        sim.whisper(heard, cand.claim, BIRTH.heardStrength * (isLord(sim.agents[cand.by]) ? 1 + LORD.heft : 1) * pull(chargeOf(sim, cand.claim)), 'heard said');
+      out.push(cand);
+    }
+    await chargeLook(sim, cat);
+    return out;
+  } finally { release(); }
+}
+// the rest of a claim's checks, for one that's new (or a child meme): its question, the judge, its birth
+async function finish(sim, cat, rec, cand, x, near, who, A, B, who_, opts) {
   // past the per-conversation budget, a new-looking claim isn't checked (or born)
   if (opts.budget && opts.budget.left-- <= 0) { cand.outcome = 'unchecked'; cand.why = `not checked: over the ${BIRTH.checkBudget}-claim budget for one conversation`; return cand; }
 
@@ -636,10 +684,12 @@ async function assess(sim, cat, rec, x, A, B, who_, opts) {
   // their own every time, so versions of one story (the traders, 3 topics) never met and couldn't compete.
   {
     // by meaning (embeddings) if switched on and reachable, else by words + subject
-    const byMeaning = BIRTH.sorting === 'meaning' && await (cat.meaning ||= new Meaning(sim)).closest(cat, cand.label);
-    const m = byMeaning || closestTopic(sim, cat, cand.label);
-    cand.topicMatch = { ...m, by: byMeaning ? 'meaning' : 'words' };
-    cand.topic = m.score >= (byMeaning ? BIRTH.meaningMatch : BIRTH.topicMatch) ? m.topic : null;
+    const onParent = cand.child && sim.topics.some(t => t.id === cand.child.topic);   // (a child meme competes on its parent's question)
+    const byMeaning = !onParent && BIRTH.sorting === 'meaning' && await (cat.meaning ||= new Meaning(sim)).closest(cat, cand.label);
+    const m = onParent ? { topic: cand.child.topic, score: 1 } : byMeaning || closestTopic(sim, cat, cand.label);
+    cand.topicMatch = { ...m, by: onParent ? 'parent meme' : byMeaning ? 'meaning' : 'words' };
+    cand.topic = onParent || m.score >= (byMeaning ? BIRTH.meaningMatch : BIRTH.topicMatch) ? m.topic : null;
+    if (cand.child) cand.from = cand.child.parent;
     if (!cand.topic) cand.question = (await ask('new question', PROMPTS.question(cand.label), { ...opts, format: QUESTION, temperature: 0 }))?.question?.trim();
     // the side is only needed for the clash check (and the line-based rules' placing); off, it saves two calls
     x.lean = BIRTH.clash ? await leanOn(sim, sim.topics.find(t => t.id === cand.topic), cand.label, opts) : 0;
@@ -703,6 +753,7 @@ async function assess(sim, cat, rec, x, A, B, who_, opts) {
   if (who === STRANGER) {   // the player's claim: born into the village through the villager who heard it
     const e = cat.birth({ label: cand.label, topic: cand.topic, newTopic: cand.newTopic, value: cand.value, from: cand.from,
       origin: { kind: 'player', t: rec.t, by: 'you', with: partner.id, excerpt: theirLines } });
+    if (cand.child) { e.family = cand.child.family; e.parent = cand.child.parent; e.rel = cand.child.rel; }
     sim.whisper(partner.id, e.id, tellStrength(sim, partner.id) * (strength ? BIRTH.dullStrength : 1), 'told by you');
     cand.outcome = 'born'; cand.claim = e.id;
     return cand;
@@ -710,6 +761,7 @@ async function assess(sim, cat, rec, x, A, B, who_, opts) {
   cand.aboutSelf = aboutSelf(who, cand.label);
   const e = cat.birth({ label: cand.label, topic: cand.topic, newTopic: cand.newTopic, value: cand.value, from: cand.from, about: cand.aboutSelf ? who.id : undefined, origin: {
     kind: 'conversation', t: rec.t, by: who.id, with: partner.id, excerpt: theirLines, why: j?.reason } });
+  if (cand.child) { e.family = cand.child.family; e.parent = cand.child.parent; e.rel = cand.child.rel; }
   sim.whisper(who.id, e.id, cand.aboutSelf ? BIRTH.selfStrength : strength ?? BIRTH.inventorStrength, 'born');
   if (strength) sim.baseClaims.get(e.id).dull = true;   // born weak by the gossip check: left out of the village's hot talk
   cand.outcome = 'born'; cand.claim = e.id;
