@@ -1,7 +1,8 @@
 // Mechanical checks of a match (no LLM): node tests/minds/romance.mjs
 import { Sim } from '../../src/sim.js';
 import { LORE_RICH } from '../../src/scenario.js';
-import { MIND, mindOf, wed, MATCH } from '../../src/minds.js';
+import { MIND, mindOf, wed, MATCH, setGoal as setGoalFor0 } from '../../src/minds.js';
+const setGoalFor = (s, id, aim) => setGoalFor0(s, id, { aim, strength: 0.9 });
 import { isCommon, commonText } from '../../src/ledger.js';
 import { WORLD, createWorld } from '../../src/world/world.js';
 import { sexOf } from '../../src/village.js';
@@ -29,6 +30,10 @@ check('one lives in the other\'s house now', a.home === b.home);
 check('the village knows: in the setting', isCommon(s, e) && commonText(s).includes('were wed'), commonText(s));
 check('the rival\'s hope is over, and they are angry', !mindOf(s, rival.id).goal && mindOf(s, rival.id).mood?.kind === 'angry');
 check('both remember it', [a, b].every(x => mindOf(s, x.id).memory.some(m => /were wed/.test(m.text))));
+console.log('no same-sex courting');
+{ const [x, y] = s.agents.filter(o => o.role !== 'child' && sexOf(o) === 'm');
+  const before = mindOf(s, x.id).goal;
+  check('a goal to marry someone of one\'s own sex does not form', mindOf(s, x.id).goal === before && !(await setGoalFor(s, x.id, `marry ${y.name}`))); }
 console.log('births follow (world)');
 { WORLD.on = true; const w = new Sim({ seed: 19, scenario: LORE_RICH, pop: { adults: 3 } }); w.world = createWorld(w);
   const sg = w.agents.filter(x => x.lore && /unmarried/.test(x.lore.public)), m = sg.find(x => sexOf(x) === 'm'), f = sg.find(x => sexOf(x) === 'f');

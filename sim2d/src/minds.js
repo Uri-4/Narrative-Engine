@@ -245,8 +245,10 @@ export async function readMind(name, lines, opts = {}) {
 }
 
 // a villager takes up a goal: kept if stronger than the one they have; a group goal joins (or starts) a plotline
-async function setGoal(sim, id, g) {
+export async function setGoal(sim, id, g) {
   const m = mindOf(sim, id);
+  // no courting someone of one's own sex (the user, 19 Oct: no same-sex relationships in this setting)
+  if (MATCH.test(g.aim) && sim.agents.some(o => o.id !== id && sexOf(o) === sexOf(sim.agents[id]) && new RegExp(`\\b${first(o)}\\b`).test(g.aim))) return false;
   if (m.goal && m.goal.aim !== g.aim && g.strength < m.goal.strength + (g.part ? 0 : MIND.switchMargin)) return false;   // (won over in talk: no margin)
   // a refresh keeps what the goal has been through (step, repeats, said): rebuilt bare every 6 hours, its repeat count
   // never reached the limit and Isolde asked Wat the same thing 6 times (run v21-seek-g)
