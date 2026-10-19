@@ -22,6 +22,19 @@ function overheard(sim, cat) {
     .filter(c => c.claim && att[fam(c.claim)] && c.by !== 'you' && sim.agents[c.by])
     .map(c => `${sim.agents[c.by].name} to ${sim.agents[c.by === r.a ? r.b : r.a]?.name}: "${c.label}"`)).slice(-5);
 }
+// what became of the stories you touched: each meme family you engaged with, how many hold it, who it nudges, the goals and
+// plots grown from it (19 Oct, Uri: "I want to see more player interaction outcomes")
+function yourStories(sim, cat) {
+  const lens = sim.models.find(m => m.def.id === sim.lens) || sim.models[0], fam = id => cat.entries.get(id)?.family ?? id;
+  return Object.entries(sim.attention || {}).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([f, n]) => {
+    const root = cat.entries.get(f); if (!root) return null;
+    const members = cat.list().filter(e => fam(e.id) === f).map(e => e.id);
+    const hold = sim.agents.filter(a => !a.gone && a.role !== 'child' && members.includes(lens.inst.view(a.id, root.topic).dominant)).map(a => a.name.split(' ')[0]);
+    const nudged = Object.entries(sim.nudges || {}).filter(([, x]) => members.includes(x.from)).map(([i]) => sim.agents[i].name.split(' ')[0]);
+    const goals = Object.entries(sim.mind || {}).filter(([, m]) => m.goal && members.includes(m.goal.from)).map(([i, m]) => `${sim.agents[i].name.split(' ')[0]}: ${m.goal.aim}`);
+    return { story: root.label, versions: members.length, engaged: n, held_by: hold, nudged, goals };
+  }).filter(Boolean);
+}
 export function playState(sim, cat, n, last) {
   const live = (sim.plots || []).filter(p => p.status !== 'over');
   const top = cat.list().map(e => [e, Object.values(sim.history.at(-1)?.snap?.[sim.lens]?.[e.topic]?.dom || {}).length ? (sim.history.at(-1).snap[sim.lens][e.topic].dom[e.id] || 0) : 0])
@@ -29,7 +42,7 @@ export function playState(sim, cat, n, last) {
   return { turn: n, time: `day ${Math.floor(sim.t / 1440)} ${String(Math.floor(sim.t / 60) % 24).padStart(2, '0')}:${String(sim.t % 60).padStart(2, '0')}`,
     people: sim.agents.filter(a => !a.gone && a.role !== 'child').map(a => `${a.name} (${a.role}), ${whereOf(a)}`),
     setting: commonText(sim), saying: top, plots: live.map(p => `${p.aim} (${Object.keys(p.members).length})`), attention: sim.attention || {},
-    overheard: overheard(sim, cat), last };
+    overheard: overheard(sim, cat), yours: yourStories(sim, cat), last };
 }
 export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180) {
   mkdirSync(dir, { recursive: true });

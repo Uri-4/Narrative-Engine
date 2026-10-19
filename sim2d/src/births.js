@@ -331,6 +331,16 @@ export function wantsVoice(sim, e, rng) {
     const di = [e.speaker, e.listener].find(i => (sim.agents[i].drunk || 0) >= DRINK.drunk && Object.keys(sim.secrets?.[i] || {}).length);
     if (di != null) { const ts = Object.keys(sim.secrets[di]).filter(t => sim.topics.some(x => x.id === t)); if (ts.length) e.topic = ts[0]; e.drunk = true; return rng.chance(Math.min(1, BIRTH.chance * BIRTH.directorBoost)); }
   }
+  // (19 Oct, Uri: selection by player attention and the director) a talk where someone holds a meme of a meme family the
+  // player engaged with, on its question, is likelier voiced, by how much they engaged (up to the full boost at 5)
+  if (MEME.on && sim.attention) {
+    const lensM = sim.models.find(m => m.def.id === BIRTH.lens) || sim.models[0];
+    const fam = id => sim.cat?.entries?.get(id)?.family ?? id;
+    let bestT = null, bestA = 0;
+    for (const t of sim.topics) { if (t.open || !sim.attentionTopic?.[t.id]) continue;
+      for (const i of [e.speaker, e.listener]) { const d = lensM.inst.view(i, t.id).dominant, a = d ? sim.attention[fam(d)] || 0 : 0; if (a > bestA) { bestA = a; bestT = t.id; } } }
+    if (bestT) { e.topic = bestT; e.yours = true; return rng.chance(Math.min(1, BIRTH.chance * (1 + (BIRTH.directorBoost - 1) * Math.min(1, bestA / 5)))); }
+  }
   // the lord's talks are voiced more, by his heft (lord.js)
   if ([e.speaker, e.listener].some(i => isLord(sim.agents[i]))) return rng.chance(Math.min(1, BIRTH.chance * (1 + (BIRTH.directorBoost - 1) * LORD.heft)));
   if (BIRTH.director) {

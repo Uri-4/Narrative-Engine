@@ -165,6 +165,10 @@ for (let i = 0; i < days * 1440; i++) {
     if (r.timedOut) log(`   ☞ (turn ${play.n - 1}: no move in time, passed)`);
     if (r.quit) break;
     play.last = r;
+    // what became of your stories (the turn file has it too: src/play.js)
+    { const st = JSON.parse(readFileSync(`${args.play}/turn-${play.n - 1}.json`, 'utf8'));
+      for (const y of st.yours || []) log(`   ☞ your story "${y.story}" (${y.versions} versions, engaged ${y.engaged}×): held by ${y.held_by.length}${y.nudged.length ? `, nudging ${y.nudged.join(', ')}` : ''}${y.goals.length ? `, goals: ${y.goals.join('; ')}` : ''}`);
+      for (const o of st.overheard || []) log(`   ☞ overheard: ${o}`); }
     for (const x of r.said || []) log(`   ☞ you → ${r.to}: ${x.you}\n   ☞ ${r.to?.split(' ')[0]}: ${x.them}${x.left ? ' [walks off]' : ''}${x.claims.length ? '\n' + x.claims.map(c => '     ⇒ ' + c).join('\n') : ''}`);
   }
   if (sim.t % 1440 === 0) {

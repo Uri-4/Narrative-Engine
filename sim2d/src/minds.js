@@ -253,9 +253,16 @@ export async function hearMinds(sim, rec, opts = {}, cat = null) {
   await stepOutcome(sim, rec, opts, cat);
 }
 // how widely a belief must be held to be a strong thread: less for one the player started or keeps telling, by their weight
-const fromPC = (sim, cid) => sim.baseClaims.get(cid)?.by === 'you' || !!sim.cat?.entries?.get(cid)?.pursued || mentionsName(sim, sim.baseClaims.get(cid)?.label);   // (or names the stranger: pcname.js)
+// (19 Oct, Uri: more outcomes from what the player does; selection by their attention) a story counts as the player's if
+// they started it, pursued it, it names them, or it's in a meme family they started or engaged with: villagers' retellings
+// of your rumour carry your weight too, more the more you've engaged with it
+const famRootOf = (sim, cid) => sim.cat?.entries?.get(cid)?.family ?? cid;
+const famAttention = (sim, cid) => sim.attention?.[famRootOf(sim, cid)] || 0;
+const fromPC = (sim, cid) => sim.baseClaims.get(cid)?.by === 'you' || sim.cat?.entries?.get(famRootOf(sim, cid))?.origin?.by === 'you' || famAttention(sim, cid) > 0
+  || !!sim.cat?.entries?.get(cid)?.pursued || mentionsName(sim, sim.baseClaims.get(cid)?.label);   // (or names the stranger: pcname.js)
 export const hotShareOf = (sim, cid) => { if (!fromPC(sim, cid)) return MIND.hotShare;
-  const w = MIND.pcWeight * (mentionsName(sim, sim.baseClaims.get(cid)?.label) ? PCNAME.strength : 1);   // (about the stranger by name: stronger still)
+  const w = MIND.pcWeight * (mentionsName(sim, sim.baseClaims.get(cid)?.label) ? PCNAME.strength : 1)   // (about the stranger by name: stronger still)
+    * (1 + MEME.attention * Math.log1p(famAttention(sim, cid)));   // (and the more you've engaged with it: memes.js)
   return w > 0 ? Math.min(0.95, Math.max(0.05, MIND.hotShare / w)) : Infinity; };
 const sureBeliever = (sim, id) => {
   const lens = lensOf(sim), snap = sim.history.at(-1)?.snap?.[lens.def.id] || {};
