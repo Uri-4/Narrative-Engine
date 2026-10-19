@@ -23,6 +23,8 @@ import { fondText, unwed, canFond, FOND } from './fondness.js';
 export const MIND = {
   on: false,
   hotShare: 0.3,       // a belief is a strong thread once this share of the village holds it as their main view
+  nudgeShare: 0.1,     // (the user, 19 Oct: goals from one person or a small group) a belief held by this share is enough to nudge its sure, driven believers (PLACEHOLDER)
+  nudgeDrive: 0.45,    // ...those driven at least this much (driveOf)
   minConviction: 0.5,  // ...and only its believers at least this sure take up the goal
   goalFloor: 0.25,     // a goal fading below this is dropped
   goalFade: 0.85,      // goal strength kept per day (unless something feeds it)
@@ -113,6 +115,8 @@ export function mindText(sim, a) {
     const step = m.goal.step || (plot && mindOf(sim, starterOf(plot))?.goal?.step);
     if (step) out.push(m.goal.step ? `Your next step: ${step.text}.` : `The plan: ${step.text}.`);
   }
+  const n = !m.goal && sim.nudges?.[a.id];
+  if (n && !sim.baseClaims.get(n.from)?.gone) out.push(`You are sure that ${n.why.replace(/\.$/, '')}. Someone who thinks so might want to ${n.aim}; if that is you, say so.`);
   if (m.memory.length) out.push(`Lately: ${m.memory.map(x => x.text).join(' ')}`);
   const known = knownText(sim, a.id);
   if (known) out.push(`What you know has happened: ${known}.`);
@@ -174,7 +178,7 @@ export async function hearMinds(sim, rec, opts = {}, cat = null) {
     const lines = rec.dialogue.split('\n').filter(l => l.toLowerCase().startsWith(first(who).toLowerCase() + ':'));
     if (!lines.length) continue;
     const m = mindOf(sim, who.id);
-    if (MIND.gate && !DECLARE.test(lines.join(' ')) && !m.goal && !sureBeliever(sim, who.id)) { rec.mindsSkipped = (rec.mindsSkipped || 0) + 1; continue; }
+    if (MIND.gate && !DECLARE.test(lines.join(' ')) && !m.goal && !sim.nudges?.[who.id] && !sureBeliever(sim, who.id)) { rec.mindsSkipped = (rec.mindsSkipped || 0) + 1; continue; }
     const r = await readMind(first(who), lines, { ...opts, names: sim.agents.map(first) });
     rec.mindsRead = (rec.mindsRead || 0) + 1;
     if (!r) continue;
@@ -188,8 +192,11 @@ export async function hearMinds(sim, rec, opts = {}, cat = null) {
     if (r.aim && m.goal) { m.goal.strength = Math.max(m.goal.strength, MIND.declared); m.goal.said = (m.goal.said || 0) + 1; rec.minds.push({ who: who.id, said: r.aim }); }
     else if (r.aim && !(await actionable(r.aim, opts)).ok) { (sim.unactionable ||= []).push({ t: sim.t, who: who.id, aim: r.aim }); rec.minds.push({ who: who.id, said: r.aim, unactionable: true }); }
     else if (r.aim) {
-      const topic = rec.topic && !sim.topics.find(t => t.id === rec.topic)?.open ? rec.topic : null;
-      await setGoal(sim, who.id, { aim: r.aim, group: r.group, topic, from: null, strength: MIND.declared, why: 'said it' });
+      const topic = rec.topic && !sim.topics.find(t => t.id === rec.topic)?.open ? rec.topic : null, n = sim.nudges?.[who.id];
+      // (what they said may be the thread's aim in their own words: it keeps the thread, so its believers share one plotline)
+      const fromNudge = n && (n.topic === topic || r.aim === n.aim) ? n : null;
+      await setGoal(sim, who.id, { aim: r.aim, group: r.group || !!fromNudge?.group, topic: topic || fromNudge?.topic || null, from: fromNudge?.from || null, strength: MIND.declared, why: 'said it' });
+      if (sim.nudges) delete sim.nudges[who.id];
       rec.minds.push({ who: who.id, goal: r.aim, group: r.group });
     }
     // the other one heard them say it (unless this is the speaker's step talk with them: that's settled in stepOutcome)
@@ -354,9 +361,10 @@ export async function updateMinds(sim, opts = {}) {
   const lens = lensOf(sim), snap = sim.history.at(-1)?.snap?.[lens.def.id] || {};
   sim.threadGoals ||= {};
   const granted = [];
+  sim.nudges = {};   // (looked at afresh: a belief no longer held nudges no one)
   for (const t of sim.topics.filter(t => !t.open)) for (const [cid, share] of Object.entries(snap[t.id]?.dom || {})) {
     const c = sim.baseClaims.get(cid);
-    if (share < hotShareOf(sim, cid) || !c || c.doubt || c.dull || c.gone) continue;
+    if (share < hotShareOf(sim, cid) * MIND.nudgeShare / MIND.hotShare || !c || c.doubt || c.dull || c.gone) continue;
     // one aim per thread, asked once: what someone who believes this would want done
     if (!(cid in sim.threadGoals)) {
       const g = await threadAim(c.label, { ...opts, names: sim.agents.map(first) });
@@ -366,16 +374,19 @@ export async function updateMinds(sim, opts = {}) {
     }
     const g = sim.threadGoals[cid];
     if (!g) continue;
+    // (the user, 19 Oct: goals are not handed out) a sure, driven believer is only nudged: what someone who thinks so might
+    // want done goes into their prompt (mindText); a goal forms if they say they mean to (hearMinds)
     for (const a of sim.agents) {
-      if (a.role === 'child') continue;
+      if (a.role === 'child' || mindOf(sim, a.id).goal) continue;
       const v = lens.inst.view(a.id, t.id), d = sim.dispositions[a.id], mood = mindOf(sim, a.id).mood;
       if (v.dominant !== cid || v.conviction < MIND.minConviction) continue;
-      if (g.target && new RegExp(`\\b${first(a)}\\b`, 'i').test(g.target)) continue;   // no one takes up a goal against themselves
+      if (g.target && new RegExp(`\\b${first(a)}\\b`, 'i').test(g.target)) continue;   // (not a goal against themselves)
       if (aboutSelf(a, g.aim)) continue;
       if (sim.goalOver?.[cid]?.[a.id] != null) continue;   // they've been through it already
       const drive = driveOf(v.conviction, d, mood);
-      if (drive < 0.45) continue;
-      if (await setGoal(sim, a.id, { aim: g.aim, target: g.target, group: g.group, topic: t.id, from: cid, strength: Math.min(1, drive), why: c.label })) granted.push({ who: a.id, aim: g.aim });
+      if (drive < MIND.nudgeDrive) continue;
+      const n = (sim.nudges ||= {})[a.id];
+      if (!n || n.drive < drive) { sim.nudges[a.id] = { aim: g.aim, why: c.label, from: cid, topic: t.id, group: g.group, drive, t: sim.t }; granted.push({ who: a.id, nudged: g.aim }); }
     }
   }
   if (MIND.news) granted.push(...(await reactToNews(sim)));
