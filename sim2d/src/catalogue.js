@@ -156,9 +156,14 @@ export class Meaning {
     if (!v) return null;
     this.add(v);
     const me = this.centred(v);
+    // (19 Oct, p3: the steward's 18 memes landed on 11 questions, "Ceolwulf takes food rent unfairly" under "the dispute
+    // between Wulfhere and Beorn") a claim about someone doesn't join a question that names others and not them
+    const names = this.sim.agents.map(a => a.name.split(' ')[0]), named = t => names.filter(n => new RegExp(`\\b${n}\\b`).test(t));
+    const mine = named(text);
     let best = null, score = -1;
     for (const t of this.sim.topics) {
       if (t.open) continue;
+      if (mine.length) { const theirs = named(t.label); if (theirs.length && !theirs.some(n => mine.includes(n))) continue; }
       // compared with the claim that raised the question (its earliest surviving one), not its closest claim: a question
       // with many claims always had one close enough, so after day 4 of a 12-day run (v11) no new question formed and
       // the big ones became catch-alls ("Emma's farm" took all harvest talk). Founding claim at 0.25, replayed on v11's

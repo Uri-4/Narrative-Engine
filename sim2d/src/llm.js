@@ -125,7 +125,7 @@ export async function villagerReply(agent, system, history, playerText, tone = {
     { role: 'system', content: sys },
     ...history.slice(-12),
     { role: 'user', content: note ? `${playerText}\n${note}` : playerText },
-  ], { temperature: 0.8, repeat_penalty: 1.15, num_predict: tone.maxTokens || 150 });
+  ], { temperature: 0.8, repeat_penalty: 1.15, num_predict: tone.maxTokens || 100 });
   if (reply === null) return '...';
   // ending the talk is theirs to do (chat.js): a reply ending "[leaves]" says they turn away (LLM.left, read by the caller)
   LLM.left = /\[\s*leaves?\s*\]/i.test(reply); reply = reply.replace(/\[\s*leaves?\s*\]/gi, ' ');

@@ -80,7 +80,7 @@ export function toneNote(text, d) {
   if (RUDE.test(text) || shouting) return { note: `(The stranger said that angrily, rudely. ${r ? `You react as you do: ${r.angry}.` : 'React to their manner.'})` };
   if (words <= 3) return { note: `(The stranger said only that: curt, a word or two. ${r ? `You react as you do: ${r.terse}.` : 'Keep it short.'})`,
     maxTokens: d && (d.wariness > 0.62 || !(d.credulity > 0.62 || d.wariness < 0.38)) ? 28 : 70 };
-  if (words >= 45) return { note: `(The stranger spoke at length. ${r ? `You react as you do: ${r.long}.` : 'You may answer more fully.'})`, maxTokens: 220 };
+  if (words >= 45) return { note: `(The stranger spoke at length. ${r ? `You react as you do: ${r.long}.` : 'You may answer more fully.'})`, maxTokens: 110 };
   return { note: '' };
 }
 
@@ -189,6 +189,6 @@ function replyShape(feels, anger, at) {
   const share = anger / at;
   if (feels === 'furious' || feels === 'angry' || share > 0.6) return { note: 'You are angry with this stranger: answer curtly, a few words or one short sentence at most.', maxTokens: 28 };
   if (feels === 'annoyed' || share > 0.3) return { note: 'You are put out with this stranger: keep it short and cool, a sentence or two.', maxTokens: 60 };
-  if (feels === 'pleased') return { note: 'You warm to this stranger: answer openly and more fully than usual.', maxTokens: 220 };
+  if (feels === 'pleased') return { note: 'You warm to this stranger: answer openly and more fully than usual.', maxTokens: 110 };
   return {};
 }

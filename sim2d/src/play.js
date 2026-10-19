@@ -13,13 +13,23 @@ import { towardYou, noteChat, familiarity } from './familiar.js';
 
 const PLACES = { tavern: 'in the alehouse', chapel: 'in the chapel', manor: 'at the hall', smithy: 'at the smithy', house: 'at home' };
 const whereOf = a => a.inside ? PLACES[a.inside.kind] || `in the ${a.inside.kind}` : a.busy && a.talkingWith >= 0 ? 'talking with someone' : a.goalKey || 'about';
+// what you'd catch around the village since your last turn: villagers passing on memes of the meme families you've
+// engaged with (19 Oct: the best moment is hearing your own rumour come back from someone you never told)
+function overheard(sim, cat) {
+  const since = sim.playSeen ?? -1, att = sim.attention || {}, fam = id => cat.entries.get(id)?.family ?? id;
+  sim.playSeen = sim.t;
+  return cat.talks.filter(r => r.t > since && r.a !== 'you' && r.b !== 'you').flatMap(r => (r.candidates || [])
+    .filter(c => c.claim && att[fam(c.claim)] && c.by !== 'you' && sim.agents[c.by])
+    .map(c => `${sim.agents[c.by].name} to ${sim.agents[c.by === r.a ? r.b : r.a]?.name}: "${c.label}"`)).slice(-5);
+}
 export function playState(sim, cat, n, last) {
   const live = (sim.plots || []).filter(p => p.status !== 'over');
   const top = cat.list().map(e => [e, Object.values(sim.history.at(-1)?.snap?.[sim.lens]?.[e.topic]?.dom || {}).length ? (sim.history.at(-1).snap[sim.lens][e.topic].dom[e.id] || 0) : 0])
     .sort((a, b) => b[1] - a[1]).slice(0, 8).map(([e, sh]) => `${e.label} (${Math.round(sh * 100)}% hold it)`);
   return { turn: n, time: `day ${Math.floor(sim.t / 1440)} ${String(Math.floor(sim.t / 60) % 24).padStart(2, '0')}:${String(sim.t % 60).padStart(2, '0')}`,
     people: sim.agents.filter(a => !a.gone && a.role !== 'child').map(a => `${a.name} (${a.role}), ${whereOf(a)}`),
-    setting: commonText(sim), saying: top, plots: live.map(p => `${p.aim} (${Object.keys(p.members).length})`), attention: sim.attention || {}, last };
+    setting: commonText(sim), saying: top, plots: live.map(p => `${p.aim} (${Object.keys(p.members).length})`), attention: sim.attention || {},
+    overheard: overheard(sim, cat), last };
 }
 export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180) {
   mkdirSync(dir, { recursive: true });

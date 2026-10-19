@@ -52,6 +52,7 @@ export const MIND = {
                        // believer of a strong thread, or holding a goal); most conversations are on hot questions, so
                        // gating on the question saved nothing
   planModel: 'qwen2.5:7b',   // the planner's model (null: the default)
+  planSmall: true,     // ...only for leaders of standing (MIND.deliberate) and the lord; the rest plan with the small model
   stepChance: 0.7,     // chance a meeting with the person your step names is voiced
   staleDays: 1,        // a step not done in this long is planned again
   actionable: false,   // a goal forms only if the planner model judges it can be pursued with the moves the sim has (talk moves).
@@ -414,7 +415,11 @@ export async function updateMinds(sim, opts = {}) {
   sim.threadGoals ||= {};
   const granted = [];
   sim.nudges = {};   // (looked at afresh: a belief no longer held nudges no one)
-  for (const t of sim.topics.filter(t => !t.open)) for (const [cid, share] of Object.entries(snap[t.id]?.dom || {})) {
+  // (memetics, 19 Oct: a meme family's believers on a question count together, under its root meme; p3's steward story was
+  // spread over versions none of which reached the bar)
+  const famOf = id => (opts.cat || sim.cat)?.entries?.get(id)?.family ?? id;
+  for (const t of sim.topics.filter(t => !t.open)) for (const [cid, share] of Object.entries(Object.entries(snap[t.id]?.dom || {})
+      .reduce((m, [id, x]) => { const f = sim.baseClaims.get(famOf(id)) ? famOf(id) : id; m[f] = (m[f] || 0) + x; return m; }, {}))) {
     const c = sim.baseClaims.get(cid);
     if (share < hotShareOf(sim, cid) * MIND.nudgeShare / MIND.hotShare || !c || c.doubt || c.dull || c.gone || c.plan) continue;
     // one aim per thread, asked once: what someone who believes this would want done
@@ -434,7 +439,7 @@ export async function updateMinds(sim, opts = {}) {
     for (const a of sim.agents) {
       if (a.role === 'child' || mindOf(sim, a.id).goal) continue;
       const v = lens.inst.view(a.id, t.id), d = sim.dispositions[a.id], mood = mindOf(sim, a.id).mood;
-      if (v.dominant !== cid || v.conviction < MIND.minConviction) continue;
+      if (!v.dominant || famOf(v.dominant) !== cid && v.dominant !== cid || v.conviction < MIND.minConviction) continue;
       if (g.target && new RegExp(`\\b${first(a)}\\b`, 'i').test(g.target)) continue;   // (not a goal against themselves)
       if (aboutSelf(a, g.aim)) continue;
       if (sim.goalOver?.[cid]?.[a.id] != null) continue;   // they've been through it already
@@ -608,7 +613,10 @@ export async function planStep(sim, id, opts = {}) {
   const msgs = planPrompt(sim, id);
   if (deep) msgs[0].content += `\nthinking: first think it through in a few sentences: who is with you and against you, what you know, ` +
     `what has failed, and which step would move things most. Then choose.`;
-  const r = await generate(msgs, { format: planSchema(sim, deep, id), temperature: 0.3, seed: opts.seed, model: MIND.planModel || undefined, max: deep ? 400 : undefined });
+  // (surgical compute, 19 Oct: the bigger model plans for leaders of standing and the lord; everyone else plans with the
+  // small one. p3's looks took 44 s each, mostly the 7B planning twelve goals)
+  const big = !MIND.planSmall || deep;
+  const r = await generate(msgs, { format: planSchema(sim, deep, id), temperature: 0.3, seed: opts.seed, model: big ? MIND.planModel || undefined : undefined, max: deep ? 400 : undefined });
   if (r?.move === 'done') return { move: 'done', text: r.step?.trim() || 'stop', t: sim.t };
   if (!r?.step?.trim()) return null;
   if (DEEDS[r.move]) {   // a deed: at a villager, or at a kind of thing the world has
