@@ -54,7 +54,6 @@ export const MIND = {
   deliberate: 0.5,     // standing from which a leader's planner thinks it through first (more tokens, a better plan)
   chooser: null,       // (tests: a stand-in for the model in choose())
   fractureGap: 3,      // days after a split before the same plotline (or its splinter) can split again: w12 and long-b split one plot 3-4 times in 2-3 days, leaving one-person splinters. PLACEHOLDER
-  secretBase: 0.1,     // chance someone who did or saw a step keeps it to themselves, before what's at stake for them (keepSecret)
   pcWeight: 1,         // the player's narrative weight (the user's note 7, 17 Oct): how hard what you tell a villager lands, and how few
                        // need hold a story you started or keep telling for it to give goals (hotShare / weight). 0 = you don't count. PLACEHOLDER
   kinHear: true,       // the kin of someone killed, driven out or harmed know of it at once (the user, 17 Oct: a toggle; --kin-hear=false)
@@ -878,21 +877,21 @@ export function deedDone(sim, id, { result = '', text, did = [id], to = [], saw 
 // a world module gives someone a goal (a kin's vengeance, a raider's purpose): the same rules as any goal
 export const giveGoal = (sim, id, g) => setGoal(sim, id, { strength: 0.7, group: true, topic: null, from: null, ...g });
 const MOVE_SEEN = { confront: 'confront', tell: 'go to', ask: 'questioning', convince: 'trying to win over', question: 'questioning' };
-// questioned hard, someone may give up a secret (keepSecret): likelier the more standing the questioner has and the more
-// of their side are there, less the warier the questioned. The questioner then knows it; it's no longer kept from them.
-// PLACEHOLDER weights
-function pressSecret(sim, x, y) {
+// questioned hard, someone may give up a secret (keepSecret): theirs to choose, in character, knowing who asks, the questioner's
+// standing and how many of their side stood there (the user, 19 Oct). The questioner then knows it; it's no longer kept from them.
+async function pressSecret(sim, x, y, opts = {}) {
   const kept = Object.entries(sim.secrets?.[y] || {});
   if (!kept.length) return null;
-  const plot = mindOf(sim, x).goal?.plot && sim.plots?.find(p => p.id === mindOf(sim, x).goal.plot);
+  const X = sim.agents[x], plot = mindOf(sim, x).goal?.plot && sim.plots?.find(p => p.id === mindOf(sim, x).goal.plot);
   const with_ = plot ? witnesses(sim, x, y).filter(k => plot.members[k]).length : 0;
-  const p = Math.max(0.05, 0.25 + 0.3 * standingOf(sim, x) + 0.15 * with_ - 0.3 * sim.dispositions[y].wariness);
-  if (!makeRng(hashSeed(sim.seed, `press ${sim.t} ${x} ${y}`)).chance(p)) return null;
   const [topic, sec] = kept[0];
+  const c = await choose(sim, sim.agents[y], `${X.name} questioned you hard.${standingOf(sim, x) >= 0.4 ? ` ${first(X)} has a following now.` : ''}${with_ ? ` ${with_} of ${first(X)}'s side stood by.` : ''} ` +
+    `You have kept to yourself that ${sec.text.replace(/^./, ch => ch.toLowerCase())}.\nWill you keep it, or give it up?`, ['keep it', 'give it up'], opts);
+  if (c.choice !== 'give it up') return null;
   delete sim.secrets[y][topic];
   const e = sim.ledger?.find(l => l.id === sec.entry);
   if (e) know(e, x, 'was told', sim.t);
-  remember(sim, y, `On ${when(sim.t)} ${sim.agents[x].name} got it out of you: ${sec.text}.`);
+  remember(sim, y, `On ${when(sim.t)} you told ${X.name}: ${sec.text}.`);
   return sec.text;
 }
 async function stepOutcome(sim, rec, opts, cat) {
@@ -926,10 +925,10 @@ async function stepOutcome(sim, rec, opts, cat) {
     const reply = rec.dialogue.split('\n').filter(l => l.toLowerCase().startsWith(first(Y).toLowerCase() + ':')).map(l => l.slice(l.indexOf(':') + 1).trim());
     const words = reply.length ? ` ${first(Y)} said: "${reply.join(' ').split(/\s+/).slice(0, 30).join(' ')}${reply.join(' ').split(/\s+/).length > 30 ? '...' : ''}"` : '';
     remember(sim, x, `On ${when(sim.t)} you ${st.text.replace(/^./, c => c.toLowerCase())}${result ? `: ${first(Y)} ${result}` : ''}.${words}`);
-    if (st.move === 'question') { const got = pressSecret(sim, x, y); result = got ? `admitted that ${got.replace(/^./, c => c.toLowerCase())}` : 'gave nothing away'; }
+    if (st.move === 'question') { const got = await pressSecret(sim, x, y, opts); result = got ? `admitted that ${got.replace(/^./, c => c.toLowerCase())}` : 'gave nothing away'; }
     if (st.move !== 'convince') remember(sim, y, `On ${when(sim.t)} ${X.name} came to you: ${st.move === 'confront' ? 'confronted you' : st.move === 'ask' ? 'asked what you knew' : st.move === 'question' ? 'questioned you hard' : 'told you'} about ${st.about || m.goal.aim}.`);
     rec.minds.push({ who: x, step: st.text, move: st.move, with: y, result });
-    if (cat) for (const w of news(sim, cat, rec, x, y, st, result, m.goal) || []) {
+    if (cat) for (const w of (await news(sim, cat, rec, x, y, st, result, m.goal, opts)) || []) {
       const r = await react(sim, w, goalShot(sim, x, m.goal), w === y ? `${X.name} came to you to ${m.goal.aim}` : `saw ${X.name} ${MOVE_SEEN[st.move]} ${Y.name}`);
       if (r) rec.minds.push({ ...r, reacted: true });
     }
@@ -947,7 +946,7 @@ export function witnesses(sim, x, y) {
   return sim.agents.filter(o => o.id !== x && o.id !== y &&
     (a.inside ? o.inside === a.inside : !o.inside && Math.hypot(o.x - a.x, o.y - a.y) <= MIND.witnessRadius)).map(o => o.id);
 }
-function news(sim, cat, rec, x, y, st, result, goal) {
+async function news(sim, cat, rec, x, y, st, result, goal, opts = {}) {
   if (!MIND.news) return;
   const X = sim.agents[x].name, Y = sim.agents[y].name, about = st.about || goal.aim;
   const [label, question] =
@@ -971,29 +970,29 @@ function news(sim, cat, rec, x, y, st, result, goal) {
   const le = record(sim, { kind: st.move, level: 'step', text: label, who: [x, y], claim: e.id, goal: goalShot(sim, x, goal), cause: causeOf(sim, x), after: goal.last || null,
     known: { [x]: 'did it', [y]: 'was there', ...Object.fromEntries(seen.map(w => [w, 'saw it'])) } });
   goal.last = le.id;
-  for (const k of [x, y, ...seen]) keepSecret(sim, k, le, x, y, goal);
+  for (const k of [x, y, ...seen]) await keepSecret(sim, k, le, x, y, goal, opts);
   (rec.news ||= []).push({ claim: e.id, label: e.label, again: !!known, witnesses: seen });
   return [y, ...seen];
 }
 
-// ── secrets: someone who did or saw a step may keep it to themselves (the user's rule, 16 Oct). Likelier the more it costs
-// them or theirs to have it known: it was done to them, or by or to their kin; they're in on the scheme it served (plotters
-// keep their recruiting quiet); a stand against is risky. Scaled by how wary they are. A kept secret is never passed on
-// (sim.js skips their side of talk on its question), and their prompt says they keep it to themselves.
-// PLACEHOLDER weights
-function keepSecret(sim, k, e, x, y, goal) {
-  const a = sim.agents[k], d = sim.dispositions[k], kin = o => sim.agents[o].family === a.family && o !== k;
+// ── secrets: someone who did or saw a step may keep it to themselves (the user's rule, 16 Oct). Whether they do is theirs, by
+// their character and what it is (the user, 19 Oct): those with a stake in it are asked, in character: it was done to them, or
+// by or to their kin, or they're in on the scheme it served. A bystander with nothing at stake isn't asked (56 bystanders' secrets
+// by day 4 of run w2 choked the news). A kept secret is never passed on (sim.js skips their side of talk on its question), and
+// their prompt says they keep it to themselves.
+async function keepSecret(sim, k, e, x, y, goal, opts = {}) {
+  const a = sim.agents[k], kin = o => sim.agents[o].family === a.family && o !== k;
   const plot = goal.plot && sim.plots?.find(p => p.id === goal.plot);
-  // a bystander with no stake rarely keeps quiet (56 secrets by day 4 of run w2, most of them onlookers', choked the news)
-  const stake = k === x || k === y || kin(x) || kin(y) || !!plot?.members[k];
-  let p = (stake ? MIND.secretBase : MIND.secretBase / 4) + (k === y ? 0.35 : 0) + (kin(x) || kin(y) ? 0.25 : 0) + ((k === x || plot?.members[k]) && e.kind === 'convince' ? 0.3 : 0) + (goal.vs ? 0.15 : 0);
-  p *= 0.5 + d.wariness;
-  if (!e.claim || !makeRng(hashSeed(sim.seed, `secret ${e.id} ${k}`)).chance(Math.min(0.9, p))) return false;
+  const stake = [k === x && 'You did it.', k === y && 'It was done to you.', kin(x) && `${sim.agents[x].name} is your kin.`, kin(y) && `${sim.agents[y].name} is your kin.`,
+    plot?.members[k] && k !== x && `You are in on ${sim.agents[x].name}'s plan to ${goal.aim}.`, goal.vs && 'It was a stand against someone.'].filter(Boolean);
+  if (!stake.length || !e.claim) return false;
   const topic = sim.baseClaims.get(e.claim)?.topic;
   if (!topic) return false;
+  const c = await choose(sim, a, `Just now: ${e.text}. ${stake.join(' ')} ${k !== x && k !== y ? 'You saw it.' : ''}\nWill you keep it to yourself, or speak of it when it comes up?`, ['keep it to myself', 'speak of it'], opts);
+  if (c.choice !== 'keep it to myself') return false;
   ((sim.secrets ||= {})[k] ||= {})[topic] = { entry: e.id, claim: e.claim, text: e.text, t: sim.t };
   e.known[k].secret = true;
-  remember(sim, k, `On ${when(sim.t)} you resolved to keep quiet that ${e.text.replace(/^./, c => c.toLowerCase())}.`);
+  remember(sim, k, `On ${when(sim.t)} you resolved to keep quiet that ${e.text.replace(/^./, c => c.toLowerCase())}${c.why ? ` (${c.why})` : ''}.`);
   return true;
 }
 export const secretsText = (sim, id) => Object.values(sim.secrets?.[id] || {}).map(s => s.text).slice(-3).join('; ');
