@@ -5,6 +5,8 @@ import { parseMap } from './map.js';
 import { createVillage, MIN_PER_DAY, oeScenario } from './village.js';
 import { Claims } from './claims.js';
 import { applyLore } from './lore.js';
+import { createLord } from './lord.js';
+import { drinkLore, tickDrink } from './drink.js';
 import { noteFondness, fadeFondness, seekFondly } from './fondness.js';
 import { MODELS } from './models/index.js';
 import { makeDispositions } from './dispositions.js';
@@ -72,6 +74,9 @@ export class Sim {
     this.lens = null; this.communal = []; this.communalShare = 0.8; this.communalLose = 0.5; this.communalDays = 2; this.communalRun = new Map();
     this.minds = this.agents.map(() => []);   // per villager: { t, model, topic, from, to } when their main view changes
     this.lastMind = {};
+    createLord(this);   // the lord at the manor (lord.js), in a setting with lore
+    for (const a of this.agents) a.drink = this.dispositions[a.id]?.drink;   // (their evenings: village.js)
+    drinkLore(this);
     this.pendingEvents = scenario.events.map((e, i) => ({ ...e, i, targets: this.resolve(e.who, i) }));
     this.fireEvents();
     this.record();
@@ -83,6 +88,7 @@ export class Sim {
     a.px ??= a.x; a.py ??= a.y; a.goal ??= Math.round(a.y) * this.map.W + Math.round(a.x); a.anchor ??= a.goal;
     this.agents.push(a);
     this.dispositions[a.id] = spec.disposition || makeDispositions([a], hashSeed(this.seed, 'newcomer', a.id))[0];
+    a.drink ??= this.dispositions[a.id].drink;
     this.minds[a.id] = [];
     return a;
   }
@@ -148,7 +154,8 @@ export class Sim {
       this.pushLog(e);
       this.onEncounter?.(e);
     }
-    noteFondness(this, events);   // unmarried villagers who keep meeting may grow fond (fondness.js)
+    noteFondness(this, events);
+    tickDrink(this);   // (the tavern of an evening: drink.js)   // unmarried villagers who keep meeting may grow fond (fondness.js)
     this.world?.tick(this.t);   // bodies, creatures, deeds, births and deaths (world version; off unless WORLD.on)
     for (const m of this.models) m.inst.tick();
     this.fireEvents();

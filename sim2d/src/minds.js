@@ -19,6 +19,8 @@ import { mentionsName, PCNAME } from './pcname.js';
 import { sexOf, kinText } from './village.js';
 import { describeDisposition } from './dispositions.js';
 import { fondText, unwed, canFond, FOND } from './fondness.js';
+import { drinkText } from './drink.js';
+import { heftOf, isLord } from './lord.js';
 
 export const MIND = {
   on: false,
@@ -92,7 +94,7 @@ export function mindOf(sim, id) {
   return sim.mind[id] ||= { mood: null, goal: null, memory: [] };
 }
 // (a leader with standing remembers more: up to 12 lines)
-export const remember = (sim, id, text) => { const m = mindOf(sim, id); m.memory.push({ t: sim.t, text }); if (m.memory.length > 6 + Math.round(6 * standingOf(sim, id))) m.memory.shift(); };
+export const remember = (sim, id, text) => { const m = mindOf(sim, id); m.memory.push({ t: sim.t, text }); if (m.memory.length > 6 + Math.round(6 * Math.max(standingOf(sim, id), heftOf(sim, id)))) m.memory.shift(); };   // (the lord too: lord.js)
 // ── standing (the user's rule, 16 Oct): the one who leads a strong plan becomes a fuller, abler character, more so the longer
 // the plan runs. 0..1, from how hard they hold it, how many are with them, how long it has run, and their influence (a belief
 // they started becoming what the village says: sim.js promoteCommunal). It buys them more compute and more weight:
@@ -124,7 +126,7 @@ export function voiceWeight(sim, id) {
 
 // ── what a villager's goal and mood add to their prompt
 export function mindText(sim, a) {
-  const fond = [fondText(sim, a), matchNudge(sim, a)].filter(Boolean).join(' ');   // (fondness, what a match could mean: with or without minds)
+  const fond = [drinkText(a), fondText(sim, a), matchNudge(sim, a)].filter(Boolean).join(' ');   // (drink: a plain fact, drink.js)   // (fondness, what a match could mean: with or without minds)
   if (!MIND.on) return fond;
   const m = mindOf(sim, a.id), out = fond ? [fond] : [];
   if (m.mood && m.mood.strength >= 0.3) out.push(`You are ${m.mood.strength > 0.7 ? 'deeply ' : ''}${m.mood.kind}.`);
@@ -472,9 +474,9 @@ const TALK_MOVES = new Set(['convince', 'ask', 'confront', 'tell', 'question']);
 // creature: "the wild hogs"). The world carries a deed out and reports back with deedDone().
 export const DEEDS = {};
 // (a deed at a kind names what's there: "hunt {person}" read as hunting a villager, and the planner never chose it)
-const movesNow = sim => { const { done, ...talk } = MOVES, kinds = (sim && MIND.targets?.(sim)) || [];
+const movesNow = (sim, id) => { const { done, ...talk } = MOVES, kinds = (sim && MIND.targets?.(sim)) || [];   // (id: a deed only some may do, lord.js decree)
   // (deeds first: listed after the talk moves, Qwen took "convince" every time, tests 16 Oct)
-  return { ...Object.fromEntries(Object.entries(DEEDS).filter(([, d]) => d.target !== 'kind' || kinds.length)
+  return { ...Object.fromEntries(Object.entries(DEEDS).filter(([, d]) => (d.target !== 'kind' || kinds.length) && (!d.who || (id != null && d.who(sim, id))))
     .map(([k, d]) => [k, d.target === 'kind' ? d.text.replace('{kind}', `${kinds.join(' or ')} (person: ${kinds.join(' / ')})`) : d.text])), ...talk, done }; };
 const PLACES = ['the tavern', 'the chapel', 'the manor', 'the smithy', 'the old well', 'the mill', 'the low fields', 'the eastern road', 'home'];
 // who has left the village for good: run w14, the plotters drove Hild out and went on planning to drive her out, and the
@@ -511,14 +513,14 @@ export function planPrompt(sim, id) {
       (same.length ? `, best one of those who think as you do` : `, someone who isn't against you and hasn't refused`) + ` (not someone already with you).\n` : '') +
     (withMe.length >= 2 ? `You have ${withMe.length} with you: enough to act now, not just gather more.\n` : '') +
     (Object.keys(DEEDS).length ? `Talk is not the only way: when talking has done what it can, or the matter is a deed, not a word, choose a deed.\n` : '') +
-    `Choose your next step, one of:\n${Object.entries(movesNow(sim)).map(([k, t]) => `- ${k}: ${t}`).join('\n')}\n` +
+    `Choose your next step, one of:\n${Object.entries(movesNow(sim, id)).map(([k, t]) => `- ${k}: ${t}`).join('\n')}\n` +
     `person: who or what it is aimed at (a name from the villagers${(MIND.targets?.(sim) || []).length ? `, or one of: ${MIND.targets(sim).join(', ')}` : ''}, or "none"); the move must be the one the step is: ` +
     `if the step is a hunt, the move is hunt; place: where, if it matters; about: what, in a few words; ` +
     `step: the step in at most 12 words, as you'd put it to yourself ("get Simon to stand with me at the reeve's door").` }];
 }
-const planSchema = (sim, deep) => ({ type: 'object', properties: {
+const planSchema = (sim, deep, id) => ({ type: 'object', properties: {
   ...(deep ? { thinking: { type: 'string' } } : {}),
-  move: { type: 'string', enum: Object.keys(movesNow(sim)) }, person: { type: 'string', enum: [...new Set([...sim.agents.filter(x => !x.gone && x.role !== 'child').map(x => x.name), ...(MIND.targets?.(sim) || []), 'none'])] },
+  move: { type: 'string', enum: Object.keys(movesNow(sim, id)) }, person: { type: 'string', enum: [...new Set([...sim.agents.filter(x => !x.gone && x.role !== 'child').map(x => x.name), ...(MIND.targets?.(sim) || []), 'none'])] },
   place: { type: 'string', enum: [...PLACES, 'none'] }, about: { type: 'string' }, step: { type: 'string' } },
   required: [...(deep ? ['thinking'] : []), 'move', 'person', 'place', 'about', 'step'] });
 // ── the objective: one thing that must come true next to bring the outcome closer (a state of affairs, not an action).
@@ -558,16 +560,16 @@ export async function planObjective(sim, id, opts = {}) {
 const circle = (sim, id) => { const g = mindOf(sim, id).goal, plot = g?.plot && sim.plots?.find(p => p.id === g.plot);
   return Object.fromEntries([id, ...(plot ? Object.keys(plot.members).map(Number) : [])].map(i => [i, i === id ? 'did it' : 'with them'])); };
 export async function planStep(sim, id, opts = {}) {
-  const deep = standingOf(sim, id) >= MIND.deliberate;
+  const deep = standingOf(sim, id) >= MIND.deliberate || isLord(sim.agents[id]);   // (the lord always thinks it through: lord.js)
   const msgs = planPrompt(sim, id);
   if (deep) msgs[0].content += `\nthinking: first think it through in a few sentences: who is with you and against you, what you know, ` +
     `what has failed, and which step would move things most. Then choose.`;
-  const r = await generate(msgs, { format: planSchema(sim, deep), temperature: 0.3, seed: opts.seed, model: MIND.planModel || undefined, max: deep ? 400 : undefined });
+  const r = await generate(msgs, { format: planSchema(sim, deep, id), temperature: 0.3, seed: opts.seed, model: MIND.planModel || undefined, max: deep ? 400 : undefined });
   if (r?.move === 'done') return { move: 'done', text: r.step?.trim() || 'stop', t: sim.t };
   if (!r?.step?.trim()) return null;
   if (DEEDS[r.move]) {   // a deed: at a villager, or at a kind of thing the world has
     const d = DEEDS[r.move], who = sim.agents.find(x => x.name === r.person && x.id !== id && !x.gone), kind = (MIND.targets?.(sim) || []).includes(r.person) ? r.person : null;
-    if (d.target === 'person' ? !who : !kind && !who) return null;
+    if (d.target === 'person' ? !who : d.target === 'none' ? false : !kind && !who) return null;   // ('none': a decree, to all)
     if (who && aboutSelf(sim.agents[id], who.name)) return null;
     // a step worded as talk is talk, whatever move was picked (run w5: "convince Hild to join in driving out the hogs"
     // came as drive_out, and Aldred drove his own kinswoman out of Ashwick)
@@ -1061,7 +1063,10 @@ export async function react(sim, id, g, how) {
   const plot = sim.plots.find(p => p.id === sim.mind[g.by].goal.plot);
   if (!plot || !planQuestions(sim, plot)) return null;
   const aimed = named(a, plot.target ?? g.target);
-  sim.whisper(id, aimed ? plot.q.against : plot.q.for, MIND.planHeard, how);
+  // the lord's plan (a decree, or heard of): their loyalty to those above them leans them for it or against it (lord.js)
+  if (isLord(sim.agents[g.by]) && !aimed) { const l = sim.dispositions[id]?.loyalty ?? 0.5;
+    sim.whisper(id, plot.q.for, 2 * MIND.planHeard * l, how); sim.whisper(id, plot.q.against, 2 * MIND.planHeard * (1 - l), how); }
+  else sim.whisper(id, aimed ? plot.q.against : plot.q.for, MIND.planHeard, how);
   return { who: id, heard: plot.id, how };
 }
 // ── a plan as a belief (the user, 19 Oct). Each plotline has two questions, born with it, spread by talk like any other:

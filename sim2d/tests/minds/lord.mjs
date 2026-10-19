@@ -1,0 +1,45 @@
+// The lord, his decrees, drink and wit (no LLM): node tests/minds/lord.mjs
+import { Sim } from '../../src/sim.js';
+import { LORE_RICH } from '../../src/scenario.js';
+import { MIND, mindOf, setGoal, updateMinds, mindText } from '../../src/minds.js';
+import { Catalogue } from '../../src/catalogue.js';
+import { DEEDS } from '../../src/minds.js';
+import { LORD, isLord } from '../../src/lord.js';
+import { DRINK, drinkText } from '../../src/drink.js';
+import { describeDisposition } from '../../src/dispositions.js';
+let fails = 0;
+const check = (name, ok, got) => { if (!ok) fails++; console.log(`${ok ? '  ok ' : '  ✗  '} ${name}${got !== undefined ? `: ${got}` : ''}`); };
+MIND.on = true;
+const s = new Sim({ seed: 13, scenario: LORE_RICH, pop: { adults: 3 } }); s.cat = new Catalogue(s); s.lens = 'evidence';
+const L = s.agents[s.lordId];
+console.log('the lord');
+check('there is a lord, at the manor', isLord(L) && L.home.kind === 'manor', L?.name);
+check('with lore of his own', !!L.lore?.private);
+check('only he may decree', DEEDS.decree.who(s, L.id) && !s.agents.filter(a => !isLord(a)).some(a => DEEDS.decree.who(s, a.id)));
+console.log('a decree');
+await setGoal(s, L.id, { aim: 'have the full autumn tax from Ashwick', group: true, strength: 0.9 });
+const g = mindOf(s, L.id).goal; g.step = { move: 'decree', deed: true, about: 'every household pays the full tax by Martinmas', text: 'proclaim the tax', status: 'open', t: s.t };
+const before = (s.ledger || []).length;
+DEEDS.decree.begin(s, L.id, g.step);
+const e = s.ledger.at(-1), adults = s.agents.filter(a => !a.gone && a.role !== 'child' && !isLord(a));
+check('it is recorded', s.ledger.length === before + 1 && /proclaimed/.test(e.text), e.text);
+check('every grown villager knows of it', adults.every(a => e.known[a.id]), `${Object.keys(e.known).length} know`);
+s.t += MIND.every; await updateMinds(s, { cat: s.cat });
+const plot = s.plots?.find(p => p.members[L.id]);
+check('it is a plan others can take a side on', !!plot?.q, plot?.aim);
+if (plot?.q) { const lens = s.models.find(m => m.def.id === 'evidence').inst, lean = a => { const h = Object.fromEntries((lens.view(a.id, plot.q.join).held || []).map(x => [x.root, x.w])); return (h[plot.q.for] || 0) - (h[plot.q.against] || 0); };
+  const loyal = adults.filter(a => s.dispositions[a.id].loyalty > 0.6), resent = adults.filter(a => s.dispositions[a.id].loyalty < 0.4);
+  const avg = xs => xs.reduce((t, a) => t + lean(a), 0) / Math.max(1, xs.length);
+  check('the loyal lean for it, the resentful against', loyal.length && resent.length && avg(loyal) > avg(resent), `${avg(loyal).toFixed(2)} vs ${avg(resent).toFixed(2)}`); }
+console.log('drink and wit');
+const heavy = s.agents.filter(a => (s.dispositions[a.id].drink ?? 0) >= DRINK.heavy);
+check('some drink heavily, and it is in their lore', heavy.length > 0 && heavy.every(a => /drink/.test(a.lore?.private || '')), heavy.map(a => a.name).join(', '));
+const nights = {}; const s2 = new Sim({ seed: 13, scenario: LORE_RICH, pop: { adults: 3 } });
+for (let i = 0; i < 6 * 1440; i++) { s2.step(); if (s2.t % 1440 === 19 * 60) for (const a of s2.agents) if (a.inside?.kind === 'tavern') nights[a.id] = (nights[a.id] || 0) + 1; }
+const ad2 = s2.agents.filter(a => a.role !== 'child' && a.role !== 'tavernkeeper' && a.role !== 'stranger'), dr = a => s2.dispositions[a.id].drink;
+const hi = ad2.filter(a => dr(a) >= 0.5), lo = ad2.filter(a => dr(a) < 0.25), rate = xs => xs.reduce((t, a) => t + (nights[a.id] || 0), 0) / Math.max(1, xs.length);
+check('drinkers go to the tavern more', rate(hi) > rate(lo), `${rate(hi).toFixed(1)} vs ${rate(lo).toFixed(1)} nights in 6`);
+const d = s.agents.find(a => !isLord(a) && a.role !== 'child'); d.drunk = 0.8;
+check('drink is a plain fact in their prompt', mindText(s, d).includes(drinkText(d)) && !/secret|slip|tongue/i.test(drinkText(d)), drinkText(d));
+check('wit shows in temperament where it stands out', s.agents.some(a => /quick-witted|slow of wit/.test(describeDisposition(s.dispositions[a.id]))));
+console.log(fails ? `\n${fails} failed` : '\nall passed'); process.exit(fails ? 1 : 0);

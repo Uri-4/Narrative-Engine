@@ -123,7 +123,7 @@ export function createVillage(map, seed, pop = {}) {
     if (a) a.role = role;
   }
 
-  const workplace = { priest: chapel, steward: manor, smith: smithy, tavernkeeper: tavern };
+  const workplace = { priest: chapel, steward: manor, smith: smithy, tavernkeeper: tavern, lord: manor };
   const pairLast = new Map();
   const pairKey = (a, b) => a < b ? a * 1000 + b : b * 1000 + a;
   const canTalk = (a, b, t) => (pairLast.get(pairKey(a.id, b.id)) ?? -1e9) + PAIR_COOLDOWN < t;
@@ -190,7 +190,7 @@ export function createVillage(map, seed, pop = {}) {
 
     if (t % MIN_PER_DAY === 0) {
       for (const a of live) {
-        a.tavernTonight = rng.chance(RATES.tavernGoer);
+        a.tavernTonight = rng.chance(Math.min(0.95, RATES.tavernGoer * (0.25 + 1.5 * (a.drink ?? 0.5))));   // (by their drinking habit: drink.js)
         a.wellToday = rng.chance(RATES.wellAtNoon);
       }
     }

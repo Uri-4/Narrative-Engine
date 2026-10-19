@@ -14,7 +14,9 @@ export const TRAITS = {
   grievance: ['content with their lot', 'feels wronged and hungry'],
   credulity: ['hard to convince', 'believes what they hear'],
   neuroticism: ['steady', 'anxious and easily torn'],   // a torn person can hold two clashing beliefs
+  intelligence: ['slow of wit', 'quick-witted'],   // (the user, 19 Oct)
 };
+// (drink, a habit: not a temperament word; it's in their lore and their evenings: drink.js)
 
 // How each role nudges the traits before randomness (added, then clamped).
 const ROLE_TILT = {
@@ -24,13 +26,16 @@ const ROLE_TILT = {
   tavernkeeper: { wariness: 0.25, credulity: 0.15 },
   farmer:       { grievance: 0.15 },
   child:        { credulity: 0.3 },
+  lord:         { loyalty: 0.3, grievance: -0.35, wariness: 0.15, credulity: -0.15 },   // (loyal to the king above him)
 };
 
+// traits added later, each on its own dice, so adding them changed no one's other traits
+const LATER = new Set(['neuroticism', 'intelligence']);
 export function makeDispositions(agents, seed) {
   const famRng = makeRng(hashSeed(seed, 'families'));
   const famTilt = {};  // households share a lean, so kin resemble each other
-  for (const a of agents) famTilt[a.family] ??= Object.fromEntries(Object.keys(TRAITS).filter(k => k !== 'neuroticism').map(k => [k, famRng.normal() * 0.12]));
-  const OLD = Object.keys(TRAITS).filter(k => k !== 'neuroticism');
+  for (const a of agents) famTilt[a.family] ??= Object.fromEntries(Object.keys(TRAITS).filter(k => !LATER.has(k)).map(k => [k, famRng.normal() * 0.12]));
+  const OLD = Object.keys(TRAITS).filter(k => !LATER.has(k));
   return agents.map(a => {
     const rng = makeRng(hashSeed(seed, 'disp', a.id));
     const tilt = ROLE_TILT[a.role] || {};
@@ -38,6 +43,9 @@ export function makeDispositions(agents, seed) {
       [k, Math.max(0, Math.min(1, 0.5 + (tilt[k] || 0) + famTilt[a.family][k] + rng.normal() * 0.18))]));
     // added later, on separate dice, so adding it didn't change anyone's other traits
     d.neuroticism = Math.max(0, Math.min(1, 0.5 + makeRng(hashSeed(seed, 'neuro', a.id)).normal() * 0.2));
+    d.intelligence = Math.max(0, Math.min(1, 0.5 + makeRng(hashSeed(seed, 'wit', a.id)).normal() * 0.2));
+    // most drink a little, a few a lot (PLACEHOLDER spread)
+    d.drink = a.role === 'child' ? 0 : Math.max(0, Math.min(1, 0.35 + makeRng(hashSeed(seed, 'drink', a.id)).normal() * 0.22));
     return d;
   });
 }

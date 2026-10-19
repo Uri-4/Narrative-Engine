@@ -17,6 +17,8 @@ import { loreOf, peopleText } from './lore.js';
 import { kinText, ageVoice } from './village.js';
 import { nameLine } from './pcname.js';
 import { warmth } from './fondness.js';
+import { LORD, isLord } from './lord.js';
+import { DRINK } from './drink.js';
 import { MIND, mindText, hearMinds, mindOf, stepNow, stepMeeting, standingOf, voiceWeight, slips } from './minds.js';
 import { commonText } from './ledger.js';
 
@@ -316,7 +318,12 @@ export function wantsVoice(sim, e, rng) {
     const nOf = i => (sim.eventNudges?.[i] && sim.t - sim.eventNudges[i].t < MIND.nudgeDays * 1440 ? sim.eventNudges[i] : sim.nudges?.[i]);
     const ni = [e.speaker, e.listener].find(i => !mindOf(sim, i).goal && nOf(i));
     if (ni != null) { e.topic = nOf(ni).topic || e.topic; e.nudge = true; return rng.chance(Math.min(1, BIRTH.chance * BIRTH.directorBoost)); }
+    // someone in drink who keeps a secret: a scene worth voicing, on the secret's question (whether it comes out is theirs: drink.js)
+    const di = [e.speaker, e.listener].find(i => (sim.agents[i].drunk || 0) >= DRINK.drunk && Object.keys(sim.secrets?.[i] || {}).length);
+    if (di != null) { const ts = Object.keys(sim.secrets[di]).filter(t => sim.topics.some(x => x.id === t)); if (ts.length) e.topic = ts[0]; e.drunk = true; return rng.chance(Math.min(1, BIRTH.chance * BIRTH.directorBoost)); }
   }
+  // the lord's talks are voiced more, by his heft (lord.js)
+  if ([e.speaker, e.listener].some(i => isLord(sim.agents[i]))) return rng.chance(Math.min(1, BIRTH.chance * (1 + (BIRTH.directorBoost - 1) * LORD.heft)));
   if (BIRTH.director) {
     const lensM = sim.models.find(m => m.def.id === BIRTH.lens) || sim.models[0];
     const snap = sim.history.at(-1)?.snap?.[lensM.def.id] || {};
@@ -464,7 +471,7 @@ async function checkClaims(sim, cat, rec, raw, A, B, who_, opts) {
       // the listener heard it said: what was actually said passes to them (BIRTH.hearSaid), not only to the one who said it
       const heard = cand.with ?? (cand.by === A.id ? B.id : A.id);
       if (BIRTH.hearSaid && cand.claim && ['born', 'duplicate', 'restated'].includes(cand.outcome) && cand.by !== 'you' && typeof heard === 'number' && sim.baseClaims.get(cand.claim))
-        sim.whisper(heard, cand.claim, BIRTH.heardStrength * (cand.gossip === false ? 0.5 : 1), 'heard said');
+        sim.whisper(heard, cand.claim, BIRTH.heardStrength * (cand.gossip === false ? 0.5 : 1) * (isLord(sim.agents[cand.by]) ? 1 + LORD.heft : 1), 'heard said');   // (the lord's word lands harder: lord.js)
     }
   }
   // the talk's headline outcome is its best candidate's
