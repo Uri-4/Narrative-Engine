@@ -26,6 +26,13 @@ export const MIND = {
   nudgeShare: 0.1,     // (the user, 19 Oct: goals from one person or a small group) a belief held by this share is enough to nudge its sure, driven believers (PLACEHOLDER)
   nudgeDrive: 0.45,    // ...those driven at least this much (driveOf)
   nudgeDays: 3,        // days a nudge from an event stays in their prompt
+  // (the user, 19 Oct: goal formation much more likely, at the belief and mood levels and in talk) a nudge is taken up the way a
+  // belief is: each look it stays, it adds its drive to their resolve; strong feeling adds more; a want they voice in talk adds
+  // more again; at MIND.resolve the aim is their own. Saying it out loud is still the quick way (hearMinds). PLACEHOLDERS
+  resolve: 1.2,        // resolve at which a nudge becomes one's goal (a driven believer: two or three looks, 12-18 sim hours)
+  moodResolve: 0.6,    // anger or grief adds this share of the drive again, times the mood's strength (fear half of it)
+  wantGain: 0.5,       // a want read from what they said (the mind read's wants_done) adds this
+  resolveFade: 0.5,    // resolve kept per look with no nudge
   minConviction: 0.5,  // ...and only its believers at least this sure take up the goal
   goalFloor: 0.25,     // a goal fading below this is dropped
   goalFade: 0.85,      // goal strength kept per day (unless something feeds it)
@@ -223,6 +230,11 @@ export async function hearMinds(sim, rec, opts = {}, cat = null) {
       if (sim.eventNudges) delete sim.eventNudges[who.id];
       rec.minds.push({ who: who.id, goal: r.aim, group: r.group });
     }
+    // what they showed they want done adds to their resolve toward it (no goal yet): enough, and it is their aim
+    if (!r.aim && r.want && !m.goal) {
+      const g = resolveToward(sim, who.id, { aim: r.want, topic: rec.topic && !sim.topics.find(t => t.id === rec.topic)?.open ? rec.topic : null, group: true }, MIND.wantGain);
+      if (g) { await setGoal(sim, who.id, g); rec.minds.push({ who: who.id, goal: g.aim, group: g.group, wanted: true }); }
+    }
     // the other one heard them say it (unless this is the speaker's step talk with them: that's settled in stepOutcome)
     const other = who.id === rec.a ? rec.b : rec.a, g = m.goal;
     if (r.aim && g && !(g.step?.status === 'open' && g.step.person === other)) {
@@ -247,13 +259,15 @@ const sureBeliever = (sim, id) => {
 // nearly every line with a feeling (7/22 right on tests/minds) and miss plain "I'll keep an eye on..." aims.
 export const READ = { type: 'object', properties: {
   plan_quote: { type: 'string' }, aim: { type: 'string' }, needs_others: { type: 'boolean' },
+  wants_done: { type: 'string' },
   plainly_angry: { type: 'boolean' }, plainly_afraid: { type: 'boolean' }, plainly_grieving: { type: 'boolean' } },
-  required: ['plan_quote', 'aim', 'needs_others', 'plainly_angry', 'plainly_afraid', 'plainly_grieving'] };
+  required: ['plan_quote', 'aim', 'needs_others', 'wants_done', 'plainly_angry', 'plainly_afraid', 'plainly_grieving'] };
 export const readPrompt = (name, lines) => [{ role: 'user', content: `What ${name}, a villager, said in a conversation:\n${lines.join('\n')}\n\n` +
   `plan_quote: copy the words where ${name} says what THEY will do or want to do ("I'll...", "I mean to...", "meet me...", "let's go..."), or "" if there are none. ` +
   `Telling others what they ought to think or be careful of is not a plan.\n` +
   `aim: that plan in at most 8 words, starting with a verb; "" if plan_quote is "".\n` +
   `needs_others: does the plan need several villagers together?\n` +
+  `wants_done: what ${name} wants to see done about what they speak of, in at most 8 words starting with a verb, naming who it is about; "" if their words show no such want.\n` +
   `plainly_angry / plainly_afraid / plainly_grieving: does ${name} show that feeling openly, in their own words (cursing, "I'm sick of", ` +
   `"I'm frightened", weeping)? Most people in most lines show none of these: answer false unless it is plain. "I fear that..." meaning "I think that..." is false.` }];
 export async function readMind(name, lines, opts = {}) {
@@ -275,7 +289,11 @@ export async function readMind(name, lines, opts = {}) {
   // an aim leaning on them / that / it with no villager named in it is the talk's, not a goal
   const vague = /\b(them|their|they|him|her|his|it|that|this|those|these)\b/i.test(a) && !(opts.names || []).some(n => new RegExp(`\\b${n}\\b`).test(a));
   const aim = DECLARE.test(said) && quoted && !vague && a.split(/\s+/).length >= 3 && !/^(yes|no|none|tell you|say|admit|ask you)\b/i.test(a) ? a.charAt(0).toLowerCase() + a.slice(1) : null;
-  return { feeling, aim, group: !!(aim && r.needs_others), quote: r.plan_quote?.trim() || '' };
+  // a want is what their words show they'd like done, said as a plan or not: it adds to their resolve (MIND.wantGain).
+  // It must name someone (then a verb and the name is enough: "punish Aldred")
+  const w = (r.wants_done || '').trim().replace(/\.$/, ''), wNamed = named(w);
+  const want = w.split(/\s+/).length >= 2 && w.split(/\s+/).length <= 10 && wNamed && !/^(yes|no|none|nothing|tell you|say|admit|ask you)\b/i.test(w) ? w.charAt(0).toLowerCase() + w.slice(1) : null;
+  return { feeling, aim, want, group: !!(aim && r.needs_others), quote: r.plan_quote?.trim() || '' };
 }
 
 // a villager takes up a goal: kept if stronger than the one they have; a group goal joins (or starts) a plotline
@@ -413,6 +431,7 @@ export async function updateMinds(sim, opts = {}) {
       if (!n || n.drive < drive) { sim.nudges[a.id] = { aim: g.aim, why: c.label, from: cid, topic: t.id, group: g.group, drive, t: sim.t }; granted.push({ who: a.id, nudged: g.aim }); }
     }
   }
+  await resolveLook(sim, granted);
   if (MIND.news) granted.push(...(await reactToNews(sim)));
   granted.push(...(await planLook(sim, opts)));
   return granted;
@@ -848,6 +867,37 @@ export function deedDone(sim, id, { result = '', text, did = [id], to = [], saw 
 export const giveGoal = (sim, id, g) => setGoal(sim, id, { strength: 0.7, group: true, topic: null, from: null, ...g });
 // a nudge from something that happened (a kinsman killed...): what someone in their place might want, in their prompt for a few
 // days (MIND.nudgeDays); whether they take it up is theirs (the user, 19 Oct: goals are not handed out)
+// a step toward taking an aim as one's own: adds gain (more for anger or grief) to their resolve toward it; a different aim
+// takes over only once it has gathered more. Returns the goal to set once resolve reaches MIND.resolve, else null
+function resolveToward(sim, id, n, gain) {
+  const R = (sim.resolve ||= {}), mood = mindOf(sim, id).mood;
+  const feel = !mood ? 0 : mood.kind === 'angry' || mood.kind === 'sad' ? mood.strength : mood.kind === 'afraid' ? mood.strength / 2 : 0;
+  gain *= 1 + MIND.moodResolve * feel;
+  const r = R[id];
+  if (!r || r.aim === n.aim) R[id] = { ...n, sum: (r?.sum || 0) + gain, t: sim.t };
+  else if (gain > r.sum) R[id] = { ...n, sum: gain, t: sim.t };
+  else r.sum -= gain / 2;   // (a pull another way loosens the one they had)
+  if (R[id].sum < MIND.resolve) return null;
+  const { sum, t, ...g } = R[id]; delete R[id];
+  return { aim: g.aim, group: !!g.group, topic: g.topic || null, from: g.from || null, target: g.target, strength: MIND.declared * 0.75, why: 'came to it' };
+}
+// each look: everyone still nudged (and without a goal) gathers resolve by their drive; the rest lose some
+async function resolveLook(sim, out) {
+  const R = (sim.resolve ||= {});
+  for (const a of sim.agents) {
+    if (a.gone || a.role === 'child') continue;
+    const m = mindOf(sim, a.id), n = nudgeOf(sim, a.id);
+    if (m.goal) { delete R[a.id]; continue; }
+    if (!n) { if (R[a.id] && (R[a.id].sum *= MIND.resolveFade) < 0.1) delete R[a.id]; continue; }
+    const drive = n.drive ?? driveOf(0.8, sim.dispositions[a.id], m.mood);   // (an event's nudge: as if sure of it)
+    const g = resolveToward(sim, a.id, { aim: n.aim, topic: n.topic, from: n.from, group: n.group, target: n.target }, drive);
+    if (g && await setGoal(sim, a.id, g)) {
+      if (sim.nudges) delete sim.nudges[a.id];
+      if (sim.eventNudges) delete sim.eventNudges[a.id];
+      out.push({ who: a.id, aim: g.aim });
+    }
+  }
+}
 export function nudge(sim, id, n) { (sim.eventNudges ||= {})[id] = { ...n, t: sim.t }; }
 const nudgeOf = (sim, id) => { const e = sim.eventNudges?.[id]; return e && sim.t - e.t < MIND.nudgeDays * 1440 ? e : sim.nudges?.[id]; };
 const MOVE_SEEN = { confront: 'confront', tell: 'go to', ask: 'questioning', convince: 'trying to win over', question: 'questioning' };

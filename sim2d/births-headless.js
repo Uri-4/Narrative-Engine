@@ -117,29 +117,39 @@ const daily = [];
 const record = d => daily.push({ day: d, holders: cat.holders() });
 
 log(`seed ${seed}, ${sim.agents.length} villagers, ${replay ? `replaying ${args.replay}` : `voicing ${BIRTH.chance * 100}% of adult talks`}, lens "${BIRTH.lens}"\n`);
+// a voiced conversation, logged as it comes back
+function told(enc, r, t1) {
+  if (enc.trace) {
+    timing.talks++; timing.total += Date.now() - t1;
+    for (const x of enc.trace) if (x.ms != null) { const k = x.step.replace(/\d+/g, 'N').replace(/:.*/, ''); (timing.steps[k] ||= [0, 0])[0] += x.ms; timing.steps[k][1]++; }
+  }
+  log(`── ${cat.when(r.t)} · ${name(r.a)} & ${name(r.b)} · ${r.topic} · ${r.outcome.toUpperCase()}`);
+  if (r.dialogue) log(r.dialogue.split('\n').filter(Boolean).map(l => '   ' + l).join('\n'));
+  for (const x of r.news || []) log(`   ✶ news: "${x.label}" (seen by ${x.witnesses.length ? x.witnesses.map(name).join(', ') : 'no one else'})`);
+  for (const x of r.minds || []) log(`   ✦ ${name(x.who)} ${x.reacted ? `${x.how}: hears of the plan (${x.heard})` : x.mood ? 'is ' + x.mood : x.said ? `said they mean to ${x.said}` : x.step ? `did their step (${x.move} ${name(x.with)})${x.result ? ': ' + x.result : ''}` : x.wanted ? `came to want: ${x.goal}` : `means to ${x.goal}${x.group ? ' (with others)' : ''}`}`);
+  for (const x of r.warmth || []) log(`   ♥ ${name(x.who)} came away ${x.how} toward ${name(x.to)}`);
+  for (const x of r.slipped || []) log(`   ✦ ${name(x.who)} let slip to ${name(x.to)}: ${x.secret}`);
+  for (const c of r.candidates || []) log(`   ⇒ ${c.outcome.padEnd(9)} ${name(c.by)}: "${c.label}"` +
+    (c.outcome === 'duplicate' || c.outcome === 'restated' ? `  ≈ ${c.claim} (${c.why})` : c.judge ? `  [judge: ${c.judge.reason}]` : c.why ? `  [${c.why}]` : ''));
+  log();
+}
+const PARALLEL = Math.max(1, Number(args.parallel) || 2), flying = new Set();
 const t0 = Date.now(), callsBefore = 0;
 for (let i = 0; i < days * 1440; i++) {
   sim.step();
   if (replay) replayAt(sim.t);
   // what happened in the world, as it happens (talk steps are logged with their conversation)
   for (; ledgerSeen < (sim.ledger?.length || 0); ledgerSeen++) { const e = sim.ledger[ledgerSeen]; if (!TALKS.has(e.kind)) log(`   ${e.level === 'goal' ? '◆' : '◇'} ${cat.when(e.t)} ${e.text}  [${e.kind}; ${Object.keys(e.known).length} know]`); }
-  while (queue.length) {   // the clock holds while a conversation is voiced
+  // --parallel=N (default 2): up to N conversations voiced at once while the clock runs on (as in the browser lab); their
+  // claims are checked one talk at a time (births.js checkTurn). The clock waits when N are in flight, and before each look
+  // at minds and each day's summary. --parallel=1: the clock holds while each is voiced (the old way, reproducible by seed)
+  while (queue.length) {
     const enc = queue.shift(), t1 = Date.now();
-    const r = await voice(sim, cat, enc);
-    if (enc.trace) {
-      timing.talks++; timing.total += Date.now() - t1;
-      for (const x of enc.trace) if (x.ms != null) { const k = x.step.replace(/\d+/g, 'N').replace(/:.*/, ''); (timing.steps[k] ||= [0, 0])[0] += x.ms; timing.steps[k][1]++; }
-    }
-    log(`── ${cat.when(r.t)} · ${name(r.a)} & ${name(r.b)} · ${r.topic} · ${r.outcome.toUpperCase()}`);
-    if (r.dialogue) log(r.dialogue.split('\n').filter(Boolean).map(l => '   ' + l).join('\n'));
-    for (const x of r.news || []) log(`   ✶ news: "${x.label}" (seen by ${x.witnesses.length ? x.witnesses.map(name).join(', ') : 'no one else'})`);
-    for (const x of r.minds || []) log(`   ✦ ${name(x.who)} ${x.reacted ? `${x.how}: hears of the plan (${x.heard})` : x.mood ? 'is ' + x.mood : x.said ? `said they mean to ${x.said}` : x.step ? `did their step (${x.move} ${name(x.with)})${x.result ? ': ' + x.result : ''}` : `means to ${x.goal}${x.group ? ' (with others)' : ''}`}`);
-    for (const x of r.slipped || []) log(`   ✦ ${name(x.who)} let slip to ${name(x.to)}: ${x.secret}`);
-    for (const c of r.candidates || []) log(`   ⇒ ${c.outcome.padEnd(9)} ${name(c.by)}: "${c.label}"` +
-      (c.outcome === 'duplicate' || c.outcome === 'restated' ? `  ≈ ${c.claim} (${c.why})` : c.judge ? `  [judge: ${c.judge.reason}]` : c.why ? `  [${c.why}]` : ''));
-    log();
-    if (args.cool) await new Promise(r => setTimeout(r, Number(args.cool)));
+    const job = voice(sim, cat, enc).then(async r => { told(enc, r, t1); if (args.cool) await new Promise(ok => setTimeout(ok, Number(args.cool))); flying.delete(job); });
+    flying.add(job);
+    if (flying.size >= PARALLEL) await Promise.race(flying);
   }
+  if (flying.size && (sim.t % MIND.every === 0 || sim.t % 1440 === 0 || i === days * 1440 - 1)) await Promise.all(flying);
   if (sim.t % 1440 === 0) {
     record(sim.t / 1440);
     // the day's story, in one block (for long runs: do storylines last, change, or start anew?)

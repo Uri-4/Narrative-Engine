@@ -16,6 +16,7 @@ import { embed } from './llm.js';
 import { loreOf, peopleText } from './lore.js';
 import { kinText, ageVoice } from './village.js';
 import { nameLine } from './pcname.js';
+import { warmth } from './fondness.js';
 import { MIND, mindText, hearMinds, mindOf, stepNow, stepMeeting, standingOf, voiceWeight, slips } from './minds.js';
 import { commonText } from './ledger.js';
 
@@ -421,7 +422,7 @@ export async function voice(sim, cat, enc) {
   if (!rec.dialogue) { rec.outcome = 'failed'; return rec; }
   // what each speaker said about how they feel and what they mean to do (minds.js; off unless MIND.on)
   // (read alongside the extraction below, which doesn't depend on it: two model calls at once take about the time of one)
-  const minds = hearMinds(sim, rec, opts, cat);
+  const minds = Promise.all([hearMinds(sim, rec, opts, cat), warmth(sim, rec, opts)]);   // (and whether they warmed to each other: fondness.js)
 
   // 2. extract: up to three separate claims. One per conversation threw away the rest: Maud's
   // restated grain story hid her dead father's "false prophecies" in the same exchange.
@@ -444,7 +445,14 @@ export async function voice(sim, cat, enc) {
     ...(side?.found && side.claim?.trim() ? [{ ...side, topic: 'new', lean: 0, side: true }] : []),
   ].filter(c => !seen.has(c.claim.trim().toLowerCase()) && seen.add(c.claim.trim().toLowerCase()));
   if (!raw.length) return rec;
-
+  // (talks are voiced two at a time, births-headless.js: each checks its claims against the catalogue in turn, so a duplicate
+  // is still caught as it's made; only the writing and the reading run side by side)
+  const release = await checkTurn(cat);
+  try { return await checkClaims(sim, cat, rec, raw, A, B, who_, opts); } finally { release(); }
+}
+// one talk at a time through the claim checks: resolves to the function that lets the next one in
+const checkTurn = cat => { let free; const mine = new Promise(r => { free = r; }), prev = cat._checks || Promise.resolve(); cat._checks = prev.then(() => mine); return prev.then(() => free); };
+async function checkClaims(sim, cat, rec, raw, A, B, who_, opts) {
   // most novel first (least like any known claim), so the check budget goes to what's new
   raw.sort((p, q) => (p.side ? -1 : 0) - (q.side ? -1 : 0) || cat.nearest(p.claim).score - cat.nearest(q.claim).score);
   opts.budget = { left: BIRTH.checkBudget };

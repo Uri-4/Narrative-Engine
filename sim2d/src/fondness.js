@@ -7,6 +7,7 @@
 // (minds.js MATCH, wed), a rival. Nothing here says who loves whom. PLACEHOLDER numbers, the designer's call.
 import { makeRng, hashSeed } from './rng.js';
 import { sexOf } from './village.js';
+import { generate } from './llm.js';
 
 export const FOND = {
   on: true,
@@ -16,6 +17,8 @@ export const FOND = {
   deep: 0.85,     // in love
   seek: 0.15,     // chance an hour that someone fond goes to find them (times fondness, less for the anxious)
   click: 3,       // chemistry = u^click: most pairs never get far, a few click
+  talk: 0.15,     // (the user, 19 Oct: the model decides in a voiced talk whether the other's words make them fonder) a talk that
+                  // warms one toward the other adds this, one that cools takes it away (warmth)
 };
 
 export const unwed = (sim, a) => a && !a.gone && a.role !== 'child' && !a.raider && (a.spouse == null || !!sim.agents[a.spouse]?.gone);
@@ -58,4 +61,31 @@ export function fondText(sim, a) {
   if (!top) return '';
   const b = sim.agents[top[0]];
   return top[1] >= FOND.deep ? `You are in love with ${b.name}, and it is hard to hide.` : `You have grown fond of ${b.name}, though you have not said so.`;
+}
+
+// after a voiced talk between two who could grow fond (the user, 19 Oct): the model reads whether what each heard made them
+// warmer toward the other, cooler, or neither, and their fondness moves by FOND.talk. Each on their own: one can warm, one cool
+// (asked as two yes/no questions, one call for each of them, both at once: one question for both gave the second one backwards;
+// "warmer, cooler or the same?" made the 3B call talk of the mill shutting "cooler")
+const KIND = { type: 'object', properties: { kind: { type: 'boolean' }, hurtful: { type: 'boolean' } }, required: ['kind', 'hurtful'] };
+export async function warmth(sim, rec, opts = {}) {
+  const A = sim.agents[rec.a], B = sim.agents[rec.b];
+  if (!FOND.on || !rec.dialogue || !canFond(sim, A, B)) return;
+  const [na, nb] = [A, B].map(p => p.name.split(' ')[0]);
+  // a talk in which neither ever speaks to the other ("you", or their name) is about other things: it moves no one
+  if (!new RegExp(`\\b(you|your|yours|yourself|${na}|${nb})\\b`, 'i').test(rec.dialogue.replace(/^\w+:/gm, ''))) return;
+  const ask = (x, y) => generate([{ role: 'user', content: `A conversation between ${na} and ${nb}, two villagers:\n${rec.dialogue}\n\n` +
+    `kind: is ${y} kind, warm or thoughtful toward ${x}?\nhurtful: is ${y} unkind, cold or hurtful toward ${x}?` }],
+    { format: KIND, temperature: 0, seed: opts.seed }).then(q => !q ? null : q.kind && !q.hurtful ? 'warmer' : q.hurtful && !q.kind ? 'cooler' : 'same');
+  const [ra, rb] = await Promise.all([ask(na, nb), ask(nb, na)]);
+  const r = (ra || rb) && { a: ra, b: rb };
+  if (!r) return;
+  const f = (sim.fond ||= {});
+  rec.warmth = [];
+  for (const [x, y, how] of [[A, B, r.a], [B, A, r.b]]) {
+    if (how !== 'warmer' && how !== 'cooler') continue;
+    const m = (f[x.id] ||= {});
+    m[y.id] = Math.max(0, Math.min(1, (m[y.id] || 0) + (how === 'warmer' ? FOND.talk : -FOND.talk)));
+    rec.warmth.push({ who: x.id, to: y.id, how });
+  }
 }
