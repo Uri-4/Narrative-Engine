@@ -113,15 +113,11 @@ console.log('the governor: too much load brings sickness; too few people bring r
   check('some die of it', sickDead > 0, sickDead);
   check('...but no more than its cap each time, and not again within the week', sickDead <= WORLD.population.maxDeaths * s.population.plagues && s.population.plagues <= 2, `${s.population.plagues} sicknesses`); }
 { const s = make(); for (const a of adults(s).slice(0, adults(s).length - 8)) s.removeAgent(a.id, 'dead');
-  // (staying or moving on is each raider's choice, in character: a stand-in for the model, the steadier stay)
-  const asked = []; MIND.chooser = (sim, x, ask, options) => { asked.push(x.id); return { choice: options.includes('stay') ? (sim.dispositions[x.id].neuroticism < 0.5 ? 'stay' : 'move on') : options.at(-1), why: '' }; };
-  const before = s.agents.length; run(s, 50 * 60); await new Promise(r => setTimeout(r, 0));
+  const before = s.agents.length; run(s, 50 * 60);
   const raiders = s.agents.slice(before).filter(a => a.family === 'Seafarer');
   check('raiders come when the village is too small', raiders.length >= WORLD.population.raid[0], raiders.length);
   check('each has their own temperament', new Set(raiders.map(a => JSON.stringify(s.dispositions[a.id]))).size === raiders.length);
-  check('those who live through the first day each choose to stay or move on', raiders.filter(a => a.gone !== 'dead').every(a => asked.includes(a.id)));
-  check('...and those who stay settle', raiders.filter(a => !a.gone).every(a => a.role === 'farmer' && !a.raider), raiders.map(a => `${a.name.split(' ')[0]} ${a.gone || a.role}`).join(', '));
-  MIND.chooser = null;
+  check('those who live through the first day stay and settle, or move on, by their character', raiders.every(a => a.gone || (a.role === 'farmer' && !a.raider)), raiders.map(a => `${a.name.split(' ')[0]} ${a.gone || a.role}`).join(', '));
   const empty = s.map.buildings.filter(b => b.kind === 'house' && !s.agents.some(o => !o.gone && o.home === b && !o.raider && o.family !== 'Seafarer'));
   check('...in an empty house, if there is one', !empty.length || raiders.some(a => !a.gone && a.home.kind === 'house'), `${empty.length} empty`); }
 

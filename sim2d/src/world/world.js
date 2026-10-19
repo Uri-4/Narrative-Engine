@@ -11,7 +11,7 @@
 //   governor  the village's size answers to the LLM's load: too many calls a day for too long, and sickness comes;
 //             too few people, and raiders come up the road and some stay
 // PLACEHOLDER numbers and words throughout: the designer's call.
-import { MIND, DEEDS, deedDone, nudge, mindOf, standingOf, choose, setGoal as setGoalFor } from '../minds.js';
+import { MIND, DEEDS, deedDone, nudge, mindOf, standingOf, setGoal as setGoalFor } from '../minds.js';
 import { record, know } from '../ledger.js';
 import { makeRng, hashSeed } from '../rng.js';
 import { LLM } from '../llm.js';
@@ -466,13 +466,12 @@ export function createWorld(sim, opts = {}) {
     // too few: raiders
     const adults = present().filter(a => a.role !== 'child').length;
     if (adults < P.minAdults * startAdults() && t - pop.lastRaid > P.raidCooldown * MIN_PER_DAY) raid();
-    // at the end of the raid each raider chooses to stay or move on, in character (no longer everyone settling)
-    for (const a of present()) if (a.raider && t >= a.raider.settleAt && !a.raider.deciding) {
-      a.raider.deciding = true;
-      choose(sim, a, `Your band has raided Ashwick for a day. ${(sim.ledger || []).some(e => e.kind === 'death' && e.text.endsWith(`killed by ${a.name}`)) ? 'You killed here. ' : ''}` +
-        `Will you stay and make a life here, or move on down the road?`, ['move on', 'stay'], {})
-        .then(c => { if (a.gone || !a.raider) return; if (c.choice === 'move on') { a.raider = null; sim.removeAgent(a.id, 'moved on'); } else settle(a); })
-        .catch(() => { if (!a.gone && a.raider) settle(a); });
+    // at the end of the raid each raider stays or moves on, by their own character (emergence, the user, 19 Oct): the warier and
+    // more restless move on, the content stay; one who killed here is likelier gone. PLACEHOLDER weights
+    for (const a of present()) if (a.raider && t >= a.raider.settleAt) {
+      const d = sim.dispositions[a.id], killed = (sim.ledger || []).some(e => e.kind === 'death' && e.text.endsWith(`killed by ${a.name}`));
+      const pGo = Math.max(0.05, Math.min(0.95, 0.15 + 0.4 * d.wariness + 0.3 * d.neuroticism - 0.3 * d.grievance + (killed ? 0.2 : 0)));
+      if (makeRng(hashSeed(sim.seed, `stay ${a.id}`)).chance(pGo)) { a.raider = null; sim.removeAgent(a.id, 'moved on'); } else settle(a);
     }
   }
   const sexOf = a => a.sex || (sim.agents.indexOf(a) % 2 ? 'f' : 'm');   // the old name lists alternate man, woman
