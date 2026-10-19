@@ -109,7 +109,8 @@ export class Dups {
     let entry = null, score = -1;
     entries.forEach((e, i) => { const w = this.subject(e.label); if (who && w && who !== w) return;   // (about someone else: another meme)
       const s = vs[i + 1].reduce((a, x, k) => a + x * me[k], 0); if (s > score) { score = s; entry = e; } });
-    return entry ? { entry, score } : null;
+    // (named over: the new one names someone and the known one names no one; a named meme isn't merged into an anonymous one)
+    return entry ? { entry, score, namedOver: !!who && !this.subject(entry.label) } : null;
   }
 }
 

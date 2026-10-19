@@ -611,21 +611,26 @@ async function assess(sim, cat, rec, x, A, B, who_, opts) {
   // 3. dedupe: close rewording by shared words, otherwise ask about the nearest known claim
   const near = cat.nearest(cand.label);
   if (near.entry) cand.near = { id: near.entry.id, label: near.entry.label, score: +near.score.toFixed(2) };
-  if (near.score >= BIRTH.dupOverlap) return reinvent(sim, cat, cand, near.entry, `shares ${Math.round(near.score * 100)}% of its words`);
+  // (named memes take precedence: one that names who did it isn't merged by words into one that names no one)
+  const namedOverWords = MEME.on && near.entry && (cat.dups ||= new Dups(sim, BIRTH.dupEmbed || 'mxbai-embed-large')).subject(cand.label) && !cat.dups.subject(near.entry.label);
+  if (near.score >= BIRTH.dupOverlap && !namedOverWords) return reinvent(sim, cat, cand, near.entry, `shares ${Math.round(near.score * 100)}% of its words`);
   // the same meme in other words, about the same one (mxbai embeddings, no model call: catalogue.js Dups)
   if (BIRTH.dupEmbed) {
     const d = await (cat.dups ||= new Dups(sim, BIRTH.dupEmbed)).nearest(cat, cand.label);
     if (d) cand.nearDup = { id: d.entry.id, label: d.entry.label, score: +d.score.toFixed(2) };
     // (memetics: in its meme family, the same story or a child of it? Asked of the bigger model in a batch at the next minds
     // look, when it's loaded for planning anyway: memes.js; until then the claim waits, unborn)
-    if (MEME.on && MEME.familyJudge && d && d.score >= MEME.childAt) {
+    // (Uri, 19 Oct: named memes take precedence) a retelling that names who did it, close to one that names no one, is never
+    // merged into it: it's born a sharper child of it, in its meme family, at once. The other way round, nameless into named, merges
+    if (MEME.on && d && d.score >= MEME.childAt && d.namedOver) cand.child = { parent: d.entry.id, family: d.entry.family ?? d.entry.id, topic: d.entry.topic, rel: 'sharper', named: true, score: d.score };
+    else if (MEME.on && MEME.familyJudge && d && d.score >= MEME.childAt) {
       (cat.pendingFamily ||= []).push({ cand, x, near, who, A, B, who_, rec, parent: d.entry, score: d.score });
       cand.outcome = 'pending'; cand.why = `in the meme family of "${d.entry.label}" (${d.score.toFixed(2)}): same, or a child? asked at the next look`;
       return cand;
     }
-    if (d && d.score >= BIRTH.dupAt) return reinvent(sim, cat, cand, d.entry, `close in meaning (${d.score.toFixed(2)}), about the same one`);
+    if (d && d.score >= BIRTH.dupAt && !cand.child) return reinvent(sim, cat, cand, d.entry, `close in meaning (${d.score.toFixed(2)}), about the same one`);
     // close, about the same one, but not the same: a child meme in its parent's meme family, on its question (memes.js)
-    cand.child = await childOf(cat, cand, d);
+    cand.child ||= await childOf(cat, cand, d);
   }
   if (near.score >= BIRTH.askOverlap) {
     const why = await sameClaim(cand.label, near.entry.label, opts);
