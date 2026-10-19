@@ -108,6 +108,25 @@ voiced 6× as often and is about that question. With minds on, meetings that car
 plan step are voiced, and people with goals raise them (boosted by standing). The 6× and 15% are
 placeholders.
 
+**Director, 19 Oct.** The 6× goal boost slides down a plot (`MIND.voiceSlide` 0.5): the leader, or someone
+with a goal of their own, gets all of it; members get 0.5, 0.25, … by rank of how hard they hold the plot's
+question. Before this, one plot's 10 members took 85% of voiced talk (w20).
+
+**Goal formation, 19 Oct (Uri: "much more likely, at belief and mood levels and in conversation").** Nudges
+(beliefs held by ≥10%, driven believers) gather *resolve* every look by the holder's drive; anger or grief
+adds more (`MIND.moodResolve`), a want the mind read finds in what they said (`wants_done`, must name
+someone) adds `MIND.wantGain`; at `MIND.resolve` 1.2 the aim is theirs (2-3 looks for a driven believer).
+It fades without the nudge. Saying a plan out loud is still the quick way. Why: w21 had 0 goals for 6 of 8
+days; the spoken-plan read fires ~1 in 150 reads.
+
+**Warmth, 19 Oct (Uri: the model decides if the other's words raise fondness).** After a voiced talk between
+two who could grow fond, two yes/no calls (kind? hurtful?) per direction; ±`FOND.talk` 0.15. A talk where
+neither addresses the other moves no one (the 3B called plain talk "cooler").
+
+**Speed, 19 Oct.** Ollama serves calls concurrently. Mind reads, extraction and side stories run at once;
+headless `--parallel=N` (default 2) voices N talks at once while the clock runs, claims checked one talk
+at a time (`checkTurn`) so duplicates are still caught. `--parallel=1` is the old reproducible way.
+
 **Minds.** One LLM read per speaker per voiced talk gives mood and a stated plan (checked against
 quotes). A widely held thread grants a goal ("aim") to driven people (conviction × grievance ×
 anger × low loyalty). Goals are outcomes, one objective at a time: got / lost / open, then
