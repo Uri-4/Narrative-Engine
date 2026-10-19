@@ -1,7 +1,8 @@
 // Mechanical checks of standing (leaders of strong plans) and of pushback / fracturing (no LLM): node tests/minds/standing.mjs
 import { Sim } from '../../src/sim.js';
 import { LORE_RICH } from '../../src/scenario.js';
-import { MIND, mindOf, standingOf, fractureCheck, giveGoal, updateMinds } from '../../src/minds.js';
+import { MIND, mindOf, standingOf, fractureCheck, giveGoal, updateMinds, planQuestions, planLook, react } from '../../src/minds.js';
+import { Catalogue } from '../../src/catalogue.js';
 let fails = 0;
 const check = (name, ok, got) => { if (!ok) fails++; console.log(`${ok ? '  ok ' : '  ✗  '} ${name}${got !== undefined ? `: ${got}` : ''}`); };
 MIND.on = true;
@@ -27,40 +28,40 @@ mindOf(sim, lead.id).goal.strength = 0.8;
 sim.influence = { [lead.id]: 0.3 };
 check('a belief of theirs the village took up adds to it', standingOf(sim, lead.id) > s2, standingOf(sim, lead.id).toFixed(2));
 
-console.log('pushback and fracturing: the members\' own choice, at a moment');
-const setup = (setbacks = 0) => { const s = fresh(), A = s.agents.filter(a => a.role !== 'child'), L = A[0], M = A.slice(1, 6);
-  s.plots = [{ id: 'p1', aim: 'x', status: 'gathering', members: { [L.id]: { part: 'started it' } } }];
-  mindOf(s, L.id).goal = { aim: 'x', strength: 0.5, plot: 'p1', t: s.t, objectives: Array(setbacks).fill({ status: 'lost' }) };
-  for (const m of M) { s.plots[0].members[m.id] = { part: 'joined' }; mindOf(s, m.id).goal = { aim: 'x', strength: 0.7, plot: 'p1', t: s.t }; }
-  return { s, L, M }; };
-const asked = [];
-// a stand-in for the model: the anxious and aggrieved break away, the middling doubt, the steady stay; the rest stay, and follow if hot
-MIND.chooser = (sim, x, ask, options) => { asked.push(ask); const d = sim.dispositions[x.id], hot = d.neuroticism + d.grievance;
-  return { choice: options.includes('break away') ? (hot > 1.5 ? 'break away' : hot > 0.9 ? 'doubt' : 'stay') : (hot > 1.2 ? 'follow' : 'stay'), why: '' }; };
-{ const { s, L } = setup(0); await fractureCheck(s, L.id, {});
-  check('no moment (no setback, no talk among them): no one is asked', asked.length === 0); }
-{ const { s, L, M } = setup(1); for (const m of M) Object.assign(s.dispositions[m.id], { neuroticism: 0.1, grievance: 0.1 });
-  await fractureCheck(s, L.id, {});
-  check('after a setback each member is asked, with the moment in front of them', asked.length === M.length && asked.every(a => /setback/.test(a)), asked[0]?.slice(0, 90));
-  check('steady members stay', s.plots.length === 1 && !s.plots[0].doubts); }
-{ const { s, L, M } = setup(1); Object.assign(s.dispositions[M[0].id], { neuroticism: 0.6, grievance: 0.6 }); for (const m of M.slice(1)) Object.assign(s.dispositions[m.id], { neuroticism: 0.1, grievance: 0.1 });
-  await fractureCheck(s, L.id, {});
-  check('one who chooses to doubt says so (pushback)', !!s.plots[0].doubts?.[M[0].id] && s.plots.length === 1); }
-{ const { s, L, M } = setup(1); Object.assign(s.dispositions[M[0].id], { neuroticism: 0.9, grievance: 0.9 }); Object.assign(s.dispositions[M[1].id], { neuroticism: 0.7, grievance: 0.7 });
-  for (const m of M.slice(2)) Object.assign(s.dispositions[m.id], { neuroticism: 0.1, grievance: 0.1 });
-  await fractureCheck(s, L.id, {});
-  check('one who chooses to break away starts their own plotline', s.plots.length === 2 && s.plots[1].members[M[0].id]?.part === 'started it');
-  check('the rest choose whether to follow', !!s.plots[1].members[M[1].id] && !s.plots[1].members[M[2].id]); }
-{ const { s, L, M } = setup(0); for (const m of M) Object.assign(s.dispositions[m.id], { neuroticism: 0.1, grievance: 0.1 }); asked.length = 0;
-  await fractureCheck(s, L.id, {}, 'You have just talked it over with them', [M[0].id]);
-  check('a talk among members is a moment too (only those who talked are asked)', asked.length === 1 && /talked it over/.test(asked[0])); }
-{ const { s, L, M } = setup(1); for (const m of M) Object.assign(s.dispositions[m.id], { neuroticism: 0.9, grievance: 0.9 });
-  const was = MIND.chooser; MIND.chooser = (sim, x, ask, options) => ({ choice: options.includes('break away') ? 'break away' : 'stay', why: '' });   // (all would break; none follow)
-  await fractureCheck(s, L.id, {}); const one = s.plots.length;
-  s.t += 1440; await fractureCheck(s, L.id, {}); const day = s.plots.length;
-  s.t += 3 * 1440; await fractureCheck(s, L.id, {}); MIND.chooser = was;
-  check('one break at a time, and not again for a few days', one === 2 && day === 2 && s.plots.length === 3, `${one} ${day} ${s.plots.length}`); }
-MIND.chooser = null;
+console.log('plans as beliefs: joining, standing against, breaking away');
+const setup = () => { const s = fresh(); s.cat = new Catalogue(s); s.lens = 'evidence';   // (the rule runs voice villagers from)
+  const A = s.agents.filter(a => a.role !== 'child'), L = A[0], M = A.slice(1, 4), T = A[8];
+  const aim = `see ${T.name} pay what is owed`;
+  s.plots = [{ id: 'p1', aim, status: 'gathering', t: s.t, members: { [L.id]: { part: 'started it' } } }];
+  mindOf(s, L.id).goal = { aim, strength: 0.8, plot: 'p1', t: s.t, group: true, objectives: [] };
+  for (const m of M) { s.plots[0].members[m.id] = { part: 'joined' }; mindOf(s, m.id).goal = { aim, strength: 0.7, plot: 'p1', t: s.t, group: true }; }
+  const q = planQuestions(s, s.plots[0]); return { s, L, M, T, q, others: A.slice(4, 8) }; };
+const lensView = (s, id, topic) => s.models.find(m => m.def.id === 'evidence').inst.view(id, topic);
+{ const { s, L, M, T, q } = setup();
+  check('a plan has its questions: members are for it and trust the lead', M.every(m => lensView(s, m.id, q.join).dominant === q.for && lensView(s, m.id, q.lead).dominant === q.good));
+  check('the one it is aimed at is against it', lensView(s, T.id, q.join).dominant === q.against);
+  await planLook(s, {});
+  check('nothing else heard: no one joins, leaves or breaks away; the one it is aimed at stands against it', Object.keys(s.plots[0].members).length === 4 && !s.plots.some(p => p.splitFrom) && /^stand against/.test(mindOf(s, T.id).goal?.aim || '') && s.agents.filter(a => /^stand against/.test(mindOf(s, a.id).goal?.aim || '')).length === 1); }
+{ const { s, L, others: [a, b], q } = setup();
+  s.whisper(a.id, q.for, 3); s.whisper(b.id, q.against, 3);
+  await planLook(s, {});
+  check('one who has come to hold "for" firmly joins', !!s.plots[0].members[a.id]);
+  check('one who has come to hold "against" firmly stands against it', /^stand against/.test(mindOf(s, b.id).goal?.aim || ''), mindOf(s, b.id).goal?.aim); }
+{ const { s, M: [x, y, z], q } = setup();
+  s.whisper(x.id, q.bad, 12);
+  await planLook(s, {});
+  const sp = () => s.plots.find(p => p.splitFrom === 'p1');
+  check('a member who has come to think the lead goes the wrong way breaks away', sp()?.members[x.id]?.part === 'started it');
+  s.whisper(y.id, q.bad, 12);
+  await planLook(s, {});
+  check('one who comes to think so after them follows them', !!sp()?.members[y.id] && !sp()?.members[z.id]); }
+{ const { s, M: [x], q } = setup();
+  s.whisper(x.id, q.against, 12);
+  await planLook(s, {});
+  check('a member no longer for it leaves it', !s.plots[0].members[x.id]); }
+{ const { s, L, others: [a], q } = setup();
+  await react(s, a.id, { by: L.id, aim: mindOf(s, L.id).goal.aim }, 'heard of it');
+  check('hearing of a plan from one in it is hearing its "for"', lensView(s, a.id, q.join).held.some(h => h.root === q.for)); }
 console.log('leaving a plotline');
 { const s = fresh(), [a, b, c] = s.agents.filter(x => x.role !== 'child');
   MIND.news = false;   // (no claims born: no catalogue here)
