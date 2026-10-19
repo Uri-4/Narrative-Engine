@@ -132,7 +132,7 @@ for (let i = 0; i < days * 1440; i++) {
     log(`── ${cat.when(r.t)} · ${name(r.a)} & ${name(r.b)} · ${r.topic} · ${r.outcome.toUpperCase()}`);
     if (r.dialogue) log(r.dialogue.split('\n').filter(Boolean).map(l => '   ' + l).join('\n'));
     for (const x of r.news || []) log(`   ✶ news: "${x.label}" (seen by ${x.witnesses.length ? x.witnesses.map(name).join(', ') : 'no one else'})`);
-    for (const x of r.minds || []) log(`   ✦ ${name(x.who)} ${x.reacted ? `${x.how}: ${x.side === 'for' ? 'joins' : 'stands against'} → ${x.aim}` : x.mood ? 'is ' + x.mood : x.said ? `said they mean to ${x.said}` : x.step ? `did their step (${x.move} ${name(x.with)})${x.result ? ': ' + x.result : ''}` : `means to ${x.goal}${x.group ? ' (with others)' : ''}`}`);
+    for (const x of r.minds || []) log(`   ✦ ${name(x.who)} ${x.reacted ? `${x.how}: hears of the plan (${x.heard})` : x.mood ? 'is ' + x.mood : x.said ? `said they mean to ${x.said}` : x.step ? `did their step (${x.move} ${name(x.with)})${x.result ? ': ' + x.result : ''}` : `means to ${x.goal}${x.group ? ' (with others)' : ''}`}`);
     for (const c of r.candidates || []) log(`   ⇒ ${c.outcome.padEnd(9)} ${name(c.by)}: "${c.label}"` +
       (c.outcome === 'duplicate' || c.outcome === 'restated' ? `  ≈ ${c.claim} (${c.why})` : c.judge ? `  [judge: ${c.judge.reason}]` : c.why ? `  [${c.why}]` : ''));
     log();
@@ -155,7 +155,12 @@ for (let i = 0; i < days * 1440; i++) {
   }
   if (MIND.on && !replay && sim.t % MIND.every === 0) {
     sim._told ||= new Set();
-    for (const x of await updateMinds(sim, { seed, cat })) if (!sim._told.has(x.who + x.aim)) { sim._told.add(x.who + x.aim); log(`   ✦ ${cat.when(sim.t)} ${name(x.who)} resolves to ${x.aim}${x.how ? ` (${x.how}; ${x.side})` : ''}`); }
+    for (const x of await updateMinds(sim, { seed, cat })) {
+      const key = x.who + (x.nudged || x.aim || x.joined || x.against || x.left || x.split || x.follows);
+      if (sim._told.has(key)) continue; sim._told.add(key);
+      log(`   ✦ ${cat.when(sim.t)} ${name(x.who)} ` + (x.nudged ? `is nudged: ${x.nudged}` : x.joined ? `came to be for plotline ${x.joined}, joins` : x.against ? `came to be against plotline ${x.against}` :
+        x.left ? `no longer for plotline ${x.left}, leaves` : x.split ? `⚡ broke away from ${name(x.from)}'s plotline` : x.follows != null ? `⚡ follows ${name(x.follows)}` : `resolves to ${x.aim}`));
+    }
     for (const x of await runPlans(sim, { seed, cat })) log(`   ✎ ${cat.when(sim.t)} ${name(x.who)} ` + (x.split ? `⚡ broke away from ${name(x.from)}'s plotline` : x.follows != null ? `⚡ follows ${name(x.follows)}` : x.doubts != null ? `doubts ${name(x.doubts)}'s way` : x.outcome ? `★ got what they wanted: ${x.outcome}`
       : x.objective ? `${x.status === 'got' ? '✓ got' : '✗ lost'}: ${x.objective}` : x.newObjective ? `now works toward: ${x.newObjective}` : `plans (${x.why}): ${x.step.move} · ${x.step.text}`));
   }
