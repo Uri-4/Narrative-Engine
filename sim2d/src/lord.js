@@ -26,12 +26,15 @@ export function createLord(sim) {
   const a = sim.addAgent({ name: oe('Garen'), family: 'Manor', role: 'lord', home: manor, workTile: manor.door, sex: 'm', age: LORD.age,
     x, y, inside: manor, enter: manor, shirt: '#5a2a6a', hair: '#6b5a4a', skin: '#e0b896', lore: { public: LORD.public, private: LORD.private } });
   sim.lordId = a.id;
+  DEEDS.decree = DECREE;
   return a;
 }
 
 // a decree: proclaimed through the steward, heard by every grown villager at once; what they make of it is theirs (the
 // plan's question reaches them as news, and their loyalty leans them for or against it: minds.js react)
-DEEDS.decree = {
+// (registered when the lord is made, not when this file loads: minds.js imports lord.js, so loading minds.js first reached
+// this line before DEEDS existed, an import cycle)
+const DECREE = {
   text: 'proclaim to all Ashwick, through your steward, that {about}',
   target: 'none',
   who: (sim, id) => isLord(sim.agents[id]),
