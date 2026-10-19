@@ -70,7 +70,7 @@ if ('world' in args) { WORLD.on = true; sim.world = createWorld(sim); }
 sim.cat = cat;   // (deeds and deaths are news: minds.js deedDone, world.js)
 let ledgerSeen = 0;
 const TALKS = new Set(['convince', 'ask', 'confront', 'tell', 'question']);
-const name = i => sim.agents[i].name;
+const name = i => i === 'you' ? 'you (the player)' : sim.agents[i]?.name ?? String(i);   // (the player's claims, settled later, are by 'you')
 const log = (...a) => { if (!quiet) console.log(...a); };
 const queue = [];
 
