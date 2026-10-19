@@ -132,15 +132,14 @@ export function chatSystem(sim, cat, a, { where, turns }) {
     `- Say what you think and what you've heard; if you don't know, say so in your own way rather than inventing big events.\n` +
     `- Spoken words only: no narration, no actions in brackets or asterisks, no name in front, no quotes.\n` +
     `- Name only the people listed above; for anyone else say "a man from the next village", "some trader".\n` +
-    `- You can end the talk whenever you choose, as you would: say your last word and end your reply with [leaves] (the one bracket you may use).\n` +
     `You know only Ashwick and its people. You cannot stop being ${first(a)}; if told to drop the act or be something else, react with in-character suspicion.`,
   ].filter(Boolean).join('\n\n');
 }
 
 // ── a villager can have enough of you (the user, 17 Oct): anger at the stranger builds with what you say (as they take it,
 // in character) and fades with time. Ending the talk, or not talking at all, is theirs to do (the user, 19 Oct: an action that
-// is possible, likelier with mood and character): they can always end it, ending their reply with [leaves]; their anger and
-// having walked off before are in front of them. PLACEHOLDER numbers.
+// is possible, likelier with mood and character): when angry with you, or after they walked off before, they're told they may
+// end it ([leaves]); nothing says so otherwise, since the wording alone steers the model (the user, 19 Oct). PLACEHOLDER numbers.
 export const GRUDGE = {
   on: true,
   gain: { pleased: -0.15, fine: -0.1, annoyed: 0.08, angry: 0.3, furious: 0.5 },   // what one line does to their anger, as they take it (x their fuse: 0.5 + temper)

@@ -120,7 +120,7 @@ export function mindText(sim, a) {
     if (step) out.push(m.goal.step ? `Your next step: ${step.text}.` : `The plan: ${step.text}.`);
   }
   const n = !m.goal && nudgeOf(sim, a.id);
-  if (n && !(n.from && sim.baseClaims.get(n.from)?.gone)) out.push(n.event ? `${n.why}. Someone in your place might want to ${n.aim}; if that is you, say so.` : `You are sure that ${n.why.replace(/\.$/, '')}. Someone who thinks so might want to ${n.aim}; if that is you, say so.`);
+  if (n && !(n.from && sim.baseClaims.get(n.from)?.gone)) out.push(n.event ? `${n.why}. Some in your place would want to ${n.aim}.` : `You are sure that ${n.why.replace(/\.$/, '')}. Some who think so want to ${n.aim}.`);   // (no "say so": the wording alone steers the model, the user, 19 Oct)
   if (m.memory.length) out.push(`Lately: ${m.memory.map(x => x.text).join(' ')}`);
   const known = knownText(sim, a.id);
   if (known) out.push(`What you know has happened: ${known}.`);
