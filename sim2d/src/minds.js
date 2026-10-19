@@ -25,6 +25,7 @@ export const MIND = {
   hotShare: 0.3,       // a belief is a strong thread once this share of the village holds it as their main view
   nudgeShare: 0.1,     // (the user, 19 Oct: goals from one person or a small group) a belief held by this share is enough to nudge its sure, driven believers (PLACEHOLDER)
   nudgeDrive: 0.45,    // ...those driven at least this much (driveOf)
+  nudgeDays: 3,        // days a nudge from an event stays in their prompt
   minConviction: 0.5,  // ...and only its believers at least this sure take up the goal
   goalFloor: 0.25,     // a goal fading below this is dropped
   goalFade: 0.85,      // goal strength kept per day (unless something feeds it)
@@ -114,8 +115,8 @@ export function mindText(sim, a) {
     const step = m.goal.step || (plot && mindOf(sim, starterOf(plot))?.goal?.step);
     if (step) out.push(m.goal.step ? `Your next step: ${step.text}.` : `The plan: ${step.text}.`);
   }
-  const n = !m.goal && sim.nudges?.[a.id];
-  if (n && !sim.baseClaims.get(n.from)?.gone) out.push(`You are sure that ${n.why.replace(/\.$/, '')}. Someone who thinks so might want to ${n.aim}; if that is you, say so.`);
+  const n = !m.goal && nudgeOf(sim, a.id);
+  if (n && !(n.from && sim.baseClaims.get(n.from)?.gone)) out.push(n.event ? `${n.why}. Someone in your place might want to ${n.aim}; if that is you, say so.` : `You are sure that ${n.why.replace(/\.$/, '')}. Someone who thinks so might want to ${n.aim}; if that is you, say so.`);
   if (m.memory.length) out.push(`Lately: ${m.memory.map(x => x.text).join(' ')}`);
   const known = knownText(sim, a.id);
   if (known) out.push(`What you know has happened: ${known}.`);
@@ -177,7 +178,7 @@ export async function hearMinds(sim, rec, opts = {}, cat = null) {
     const lines = rec.dialogue.split('\n').filter(l => l.toLowerCase().startsWith(first(who).toLowerCase() + ':'));
     if (!lines.length) continue;
     const m = mindOf(sim, who.id);
-    if (MIND.gate && !DECLARE.test(lines.join(' ')) && !m.goal && !sim.nudges?.[who.id] && !sureBeliever(sim, who.id)) { rec.mindsSkipped = (rec.mindsSkipped || 0) + 1; continue; }
+    if (MIND.gate && !DECLARE.test(lines.join(' ')) && !m.goal && !nudgeOf(sim, who.id) && !sureBeliever(sim, who.id)) { rec.mindsSkipped = (rec.mindsSkipped || 0) + 1; continue; }
     const r = await readMind(first(who), lines, { ...opts, names: sim.agents.map(first) });
     rec.mindsRead = (rec.mindsRead || 0) + 1;
     if (!r) continue;
@@ -191,11 +192,12 @@ export async function hearMinds(sim, rec, opts = {}, cat = null) {
     if (r.aim && m.goal) { m.goal.strength = Math.max(m.goal.strength, MIND.declared); m.goal.said = (m.goal.said || 0) + 1; rec.minds.push({ who: who.id, said: r.aim }); }
     else if (r.aim && !(await actionable(r.aim, opts)).ok) { (sim.unactionable ||= []).push({ t: sim.t, who: who.id, aim: r.aim }); rec.minds.push({ who: who.id, said: r.aim, unactionable: true }); }
     else if (r.aim) {
-      const topic = rec.topic && !sim.topics.find(t => t.id === rec.topic)?.open ? rec.topic : null, n = sim.nudges?.[who.id];
+      const topic = rec.topic && !sim.topics.find(t => t.id === rec.topic)?.open ? rec.topic : null, n = nudgeOf(sim, who.id);
       // (what they said may be the thread's aim in their own words: it keeps the thread, so its believers share one plotline)
-      const fromNudge = n && (n.topic === topic || r.aim === n.aim) ? n : null;
+      const fromNudge = n && (n.topic === topic || r.aim === n.aim || n.event) ? n : null;
       await setGoal(sim, who.id, { aim: r.aim, group: r.group || !!fromNudge?.group, topic: topic || fromNudge?.topic || null, from: fromNudge?.from || null, strength: MIND.declared, why: 'said it' });
       if (sim.nudges) delete sim.nudges[who.id];
+      if (sim.eventNudges) delete sim.eventNudges[who.id];
       rec.minds.push({ who: who.id, goal: r.aim, group: r.group });
     }
     // the other one heard them say it (unless this is the speaker's step talk with them: that's settled in stepOutcome)
@@ -876,6 +878,10 @@ export function deedDone(sim, id, { result = '', text, did = [id], to = [], saw 
 }
 // a world module gives someone a goal (a kin's vengeance, a raider's purpose): the same rules as any goal
 export const giveGoal = (sim, id, g) => setGoal(sim, id, { strength: 0.7, group: true, topic: null, from: null, ...g });
+// a nudge from something that happened (a kinsman killed...): what someone in their place might want, in their prompt for a few
+// days (MIND.nudgeDays); whether they take it up is theirs (the user, 19 Oct: goals are not handed out)
+export function nudge(sim, id, n) { (sim.eventNudges ||= {})[id] = { ...n, t: sim.t }; }
+const nudgeOf = (sim, id) => { const e = sim.eventNudges?.[id]; return e && sim.t - e.t < MIND.nudgeDays * 1440 ? e : sim.nudges?.[id]; };
 const MOVE_SEEN = { confront: 'confront', tell: 'go to', ask: 'questioning', convince: 'trying to win over', question: 'questioning' };
 // questioned hard, someone may give up a secret (keepSecret): theirs to choose, in character, knowing who asks, the questioner's
 // standing and how many of their side stood there (the user, 19 Oct). The questioner then knows it; it's no longer kept from them.

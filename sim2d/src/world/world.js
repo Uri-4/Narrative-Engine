@@ -11,7 +11,7 @@
 //   governor  the village's size answers to the LLM's load: too many calls a day for too long, and sickness comes;
 //             too few people, and raiders come up the road and some stay
 // PLACEHOLDER numbers and words throughout: the designer's call.
-import { MIND, DEEDS, deedDone, giveGoal, mindOf, standingOf } from '../minds.js';
+import { MIND, DEEDS, deedDone, nudge, mindOf, standingOf, choose, setGoal as setGoalFor } from '../minds.js';
 import { record, know } from '../ledger.js';
 import { makeRng, hashSeed } from '../rng.js';
 import { LLM } from '../llm.js';
@@ -193,9 +193,9 @@ export function createWorld(sim, opts = {}) {
     const e = record(sim, { kind: 'death', level: 'goal', text, who: [b.id, ...(killer ? [killer.id] : [])],
       known: { ...Object.fromEntries(told.map(k => [k, 'heard'])), ...Object.fromEntries(saw.map(k => [k, 'saw it'])), ...(killer ? { [killer.id]: 'did it' } : {}) } });
     sim.deaths = (sim.deaths || 0) + 1;
-    // kin who are bold enough mean to make the killer answer for it (one rule, any killing)
-    if (killer) for (const k of kin) if (bold(k) && sim.agents[k].role !== 'child')
-      giveGoal(sim, k, { aim: `make ${killer.name} answer for killing ${b.name}`, target: killer.name, why: text, strength: 0.85 });
+    // kin are nudged: what someone in their place might want; whether they mean to is theirs (the user, 19 Oct)
+    if (killer) for (const k of kin) if (sim.agents[k].role !== 'child')
+      nudge(sim, k, { aim: `make ${killer.name} answer for killing ${b.name}`, why: `${text}, and ${b.name.split(' ')[0]} was your kin`, event: true, group: true });
     if (sim.cat && MIND.news) {
       const c = sim.cat.birth({ label: text, topic: null, newTopic: by ? `Why was ${b.name.split(' ')[0]} killed?` : `Who will the sickness take next?`, value: 0.7, from: null,
         origin: { kind: 'event', t: sim.t, by: killer?.id ?? saw.find(k => k !== b.id) ?? kin[0] ?? b.id, with: b.id, move: 'death' } });   // (told first by whoever saw it)
@@ -466,7 +466,14 @@ export function createWorld(sim, opts = {}) {
     // too few: raiders
     const adults = present().filter(a => a.role !== 'child').length;
     if (adults < P.minAdults * startAdults() && t - pop.lastRaid > P.raidCooldown * MIN_PER_DAY) raid();
-    for (const a of present()) if (a.raider && t >= a.raider.settleAt) settle(a);
+    // at the end of the raid each raider chooses to stay or move on, in character (no longer everyone settling)
+    for (const a of present()) if (a.raider && t >= a.raider.settleAt && !a.raider.deciding) {
+      a.raider.deciding = true;
+      choose(sim, a, `Your band has raided Ashwick for a day. ${(sim.ledger || []).some(e => e.kind === 'death' && e.text.endsWith(`killed by ${a.name}`)) ? 'You killed here. ' : ''}` +
+        `Will you stay and make a life here, or move on down the road?`, ['move on', 'stay'], {})
+        .then(c => { if (a.gone || !a.raider) return; if (c.choice === 'move on') { a.raider = null; sim.removeAgent(a.id, 'moved on'); } else settle(a); })
+        .catch(() => { if (!a.gone && a.raider) settle(a); });
+    }
   }
   const sexOf = a => a.sex || (sim.agents.indexOf(a) % 2 ? 'f' : 'm');   // the old name lists alternate man, woman
   // (a baby has no lore of its own yet, lore: null, so none is looked up by name)
@@ -491,6 +498,11 @@ export function createWorld(sim, opts = {}) {
   }
   // the adults the village began with (the raid rules are shares of it)
   const startAdults = () => (sim.population.startAdults ??= sim.agents.filter(a => a.role !== 'child' && a.role !== 'stranger' && !a.raider).length);
+  // a raider's own temperament (the user, 19 Oct: raiders spawn with character): each their own, with a raider's lean
+  // (hard men far from home: wary, wronged). PLACEHOLDER lean
+  const RAIDER_LEAN = { piety: -0.2, loyalty: -0.1, wariness: 0.25, grievance: 0.2, credulity: -0.05, neuroticism: 0 };
+  const raiderTemper = i => { const r = makeRng(hashSeed(sim.seed, `raider ${sim.t} ${i}`));
+    return Object.fromEntries(Object.entries(RAIDER_LEAN).map(([k, lean]) => [k, Math.max(0, Math.min(1, 0.5 + lean + r.normal() * 0.18))])); };
   function raid() {
     const P = WORLD.population, lo = Math.max(1, Math.round(P.raid[0] * startAdults())), hi = Math.max(lo, Math.round(P.raid[1] * startAdults())), n = lo + rng.int(hi - lo + 1), road = exits.filter(i => xy(i).x === W - 1);
     sim.population.lastRaid = sim.t;
@@ -501,10 +513,12 @@ export function createWorld(sim, opts = {}) {
       const at = xy(rng.pick(road.length ? road : exits)), name = free.length ? free[0] : `${rng.pick(RAIDER_NAMES)} the ${['Younger', 'Elder', 'Red', 'Tall'][i % 4]}`;
       const a = sim.addAgent({ name: `${name} Seafarer`, family: 'Seafarer', role: 'raider', sex: i % 2 ? 'f' : 'm', home: map.buildings.find(b => b.kind === 'tavern'), workTile: map.well,
         x: at.x, y: at.y, inside: null, shirt: '#7a2a2a', hair: '#c8b070', skin: '#d8b090', hp: WORLD.people.hp + 2,
-        disposition: { piety: 0.2, loyalty: 0.3, wariness: 0.8, grievance: 0.7, credulity: 0.4, neuroticism: 0.3 },
+        disposition: raiderTemper(i),
         raider: { settleAt: sim.t + P.raidDays * MIN_PER_DAY, band: bandState }, lore: { public: 'one of the raiders who came up the eastern road', private: 'Your band came for food and a place to winter.' } });
       band.push(a);
     }
+    // they come with a purpose (the user, 19 Oct: a special case): the band's own plotline, its first one leading
+    if (MIND.on) for (const a of band) setGoalFor(sim, a.id, { aim: 'take food and a place to winter in Ashwick', group: true, strength: 0.9, why: 'came for it', from: `raid${sim.population.raids}` });
     sim.population.raids = (sim.population.raids || 0) + 1;
     // (they go for the houses, raiderStep; they fight whoever stands in the way)
     record(sim, { kind: 'raid', level: 'goal', text: `Raiders came up the eastern road: ${band.map(a => a.name.split(' ')[0]).join(', ')}`,

@@ -310,8 +310,9 @@ export function wantsVoice(sim, e, rng) {
     const gi = [e.speaker, e.listener].find(i => { const g = mindOf(sim, i).goal; return g && g.strength >= 0.5 && sim.topics.some(t => t.id === g.topic); });
     if (gi != null) { e.topic = mindOf(sim, gi).goal.topic; e.goal = true; return rng.chance(Math.min(1, BIRTH.chance * BIRTH.directorBoost * (1 + 2 * standingOf(sim, gi)))); }
     // someone nudged toward an aim (no goal yet): their talk is likelier voiced, on that question, so they may say it
-    const ni = [e.speaker, e.listener].find(i => sim.nudges?.[i]);
-    if (ni != null) { e.topic = sim.nudges[ni].topic; e.nudge = true; return rng.chance(Math.min(1, BIRTH.chance * BIRTH.directorBoost)); }
+    const nOf = i => (sim.eventNudges?.[i] && sim.t - sim.eventNudges[i].t < MIND.nudgeDays * 1440 ? sim.eventNudges[i] : sim.nudges?.[i]);
+    const ni = [e.speaker, e.listener].find(i => !mindOf(sim, i).goal && nOf(i));
+    if (ni != null) { e.topic = nOf(ni).topic || e.topic; e.nudge = true; return rng.chance(Math.min(1, BIRTH.chance * BIRTH.directorBoost)); }
   }
   if (BIRTH.director) {
     const lensM = sim.models.find(m => m.def.id === BIRTH.lens) || sim.models[0];
