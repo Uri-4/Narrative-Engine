@@ -125,7 +125,7 @@ export function mindText(sim, a) {
   const known = knownText(sim, a.id);
   if (known) out.push(`What you know has happened: ${known}.`);
   const kept = secretsText(sim, a.id);
-  if (kept) out.push(`You keep this to yourself and won't speak of it: ${kept}.`);
+  if (kept) out.push(`You keep this to yourself: ${kept}. You would rather not speak of it, though pressed hard you might let it slip, as is your nature.`);
   return out.join(' ');
 }
 const starterOf = plot => Number(Object.keys(plot.members).find(k => plot.members[k].part === 'started it') ?? Object.keys(plot.members)[0]);
@@ -832,22 +832,24 @@ export const giveGoal = (sim, id, g) => setGoal(sim, id, { strength: 0.7, group:
 export function nudge(sim, id, n) { (sim.eventNudges ||= {})[id] = { ...n, t: sim.t }; }
 const nudgeOf = (sim, id) => { const e = sim.eventNudges?.[id]; return e && sim.t - e.t < MIND.nudgeDays * 1440 ? e : sim.nudges?.[id]; };
 const MOVE_SEEN = { confront: 'confront', tell: 'go to', ask: 'questioning', convince: 'trying to win over', question: 'questioning' };
-// questioned hard, someone may give up a secret (keepSecret), by their character and the moment (emergence, the user, 19 Oct):
-// likelier the more standing the questioner has and the more of their side stood by, the more anxious the questioned; less the
-// warier they are and the more the secret is their own kin's or their own side's. The questioner then knows it. PLACEHOLDER weights
-async function pressSecret(sim, x, y) {
-  const kept = Object.entries(sim.secrets?.[y] || {});
-  if (!kept.length) return null;
-  const plot = mindOf(sim, x).goal?.plot && sim.plots?.find(p => p.id === mindOf(sim, x).goal.plot);
-  const with_ = plot ? witnesses(sim, x, y).filter(k => plot.members[k]).length : 0, d = sim.dispositions[y];
-  const [topic, sec] = kept[0], e = sim.ledger?.find(l => l.id === sec.entry);
-  const ours = e && e.who.some(w => w !== y && sim.agents[w]?.family === sim.agents[y].family);
-  const p = Math.max(0.05, 0.25 + 0.3 * standingOf(sim, x) + 0.15 * with_ + 0.2 * d.neuroticism - 0.3 * d.wariness - (ours ? 0.15 : 0));
-  if (!makeRng(hashSeed(sim.seed, `press ${sim.t} ${x} ${y}`)).chance(p)) return null;
-  delete sim.secrets[y][topic];
-  if (e) know(e, x, 'was told', sim.t);
-  remember(sim, y, `On ${when(sim.t)} ${sim.agents[x].name} got it out of you: ${sec.text}.`);
-  return sec.text;
+// a secret slips in the talk itself (the user, 19 Oct: giving it up is part of the dialogue): the keeper is voiced knowing it,
+// rather not saying it, and might let it slip under pressure as their nature is. Whether they did is read off what they said by
+// the extraction the talk goes through anyway (births.js): a claim of theirs found to be the secret's own news (the same claim)
+// means it's out. No extra call (a yes/no on the line was blind with the 3B model, 0/3 clear slips, 19 Oct). The one they told
+// knows it, and it's no longer kept from them.
+export function slips(sim, rec) {
+  const out = [];
+  for (const cand of rec.candidates || []) {
+    const y = cand.by, kept = Object.entries(sim.secrets?.[y] || {}), hit = kept.find(([, sec]) => sec.claim && sec.claim === cand.claim);
+    if (!hit) continue;
+    const [topic, sec] = hit, x = y === rec.a ? rec.b : rec.a, e = sim.ledger?.find(l => l.id === sec.entry);
+    delete sim.secrets[y][topic];
+    if (e && sim.agents[x]) { know(e, x, 'was told', sim.t); sim.whisper(x, sec.claim, MIND.newsWitness, 'was told'); }
+    remember(sim, y, `On ${when(sim.t)} you let slip to ${sim.agents[x]?.name || 'the stranger'}: ${sec.text}.`);
+    if (sim.agents[x]) remember(sim, x, `On ${when(sim.t)} ${sim.agents[y].name} let slip: ${sec.text}.`);
+    out.push({ who: y, to: x, secret: sec.text });
+  }
+  return out;
 }
 async function stepOutcome(sim, rec, opts, cat) {
   for (const [x, y] of [[rec.a, rec.b], [rec.b, rec.a]]) {
@@ -880,7 +882,7 @@ async function stepOutcome(sim, rec, opts, cat) {
     const reply = rec.dialogue.split('\n').filter(l => l.toLowerCase().startsWith(first(Y).toLowerCase() + ':')).map(l => l.slice(l.indexOf(':') + 1).trim());
     const words = reply.length ? ` ${first(Y)} said: "${reply.join(' ').split(/\s+/).slice(0, 30).join(' ')}${reply.join(' ').split(/\s+/).length > 30 ? '...' : ''}"` : '';
     remember(sim, x, `On ${when(sim.t)} you ${st.text.replace(/^./, c => c.toLowerCase())}${result ? `: ${first(Y)} ${result}` : ''}.${words}`);
-    if (st.move === 'question') { const got = await pressSecret(sim, x, y); result = got ? `admitted that ${got.replace(/^./, c => c.toLowerCase())}` : 'gave nothing away'; }
+    // (what they let slip, if anything, is read after extraction: slips; their words are in the memory below)
     if (st.move !== 'convince') remember(sim, y, `On ${when(sim.t)} ${X.name} came to you: ${st.move === 'confront' ? 'confronted you' : st.move === 'ask' ? 'asked what you knew' : st.move === 'question' ? 'questioned you hard' : 'told you'} about ${st.about || m.goal.aim}.`);
     rec.minds.push({ who: x, step: st.text, move: st.move, with: y, result });
     if (cat) for (const w of (await news(sim, cat, rec, x, y, st, result, m.goal, opts)) || []) {

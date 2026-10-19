@@ -16,7 +16,7 @@ import { embed } from './llm.js';
 import { loreOf, peopleText } from './lore.js';
 import { kinText, ageVoice } from './village.js';
 import { nameLine } from './pcname.js';
-import { MIND, mindText, hearMinds, mindOf, stepNow, stepMeeting, standingOf } from './minds.js';
+import { MIND, mindText, hearMinds, mindOf, stepNow, stepMeeting, standingOf, slips } from './minds.js';
 import { commonText } from './ledger.js';
 
 // What's going round: on a question, its answers by how many hold them; in open talk, the village's most-held new stories
@@ -457,6 +457,7 @@ export async function voice(sim, cat, enc) {
   }
   // the talk's headline outcome is its best candidate's
   const RANK = ['born', 'duplicate', 'restated', 'rejected', 'vague', 'unchecked', 'failed'];
+  if (MIND.on) rec.slipped = slips(sim, rec);   // a secret let slip in what was said (minds.js)
   rec.candidates.sort((p, q) => RANK.indexOf(p.outcome) - RANK.indexOf(q.outcome));
   const best = rec.candidates[0];
   if (best) {
