@@ -874,7 +874,7 @@ async function stepOutcome(sim, rec, opts, cat) {
     let result = '';
     if (st.move === 'convince') {
       result = await joinVerdict(rec.dialogue, first(X), first(Y), m.goal.aim, opts);
-      if (result === 'undecided' && makeRng(hashSeed(sim.seed, `tip ${rec.t} ${x} ${y}`)).chance(0.5 * standingOf(sim, x))) result = 'agreed';   // won over by their standing
+      // (their standing is in the asked one's prompt, "has a following now": the answer is theirs, not tipped by a roll)
       (m.asked ||= {})[y] = sim.t;
       // each yes makes the goal stronger, each no weaker; enough refusals and they give it up
       m.goal.strength = Math.min(1, Math.max(0, m.goal.strength + (result === 'agreed' ? MIND.convinceGain : result === 'undecided' ? -MIND.convinceLoss / 3 : -MIND.convinceLoss)));

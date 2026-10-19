@@ -459,8 +459,9 @@ export function createWorld(sim, opts = {}) {
     for (const a of present()) if (a.role === 'child' && a.grownAt != null && t >= a.grownAt) { a.role = 'farmer'; a.age = 16;   // (sim time runs fast for growing up)
       // grown up here: who they are is where they come from (PLACEHOLDER: the designer's call what more a grown child carries)
       const par = (a.parents || []).map(i => sim.agents[i]).filter(Boolean);
+      // (facts only: how they feel about it is theirs)
       a.lore = { public: `born and raised in Ashwick${par.length ? `, child of ${par.map(p => p.name.split(' ')[0]).join(' and ')}` : ''}; newly grown`,
-        private: `You are newly grown and want to be taken seriously by the grown folk.${par.some(p => p.gone) ? ` You still grieve for ${par.filter(p => p.gone).map(p => p.name.split(' ')[0]).join(' and ')}.` : ''}` };
+        private: `You are newly grown.${par.some(p => p.gone) ? ` ${par.filter(p => p.gone).map(p => `${p.name.split(' ')[0]} is ${p.gone === 'dead' ? 'dead' : p.gone}`).join('; ')}.` : ''}` };
       a.workTile = rng.pick(map.fieldTiles); }
     // too few: raiders
     const adults = present().filter(a => a.role !== 'child').length;
@@ -501,7 +502,7 @@ export function createWorld(sim, opts = {}) {
       const a = sim.addAgent({ name: `${name} Seafarer`, family: 'Seafarer', role: 'raider', sex: i % 2 ? 'f' : 'm', home: map.buildings.find(b => b.kind === 'tavern'), workTile: map.well,
         x: at.x, y: at.y, inside: null, shirt: '#7a2a2a', hair: '#c8b070', skin: '#d8b090', hp: WORLD.people.hp + 2,
         disposition: { piety: 0.2, loyalty: 0.3, wariness: 0.8, grievance: 0.7, credulity: 0.4, neuroticism: 0.3 },
-        raider: { settleAt: sim.t + P.raidDays * MIN_PER_DAY, band: bandState }, lore: { public: 'one of the raiders who came up the eastern road', private: 'Your band came for food and a place to winter. If you cannot take it, you will make it yours.' } });
+        raider: { settleAt: sim.t + P.raidDays * MIN_PER_DAY, band: bandState }, lore: { public: 'one of the raiders who came up the eastern road', private: 'Your band came for food and a place to winter.' } });
       band.push(a);
     }
     sim.population.raids = (sim.population.raids || 0) + 1;
@@ -514,7 +515,7 @@ export function createWorld(sim, opts = {}) {
     const empty = map.buildings.filter(b => b.kind === 'house' && !present().some(o => o.home === b && !o.raider));
     const house = empty[0] || a.home;
     a.raider = null; a.role = 'farmer'; a.home = house; a.fight = null; a.steer = null; a.workTile = rng.pick(map.fieldTiles);
-    a.lore = { public: 'came with the raiders, and stayed', private: 'You came with the raiders and stayed. Some here will never forgive it; some need your hands for the spring.' };
+    a.lore = { public: 'came with the raiders, and stayed', private: 'You came with the raiders and stayed.' };   // (how the village takes them is the village's)
     if (!sim.population.settled?.[house.id]) {
       (sim.population.settled ||= {})[house.id] = true;
       record(sim, { kind: 'settled', level: 'goal', text: `Raiders who stayed have taken ${empty[0] ? 'an empty house' : 'lodging at the tavern'} in Ashwick`,
