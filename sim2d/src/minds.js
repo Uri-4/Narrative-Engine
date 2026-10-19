@@ -52,7 +52,7 @@ export const MIND = {
   witnessRadius: 5,    // tiles, in the open; indoors, everyone in the same building
   standingDays: 3,     // days a plan must run for its leader's standing to count in full (standingOf)
   deliberate: 0.5,     // standing from which a leader's planner thinks it through first (more tokens, a better plan)
-  fractureBase: 0.015, // chance per plan that a middling member breaks with the leader (fractureCheck); pushback is likelier
+  chooser: null,       // (tests: a stand-in for the model in choose())
   fractureGap: 3,      // days after a split before the same plotline (or its splinter) can split again: w12 and long-b split one plot 3-4 times in 2-3 days, leaving one-person splinters. PLACEHOLDER
   secretBase: 0.1,     // chance someone who did or saw a step keeps it to themselves, before what's at stake for them (keepSecret)
   pcWeight: 1,         // the player's narrative weight (the user's note 7, 17 Oct): how hard what you tell a villager lands, and how few
@@ -206,6 +206,10 @@ export async function hearMinds(sim, rec, opts = {}, cat = null) {
       if (re) rec.minds.push({ ...re, reacted: true });
     }
   }
+  // two of one plotline talked: each may make up their mind about its leader (fractureCheck: theirs to choose)
+  const pa = sim.agents[rec.a] && mindOf(sim, rec.a)?.goal?.plot, pb = sim.agents[rec.b] && mindOf(sim, rec.b)?.goal?.plot, plot = pa && pa === pb && sim.plots?.find(p => p.id === pa && p.status !== 'over');
+  if (plot) { const lead = starterOf(plot), them = [rec.a, rec.b].filter(i => i !== lead);
+    if (them.length) await fractureCheck(sim, lead, { ...opts, cat }, `You have just talked it over with ${[rec.a, rec.b].filter(i => i !== them[0]).map(i => sim.agents[i].name).join(', ')}`, them); }
   await stepOutcome(sim, rec, opts, cat);
 }
 // how widely a belief must be held to be a strong thread: less for one the player started or keeps telling, by their weight
@@ -614,6 +618,16 @@ async function decide(sim, x, ask, opts) {
     `${ask}\nAnswer as you truly would. answer: yes or no. why: a few words.` }], { format: YN, temperature: 0, seed: opts.seed });
   return { yes: r?.answer === 'yes', why: r?.why?.trim() || '' };
 }
+// one villager chooses among options, in character (the user, 19 Oct: what people do is theirs; the code only gives the moment)
+export async function choose(sim, x, ask, options, opts = {}) {
+  if (MIND.chooser) return MIND.chooser(sim, x, ask, options);   // (tests: a stand-in for the model)
+  const mem = mindOf(sim, x.id).memory.map(m => m.text).join(' '), mood = mindOf(sim, x.id).mood;
+  const r = await generate([{ role: 'user', content: `You are ${x.name}, ${x.age ?? ''} years old, in a medieval Anglo-Saxon village. ${x.lore?.private || ''}\n` +
+    `Your temperament: ${describeDisposition(sim.dispositions[x.id] || {})}.\n` + (mem ? `Lately: ${mem}\n` : '') + (mood ? `You feel ${mood.kind}.\n` : '') +
+    `${ask}\nAnswer as you truly would. choice: one of ${options.map(o => `"${o}"`).join(', ')}. why: a few words.` }],
+    { format: { type: 'object', properties: { choice: { type: 'string', enum: options }, why: { type: 'string' } }, required: ['choice', 'why'] }, temperature: 0, seed: opts.seed, model: MIND.choiceModel || undefined });
+  return { choice: options.includes(r?.choice) ? r.choice : options.at(-1), why: r?.why?.trim() || '' };
+}
 const who = (sim, y) => `${y.name}: ${y.lore?.public || y.role}${kinText(sim.agents, y) ? ` (${kinText(sim.agents, y)})` : ''}`;
 const feel = (sim, x, y) => { const f = sim.fond?.[x.id]?.[y.id] || 0; return f >= FOND.deep ? ` You love ${first(y)}.` : f >= FOND.at ? ` You are fond of ${first(y)}.` : ''; };
 // who a goal to wed would wed: the two named, or the holder and the one named
@@ -715,44 +729,49 @@ function settle(sim, id, status, news, cat, out, why, how = '') {
 // with them and start their own plotline with the same aim; the temperamental among the rest may follow. Possible, never
 // certain: likelier for the anxious, the resentful of those above them, and the aggrieved; after setbacks; and the less
 // standing the leader has. PLACEHOLDER weights
-export async function fractureCheck(sim, lead, opts) {
+export async function fractureCheck(sim, lead, opts, moment = null, only = null) {
   const g = mindOf(sim, lead).goal, plot = g?.plot && sim.plots?.find(p => p.id === g.plot), out = [];
   if (!plot || Object.keys(plot.members).length < 3) return out;   // a leader and one other don't fracture
   if (sim.t - (plot.lastSplit ?? -1e9) < MIND.fractureGap * 1440) return out;
   const L = sim.agents[lead].name, setbacks = (g.objectives || []).filter(o => o.status === 'lost').length, st = standingOf(sim, lead);
-  const temper = i => { const d = sim.dispositions[i]; return (d.neuroticism + (1 - d.loyalty) + d.grievance) / 1.5; };   // 1 for a middling villager
-  const roll = (i, what) => makeRng(hashSeed(sim.seed, `${what} ${sim.t} ${plot.id} ${i}`)).next();
-  for (const i of Object.keys(plot.members).map(Number).filter(i => i !== lead)) {
+  // (the user, 19 Oct: splitting is the member's own choice, on learning how it goes or in talk with the others; the code gives
+  // the moment: a setback, or a talk among them; what they make of it is theirs)
+  moment ||= setbacks ? `${L}'s plan to ${g.aim} has had ${setbacks} setback${setbacks > 1 ? 's' : ''}` : null;
+  if (!moment) return out;
+  const how = [g.step?.text && `${L}'s next step: ${g.step.text}.`, st >= 0.4 && `${first(sim.agents[lead])} has a following now.`].filter(Boolean).join(' ');
+  for (const i of Object.keys(plot.members).map(Number).filter(i => i !== lead && (only == null || only.includes(i)))) {
     if (mindOf(sim, i).goal?.plot !== plot.id) continue;
-    const p = MIND.fractureBase * temper(i) ** 2 * (1 + setbacks) * (1 - 0.7 * st);
-    const r = roll(i, 'fracture');
-    if (r < p) {
+    const X = sim.agents[i], ask = `You are with ${L} in this: ${g.aim}. ${moment}. ${how}${plot.doubts?.[i] ? ` You already doubt ${first(sim.agents[lead])}'s way.` : ''}\nWill you stay with ${first(sim.agents[lead])}, say plainly you doubt their way, or break away and go about it yourself?`;
+    const c = await choose(sim, X, ask, ['stay', 'doubt', 'break away'], opts);
+    if (c.choice === 'break away') {
       // the break: out of the plot, their own plotline with the same aim, news to the village
       delete plot.members[i]; delete plot.doubts?.[i];
-      const X = sim.agents[i].name, m = mindOf(sim, i);
+      const m = mindOf(sim, i);
       const own = { id: `p${sim.plots.length + 1}`, aim: g.aim, from: g.from, topic: g.topic, members: { [i]: { part: 'started it', t: sim.t } }, t: sim.t, status: 'forming', splitFrom: plot.id, vs: plot.vs };
       sim.plots.push(own); plot.lastSplit = own.lastSplit = sim.t;
       m.goal = { ...m.goal, plot: own.id, step: null, objective: null, objectives: [], t: sim.t, group: true };
-      remember(sim, i, `On ${when(sim.t)} you broke with ${L}: you mean to ${g.aim} your own way.`);
-      remember(sim, lead, `On ${when(sim.t)} ${X} broke with you and went their own way.`);
-      const e = record(sim, { kind: 'split', level: 'goal', text: `${X} broke with ${L} over how to ${g.aim}`, who: [i, lead],
+      remember(sim, i, `On ${when(sim.t)} you broke with ${L}${c.why ? ` (${c.why})` : ''}: you mean to ${g.aim} your own way.`);
+      remember(sim, lead, `On ${when(sim.t)} ${X.name} broke with you and went their own way.`);
+      const e = record(sim, { kind: 'split', level: 'goal', text: `${X.name} broke with ${L} over how to ${g.aim}`, who: [i, lead],
         known: Object.fromEntries([...Object.keys(plot.members).map(Number), i].map(k => [k, k === i ? 'did it' : 'with them'])), cause: { by: lead, aim: g.aim, plot: plot.id } });
-      spread(sim, opts.cat, e, i, `Why did ${first(sim.agents[i])} break with ${first(sim.agents[lead])}?`, g.from);
+      spread(sim, opts.cat, e, i, `Why did ${first(X)} break with ${first(sim.agents[lead])}?`, g.from);
       needPlan(sim, i, 'broke away');
-      out.push({ who: i, split: plot.id, from: lead });
-      // the temperamental among the rest may follow
-      for (const k of Object.keys(plot.members).map(Number).filter(k => k !== lead)) if (roll(k, 'follow') < 0.3 * temper(k) * (1 - 0.5 * st)) {
-        delete plot.members[k]; own.members[k] = { part: `followed ${X}`, t: sim.t }; mindOf(sim, k).goal.plot = own.id;
-        remember(sim, k, `On ${when(sim.t)} you followed ${X} when they broke with ${L}.`);
+      out.push({ who: i, split: plot.id, from: lead, why: c.why });
+      // the rest choose: stay, or follow
+      for (const k of Object.keys(plot.members).map(Number).filter(k => k !== lead)) {
+        const f = await choose(sim, sim.agents[k], `${X.name} has broken with ${L} over how to ${g.aim}${c.why ? ` (${c.why})` : ''}, and means to go about it their own way. Will you stay with ${first(sim.agents[lead])} or follow ${first(X)}?`, ['stay', 'follow'], opts);
+        if (f.choice !== 'follow') continue;
+        delete plot.members[k]; own.members[k] = { part: `followed ${X.name}`, t: sim.t }; mindOf(sim, k).goal.plot = own.id;
+        remember(sim, k, `On ${when(sim.t)} you followed ${X.name} when they broke with ${L}${f.why ? ` (${f.why})` : ''}.`);
         e.known[k] = { how: 'did it', t: sim.t };
         out.push({ who: k, follows: i });
       }
       if (Object.keys(own.members).length >= MIND.plotMin) own.status = 'gathering';
       break;   // one break at a time
-    } else if (r < 4 * p && !plot.doubts?.[i]) {
-      // pushback: they doubt the leader's way, and say so
-      (plot.doubts ||= {})[i] = sim.t;
-      remember(sim, i, `On ${when(sim.t)} you began to doubt ${L}'s way of going about it.`);
+    }
+    if (c.choice === 'doubt' && !plot.doubts?.[i]) {
+      (plot.doubts ||= {})[i] = sim.t;   // (they say so: the leader's planner hears it, and their prompt says it)
+      remember(sim, i, `On ${when(sim.t)} you began to doubt ${L}'s way of going about it${c.why ? ` (${c.why})` : ''}.`);
       out.push({ who: i, doubts: lead });
     }
   }
@@ -1015,11 +1034,16 @@ export async function react(sim, id, g, how) {
   else if (v?.dominant && v.conviction >= MIND.minConviction) { side = v.dominant === g.side ? 'for' : 'against'; sure = v.conviction; }
   else if (tgt && tgt.family === a.family) { side = 'against'; sure = MIND.kinConviction; }
   else if (X.family === a.family) { side = 'for'; sure = MIND.kinConviction; }
-  if (!side) return (seen[key] = null);
-  const drive = side === 'against' && named(a, g.target) ? MIND.targetStrength : driveOf(sure, d, mood);
-  // a leader with standing pulls in the like-minded more readily (and so stirs more against them too)
-  if (drive < MIND.reactDrive * (1 - 0.4 * standingOf(sim, g.by))) return (seen[key] = null);
-  seen[key] = side;
+  if (!side) return (seen[key] = null);   // (no view on it and no tie to anyone in it: nothing to them)
+  // what they do about it is theirs (the user, 19 Oct): the moment, what they think and who is whose, and they choose
+  const viewText = v?.dominant ? `You hold that ${sim.baseClaims.get(v.dominant)?.label?.replace(/\.$/, '') || 'the other side is wrong'}.` : '';
+  const ties = [named(a, g.target) && 'It is aimed at you.', tgt && tgt.family === a.family && tgt.id !== a.id && `${tgt.name} is your kin.`, X.family === a.family && `${X.name} is your kin.`].filter(Boolean).join(' ');
+  const c = await choose(sim, a, `You ${how}: ${X.name} means to ${g.aim}.${standingOf(sim, g.by) >= 0.4 ? ` ${first(X)} has a following now.` : ''} ${viewText} ${ties}\n` +
+    `Will you join ${first(X)} in it, stand against it, or let it be?`, ['join', 'stand against', 'let it be'], {});
+  seen[key] = c.choice;
+  if (c.choice === 'let it be') return null;
+  side = c.choice === 'join' ? 'for' : 'against';
+  const drive = side === 'against' && named(a, g.target) ? MIND.targetStrength : Math.max(0.5, driveOf(Math.max(sure, 0.5), d, mood));   // (how hard they hold it)
   let goal;
   if (side === 'for') {
     if (aboutSelf(a, g.aim)) return null;
@@ -1036,8 +1060,8 @@ export async function react(sim, id, g, how) {
     goal = { aim: `stand against ${X.name}'s plan to ${g.aim}`, target: X.name, group: true, topic: g.topic, from: null, vs: g, strength: Math.min(1, drive), why: how };
   }
   if (!(await setGoal(sim, id, goal))) return null;
-  remember(sim, id, `On ${when(sim.t)} you ${how}, and resolved to ${goal.aim}.`);
-  sim.pushLog?.({ t: sim.t, kind: 'mind', ev: 'react', who: id, side, aim: goal.aim, how });
+  remember(sim, id, `On ${when(sim.t)} you ${how}, and resolved to ${goal.aim}${c.why ? ` (${c.why})` : ''}.`);
+  sim.pushLog?.({ t: sim.t, kind: 'mind', ev: 'react', who: id, side, aim: goal.aim, how, why: c.why });
   return { who: id, aim: goal.aim, side, how };
 }
 // everyone who has come to hold a step's news since the last look (most by hearing it told) now knows it, and reacts to it
