@@ -125,7 +125,7 @@ export function mindText(sim, a) {
   const known = knownText(sim, a.id);
   if (known) out.push(`What you know has happened: ${known}.`);
   const kept = secretsText(sim, a.id);
-  if (kept) out.push(`You keep this to yourself: ${kept}. You would rather not speak of it, though pressed hard you might let it slip, as is your nature.`);
+  if (kept) out.push(`You keep this to yourself and very much do not want it known: ${kept}.`);   // (no hint that it may slip: the model takes such hints as leave to; the user, 19 Oct)
   return out.join(' ');
 }
 const starterOf = plot => Number(Object.keys(plot.members).find(k => plot.members[k].part === 'started it') ?? Object.keys(plot.members)[0]);
@@ -832,8 +832,8 @@ export const giveGoal = (sim, id, g) => setGoal(sim, id, { strength: 0.7, group:
 export function nudge(sim, id, n) { (sim.eventNudges ||= {})[id] = { ...n, t: sim.t }; }
 const nudgeOf = (sim, id) => { const e = sim.eventNudges?.[id]; return e && sim.t - e.t < MIND.nudgeDays * 1440 ? e : sim.nudges?.[id]; };
 const MOVE_SEEN = { confront: 'confront', tell: 'go to', ask: 'questioning', convince: 'trying to win over', question: 'questioning' };
-// a secret slips in the talk itself (the user, 19 Oct: giving it up is part of the dialogue): the keeper is voiced knowing it,
-// rather not saying it, and might let it slip under pressure as their nature is. Whether they did is read off what they said by
+// a secret slips in the talk itself (the user, 19 Oct: giving it up is part of the dialogue): the keeper is voiced knowing it and
+// strongly not wanting it known; if it slips anyway, it's theirs and the talk's doing. Whether they did is read off what they said by
 // the extraction the talk goes through anyway (births.js): a claim of theirs found to be the secret's own news (the same claim)
 // means it's out. No extra call (a yes/no on the line was blind with the 3B model, 0/3 clear slips, 19 Oct). The one they told
 // knows it, and it's no longer kept from them.
