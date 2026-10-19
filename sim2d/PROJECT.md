@@ -198,6 +198,11 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
 - **Note 12 (long runs):** a separate version focused on notes 5, 8, 6 to keep narrative going
   over long runs. Partly done through the world fixes, with no fresh long run since.
 
+- **FLAGGED by Uri (19 Oct) for review: fondness raised by conversation** (`fondness.js warmth`). After a voiced
+  talk between two who could grow fond, two yes/no calls per direction (was the other kind? hurtful?), ±`FOND.talk`
+  0.15; no change if neither addresses the other ("you"/name). Questions to review: agreeing about a third person
+  reads as "kind" (warms); 0.15 per talk vs 0.06 × chemistry per meeting (talk outweighs chemistry, chemistry
+  doesn't scale it); the address gate is a word rule; the prompt wording was tuned on 4-5 test talks only.
 - **FLAGGED by Uri (19 Oct): goals must be able to form from one person or a small group.** The 30% bar
   (`MIND.hotShare`) is too weak a gate: w17/w18 had no gossip goals by day 4. Real plots start with 2-3 people.
   Not built yet.
