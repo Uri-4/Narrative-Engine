@@ -123,9 +123,14 @@ days; the spoken-plan read fires ~1 in 150 reads.
 two who could grow fond, two yes/no calls (kind? hurtful?) per direction; ±`FOND.talk` 0.15. A talk where
 neither addresses the other moves no one (the 3B called plain talk "cooler").
 
-**Speed, 19 Oct.** Ollama serves calls concurrently. Mind reads, extraction and side stories run at once;
-headless `--parallel=N` (default 2) voices N talks at once while the clock runs, claims checked one talk
-at a time (`checkTurn`) so duplicates are still caught. `--parallel=1` is the old reproducible way.
+**Speed, 19 Oct.** `llm.js` queues every call; Ollama's default single slot ran 1-4 calls at once at the same
+0.55 s a call, so running calls side by side gained nothing until Uri set `OLLAMA_NUM_PARALLEL=2` (with flash
+attention and a q8 KV cache): 0.40 s a call. Now `LLM.parallel` 2 lanes; headless `--parallel=N` (default 2)
+voices N talks at once while the clock runs, claims checked one talk at a time (`checkTurn`); `--parallel=1
+--llm-parallel=1` is the old reproducible way. The same-claim judge and the gossip check are off (they changed
+almost nothing). **Fair test** (3 runs each, one sim day, seed 13, wall clock, cool GPU, nothing else running):
+old 13.85 s a talk, new 9.2 s, about a third faster. Earlier figures (the 41286d7 commit message, "13.6 → 8.4",
+"38%") mixed model time with wall time and were wrong.
 
 **Minds.** One LLM read per speaker per voiced talk gives mood and a stated plan (checked against
 quotes). A widely held thread grants a goal ("aim") to driven people (conviction × grievance ×
