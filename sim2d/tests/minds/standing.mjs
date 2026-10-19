@@ -1,7 +1,7 @@
 // Mechanical checks of standing (leaders of strong plans) and of pushback / fracturing (no LLM): node tests/minds/standing.mjs
 import { Sim } from '../../src/sim.js';
 import { LORE_RICH } from '../../src/scenario.js';
-import { MIND, mindOf, standingOf, fractureCheck, giveGoal, updateMinds, planQuestions, planLook, react } from '../../src/minds.js';
+import { MIND, mindOf, standingOf, voiceWeight, fractureCheck, giveGoal, updateMinds, planQuestions, planLook, react } from '../../src/minds.js';
 import { Catalogue } from '../../src/catalogue.js';
 let fails = 0;
 const check = (name, ok, got) => { if (!ok) fails++; console.log(`${ok ? '  ok ' : '  ✗  '} ${name}${got !== undefined ? `: ${got}` : ''}`); };
@@ -27,6 +27,18 @@ check('a weak plan gives none', standingOf(sim, lead.id) === 0);
 mindOf(sim, lead.id).goal.strength = 0.8;
 sim.influence = { [lead.id]: 0.3 };
 check('a belief of theirs the village took up adds to it', standingOf(sim, lead.id) > s2, standingOf(sim, lead.id).toFixed(2));
+
+console.log('the director\'s boost slides down a plot');
+{ sim.lens = 'evidence'; const lens = sim.models.find(m => m.def.id === 'evidence').inst, view = lens.view;
+  // (stand-in convictions on the plot's question: the members hold it to different degrees)
+  plot.topic = 'tq'; const held = Object.fromEntries(mates.map((m, i) => [m.id, 0.9 - 0.12 * i])), conv = k => held[k] ?? 0;
+  lens.view = (id, t) => t === 'tq' ? { dominant: 'c', conviction: conv(id) } : view.call(lens, id, t);
+  const ws = mates.map(m => [voiceWeight(sim, m.id), conv(m.id)]).sort((a, b) => b[1] - a[1]);
+  check('the leader gets all of it', voiceWeight(sim, lead.id) === 1);
+  check('members less, the hardest believer most', ws.every(([w], i) => w < 1 && (i === 0 || w < ws[i - 1][0])), ws.map(([w]) => w.toFixed(2)).join(' '));
+  check('a goal of one\'s own gets all of it', (() => { const o = ad[9]; mindOf(sim, o.id).goal = { aim: 'mend the fence', strength: 0.8, t: sim.t }; return voiceWeight(sim, o.id) === 1; })());
+  check('no goal, none', voiceWeight(sim, ad[10].id) === 0);
+  lens.view = view; delete mindOf(sim, ad[9].id).goal; }
 
 console.log('plans as beliefs: joining, standing against, breaking away');
 const setup = () => { const s = fresh(); s.cat = new Catalogue(s); s.lens = 'evidence';   // (the rule runs voice villagers from)

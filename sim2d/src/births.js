@@ -16,7 +16,7 @@ import { embed } from './llm.js';
 import { loreOf, peopleText } from './lore.js';
 import { kinText, ageVoice } from './village.js';
 import { nameLine } from './pcname.js';
-import { MIND, mindText, hearMinds, mindOf, stepNow, stepMeeting, standingOf, slips } from './minds.js';
+import { MIND, mindText, hearMinds, mindOf, stepNow, stepMeeting, standingOf, voiceWeight, slips } from './minds.js';
 import { commonText } from './ledger.js';
 
 // What's going round: on a question, its answers by how many hold them; in open talk, the village's most-held new stories
@@ -307,8 +307,10 @@ export function wantsVoice(sim, e, rng) {
     if (sm && e.kind === 'sought') { if (sm.by !== e.speaker) [e.speaker, e.listener] = [e.listener, e.speaker]; e.topic = mindOf(sim, sm.by).goal.topic || e.topic; e.step = true; return true; }
     // (a leader with standing gets more of the LLM's time: their step meetings are always voiced, their talk more often)
     if (sm) { if (sm.by !== e.speaker) [e.speaker, e.listener] = [e.listener, e.speaker]; e.topic = mindOf(sim, sm.by).goal.topic || e.topic; e.step = true; return rng.chance(Math.max(MIND.stepChance, standingOf(sim, sm.by) >= 0.4 ? 1 : 0)); }
-    const gi = [e.speaker, e.listener].find(i => { const g = mindOf(sim, i).goal; return g && g.strength >= 0.5 && sim.topics.some(t => t.id === g.topic); });
-    if (gi != null) { e.topic = mindOf(sim, gi).goal.topic; e.goal = true; return rng.chance(Math.min(1, BIRTH.chance * BIRTH.directorBoost * (1 + 2 * standingOf(sim, gi)))); }
+    // (the boost slides down a plot: the leader all of it, its hardest believers most of the rest: minds.js voiceWeight)
+    const [gi] = [e.speaker, e.listener].filter(i => { const g = mindOf(sim, i).goal; return g && g.strength >= 0.5 && sim.topics.some(t => t.id === g.topic); })
+      .sort((x, y) => voiceWeight(sim, y) - voiceWeight(sim, x));
+    if (gi != null) { e.topic = mindOf(sim, gi).goal.topic; e.goal = true; return rng.chance(Math.min(1, BIRTH.chance * (1 + (BIRTH.directorBoost - 1) * voiceWeight(sim, gi)) * (1 + 2 * standingOf(sim, gi)))); }
     // someone nudged toward an aim (no goal yet): their talk is likelier voiced, on that question, so they may say it
     const nOf = i => (sim.eventNudges?.[i] && sim.t - sim.eventNudges[i].t < MIND.nudgeDays * 1440 ? sim.eventNudges[i] : sim.nudges?.[i]);
     const ni = [e.speaker, e.listener].find(i => !mindOf(sim, i).goal && nOf(i));

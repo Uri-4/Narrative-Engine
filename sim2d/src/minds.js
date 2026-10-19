@@ -34,6 +34,8 @@ export const MIND = {
   switchMargin: 0.15,  // PLACEHOLDER: a new goal must be this much stronger to replace the one held (at 0, long-a's villagers
                        // swapped between 4 near-equal goals every 6 hours from day 17 and took no step: 2 plans on day 24)
   topicWeight: 3,      // how strongly a goal pulls talk toward its question (like salience)
+  voiceSlide: 0.5,     // the story director's goal boost, down a plot's members: the leader gets it all, the one who holds the
+                       // plot's question hardest this share of it, the next this share again, and so on (births.js wantsVoice)
   every: 360,          // sim minutes between looks for strong threads
   plotMin: 2,          // members for a group goal to count as a plotline
   gate: true,          // read a speaker's mood and plans only if their lines carry a plan phrase, or they matter (a sure
@@ -99,6 +101,19 @@ export function standingOf(sim, id) {
   return Math.min(1, 0.3 * g.strength + 0.3 * Math.min(1, (members - 1) / 4) + 0.25 * Math.min(1, days / MIND.standingDays) + Math.min(0.3, sim.influence?.[id] || 0));
 }
 const when = t => `day ${Math.floor(t / 1440)}`;
+// how much of the story director's goal boost a villager's talk gets, 0..1 (the user, 19 Oct: not all ten members of a plot at
+// the full 6x, which gave one plot most of the voiced talk; the leader and the top holders of its belief, on a sliding scale).
+// A goal of one's own, or leading a plot: 1. A member: MIND.voiceSlide ** (their rank among the members, by how hard they hold
+// the plot's question, the hardest first)
+export function voiceWeight(sim, id) {
+  const g = sim.mind?.[id]?.goal;
+  if (!g || g.strength < 0.5) return 0;
+  const plot = g.plot && sim.plots?.find(p => p.id === g.plot);
+  if (!plot || !plot.members[id] || starterOf(plot) === id) return 1;
+  const lens = lensOf(sim), conv = k => lens.inst.view(k, plot.topic).conviction || 0;
+  const rank = Object.keys(plot.members).map(Number).filter(k => k !== starterOf(plot) && conv(k) > conv(id)).length;
+  return MIND.voiceSlide ** (rank + 1);
+}
 
 // ── what a villager's goal and mood add to their prompt
 export function mindText(sim, a) {
