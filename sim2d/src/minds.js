@@ -222,7 +222,7 @@ export async function hearMinds(sim, rec, opts = {}, cat = null) {
     // goal in passing, and taken as new aims they split Emma's plot in two: "get to the bottom", "not jump off at ... straw
     // dogs"); only someone without a goal takes up what they said
     if (r.aim && m.goal) { m.goal.strength = Math.max(m.goal.strength, MIND.declared); m.goal.said = (m.goal.said || 0) + 1; rec.minds.push({ who: who.id, said: r.aim }); }
-    else if (r.aim && !(await actionable(r.aim, opts)).ok) { (sim.unactionable ||= []).push({ t: sim.t, who: who.id, aim: r.aim }); rec.minds.push({ who: who.id, said: r.aim, unactionable: true }); }
+    else if (r.aim && !(await actionable(r.aim, { ...opts, sim })).ok) { (sim.unactionable ||= []).push({ t: sim.t, who: who.id, aim: r.aim }); rec.minds.push({ who: who.id, said: r.aim, unactionable: true }); }
     else if (r.aim) {
       const topic = rec.topic && !sim.topics.find(t => t.id === rec.topic)?.open ? rec.topic : null, n = nudgeOf(sim, who.id);
       // (what they said may be the thread's aim in their own words: it keeps the thread, so its believers share one plotline)
@@ -233,7 +233,7 @@ export async function hearMinds(sim, rec, opts = {}, cat = null) {
       rec.minds.push({ who: who.id, goal: r.aim, group: r.group });
     }
     // what they showed they want done adds to their resolve toward it (no goal yet): enough, and it is their aim
-    if (!r.aim && r.want && !m.goal) {
+    if (!r.aim && r.want && !m.goal && (await actionable(r.want, { ...opts, sim })).ok) {   // (a want too must be something they could pursue)
       const g = resolveToward(sim, who.id, { aim: r.want, topic: rec.topic && !sim.topics.find(t => t.id === rec.topic)?.open ? rec.topic : null, group: true }, MIND.wantGain);
       if (g) { await setGoal(sim, who.id, g); rec.minds.push({ who: who.id, goal: g.aim, group: g.group, wanted: true }); }
     }
@@ -412,7 +412,7 @@ export async function updateMinds(sim, opts = {}) {
     // one aim per thread, asked once: what someone who believes this would want done
     if (!(cid in sim.threadGoals)) {
       const g = await threadAim(c.label, { ...opts, names: sim.agents.map(first) });
-      const ok = g && await actionable(g.aim, opts);
+      const ok = g && await actionable(g.aim, { ...opts, sim });
       if (g && !ok.ok) (sim.unactionable ||= []).push({ t: sim.t, from: cid, aim: g.aim, reason: ok.reason });
       sim.threadGoals[cid] = g && ok.ok ? g : null;
     }
@@ -441,17 +441,49 @@ export async function updateMinds(sim, opts = {}) {
 
 // ── can a goal be pursued with what villagers can do now? Asked of the planner model once, when the goal forms
 // (the user's rule, 16 Oct: "if so let it ride"). Run v21-seek-c spent its four days on "talk less with trader about Piers".
-const ACT = { type: 'object', properties: { first_talk: { type: 'string' }, outcome: { type: 'string' }, actionable: { type: 'boolean' } }, required: ['first_talk', 'outcome', 'actionable'] };
+// TENTATIVE (Uri, 19 Oct: flag this quality bar as tentative). (19 Oct, Uri: the quality bar for an aim is that it's actionable; on: junk aims like "go get some work done" became a
+// plotline others joined on w22.) Two steps, as Uri set them out:
+//  1. code: the aim must name a villager, a household or a creature ("get some work done" names none: out, no call)
+//  2. the model fills in blanks, it doesn't judge: whom they'd go to first (from the real list) and what would change;
+//     code judges the answer: someone real, and a change in words of its own. The moves listed are the sim's real ones.
+// Scored on real aims from w20-w22: tests/minds/actionable.mjs. Asked once per aim (cached)
+const plainMove = t => t.replace(/\{person\}/g, 'someone').replace(/\{kind\}/g, 'a kind of beast').replace(/\{about\}/g, 'a matter').replace(/\{place\}/g, 'a place');
+// what an aim may name: villagers' first names, households, the kinds of creature about (MIND.targets: "the wild hogs" → hog/hogs)
+export function namesIn(sim, aim) {
+  const people = sim.agents.filter(a => !a.gone).map(a => a.name.split(' ')[0]), houses = [...new Set(sim.agents.map(a => a.family).filter(Boolean))];
+  const kinds = (MIND.targets?.(sim) || []).map(t => t.replace(/^the /, '').split(' ').at(-1).replace(/s$/, ''));
+  return [...people.filter(n => new RegExp(`\\b${n}\\b`).test(aim)), ...houses.filter(f => new RegExp(`\\b${f}s?\\b`).test(aim)),
+    ...kinds.filter(k => new RegExp(`\\b${k}s?\\b`, 'i').test(aim))];
+}
+export const actPrompt = (sim, aim) => {
+  const { done, ...talk } = MOVES, deeds = Object.entries(DEEDS).filter(([, d]) => !d.who).map(([, d]) => plainMove(d.text));
+  const lordOnly = Object.entries(DEEDS).filter(([, d]) => d.who).map(([, d]) => plainMove(d.text));
+  return [{ role: 'user', content: `In a medieval village, a villager wants this to come about: "${aim}".\n\n` +
+    `What villagers can do: ${[...Object.values(talk).map(plainMove), ...deeds].join('; ')}.` + (lordOnly.length ? ` The lord alone may also ${lordOnly.join('; ')}.` : '') + `\n\n` +
+    `Some aims, and how they'd begin:\n` +
+    `- "make Wat pay back the grain he took": go first to Wat; what would change: Wat returns the grain to the store.\n` +
+    `- "drive the foxes from the hen yard": go first to the foxes; what would change: the hens are safe.\n` +
+    `- "sort things out": go first to no one; what would change: nothing clear.\n` +
+    `- "keep my head down": go first to no one; what would change: nothing clear.\n\n` +
+    `go_first_to: who they would go to first for this aim. what_would_change: what would be different in the village if it came about, in a few words, or "nothing clear".` }];
+};
+const ACT = sim => ({ type: 'object', properties: {
+  go_first_to: { type: 'string', enum: [...new Set([...sim.agents.filter(a => !a.gone && a.role !== 'child').map(a => a.name), ...(MIND.targets?.(sim) || []), 'no one'])] },
+  what_would_change: { type: 'string' } }, required: ['go_first_to', 'what_would_change'] });
+const actSeen = new Map();
 export async function actionable(aim, opts = {}) {
   if (!MIND.actionable) return { ok: true };
-  const r = await generate([{ role: 'user', content: `In a medieval village, a villager wants to: ${aim}.\n\n` +
-    `All a villager can do in this world is go and talk to another villager: ${Object.values(MOVES).map(t => t.replace(/[{}]/g, '')).join('; ')}. ` +
-    `They cannot fight, steal, travel away, or make anything happen except through what they say to people.\n` +
-    `first_talk: whom they would go to first, by role or name, and what they would say. outcome: what could change in the village if it worked. ` +
-    `actionable: true only if the aim is clear, is about changing something in the village or finding something out, and talk could get it done. ` +
-    `A vague or muddled aim, a wish about someone's manner, or something talk cannot bring about is false.` }],
-    { format: ACT, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined });
-  return { ok: r ? !!r.actionable : true, reason: r ? `${r.first_talk} → ${r.outcome}` : '' };
+  const sim = opts.sim;
+  if (sim && !namesIn(sim, aim).length) return { ok: false, reason: 'names no villager, household or creature' };
+  if (actSeen.has(aim)) return actSeen.get(aim);
+  if (!sim) return { ok: true };
+  const r = await generate(actPrompt(sim, aim), { format: ACT(sim), temperature: 0, seed: opts.seed, model: MIND.planModel || undefined });
+  if (!r) return { ok: true, reason: 'no answer' };   // (the model failing doesn't hold an aim back)
+  const change = (r.what_would_change || '').trim();
+  const ok = r.go_first_to !== 'no one' && change.split(/\s+/).length >= 2 && !/nothing clear|^(nothing|unclear|unknown|none)\b/i.test(change);
+  const out = { ok, reason: `${r.go_first_to} → ${change}` };
+  actSeen.set(aim, out);
+  return out;
 }
 
 // ── steps: planned by the bigger model, only when something changed

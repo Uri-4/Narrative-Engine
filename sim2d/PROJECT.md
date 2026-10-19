@@ -220,6 +220,11 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
   7. Tavern: a place where secrets get spilled, for drinkers (a per-person drinking habit).
   Duplicates are caught now by word overlap (≥60% merges, 25-60% asks the model), then embeddings
   (`BIRTH.meaningSame`) with the model deciding.
+- **TENTATIVE (Uri, 19 Oct): the quality bar on aims** (`MIND.actionable`). Code first: the aim must name a villager,
+  a household or a creature, or it fails with no call. Then the model fills in whom they'd go to first (from the real
+  list) and what would change, and code judges that. Test: `tests/minds/actionable.mjs` on 64 real aims from w20-w22
+  labelled by Claude by one rule (Uri's anchors: "go get some work done" fails; "drive wild hogs away", "clear Osgyth's
+  name" pass). Note: the name rule also fails aims about a thing ("find the cart", "prove salt shortage").
 - **FLAGGED by Uri (19 Oct) for review: fondness raised by conversation** (`fondness.js warmth`). After a voiced
   talk between two who could grow fond, two yes/no calls per direction (was the other kind? hurtful?), ±`FOND.talk`
   0.15; no change if neither addresses the other ("you"/name). Questions to review: agreeing about a third person

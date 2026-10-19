@@ -36,7 +36,11 @@ if (args.lines) BIRTH.lines = Number(args.lines);
 if (args.side === 'false') BIRTH.side = false;
 if (args['judge-model']) LLM.judgeModel = args['judge-model'];   // e.g. qwen2.5:7b for extraction and checks
 if (args['voice-model']) LLM.voiceModel = args['voice-model'];
-if (args['llm-parallel']) LLM.parallel = Number(args['llm-parallel']);   // calls in flight at once (for an Ollama with OLLAMA_NUM_PARALLEL > 1)
+if (args['llm-parallel']) LLM.parallel = Number(args['llm-parallel']);
+// (to compare against the old checks: --gossip-check=true --same-judge=true --dup-embed=none)
+if (args['gossip-check'] !== undefined) BIRTH.gossipCheck = args['gossip-check'] !== 'false';
+if (args['same-judge'] !== undefined) BIRTH.sameJudge = args['same-judge'] !== 'false';
+if (args['dup-embed'] !== undefined) BIRTH.dupEmbed = args['dup-embed'] === 'none' ? null : args['dup-embed'];   // calls in flight at once (for an Ollama with OLLAMA_NUM_PARALLEL > 1)
 if (args.gist === 'false') BIRTH.gist = false;
 if ('refined' in args) BIRTH.nudge = BIRTH.blind = true;
 const params = defaultParams();
