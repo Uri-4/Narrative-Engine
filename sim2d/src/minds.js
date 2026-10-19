@@ -419,7 +419,10 @@ export async function updateMinds(sim, opts = {}) {
     if (share < hotShareOf(sim, cid) * MIND.nudgeShare / MIND.hotShare || !c || c.doubt || c.dull || c.gone || c.plan) continue;
     // one aim per thread, asked once: what someone who believes this would want done
     if (!(cid in sim.threadGoals)) {
-      const g = await threadAim(c.label, { ...opts, names: sim.agents.map(first) });
+      const g0 = await threadAim(c.label, { ...opts, names: sim.agents.map(first) });
+      // (the same grounding as a plan said aloud: "prove himself superior" names no one and became p3's only plotline)
+      const g = g0 && grounded(sim, g0.aim, { topic: t.id }) ? g0 : null;
+      if (g0 && !g) (sim.unactionable ||= []).push({ t: sim.t, from: cid, aim: g0.aim, reason: 'not about anyone or the matter' });
       const ok = g && await actionable(g.aim, { ...opts, sim });
       if (g && !ok.ok) (sim.unactionable ||= []).push({ t: sim.t, from: cid, aim: g.aim, reason: ok.reason });
       sim.threadGoals[cid] = g && ok.ok ? g : null;
@@ -914,7 +917,7 @@ export function deedDone(sim, id, { result = '', text, did = [id], to = [], saw 
 export const giveGoal = (sim, id, g) => setGoal(sim, id, { strength: 0.7, group: true, topic: null, from: null, ...g });
 // a nudge from something that happened (a kinsman killed...): what someone in their place might want, in their prompt for a few
 // days (MIND.nudgeDays); whether they take it up is theirs (the user, 19 Oct: goals are not handed out)
-const STOP = new Set('a an the to of in on at for and or but is are was be it its this that with about from by as go get make do done some any find out see tell ask talk let us we i my me you your our their them they he she his her who what why how when where all more much'.split(' '));
+const STOP = new Set('a an the to of in on at for and or but is are was be it its this that with about from by as go get make do done some any find out see tell ask talk let us we i my me you your our their them they he she his her who what why how when where all more much village ashwick folk people everyone someone'.split(' '));   // (village etc.: in nearly every question, so they ground nothing)
 const words = t => (t.toLowerCase().match(/[a-z']+/g) || []).map(w => w.replace(/'s$/, '').replace(/s$/, '')).filter(w => w.length > 2 && !STOP.has(w));
 export function grounded(sim, aim, rec) {
   if (namesIn(sim, aim).length) return true;
