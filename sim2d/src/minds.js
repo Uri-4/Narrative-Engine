@@ -17,6 +17,7 @@ import { makeRng, hashSeed } from './rng.js';
 import { record, know, hearLedger, knownText } from './ledger.js';
 import { mentionsName, PCNAME } from './pcname.js';
 import { sexOf, kinText } from './village.js';
+import { describeDisposition } from './dispositions.js';
 import { fondText, unwed, canFond, FOND } from './fondness.js';
 
 export const MIND = {
@@ -95,7 +96,7 @@ const when = t => `day ${Math.floor(t / 1440)}`;
 
 // ── what a villager's goal and mood add to their prompt
 export function mindText(sim, a) {
-  const fond = fondText(sim, a);   // (fondness.js: with or without minds)
+  const fond = [fondText(sim, a), matchNudge(sim, a)].filter(Boolean).join(' ');   // (fondness, what a match could mean: with or without minds)
   if (!MIND.on) return fond;
   const m = mindOf(sim, a.id), out = fond ? [fond] : [];
   if (m.mood && m.mood.strength >= 0.3) out.push(`You are ${m.mood.strength > 0.7 ? 'deeply ' : ''}${m.mood.kind}.`);
@@ -378,7 +379,6 @@ export async function updateMinds(sim, opts = {}) {
     }
   }
   if (MIND.news) granted.push(...(await reactToNews(sim)));
-  if (sim.t % 1440 < MIND.every) granted.push(...(await matchmake(sim)));   // once a day
   return granted;
 }
 
@@ -560,123 +560,102 @@ function spread(sim, cat, e, by, question, from) {
   e.claim = c.id;
   for (const k of Object.keys(e.known)) sim.whisper(+k, c.id, MIND.newsSelf, 'was there');
 }
-// ── a match (the user, 19 Oct: "let's see if we can get a romance"): a goal to wed someone, met, is put to them: they
-// answer in character (their lore, memory and mood); a yes weds them before the village. Marriage, not world-only: births
-// (world.js) follow from it. Only a man and a woman wed (the user). PLACEHOLDER: who moves house
+// ── marriage (the user, 19 Oct): weddings and new households are events that can happen; nothing in the code decides who
+// weds whom or how anyone takes it ("no hardcoding story elements, only encouraging"). The code sets out the situation and
+// nudges; the villagers decide, in character, through the model.
+//  - nudges (matchNudge, in mindText): an unwed grown villager, or the head of their house for an unwed one of it, is told what
+//    a match could mean: a family of standing, need (widowed with children, older and unwed). Whether anyone acts on it is theirs.
+//  - a goal to wed (said aloud, or a thread's aim), met, is put to those it concerns, each in character with their temperament:
+//    the one asked; for an unwed woman under a head of house (the setting's custom), that head too, knowing her wish; if the
+//    head refuses a match she wants, she is asked what she will do; if the head made the match and she is unwilling, they are
+//    asked whether they insist. Their answers decide; nothing is rolled.
+//  - a wedding is recorded before the village (so it reaches the setting); the wife goes to the husband's house; births follow.
+// Only a man and a woman (the user). PLACEHOLDER: the reasons, their wording and bar, who moves house
 export const MATCH = /\b(marry|marriage|wed|wedding|betroth\w*|hand in marriage|court\w*|win \w+('s)? (heart|hand))\b/i;
-// ── why marry (the user, 19 Oct: "marriage should have other reasons than fondness"): the heart (fondness.js), a good
-// family (kin of standing), and need (widowed with children; older and still unwed). Once a day, an unwed villager's best
-// match, if the reasons are strong enough, becomes a goal: their own if their heart is in it, else the head of their house's,
-// to see them wed. PLACEHOLDER weights and bar
-export const MATCHMAKE = { on: true, at: 0.7, heart: 1, family: 0.4, need: 0.4, older: 30, retryDays: 5,
-  familyDecides: true,   // a maid under a head of house is given in marriage by them (men and widows answer for themselves)...
-  heed: 0.7 };           // ...but how much her wish counts is the family's temperament: a soft head may not force her, and a bold
-                         // maid with a soft family may wed against their no (the user, 19 Oct). PLACEHOLDER
-// how strict a head of house is, 0..1, and how bold a maid (PLACEHOLDER weights)
-const strictOf = (sim, h) => { const d = sim.dispositions[h.id] || {}; return Math.min(1, 0.4 * (d.piety ?? 0.5) + 0.3 * (d.wariness ?? 0.5) + 0.3 * (d.grievance ?? 0.5)); };
-const boldOf = (sim, x) => { const d = sim.dispositions[x.id] || {}; return Math.min(1, 0.6 * (1 - (d.neuroticism ?? 0.5)) + 0.4 * (d.grievance ?? 0.5)); };
+export const MARRY = { nudge: true, at: 0.4, family: 0.4, need: 0.4, older: 30, familyHead: true };
 const STANDING_ROLES = new Set(['steward', 'reeve', 'smith', 'priest', 'tavernkeeper']);
+const widowedOf = (sim, a) => a.spouse != null && !!sim.agents[a.spouse]?.gone;
 export function matchReasons(sim, a, b) {
-  const fond = sim.fond?.[a.id]?.[b.id] || 0;
   const family = sim.agents.some(o => o.family === b.family && !o.gone && STANDING_ROLES.has(o.role)) ? 1 : 0;
-  const widowed = a.spouse != null && sim.agents[a.spouse]?.gone && sim.agents.some(c => c.role === 'child' && !c.gone && c.parents?.includes(a.id));
-  const need = widowed ? 1 : (a.age ?? 0) >= MATCHMAKE.older ? 0.5 : 0;
-  return { fond, family, need, score: MATCHMAKE.heart * fond + MATCHMAKE.family * family + MATCHMAKE.need * need };
+  const widowed = widowedOf(sim, a) && sim.agents.some(c => c.role === 'child' && !c.gone && c.parents?.includes(a.id));
+  const need = widowed ? 1 : (a.age ?? 0) >= MARRY.older ? 0.5 : 0;
+  return { family, need, widowed, score: MARRY.family * family + MARRY.need * need };
 }
-const headOf = (sim, a) => sim.agents.find(o => o.id !== a.id && o.home === a.home && o.family === a.family && !o.gone && o.role !== 'child' && o.spouse != null && !sim.agents[o.spouse]?.gone);
-export async function matchmake(sim) {
-  if (!MATCHMAKE.on) return [];
+const bestMatch = (sim, a) => sim.agents.filter(b => canFond(sim, a, b)).map(b => [b, matchReasons(sim, a, b)]).sort((x, y) => y[1].score - x[1].score)[0];
+export const headOf = (sim, a) => sim.agents.find(o => o.id !== a.id && o.home === a.home && o.family === a.family && !o.gone && o.role !== 'child' && o.spouse != null && !sim.agents[o.spouse]?.gone);
+// for a villager's prompt: what a match could mean (reasons only; never who to love or what to do)
+export function matchNudge(sim, a) {
+  if (!MARRY.nudge) return '';
   const out = [];
-  for (const a of sim.agents) {
-    if (!unwed(sim, a)) continue;
-    const best = sim.agents.filter(b => canFond(sim, a, b)).map(b => [b, matchReasons(sim, a, b)]).sort((x, y) => y[1].score - x[1].score)[0];
-    if (!best || best[1].score < MATCHMAKE.at) continue;
-    const [b, r] = best, key = `${a.id}-${b.id}`;
-    if (sim.t - (sim.matchTried?.[key] ?? -1e9) < MATCHMAKE.retryDays * 1440) continue;   // (refused, or given up: not at once again)
-    const head = headOf(sim, a), seeker = r.fond >= FOND.at || !head ? a : head;
-    if (mindOf(sim, seeker.id).goal) continue;
-    const why = [r.fond >= FOND.at && 'the heart', r.family && 'a good family', r.need && 'need'].filter(Boolean).join(', ');
-    const aim = seeker === a ? `marry ${b.name}` : `see ${first(a)} wed to ${b.name}`;
-    if (await setGoal(sim, seeker.id, { aim, target: b.name, group: false, strength: Math.min(1, r.score), why: `a match (${why})`, match: { a: a.id, b: b.id } })) {
-      (sim.matchTried ||= {})[key] = sim.t; out.push({ who: seeker.id, aim });
-    }
-  }
-  return out;
+  if (unwed(sim, a)) { const m = bestMatch(sim, a);
+    if (m && m[1].score >= MARRY.at) out.push(`You are unwed${m[1].widowed ? ', widowed with children to feed' : m[1].need ? ' and no longer young' : ''}` +
+      (m[1].family ? `; a match with ${m[0].name}, whose family stands well, would be no bad thing.` : '; a match would be no bad thing.')); }
+  for (const x of sim.agents.filter(o => o.id !== a.id && unwed(sim, o) && headOf(sim, o) === a)) { const m = bestMatch(sim, x);
+    if (m && m[1].family) out.push(`${x.name} of your house is unwed; a match with ${m[0].name}'s family would serve your house.`); }
+  return out.join(' ');
 }
-// a match met is put to whoever is being wed and didn't seek it (the one courted; both, when kin arranged it): each answers in
-// character, with the reasons in front of them
+const YN = { type: 'object', properties: { answer: { type: 'string', enum: ['yes', 'no'] }, why: { type: 'string' } }, required: ['answer', 'why'] };
+// one villager decides, in character: who they are, their temperament, what they remember, how they feel
+async function decide(sim, x, ask, opts) {
+  const mem = mindOf(sim, x.id).memory.map(m => m.text).join(' '), mood = mindOf(sim, x.id).mood;
+  const r = await generate([{ role: 'user', content: `You are ${x.name}, ${x.age ?? ''} years old, in a medieval Anglo-Saxon village. ${x.lore?.private || ''}\n` +
+    `Your temperament: ${describeDisposition(sim.dispositions[x.id] || {})}.\n` + (mem ? `Lately: ${mem}\n` : '') + (mood ? `You feel ${mood.kind}.\n` : '') +
+    `${ask}\nAnswer as you truly would. answer: yes or no. why: a few words.` }], { format: YN, temperature: 0, seed: opts.seed });
+  return { yes: r?.answer === 'yes', why: r?.why?.trim() || '' };
+}
+const who = (sim, y) => `${y.name}: ${y.lore?.public || y.role}${kinText(sim.agents, y) ? ` (${kinText(sim.agents, y)})` : ''}`;
+const feel = (sim, x, y) => { const f = sim.fond?.[x.id]?.[y.id] || 0; return f >= FOND.deep ? ` You love ${first(y)}.` : f >= FOND.at ? ` You are fond of ${first(y)}.` : ''; };
+// who a goal to wed would wed: the two named, or the holder and the one named
+function pairOf(sim, id, g) {
+  if (g.match) return [sim.agents[g.match.a], sim.agents[g.match.b]];
+  const named = sim.agents.filter(o => o.id !== id && new RegExp(`\\b${first(o)}\\b`).test(g.aim));
+  return named.length >= 2 ? named.slice(0, 2) : [sim.agents[id], named[0]];
+}
 async function matchOf(sim, id, g, opts = {}) {
   if (!MATCH.test(g.aim)) return null;
-  const [a, b] = g.match ? [sim.agents[g.match.a], sim.agents[g.match.b]] : [sim.agents[id], sim.agents.find(o => o.id !== id && new RegExp(`\\b${first(o)}\\b`).test(g.aim))];
+  const [a, b] = pairOf(sim, id, g), asker = sim.agents[id];
   if (!unwed(sim, a) || !unwed(sim, b)) return null;   // (a married one courting is a story, not a wedding)
   if (sexOf(a) === sexOf(b)) return null;   // (the user, 19 Oct: no same-sex marriage in this setting)
+  const note = (x, text) => remember(sim, x.id, `On ${when(sim.t)} ${text}.`), no = (x, why) => ({ pair: [a.id, b.id], yes: false, partner: x.id, why });
+  let defied = null;
   for (const [x, y] of [[b, a], [a, b]]) {
     if (x.id === id) continue;
-    // (the user, 19 Oct: a medieval Anglo-Saxon village: a woman under a head of house is given in marriage by them)
-    const head = MATCHMAKE.familyDecides && sexOf(x) === 'f' && x.spouse == null && headOf(sim, x);
-    const decider = head && head.id !== id ? head : null;
-    const mem = mindOf(sim, x.id).memory.map(m => m.text).join(' '), mood = mindOf(sim, x.id).mood, f = sim.fond?.[x.id]?.[y.id] || 0;
-    const r = await generate([{ role: 'user', content: `You are ${x.name}, ${x.age ?? ''} years old, in a medieval village. ${x.lore?.private || ''}\n` + (mem ? `Lately: ${mem}\n` : '') +
-      (mood ? `You feel ${mood.kind}.\n` : '') + `${y.name}: ${y.lore?.public || y.role}${kinText(sim.agents, y) ? ` (${kinText(sim.agents, y)})` : ''}. ` +
-      (f >= FOND.deep ? `You love ${first(y)}. ` : f >= FOND.at ? `You are fond of ${first(y)}. ` : '') +
-      `${id === y.id ? `${y.name} asks` : `${sim.agents[id].name} asks`} for you to marry ${y.name}. Think of your heart, your family and how you would live. ` +
-      `Answer as you truly would. answer: yes or no. why: a few words.` }],
-      { format: { type: 'object', properties: { answer: { type: 'string', enum: ['yes', 'no'] }, why: { type: 'string' } }, required: ['answer', 'why'] }, temperature: 0, seed: opts.seed });
-    const yes = r?.answer === 'yes', given = head && (head.id === id || decider);
-    if (given) {
-      // her family decides (unless the asking is her head's own); her feeling stays with her
-      let ok = true;
-      if (decider) {
-        const d = await generate([{ role: 'user', content: `You are ${decider.name}, head of your household in a medieval village. ${decider.lore?.private || ''}\n` +
-          `${sim.agents[id].name} asks for ${first(x)}'s hand for ${y.name}: ${y.lore?.public || y.role}${kinText(sim.agents, y) ? ` (${kinText(sim.agents, y)})` : ''}. ` +
-          `${first(x)} ${yes ? 'is willing' : 'is unwilling'}. Think of your family's standing, its needs, and the match. Do you give ${first(x)} in marriage? answer: yes or no. why: a few words.` }],
-          { format: { type: 'object', properties: { answer: { type: 'string', enum: ['yes', 'no'] }, why: { type: 'string' } }, required: ['answer', 'why'] }, temperature: 0, seed: opts.seed });
-        ok = d?.answer === 'yes';
-        remember(sim, decider.id, `On ${when(sim.t)} you were asked for ${first(x)}'s hand for ${y.name}, and you ${ok ? 'gave it' : 'refused'}${d?.why ? ` (${d.why})` : ''}.`);
-      }
-      // her wish against theirs, by their temperament: a head who isn't strict may not force an unwilling maid; a bold maid
-      // who loves him may wed against a head's no, if they aren't too strict to defy
-      const h = decider || head, roll = makeRng(hashSeed(sim.seed, `match ${sim.t} ${x.id} ${y.id}`)), strict = strictOf(sim, h);
-      const relent = ok && !yes && roll.chance(MATCHMAKE.heed * (1 - strict));
-      const defy = !ok && yes && (sim.fond?.[x.id]?.[y.id] || 0) >= FOND.at && roll.chance(MATCHMAKE.heed * boldOf(sim, x) * (1 - strict));
-      if (relent) {
-        remember(sim, h.id, `On ${when(sim.t)} you would not force ${first(x)} to marry ${y.name} against her will.`);
-        remember(sim, x.id, `On ${when(sim.t)} ${h.name} would not force you to marry ${y.name}.`);
-        (sim.matchTried ||= {})[`${a.id}-${b.id}`] = sim.t; return { pair: [a.id, b.id], yes: false, partner: x.id, why: 'her family would not force her' };
-      }
-      if (defy) {
-        remember(sim, x.id, `On ${when(sim.t)} you chose to marry ${y.name} though ${h.name} forbade it.`);
-        remember(sim, h.id, `On ${when(sim.t)} ${first(x)} defied you to marry ${y.name}.`);
-        const m = mindOf(sim, h.id); if (!m.mood || m.mood.strength < 0.7) m.mood = { kind: 'angry', strength: 0.7 };
-        (sim.defied ||= []).push({ t: sim.t, who: x.id, head: h.id, to: y.id });   // (wed() words the wedding so)
-        continue;
-      }
-      remember(sim, x.id, ok ? `On ${when(sim.t)} you were promised in marriage to ${y.name}${yes ? '' : ', against your will'}.` : `On ${when(sim.t)} ${h.name} refused ${y.name}'s suit for you.`);
-      if (ok && !yes) { const m = mindOf(sim, x.id); if (!m.mood || m.mood.strength < 0.7) m.mood = { kind: 'angry', strength: 0.7 }; }   // (a grievance, not a veto)
-      if (!ok) { (sim.matchTried ||= {})[`${a.id}-${b.id}`] = sim.t; return { pair: [a.id, b.id], yes: false, partner: h.id, why: 'refused by her family' }; }
-      continue;
+    const head = MARRY.familyHead && sexOf(x) === 'f' && !widowedOf(sim, x) ? headOf(sim, x) : null;
+    const her = await decide(sim, x, `${asker.id === y.id ? y.name : asker.name} asks for you to marry ${who(sim, y)}.${feel(sim, x, y)} Think of your heart, your family and how you would live. Will you?`, opts);
+    note(x, `you were asked to marry ${y.name}, and said ${her.yes ? 'yes' : 'no'}${her.why ? ` (${her.why})` : ''}`);
+    if (!head) { if (!her.yes) return no(x, her.why); continue; }
+    if (head.id === id) {   // the match is her house's own: she is unwilling, so they decide whether to insist
+      if (her.yes) continue;
+      const h = await decide(sim, head, `You arranged for ${first(x)} of your house to marry ${who(sim, y)}. ${first(x)} is unwilling (${her.why || 'she says no'}). Do you insist on the match?`, opts);
+      note(head, `${first(x)} would not have ${y.name}, and you ${h.yes ? 'insisted' : 'let it be'}${h.why ? ` (${h.why})` : ''}`);
+      if (!h.yes) return no(x, her.why);
+      note(x, `${head.name} insisted you marry ${y.name}`); continue;
     }
-    remember(sim, x.id, `On ${when(sim.t)} you were asked to marry ${y.name}, and you said ${yes ? 'yes' : 'no'}${r?.why ? ` (${r.why})` : ''}.`);
-    if (!yes) { (sim.matchTried ||= {})[`${a.id}-${b.id}`] = sim.t; return { pair: [a.id, b.id], yes: false, partner: x.id, why: r?.why || '' }; }
+    // asked of her: her head gives her or not, knowing her wish
+    const h = await decide(sim, head, `${asker.name} asks for ${first(x)}'s hand, of your house, for ${who(sim, y)}. ${first(x)} ${her.yes ? 'is willing' : `is unwilling (${her.why || 'she says no'})`}. ` +
+      `Think of your house's standing and needs, and of ${first(x)}. Do you give her in marriage?`, opts);
+    note(head, `you were asked for ${first(x)}'s hand for ${y.name}, and ${h.yes ? 'gave it' : 'refused'}${h.why ? ` (${h.why})` : ''}`);
+    if (h.yes) continue;
+    if (!her.yes) return no(head, h.why);
+    // she wants him and her head says no: what will she do?
+    const d = await decide(sim, x, `${head.name} has refused to give you to ${y.name} (${h.why || 'no reason given'}).${feel(sim, x, y)} Will you marry ${first(y)} anyway, against ${first(head)}'s will?`, opts);
+    note(x, `${head.name} refused ${y.name} for you, and you ${d.yes ? 'chose to marry him anyway' : 'gave way'}${d.why ? ` (${d.why})` : ''}`);
+    if (!d.yes) return no(head, h.why);
+    defied = head;
   }
-  return { pair: [a.id, b.id], yes: true };
+  return { pair: [a.id, b.id], yes: true, defied: defied?.id ?? null };
 }
-export function wed(sim, x, y, cat = null) {
+export function wed(sim, x, y, cat = null, defied = null) {
   const a = sim.agents[x], b = sim.agents[y];
   a.spouse = b.id; b.spouse = a.id;
-    const [stay, go] = sexOf(a) === 'f' ? [b, a] : [a, b];   // (the wife to the husband's house)
+  const [stay, go] = sexOf(a) === 'f' ? [b, a] : [a, b];   // (the wife to the husband's house)
   if (stay.home && go.home !== stay.home) go.home = stay.home;
-  const d = (sim.defied || []).find(z => sim.t - z.t < 60 && [x, y].includes(z.who) && [x, y].includes(z.to));
-  const e = record(sim, { kind: 'wedding', level: 'goal', text: `${a.name} and ${b.name} were wed${d ? `, against the will of ${sim.agents[d.head].name}` : ''}`, who: [x, y],
+  const e = record(sim, { kind: 'wedding', level: 'goal', text: `${a.name} and ${b.name} were wed${defied != null ? `, though ${sim.agents[defied].name} had refused it` : ''}`, who: [x, y],
     known: Object.fromEntries(sim.agents.filter(o => !o.gone && o.role !== 'child').map(o => [o.id, o.id === x || o.id === y ? 'did it' : 'at the wedding'])) });
   for (const o of [a, b]) remember(sim, o.id, `On ${when(sim.t)} you and ${(o === a ? b : a).name} were wed.`);
-  // a rival suitor's hope is over
+  // a goal to wed either of them can no longer come about (how they take it is theirs)
   for (const o of sim.agents) { const g = mindOf(sim, o.id).goal;
-    if (o.id !== x && o.id !== y && g && MATCH.test(g.aim) && [a, b].some(p => new RegExp(`\\b${first(p)}\\b`).test(g.aim))) {
-      remember(sim, o.id, `On ${when(sim.t)} ${a.name} and ${b.name} were wed, and your hope was over.`);
-      if (!mindOf(sim, o.id).mood || mindOf(sim, o.id).mood.strength < 0.8) mindOf(sim, o.id).mood = { kind: 'angry', strength: 0.8 };   // (jealous: anger drives what they do next)
-      endGoal(sim, o.id, `${first(a)} and ${first(b)} were wed`, false, cat);
-    } }
+    if (o.id !== x && o.id !== y && g && MATCH.test(g.aim) && [a, b].some(p => new RegExp(`\\b${first(p)}\\b`).test(g.aim))) endGoal(sim, o.id, `${first(a)} and ${first(b)} were wed`, false, cat); }
   return e;
 }
 function endGoal(sim, id, how, met = false, cat = null, opts = {}) {
@@ -793,8 +772,8 @@ export async function runPlans(sim, opts = {}) {
     if (o?.met) {
       // a match needs the other's yes (the planner alone would wed anyone it judged willing)
       const w = await matchOf(sim, id, g, opts);
-      if (w && !w.yes) { if (settle(sim, id, 'lost', w.why === 'refused by her family' ? `${sim.agents[w.partner].name} refused the match` : `${sim.agents[w.partner].name} would not marry ${sim.agents[w.pair.find(i => i !== w.partner)].name}`, opts.cat, out, why, 'refused')) continue; }
-      else { out.push({ who: id, why, outcome: g.aim }); endGoal(sim, id, 'it came about', true, opts.cat, { news: o.news }); if (w?.yes) wed(sim, ...w.pair, opts.cat); continue; }
+      if (w && !w.yes) { if (settle(sim, id, 'lost', `${sim.agents[w.partner].name} would not have the match`, opts.cat, out, why, 'refused')) continue; }
+      else { out.push({ who: id, why, outcome: g.aim }); endGoal(sim, id, 'it came about', true, opts.cat, { news: o.news }); if (w?.yes) wed(sim, ...w.pair, opts.cat, w.defied); continue; }
     }
     if (o && (o.status === 'got' || o.status === 'lost') && settle(sim, id, o.status, o.news, opts.cat, out, why)) continue;
     if (o?.next && (!g.objective || o.status !== 'open')) { g.objective = o.next; out.push({ who: id, why, newObjective: o.next }); }

@@ -1,7 +1,7 @@
 // Mechanical checks of a match (no LLM): node tests/minds/romance.mjs
 import { Sim } from '../../src/sim.js';
 import { LORE_RICH } from '../../src/scenario.js';
-import { MIND, mindOf, mindText, wed, MATCH, matchmake, setGoal as setGoalFor0 } from '../../src/minds.js';
+import { MIND, mindOf, mindText, wed, MATCH, matchNudge, setGoal as setGoalFor0 } from '../../src/minds.js';
 import { fondOf } from '../../src/fondness.js';
 const setGoalFor = (s, id, aim) => setGoalFor0(s, id, { aim, strength: 0.9 });
 import { isCommon, commonText } from '../../src/ledger.js';
@@ -20,13 +20,12 @@ check('no lore says who loves whom', !s.agents.some(a => /sweet on|fond of|in lo
   check('only between a man and a woman, both unmarried', fond.every(([a, b]) => sexOf(a) !== sexOf(b) && a.spouse == null && b.spouse == null));
   const [a] = fond[0] || [];
   check('it shows in what they say', a && /fond of|in love with/.test(mindText(f, a)), a && mindText(f, a)); }
-console.log('reasons to marry, not only the heart');
-{ const f = new Sim({ seed: 19, scenario: LORE_RICH, pop: { adults: 3 } }); let got = [];
-  for (let d = 0; d < 4 && !got.length; d++) { for (let i = 0; i < 1440; i++) f.step(); got = await matchmake(f); }
-  const g = got[0] && mindOf(f, got[0].who).goal;
-  check('a match is sought for a good family or need, without fondness', g && /good family|need/.test(g.why) && !/heart/.test(g.why), g && `${f.agents[got[0].who].name}: ${g.aim} [${g.why}]`);
-  check('...by the head of the house, for their kin', g && g.match.a !== got[0].who);
-  check('a man and a woman', g && sexOf(f.agents[g.match.a]) !== sexOf(f.agents[g.match.b])); }
+console.log('reasons to marry: nudges only');
+{ const f = new Sim({ seed: 19, scenario: LORE_RICH, pop: { adults: 3 } });
+  const nudged = f.agents.filter(a => matchNudge(f, a));
+  check('some are reminded what a match could mean', nudged.length > 0, nudged.slice(0, 2).map(a => `${a.name}: ${matchNudge(f, a)}`).join(' | '));
+  check('it is in what they say', nudged.every(a => mindText(f, a).includes(matchNudge(f, a))));
+  check('no one is handed a goal for it', f.agents.every(a => !mindOf(f, a.id).goal)); }
 console.log('a wedding');
 const unwed = s.agents.filter(o => o.role !== 'child' && o.role !== 'stranger' && o.spouse == null);
 const a = unwed.find(o => sexOf(o) === 'm'), b = unwed.find(o => sexOf(o) === 'f'), rival = unwed.filter(o => sexOf(o) === 'm')[1];
@@ -35,7 +34,7 @@ const e = wed(s, a.id, b.id);
 check('they are each other\'s spouse', a.spouse === b.id && b.spouse === a.id);
 check('one lives in the other\'s house now', a.home === b.home);
 check('the village knows: in the setting', isCommon(s, e) && commonText(s).includes('were wed'), commonText(s));
-check('the rival\'s hope is over, and they are angry', !mindOf(s, rival.id).goal && mindOf(s, rival.id).mood?.kind === 'angry');
+check('a rival\'s goal to wed can no longer come about; how they take it is theirs (no mood set)', !mindOf(s, rival.id).goal && !mindOf(s, rival.id).mood);
 check('both remember it', [a, b].every(x => mindOf(s, x.id).memory.some(m => /were wed/.test(m.text))));
 console.log('no same-sex courting');
 { const [x, y] = s.agents.filter(o => o.role !== 'child' && sexOf(o) === 'm');
