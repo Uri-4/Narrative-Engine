@@ -1,7 +1,7 @@
 // Mechanical checks of a match (no LLM): node tests/minds/romance.mjs
 import { Sim } from '../../src/sim.js';
 import { LORE_RICH } from '../../src/scenario.js';
-import { MIND, mindOf, mindText, wed, MATCH, setGoal as setGoalFor0 } from '../../src/minds.js';
+import { MIND, mindOf, mindText, wed, MATCH, matchmake, setGoal as setGoalFor0 } from '../../src/minds.js';
 import { fondOf } from '../../src/fondness.js';
 const setGoalFor = (s, id, aim) => setGoalFor0(s, id, { aim, strength: 0.9 });
 import { isCommon, commonText } from '../../src/ledger.js';
@@ -20,6 +20,13 @@ check('no lore says who loves whom', !s.agents.some(a => /sweet on|fond of|in lo
   check('only between a man and a woman, both unmarried', fond.every(([a, b]) => sexOf(a) !== sexOf(b) && a.spouse == null && b.spouse == null));
   const [a] = fond[0] || [];
   check('it shows in what they say', a && /fond of|in love with/.test(mindText(f, a)), a && mindText(f, a)); }
+console.log('reasons to marry, not only the heart');
+{ const f = new Sim({ seed: 19, scenario: LORE_RICH, pop: { adults: 3 } }); let got = [];
+  for (let d = 0; d < 4 && !got.length; d++) { for (let i = 0; i < 1440; i++) f.step(); got = await matchmake(f); }
+  const g = got[0] && mindOf(f, got[0].who).goal;
+  check('a match is sought for a good family or need, without fondness', g && /good family|need/.test(g.why) && !/heart/.test(g.why), g && `${f.agents[got[0].who].name}: ${g.aim} [${g.why}]`);
+  check('...by the head of the house, for their kin', g && g.match.a !== got[0].who);
+  check('a man and a woman', g && sexOf(f.agents[g.match.a]) !== sexOf(f.agents[g.match.b])); }
 console.log('a wedding');
 const unwed = s.agents.filter(o => o.role !== 'child' && o.role !== 'stranger' && o.spouse == null);
 const a = unwed.find(o => sexOf(o) === 'm'), b = unwed.find(o => sexOf(o) === 'f'), rival = unwed.filter(o => sexOf(o) === 'm')[1];

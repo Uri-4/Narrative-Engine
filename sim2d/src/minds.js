@@ -16,8 +16,8 @@ import { generate, embed } from './llm.js';
 import { makeRng, hashSeed } from './rng.js';
 import { record, know, hearLedger, knownText } from './ledger.js';
 import { mentionsName, PCNAME } from './pcname.js';
-import { sexOf } from './village.js';
-import { fondText } from './fondness.js';
+import { sexOf, kinText } from './village.js';
+import { fondText, unwed, canFond, FOND } from './fondness.js';
 
 export const MIND = {
   on: false,
@@ -250,7 +250,7 @@ export async function readMind(name, lines, opts = {}) {
 export async function setGoal(sim, id, g) {
   const m = mindOf(sim, id);
   // no courting someone of one's own sex (the user, 19 Oct: no same-sex relationships in this setting)
-  if (MATCH.test(g.aim) && sim.agents.some(o => o.id !== id && sexOf(o) === sexOf(sim.agents[id]) && new RegExp(`\\b${first(o)}\\b`).test(g.aim))) return false;
+  if (g.match ? sexOf(sim.agents[g.match.a]) === sexOf(sim.agents[g.match.b]) : MATCH.test(g.aim) && sim.agents.some(o => o.id !== id && sexOf(o) === sexOf(sim.agents[id]) && new RegExp(`\\b${first(o)}\\b`).test(g.aim))) return false;
   if (m.goal && m.goal.aim !== g.aim && g.strength < m.goal.strength + (g.part ? 0 : MIND.switchMargin)) return false;   // (won over in talk: no margin)
   // a refresh keeps what the goal has been through (step, repeats, said): rebuilt bare every 6 hours, its repeat count
   // never reached the limit and Isolde asked Wat the same thing 6 times (run v21-seek-g)
@@ -378,6 +378,7 @@ export async function updateMinds(sim, opts = {}) {
     }
   }
   if (MIND.news) granted.push(...(await reactToNews(sim)));
+  if (sim.t % 1440 < MIND.every) granted.push(...(await matchmake(sim)));   // once a day
   return granted;
 }
 
@@ -563,18 +564,60 @@ function spread(sim, cat, e, by, question, from) {
 // answer in character (their lore, memory and mood); a yes weds them before the village. Marriage, not world-only: births
 // (world.js) follow from it. Only a man and a woman wed (the user). PLACEHOLDER: who moves house
 export const MATCH = /\b(marry|marriage|wed|wedding|betroth\w*|hand in marriage|court\w*|win \w+('s)? (heart|hand))\b/i;
+// ── why marry (the user, 19 Oct: "marriage should have other reasons than fondness"): the heart (fondness.js), a good
+// family (kin of standing), and need (widowed with children; older and still unwed). Once a day, an unwed villager's best
+// match, if the reasons are strong enough, becomes a goal: their own if their heart is in it, else the head of their house's,
+// to see them wed. PLACEHOLDER weights and bar
+export const MATCHMAKE = { on: true, at: 0.7, heart: 1, family: 0.4, need: 0.4, older: 30, retryDays: 5 };
+const STANDING_ROLES = new Set(['steward', 'reeve', 'smith', 'priest', 'tavernkeeper']);
+export function matchReasons(sim, a, b) {
+  const fond = sim.fond?.[a.id]?.[b.id] || 0;
+  const family = sim.agents.some(o => o.family === b.family && !o.gone && STANDING_ROLES.has(o.role)) ? 1 : 0;
+  const widowed = a.spouse != null && sim.agents[a.spouse]?.gone && sim.agents.some(c => c.role === 'child' && !c.gone && c.parents?.includes(a.id));
+  const need = widowed ? 1 : (a.age ?? 0) >= MATCHMAKE.older ? 0.5 : 0;
+  return { fond, family, need, score: MATCHMAKE.heart * fond + MATCHMAKE.family * family + MATCHMAKE.need * need };
+}
+const headOf = (sim, a) => sim.agents.find(o => o.id !== a.id && o.home === a.home && o.family === a.family && !o.gone && o.role !== 'child' && o.spouse != null && !sim.agents[o.spouse]?.gone);
+export async function matchmake(sim) {
+  if (!MATCHMAKE.on) return [];
+  const out = [];
+  for (const a of sim.agents) {
+    if (!unwed(sim, a)) continue;
+    const best = sim.agents.filter(b => canFond(sim, a, b)).map(b => [b, matchReasons(sim, a, b)]).sort((x, y) => y[1].score - x[1].score)[0];
+    if (!best || best[1].score < MATCHMAKE.at) continue;
+    const [b, r] = best, key = `${a.id}-${b.id}`;
+    if (sim.t - (sim.matchTried?.[key] ?? -1e9) < MATCHMAKE.retryDays * 1440) continue;   // (refused, or given up: not at once again)
+    const head = headOf(sim, a), seeker = r.fond >= FOND.at || !head ? a : head;
+    if (mindOf(sim, seeker.id).goal) continue;
+    const why = [r.fond >= FOND.at && 'the heart', r.family && 'a good family', r.need && 'need'].filter(Boolean).join(', ');
+    const aim = seeker === a ? `marry ${b.name}` : `see ${first(a)} wed to ${b.name}`;
+    if (await setGoal(sim, seeker.id, { aim, target: b.name, group: false, strength: Math.min(1, r.score), why: `a match (${why})`, match: { a: a.id, b: b.id } })) {
+      (sim.matchTried ||= {})[key] = sim.t; out.push({ who: seeker.id, aim });
+    }
+  }
+  return out;
+}
+// a match met is put to whoever is being wed and didn't seek it (the one courted; both, when kin arranged it): each answers in
+// character, with the reasons in front of them
 async function matchOf(sim, id, g, opts = {}) {
   if (!MATCH.test(g.aim)) return null;
-  const a = sim.agents[id], b = sim.agents.find(o => o.id !== id && new RegExp(`\\b${first(o)}\\b`).test(g.aim));
-  const free = x => x && !x.gone && x.role !== 'child' && x.role !== 'stranger' && (x.spouse == null || sim.agents[x.spouse]?.gone);
-  if (!free(a) || !free(b)) return null;   // (a married one courting is a story, not a wedding)
+  const [a, b] = g.match ? [sim.agents[g.match.a], sim.agents[g.match.b]] : [sim.agents[id], sim.agents.find(o => o.id !== id && new RegExp(`\\b${first(o)}\\b`).test(g.aim))];
+  if (!unwed(sim, a) || !unwed(sim, b)) return null;   // (a married one courting is a story, not a wedding)
   if (sexOf(a) === sexOf(b)) return null;   // (the user, 19 Oct: no same-sex marriage in this setting)
-  const lore = b.lore?.private || '', mem = mindOf(sim, b.id).memory.map(x => x.text).join(' '), mood = mindOf(sim, b.id).mood;
-  const r = await generate([{ role: 'user', content: `You are ${b.name}, ${b.age ?? ''} years old, in a medieval village. ${lore}\n` + (mem ? `Lately: ${mem}\n` : '') +
-    (mood ? `You feel ${mood.kind}.\n` : '') + `${a.name} asks to marry you. Answer as you truly would. answer: yes or no. why: a few words.` }],
-    { format: { type: 'object', properties: { answer: { type: 'string', enum: ['yes', 'no'] }, why: { type: 'string' } }, required: ['answer', 'why'] }, temperature: 0, seed: opts.seed });
-  remember(sim, b.id, `On ${when(sim.t)} ${a.name} asked to marry you, and you said ${r?.answer === 'yes' ? 'yes' : 'no'}.`);
-  return { partner: b.id, yes: r?.answer === 'yes', why: r?.why || '' };
+  for (const [x, y] of [[b, a], [a, b]]) {
+    if (x.id === id) continue;
+    const mem = mindOf(sim, x.id).memory.map(m => m.text).join(' '), mood = mindOf(sim, x.id).mood, f = sim.fond?.[x.id]?.[y.id] || 0;
+    const r = await generate([{ role: 'user', content: `You are ${x.name}, ${x.age ?? ''} years old, in a medieval village. ${x.lore?.private || ''}\n` + (mem ? `Lately: ${mem}\n` : '') +
+      (mood ? `You feel ${mood.kind}.\n` : '') + `${y.name}: ${y.lore?.public || y.role}${kinText(sim.agents, y) ? ` (${kinText(sim.agents, y)})` : ''}. ` +
+      (f >= FOND.deep ? `You love ${first(y)}. ` : f >= FOND.at ? `You are fond of ${first(y)}. ` : '') +
+      `${id === y.id ? `${y.name} asks` : `${sim.agents[id].name} asks`} for you to marry ${y.name}. Think of your heart, your family and how you would live. ` +
+      `Answer as you truly would. answer: yes or no. why: a few words.` }],
+      { format: { type: 'object', properties: { answer: { type: 'string', enum: ['yes', 'no'] }, why: { type: 'string' } }, required: ['answer', 'why'] }, temperature: 0, seed: opts.seed });
+    const yes = r?.answer === 'yes';
+    remember(sim, x.id, `On ${when(sim.t)} you were asked to marry ${y.name}, and you said ${yes ? 'yes' : 'no'}${r?.why ? ` (${r.why})` : ''}.`);
+    if (!yes) { (sim.matchTried ||= {})[`${a.id}-${b.id}`] = sim.t; return { pair: [a.id, b.id], yes: false, partner: x.id, why: r?.why || '' }; }
+  }
+  return { pair: [a.id, b.id], yes: true };
 }
 export function wed(sim, x, y, cat = null) {
   const a = sim.agents[x], b = sim.agents[y];
@@ -707,8 +750,8 @@ export async function runPlans(sim, opts = {}) {
     if (o?.met) {
       // a match needs the other's yes (the planner alone would wed anyone it judged willing)
       const w = await matchOf(sim, id, g, opts);
-      if (w && !w.yes) { if (settle(sim, id, 'lost', `${first(sim.agents[w.partner])} would not have ${sim.agents[id].name}`, opts.cat, out, why, 'refused')) continue; }
-      else { out.push({ who: id, why, outcome: g.aim }); endGoal(sim, id, 'it came about', true, opts.cat, { news: o.news }); if (w?.yes) wed(sim, id, w.partner, opts.cat); continue; }
+      if (w && !w.yes) { if (settle(sim, id, 'lost', `${sim.agents[w.partner].name} would not marry ${sim.agents[w.pair.find(i => i !== w.partner)].name}`, opts.cat, out, why, 'refused')) continue; }
+      else { out.push({ who: id, why, outcome: g.aim }); endGoal(sim, id, 'it came about', true, opts.cat, { news: o.news }); if (w?.yes) wed(sim, ...w.pair, opts.cat); continue; }
     }
     if (o && (o.status === 'got' || o.status === 'lost') && settle(sim, id, o.status, o.news, opts.cat, out, why)) continue;
     if (o?.next && (!g.objective || o.status !== 'open')) { g.objective = o.next; out.push({ who: id, why, newObjective: o.next }); }

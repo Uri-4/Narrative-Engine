@@ -1,7 +1,8 @@
 // Fondness (the user, 19 Oct: weddings and new households as events that can happen, but no romance written into the lore:
 // "if you hardcode the romance lore that's antithetical to the system"). Two unmarried grown villagers of opposite sex
-// (the user: no same-sex relationships in this setting) who keep meeting may grow fond, each of the other on their own,
-// by a chemistry the pair has by chance: one-sided, mutual, or two after the same one. It fades when they stop meeting.
+// (the user: no same-sex relationships in this setting; any age gap, both grown; a stranger too, rarer by wariness) who keep
+// meeting may grow fond, each of the other on their own, by a chemistry the pair has by chance: one-sided (often), mutual, or
+// two after the same one. It fades when they stop meeting; the fond seek the other out now and then, the shy less.
 // Once fond, it colours what they say (minds.js mindText), and from there it can become gossip, a stated aim to wed
 // (minds.js MATCH, wed), a rival. Nothing here says who loves whom. PLACEHOLDER numbers, the designer's call.
 import { makeRng, hashSeed } from './rng.js';
@@ -13,15 +14,15 @@ export const FOND = {
   fade: 0.9,      // kept per day
   at: 0.5,        // fond enough that it shows in what they say
   deep: 0.85,     // in love
-  ageGap: 12,     // years apart at most
+  seek: 0.15,     // chance an hour that someone fond goes to find them (times fondness, less for the anxious)
   click: 3,       // chemistry = u^click: most pairs never get far, a few click
 };
 
-const free = (sim, a) => a && !a.gone && a.role !== 'child' && a.role !== 'stranger' && !a.raider && (a.spouse == null || sim.agents[a.spouse]?.gone);
-export const canFond = (sim, a, b) => a !== b && free(sim, a) && free(sim, b) && sexOf(a) && sexOf(b) && sexOf(a) !== sexOf(b) &&
-  Math.abs((a.age ?? 30) - (b.age ?? 30)) <= FOND.ageGap;
-// how much a likes b, by chance and for good (a's for b is not b's for a)
-export const chemistry = (sim, a, b) => makeRng(hashSeed(sim.seed, `fond ${a.id} ${b.id}`)).next() ** FOND.click;
+export const unwed = (sim, a) => a && !a.gone && a.role !== 'child' && !a.raider && (a.spouse == null || !!sim.agents[a.spouse]?.gone);
+export const canFond = (sim, a, b) => a !== b && unwed(sim, a) && unwed(sim, b) && sexOf(a) && sexOf(b) && sexOf(a) !== sexOf(b);
+// how much a likes b, by chance and for good (a's for b is not b's for a); a stranger, or for a stranger, less by wariness
+export const chemistry = (sim, a, b) => makeRng(hashSeed(sim.seed, `fond ${a.id} ${b.id}`)).next() ** FOND.click *
+  (a.role === 'stranger' || b.role === 'stranger' ? 1 - (sim.dispositions[a.id]?.wariness ?? 0.5) : 1);
 
 // each meeting (sim.js step)
 export function noteFondness(sim, events) {
@@ -31,6 +32,15 @@ export function noteFondness(sim, events) {
     if (!canFond(sim, a, b)) continue;
     const f = (sim.fond ||= {});
     for (const [x, y] of [[a, b], [b, a]]) { const m = (f[x.id] ||= {}); m[y.id] = Math.min(1, (m[y.id] || 0) + FOND.gain * chemistry(sim, x, y)); }
+  }
+}
+// every hour: the fond go to find the one they're fond of, for an hour or two (unless already seeking someone, for a goal)
+export function seekFondly(sim, rng) {
+  if (!FOND.on) return;
+  for (const [x, m] of Object.entries(sim.fond || {})) {
+    const a = sim.agents[+x], [top] = fondOf(sim, +x);
+    if (!top || !a || a.gone || a.seek) continue;
+    if (rng.chance(FOND.seek * top[1] * (1 - 0.6 * (sim.dispositions[a.id]?.neuroticism ?? 0.5)))) a.seek = { target: top[0], until: sim.t + 60 + rng.int(60), fond: true };
   }
 }
 // once a day
