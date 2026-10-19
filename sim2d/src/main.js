@@ -1,3 +1,4 @@
+import { towardYou, noteChat } from './familiar.js';
 import { Sim, defaultParams } from './sim.js';
 import { MIN_PER_DAY, householdWord } from './village.js';
 import { SCENARIO, BLANK, EMPTY, EMPTY_RICH, LORE_RICH, LORE_SMALL } from './scenario.js';
@@ -1110,13 +1111,14 @@ async function sayTo(a, text, show) {
   const first = a.name.split(' ')[0];
   show(`<p class="you">You: ${esc(text)}</p>`, null);
   // how they take it first: if this is the line that ends it, their reply is a last word (the user, 17 Oct)
-  const off = await takeOffence(sim, a, text, hist), tone = toneNote(text, sim.dispositions[a.id]);
+  const off = await takeOffence(sim, a, text, hist), tone = toneNote(text, towardYou(sim, a.id));
   if (off.note) { tone.note = `${tone.note || ''} (${off.note})`.trim(); tone.maxTokens = off.maxTokens; }   // (their mood sets the length)
   // a child talks like one: said on every message, where the small model heeds it (in the system text alone an 8-year-old
   // answered like the reeve, test 17 Oct)
   if (a.age != null && a.age < 13) { tone.note = `${tone.note || ''} (You are ${a.age}: answer as a child that age would, in a few plain words.)`.trim(); tone.maxTokens = Math.min(tone.maxTokens || 999, a.age < 8 ? 30 : 50); }
   const reply = await villagerReply(a, chatSystem(sim, cat, a, { where: whereText(a), turns: hist.length / 2 }), hist, text, tone);
   const left = LLM.left;   // (they chose to end it: [leaves])
+  noteChat(sim, a.id, (off.feels && off.feels !== 'fine' && off.feels !== 'pleased') || left);   // they come to know you a little (familiar.js)
   show(null, reply === '...' && left ? `<i class="muted">${esc(first)} says nothing.</i>` : `<b>${esc(first)}:</b> ${esc(reply)}`);
   const nm = nameIn(text);   // you told them your name
   if (nm) { tellName(sim, cat, a, nm); show(`<p class="muted"><i>${esc(first)} will remember you as ${esc(nm)}.</i></p>`, null); }

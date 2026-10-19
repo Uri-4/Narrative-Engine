@@ -9,6 +9,7 @@ import { villagerReply, LLM } from './llm.js';
 import { chatSystem, toneNote, takeOffence, leftYou } from './chat.js';
 import { hearChat } from './births.js';
 import { commonText } from './ledger.js';
+import { towardYou, noteChat, familiarity } from './familiar.js';
 
 const PLACES = { tavern: 'in the alehouse', chapel: 'in the chapel', manor: 'at the hall', smithy: 'at the smithy', house: 'at home' };
 const whereOf = a => a.inside ? PLACES[a.inside.kind] || `in the ${a.inside.kind}` : a.busy && a.talkingWith >= 0 ? 'talking with someone' : a.goalKey || 'about';
@@ -35,13 +36,14 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180) {
   const hist = chats.get(a.id) || []; chats.set(a.id, hist);
   const said = [];
   for (const text of [].concat(mv.say || [])) {
-    const off = await takeOffence(sim, a, text, hist), tone = toneNote(text, sim.dispositions[a.id]);
+    const off = await takeOffence(sim, a, text, hist), tone = toneNote(text, towardYou(sim, a.id));
     if (off.note) { tone.note = `${tone.note || ''} (${off.note})`.trim(); tone.maxTokens = off.maxTokens; }
     const reply = await villagerReply(a, chatSystem(sim, cat, a, { where: whereOf(a), turns: hist.length / 2 }), hist, text, tone);
     const left = LLM.left;
+    noteChat(sim, a.id, (off.feels && off.feels !== 'fine' && off.feels !== 'pleased') || left);   // (familiar.js)
     const rec = reply !== '...' ? await hearChat(sim, cat, a, [text, reply]) : null;
     said.push({ you: text, them: reply, left: !!left, claims: (rec?.candidates || []).map(c => `${c.outcome}: ${c.label}`) });
     if (left) { leftYou(sim, a); break; }
   }
-  return { to: a.name, said };
+  return { to: a.name, said, familiarity: +familiarity(sim, a.id).toFixed(2) };
 }

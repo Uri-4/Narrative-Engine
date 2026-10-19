@@ -11,6 +11,7 @@
 //                          length that fits the moment; never say the same thing twice
 //   a stance toward you  - a stranger; wary or warm by temperament, opening up as the talk goes on
 // Security rules are unchanged (llm.js: INPUT_FLAGS / BREAK_SIGNALS).
+import { towardYou, familiarText } from './familiar.js';
 import { heldText, world, first } from './births.js';
 import { describeDisposition } from './dispositions.js';
 import { MIN_PER_DAY, kinText, ageVoice, householdWord } from './village.js';
@@ -95,7 +96,7 @@ function lately(sim, cat, a) {
 }
 
 export function chatSystem(sim, cat, a, { where, turns }) {
-  const d = sim.dispositions[a.id];
+  const d = towardYou(sim, a.id);   // (as they are toward you: familiar.js)
   const kin = sim.agents.filter(o => o.family === a.family && o.id !== a.id && !o.gone).map(o => `${first(o)} (${o.role})`), ties = kinText(sim.agents, a);
   const role = a.role === 'child' ? 'a child' : a.role === 'farmer' ? 'a farmer' : `the village ${a.role}`;
   const held = heldText(sim, a.id);
@@ -116,6 +117,7 @@ export function chatSystem(sim, cat, a, { where, turns }) {
     // their present state: mood, what they mean to do, what has happened to them lately, whom they're fond of (minds.js)
     loreOf(a)?.private ? `What weighs on you, which you keep to yourself and let show only in how you speak: ${loreOf(a).private}` : '',
     mindText(sim, a) ? `Where you are in your own life now: ${mindText(sim, a)}` : '',
+    familiarText(sim, a.id),   // (how well they know you: familiar.js)
     knownText(sim, a.id) && !MIND.on ? `What you know has happened lately: ${knownText(sim, a.id)}.` : '',
     sim.agents.some(o => o.gone && o.role !== 'child') ? `No longer in Ashwick: ${sim.agents.filter(o => o.gone && o.role !== 'child').map(o => `${o.name} (${o.gone === 'dead' ? 'dead' : o.gone})`).join('; ')}. Of how it came about you know only what is above.` : '',
     `The grown folk of Ashwick, the only people you can name: ${known.join(', ')}.`,
@@ -162,7 +164,7 @@ export const refuses = () => false;
 // after you speak: how they take it, and what that puts in front of them for their answer
 export async function takeOffence(sim, a, text, history) {
   if (!GRUDGE.on) return {};
-  const d = sim.dispositions[a.id], before = history.slice(-4).map(m => `${m.role === 'user' ? 'Stranger' : first(a)}: ${m.content}`).join('\n');
+  const d = towardYou(sim, a.id), before = history.slice(-4).map(m => `${m.role === 'user' ? 'Stranger' : first(a)}: ${m.content}`).join('\n');
   const r = await generate([{ role: 'user', content: `${a.name} is a medieval villager. Temperament: ${describeDisposition(d)}.\n` +
     (before ? `The talk so far:\n${before}\n` : '') + `The stranger now says: "${text}"\n\nfeels: how does ${first(a)}, being who they are, take this? ` +
     `Ordinary greetings and questions, even blunt or nosy ones ("who are you", "what news"), are "fine", even to a wary person; "pleased" if it is kind or ` +

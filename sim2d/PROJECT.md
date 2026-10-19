@@ -209,6 +209,8 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
   the wide check now on (`gossipWide`) passed all 48, so it filters nothing for 2.4 s a talk; the narrow one
   (blame or secret) 36/48; an mxbai classifier fitted to the marks, scored held out, 33/48 with no model call.
   In real runs it found 1 claim dull of 1113 (w21). **Switched off 19 Oct** (`BIRTH.gossipCheck` false) until redesigned.
+- **Version 2 or 3 (Uri, 19 Oct): player stats, Oblivion-style, for the social system too** (e.g. persuasion,
+  charm, standing). Familiarity (familiar.js, per villager toward the player) is a first piece of it.
 - **Version 2 (flagged 19 Oct):** geospreaders (caravans, messengers, bards between settlements); RL on the
   story director; a small model trained only for claim extraction (runs hold thousands of line → claim pairs;
   fastest option, but real setup work, and its labels would be the 3B's own extractions). All wait for v2 with note 9.

@@ -1,5 +1,6 @@
 // Ties the village (encounter stream) to every belief model at once.
 // All models consume the identical encounters, so differences between them are the model, not luck.
+import { fadeFamiliar } from './familiar.js';
 import { makeRng, hashSeed } from './rng.js';
 import { parseMap } from './map.js';
 import { createVillage, MIN_PER_DAY, oeScenario, renameAll } from './village.js';
@@ -164,7 +165,7 @@ export class Sim {
     for (const m of this.models) m.inst.tick();
     this.fireEvents();
     if (this.t % 60 === 0) { this.record(); seekFondly(this, this.fondRng ||= makeRng(hashSeed(this.seed, 'fond'))); }
-    if (this.t % MIN_PER_DAY === 0) { fadeFondness(this); this.noteMinds(); this.retireIdle(); this.promoteCommunal(); }
+    if (this.t % MIN_PER_DAY === 0) { fadeFondness(this); fadeFamiliar(this); this.noteMinds(); this.retireIdle(); this.promoteCommunal(); }
   }
 
   // Village-level readout per model and topic: who holds what as dominant, who holds it latently.
