@@ -15,7 +15,8 @@ import { heldText, world, first } from './births.js';
 import { describeDisposition } from './dispositions.js';
 import { MIN_PER_DAY, kinText, ageVoice } from './village.js';
 import { generate } from './llm.js';
-import { remember } from './minds.js';
+import { remember, mindText, MIND } from './minds.js';
+import { loreOf } from './lore.js';
 import { nameLine } from './pcname.js';
 import { knownText } from './ledger.js';
 
@@ -111,7 +112,11 @@ export function chatSystem(sim, cat, a, { where, turns }) {
     `What you hold: ${held}.`,
     // what they know has happened, and who is gone (the user's chat, 17 Oct: Werburh said the raiders killed no one, then
     // that Gunnhild killed Wilfrith; she had neither in her prompt and made both up)
-    knownText(sim, a.id) ? `What you know has happened lately: ${knownText(sim, a.id)}.` : '',
+    // (Gemini's notes, via the user, 19 Oct) what they carry privately, kept to themselves, showing only in how they speak; and
+    // their present state: mood, what they mean to do, what has happened to them lately, whom they're fond of (minds.js)
+    loreOf(a)?.private ? `What weighs on you, which you keep to yourself and let show only in how you speak: ${loreOf(a).private}` : '',
+    mindText(sim, a) ? `Where you are in your own life now: ${mindText(sim, a)}` : '',
+    knownText(sim, a.id) && !MIND.on ? `What you know has happened lately: ${knownText(sim, a.id)}.` : '',
     sim.agents.some(o => o.gone && o.role !== 'child') ? `No longer in Ashwick: ${sim.agents.filter(o => o.gone && o.role !== 'child').map(o => `${o.name} (${o.gone === 'dead' ? 'dead' : o.gone})`).join('; ')}. Of how it came about you know only what is above.` : '',
     `The grown folk of Ashwick, the only people you can name: ${known.join(', ')}.`,
     talk.length ? `Lately:\n${talk.join('\n')}` : '',
