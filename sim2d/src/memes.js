@@ -32,6 +32,7 @@ export const MEME = {
   recencyFloor: 0.35,
   novelty: 1,          // a newborn meme's extra pull, halving every halfLife days
   attention: 0.5,      // pull per log(1 + engagements with its meme family)
+  metPin: 1,           // days a villager keeps what they talked of with the stranger in their forefront (a stranger's talk is memorable)
   // (Uri, 19 Oct, relayed from his other session) recruitment easier the further a plot has got; the teller's mood counts
   progress: 0.5,       // a plan's pull × (1 + progress × min(1, objectives got / progressAt))
   progressAt: 3,
@@ -90,6 +91,12 @@ export function noteAttention(sim, cat, ids) {
   for (const id of ids) { const f = familyOf(cat, id), t = cat.entries.get(id)?.topic;
     (sim.attention ||= {})[f] = (sim.attention[f] || 0) + 1; if (t) (sim.attentionTopic ||= {})[t] = (sim.attentionTopic[t] || 0) + 1; }
 }
+// the questions a villager talked of with the player, and when (pinned in their forefront for MEME.metPin days)
+export function noteMet(sim, cat, id, ids) {
+  if (typeof id !== 'number') return;
+  const m = ((sim.metYou ||= {})[id] ||= {});
+  for (const c of ids) { const t = cat.entries.get(c)?.topic; if (t) m[t] = sim.t; }
+}
 export const attentionOf = (sim, cat, id) => sim.attention?.[familyOf(cat, id)] || 0;
 
 // recency: when a question was last talked about (every exchange on it, voiced or not)
@@ -104,10 +111,11 @@ export function frontSize(sim, a) {
   const heft = !plot ? (g ? F.member : 0) : plot.members[a.id]?.part === 'started it' ? F.leader : F.member;
   return Math.max(1, Math.round(F.base + F.wit * (d.intelligence ?? 0.5) - (a.age >= F.old ? 1 : 0) - (a.age != null && a.age < F.young ? 1 : 0) + heft));
 }
-// the questions pinned for them: their goal's, and their plot's own two (join / lead)
+// the questions pinned for them: their goal's, their plot's own two (join / lead), and what they talked of with the stranger lately
 function pinned(sim, a) {
   const g = mindOf(sim, a.id).goal, out = new Set(g?.topic ? [g.topic] : []);
   for (const p of sim.plots || []) if (p.status !== 'over' && p.members[a.id] && p.q) { out.add(p.q.join); out.add(p.q.lead); if (p.topic) out.add(p.topic); }
+  for (const [t, at] of Object.entries(sim.metYou?.[a.id] || {})) if (sim.t - at <= MEME.metPin * 1440) out.add(t);
   return out;
 }
 // the topic chooser's weights, reshaped (sim.js chooseTopic): charge, novelty and attention of what they hold, recency of

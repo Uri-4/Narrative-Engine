@@ -20,7 +20,7 @@ import { nameLine } from './pcname.js';
 import { warmth } from './fondness.js';
 import { LORD, isLord } from './lord.js';
 import { DRINK } from './drink.js';
-import { MEME, childOf, chargeLook, chargeOf, pull, noteAttention, attentionOf, moodPull } from './memes.js';
+import { MEME, childOf, chargeLook, chargeOf, pull, noteAttention, noteMet, attentionOf, moodPull } from './memes.js';
 import { MIND, mindText, hearMinds, mindOf, stepNow, stepMeeting, standingOf, voiceWeight, slips } from './minds.js';
 import { commonText } from './ledger.js';
 
@@ -502,6 +502,7 @@ async function checkClaims(sim, cat, rec, raw, A, B, who_, opts) {
   if (MEME.on) {
     await chargeLook(sim, cat);   // (new memes' charge, at once)
     if (rec.a === 'you' || rec.b === 'you') noteAttention(sim, cat, rec.candidates.filter(c => c.claim).map(c => c.claim));   // the player engaged with these
+    if (rec.a === 'you' || rec.b === 'you') noteMet(sim, cat, rec.a === 'you' ? rec.b : rec.a, rec.candidates.filter(c => c.claim).map(c => c.claim));
   }
   rec.candidates.sort((p, q) => RANK.indexOf(p.outcome) - RANK.indexOf(q.outcome));
   const best = rec.candidates[0];
