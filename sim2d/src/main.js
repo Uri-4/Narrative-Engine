@@ -1239,12 +1239,12 @@ if (q.get('seed')) $('#seed').value = q.get('seed');
 $('#queue-cap').value = store.get('queueCap') || 3;
 $('#turns').value = BIRTH.turns = store.get('turns') || BIRTH.turns;
 // storyline engine switches (remembered in this browser). Defaults = the overnight version (16 Oct): everything on.
-const STORY_DEFAULTS = { salience: true, hearsay: true, thoughts: true, hearSaid: true, director: true, gossipCheck: true, gistStyle: 'plain', minds: false, world: false, pcWeight: 1, aggression: 1, burial: true };
+const STORY_DEFAULTS = { salience: true, hearsay: true, thoughts: true, hearSaid: true, director: true, gossipCheck: false, gistStyle: 'plain', minds: false, world: false, pcWeight: 1, aggression: 1, burial: true };
 { const read = () => { try { return JSON.parse(localStorage.getItem('storyOpts') || '{}'); } catch { return {}; } };
   const apply = o => {
     o = { ...STORY_DEFAULTS, ...o };
     BIRTH.hearsay = !!o.hearsay; BIRTH.thoughts = !!o.thoughts; BIRTH.hearSaid = !!o.hearSaid; BIRTH.director = !!o.director;
-    BIRTH.gossipCheck = o.gossipCheck ?? true;
+    BIRTH.gossipCheck = o.gossipCheck ?? false;   // (off by default, 19 Oct: it found almost nothing dull; flagged for redesign)
     WORLD.people.burial = (o.burial ?? true) ? 9 : null;
     WORLD.aggression = Number(o.aggression ?? 1); $('#aggression-val').textContent = `×${WORLD.aggression}`;
     MIND.pcWeight = Number(o.pcWeight ?? 1); $('#pc-weight-val').textContent = `×${MIND.pcWeight}`;

@@ -4,7 +4,7 @@
 // from a phone on the same Wi-Fi. Headless node runs talk to Ollama directly.
 export const LLM = {
   url: typeof location !== 'undefined' && location.protocol.startsWith('http') ? '/ollama/api/chat' : 'http://localhost:11434/api/chat',
-  model: 'llama3.2:3b', busy: 0, parallel: 1,
+  model: 'llama3.2:3b', busy: 0, parallel: 2,   // (Ollama runs OLLAMA_NUM_PARALLEL=2 here since 19 Oct; with one slot the second lane only waits)
   // who voices villagers when YOU talk to them: 'ollama' (the local model) or 'claude' (Claude Haiku, through serve.py,
   // which holds the API key). usage counts Claude's tokens, to keep an eye on cost.
   chat: 'ollama', usage: { calls: 0, input: 0, output: 0 },
@@ -147,12 +147,13 @@ export async function villagerReply(agent, system, history, playerText, tone = {
 // one, the reply is parsed and returned as an object. Returns null on any failure.
 // Sentence embeddings (nomic-embed-text): a list of numbers per text, close for texts that mean the same. Same queue as
 // the chat calls. Returns null on failure.
-export async function embed(texts) {
+// model: another embedding model (mxbai-embed-large for telling a meme from a different one: births.js dupEmbed); nomic takes a task prefix
+export async function embed(texts, model = 'nomic-embed-text') {
   try {
     const url = LLM.url.replace(/api\/chat$/, 'api/embed');
     LLM.busy++;
     const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: 'nomic-embed-text', input: texts.map(t => 'clustering: ' + t) }) }).then(r => r.json()).finally(() => { LLM.busy--; });
+      body: JSON.stringify({ model, input: model.startsWith('nomic') ? texts.map(t => 'clustering: ' + t) : texts }) }).then(r => r.json()).finally(() => { LLM.busy--; });
     return r.embeddings;
   } catch (e) {
     return null;

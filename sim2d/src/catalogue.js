@@ -79,6 +79,40 @@ export const BIRTH_SUBJECT = { on: true };   // switch for comparison (tests/top
 // claim, if that's at least `threshold` alike. Replayed live on v7 / v8 at 0.3: 17 / 15 questions, the miller's claims
 // together (14 / 10), v8's two "salt shortage" questions merged; words + subject gave 17 / 22. (Since changed to the
 // question's founding claim, below.)
+// Is a new claim a meme already known, in other words? (19 Oct) mxbai embeddings, uncentred, and the two must be about
+// the same one (the first villager each names): on 60 hand-labelled pairs (tests/memes) 55 right, none wrongly joined, no
+// model call; on 150 real w21 pairs 136 right. nomic + the same check: 48. Returns { entry, score } or null.
+export class Dups {
+  constructor(sim, model) { this.sim = sim; this.model = model; this.v = new Map(); this.who = new Map(); }
+  async vectors(texts) {
+    const need = [...new Set(texts.filter(t => !this.v.has(t)))];
+    for (let i = 0; i < need.length; i += 64) {
+      const got = await embed(need.slice(i, i + 64), this.model);
+      if (!got) return null;
+      need.slice(i, i + 64).forEach((t, k) => { const x = got[k], m = Math.hypot(...x); this.v.set(t, x.map(y => y / m)); });
+    }
+    return texts.map(t => this.v.get(t));
+  }
+  // the first villager a text names (the lord by his name): who it is about
+  subject(text) {
+    if (this.who.has(text)) return this.who.get(text);
+    let best = null, at = Infinity;
+    for (const a of this.sim.agents) { const n = a.name.split(' ')[0], m = new RegExp(`\\b${n}\\b`).exec(text); if (m && m.index < at) { at = m.index; best = n; } }
+    this.who.set(text, best);
+    return best;
+  }
+  async nearest(cat, text) {
+    const entries = cat.list().filter(e => e.label !== text);
+    const vs = await this.vectors([text, ...entries.map(e => e.label)]);
+    if (!vs) return null;
+    const me = vs[0], who = this.subject(text);
+    let entry = null, score = -1;
+    entries.forEach((e, i) => { const w = this.subject(e.label); if (who && w && who !== w) return;   // (about someone else: another meme)
+      const s = vs[i + 1].reduce((a, x, k) => a + x * me[k], 0); if (s > score) { score = s; entry = e; } });
+    return entry ? { entry, score } : null;
+  }
+}
+
 export class Meaning {
   constructor(sim) { this.sim = sim; this.raw = new Map(); this.sum = null; this.n = 0; this.ready = false; }
   async vectors(texts) {

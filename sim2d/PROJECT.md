@@ -200,8 +200,13 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
 
 - **FLAGGED by Uri (19 Oct, again) for review: the gossip check.** Uri: the main selection should come from
   player attention and the director, not a per-claim interesting/dull gate. See the memetics plan below.
+  Scored 19 Oct on the 48 marks (`tests/interest/score.mjs`; Uri: the marks were tentative, the flag stays up):
+  the wide check now on (`gossipWide`) passed all 48, so it filters nothing for 2.4 s a talk; the narrow one
+  (blame or secret) 36/48; an mxbai classifier fitted to the marks, scored held out, 33/48 with no model call.
+  In real runs it found 1 claim dull of 1113 (w21). **Switched off 19 Oct** (`BIRTH.gossipCheck` false) until redesigned.
 - **Version 2 (flagged 19 Oct):** geospreaders (caravans, messengers, bards between settlements); RL on the
-  story director. Both wait for v2 with note 9.
+  story director; a small model trained only for claim extraction (runs hold thousands of line → claim pairs;
+  fastest option, but real setup work, and its labels would be the 3B's own extractions). All wait for v2 with note 9.
 - **Memetics plan (Uri, 19 Oct). WAITING FOR HIS GO-AHEAD.** Claims are to be called *memes*. "Best meme" =
   most story-generative, weighted by player attention (other modes possible).
   1. Child memes: a retelling that changes the stakes becomes a child of its parent, tracked as one memetic

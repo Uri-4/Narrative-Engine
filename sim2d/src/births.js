@@ -11,7 +11,7 @@
 // LLM are read through one "lens" model (BIRTH.lens), since the models disagree about who holds what.
 import { generate, WORLD, LLM } from './llm.js';
 import { describeDisposition } from './dispositions.js';
-import { overlap, closestTopic, stems, Meaning } from './catalogue.js';
+import { overlap, closestTopic, stems, Meaning, Dups } from './catalogue.js';
 import { embed } from './llm.js';
 import { loreOf, peopleText } from './lore.js';
 import { kinText, ageVoice } from './village.js';
@@ -58,6 +58,8 @@ export const BIRTH = {
                           // At 1.5, Isolde's "Beatrix is spreading lies about me" started below the rumour about her and died.
   dupOverlap: 0.6,        // share of content words in common that counts as "already known"
   askOverlap: 0.25,       // below dupOverlap but at least this: ask the LLM whether it's the same claim
+  dupEmbed: 'mxbai-embed-large',   // a claim this close in meaning (and about the same one) to a known meme is that meme (catalogue.js Dups);
+  dupAt: 0.8,             // null: off. dupAt from the labelled pairs (0.78-0.82 best). PLACEHOLDER
   sameJudge: false,       // ...if on. OFF (19 Oct): the 3B said "same" 6 times in ~1150 asks on w21 (5/9 on a labelled test, "not the
                           // same" to everything) for 1.9 s a talk; word overlap still merges. To come: mxbai embeddings + a name check
                           // (55/60 on tests/memes, none wrongly joined, no call)
@@ -86,7 +88,8 @@ export const BIRTH = {
   hearSaid: false,        // the listener in a voiced talk takes in each claim the other made (heardStrength)
   heardStrength: 1,
   thoughts: false,
-  gossipCheck: true,
+  gossipCheck: false,     // OFF (19 Oct): with gossipWide it found 1 claim dull of 1113 on w21 (0 of 226 on w22), for 2.4 s a talk. FLAGGED for
+                          // Uri's redesign (selection by player attention and the director); scores on the marks in tests/interest/score.mjs
   gossipWide: true,      // ...and love, danger and a chance to rise count as interesting too, not only blame and secrets (the user, 19 Oct: a romance; fear, opportunity). false: blame or secret only
   // Gist (15 Oct, the user's call: beliefs should read like "Toll collectors are corrupt", "Piers is desperate"): each new
   // claim is boiled down to at most ~6 words before the checks. The small model sometimes distorts ("Lord Garen won't be
@@ -603,6 +606,12 @@ async function assess(sim, cat, rec, x, A, B, who_, opts) {
   const near = cat.nearest(cand.label);
   if (near.entry) cand.near = { id: near.entry.id, label: near.entry.label, score: +near.score.toFixed(2) };
   if (near.score >= BIRTH.dupOverlap) return reinvent(sim, cat, cand, near.entry, `shares ${Math.round(near.score * 100)}% of its words`);
+  // the same meme in other words, about the same one (mxbai embeddings, no model call: catalogue.js Dups)
+  if (BIRTH.dupEmbed) {
+    const d = await (cat.dups ||= new Dups(sim, BIRTH.dupEmbed)).nearest(cat, cand.label);
+    if (d) cand.nearDup = { id: d.entry.id, label: d.entry.label, score: +d.score.toFixed(2) };
+    if (d && d.score >= BIRTH.dupAt) return reinvent(sim, cat, cand, d.entry, `close in meaning (${d.score.toFixed(2)}), about the same one`);
+  }
   if (near.score >= BIRTH.askOverlap) {
     const why = await sameClaim(cand.label, near.entry.label, opts);
     if (why) return reinvent(sim, cat, cand, near.entry, `judge: ${why}`);
