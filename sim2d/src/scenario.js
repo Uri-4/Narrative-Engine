@@ -55,9 +55,9 @@ const COMMON = [
   commonBelief('miller', 'Does the miller cheat the village?', 'The miller always takes more than his share'),
 ];
 export const RICH = { name: 'Ashwick, a richer setting (placeholder)',
-  world: `Village: Ashwick, a dozen farming households with a mill, a chapel and a tavern, on the eastern road to the market town. ` +
-    `Lord: Lord Garen, who holds the manor on the hill; his steward collects the tithe and the autumn tax. ` +
-    `Season: late autumn, the first frosts; Martinmas, when the tax is due, is two weeks away; it must be paid whatever the harvest. ` +
+  world: `Village: Ashwick, a dozen farming households with a mill, a chapel and an alehouse, on the eastern road to the market town. ` +
+    `Lord: Lord Garen, who holds the hall on the hill; his steward collects the food-rent (the feorm) the village owes him. ` +
+    `Season: late autumn, the first frosts; Martinmas, when the food-rent is due, is two weeks away; it must be paid whatever the harvest. ` +
     `This year: the wheat blighted in the low fields and the harvest was poor, so a hungry winter is coming. Bandits have been raiding the eastern road; ` +
     `a cart of salt never arrived. Traders from the east passed through before harvest. The miller raised his toll. ` +
     `The old well by the chapel has started to taste of iron. Widow Thorne's cow died in the night.`,

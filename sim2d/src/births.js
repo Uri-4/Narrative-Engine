@@ -14,7 +14,7 @@ import { describeDisposition } from './dispositions.js';
 import { overlap, closestTopic, stems, Meaning, Dups } from './catalogue.js';
 import { embed } from './llm.js';
 import { loreOf, peopleText } from './lore.js';
-import { kinText, ageVoice } from './village.js';
+import { kinText, ageVoice, householdWord } from './village.js';
 import { nameLine } from './pcname.js';
 import { warmth } from './fondness.js';
 import { LORD, isLord } from './lord.js';
@@ -39,7 +39,7 @@ function hearsay(sim, topic) {
   return hot.length ? `The talk of the village lately: ${hot.map(([id]) => `"${sim.baseClaims.get(id).label}"`).join('; ')}.` : '';
 }
 // What's on their mind, privately: their lore, or else a worry from their role; plus anything being said about them.
-const ROLE_WORRY = { farmer: 'whether there will be enough grain to last the winter and pay the tax', smith: 'getting paid for work done on credit',
+const ROLE_WORRY = { farmer: 'whether there will be enough grain to last the winter and pay the food-rent', smith: 'getting paid for work done on credit',
   priest: 'the souls of the village in a hard year', steward: "collecting the lord's tax from a village with little to give",
   tavernkeeper: 'thin custom and an emptying larder' };
 function thoughts(sim, a) {
@@ -268,7 +268,7 @@ function person(sim, i) {
   const a = sim.agents[i];
   const role = a.role === 'child' ? 'a child' : a.role === 'farmer' ? 'a farmer' : `the village ${a.role}`;
   const kin = kinText(sim.agents, a);
-  return `${a.name}, ${a.age != null ? `${a.age} years old, ` : ''}${role} of the ${a.family} household${kin ? ` (${kin})` : ''}. ` +
+  return `${a.name}, ${a.age != null ? `${a.age} years old, ` : ''}${role} of the household ${householdWord(a)}${kin ? ` (${kin})` : ''}. ` +
     `Temperament: ${describeDisposition(sim.dispositions[i])}. Currently ${heldText(sim, i)}.`;
 }
 
@@ -296,7 +296,7 @@ const topicWords = t => t.open ? 'whatever is on your minds: news, worries, some
 export const world = sim => (sim.scenario.world || WORLD) + (sim.scenario.lore ? `\nPeople: ${peopleText(sim.agents)}.` : '') + (sim.communal.length ? `\nWhat everyone in Ashwick says: ${sim.communal.map(f => f.label).join('; ')}.` : '') +
   // what has happened that nearly everyone knows (the ledger, ledger.js); the rest only those who know it are told
   (commonText(sim) ? `\nWhat everyone knows has happened: ${commonText(sim)}.` : '');
-const PLACE = { sought: 'where the first of them sought the other out', street: 'in the lane', family: 'at home', tavern: 'in the tavern', manor: 'at the manor', smithy: 'at the smithy', sermon: 'after the sermon' };
+const PLACE = { sought: 'where the first of them sought the other out', street: 'in the lane', family: 'at home', tavern: 'in the alehouse', manor: 'at the hall', smithy: 'at the smithy', sermon: 'after the sermon' };
 
 // Freeze both people's temperament + beliefs at the moment they meet, so the sim can keep running
 // while the LLM works and the conversation still reflects what they thought then.

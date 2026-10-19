@@ -1,3 +1,4 @@
+import { BYPLACE } from './village.js';
 // Dialogue: the villager speaks from their role, household, and current belief state
 // (as rendered by whichever belief model is selected). Ported from ../llm.js with filter fixes.
 // In the browser, go through the lab's own server (serve.py passes it on to Ollama), so the page also works
@@ -68,7 +69,7 @@ export const WORLD = `Village: Ashwick. Lord: Lord Garen. Season: late autumn. T
 
 function systemPrompt(agent, beliefs) {
   return (
-    `You are ${agent.name}, a medieval ${agent.role === 'child' ? 'child' : agent.role} of the ${agent.family} household in ${WORLD} ` +
+    `You are ${agent.name}, a medieval ${agent.role === 'child' ? 'child' : agent.role} of the household ${agent.family ? (BYPLACE[agent.family] || `of ${agent.family}`) : ''} in ${WORLD} ` +
     (beliefs.length ? `What you hold true: ${beliefs.join(' ')} ` : `You have no firm opinions on village matters. `) +
     `Respond ONLY as direct spoken words — never lists, headers, or meta-commentary. ` +
     `One or two short sentences maximum. No quotes around your words. ` +

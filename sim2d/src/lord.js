@@ -11,8 +11,8 @@ export const LORD = {
   heft: 0.6,   // 0..1: his voiced talks are voiced (1 + (boost - 1) × heft) as often, what he's heard say lands (1 + heft) as hard,
                // and he remembers as a leader of this standing does
   age: 48,
-  public: 'the lord of Ashwick, who holds the manor on the hill; his steward collects the tithe and the autumn tax',
-  private: 'The king\'s reeve wants the autumn tax in full, and the harvest is poor. You mean to have it from the village whatever ' +
+  public: 'the lord of Ashwick, who holds the hall on the hill; his steward collects the food-rent the village owes him',
+  private: 'The harvest is poor and the food-rent owed to your hall will come in short. You mean to have it from the village whatever ' +
     'they say, and you are not sure anyone in Ashwick tells you the truth.',
 };
 export const isLord = a => a?.role === 'lord';
@@ -23,7 +23,7 @@ export function createLord(sim) {
   const manor = sim.map.buildings.find(b => b.kind === 'manor');
   if (!LORD.on || !manor || !sim.scenario.lore) return null;
   const x = manor.door % sim.map.W, y = (manor.door / sim.map.W) | 0;
-  const a = sim.addAgent({ name: oe('Garen'), family: 'Manor', role: 'lord', home: manor, workTile: manor.door, sex: 'm', age: LORD.age,
+  const a = sim.addAgent({ name: oe('Garen'), family: 'Hall', role: 'lord', home: manor, workTile: manor.door, sex: 'm', age: LORD.age,
     x, y, inside: manor, enter: manor, shirt: '#5a2a6a', hair: '#6b5a4a', skin: '#e0b896', lore: { public: LORD.public, private: LORD.private } });
   sim.lordId = a.id;
   DEEDS.decree = DECREE;

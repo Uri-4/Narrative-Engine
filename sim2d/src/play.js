@@ -10,7 +10,7 @@ import { chatSystem, toneNote, takeOffence, leftYou } from './chat.js';
 import { hearChat } from './births.js';
 import { commonText } from './ledger.js';
 
-const PLACES = { tavern: 'in the tavern', chapel: 'in the chapel', manor: 'at the manor', smithy: 'at the smithy', house: 'at home' };
+const PLACES = { tavern: 'in the alehouse', chapel: 'in the chapel', manor: 'at the hall', smithy: 'at the smithy', house: 'at home' };
 const whereOf = a => a.inside ? PLACES[a.inside.kind] || `in the ${a.inside.kind}` : a.busy && a.talkingWith >= 0 ? 'talking with someone' : a.goalKey || 'about';
 export function playState(sim, cat, n, last) {
   const live = (sim.plots || []).filter(p => p.status !== 'over');

@@ -34,6 +34,31 @@ const RENAME = { ...Object.fromEntries(GIVEN.map((n, i) => [n, OE[i]])), Garen: 
 const RENAME_RE = new RegExp(`\\b(${Object.keys(RENAME).join('|')})\\b`, 'g');
 // a villager's sex, from their given name (GIVEN and OE alternate man, woman); null for a name in neither
 export const sexOf = a => { const n = a.name.split(' ')[0], i = Math.max(GIVEN.indexOf(n), OE.indexOf(n)); return a.sex || (i < 0 ? null : i % 2 ? 'f' : 'm'); };
+// Bynames (Uri, 19 Oct: hereditary surnames came later, about 1100-1300): a villager is called by their work, their
+// husband or father, or their place: "Aldred the smith", "Hild Aldred's wife", "Osric of the marsh". The household
+// stays as a.family, a key only, never said. PLACEHOLDER place bynames, one per household, the designer's to rename
+export const BYPLACE = { Cotter: 'of the cottages', Hale: 'of the hollow', Marsh: 'of the marsh', Thatch: 'of the reed-beds', Reeve: "of the reeve's croft",
+  Fenn: 'of the fen', Brook: 'of the brook', Ashby: 'of the ash farm' };
+const BYROLE = { smith: () => 'the smith', priest: () => 'the priest', steward: () => 'the steward', tavernkeeper: f => f ? 'the alewife' : 'the alekeeper' };
+export function bynameOf(sim, a) {
+  const given = a.given ||= a.name.split(' ')[0], f = sexOf(a) === 'f', A = sim.agents;
+  if (BYROLE[a.role]) return `${given} ${BYROLE[a.role](f)}`;
+  const sp = a.spouse != null && A[a.spouse];
+  if (f && sp && !sp.gone && a.role !== 'child') return `${given} ${sp.given || sp.name.split(' ')[0]}'s wife`;
+  if (a.role === 'child') {
+    const par = (a.parents || []).map(i => A[i]).filter(Boolean), kin = A.filter(o => o !== a && o.role !== 'child' && o.home === a.home && o.family === a.family);
+    const p = par.find(o => sexOf(o) === 'm') || kin.find(o => sexOf(o) === 'm') || par[0] || kin[0];
+    if (p) return `${given} ${p.given || p.name.split(' ')[0]}'s ${f ? 'daughter' : 'son'}`;
+  }
+  return `${given} ${BYPLACE[a.family] || `of ${a.family}`}`;
+}
+// everyone born to the village (not the stranger, raiders or the lord), after their roles are settled
+// how a household is spoken of: by its place, never a surname ("the household of the marsh")
+export const householdWord = a => BYPLACE[a.family] || `of ${a.family}`;
+export function renameAll(sim) {
+  for (const a of sim.agents) if (!['stranger', 'raider', 'lord'].includes(a.role)) a.given ||= a.name.split(' ')[0];
+  for (const a of sim.agents) if (!['stranger', 'raider', 'lord'].includes(a.role)) a.name = bynameOf(sim, a);
+}
 // a villager's family ties in plain words: "wife of Aldred Cotter; mother of Edric and Eadgyth". Those gone say so.
 export function kinText(agents, a) {
   const by = id => agents[id], tag = o => o.name + (o.gone ? ` (${o.gone === 'dead' ? 'dead' : o.gone})` : ''), w = (o, m, f) => sexOf(o) === 'f' ? f : m;
@@ -241,7 +266,7 @@ export function createVillage(map, seed, pop = {}) {
       if (canTalk(x, y, t)) startTalk(x, y, t, b.kind === 'house' ? 'family' : b.kind, topics, events, choose);
     }
 
-    // sabbath sermon: one-to-many, one-way
+    // Sunday sermon: one-to-many, one-way
     if (weekday === 6 && t % MIN_PER_DAY === 9 * 60) {
       const priest = agents.find(a => a.role === 'priest');
       if (priest && priest.inside === chapel) {

@@ -1,5 +1,5 @@
 import { Sim, defaultParams } from './sim.js';
-import { MIN_PER_DAY } from './village.js';
+import { MIN_PER_DAY, householdWord } from './village.js';
 import { SCENARIO, BLANK, EMPTY, EMPTY_RICH, LORE_RICH, LORE_SMALL } from './scenario.js';
 const STARTS = { rich: EMPTY_RICH, empty: EMPTY, blank: BLANK, normal: SCENARIO, lore: LORE_RICH, loreSmall: LORE_SMALL };
 import { MODELS } from './models/index.js';
@@ -27,9 +27,9 @@ const SPEEDS = [
   { label: '2 min per sec', tps: 2 }, { label: '10 min per sec', tps: 10 }, { label: '30 min per sec', tps: 30 }, { label: '2 hours per sec', tps: 120 },
   { label: '8 hours per sec', tps: 480 }, { label: '1 day per sec', tps: 1440 }, { label: '4 days per sec', tps: 5760 },
 ];
-const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sabbath'];
-const PLACES = { house: 'at home', tavern: 'in the tavern', chapel: 'in the chapel', manor: 'at the manor', smithy: 'in the smithy' };
-const DOING = { sleep: 'asleep', mass: 'going to church', tavern: 'going to the tavern', evening: 'heading home',
+const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const PLACES = { house: 'at home', tavern: 'in the alehouse', chapel: 'in the chapel', manor: 'at the hall', smithy: 'in the smithy' };
+const DOING = { sleep: 'asleep', mass: 'going to church', tavern: 'going to the alehouse', evening: 'heading home',
   well: 'at the well', play: 'playing', work: 'working', steerraid: 'raiding the houses', steercamp: "at the raiders' camp by the road", steerfight: 'fighting', steerflee: 'running for home', steerleave: 'leaving Ashwick' };
 
 const store = {
@@ -588,7 +588,7 @@ canvas.addEventListener('click', e => {
     const fam = sim.agents.filter(a => a.home === hit.building && !a.gone);
     lens.household = hit.building; needsDraw = true;
     if (!fam.length) { flashNote('Nobody lives in this house now.'); return; }
-    flashNote(`The ${fam[0].family} household: ${fam.map(a => `${a.name.split(' ')[0]} (${a.role === 'child' ? `child, ${a.age}` : a.role}, ${whereText(a)})`).join('; ')}. Click a name on the map, or the house again for whoever's inside.`);
+    flashNote(`The household ${householdWord(fam[0])}: ${fam.map(a => `${a.name.split(' ')[0]} (${a.role === 'child' ? `child, ${a.age}` : a.role}, ${whereText(a)})`).join('; ')}. Click a name on the map, or the house again for whoever's inside.`);
     const inside = fam.filter(a => a.inside === hit.building);
     if (buildingCycle.building === hit.building && inside.length) { const i = (buildingCycle.index + 1) % inside.length; buildingCycle = { building: hit.building, index: i }; select(inside[i].id); }
     else buildingCycle = { building: hit.building, index: -1 };
@@ -633,7 +633,7 @@ $('#params').addEventListener('input', e => {
 
 // ---------- recent talk ----------
 // Each line is one encounter: the event every rule receives (speaker, listener, topic).
-const KIND = { street: 'in the street', family: 'at home', tavern: 'in the tavern', manor: 'at the manor',
+const KIND = { street: 'in the street', family: 'at home', tavern: 'in the alehouse', manor: 'at the hall',
   smithy: 'in the smithy', sermon: 'sermon' };
 // Encounters the LLM voiced are marked 💬 and open on click to show what was said and what came of it.
 const talkKey = (t, a, b) => `${t}:${Math.min(a, b)}:${Math.max(a, b)}`;
@@ -1202,7 +1202,7 @@ function frame(now) {
   if (you.down) {   // gored to nothing: you black out and come to at the tavern
     you.down = false; you.hp = Math.ceil(you.maxHp / 2); closeGameChat();
     const tv = sim.map.buildings.find(b => b.kind === 'tavern'); if (tv) { you.x = tv.door % sim.map.W; you.y = ((tv.door / sim.map.W) | 0) + 1; }
-    flashNote('The hogs gored you and you blacked out. You come to by the tavern.'); updateHud(); needsDraw = true;
+    flashNote('The hogs gored you and you blacked out. You come to by the alehouse.'); updateHud(); needsDraw = true;
   }
   if (sim.world && you.hp < you.maxHp && sim.t - (you.hurtAt ?? -1e9) > 120 && sim.t % 60 === 0 && you.healedAt !== sim.t) { you.healedAt = sim.t; you.hp++; updateHud(); }   // wounds mend, a point an hour
   if (moveYou(dt)) needsDraw = true;

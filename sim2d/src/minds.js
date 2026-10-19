@@ -519,7 +519,7 @@ const movesNow = (sim, id) => { const { done, ...talk } = MOVES, kinds = (sim &&
   // (deeds first: listed after the talk moves, Qwen took "convince" every time, tests 16 Oct)
   return { ...Object.fromEntries(Object.entries(DEEDS).filter(([, d]) => (d.target !== 'kind' || kinds.length) && (!d.who || (id != null && d.who(sim, id))))
     .map(([k, d]) => [k, d.target === 'kind' ? d.text.replace('{kind}', `${kinds.join(' or ')} (person: ${kinds.join(' / ')})`) : d.text])), ...talk, done }; };
-const PLACES = ['the tavern', 'the chapel', 'the manor', 'the smithy', 'the old well', 'the mill', 'the low fields', 'the eastern road', 'home'];
+const PLACES = ['the alehouse', 'the chapel', 'the hall', 'the smithy', 'the old well', 'the mill', 'the low fields', 'the eastern road', 'home'];
 // who has left the village for good: run w14, the plotters drove Hild out and went on planning to drive her out, and the
 // outcome check never saw that "stop Hild's interference" had come about
 const goneText = sim => sim.agents.filter(x => x.gone && x.role !== 'child').map(x => `${x.name} (${x.gone}, ${when(x.goneAt)})`).join('; ');

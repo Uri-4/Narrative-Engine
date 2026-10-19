@@ -2,7 +2,7 @@
 // All models consume the identical encounters, so differences between them are the model, not luck.
 import { makeRng, hashSeed } from './rng.js';
 import { parseMap } from './map.js';
-import { createVillage, MIN_PER_DAY, oeScenario } from './village.js';
+import { createVillage, MIN_PER_DAY, oeScenario, renameAll } from './village.js';
 import { Claims } from './claims.js';
 import { applyLore } from './lore.js';
 import { createLord } from './lord.js';
@@ -29,7 +29,7 @@ export class Sim {
     this.map = parseMap();
     this.village = createVillage(this.map, hashSeed(seed, 'village'), scenario.pop || pop);   // (a start written for a village size brings it)
     this.agents = this.village.agents;
-    if (scenario.lore) applyLore(this, scenario.loreSet || 'full');   // lore by household slot, any world number
+    if (scenario.lore) applyLore(this, scenario.loreSet || 'full'); else renameAll(this);   // (bynames: village.js; with lore, set there)   // lore by household slot, any world number
     this.dispositions = makeDispositions(this.agents, seed);
     this.topics = [...scenario.topics];   // grows when a conversation opens a new topic
     this.baseClaims = new Claims(scenario.claims);

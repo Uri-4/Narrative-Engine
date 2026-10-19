@@ -15,7 +15,7 @@ import { MIND, DEEDS, deedDone, nudge, mindOf, standingOf, setGoal as setGoalFor
 import { record, know } from '../ledger.js';
 import { makeRng, hashSeed } from '../rng.js';
 import { LLM } from '../llm.js';
-import { MIN_PER_DAY } from '../village.js';
+import { MIN_PER_DAY, householdWord } from '../village.js';
 import { makeDispositions } from '../dispositions.js';
 
 export const WORLD = {
@@ -48,7 +48,7 @@ export const WORLD = {
     attack:    { text: 'attack {person}, with whoever is with you', target: 'person', harms: true, party: 3, hours: 4 },
     drive_out: { text: 'drive {person} out of Ashwick, with enough people behind you', target: 'person', harms: true, party: 4, hours: 6 },
   },
-  stranger: { name: 'Wilfrith', family: 'Wanderer', public: 'a stranger who came up the eastern road a week ago and lodges at the tavern',
+  stranger: { name: 'Wilfrith', family: 'Wanderer', public: 'a stranger who came up the eastern road a week ago and lodges at the alehouse',
     private: 'You fled the market town owing money to a hard man, and you have told no one here your real name.' },
   population: {
     birthPerDay: 0.02,     // per household with a married couple in it
@@ -363,7 +363,7 @@ export function createWorld(sim, opts = {}) {
     if (v) { a.fight = v; return; }
     if (dist(a, xy(h.door)) <= 1.2 && !band.looted.includes(h.id)) {
       band.looted.push(h.id);
-      const fam = present().filter(o => o.home === h && !o.raider), who = h.kind === 'house' ? (fam[0] ? `the ${fam[0].family} household's stores` : 'an empty house') : `the ${h.kind}'s stores`;
+      const fam = present().filter(o => o.home === h && !o.raider), who = h.kind === 'house' ? (fam[0] ? `the stores of the household ${householdWord(fam[0])}` : 'an empty house') : `the ${h.kind}'s stores`;
       const saw = witnessesAt(xy(h.door), 8), known = { ...Object.fromEntries(fam.map(o => [o.id, 'heard'])), ...Object.fromEntries(saw.map(k => [k, 'saw it'])) };
       // one entry for the raid's looting, growing house by house (ten "Raiders took food from..." crowded out the rest of
       // what a villager knew, and in chat Aldred missed his own house being robbed)
@@ -480,7 +480,7 @@ export function createWorld(sim, opts = {}) {
   const freeName = list => { const used = new Set(sim.agents.filter(o => !o.gone).map(o => o.name.split(' ')[0])), free = list.filter(n => !used.has(n)); return rng.pick(free.length ? free : list); };
   function born(house, m, f) {
     const sex = rng.chance(0.5) ? 'm' : 'f', given = freeName(sex === 'm' ? BOY : GIRL), d = xy(house.door);
-    const c = sim.addAgent({ name: `${given} ${m.family}`, family: m.family, role: 'child', sex, parents: [m.id, f.id], age: 0, lore: null, home: house, workTile: map.well, x: d.x, y: d.y, inside: house, enter: house,
+    const c = sim.addAgent({ name: `${given} ${(m.given || m.name.split(' ')[0])}'s ${sex === 'f' ? 'daughter' : 'son'}`, given, family: m.family, role: 'child', sex, parents: [m.id, f.id], age: 0, lore: null, home: house, workTile: map.well, x: d.x, y: d.y, inside: house, enter: house,
       shirt: m.shirt, hair: m.hair, skin: m.skin, hp: WORLD.people.hp, grownAt: sim.t + WORLD.population.growDays * MIN_PER_DAY,
       disposition: Object.fromEntries(Object.keys(sim.dispositions[m.id]).map(k => [k, Math.max(0, Math.min(1, (sim.dispositions[m.id][k] + sim.dispositions[f.id][k]) / 2 + rng.normal() * 0.15))])) });
     sim.population.born++; f.bore = sim.t;
@@ -510,7 +510,7 @@ export function createWorld(sim, opts = {}) {
       // (a name nobody here has had: two raids both brought a Ketil, and one Ketil was to answer for killing the other)
       const used = new Set(sim.agents.map(o => o.name.split(' ')[0])), free = RAIDER_NAMES.filter(n => !used.has(n));
       const at = xy(rng.pick(road.length ? road : exits)), name = free.length ? free[0] : `${rng.pick(RAIDER_NAMES)} the ${['Younger', 'Elder', 'Red', 'Tall'][i % 4]}`;
-      const a = sim.addAgent({ name: `${name} Seafarer`, family: 'Seafarer', role: 'raider', sex: i % 2 ? 'f' : 'm', home: map.buildings.find(b => b.kind === 'tavern'), workTile: map.well,
+      const a = sim.addAgent({ name: `${name} the seafarer`, given: name, family: 'Seafarer', role: 'raider', sex: i % 2 ? 'f' : 'm', home: map.buildings.find(b => b.kind === 'tavern'), workTile: map.well,
         x: at.x, y: at.y, inside: null, shirt: '#7a2a2a', hair: '#c8b070', skin: '#d8b090', hp: WORLD.people.hp + 2,
         disposition: raiderTemper(i),
         raider: { settleAt: sim.t + P.raidDays * MIN_PER_DAY, band: bandState }, lore: { public: 'one of the raiders who came up the eastern road', private: 'Your band came for food and a place to winter.' } });

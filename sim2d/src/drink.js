@@ -15,8 +15,8 @@ export function drinkLore(sim) {
   if (!DRINK.on) return;
   for (const a of sim.agents) {
     if (a.role === 'child' || (sim.dispositions[a.id]?.drink ?? 0) < DRINK.heavy) continue;
-    if (!a.lore) a.lore = { public: 'drinks at the tavern most nights', private: 'You drink more than you should.' };
-    else a.lore = { ...a.lore, private: `${a.lore.private} You drink at the tavern most nights, more than you should.` };
+    if (!a.lore) a.lore = { public: 'drinks at the alehouse most nights', private: 'You drink more than you should.' };
+    else a.lore = { ...a.lore, private: `${a.lore.private} You drink at the alehouse most nights, more than you should.` };
   }
 }
 // every minute
