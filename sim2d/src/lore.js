@@ -41,11 +41,21 @@ const KIN = [[/'s (wife|husband)\b/g, "'s {self.wife}"], [/'s brother\b/g, "'s {
   [/\bshe is hiding\b/g, '{Ashby.0.she} is hiding'], [/^You are with child\b/, '{self.withchild}']];
 const tokenize = text => KIN.reduce((t, [re, to]) => t.replace(re, to), Object.entries(SLOT_OF).reduce((t, [name, slot]) =>
   t.replace(new RegExp(`\\b${name}\\b`, 'g'), `{${slot}}`).replace(new RegExp(`\\b${name.split(' ')[0]}\\b`, 'g'), `{${slot}.first}`), text));
-const WORDS = { wife: ['husband', 'wife'], brother: ['brother', 'sister'], sister: ['brother', 'sister'], she: ['he', 'she'], withchild: ['Your wife is with child', 'You are with child'] };
+const WORDS = { his: ['his', 'her'], him: ['him', 'her'], wife: ['husband', 'wife'], brother: ['brother', 'sister'], sister: ['brother', 'sister'], she: ['he', 'she'], withchild: ['Your wife is with child', 'You are with child'] };
+// a third adult in a house (village of 3 adults a house: --adults=3, or the lab's village size) is unmarried and young; five
+// of them carry feelings (the user, 19 Oct: "let's see if we can get a romance"). PLACEHOLDER content, the designer's call:
+// who loves whom, and what stands in the way. Written to fit either sex.
+const ROMANCE = {
+  'Hale.2': { public: "young and unmarried; {Hale.0.first}'s {self.brother}", private: "You are sweet on {Fenn.2} and mean to ask for {Fenn.2.his} hand before winter, but {Fenn.2.first}'s family thinks you have nothing to offer, with the Hale wheat ruined." },
+  'Fenn.2': { public: "young and unmarried; {Fenn.0.first}'s {self.brother}", private: "You are fond of {Hale.2.first} Hale and look for {Hale.2.him} at the well. {Fenn.0.first} wants you to make a better match, to {Ashby.2}, for the steward's favour." },
+  'Ashby.2': { public: "young and unmarried; the steward's kin", private: "You mean to marry {Fenn.2.first} Fenn: the match would suit your family, and you are not used to being refused. You have seen how {Fenn.2.first} looks at {Hale.2.first} Hale." },
+  'Brook.2': { public: "young and unmarried; {Brook.0.first}'s {self.brother}", private: "You love {Marsh.2.first} Marsh and have told no one. You leave small gifts at the chapel door and cannot bring yourself to speak." },
+  'Marsh.2': { public: "young and unmarried; helps at the chapel", private: "Someone has been leaving small gifts at the chapel door, and you would very much like to know who." },
+};
 export const LORE_SETS = {
   // the 16 of the full village (8 households x 2 adults), from LORE above
   full: { roles: { 'Cotter.0': 'smith', 'Cotter.1': 'tavernkeeper', 'Marsh.0': 'priest', 'Ashby.0': 'steward' },
-    slots: Object.fromEntries(Object.entries(LORE).map(([name, v]) => [SLOT_OF[name], { public: tokenize(v.public), private: tokenize(v.private) }])) },
+    slots: { ...Object.fromEntries(Object.entries(LORE).map(([name, v]) => [SLOT_OF[name], { public: tokenize(v.public), private: tokenize(v.private) }])), ...ROMANCE } },
   // half the village (4 households x 2 adults): the same threads, among only these 8; the steward is a Thatch
   small: { roles: { 'Cotter.0': 'smith', 'Cotter.1': 'tavernkeeper', 'Marsh.0': 'priest', 'Thatch.0': 'steward' }, slots: {
     'Cotter.0': { public: 'the smith; does work on credit for half the village', private: 'Half the village owes you for ironwork and you need the coin before Martinmas. You suspect {Thatch.0} has been paying the lord\'s debts out of the village store.' },

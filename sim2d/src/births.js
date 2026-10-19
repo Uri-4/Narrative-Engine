@@ -81,6 +81,7 @@ export const BIRTH = {
   heardStrength: 1,
   thoughts: false,
   gossipCheck: true,
+  gossipWide: true,      // ...and love, danger and a chance to rise count as interesting too, not only blame and secrets (the user, 19 Oct: a romance; fear, opportunity). false: blame or secret only
   // Gist (15 Oct, the user's call: beliefs should read like "Toll collectors are corrupt", "Piers is desperate"): each new
   // claim is boiled down to at most ~6 words before the checks. The small model sometimes distorts ("Lord Garen won't be
   // happy about late taxes" → "Lord Garen is a tyrant"), so a gist is only used if it is still at least gistFaithful alike
@@ -177,7 +178,9 @@ export const PROMPTS = {
       `"The ford bridge will collapse"; "I've noticed the baker's been getting up before dawn every day this month" becomes "The baker rises before dawn".`) }],
   gossip: claim => [{ role: 'user', content: `A villager in a medieval village says: "${claim}"\n\nAnswer each question true or false:\n` +
     `blames: does it accuse or blame someone of doing wrong (cheating, stealing, lying, greed, neglect)?\n` +
-    `secret: does it claim something hidden: a secret, a hidden motive, something someone is covering up?` }],
+    `secret: does it claim something hidden: a secret, a hidden motive, something someone is covering up?\n` +
+    `heart: is it about love or longing: someone sweet on someone, a courtship, a match, jealousy, a broken promise between two people?\n` +
+    `stakes: does it tell of a real danger to someone, or a chance for someone to gain or rise?` }],
   question: claim => [{ role: 'user', content:
     `A villager says: "${claim}"\n\nThis is one villager's answer in an argument. What is the argument about? Give the question in at most 8 words, ` +
     `naming who or what it is about, without taking a side. Ask about the matter itself, not about what someone said or predicted ` +
@@ -329,7 +332,7 @@ const TOPIC = (sim) => ({ type: 'object', properties: { reason: { type: 'string'
   question: { type: 'string' } }, required: ['reason', 'topic', 'question'] });
 const QUESTION = { type: 'object', properties: { question: { type: 'string' } }, required: ['question'] };
 const GIST = { type: 'object', properties: { gist: { type: 'string' } }, required: ['gist'] };
-const GOSSIP = { type: 'object', properties: { blames: { type: 'boolean' }, secret: { type: 'boolean' } }, required: ['blames', 'secret'] };
+const GOSSIP = { type: 'object', properties: { blames: { type: 'boolean' }, secret: { type: 'boolean' }, heart: { type: 'boolean' }, stakes: { type: 'boolean' } }, required: ['blames', 'secret', 'heart', 'stakes'] };
 const STANCE = { type: 'object', properties: { reason: { type: 'string' }, answer: { type: 'string', enum: ['A', 'B', 'neither'] } }, required: ['reason', 'answer'] };
 // Where a claim sits on a topic's scale: -1, 0 or +1. Two calls, A/B swapped; disagreement means 0.
 export async function leanOn(sim, t, claim, opts = {}) {
@@ -653,7 +656,7 @@ async function assess(sim, cat, rec, x, A, B, who_, opts) {
   // against human marks (the gossip marking page is unmarked), and the passing share moves run to run (54–74%).
   if (BIRTH.gossipCheck) {
     const g = await ask('gossip?', PROMPTS.gossip(cand.label), { ...opts, format: GOSSIP, temperature: 0 });
-    cand.gossip = g ? !!(g.blames || g.secret) : true;   // the LLM failing doesn't hold a claim back
+    cand.gossip = g ? !!(g.blames || g.secret || (BIRTH.gossipWide && (g.heart || g.stakes))) : true;   // the LLM failing doesn't hold a claim back
   }
   const strength = cand.gossip === false ? BIRTH.dullStrength : null;
 
