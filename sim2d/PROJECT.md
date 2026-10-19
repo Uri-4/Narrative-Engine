@@ -179,6 +179,14 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
 - **Note 12 (long runs):** a separate version focused on notes 5, 8, 6 to keep narrative going
   over long runs. Partly done through the world fixes, with no fresh long run since.
 
+- **FLAGGED by Uri (19 Oct): goals must be able to form from one person or a small group.** The 30% bar
+  (`MIND.hotShare`) is too weak a gate: w17/w18 had no gossip goals by day 4. Real plots start with 2-3 people.
+  Not built yet.
+- Uri's design threads (19 Oct, to discuss/build): story director improvements; belief tiers above "communal"
+  (does a tradition ever touch the setting?); ledger/setting/knowledge layers (World / History / Recent /
+  ledger / personal knowledge / beliefs; History permanent); leadership challenge + lasting reputation;
+  plot endings that change the village.
+
 ## 7. Open: Claude's queue
 
 - Knob sweep plus bug hunt across the project (cheap replays), written into the lab report doc.
