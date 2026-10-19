@@ -161,7 +161,8 @@ for (let i = 0; i < days * 1440; i++) {
   // --play=DIR: a player turn every --play-every sim minutes by day (7:00-20:00); the clock holds while you talk (src/play.js)
   if (args.play && sim.t % (Number(args['play-every']) || 180) === 0 && Math.floor(sim.t / 60) % 24 >= 7 && Math.floor(sim.t / 60) % 24 < 20) {
     await Promise.all(flying);
-    const r = await playTurn(sim, cat, args.play, play.n++, play.chats, play.last);
+    const r = await playTurn(sim, cat, args.play, play.n++, play.chats, play.last, Number(args['play-wait']) || 180);   // (--play-wait: seconds before a turn passes)
+    if (r.timedOut) log(`   ☞ (turn ${play.n - 1}: no move in time, passed)`);
     if (r.quit) break;
     play.last = r;
     for (const x of r.said || []) log(`   ☞ you → ${r.to}: ${x.you}\n   ☞ ${r.to?.split(' ')[0]}: ${x.them}${x.left ? ' [walks off]' : ''}${x.claims.length ? '\n' + x.claims.map(c => '     ⇒ ' + c).join('\n') : ''}`);
@@ -212,6 +213,7 @@ if (timing.talks) {
       (inT ? `  · ${Math.round(inT / n)} tok in (${(rd / n / 1000).toFixed(2)} s), ${Math.round(outT / n)} out (${(wr / n / 1000).toFixed(2)} s)` : ''));
   console.log(`  ${'(embeddings, other)'.padEnd(22)} ${((timing.total - llm) / timing.talks / 1000).toFixed(1).padStart(5)} s/talk`);
 }
+save();   // (saved before the printout: a crash there lost p2's results)
 const H = cat.holders();
 const ids = sim.models.map(m => m.def.id);
 log('\n════ CATALOGUE ════  holders per model: dominant+latent  (' + ids.join(' / ') + ')');
@@ -220,7 +222,7 @@ for (const e of cat.list()) {
   const src = o.kind === 'scenario' ? 'scenario' : `${cat.when(o.t)}, ${name(o.by)} talking with ${name(o.with)}`;
   log(`${e.id.padEnd(12)} [${cat.topicLabel(e.topic)}] ${e.label}`);
   log(`${''.padEnd(12)} from: ${src}${e.from ? ` · grew from ${e.from}` : ''}${e.reinventions ? ` · reinvented ×${e.reinventions}` : ''}`);
-  if (o.kind !== 'scenario') log(`${''.padEnd(12)} inventor: ${describeDisposition(sim.dispositions[o.by])}`);
+  if (o.kind !== 'scenario') log(`${''.padEnd(12)} inventor: ${o.by === 'you' ? 'you, the player' : sim.dispositions[o.by] ? describeDisposition(sim.dispositions[o.by]) : '?'}`);
   log(`${''.padEnd(12)} held: ` + ids.map(id => `${H[e.id][id].dom}+${H[e.id][id].lat}`).join(' / '));
 }
 if (cat.rejected.length) {

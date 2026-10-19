@@ -20,11 +20,12 @@ export function playState(sim, cat, n, last) {
     people: sim.agents.filter(a => !a.gone && a.role !== 'child').map(a => `${a.name} (${a.role}), ${whereOf(a)}`),
     setting: commonText(sim), saying: top, plots: live.map(p => `${p.aim} (${Object.keys(p.members).length})`), attention: sim.attention || {}, last };
 }
-export async function playTurn(sim, cat, dir, n, chats, last) {
+export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180) {
   mkdirSync(dir, { recursive: true });
   writeFileSync(`${dir}/turn-${n}.json`, JSON.stringify(playState(sim, cat, n, last), null, 1));
   const file = `${dir}/move-${n}.json`;
-  while (!existsSync(file)) await new Promise(r => setTimeout(r, 1000));
+  // (never stuck: no move within waitS seconds is a pass, and the run goes on)
+  for (let s = 0; !existsSync(file); s++) { if (s >= waitS) return { said: [], timedOut: true }; await new Promise(r => setTimeout(r, 1000)); }
   await new Promise(r => setTimeout(r, 200));   // (the file written whole)
   const mv = JSON.parse(readFileSync(file, 'utf8'));
   if (mv.quit) return { quit: true };
