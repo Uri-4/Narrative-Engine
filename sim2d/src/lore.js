@@ -43,15 +43,23 @@ const tokenize = text => KIN.reduce((t, [re, to]) => t.replace(re, to), Object.e
   t.replace(new RegExp(`\\b${name}\\b`, 'g'), `{${slot}}`).replace(new RegExp(`\\b${name.split(' ')[0]}\\b`, 'g'), `{${slot}.first}`), text));
 const WORDS = { his: ['his', 'her'], him: ['him', 'her'], wife: ['husband', 'wife'], brother: ['brother', 'sister'], sister: ['brother', 'sister'], she: ['he', 'she'], withchild: ['Your wife is with child', 'You are with child'] };
 // a third adult in a house (village of 3 adults a house: --adults=3, or the lab's village size) is unmarried and young; five
-// of them carry feelings (the user, 19 Oct: "let's see if we can get a romance"). PLACEHOLDER content, the designer's call:
-// who loves whom, and what stands in the way. Written to fit either sex.
+// of them carry feelings (the user, 19 Oct: "let's see if we can get a romance"). The parts are given by sex, not by house
+// (names carry sex here; the user: no same-sex matches in this setting): a suitor and a rival of one sex after one of the
+// other, and a shy admirer and the one they admire. The keys are only the parts' tokens: {Hale.2} is the suitor, whoever
+// that is. PLACEHOLDER content, the designer's call: who loves whom, and what stands in the way.
 const ROMANCE = {
-  'Hale.2': { public: "young and unmarried; {Hale.0.first}'s {self.brother}", private: "You are sweet on {Fenn.2} and mean to ask for {Fenn.2.his} hand before winter, but {Fenn.2.first}'s family thinks you have nothing to offer, with the Hale wheat ruined." },
-  'Fenn.2': { public: "young and unmarried; {Fenn.0.first}'s {self.brother}", private: "You are fond of {Hale.2.first} Hale and look for {Hale.2.him} at the well. {Fenn.0.first} wants you to make a better match, to {Ashby.2}, for the steward's favour." },
-  'Ashby.2': { public: "young and unmarried; the steward's kin", private: "You mean to marry {Fenn.2.first} Fenn: the match would suit your family, and you are not used to being refused. You have seen how {Fenn.2.first} looks at {Hale.2.first} Hale." },
-  'Brook.2': { public: "young and unmarried; {Brook.0.first}'s {self.brother}", private: "You love {Marsh.2.first} Marsh and have told no one. You leave small gifts at the chapel door and cannot bring yourself to speak." },
-  'Marsh.2': { public: "young and unmarried; helps at the chapel", private: "Someone has been leaving small gifts at the chapel door, and you would very much like to know who." },
+  'Hale.2': { part: 'suitor', public: "young and unmarried; {self.head}'s {self.brother}", private: "You are sweet on {Fenn.2} and mean to ask for {Fenn.2.his} hand before winter, but {Fenn.2.first}'s family thinks you have nothing to offer." },
+  'Fenn.2': { part: 'beloved', public: "young and unmarried; {self.head}'s {self.brother}", private: "You are fond of {Hale.2} and look for {Hale.2.him} at the well. {self.head} wants you to make a better match, to {Ashby.2}, whose family has the steward's ear." },
+  'Ashby.2': { part: 'rival', public: "young and unmarried; {self.head}'s {self.brother}", private: "You mean to marry {Fenn.2}: the match would suit your family, and you are not used to being refused. You have seen how {Fenn.2.first} looks at {Hale.2}." },
+  'Brook.2': { part: 'shy', public: "young and unmarried; {self.head}'s {self.brother}", private: "You love {Marsh.2} and have told no one. You leave small gifts at the chapel door and cannot bring yourself to speak." },
+  'Marsh.2': { part: 'admired', public: "young and unmarried; {self.head}'s {self.brother}; helps at the chapel", private: "Someone has been leaving small gifts at the chapel door, and you would very much like to know who." },
 };
+// who plays each part: from the unmarried third adults, the suitor's sex the one with more of them
+function castRomance(at) {
+  const thirds = Object.values(at).map(l => l[2]).filter(Boolean), by = x => thirds.filter(a => sexOf(a) === x);
+  const [S, O] = by('m').length >= by('f').length ? [by('m'), by('f')] : [by('f'), by('m')];
+  return { 'Hale.2': S[0], 'Ashby.2': S[1], 'Fenn.2': O[0], 'Brook.2': S[2], 'Marsh.2': O[1] };
+}
 export const LORE_SETS = {
   // the 16 of the full village (8 households x 2 adults), from LORE above
   full: { roles: { 'Cotter.0': 'smith', 'Cotter.1': 'tavernkeeper', 'Marsh.0': 'priest', 'Ashby.0': 'steward' },
@@ -72,9 +80,10 @@ export const LORE_SETS = {
 export function applyLore(sim, set = 'full') {
   const L = LORE_SETS[set], at = {};
   for (const a of sim.agents) if (a.role !== 'child' && a.family) (at[a.family] ||= []).push(a);
-  const who = slot => { const [f, k] = slot.split('.'); return at[f]?.[+k]; };
+  const cast = L.slots['Hale.2'] ? castRomance(at) : {};
+  const who = slot => slot in cast ? cast[slot] : (([f, k]) => at[f]?.[+k])(slot.split('.'));
   const word = (x, w) => WORDS[w][sexOf(x) === 'f' ? 1 : 0];
-  const fill = (t, self) => oe(t).replace(/\{self\.(\w+)\}/g, (m, w) => word(self, w))
+  const fill = (t, self) => oe(t).replace(/\{self\.(\w+)\}/g, (m, w) => w === 'head' ? (at[self.family]?.[0]?.name.split(' ')[0] || 'your kin') : word(self, w))
     .replace(/\{(\w+)\.(\d)(?:\.(\w+))?\}/g, (m, f, k, w) => { const x = who(`${f}.${k}`); return !x ? 'someone' : !w ? x.name : w === 'first' ? x.name.split(' ')[0] : word(x, w); });
   for (const [slot, role] of Object.entries(L.roles)) { const x = who(slot); if (!x) continue;
     for (const o of sim.agents) if (o.role === role && o !== x) o.role = 'farmer';   // (one of each)

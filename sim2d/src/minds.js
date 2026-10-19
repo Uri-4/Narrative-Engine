@@ -16,6 +16,7 @@ import { generate, embed } from './llm.js';
 import { makeRng, hashSeed } from './rng.js';
 import { record, know, hearLedger, knownText } from './ledger.js';
 import { mentionsName, PCNAME } from './pcname.js';
+import { sexOf } from './village.js';
 
 export const MIND = {
   on: false,
@@ -556,13 +557,14 @@ function spread(sim, cat, e, by, question, from) {
 }
 // ── a match (the user, 19 Oct: "let's see if we can get a romance"): a goal to wed someone, met, is put to them: they
 // answer in character (their lore, memory and mood); a yes weds them before the village. Marriage, not world-only: births
-// (world.js) follow from it. PLACEHOLDER: who moves house, and whether a match is only between a man and a woman
+// (world.js) follow from it. Only a man and a woman wed (the user). PLACEHOLDER: who moves house
 export const MATCH = /\b(marry|marriage|wed|wedding|betroth\w*|hand in marriage|court\w*|win \w+('s)? (heart|hand))\b/i;
 async function matchOf(sim, id, g, opts = {}) {
   if (!MATCH.test(g.aim)) return null;
   const a = sim.agents[id], b = sim.agents.find(o => o.id !== id && new RegExp(`\\b${first(o)}\\b`).test(g.aim));
   const free = x => x && !x.gone && x.role !== 'child' && x.role !== 'stranger' && (x.spouse == null || sim.agents[x.spouse]?.gone);
   if (!free(a) || !free(b)) return null;   // (a married one courting is a story, not a wedding)
+  if (sexOf(a) === sexOf(b)) return null;   // (the user, 19 Oct: no same-sex marriage in this setting)
   const lore = b.lore?.private || '', mem = mindOf(sim, b.id).memory.map(x => x.text).join(' '), mood = mindOf(sim, b.id).mood;
   const r = await generate([{ role: 'user', content: `You are ${b.name}, ${b.age ?? ''} years old, in a medieval village. ${lore}\n` + (mem ? `Lately: ${mem}\n` : '') +
     (mood ? `You feel ${mood.kind}.\n` : '') + `${a.name} asks to marry you. Answer as you truly would. answer: yes or no. why: a few words.` }],
@@ -573,8 +575,7 @@ async function matchOf(sim, id, g, opts = {}) {
 export function wed(sim, x, y, cat = null) {
   const a = sim.agents[x], b = sim.agents[y];
   a.spouse = b.id; b.spouse = a.id;
-  // one moves into the other's house: the woman to the man's, else the one asked to the asker's (PLACEHOLDER)
-  const [stay, go] = a.sex === 'f' && b.sex !== 'f' ? [b, a] : [a, b];
+    const [stay, go] = sexOf(a) === 'f' ? [b, a] : [a, b];   // (the wife to the husband's house)
   if (stay.home && go.home !== stay.home) go.home = stay.home;
   const e = record(sim, { kind: 'wedding', level: 'goal', text: `${a.name} and ${b.name} were wed`, who: [x, y],
     known: Object.fromEntries(sim.agents.filter(o => !o.gone && o.role !== 'child').map(o => [o.id, o.id === x || o.id === y ? 'did it' : 'at the wedding'])) });
