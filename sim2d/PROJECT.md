@@ -198,6 +198,23 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
 - **Note 12 (long runs):** a separate version focused on notes 5, 8, 6 to keep narrative going
   over long runs. Partly done through the world fixes, with no fresh long run since.
 
+- **FLAGGED by Uri (19 Oct, again) for review: the gossip check.** Uri: the main selection should come from
+  player attention and the director, not a per-claim interesting/dull gate. See the memetics plan below.
+- **Version 2 (flagged 19 Oct):** geospreaders (caravans, messengers, bards between settlements); RL on the
+  story director. Both wait for v2 with note 9.
+- **Memetics plan (Uri, 19 Oct). WAITING FOR HIS GO-AHEAD.** Claims are to be called *memes*. "Best meme" =
+  most story-generative, weighted by player attention (other modes possible).
+  1. Child memes: a retelling that changes the stakes becomes a child of its parent, tracked as one memetic
+     family, so weight is attributed and selected per family. Plain rewordings still merge.
+  2. Emotional charge per meme, which sets how readily it is passed on.
+  3. Recency bias, which must not smother strong memes or running plots.
+  4. A "forefront" cap: how many beliefs each villager actively carries, by age, intelligence (a new trait)
+     and their heft in a plot (a new measure).
+  5. Player attention = how many times the player engages with a meme (or its family).
+  6. Lord's decrees come from the lord's own goal (the lord needs to be a character with a mind).
+  7. Tavern: a place where secrets get spilled, for drinkers (a per-person drinking habit).
+  Duplicates are caught now by word overlap (≥60% merges, 25-60% asks the model), then embeddings
+  (`BIRTH.meaningSame`) with the model deciding.
 - **FLAGGED by Uri (19 Oct) for review: fondness raised by conversation** (`fondness.js warmth`). After a voiced
   talk between two who could grow fond, two yes/no calls per direction (was the other kind? hurtful?), ±`FOND.talk`
   0.15; no change if neither addresses the other ("you"/name). Questions to review: agreeing about a third person
