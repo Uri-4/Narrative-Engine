@@ -123,6 +123,9 @@ export async function villagerReply(agent, system, history, playerText, tone = {
     { role: 'user', content: note ? `${playerText}\n${note}` : playerText },
   ], { temperature: 0.8, repeat_penalty: 1.15, num_predict: tone.maxTokens || 150 });
   if (reply === null) return '...';
+  // ending the talk is theirs to do (chat.js): a reply ending "[leaves]" says they turn away (LLM.left, read by the caller)
+  LLM.left = /\[\s*leaves?\s*\]/i.test(reply); reply = reply.replace(/\[\s*leaves?\s*\]/gi, ' ');
+  if (LLM.left && !reply.trim()) { history.push({ role: 'user', content: playerText }, { role: 'assistant', content: '(turns away)' }); return '...'; }
   // stage directions the model adds anyway ("(pauses)", "*smiles*"), and a sentence cut off by the length cap
   reply = reply.replace(/\([^)]*\)|\*[^*]*\*/g, ' ').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, ' ').trim();
   // speech in quotes with narration round it ('"Ah, I am Werburh," I say with a gentle smile, "daughter of..."', the
