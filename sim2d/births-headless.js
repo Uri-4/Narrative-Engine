@@ -36,6 +36,7 @@ if (args.lines) BIRTH.lines = Number(args.lines);
 if (args.side === 'false') BIRTH.side = false;
 if (args['judge-model']) LLM.judgeModel = args['judge-model'];   // e.g. qwen2.5:7b for extraction and checks
 if (args['voice-model']) LLM.voiceModel = args['voice-model'];
+if (args['llm-parallel']) LLM.parallel = Number(args['llm-parallel']);   // calls in flight at once (for an Ollama with OLLAMA_NUM_PARALLEL > 1)
 if (args.gist === 'false') BIRTH.gist = false;
 if ('refined' in args) BIRTH.nudge = BIRTH.blind = true;
 const params = defaultParams();
@@ -121,7 +122,8 @@ log(`seed ${seed}, ${sim.agents.length} villagers, ${replay ? `replaying ${args.
 function told(enc, r, t1) {
   if (enc.trace) {
     timing.talks++; timing.total += Date.now() - t1;
-    for (const x of enc.trace) if (x.ms != null) { const k = x.step.replace(/\d+/g, 'N').replace(/:.*/, ''); (timing.steps[k] ||= [0, 0])[0] += x.ms; timing.steps[k][1]++; }
+    for (const x of enc.trace) if (x.ms != null) { const k = x.step.replace(/\d+/g, 'N').replace(/:.*/, ''), s = (timing.steps[k] ||= [0, 0, 0, 0, 0, 0]);
+      s[0] += x.ms; s[1]++; s[2] += x.inTok || 0; s[3] += x.outTok || 0; s[4] += x.readMs || 0; s[5] += x.writeMs || 0; }
   }
   log(`── ${cat.when(r.t)} · ${name(r.a)} & ${name(r.b)} · ${r.topic} · ${r.outcome.toUpperCase()}`);
   if (r.dialogue) log(r.dialogue.split('\n').filter(Boolean).map(l => '   ' + l).join('\n'));
@@ -183,8 +185,9 @@ for (let i = 0; i < days * 1440; i++) {
 if (timing.talks) {
   console.log(`\ntiming: ${timing.talks} talks, ${(timing.total / timing.talks / 1000).toFixed(1)} s each`);
   const llm = Object.values(timing.steps).reduce((s, [ms]) => s + ms, 0);
-  for (const [k, [ms, n]] of Object.entries(timing.steps).sort((a, b) => b[1][0] - a[1][0]))
-    console.log(`  ${k.padEnd(22)} ${(ms / timing.talks / 1000).toFixed(1).padStart(5)} s/talk  ${(n / timing.talks).toFixed(1)} calls/talk  ${(ms / n / 1000).toFixed(2)} s/call`);
+  for (const [k, [ms, n, inT, outT, rd, wr]] of Object.entries(timing.steps).sort((a, b) => b[1][0] - a[1][0]))
+    console.log(`  ${k.padEnd(22)} ${(ms / timing.talks / 1000).toFixed(1).padStart(5)} s/talk  ${(n / timing.talks).toFixed(1)} calls/talk  ${(ms / n / 1000).toFixed(2)} s/call` +
+      (inT ? `  · ${Math.round(inT / n)} tok in (${(rd / n / 1000).toFixed(2)} s), ${Math.round(outT / n)} out (${(wr / n / 1000).toFixed(2)} s)` : ''));
   console.log(`  ${'(embeddings, other)'.padEnd(22)} ${((timing.total - llm) / timing.talks / 1000).toFixed(1).padStart(5)} s/talk`);
 }
 const H = cat.holders();
@@ -202,10 +205,12 @@ if (cat.rejected.length) {
   log('\n════ REJECTED ════');
   for (const r of cat.rejected) log(`${name(r.by)}: "${r.label}" — ${r.reason}`);
 }
+// --out=name (into runs/), --out=runs/x.json, or an absolute path
+function outPath() { const o = String(args.out || `births-seed${seed}-${days}d`).replace(/\.json$/, ""); return o.startsWith("/") ? `${o}.json` : `runs/${o.replace(/^runs\//, "")}.json`; }   // (a declaration: the daily checkpoint saves before this line runs)
 save();
 function save() {
 mkdirSync('runs', { recursive: true });
-const out = `runs/${String(args.out || `births-seed${seed}-${days}d`).replace(/^runs\//, "").replace(/\.json$/, "")}.json`;   // (--out=runs/x.json too)
+const out = outPath();
 const H = cat.holders();
 writeFileSync(out, JSON.stringify({
   seed, days, args, BIRTH, secs: (Date.now() - t0) / 1000, topics: sim.topics,
@@ -216,6 +221,6 @@ writeFileSync(out, JSON.stringify({
 }, null, 1));
 return out;
 }
-const out = `runs/${String(args.out || `births-seed${seed}-${days}d`).replace(/^runs\//, "").replace(/\.json$/, "")}.json`;   // (--out=runs/x.json too)
+const out = outPath();
 console.log(`→ ${out}  (${((Date.now() - t0) / 1000).toFixed(0)}s, ${cat.talks.length} voiced, ` +
   `${cat.list().filter(c => c.origin.kind !== 'scenario').length} born)`);

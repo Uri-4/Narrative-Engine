@@ -58,6 +58,9 @@ export const BIRTH = {
                           // At 1.5, Isolde's "Beatrix is spreading lies about me" started below the rumour about her and died.
   dupOverlap: 0.6,        // share of content words in common that counts as "already known"
   askOverlap: 0.25,       // below dupOverlap but at least this: ask the LLM whether it's the same claim
+  sameJudge: false,       // ...if on. OFF (19 Oct): the 3B said "same" 6 times in ~1150 asks on w21 (5/9 on a labelled test, "not the
+                          // same" to everything) for 1.9 s a talk; word overlap still merges. To come: mxbai embeddings + a name check
+                          // (55/60 on tests/memes, none wrongly joined, no call)
   seed: 1,                // LLM sampling seed, so a run can be repeated
   nudge: false,           // experimental: invite one speaker to voice a thought of their own (see lab report)
   sorting: 'meaning',     // which question a claim answers: 'meaning' (embeddings, catalogue.js Meaning) or 'words'
@@ -231,8 +234,9 @@ async function ask(step, messages, opts = {}) {
   // villagers' own lines use the voice model; everything that reads or judges claims uses the judge model
   const voicing = /^line \d|^write the conversation/.test(step);
   const t0 = Date.now();
-  const out = await generate(messages, { ...opts, model: (voicing ? LLM.voiceModel : LLM.judgeModel) || undefined });
-  opts.trace?.push({ kind: 'llm', step, prompt: showPrompt(messages), format: opts.format, output: out, ms: Date.now() - t0 });
+  const meta = opts.trace ? {} : undefined;
+  const out = await generate(messages, { ...opts, meta, model: (voicing ? LLM.voiceModel : LLM.judgeModel) || undefined });
+  opts.trace?.push({ kind: 'llm', step, prompt: showPrompt(messages), format: opts.format, output: out, ms: Date.now() - t0, ...meta });
   return out;
 }
 
@@ -374,6 +378,7 @@ const SAME = { type: 'object', properties: { reason: { type: 'string' }, same: {
 // so the list version merged unrelated ideas. One pair at a time it is strict (misses loose
 // rewordings), which is why word overlap runs first and catches those.
 async function sameClaim(a, b, opts) {
+  if (!BIRTH.sameJudge) return null;
   const r = await ask('same claim?', PROMPTS.same(a, b), { ...opts, format: SAME, temperature: 0 });
   return r?.same ? r.reason : null;
 }

@@ -4,7 +4,7 @@
 // from a phone on the same Wi-Fi. Headless node runs talk to Ollama directly.
 export const LLM = {
   url: typeof location !== 'undefined' && location.protocol.startsWith('http') ? '/ollama/api/chat' : 'http://localhost:11434/api/chat',
-  model: 'llama3.2:3b', busy: 0,
+  model: 'llama3.2:3b', busy: 0, parallel: 1,
   // who voices villagers when YOU talk to them: 'ollama' (the local model) or 'claude' (Claude Haiku, through serve.py,
   // which holds the API key). usage counts Claude's tokens, to keep an eye on cost.
   chat: 'ollama', usage: { calls: 0, input: 0, output: 0 },
@@ -37,8 +37,10 @@ async function claude(system, messages, { max_tokens = 160, temperature = 0.8 } 
 
 // One request to Ollama at a time, from anywhere in the lab: a laptop GPU runs hot, and parallel requests
 // just slow each other down. "Talk to them" chats go to the front of the line. LLM.busy = running + waiting.
+// (19 Oct, measured: with Ollama's default one slot, 1-4 at once all ran 0.55 s a call.) LLM.parallel: how many may be
+// in flight, for an Ollama started with OLLAMA_NUM_PARALLEL > 1; headless --llm-parallel=N
 const waiting = [];
-let running = false;
+let running = 0;
 function post(body, urgent = false) {
   LLM.busy++;
   return new Promise((resolve, reject) => {
@@ -48,8 +50,9 @@ function post(body, urgent = false) {
   }).finally(() => { LLM.busy--; });
 }
 async function pump() {
-  if (running) return;
-  running = true;
+  if (running >= (LLM.parallel || 1)) return;
+  running++;
+  if (waiting.length && running < (LLM.parallel || 1)) pump();   // (another lane, while there's more waiting)
   while (waiting.length) {
     const job = waiting.shift();
     LLM.calls = (LLM.calls || 0) + 1;   // load, for the world version's population governor (world/world.js)
@@ -58,7 +61,7 @@ async function pump() {
       job.resolve(await res.json());
     } catch (e) { job.reject(e); }
   }
-  running = false;
+  running--;
 }
 
 export const WORLD = `Village: Ashwick. Lord: Lord Garen. Season: late autumn. The harvest was poor this year. Bandits have been raiding the eastern road.`;
@@ -156,9 +159,12 @@ export async function embed(texts) {
   }
 }
 
-export async function generate(messages, { format, temperature = 0.7, seed, model, max } = {}) {
+// meta: an object to fill with what Ollama reports (tokens in and out, milliseconds reading the prompt and writing), for --timing
+export async function generate(messages, { format, temperature = 0.7, seed, model, max, meta } = {}) {
   try {
-    const text = (await post({ model: model || LLM.model, stream: false, messages, format, options: { temperature, seed, ...(max ? { num_predict: max } : {}) } })).message.content.trim();
+    const r = await post({ model: model || LLM.model, stream: false, messages, format, options: { temperature, seed, ...(max ? { num_predict: max } : {}) } });
+    if (meta) Object.assign(meta, { inTok: r.prompt_eval_count || 0, outTok: r.eval_count || 0, readMs: (r.prompt_eval_duration || 0) / 1e6, writeMs: (r.eval_duration || 0) / 1e6, loadMs: (r.load_duration || 0) / 1e6 });
+    const text = r.message.content.trim();
     return format ? JSON.parse(text) : text;
   } catch (e) {
     return null;
