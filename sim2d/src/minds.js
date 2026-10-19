@@ -17,6 +17,7 @@ import { makeRng, hashSeed } from './rng.js';
 import { record, know, hearLedger, knownText } from './ledger.js';
 import { mentionsName, PCNAME } from './pcname.js';
 import { sexOf } from './village.js';
+import { fondText } from './fondness.js';
 
 export const MIND = {
   on: false,
@@ -94,8 +95,9 @@ const when = t => `day ${Math.floor(t / 1440)}`;
 
 // ── what a villager's goal and mood add to their prompt
 export function mindText(sim, a) {
-  if (!MIND.on) return '';
-  const m = mindOf(sim, a.id), out = [];
+  const fond = fondText(sim, a);   // (fondness.js: with or without minds)
+  if (!MIND.on) return fond;
+  const m = mindOf(sim, a.id), out = fond ? [fond] : [];
   if (m.mood && m.mood.strength >= 0.3) out.push(`You are ${m.mood.strength > 0.7 ? 'deeply ' : ''}${m.mood.kind}.`);
   if (m.goal && m.goal.strength >= MIND.goalFloor) {
     const plot = m.goal.plot && sim.plots?.find(p => p.id === m.goal.plot);

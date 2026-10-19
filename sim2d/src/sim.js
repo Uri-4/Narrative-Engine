@@ -5,6 +5,7 @@ import { parseMap } from './map.js';
 import { createVillage, MIN_PER_DAY, oeScenario } from './village.js';
 import { Claims } from './claims.js';
 import { applyLore } from './lore.js';
+import { noteFondness, fadeFondness } from './fondness.js';
 import { MODELS } from './models/index.js';
 import { makeDispositions } from './dispositions.js';
 
@@ -147,11 +148,12 @@ export class Sim {
       this.pushLog(e);
       this.onEncounter?.(e);
     }
+    noteFondness(this, events);   // unmarried villagers who keep meeting may grow fond (fondness.js)
     this.world?.tick(this.t);   // bodies, creatures, deeds, births and deaths (world version; off unless WORLD.on)
     for (const m of this.models) m.inst.tick();
     this.fireEvents();
     if (this.t % 60 === 0) this.record();
-    if (this.t % MIN_PER_DAY === 0) { this.noteMinds(); this.retireIdle(); this.promoteCommunal(); }
+    if (this.t % MIN_PER_DAY === 0) { fadeFondness(this); this.noteMinds(); this.retireIdle(); this.promoteCommunal(); }
   }
 
   // Village-level readout per model and topic: who holds what as dominant, who holds it latently.
