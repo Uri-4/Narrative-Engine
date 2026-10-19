@@ -606,7 +606,7 @@ export async function planObjective(sim, id, opts = {}) {
     `something, who believes it, who has taken a side, who has been made to answer, what has been found out, what has been done), at most 12 words. ` +
     (Object.keys((sim.plots || []).find(p => p.id === g.plot)?.members || {}).length >= 3 ? `There are already enough with ${first(a)}: not another person won over.` : '') +
     (g.objective ? `If objective_now is "still open", repeat the objective.` : '') }],
-    { format: OBJ, temperature: 0.3, seed: opts.seed, model: MIND.planModel || undefined });
+    { format: OBJ, temperature: 0.3, seed: opts.seed, model: !MIND.planSmall || standingOf(sim, id) >= MIND.deliberate || isLord(sim.agents[id]) ? MIND.planModel || undefined : undefined });   // (the 7B for leaders and the lord only, as the step: planSmall)
   if (!r) return null;
   // (met needs the evidence quoted: asked bare, Beatrix "found out who took the salt cart" from one sighting, tests/minds plan)
   return { status: g.objective ? ({ 'got it': 'got', 'lost it': 'lost' }[r.objective_now] || 'open') : 'none', met: !!r.outcome_come_about && (r.outcome_evidence || '').trim().length > 10,
@@ -934,7 +934,10 @@ export const giveGoal = (sim, id, g) => setGoal(sim, id, { strength: 0.7, group:
 // days (MIND.nudgeDays); whether they take it up is theirs (the user, 19 Oct: goals are not handed out)
 const STOP = new Set('a an the to of in on at for and or but is are was be it its this that with about from by as go get make do done some any find out see tell ask talk let us we i my me you your our their them they he she his her who what why how when where all more much village ashwick folk people everyone someone'.split(' '));   // (village etc.: in nearly every question, so they ground nothing)
 const words = t => (t.toLowerCase().match(/[a-z']+/g) || []).map(w => w.replace(/'s$/, '').replace(/s$/, '')).filter(w => w.length > 2 && !STOP.has(w));
+// (p4: "Hild returns to Ashwick" became a plot of 10) an aim that is only someone going somewhere isn't one
+const MOVE_ONLY = /^(\w+\s+)?(returns?|goes|go|comes?|come back|walks?|heads?|travels?|leaves?|stays?|moves?)\b( (back|home|away))?( to| from| in| at)?\b/i;
 export function grounded(sim, aim, rec) {
+  if (MOVE_ONLY.test(aim.trim()) && !/\b(ask|tell|find|confront|bring|drive|make|stop|clear|prove)\b/i.test(aim)) return false;
   if (namesIn(sim, aim).length) return true;
   const q = new Set(words(sim.topics.find(t => t.id === rec.topic)?.label || ''));
   return words(aim).some(w => q.has(w));
