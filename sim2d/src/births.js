@@ -420,17 +420,19 @@ export async function voice(sim, cat, enc) {
     .filter(l => speakers.some(s => l.toLowerCase().startsWith(s))).slice(0, 6).join('\n');
   if (!rec.dialogue) { rec.outcome = 'failed'; return rec; }
   // what each speaker said about how they feel and what they mean to do (minds.js; off unless MIND.on)
-  await hearMinds(sim, rec, opts, cat);
+  // (read alongside the extraction below, which doesn't depend on it: two model calls at once take about the time of one)
+  const minds = hearMinds(sim, rec, opts, cat);
 
   // 2. extract: up to three separate claims. One per conversation threw away the rest: Maud's
   // restated grain story hid her dead father's "false prophecies" in the same exchange.
   const n = rec.dialogue.split('\n').length;
-  const xt = await ask('extract claims', PROMPTS.extract(sim, cat, A, B, rec.dialogue), { ...opts, temperature: 0.1, max: 60 * n });
+  const [xt, side] = await Promise.all([ask('extract claims', PROMPTS.extract(sim, cat, A, B, rec.dialogue), { ...opts, temperature: 0.1, max: 60 * n }),
+    // A second, narrow question for side stories (a cousin gone missing, a dead father's visions): the main
+    // extractor sticks to the headline argument and skipped them even when told not to.
+    BIRTH.side ? ask('side stories', PROMPTS.side(cat, rec.dialogue), { ...opts, format: SIDE, temperature: 0.1 }) : null]);
+  await minds;
   if (!xt) { rec.outcome = 'failed'; return rec; }
   const x = { lines: [...xt.matchAll(/^\s*(\d+)[.)]\s*(.+)$/gm)].map(m => ({ line: +m[1], claim: m[2].trim() })).filter(l => l.line >= 1 && l.line <= n) };
-  // A second, narrow question for side stories (a cousin gone missing, a dead father's visions): the main
-  // extractor sticks to the headline argument and skipped them even when told not to.
-  const side = BIRTH.side ? await ask('side stories', PROMPTS.side(cat, rec.dialogue), { ...opts, format: SIDE, temperature: 0.1 }) : null;
   // each line's claim belongs to that line's speaker; the side story names its own speaker
   const lineOf = s => rec.dialogue.split('\n')[s - 1] || '';
   const speakerOf = line => [A, B].find(p => line.toLowerCase().startsWith(first(p).toLowerCase() + ':'));

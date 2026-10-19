@@ -193,12 +193,16 @@ export const goalPull = (sim, id, topic) => {
 export async function hearMinds(sim, rec, opts = {}, cat = null) {
   if (!MIND.on || !rec.dialogue) return;
   rec.minds = [];
-  for (const who of [rec.a, rec.b].map(i => sim.agents[i]).filter(Boolean)) {   // (the player has no mind here: a chat with 'you' threw)
+  // (both speakers are read at once: the model serves two calls in about the time of one)
+  const reads = [rec.a, rec.b].map(i => sim.agents[i]).filter(Boolean).map(who => {   // (the player has no mind here: a chat with 'you' threw)
     const lines = rec.dialogue.split('\n').filter(l => l.toLowerCase().startsWith(first(who).toLowerCase() + ':'));
-    if (!lines.length) continue;
+    if (!lines.length) return null;
     const m = mindOf(sim, who.id);
-    if (MIND.gate && !DECLARE.test(lines.join(' ')) && !m.goal && !nudgeOf(sim, who.id) && !sureBeliever(sim, who.id)) { rec.mindsSkipped = (rec.mindsSkipped || 0) + 1; continue; }
-    const r = await readMind(first(who), lines, { ...opts, names: sim.agents.map(first) });
+    if (MIND.gate && !DECLARE.test(lines.join(' ')) && !m.goal && !nudgeOf(sim, who.id) && !sureBeliever(sim, who.id)) { rec.mindsSkipped = (rec.mindsSkipped || 0) + 1; return null; }
+    return { who, m, read: readMind(first(who), lines, { ...opts, names: sim.agents.map(first) }) };
+  }).filter(Boolean);
+  for (const { who, m, read } of reads) {
+    const r = await read;
     rec.mindsRead = (rec.mindsRead || 0) + 1;
     if (!r) continue;
     if (r.feeling) {
