@@ -141,7 +141,7 @@ export function mindText(sim, a) {
     const starter = plot && plot.members[a.id]?.part === 'started it';
     out.push(`What you want to come about: ${m.goal.aim}.` + (others.length ? ` ${others.join(', ')} ${others.length > 1 ? 'want' : 'wants'} the same.` : '') +
       (MIND.urge && (starter || (m.goal.group && !plot)) ? ` You started this: say plainly what you mean to do, and ask them to join you.` : ` Bring it up when it fits, and sound out whether the other would join you.`));
-    if (plot?.doubts?.[a.id]) out.push(`You doubt ${sim.agents[starterOf(plot)].name}'s way of going about it, and you aren't shy of saying so.`);
+    if (plot?.doubts?.[a.id] && Object.keys(plot.members).length) out.push(`You doubt ${sim.agents[starterOf(plot)].name}'s way of going about it, and you aren't shy of saying so.`);
     if (starter && standingOf(sim, a.id) >= 0.4) out.push(`People have begun to follow you in this; you speak with more weight than before.`);
     const lead = plot ? mindOf(sim, starterOf(plot))?.goal : m.goal;
     if (lead?.objective) out.push(`What you are working toward now: ${lead.objective}.`);
@@ -1241,7 +1241,7 @@ export async function planLook(sim, opts = {}) {
 // a member who has come to think the lead goes about it the wrong way: follows one who broke away before them, or breaks away
 function breakAway(sim, plot, i, opts) {
   const lead = starterOf(plot), L = sim.agents[lead].name, g = mindOf(sim, lead).goal || { aim: plot.aim }, X = sim.agents[i], m = mindOf(sim, i);
-  const own = (sim.plots || []).find(p => p.splitFrom === plot.id && p.status !== 'over');
+  const own = (sim.plots || []).find(p => p.splitFrom === plot.id && p.status !== 'over' && Object.keys(p.members).length);   // (an emptied one has no lead to follow: the p12 crash)
   if (own) {   // someone already went their own way: go with them
     delete plot.members[i]; delete plot.doubts?.[i]; own.members[i] = { part: `followed ${sim.agents[starterOf(own)].name}`, t: sim.t }; m.goal.plot = own.id;
     if (own.q) sim.whisper(i, own.q.for, MIND.newsSelf, 'in on it');
