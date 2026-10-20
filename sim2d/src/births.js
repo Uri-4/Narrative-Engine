@@ -601,7 +601,9 @@ async function assess(sim, cat, rec, x, A, B, who_, opts) {
     : /^(i|i'm|i've|i'd|i'll|my|me)\b/i.test(text) ? 'about the speaker, not the world'
     : /^(maybe|perhaps|possibly|what if|i wonder)\b/i.test(text) ? 'only a guess'
     // (unless someone is named after all: "There's more to Wilfrith helping Aldred unload goods than meets the eye", run w16)
-    : /^(they|them|he|she|it|we|you|her|his|their|those|these|someone|everyone|this|that|there|what)\b/i.test(text) && !sim.agents.some(o => new RegExp(`\\b${first(o)}\\b`, 'i').test(text)) ? 'opens on a pronoun, so it names no one'
+    // (or one of two: "His and Hereward's goals are similar", p5)
+    : (/^(they|them|he|she|it|we|you|her|his|their|those|these|someone|everyone|this|that|there|what)\b/i.test(text) && !sim.agents.some(o => new RegExp(`\\b${first(o)}\\b`, 'i').test(text)) ||
+      /^(he|she|they|his|her|their|him|them) and\b/i.test(text)) ? 'opens on a pronoun, so it names no one (or only one of two)'
     : null;
   if (notClaim) {
     cand.outcome = 'vague';
