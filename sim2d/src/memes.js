@@ -32,7 +32,8 @@ export const MEME = {
   recencyFloor: 0.35,
   novelty: 1,          // a newborn meme's extra pull, halving every halfLife days
   attention: 0.5,      // pull per log(1 + engagements with its meme family)
-  metPin: 1,           // days a villager keeps what they talked of with the stranger in their forefront (a stranger's talk is memorable)
+  metPin: 0,           // days a villager keeps what they talked of with the stranger in their forefront. Off: no effect seen (20 Oct, spread test,
+                       // 2 seeds: the grain-theft story reached 9 and 13 at day's end without it, 8 with; it spreads in the alehouse of an evening)
   // (Uri, 19 Oct, relayed from his other session) recruitment easier the further a plot has got; the teller's mood counts
   progress: 0.5,       // a plan's pull × (1 + progress × min(1, objectives got / progressAt))
   progressAt: 3,

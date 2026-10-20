@@ -10,6 +10,7 @@ import { SCENARIO, BLANK, EMPTY, EMPTY_RICH, LORE_RICH, LORE_SMALL } from './src
 import { Catalogue } from './src/catalogue.js';
 import { BIRTH, aboutSelf, voice, wantsVoice, settleFamilies } from './src/births.js';
 import { MIND, updateMinds, goalPull, runPlans } from './src/minds.js';
+import { MEME } from './src/memes.js';
 import { commonText } from './src/ledger.js';
 import { WORLD, createWorld } from './src/world/world.js';
 import { describeDisposition } from './src/dispositions.js';
@@ -41,6 +42,7 @@ if (args['llm-parallel']) LLM.parallel = Number(args['llm-parallel']);
 // (to compare against the old checks: --gossip-check=true --same-judge=true --dup-embed=none)
 if (args['gossip-check'] !== undefined) BIRTH.gossipCheck = args['gossip-check'] !== 'false';
 if (args['same-judge'] !== undefined) BIRTH.sameJudge = args['same-judge'] !== 'false';
+if (args['met-pin'] !== undefined) MEME.metPin = Number(args['met-pin']);   // days the stranger's talk stays in a listener's forefront (0: off)
 if (args['dup-embed'] !== undefined) BIRTH.dupEmbed = args['dup-embed'] === 'none' ? null : args['dup-embed'];   // calls in flight at once (for an Ollama with OLLAMA_NUM_PARALLEL > 1)
 if (args.gist === 'false') BIRTH.gist = false;
 if ('refined' in args) BIRTH.nudge = BIRTH.blind = true;

@@ -54,7 +54,7 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180) {
   const mv = JSON.parse(readFileSync(file, 'utf8'));
   if (mv.quit) return { quit: true };
   if (mv.pass || !mv.to) return { said: [] };
-  const a = sim.agents.find(x => x.name === mv.to || x.name.split(' ')[0] === mv.to);
+  const a = sim.agents.find(x => !x.gone && (x.name === mv.to || x.name.split(' ')[0] === mv.to || x.role === mv.to));   // (or by role: the same move on any seed)
   if (!a) return { said: [], error: `no one called ${mv.to}` };
   const hist = chats.get(a.id) || []; chats.set(a.id, hist);
   const said = [];
@@ -64,7 +64,7 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180) {
     const reply = await villagerReply(a, chatSystem(sim, cat, a, { where: whereOf(a), turns: hist.length / 2 }), hist, text, tone);
     const left = LLM.left;
     noteChat(sim, a.id, (off.feels && off.feels !== 'fine' && off.feels !== 'pleased') || left);   // (familiar.js)
-    const rec = reply !== '...' ? await hearChat(sim, cat, a, [text, reply]) : null;
+    const rec = await hearChat(sim, cat, a, [text, reply]);   // (walking off, they still heard it)
     said.push({ you: text, them: reply, left: !!left, claims: (rec?.candidates || []).map(c => `${c.outcome}: ${c.label}`) });
     if (left) { leftYou(sim, a); break; }
   }

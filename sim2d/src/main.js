@@ -1122,7 +1122,7 @@ async function sayTo(a, text, show) {
   show(null, reply === '...' && left ? `<i class="muted">${esc(first)} says nothing.</i>` : `<b>${esc(first)}:</b> ${esc(reply)}`);
   const nm = nameIn(text);   // you told them your name
   if (nm) { tellName(sim, cat, a, nm); show(`<p class="muted"><i>${esc(first)} will remember you as ${esc(nm)}.</i></p>`, null); }
-  if (reply !== '...') hearChat(sim, cat, a, [text, reply]).then(() => { chartsDirty = true; updateCards(); });
+  hearChat(sim, cat, a, [text, reply]).then(() => { chartsDirty = true; updateCards(); });
   if (left) {
     leftYou(sim, a);
     show(`<p class="muted"><i>${esc(first)} turns away from you.</i></p>`, null);
