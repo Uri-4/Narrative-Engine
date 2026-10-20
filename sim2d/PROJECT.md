@@ -262,9 +262,14 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
   same-seed runs split at the first talk; day-1 voiced talks ran 28–92 over 8 identical runs (p4–p11). Judge a change
   by a focused test (tests/…) or several runs and per-unit measures (s a plan, holders at day's end), not one run
   against another.
-- The planner rarely calls a goal met even with the outcome in the holder's memory (tests/minds/evidence.mjs: 2 of
-  6; the model answers "not come about"); the prompt's "a clue or a suspicion is not enough" may be too strict. Uri's
-  call (how hard goals are to win).
+- The planner rarely calls a goal met even with the outcome in the holder's memory; the bar is MIND.outcomeBar, Uri's
+  call (how hard goals are to win). tests/minds/evidence.mjs, 3 told cases × 3 seeds × both models, plus 3 fresh goals
+  (must never be met) and a rumour-only case (should not be), 20 Oct:
+    "A clue or a suspicion is not enough." (now)          told met 6/18 (3B 4/9, 7B 2/9) · fresh 0 · rumour 0/6
+    "It has come about if the evidence says it happened;   told met 9/18 · fresh 0 · rumour 1/6
+     a rumour or a guess is not enough."
+    "Say true if what is above says it happened."          told met 9/18 (3B 3/9, 7B 6/9) · fresh 0 · rumour 0/6
+  The last helps the 7B (leaders, the lord) most and let no rumour through. Try one: BAR='...' node tests/minds/evidence.mjs
 
 ## 8. Restarting cold
 

@@ -53,6 +53,7 @@ export const MIND = {
                        // gating on the question saved nothing
   planModel: 'qwen2.5:7b',   // the planner's model (null: the default)
   planSmall: true,     // ...only for leaders of standing (MIND.deliberate) and the lord; the rest plan with the small model
+  outcomeBar: 'A clue or a suspicion is not enough.',   // the planner's bar for a goal come about (Uri's call: tests/minds/evidence.mjs measures it)
   prefetch: true,      // the objective checks of everyone queued asked at once at the look (runPlans), before the steps in turn
   stepChance: 0.7,     // chance a meeting with the person your step names is voiced
   staleDays: 1,        // a step not done in this long is planned again
@@ -601,7 +602,7 @@ export async function planObjective(sim, id, opts = {}) {
     (g.objective ? `objective_now: going only by the evidence, has "${g.objective}" come true (got it), become impossible or been ` +
       `refused for good (lost it), or neither yet (still open)?\n` : `objective_now: "still open".\n`) +
     `outcome_evidence: copy the words above (including who is no longer in Ashwick) that show "${g.aim}" has itself fully come about (not just a step toward it), or "" if none do.\n` +
-    `outcome_come_about: going only by the outcome evidence, has it come about? A clue or a suspicion is not enough.\n` +
+    `outcome_come_about: going only by the outcome evidence, has it come about? ${MIND.outcomeBar}\n` +
     `what_happened: if the objective was got or lost, or the outcome came about: one plain sentence in the past tense, as the village ` +
     `would tell it, saying what came about and who brought it about or stood in the way, by name. Otherwise "".\n` +
     ((g.objectives || []).length ? `Already done or failed: ${g.objectives.map(o => `${o.text} (${o.status === 'got' ? 'got' : 'failed'})`).join('; ')}.\n` : '') +
