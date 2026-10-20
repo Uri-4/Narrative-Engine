@@ -487,6 +487,7 @@ async function checkClaims(sim, cat, rec, raw, A, B, who_, opts) {
   opts.budget = { left: BIRTH.checkBudget };
   rec.candidates = [];
   for (const c of raw) {
+    if (!c.claim?.trim()) continue;   // (the extractor sometimes returns a blank claim: p7 logged an empty "vague")
     const cand = await assess(sim, cat, rec, c, A, B, who_, opts);
     if (cand) {
       rec.candidates.push(cand); opts.trace?.push({ kind: 'claim', cand });

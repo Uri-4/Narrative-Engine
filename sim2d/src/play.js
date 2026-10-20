@@ -24,7 +24,7 @@ function overheard(sim, cat) {
 }
 // what became of the stories you touched: each meme family you engaged with, how many hold it, who it nudges, the goals and
 // plots grown from it (19 Oct, Uri: "I want to see more player interaction outcomes")
-function yourStories(sim, cat) {
+export function yourStories(sim, cat) {
   const lens = sim.models.find(m => m.def.id === sim.lens) || sim.models[0], fam = id => cat.entries.get(id)?.family ?? id;
   return Object.entries(sim.attention || {}).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([f, n]) => {
     const root = cat.entries.get(f); if (!root) return null;

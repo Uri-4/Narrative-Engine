@@ -17,7 +17,7 @@ import { describeDisposition } from './src/dispositions.js';
 import { makeRng, hashSeed } from './src/rng.js';
 import { LLM } from './src/llm.js';
 import { FOND } from './src/fondness.js';
-import { playTurn } from './src/play.js';
+import { playTurn, yourStories } from './src/play.js';
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 
 const args = Object.fromEntries(process.argv.slice(2).map(a => { const [k, v = 'true'] = a.replace(/^--/, '').split('='); return [k, v]; }));
@@ -167,9 +167,8 @@ for (let i = 0; i < days * 1440; i++) {
     if (r.timedOut) log(`   ☞ (turn ${play.n - 1}: no move in time, passed)`);
     if (r.quit) break;
     play.last = r;
-    // what became of your stories (the turn file has it too: src/play.js)
+    // what you overheard (the turn file has it, and your stories so far: src/play.js; the stories are logged at the day's end)
     { const st = JSON.parse(readFileSync(`${args.play}/turn-${play.n - 1}.json`, 'utf8'));
-      for (const y of st.yours || []) log(`   ☞ your story "${y.story}" (${y.versions} versions, engaged ${y.engaged}×): held by ${y.held_by.length}${y.nudged.length ? `, nudging ${y.nudged.join(', ')}` : ''}${y.goals.length ? `, goals: ${y.goals.join('; ')}` : ''}`);
       for (const o of st.overheard || []) log(`   ☞ overheard: ${o}`); }
     for (const x of r.said || []) log(`   ☞ you → ${r.to}: ${x.you}\n   ☞ ${r.to?.split(' ')[0]}: ${x.them}${x.left ? ' [walks off]' : ''}${x.claims.length ? '\n' + x.claims.map(c => '     ⇒ ' + c).join('\n') : ''}`);
   }
@@ -181,6 +180,9 @@ for (let i = 0; i < days * 1440; i++) {
       log(`═ day ${sim.t / 1440} · ${live.length} plotlines: ${live.map(p => `${p.aim} (${Object.keys(p.members).length}${p.vs ? ', against' : ''}${p.splitFrom ? ', split' : ''})`).join('; ') || 'none'}`);
       if (sim.world) log(`═   people ${sim.agents.filter(a => !a.gone).length} (${sim.population.born} born, ${sim.deaths || 0} died, ${sim.agents.filter(a => a.gone === 'driven out').length} driven out, ${sim.population.raids || 0} raids, ${sim.population.plagues || 0} sicknesses) · ` +
         `${Object.keys(WORLD.kinds).map(k => `${sim.creatures.filter(c => c.kind === k && !c.dead).length} ${WORLD.kinds[k].many}`).join(', ')} · load ${sim.population.load.at(-1) ?? '-'} calls`);
+      // what became of your stories, at the day's end (at the last turn, ~18:00, it missed the alehouse evening: the grain-theft
+      // story showed held by 3, and 8 held it by midnight, spread test 20 Oct)
+      if (args.play) for (const y of yourStories(sim, cat)) log(`═   your story "${y.story}" (${y.versions} versions, engaged ${y.engaged}×): held by ${y.held_by.length}${y.nudged.length ? `, nudging ${y.nudged.join(', ')}` : ''}${y.goals.length ? `, goals: ${y.goals.join('; ')}` : ''}`);
       log(`═   goals ${Object.values(sim.mind || {}).filter(m => m.goal).length} · ended ${(sim.goalsDone || []).length} (${(sim.goalsDone || []).filter(g => g.met).length} met) · ` +
         `ledger ${(sim.ledger || []).length} · secrets ${Object.values(sim.secrets || {}).reduce((n, x) => n + Object.keys(x).length, 0)} · ` +
         `communal ${sim.communal.length} · live beliefs ${cat.list().filter(c => !sim.baseClaims.get(c.id)?.gone).length}`);
@@ -203,16 +205,19 @@ for (let i = 0; i < days * 1440; i++) {
         x.left ? `no longer for plotline ${x.left}, leaves` : x.split ? `⚡ broke away from ${name(x.from)}'s plotline` : x.follows != null ? `⚡ follows ${name(x.follows)}` : x.heard ? `${x.how}: hears of the plan (${x.heard})` : `resolves to ${x.aim}`));
     }
     // claims waiting in a meme family, settled while the bigger model is loaded for planning (memes.js)
+    const lookT1 = Date.now();
     for (const c of await settleFamilies(sim, cat)) log(`   ⇒ ${c.outcome.padEnd(9)} ${name(c.by)}: "${c.label}"  [settled: ${c.child ? `a ${c.child.rel} child meme of ${c.child.parent}` : c.why}]`);
+    const lookT2 = Date.now();
     for (const x of await runPlans(sim, { seed, cat })) log(`   ✎ ${cat.when(sim.t)} ${name(x.who)} ` + (x.split ? `⚡ broke away from ${name(x.from)}'s plotline` : x.follows != null ? `⚡ follows ${name(x.follows)}` : x.doubts != null ? `doubts ${name(x.doubts)}'s way` : x.outcome ? `★ got what they wanted: ${x.outcome}`
       : x.objective ? `${x.status === 'got' ? '✓ got' : '✗ lost'}: ${x.objective}` : x.newObjective ? `now works toward: ${x.newObjective}` : `plans (${x.why}): ${x.step.move} · ${x.step.text}`));
+    timing.lookParts = (timing.lookParts || [0, 0, 0]).map((v, i) => v + [lookT1 - lookT0, lookT2 - lookT1, Date.now() - lookT2][i]);
     timing.looks = (timing.looks || 0) + Date.now() - lookT0; timing.lookN = (timing.lookN || 0) + 1;
   }
 }
 
 if (timing.talks) {
   console.log(`\ntiming: ${timing.talks} talks, ${(timing.total / timing.talks / 1000).toFixed(1)} s each`);
-  if (timing.lookN) console.log(`minds looks (moods, nudges, family settling, planning): ${timing.lookN}, ${(timing.looks / 1000).toFixed(0)} s in all, ${(timing.looks / timing.lookN / 1000).toFixed(1)} s each · wall ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  if (timing.lookN) console.log(`minds looks (moods, nudges, family settling, planning): ${timing.lookN}, ${(timing.looks / 1000).toFixed(0)} s in all, ${(timing.looks / timing.lookN / 1000).toFixed(1)} s each (minds ${(timing.lookParts[0] / 1000).toFixed(0)} s, family settling ${(timing.lookParts[1] / 1000).toFixed(0)} s, planning ${(timing.lookParts[2] / 1000).toFixed(0)} s) · wall ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   const llm = Object.values(timing.steps).reduce((s, [ms]) => s + ms, 0);
   for (const [k, [ms, n, inT, outT, rd, wr]] of Object.entries(timing.steps).sort((a, b) => b[1][0] - a[1][0]))
     console.log(`  ${k.padEnd(22)} ${(ms / timing.talks / 1000).toFixed(1).padStart(5)} s/talk  ${(n / timing.talks).toFixed(1)} calls/talk  ${(ms / n / 1000).toFixed(2)} s/call` +
