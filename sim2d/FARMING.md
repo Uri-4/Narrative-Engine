@@ -12,8 +12,13 @@ What is tracked (src/food.js, new)
   (by its holding: more land, more owed) and what it has paid.
 - The lord's hall: its store, and the feorm due in.
 - Debts: who owes whom how much grain (a loan, an unpaid feorm, a theft found out). The ledger records how each came about.
-- Starting stores from the setting and lore, with a household's lore fixing its own: the blighted low fields start
-  short ("your wheat is ruined" becomes a number), the stream farm sold its seed grain, the miller has plenty.
+- Fields: each household holds strips of a size (acres), each with a blight share (the low fields worst, by the setting).
+  Grain in store at the start = field size × yield × (1 − blight) (Uri, 20 Oct), less what the lore says went
+  elsewhere (the stream farm sold its seed grain to the eastern traders).
+- Hunger, each villager (0..1): rises on a day without enough to eat, falls when fed; the young, the old and the sick
+  worse. Past a point it weakens them (shorter tempers, less work), and if it lasts, they die (Uri: individual death).
+- The village's starvation meter: the share of mouths going hungry, put in the setting lore every prompt sees ("Half
+  of Ashwick goes hungry now"), so the whole village talks against a real backdrop.
 
 What changes it, each day
 - Eating: each mouth eats a share; a household that runs dry goes hungry (a mood, and a plain fact in their prompt).
@@ -21,8 +26,9 @@ What changes it, each day
   has. Short houses owe the rest as debt. What the lord does about it is the lord's model's choice (his goal, lord.js),
   never the code's.
 - Deeds (the world module's way: chosen by the planner, carried out by the world):
-  give or lend grain (to kin, to the hungry, to win someone over), steal grain (from a store: witnesses, a secret,
-  maybe found out), hide grain (from the steward), pay what you owe, sell seed grain (now food, then no spring crop).
+  give or lend grain (to kin, to the hungry, to win someone over), steal grain (from any store: witnesses, a secret,
+  maybe found out; FLAG: how likely, how often seen, to be tuned), hide grain (from the steward), pay what you owe, sell
+  seed grain (now food, then no spring crop).
 - The world already has: wild hogs (they could root into a store), raids, sickness (fewer hands, more need).
 
 Who knows what
@@ -39,6 +45,8 @@ bushels at Martinmas and have 2." The rest is theirs.
 - v2, for the long runs (note 12): seasons. Plough, sow (with the seed you kept), the weather and blight by chance, the
   harvest; the feorm each year. A hungry spring after a bad autumn is a story the math makes on its own.
 - v3: a market (prices that move with scarcity), the miller's toll on grinding, traders buying and selling.
+- FLAG v2/v3 (Uri): selling and buying fields (a hungry house sells its strip for grain; a rich one gathers land).
+- The player: an inventory for light things (coin, a knife, bread, a token), not a store or fields.
 
 ## Who decides what
 - Uri (meaning): the numbers (a mouth's share, the starting stores, the feorm rate, what a holding yields), whether
@@ -53,8 +61,11 @@ bushels at Martinmas and have 2." The rest is theirs.
 - The model saying numbers it shouldn't know: the prompt gives each villager only their own house's numbers.
 - Too much story from grain: the director weighs stories by charge; grain is one source among the rest.
 
-## Open questions for Uri
-1. Feorm by holding (land) or by household (flat)?
-2. Can anyone steal grain from a store in v1, or only from the hall?
-3. Hunger: a mood only, or also sickness and death if it goes on?
-4. Should the player have a store too, as a traveller begging and working for bread?
+## Settled (Uri, 20 Oct)
+- Stores from field size × blight. Stealing from any store, flagged to tune. Hunger per villager, leading to death; a
+  village starvation meter in the setting lore. Fields bought and sold: v2/v3. The player: a light inventory.
+
+## Still open
+1. The feorm: by field size (assumed, since stores are), or flat per household?
+2. The numbers (a mouth's daily share, yield an acre, the hunger rate and the point of death): Claude proposes them
+   from a dry-run (no model) so a hungry winter bites by Martinmas without killing the village in a week; Uri sets them.
