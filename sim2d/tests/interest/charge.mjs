@@ -7,13 +7,16 @@ const cos = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
 const SETS = {
   'wrong': ['a cruel, wicked, ruinous wrong'], 'danger': ['a deadly danger, people in terror'], 'love': ['love and longing, a broken heart'],
   'grief': ['grief for the dead, mourning'], 'hope': ['hope of better days, a way out'], 'pride': ['pride and honour, shame and disgrace'], 'ambition': ['ambition, a chance to rise above others'],
+  'wrong+ambition': ['a cruel, wicked, ruinous wrong', 'ambition, a chance to rise above others'],
+  'wrong+ambition+pride': ['a cruel, wicked, ruinous wrong', 'ambition, a chance to rise above others', 'pride and honour, shame and disgrace'],
+  'wrong+danger+ambition': ['a cruel, wicked, ruinous wrong', 'a deadly danger, people in terror', 'ambition, a chance to rise above others'],
   'now (wrong+danger+love)': ['a cruel, wicked, ruinous wrong', 'a deadly danger, people in terror', 'love and longing, a broken heart'],
   'all seven': ['a cruel, wicked, ruinous wrong', 'a deadly danger, people in terror', 'love and longing, a broken heart', 'grief for the dead, mourning', 'hope of better days, a way out', 'pride and honour, shame and disgrace', 'ambition, a chance to rise above others'],
 };
 // the share of (interesting, dull) pairs ranked the right way round (0.5 = chance), and the best cut's score out of 48
 const auc = s => { let ok = 0, n = 0; s.forEach((a, i) => s.forEach((b, j) => { if (y[i] && !y[j]) { n++; ok += a > b ? 1 : a === b ? 0.5 : 0; } })); return ok / n; };
 const best = s => Math.max(...s.map(t => s.filter((x, i) => (x >= t) === y[i]).length));
-for (const model of ['mxbai-embed-large', 'nomic-embed-text']) {
+for (const model of process.env.MODEL ? [process.env.MODEL] : ['mxbai-embed-large', 'nomic-embed-text']) {
   const X = await emb(model, marks.map(m => m.label)), [mild] = await emb(model, ['a small, harmless, ordinary matter']);
   for (const [k, a] of Object.entries(SETS)) { const A = await emb(model, a); const s = X.map(v => Math.max(...A.map(z => cos(v, z))) - cos(v, mild));
     console.log(`${model.padEnd(18)} ${k.padEnd(24)} ranks right ${(auc(s) * 100).toFixed(0)}% of pairs (50 = chance) · best cut ${best(s)}/48`); }

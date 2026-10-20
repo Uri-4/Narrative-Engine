@@ -262,6 +262,11 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
   same-seed runs split at the first talk; day-1 voiced talks ran 28–92 over 8 identical runs (p4–p11). Judge a change
   by a focused test (tests/…) or several runs and per-unit measures (s a plan, holders at day's end), not one run
   against another.
+- Charge anchor words (MEME.anchors, Uri's call). tests/interest/charge.mjs against the 48 tentative marks, mxbai,
+  share of (interesting, dull) pairs ranked right (50 = chance), 20 Oct: now (wrong+danger+love) 62 · wrong 63 ·
+  danger 49 · love 34 · grief 33 · hope 47 · pride 55 · ambition 69 · wrong+ambition 64 · wrong+danger+ambition 64.
+  Love and grief rank against the marks (what's near them was mostly marked dull); ambition alone ranks best. 48
+  marks is few: a few points either way is noise. MODEL=mxbai-embed-large node tests/interest/charge.mjs
 - The planner rarely calls a goal met even with the outcome in the holder's memory; the bar is MIND.outcomeBar, Uri's
   call (how hard goals are to win). tests/minds/evidence.mjs, 3 told cases × 3 seeds × both models, plus 3 fresh goals
   (must never be met) and a rumour-only case (should not be), 20 Oct:
