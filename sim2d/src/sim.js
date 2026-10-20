@@ -1,6 +1,6 @@
 // Ties the village (encounter stream) to every belief model at once.
 // All models consume the identical encounters, so differences between them are the model, not luck.
-import { fadeFamiliar } from './familiar.js';
+import { fadeFamiliar, noteMeetings } from './familiar.js';
 import { makeRng, hashSeed } from './rng.js';
 import { parseMap } from './map.js';
 import { createVillage, MIN_PER_DAY, oeScenario, renameAll } from './village.js';
@@ -159,7 +159,7 @@ export class Sim {
       this.onEncounter?.(e);
     }
     noteTalk(this, events);   // (when each question was last talked about: memes.js recency)
-    noteFondness(this, events);
+    noteFondness(this, events); noteMeetings(this, events);
     tickDrink(this);   // (the tavern of an evening: drink.js)   // unmarried villagers who keep meeting may grow fond (fondness.js)
     this.world?.tick(this.t);   // bodies, creatures, deeds, births and deaths (world version; off unless WORLD.on)
     for (const m of this.models) m.inst.tick();

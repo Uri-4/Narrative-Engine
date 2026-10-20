@@ -411,12 +411,14 @@ const tellStrength = (sim, to) => { const d = towardYou(sim, to); return BIRTH.s
 // rumour and a question ("Good day. I heard the miller waters his flour. What do you make of that?" gave only "Stranger is
 // in the village"). Up to 3 sentences a side, within the 6 lines a conversation is read to.
 const sentences = text => (text.replace(/\s+/g, ' ').match(/[^.!?…]+[.!?…]*["'”’]?/g) || []).map(x => x.trim()).filter(x => x.split(' ').length >= 3);
-export function hearChat(sim, cat, agent, [said, reply], trace) {
-  // (no reply: they walked off or said nothing, but heard you; 20 Oct, spread-21-1: the player's grain-theft accusation was lost)
+// (no reply: they walked off or said nothing, but heard you; 20 Oct, spread-21-1: the player's grain-theft accusation was lost)
+export function chatLines(said, reply, name) {
   const silent = !reply || reply === '...', mine = sentences(said).filter(x => !x.endsWith('?')).slice(0, 3), theirs = silent ? [] : sentences(reply).slice(0, 3);
-  const lines = [...(mine.length ? mine : [said]).map(x => `Stranger: ${x}`), ...(silent ? [] : theirs.length ? theirs : [reply]).map(x => `${first(agent)}: ${x}`)];
+  return [...(mine.length ? mine : [said]).map(x => `Stranger: ${x}`), ...(silent ? [] : theirs.length ? theirs : [reply]).map(x => `${name}: ${x}`)];
+}
+export function hearChat(sim, cat, agent, [said, reply], trace) {
   return voice(sim, cat, { t: sim.t, speaker: 'you', listener: agent.id, topic: sim.topics[0].id, kind: 'street', trace,
-    dialogue: lines.join('\n') });
+    dialogue: chatLines(said, reply, first(agent)).join('\n') });
 }
 
 export async function voice(sim, cat, enc) {

@@ -8,6 +8,7 @@
 import { makeRng, hashSeed } from './rng.js';
 import { sexOf } from './village.js';
 import { generate } from './llm.js';
+import { warinessToward } from './familiar.js';
 
 export const FOND = {
   on: true,
@@ -24,8 +25,9 @@ export const FOND = {
 export const unwed = (sim, a) => a && !a.gone && a.role !== 'child' && !a.raider && (a.spouse == null || !!sim.agents[a.spouse]?.gone);
 export const canFond = (sim, a, b) => a !== b && unwed(sim, a) && unwed(sim, b) && sexOf(a) && sexOf(b) && sexOf(a) !== sexOf(b);
 // how much a likes b, by chance and for good (a's for b is not b's for a); a stranger, or for a stranger, less by wariness
+// (toward a stranger, the wariness eases as they come to know them)
 export const chemistry = (sim, a, b) => makeRng(hashSeed(sim.seed, `fond ${a.id} ${b.id}`)).next() ** FOND.click *
-  (a.role === 'stranger' || b.role === 'stranger' ? 1 - (sim.dispositions[a.id]?.wariness ?? 0.5) : 1);
+  (a.role === 'stranger' || b.role === 'stranger' ? 1 - (b.role === 'stranger' ? warinessToward(sim, a.id, b.id) : sim.dispositions[a.id]?.wariness ?? 0.5) : 1);   // (less wary of a stranger they've come to know: familiar.js)
 
 // each meeting (sim.js step)
 export function noteFondness(sim, events) {
