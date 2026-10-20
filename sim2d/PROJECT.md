@@ -257,6 +257,13 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
 - Known weak spots: aims built on false rumours (e.g. "answer for X's disappearance" while X is
   alive), talk-step aims, few goals met in short runs, speed (one GPU; Uri: "might need a bigger
   gpu").
+- Runs don't repeat (20 Oct): Ollama answers the same prompt and seed differently (prompt cache, q8_0 KV cache), so
+  same-seed runs split at the first talk; day-1 voiced talks ran 28–92 over 8 identical runs (p4–p11). Judge a change
+  by a focused test (tests/…) or several runs and per-unit measures (s a plan, holders at day's end), not one run
+  against another.
+- The planner rarely calls a goal met even with the outcome in the holder's memory (tests/minds/evidence.mjs: 2 of
+  6; the model answers "not come about"); the prompt's "a clue or a suspicion is not enough" may be too strict. Uri's
+  call (how hard goals are to win).
 
 ## 8. Restarting cold
 
