@@ -56,6 +56,7 @@ export function setupFood(sim) {
   }
   const hall = { store: 0 };
   sim.foodDay = () => foodDay(sim); sim.foodText = a => foodText(sim, a);
+  sim.foodPublic = () => foodPublic(sim);
   sim.foodUrgent = id => { const h = houseOf(sim, id); return !!h && daysLeft(sim, h) < FOOD.worry / 2; };   // (the hungry plan with the bigger model: minds.js)   // (hooks, so sim.js and minds.js don't import this)
   return (sim.food = { houses, hall, hunger: {}, starved: 0, rentIn: 0, rentDue: 0 });
 }
@@ -128,6 +129,14 @@ export function foodText(sim, a) {
   out.push(villageMeter(sim));
   return out.join(' ');
 }
+// what everyone can know of who has grain: the land each house holds (fields are seen), and the food-rent the hall took in
+// (f3: 10 of 13 asked Hild, whose house had 2 bushels; no one asked the hall, which had taken in 75)
+export function foodPublic(sim) {
+  const F = sim.food, byHouse = housesOf(sim), land = Object.values(F.houses).filter(h => byHouse[h.family]?.length).sort((a, b) => b.acres - a.acres)
+    .map(h => `the ${h.family} household (${byHouse[h.family].filter(a => a.role !== 'child').map(a => a.name.split(' ')[0]).join(', ')}) ${h.acres} acres${h.blight >= 0.5 ? ', badly blighted' : h.blight >= 0.3 ? ', some blight' : ''}`).join('; ');   // (blight is seen too: all asked the biggest, blighted house)
+  const lord = sim.agents.find(a => a.role === 'lord' && !a.gone);
+  return `Land held, as all can see: ${land}.` + (F.rentIn > 0 && lord ? ` ${lord.name}'s hall has taken in ${F.rentIn.toFixed(0)} bushels of food-rent.` : '');
+}
 export function villageMeter(sim) {
   const F = sim.food, hs = Object.values(F.houses).filter(h => (housesOf(sim)[h.family] || []).length), empty = hs.filter(h => daysLeft(sim, h) < 1).length,
     low = hs.filter(h => daysLeft(sim, h) < FOOD.worry).length, hungry = farmers(sim).filter(a => (F.fed?.[a.id] ?? 1) < 1 || (F.hunger[a.id] || 0) >= 0.1).length;
@@ -153,7 +162,7 @@ export function registerFoodDeeds() {
   // (Uri: the hungry "strongly urged"; tests/food: with grain gone, the small planner only asked who might have some)
   const urgent = (sim, id) => { const h = houseOf(sim, id); return h && daysLeft(sim, h) < FOOD.worry / 2 ? 'your household is going hungry: the plainest way to feed it now' : ''; };
   Object.assign(DEEDS, {
-    ask_grain: { urgent, spoken: true, text: 'ask {person} to give or lend your household grain', target: 'person', who: has,
+    ask_grain: { otherHouse: true, urgent, spoken: true, text: 'ask {person} to give or lend your household grain', target: 'person', who: has,
       async begin(sim, id, st) {
         // (asked of the lord, it's the hall's grain, the food-rent in: tests/food, the 7B asked Wulfhere twice and nothing happened)
         const lordly = ['lord', 'steward'].includes(sim.agents[st.person]?.role), mine = houseOf(sim, id), theirs = lordly ? sim.food.hall : houseOf(sim, st.person);
@@ -165,7 +174,7 @@ export function registerFoodDeeds() {
         deedDone(sim, id, { text: yes ? `${say(sim, st.person)} gave ${say(sim, id)}'s household ${give.toFixed(0)} bushels of grain` : `${say(sim, st.person)} would not give ${say(sim, id)} grain`,
           did: [id], to: [st.person], result: yes ? 'agreed' : 'refused' });
       } },
-    steal_grain: { urgent, text: "steal grain from {person}'s store", target: 'person', harms: true, who: has,
+    steal_grain: { otherHouse: true, urgent, text: "steal grain from {person}'s store", target: 'person', harms: true, who: has,
       begin(sim, id, st) {
         const mine = houseOf(sim, id), theirs = houseOf(sim, st.person); if (!mine || !theirs || mine === theirs) return;
         const take = theirs.store * FOOD.stealShare, rng = makeRng(hashSeed(sim.seed, `steal ${id} ${sim.t}`)), seen = rng.chance(FOOD.stealSeen);
@@ -174,7 +183,7 @@ export function registerFoodDeeds() {
         if (seen) deedDone(sim, id, { text: `${say(sim, id)} stole ${take.toFixed(0)} bushels of grain from the ${theirs.family} household's store`, did: [id], to: [st.person], saw: robbed, result: 'seen' });
         else deedDone(sim, id, { text: `Someone took ${take.toFixed(0)} bushels of grain from the ${theirs.family} household's store`, did: [id], to: robbed, result: 'unseen' });
       } },
-    sell_land: { urgent, spoken: true, text: 'sell a strip of your land to {person} for grain', target: 'person', who: (sim, id) => has(sim, id) && houseOf(sim, id).acres > FOOD.sellAcres,
+    sell_land: { otherHouse: true, urgent, spoken: true, text: 'sell a strip of your land to {person} for grain', target: 'person', who: (sim, id) => has(sim, id) && houseOf(sim, id).acres > FOOD.sellAcres,
       async begin(sim, id, st) {
         const mine = houseOf(sim, id), theirs = houseOf(sim, st.person); if (!mine || !theirs || mine === theirs) return;
         const price = FOOD.sellAcres * FOOD.fieldPrice, yes = theirs.store >= price && await decides(sim, st.person, `${say(sim, id)} offers to sell you ${FOOD.sellAcres} acres of land for ${price} bushels of grain. Do you buy?`);
@@ -182,7 +191,7 @@ export function registerFoodDeeds() {
         deedDone(sim, id, { text: yes ? `${say(sim, id)} sold ${FOOD.sellAcres} acres to ${say(sim, st.person)} for ${price} bushels of grain` : `${say(sim, st.person)} would not buy ${say(sim, id)}'s land`,
           did: [id], to: [st.person], result: yes ? 'agreed' : 'refused' });
       } },
-    buy_land: { spoken: true, text: 'buy a strip of land from {person} with grain', target: 'person', who: (sim, id) => has(sim, id) && houseOf(sim, id).store >= FOOD.sellAcres * FOOD.fieldPrice * 2,
+    buy_land: { otherHouse: true, spoken: true, text: 'buy a strip of land from {person} with grain', target: 'person', who: (sim, id) => has(sim, id) && houseOf(sim, id).store >= FOOD.sellAcres * FOOD.fieldPrice * 2,
       async begin(sim, id, st) {
         const mine = houseOf(sim, id), theirs = houseOf(sim, st.person); if (!mine || !theirs || mine === theirs || theirs.acres <= FOOD.sellAcres) return;
         const price = FOOD.sellAcres * FOOD.fieldPrice, yes = await decides(sim, st.person, `${say(sim, id)} offers you ${price} bushels of grain for ${FOOD.sellAcres} acres of your land. Do you sell?`);

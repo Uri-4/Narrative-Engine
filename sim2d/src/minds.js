@@ -571,7 +571,7 @@ export function planPrompt(sim, id) {
     (m.memory.length ? `What has happened so far: ${m.memory.map(x => x.text).join(' ')}\n` : '') +
     ((m.moves || []).slice(-2).length === 2 && m.moves.at(-1) === m.moves.at(-2) ? `Your last two steps were both "${m.moves.at(-1)}": unless it is plainly working, try another way.\n` : '') +
     (knownText(sim, id) ? `What else you know has happened: ${knownText(sim, id)}.\n` : '') +
-    (sim.foodText ? `${sim.foodText(a)}\n` : '') +   // (f1: the planner never saw the house's grain, and no food deed was ever chosen)
+    (sim.foodText ? `${sim.foodText(a)}\n` : '') + (hungry(sim, id) && sim.foodPublic ? `${sim.foodPublic()}\n` : '') +   // (f1: the planner never saw the house's grain, and no food deed was ever chosen)
     `Villagers: ${people}.\n` + (goneText(sim) ? `No longer in Ashwick: ${goneText(sim)}.\n` : '') + '\n' +
     // (alone only: with the push at fewer than 3, the planner chose "convince" every time, even with a deed to hand)
     (g.group && withMe.length < 1 ? `This needs others, and you have no one with you: ` +
@@ -656,6 +656,7 @@ export async function planStep(sim, id, opts = {}) {
     const d = DEEDS[r.move], who = sim.agents.find(x => x.name === r.person && x.id !== id && !x.gone), kind = (MIND.targets?.(sim) || []).includes(r.person) ? r.person : null;
     if (d.target === 'person' ? !who : d.target === 'none' ? false : !kind && !who) return null;   // ('none': a decree, to all)
     if (who && aboutSelf(sim.agents[id], who.name)) return null;
+    if (who && d.otherHouse && who.family === sim.agents[id].family) return null;   // (grain from your own household is no deed: food.js)
     // a step worded as talk is talk, whatever move was picked (run w5: "convince Hild to join in driving out the hogs"
     // came as drive_out, and Aldred drove his own kinswoman out of Ashwick)
     const talk = who && !d.spoken && TALK_WORDS.find(([re]) => re.test(r.step.trim()));   // (a spoken deed, asked or offered, is the deed: food.js)
