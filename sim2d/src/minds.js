@@ -571,7 +571,7 @@ export function planPrompt(sim, id) {
     (m.memory.length ? `What has happened so far: ${m.memory.map(x => x.text).join(' ')}\n` : '') +
     ((m.moves || []).slice(-2).length === 2 && m.moves.at(-1) === m.moves.at(-2) ? `Your last two steps were both "${m.moves.at(-1)}": unless it is plainly working, try another way.\n` : '') +
     (knownText(sim, id) ? `What else you know has happened: ${knownText(sim, id)}.\n` : '') +
-    (sim.foodText ? `${sim.foodText(a)}\n` : '') + (hungry(sim, id) && sim.foodPublic ? `${sim.foodPublic()}\n` : '') +   // (f1: the planner never saw the house's grain, and no food deed was ever chosen)
+    (sim.foodText ? `${sim.foodText(a, true)}\n` : '') + (hungry(sim, id) && sim.foodPublic ? `${sim.foodPublic()}\n` : '') +   // (f1: the planner never saw the house's grain, and no food deed was ever chosen)
     `Villagers: ${people}.\n` + (goneText(sim) ? `No longer in Ashwick: ${goneText(sim)}.\n` : '') + '\n' +
     // (alone only: with the push at fewer than 3, the planner chose "convince" every time, even with a deed to hand)
     (g.group && withMe.length < 1 ? `This needs others, and you have no one with you: ` +

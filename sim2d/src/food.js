@@ -31,6 +31,10 @@ export const FOOD = {
   fieldPrice: 5,       // bushels for an acre
   sellAcres: 2,        // a strip
   scale: 1,            // all stores × this (a test lever: --food-scale=0.2 makes a short run hungry)
+  // (Uri, 20 Oct: food took over the story, f5: 72 of 118 talks about it against 22-38 before, with one house short) in talk,
+  // a house's numbers only when they matter, the village's only in a real dearth; the planner sees them all. PLACEHOLDERS
+  rentNear: 3,         // days before Martinmas the rent is on everyone's mind
+  meterAt: 0.25,       // share of houses short (under FOOD.worry days) before the village's dearth is in every prompt
   craft: 60,           // days of grain a craft or office household (smith, priest, steward, alehouse) starts with, paid in kind
 };
 const CRAFT = ['smith', 'priest', 'steward', 'tavernkeeper'];
@@ -56,7 +60,7 @@ export function setupFood(sim) {
     houses[f] = { family: f, acres, blight: +blight.toFixed(2), store: store * FOOD.scale, paid: 0, owed: 0, rentDone: false };
   }
   const hall = { store: 0 };
-  sim.foodDay = () => foodDay(sim); sim.foodText = a => foodText(sim, a);
+  sim.foodDay = () => foodDay(sim); sim.foodText = (a, full) => foodText(sim, a, full);
   sim.foodPublic = () => foodPublic(sim);
   sim.foodUrgent = id => { const h = houseOf(sim, id); return !!h && daysLeft(sim, h) < FOOD.worry / 2; };   // (the hungry plan with the bigger model: minds.js)   // (hooks, so sim.js and minds.js don't import this)
   return (sim.food = { houses, hall, hunger: {}, starved: 0, rentIn: 0, rentDue: 0 });
@@ -110,10 +114,12 @@ function urge(sim, a, h, hunger) {
 }
 
 // in each villager's prompt: their own household's numbers, plainly, and the village's starvation meter (the setting)
-export function foodText(sim, a) {
+export function foodText(sim, a, full = false) {
   const F = sim.food, h = F && houseOf(sim, a.id); if (!FOOD.on || !F) return '';
   const out = [], day = Math.round(sim.t / 1440);
-  if (h) {
+  const matters = h && (full || daysLeft(sim, h) < FOOD.worry || (!h.rentDone && FOOD.martinmas - day <= FOOD.rentNear) || h.owed > 0.05 ||
+    (F.fed?.[a.id] ?? 1) < 1 || (F.hunger[a.id] || 0) >= 0.1);
+  if (matters) {
     const left = daysLeft(sim, h);
     out.push(`Your household holds ${h.acres} acres; there is grain in store for about ${left < 1 ? 'no' : Math.round(left)} days.`);
     if (!h.rentDone) out.push(`The lord's food-rent, ${rentOf(sim, h).toFixed(0)} bushels, is due at Martinmas, in ${Math.max(0, FOOD.martinmas - day)} days.`);
@@ -127,7 +133,8 @@ export function foodText(sim, a) {
       // (a plain fact of the world, not a script: f2's hungry planned only questions, "ask Hild what she knows", never for grain)
       ' Grain comes only by someone giving, lending or selling it to you (for land, if you have nothing else), or by taking it.');
   }
-  out.push(villageMeter(sim));
+  const hs = Object.values(F.houses).filter(x => (housesOf(sim)[x.family] || []).length);
+  if (full || F.starved || hs.filter(x => daysLeft(sim, x) < FOOD.worry).length >= FOOD.meterAt * hs.length) out.push(villageMeter(sim));
   return out.join(' ');
 }
 // what everyone can know of who has grain: the land each house holds (fields are seen), and the food-rent the hall took in

@@ -19,9 +19,15 @@ check('the lord, the stranger have no household', !s.agents.filter(a => ['lord',
 const a0 = s.agents.find(a => houseOf(s, a.id) && a.role !== 'child'), h0 = houseOf(s, a0.id), st0 = h0.store;
 s.t = 1440; foodDay(s);
 check('a day of eating takes from the store', h0.store < st0 || st0 === 0, `${st0.toFixed(1)} → ${h0.store.toFixed(1)}`);
-const txt = foodText(s, a0);
-check('the prompt says their days of grain, the rent, the village', /days/.test(txt) && /food-rent/.test(txt) && /In Ashwick/.test(txt), txt.slice(0, 90));
-check('mindText carries it', mindText(s, a0).includes('In Ashwick'));
+h0.store = 1000; const easy = foodText(s, a0), plan = foodText(s, a0, true);
+check('in talk, a comfortable house has no food line (Uri: food took over the story)', !/days/.test(easy) && !/In Ashwick/.test(easy), easy || '(none)');
+check('the planner sees it all', /days/.test(plan) && /food-rent/.test(plan) && /In Ashwick/.test(plan), plan.slice(0, 90));
+h0.store = 0.5; const short = foodText(s, a0);
+check('in talk, a house running short has its numbers', /days/.test(short) && /go hungry|nothing left/.test(short), short.slice(0, 90));
+check('mindText carries it', mindText(s, a0).includes('grain in store'));
+const hsx = Object.values(s.food.houses); for (const h of hsx) h.store = 0.5;
+check('a real dearth puts the village in every prompt', /In Ashwick/.test(foodText(s, a0)));
+for (const h of hsx) h.store = 1000;
 
 // Martinmas
 s = fresh(); for (const h of Object.values(s.food.houses)) h.store = h.family === Object.keys(s.food.houses)[0] ? 0.5 : 500;
