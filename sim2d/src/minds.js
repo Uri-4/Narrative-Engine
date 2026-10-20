@@ -150,6 +150,7 @@ export function mindText(sim, a) {
   }
   const n = !m.goal && nudgeOf(sim, a.id);
   if (n && !(n.from && sim.baseClaims.get(n.from)?.gone)) out.push(n.event ? `${n.why}. Some in your place would want to ${n.aim}.` : `You are sure that ${n.why.replace(/\.$/, '')}. Some who think so want to ${n.aim}.`);   // (no "say so": the wording alone steers the model, the user, 19 Oct)
+  if (sim.foodText) out.push(sim.foodText(a));   // their household's grain, the food-rent, their hunger, the village's (food.js)
   if (m.memory.length) out.push(`Lately: ${m.memory.map(x => x.text).join(' ')}`);
   const known = knownText(sim, a.id);
   if (known) out.push(`What you know has happened: ${known}.`);
@@ -796,7 +797,7 @@ export function wed(sim, x, y, cat = null, defied = null) {
     if (o.id !== x && o.id !== y && g && MATCH.test(g.aim) && [a, b].some(p => new RegExp(`\\b${first(p)}\\b`).test(g.aim))) endGoal(sim, o.id, `${first(a)} and ${first(b)} were wed`, false, cat); }
   return e;
 }
-function endGoal(sim, id, how, met = false, cat = null, opts = {}) {
+export function endGoal(sim, id, how, met = false, cat = null, opts = {}) {
   const m = mindOf(sim, id), g = m.goal; if (!g) return;
   remember(sim, id, met ? `On ${when(sim.t)} what you wanted came about: ${g.aim}.` : `On ${when(sim.t)} you stopped trying to ${g.aim}: ${how}.`);
   (sim.goalsDone ||= []).push({ t: sim.t, who: id, aim: g.aim, how, met, plot: g.plot, objectives: g.objectives });
@@ -904,7 +905,7 @@ export async function runPlans(sim, opts = {}) {
       (m.moves ||= []).push(st.move); if (m.moves.length > 6) m.moves.shift();   // (34 of 38 steps were "confront" on run w2)
       // a talk step: go and find them (village.js), for up to a day
       if (TALK_MOVES.has(st.move)) sim.agents[id].seek = { target: st.person, until: sim.t + 1440 };
-      else if (st.deed) DEEDS[st.move].begin(sim, id, st);   // the world carries it out, and calls deedDone
+      else if (st.deed) await DEEDS[st.move].begin(sim, id, st);   // the world carries it out, and calls deedDone (a food deed asks the other first: food.js)
     }
   }
   sim.planQueue?.clear();

@@ -1,0 +1,183 @@
+// Food, the food-rent and hunger (FARMING.md v1; Uri, 20 Oct). Real grain in real stores, so grain talk has stakes: a
+// household's store comes from its fields (acres × yield × (1 − blight)), it eats every day, the lord's food-rent falls due
+// at Martinmas (acres × mouths × rate), and a villager with too little goes hungry and, if it lasts, dies. What anyone does
+// about it is theirs: the code only makes the numbers true, puts them in their prompt plainly, and urges the hungry hard
+// (a nudge, stronger the nearer they are to empty; past FOOD.override, hunger comes before any plot).
+// Deeds the planner may choose: ask someone for grain, steal grain (FLAG: how likely to be seen, to tune), sell a strip
+// of land for grain, buy one with grain. The one asked decides in character (one yes/no of the model, with their numbers).
+// Seasons and a market: v2; the player trading land: v2/v3. All numbers PLACEHOLDER (tests/food/sweep.mjs tunes them).
+import { makeRng, hashSeed } from './rng.js';
+import { DEEDS, mindOf, nudge, deedDone, endGoal, remember } from './minds.js';
+import { generate } from './llm.js';
+
+export const FOOD = {
+  on: false,
+  yield: 8,            // bushels an acre harvested
+  seed: 2,             // bushels an acre kept back to sow in spring (not eaten)
+  other: 0.3,          // share of the harvest gone to ale, beasts and sales before winter (tests/food/sweep.mjs: with rent 0.3, 1 house short at Martinmas, a first starvation near day 56, a quarter dead by spring if no one acts)
+  adult: 0.02,         // bushels a grown mouth eats a day (about 1.2 lb of grain)
+  child: 0.012,
+  frail: { child: 1.5, old: 1.3 },   // how much faster hunger takes them
+  oldAt: 60,
+  rent: 0.3,           // food-rent: bushels × acres × mouths (Uri: field size × size of household)
+  martinmas: 14,       // the day it falls due
+  hungerUp: 0.012,     // a day with nothing to eat, × (1 − share eaten) × frailty; 1 = dead (about 85 days with nothing)
+  hungerDown: 0.02,
+  worry: 30,           // days of grain left below which a house worries (the nudge begins)
+  override: 0.5,       // hunger past which it comes before any plot they're in
+  stealSeen: 0.35,     // FLAG (Uri: "stealing ok but needs to be tuned"): chance a theft is seen by the house robbed
+  stealShare: 0.25,    // of the store taken
+  fieldPrice: 5,       // bushels for an acre
+  sellAcres: 2,        // a strip
+  craft: 60,           // days of grain a craft or office household (smith, priest, steward, alehouse) starts with, paid in kind
+};
+const CRAFT = ['smith', 'priest', 'steward', 'tavernkeeper'];
+
+const farmers = sim => sim.agents.filter(a => !a.gone && !['stranger', 'raider', 'lord'].includes(a.role));
+const housesOf = sim => { const h = {}; for (const a of farmers(sim)) (h[a.family || `#${a.id}`] ||= []).push(a); return h; };
+const needOf = members => members.reduce((s, a) => s + (a.role === 'child' ? FOOD.child : FOOD.adult), 0);
+const frailty = a => a.role === 'child' ? FOOD.frail.child : (a.age ?? 30) >= FOOD.oldAt ? FOOD.frail.old : 1;
+export const houseOf = (sim, id) => sim.food?.houses[sim.agents[id]?.family || `#${id}`];
+
+// the households, their fields and stores, from the setting and each one's lore
+export function setupFood(sim) {
+  if (!FOOD.on) return null;
+  const rng = makeRng(hashSeed(sim.seed, 'food')), houses = {};
+  for (const [f, members] of Object.entries(housesOf(sim))) {
+    const lore = members.map(a => `${a.lore?.public || ''} ${a.lore?.private || ''}`).join(' ').toLowerCase();
+    const craft = members.some(a => CRAFT.includes(a.role));
+    const acres = craft ? 2 + rng.int(3) : 8 + rng.int(13);
+    const blight = /blight|low fields|ruined/.test(lore) ? 0.6 + rng.next() * 0.2 : 0.15 + rng.next() * 0.25;
+    const loss = /sold (your|his|her|their) seed/.test(lore) ? 0.3 : 0;
+    const need = needOf(members);
+    const store = Math.max(0, acres * FOOD.yield * (1 - blight) * (1 - loss) * (1 - FOOD.other) - acres * FOOD.seed) + (craft ? FOOD.craft * need : 0);
+    houses[f] = { family: f, acres, blight: +blight.toFixed(2), store, paid: 0, owed: 0, rentDone: false };
+  }
+  const hall = { store: 0 };
+  sim.foodDay = () => foodDay(sim); sim.foodText = a => foodText(sim, a);   // (hooks, so sim.js and minds.js don't import this)
+  return (sim.food = { houses, hall, hunger: {}, starved: 0, rentIn: 0, rentDue: 0 });
+}
+
+const rentOf = (sim, h) => h.acres * (housesOf(sim)[h.family] || []).length * FOOD.rent;
+export const daysLeft = (sim, h) => { const n = needOf(housesOf(sim)[h.family] || []); return n ? h.store / n : Infinity; };
+
+// once a day (sim.js): eat, the food-rent on Martinmas, hunger and the urge to act on it, death
+export function foodDay(sim) {
+  const F = sim.food; if (!FOOD.on || !F) return;
+  const day = Math.round(sim.t / 1440), byHouse = housesOf(sim);
+  for (const [f, members] of Object.entries(byHouse)) {
+    const h = F.houses[f]; if (!h) continue;
+    if (day === FOOD.martinmas && !h.rentDone) {
+      const due = rentOf(sim, h), paid = Math.min(due, h.store);
+      h.store -= paid; h.paid = paid; h.owed = due - paid; h.rentDone = true; F.hall.store += paid; F.rentIn += paid; F.rentDue += due;
+      if (h.owed > 0.05) deedDone(sim, members[0].id, { text: `The ${f} household could not pay all the food-rent: ${paid.toFixed(0)} of ${due.toFixed(0)} bushels`,
+        did: members.map(a => a.id), saw: sim.agents.filter(a => !a.gone && ['steward', 'lord'].includes(a.role)).map(a => a.id), level: 'goal', result: 'short',
+        question: `What will the lord do about the ${f} household's food-rent?` });
+    }
+    const need = needOf(members), eat = Math.min(need, h.store), fed = need ? eat / need : 1;
+    h.store -= eat;
+    for (const a of members) {
+      const x = Math.max(0, (F.hunger[a.id] || 0) + (fed < 1 ? FOOD.hungerUp * (1 - fed) * frailty(a) : -FOOD.hungerDown));
+      F.hunger[a.id] = x;
+      if (x >= 1) { starve(sim, a); continue; }
+      if (a.role === 'child') continue;
+      urge(sim, a, h, x);
+    }
+  }
+}
+function starve(sim, a) {
+  sim.food.starved++;
+  if (sim.world?.die) sim.world.die(a, 'hunger'); else sim.removeAgent(a.id, 'dead');
+}
+// the hungry are urged hard (Uri: "strongly urged to do something about it"): a nudge, as if sure of it, stronger the
+// nearer the house is to empty; past FOOD.override, hunger comes before any plot
+function urge(sim, a, h, hunger) {
+  const left = daysLeft(sim, h), worry = Math.max(hunger * 2, left < FOOD.worry ? 1 - left / FOOD.worry : 0);
+  if (worry <= 0) return;
+  const m = mindOf(sim, a.id), food = /food|grain|bread|eat|hungry|starv/i;
+  if (m.goal && !food.test(m.goal.aim) && hunger >= FOOD.override) {
+    endGoal(sim, a.id, 'hunger came first', false, sim.cat);
+    remember(sim, a.id, `Your household's hunger came before everything else; you put aside what you meant to do.`);
+  }
+  if (!m.goal || hunger >= FOOD.override)
+    nudge(sim, a.id, { aim: `get food for the ${h.family} household`, why: left < 1 ? `Your household has no grain left` : `Your household has grain for about ${Math.round(left)} days`,
+      event: true, group: false, drive: Math.min(1, 0.6 + 0.4 * worry) });
+}
+
+// in each villager's prompt: their own household's numbers, plainly, and the village's starvation meter (the setting)
+export function foodText(sim, a) {
+  const F = sim.food, h = F && houseOf(sim, a.id); if (!FOOD.on || !F) return '';
+  const out = [], day = Math.round(sim.t / 1440);
+  if (h) {
+    const left = daysLeft(sim, h);
+    out.push(`Your household holds ${h.acres} acres; there is grain in store for about ${left < 1 ? 'no' : Math.round(left)} days.`);
+    if (!h.rentDone) out.push(`The lord's food-rent, ${rentOf(sim, h).toFixed(0)} bushels, is due at Martinmas, in ${Math.max(0, FOOD.martinmas - day)} days.`);
+    else if (h.owed > 0.05) out.push(`You still owe the lord ${h.owed.toFixed(0)} bushels of the food-rent.`);
+    const x = F.hunger[a.id] || 0;
+    if (x >= 0.6) out.push('You are starving.'); else if (x >= 0.2) out.push('You are hungry.');
+    // (the urge, for those busy with a plot too: a nudge reaches only those without a goal, mechanics test)
+    if (left < FOOD.worry || x >= 0.2) out.push(left < 1 ? 'Your household has nothing left to eat: you must find food, now, whatever it takes.'
+      : `Your household will go hungry within ${Math.round(left)} days unless you do something about it.`);
+  }
+  out.push(villageMeter(sim));
+  return out.join(' ');
+}
+export function villageMeter(sim) {
+  const F = sim.food, hs = Object.values(F.houses).filter(h => (housesOf(sim)[h.family] || []).length), empty = hs.filter(h => daysLeft(sim, h) < 1).length,
+    low = hs.filter(h => daysLeft(sim, h) < FOOD.worry).length, hungry = farmers(sim).filter(a => (F.hunger[a.id] || 0) >= 0.2).length;
+  return `In Ashwick: ${empty} of ${hs.length} households have no grain left, ${low} have less than a month's; ${hungry} villagers go hungry` +
+    (F.starved ? `, and ${F.starved} have starved.` : '.');
+}
+
+// the one asked decides, in character, with their own numbers in front of them (one yes/no)
+const YES = { type: 'object', properties: { answer: { type: 'string', enum: ['yes', 'no'] } }, required: ['answer'] };
+async function decides(sim, id, question) {
+  const a = sim.agents[id], d = sim.dispositions[id] || {};
+  const r = await generate([{ role: 'user', content: `You are ${a.name} of Ashwick, a medieval village${a.lore?.public ? `: you ${a.lore.public}` : ''}. ` +
+    `${d.agreeableness >= 0.6 ? 'You are generous by nature. ' : d.agreeableness <= 0.35 ? 'You look after your own first. ' : ''}${foodText(sim, a)}\n${question}\nanswer: "yes" or "no".` }],
+    { format: YES, temperature: 0.3, seed: hashSeed(sim.seed, `${id} ${sim.t}`) });
+  return r?.answer === 'yes';
+}
+const say = (sim, id) => sim.agents[id].name;
+function move(from, to, n) { from.store -= n; to.store += n; }
+
+// the deeds (registered when food is set up, like the lord's decree: an import cycle otherwise)
+export function registerFoodDeeds() {
+  const has = (sim, id) => FOOD.on && !!houseOf(sim, id);
+  Object.assign(DEEDS, {
+    ask_grain: { text: 'ask {person} to give or lend your household grain', target: 'person', who: has,
+      async begin(sim, id, st) {
+        const mine = houseOf(sim, id), theirs = houseOf(sim, st.person); if (!mine || !theirs || mine === theirs) return;
+        const want = Math.max(1, needOf(housesOf(sim)[mine.family]) * 21), can = Math.max(0, theirs.store - needOf(housesOf(sim)[theirs.family]) * 60), give = Math.min(want, can * 0.5);
+        const yes = give >= 1 && await decides(sim, st.person, `${say(sim, id)}'s household is short of grain and asks you to give or lend them about ${give.toFixed(0)} bushels. Do you?`);
+        if (yes) move(theirs, mine, give);
+        deedDone(sim, id, { text: yes ? `${say(sim, st.person)} gave ${say(sim, id)}'s household ${give.toFixed(0)} bushels of grain` : `${say(sim, st.person)} would not give ${say(sim, id)} grain`,
+          did: [id], to: [st.person], result: yes ? 'agreed' : 'refused' });
+      } },
+    steal_grain: { text: "steal grain from {person}'s store", target: 'person', harms: true, who: has,
+      begin(sim, id, st) {
+        const mine = houseOf(sim, id), theirs = houseOf(sim, st.person); if (!mine || !theirs || mine === theirs) return;
+        const take = theirs.store * FOOD.stealShare, rng = makeRng(hashSeed(sim.seed, `steal ${id} ${sim.t}`)), seen = rng.chance(FOOD.stealSeen);
+        move(theirs, mine, take);
+        const robbed = (housesOf(sim)[theirs.family] || []).map(a => a.id);
+        if (seen) deedDone(sim, id, { text: `${say(sim, id)} stole ${take.toFixed(0)} bushels of grain from the ${theirs.family} household's store`, did: [id], to: [st.person], saw: robbed, result: 'seen' });
+        else deedDone(sim, id, { text: `Someone took ${take.toFixed(0)} bushels of grain from the ${theirs.family} household's store`, did: [id], to: robbed, result: 'unseen' });
+      } },
+    sell_land: { text: 'sell a strip of your land to {person} for grain', target: 'person', who: (sim, id) => has(sim, id) && houseOf(sim, id).acres > FOOD.sellAcres,
+      async begin(sim, id, st) {
+        const mine = houseOf(sim, id), theirs = houseOf(sim, st.person); if (!mine || !theirs || mine === theirs) return;
+        const price = FOOD.sellAcres * FOOD.fieldPrice, yes = theirs.store >= price && await decides(sim, st.person, `${say(sim, id)} offers to sell you ${FOOD.sellAcres} acres of land for ${price} bushels of grain. Do you buy?`);
+        if (yes) { move(theirs, mine, price); mine.acres -= FOOD.sellAcres; theirs.acres += FOOD.sellAcres; }
+        deedDone(sim, id, { text: yes ? `${say(sim, id)} sold ${FOOD.sellAcres} acres to ${say(sim, st.person)} for ${price} bushels of grain` : `${say(sim, st.person)} would not buy ${say(sim, id)}'s land`,
+          did: [id], to: [st.person], result: yes ? 'agreed' : 'refused' });
+      } },
+    buy_land: { text: 'buy a strip of land from {person} with grain', target: 'person', who: (sim, id) => has(sim, id) && houseOf(sim, id).store >= FOOD.sellAcres * FOOD.fieldPrice * 2,
+      async begin(sim, id, st) {
+        const mine = houseOf(sim, id), theirs = houseOf(sim, st.person); if (!mine || !theirs || mine === theirs || theirs.acres <= FOOD.sellAcres) return;
+        const price = FOOD.sellAcres * FOOD.fieldPrice, yes = await decides(sim, st.person, `${say(sim, id)} offers you ${price} bushels of grain for ${FOOD.sellAcres} acres of your land. Do you sell?`);
+        if (yes) { move(mine, theirs, price); theirs.acres -= FOOD.sellAcres; mine.acres += FOOD.sellAcres; }
+        deedDone(sim, id, { text: yes ? `${say(sim, id)} bought ${FOOD.sellAcres} acres from ${say(sim, st.person)} for ${price} bushels of grain` : `${say(sim, st.person)} would not sell land to ${say(sim, id)}`,
+          did: [id], to: [st.person], result: yes ? 'agreed' : 'refused' });
+      } },
+  });
+}

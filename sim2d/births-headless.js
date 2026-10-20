@@ -11,6 +11,7 @@ import { Catalogue } from './src/catalogue.js';
 import { BIRTH, aboutSelf, voice, wantsVoice, settleFamilies } from './src/births.js';
 import { MIND, updateMinds, goalPull, runPlans } from './src/minds.js';
 import { MEME } from './src/memes.js';
+import { FOOD, setupFood, registerFoodDeeds, villageMeter } from './src/food.js';
 import { commonText } from './src/ledger.js';
 import { WORLD, createWorld } from './src/world/world.js';
 import { describeDisposition } from './src/dispositions.js';
@@ -69,6 +70,8 @@ if (args['pc-weight'] !== undefined) MIND.pcWeight = Number(args['pc-weight']); 
 if (args['kin-hear'] !== undefined) MIND.kinHear = args['kin-hear'] !== 'false';   // --kin-hear=false: kin learn of a death or harm by talk, like anyone
 // --world: bodies, creatures, deeds, births and deaths (src/world/world.js); needs --minds for deeds to be planned
 if ('world' in args) { WORLD.on = true; sim.world = createWorld(sim); }
+// --food: grain stores, eating, the food-rent, hunger (src/food.js; --martinmas=N to bring the rent day near, for testing)
+if ('food' in args) { FOOD.on = true; if (args.martinmas) FOOD.martinmas = Number(args.martinmas); setupFood(sim); registerFoodDeeds(); }
 sim.cat = cat;   // (deeds and deaths are news: minds.js deedDone, world.js)
 let ledgerSeen = 0;
 const TALKS = new Set(['convince', 'ask', 'confront', 'tell', 'question']);
@@ -183,6 +186,7 @@ for (let i = 0; i < days * 1440; i++) {
       // what became of your stories, at the day's end (at the last turn, ~18:00, it missed the alehouse evening: the grain-theft
       // story showed held by 3, and 8 held it by midnight, spread test 20 Oct)
       if (args.play) for (const y of yourStories(sim, cat)) log(`═   your story "${y.story}" (${y.versions} versions, engaged ${y.engaged}×): held by ${y.held_by.length}${y.nudged.length ? `, nudging ${y.nudged.join(', ')}` : ''}${y.goals.length ? `, goals: ${y.goals.join('; ')}` : ''}`);
+      if (sim.food) { const hs = Object.values(sim.food.houses); log(`═   food: ${villageMeter(sim)} · stores ${hs.map(h => `${h.family} ${h.store.toFixed(0)}`).join(', ')} · rent in ${sim.food.rentIn.toFixed(0)} of ${sim.food.rentDue.toFixed(0)}`); }
       log(`═   goals ${Object.values(sim.mind || {}).filter(m => m.goal).length} · ended ${(sim.goalsDone || []).length} (${(sim.goalsDone || []).filter(g => g.met).length} met) · ` +
         `ledger ${(sim.ledger || []).length} · secrets ${Object.values(sim.secrets || {}).reduce((n, x) => n + Object.keys(x).length, 0)} · ` +
         `communal ${sim.communal.length} · live beliefs ${cat.list().filter(c => !sim.baseClaims.get(c.id)?.gone).length}`);

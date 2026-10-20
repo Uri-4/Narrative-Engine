@@ -168,6 +168,7 @@ export function createWorld(sim, opts = {}) {
     }
   }
   function die(b, by) {
+    const cause = typeof by === 'string' ? by : null; if (cause) by = null;   // (a cause, not a killer: 'hunger', food.js)
     const killer = by && !by.kind && by !== player ? by : null, what = by?.kind ? `${WORLD.kinds[by.kind].many}` : by?.name;
     if (b.kind) {
       b.dead = true; b.diedAt = sim.t;
@@ -188,7 +189,7 @@ export function createWorld(sim, opts = {}) {
     for (const o of sim.agents) if (o.fight === b) o.fight = null;
     // a deed whose leader fell is over (seed-24 test hunt: Aldred died leading it and it never ended)
     if (b.act?.lead === b.id) endAct(b.act, 'the leader fell', `${b.name} fell, and the rest gave it up`);
-    const text = by?.kind ? `${b.name} was killed by the ${what}` : by ? `${b.name} was killed by ${by.name}` : `${b.name} died of the sickness`;
+    const text = by?.kind ? `${b.name} was killed by the ${what}` : by ? `${b.name} was killed by ${by.name}` : cause === 'hunger' ? `${b.name} starved` : `${b.name} died of the sickness`;
     const saw = witnessesAt(b, 8), kin = sim.agents.filter(o => !o.gone && o.family === b.family).map(o => o.id), told = MIND.kinHear ? kin : [];
     const e = record(sim, { kind: 'death', level: 'goal', text, who: [b.id, ...(killer ? [killer.id] : [])],
       known: { ...Object.fromEntries(told.map(k => [k, 'heard'])), ...Object.fromEntries(saw.map(k => [k, 'saw it'])), ...(killer ? { [killer.id]: 'did it' } : {}) } });
@@ -197,7 +198,7 @@ export function createWorld(sim, opts = {}) {
     if (killer) for (const k of kin) if (sim.agents[k].role !== 'child')
       nudge(sim, k, { aim: `make ${killer.name} answer for killing ${b.name}`, why: `${text}, and ${b.name.split(' ')[0]} was your kin`, event: true, group: true });
     if (sim.cat && MIND.news) {
-      const c = sim.cat.birth({ label: text, topic: null, newTopic: by ? `Why was ${b.name.split(' ')[0]} killed?` : `Who will the sickness take next?`, value: 0.7, from: null,
+      const c = sim.cat.birth({ label: text, topic: null, newTopic: by ? `Why was ${b.name.split(' ')[0]} killed?` : cause === 'hunger' ? `Who will starve next?` : `Who will the sickness take next?`, value: 0.7, from: null,
         origin: { kind: 'event', t: sim.t, by: killer?.id ?? saw.find(k => k !== b.id) ?? kin[0] ?? b.id, with: b.id, move: 'death' } });   // (told first by whoever saw it)
       e.claim = c.id;
       for (const k of Object.keys(e.known)) sim.whisper(+k, c.id, MIND.newsSelf, e.known[k].how);
@@ -542,7 +543,7 @@ export function createWorld(sim, opts = {}) {
       if (!WORLD.on) return;
       creatures(t); people(t); leavers(); population(t); burials(t);
     },
-    spawn, plague, raid, expel,
+    spawn, plague, raid, expel, die,
     // the player: set who they are; strike the nearest creature within reach (true if one was there)
     setPlayer(p) { player = p; },
     near(p, reach = 1.6) { return sim.creatures.filter(c => !c.dead && c.state !== 'hidden' && dist(c, p) <= reach).sort((a, b) => dist(a, p) - dist(b, p))[0] || null; },
