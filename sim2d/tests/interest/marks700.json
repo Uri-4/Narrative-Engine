@@ -1,0 +1,2822 @@
+[
+ {
+  "label": "Edric hides something from villagers",
+  "mark": "interesting"
+ },
+ {
+  "label": "She hides more than she lets on",
+  "mark": "dull"
+ },
+ {
+  "label": "Godgifu remembers Aldred's cart never arriving.",
+  "mark": "interesting"
+ },
+ {
+  "label": "Wulfhere's tone is affected",
+  "mark": "dull"
+ },
+ {
+  "label": "Sigeric exploits others' struggles",
+  "mark": "interesting"
+ },
+ {
+  "label": "Edric's seedlings were damaged",
+  "mark": "unsure"
+ },
+ {
+  "label": "Edric's family offered a match with Wulfrun's son.",
+  "mark": "interesting"
+ },
+ {
+  "label": "Bebba says Wigmund drinks at tavern",
+  "mark": "dull"
+ },
+ {
+  "label": "One person's struggle can become another's problem in an instant.",
+  "mark": "dull"
+ },
+ {
+  "label": "Stranger sent to see Hild",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfric appears at ale times",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn expects Osgyth knows village affairs",
+  "mark": "dull"
+ },
+ {
+  "label": "Hereward of the hollow tried to get Aldred the smith to clear Beorn's name",
+  "mark": "interesting"
+ },
+ {
+  "label": "Hild is watched closely",
+  "mark": "unsure"
+ },
+ {
+  "label": "Wynflaed's husband and others neglect duties",
+  "mark": "unsure"
+ },
+ {
+  "label": "Hild distracted, Hereward involved, Wilfrith goods spread",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred Cotter has found stranger coming soon",
+  "mark": "dull"
+ },
+ {
+  "label": "Osgyth at fault",
+  "mark": "unsure"
+ },
+ {
+  "label": "Hild welcomes stranger",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn buys pints all night",
+  "mark": "dull"
+ },
+ {
+  "label": "Hild should not ask Godwin about price increase",
+  "mark": "dull"
+ },
+ {
+  "label": "Hild keeps husband's memory close",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred's land charges are high",
+  "mark": "interesting"
+ },
+ {
+  "label": "Cows act strangely after harvest",
+  "mark": "unsure"
+ },
+ {
+  "label": "Hild and Aldred listen to Eadburh",
+  "mark": "dull"
+ },
+ {
+  "label": "The steward's hands are counting twice.",
+  "mark": "interesting"
+ },
+ {
+  "label": "Eadgyth Hale confronted Aldred Cotter about why he continues to listen to strangers",
+  "mark": "unsure"
+ },
+ {
+  "label": "Beorn and his wife live",
+  "mark": "dull"
+ },
+ {
+  "label": "Saethryth Fenn's innocence was confirmed by Hild Cotter",
+  "mark": "interesting"
+ },
+ {
+  "label": "Aldred shared a joke with Wilfrith.",
+  "mark": "dull"
+ },
+ {
+  "label": "Aelfwynn of the hollow tried to get Osgyth Beorn's wife to investigate Beorn's losses",
+  "mark": "interesting"
+ },
+ {
+  "label": "Tall men and women starve",
+  "mark": "dull"
+ },
+ {
+  "label": "Edric fixes broken fence daily",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn's wife spins tales of strangers' dice.",
+  "mark": "dull"
+ },
+ {
+  "label": "Godgifu Thatch and 1 other hunted the wild hogs",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfric owns grain",
+  "mark": "dull"
+ },
+ {
+  "label": "One thing and means another.",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfhere distrusts villagers' voluntary payments",
+  "mark": "interesting"
+ },
+ {
+  "label": "Edric says stranger from next village",
+  "mark": "dull"
+ },
+ {
+  "label": "Leofrun Ashby pours something into well",
+  "mark": "interesting"
+ },
+ {
+  "label": "Mildrith Marsh confronted Aldred Cotter about his true intentions and hesitations",
+  "mark": "dull"
+ },
+ {
+  "label": "The traders from the east are concerned about their own market.",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn expected the traders to be interested in trading with them despite their poor harvest.",
+  "mark": "dull"
+ },
+ {
+  "label": "Wood supply is scarce this year",
+  "mark": "dull"
+ },
+ {
+  "label": "Blight and sour water afflict the miller",
+  "mark": "unsure"
+ },
+ {
+  "label": "Aldred's past mistakes are connected to the situation.",
+  "mark": "dull"
+ },
+ {
+  "label": "Hild won't let him light fire",
+  "mark": "dull"
+ },
+ {
+  "label": "Tostig asks about Wynflaed's fight",
+  "mark": "unsure"
+ },
+ {
+  "label": "Hild uncovered Aldred’s intentions fully",
+  "mark": "dull"
+ },
+ {
+  "label": "Cuthbert suspects Sigeric of foul play",
+  "mark": "interesting"
+ },
+ {
+  "label": "The trade business hides a deeper issue.",
+  "mark": "dull"
+ },
+ {
+  "label": "Wilfrith Wanderer is well-fed",
+  "mark": "dull"
+ },
+ {
+  "label": "Strangers at Aldred's doorstep whispering",
+  "mark": "unsure"
+ },
+ {
+  "label": "Wynflaed just wanted truth",
+  "mark": "dull"
+ },
+ {
+  "label": "Cuthbert disappears, convenient lie",
+  "mark": "interesting"
+ },
+ {
+  "label": "Oswin fears wild hogs",
+  "mark": "dull"
+ },
+ {
+  "label": "Wilfrith Wanderer shares mugs with Hilde Cotter",
+  "mark": "dull"
+ },
+ {
+  "label": "Godgifu's skill as a farmer is likely due to her years of working the stream land.",
+  "mark": "dull"
+ },
+ {
+  "label": "Osgyth Brook confronted Eadburh Reeve about Aldred Cotter's involvement and the wild hogs",
+  "mark": "dull"
+ },
+ {
+  "label": "Brihtric curious about Beorn motives Hild",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn loses coin on drink",
+  "mark": "unsure"
+ },
+ {
+  "label": "Salt shortage and trade troubles on eastern road",
+  "mark": "dull"
+ },
+ {
+  "label": "Suspicion and rumors are all they have to hold onto.",
+  "mark": "dull"
+ },
+ {
+  "label": "Edric would not know how to manage a full store.",
+  "mark": "dull"
+ },
+ {
+  "label": "Wynflaed thinks miller's prices are high",
+  "mark": "interesting"
+ },
+ {
+  "label": "Hild Cotter went to Eadmund Reeve about the hogs' damage to fields",
+  "mark": "unsure"
+ },
+ {
+  "label": "Hereward did not have upper hand",
+  "mark": "dull"
+ },
+ {
+  "label": "Strangers stay weeks at Aldred's",
+  "mark": "unsure"
+ },
+ {
+  "label": "Beorn sits alone after wife passed",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfrun of the reeve's croft confronted Hild the alewife about Wilfrith’s plans; Wulfrun of the reeve's croft said: 'You've been playing dumb long enough, stranger.'",
+  "mark": "interesting"
+ },
+ {
+  "label": "Aldred's actions are questioned",
+  "mark": "dull"
+ },
+ {
+  "label": "Working more land won't increase Beorn's wealth",
+  "mark": "dull"
+ },
+ {
+  "label": "Osric's well water has ripples",
+  "mark": "dull"
+ },
+ {
+  "label": "Godwin Thatch overstates the issue",
+  "mark": "dull"
+ },
+ {
+  "label": "Ceolwulf's pocketed wealth and helped family",
+  "mark": "interesting"
+ },
+ {
+  "label": "Beorn is reckless",
+  "mark": "dull"
+ },
+ {
+  "label": "The villagers have been so divided in their struggles that no one has dared to confront Lord Wulfhere directly.",
+  "mark": "unsure"
+ },
+ {
+  "label": "Oswin's Werburh opinion is irrelevant",
+  "mark": "dull"
+ },
+ {
+  "label": "Osric's power is suspicious",
+  "mark": "unsure"
+ },
+ {
+  "label": "Aldred Cotter owes half village",
+  "mark": "interesting"
+ },
+ {
+  "label": "Edric watches Aelfwynn closely",
+  "mark": "unsure"
+ },
+ {
+  "label": "Tostig Brook tried to get Aldred Cotter to help dig up more information",
+  "mark": "unsure"
+ },
+ {
+  "label": "Godwin the priest confronted Hereswith Dunstan's wife about her plan to clear Godwin's wife name",
+  "mark": "interesting"
+ },
+ {
+  "label": "Hild loves that spirit.",
+  "mark": "dull"
+ },
+ {
+  "label": "Sigeric Fenn confronted Aldred Cotter about his hesitation and motives",
+  "mark": "dull"
+ },
+ {
+  "label": "Whispers reveal the truth about what's really going on in the village.",
+  "mark": "dull"
+ },
+ {
+  "label": "Hild fears a fight with Wulfric",
+  "mark": "interesting"
+ },
+ {
+  "label": "The salt brought last season was not the usual amount.",
+  "mark": "unsure"
+ },
+ {
+  "label": "Chapel bell cracked",
+  "mark": "dull"
+ },
+ {
+  "label": "Aelfwynn has a strong will",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn loses coins drinking away half income",
+  "mark": "unsure"
+ },
+ {
+  "label": "Hild's tavern is a den",
+  "mark": "dull"
+ },
+ {
+  "label": "Tostig repairs own land",
+  "mark": "dull"
+ },
+ {
+  "label": "Oswin saw Aldred and Wilfrith talking",
+  "mark": "dull"
+ },
+ {
+  "label": "Eadburh shares hidden village news",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn conspires with the Witch-king",
+  "mark": "dull"
+ },
+ {
+  "label": "Hild and Aldred questioned him",
+  "mark": "dull"
+ },
+ {
+  "label": "Eadburh has coin to lend.",
+  "mark": "dull"
+ },
+ {
+  "label": "Fixing casks in an hour is a miracle.",
+  "mark": "dull"
+ },
+ {
+  "label": "Ale price",
+  "mark": "dull"
+ },
+ {
+  "label": "Cyneburh trusts Godwin more than some others.",
+  "mark": "dull"
+ },
+ {
+  "label": "Some individuals were looking for a reason to create conflict where there wasn't one.",
+  "mark": "dull"
+ },
+ {
+  "label": "Grain is going missing from larder",
+  "mark": "unsure"
+ },
+ {
+  "label": "Godgifu denies involvement with Aldred",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred Cotter takes tithe for himself",
+  "mark": "interesting"
+ },
+ {
+  "label": "Hereward argues with Wulfric about matter",
+  "mark": "dull"
+ },
+ {
+  "label": "The miller's actions are failing grain",
+  "mark": "dull"
+ },
+ {
+  "label": "Hild serves ale late",
+  "mark": "dull"
+ },
+ {
+  "label": "Grain lasts less time now",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred Cotter has not told",
+  "mark": "dull"
+ },
+ {
+  "label": "Ash tree near chapel well neglected",
+  "mark": "dull"
+ },
+ {
+  "label": "Wilfrith listens",
+  "mark": "dull"
+ },
+ {
+  "label": "Osgyth Fenn seeks a scapegoat",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred tends his own land",
+  "mark": "dull"
+ },
+ {
+  "label": "Someone, possibly Aldred, is trying to squeeze more gold out of the villagers' troubles.",
+  "mark": "interesting"
+ },
+ {
+  "label": "Leofren gets what's due",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred's grain shipments are more expensive",
+  "mark": "interesting"
+ },
+ {
+  "label": "Hereward saw him from market",
+  "mark": "dull"
+ },
+ {
+  "label": "Tax must be paid regardless of circumstances",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred's wife has a sick cow.",
+  "mark": "unsure"
+ },
+ {
+  "label": "Aldred's tolls are causing financial struggles for farmers.",
+  "mark": "interesting"
+ },
+ {
+  "label": "Trade fairs and markets in the east have been happening with goods and salt going missing.",
+  "mark": "dull"
+ },
+ {
+  "label": "Leofrun drinks at alehouse often",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn runs an alehouse with discrepancies",
+  "mark": "interesting"
+ },
+ {
+  "label": "Beorn of the fen tried to get Aelfwynn of the hollow to stand against Brihtric of the ash farm's plan to confront the trader about Beorn's silver claim",
+  "mark": "interesting"
+ },
+ {
+  "label": "Edric's farmwork struggles with poor harvest",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred's eyes are not trustworthy when discussing Sigeric.",
+  "mark": "dull"
+ },
+ {
+  "label": "Aelfwynn won't have enough grain",
+  "mark": "dull"
+ },
+ {
+  "label": "Stranger trespasses on land",
+  "mark": "unsure"
+ },
+ {
+  "label": "Hild evades Oswin",
+  "mark": "dull"
+ },
+ {
+  "label": "Barrel mix-up trumps barrel maker",
+  "mark": "dull"
+ },
+ {
+  "label": "Looking into the tavern will reveal what she wants.",
+  "mark": "dull"
+ },
+ {
+  "label": "Godwin's wife slipped out alehouse",
+  "mark": "unsure"
+ },
+ {
+  "label": "Aldred helps Hild's family after wife dies",
+  "mark": "dull"
+ },
+ {
+  "label": "Hild watches Aldred when he drinks at the tavern and knows there's more to his tax debt than just collecting it.",
+  "mark": "unsure"
+ },
+ {
+  "label": "Protection is not something a man can put up to keep beasts from doing what they please.",
+  "mark": "dull"
+ },
+ {
+  "label": "Wynflaed Hale confronted Hild Cotter about information about wild hogs",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred wastes grain on maintenance",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred is not taking responsibility",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn pays twice as much for grain as last year and owes Aldred Cotter silver.",
+  "mark": "interesting"
+ },
+ {
+  "label": "Dunstan says Wilfrith talks to Beorn",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn smiles when he wins",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred Cotter trades with Eadmund",
+  "mark": "dull"
+ },
+ {
+  "label": "Coin from strangers looks suspicious",
+  "mark": "dull"
+ },
+ {
+  "label": "Osgyth talks of Wilfrith",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfstan's farm was targeted by hogs",
+  "mark": "unsure"
+ },
+ {
+  "label": "Osgyth argues with Beorn over Dunstan",
+  "mark": "unsure"
+ },
+ {
+  "label": "Hild flirts with Wilfrith Wanderer",
+  "mark": "interesting"
+ },
+ {
+  "label": "The stranger is a debt collector.",
+  "mark": "unsure"
+ },
+ {
+  "label": "Leofrun handles grain deliveries poorly",
+  "mark": "unsure"
+ },
+ {
+  "label": "Wigmund Thatch tight-lipped about Eadburh",
+  "mark": "dull"
+ },
+ {
+  "label": "Edric's land fails",
+  "mark": "unsure"
+ },
+ {
+  "label": "Oswin has seen Wilfrith Wanderer behaving suspiciously around Godwin's wife.",
+  "mark": "interesting"
+ },
+ {
+  "label": "Beorn should be friends regardless occupation",
+  "mark": "dull"
+ },
+ {
+  "label": "Eadburh is getting too close to Hild",
+  "mark": "unsure"
+ },
+ {
+  "label": "Aldred's tolls are causing the village's grain stores to run low.",
+  "mark": "interesting"
+ },
+ {
+  "label": "The cow died on the field",
+  "mark": "dull"
+ },
+ {
+  "label": "A bad harvest season is what happens when grain prices drop.",
+  "mark": "dull"
+ },
+ {
+  "label": "Eadburh relies on cows for milk",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn drinks from alehouse nightly",
+  "mark": "dull"
+ },
+ {
+  "label": "Godgifu tries to cover Tostig",
+  "mark": "unsure"
+ },
+ {
+  "label": "Eastern traders are often looking for ways to make more coin.",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred referred to a rumor about mix-up",
+  "mark": "dull"
+ },
+ {
+  "label": "Oswin's fields are not cleared",
+  "mark": "dull"
+ },
+ {
+  "label": "Finger-pointing is common behavior in village",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn's family owes taxes, worries abound",
+  "mark": "interesting"
+ },
+ {
+  "label": "Aldred points fingers at others",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn sells grain for a penny",
+  "mark": "dull"
+ },
+ {
+  "label": "Aelfwynn stirs trouble in village",
+  "mark": "dull"
+ },
+ {
+  "label": "Lord Wulfhere spins tales",
+  "mark": "dull"
+ },
+ {
+  "label": "Cuthbert Ashby worries about his lands",
+  "mark": "dull"
+ },
+ {
+  "label": "Cuthbert doubts herself",
+  "mark": "dull"
+ },
+ {
+  "label": "Wheat blight, grain running low",
+  "mark": "unsure"
+ },
+ {
+  "label": "Hereward: Aldred Cotter's stone has worn out",
+  "mark": "dull"
+ },
+ {
+  "label": "Osgyth Fenn has been asking Aldred Cotter about why grain stores are empty",
+  "mark": "unsure"
+ },
+ {
+  "label": "Osric Marsh died over Cuthbert Ashby lands",
+  "mark": "interesting"
+ },
+ {
+  "label": "Tostig recalls Godgifu saying she avoids taking lives, only bearing the weight of them.",
+  "mark": "dull"
+ },
+ {
+  "label": "Wynflaed speaks too loudly",
+  "mark": "dull"
+ },
+ {
+  "label": "Tostig Brook confronted Wynflaed Hale about clearing misunderstandings about Osric and Wynflaed's troubles",
+  "mark": "dull"
+ },
+ {
+  "label": "Oswin's land tree rots",
+  "mark": "dull"
+ },
+ {
+  "label": "Being a farmer is hard work and long nights.",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfstan loses support over Aldred Cotter",
+  "mark": "unsure"
+ },
+ {
+  "label": "Wilfrith is untrustworthy.",
+  "mark": "interesting"
+ },
+ {
+  "label": "Aldred withholds true details about what happened",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn is not paid for his thoughts.",
+  "mark": "dull"
+ },
+ {
+  "label": "Hogs cause problems on farms",
+  "mark": "dull"
+ },
+ {
+  "label": "Eadmund says old well rusts stream",
+  "mark": "dull"
+ },
+ {
+  "label": "Edric of the cottages confronted Hild the alewife about her plan for Edric's share",
+  "mark": "interesting"
+ },
+ {
+  "label": "Godgifu's limp",
+  "mark": "dull"
+ },
+ {
+  "label": "Brihtric: The miller's words don't carry much weight",
+  "mark": "dull"
+ },
+ {
+  "label": "The villagers are lashing out at Tostig because they're scared of rumors he spread.",
+  "mark": "interesting"
+ },
+ {
+  "label": "Aelfwynn looks into it",
+  "mark": "dull"
+ },
+ {
+  "label": "Lord Wulfhere displeased with steward",
+  "mark": "interesting"
+ },
+ {
+  "label": "Cuthbert asked Aldred about his fields",
+  "mark": "dull"
+ },
+ {
+  "label": "Godwin's actions are driven by Wilfrith",
+  "mark": "dull"
+ },
+ {
+  "label": "Leofrun drinks ale excessively",
+  "mark": "unsure"
+ },
+ {
+  "label": "Wild hogs rooted up Wulfstan Hale's strip of the fields",
+  "mark": "unsure"
+ },
+ {
+  "label": "Aelfwynn Marsh tried to get Wynflaed Hale to stand against Aldred Cotter's plan to make Aelfwynn help with hogs",
+  "mark": "unsure"
+ },
+ {
+  "label": "The cart never came because traders care more about lining their own pockets than helping villagers with what they need most.",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred's words harmed her mind",
+  "mark": "dull"
+ },
+ {
+  "label": "Oswin defends those who speak",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfric was cleared by charity",
+  "mark": "dull"
+ },
+ {
+  "label": "Taxes were withheld, and iron-tasting water came from within their own walls.",
+  "mark": "unsure"
+ },
+ {
+  "label": "Hild Cotter's actions will bring shame",
+  "mark": "dull"
+ },
+ {
+  "label": "Millers toll paid more by miller",
+  "mark": "dull"
+ },
+ {
+  "label": "Aelfwynn defends Leofren",
+  "mark": "dull"
+ },
+ {
+  "label": "Hereswith observes Aldred Cotter's behavior lately.",
+  "mark": "dull"
+ },
+ {
+  "label": "Hereswith and Dunstan not truthful",
+  "mark": "interesting"
+ },
+ {
+  "label": "Godwin is weighed down",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfhere needs salt for Martinmas",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfrun's cow died, water's gone bad",
+  "mark": "unsure"
+ },
+ {
+  "label": "Favoritism is going on in the lord's hall.",
+  "mark": "interesting"
+ },
+ {
+  "label": "Osyth's grain barely lasts winter",
+  "mark": "dull",
+  "grain": true
+ },
+ {
+  "label": "Eadburh Reeve and Wulfstan Hale is involved in Saethryth Fenn's mix-up with the grain.",
+  "mark": "dull"
+ },
+ {
+  "label": "Godwin's wife did not send grain",
+  "mark": "unsure"
+ },
+ {
+  "label": "Osgyth convinced Aldred to take action regarding the late grain",
+  "mark": "unsure"
+ },
+ {
+  "label": "Wulfric farms at night",
+  "mark": "dull"
+ },
+ {
+  "label": "Oswin spreads rumors about Beorn",
+  "mark": "interesting"
+ },
+ {
+  "label": "Eadgyth is trying to use his work with strangers against him.",
+  "mark": "unsure"
+ },
+ {
+  "label": "Edric is blamed for mistakes",
+  "mark": "dull"
+ },
+ {
+  "label": "Tostig is bothered by Godgifu Thatch",
+  "mark": "dull"
+ },
+ {
+  "label": "Eadburh repeats rumor of Eadburh",
+  "mark": "dull"
+ },
+ {
+  "label": "Salt cart linked to Wulfstan",
+  "mark": "unsure"
+ },
+ {
+  "label": "Osric fails, crops are cursed",
+  "mark": "unsure"
+ },
+ {
+  "label": "Brihtric: The villagers will turn on her if Wilfrith Wanderer's name is dragged through the mud again.",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred's business will fail",
+  "mark": "dull"
+ },
+ {
+  "label": "Wilfrith Wanderer confronted Aelfwynn Marsh about Hild and the hogs",
+  "mark": "dull"
+ },
+ {
+  "label": "Edric Cotter troubles Eadmund",
+  "mark": "dull"
+ },
+ {
+  "label": "Grain stores are infested with rats",
+  "mark": "dull",
+  "grain": true
+ },
+ {
+  "label": "A neighbor who can't help will be left with an unfulfilled request.",
+  "mark": "dull"
+ },
+ {
+  "label": "Osgyth ignores Eadgyth's concerns",
+  "mark": "dull"
+ },
+ {
+  "label": "Iron in water tastes bitter",
+  "mark": "dull"
+ },
+ {
+  "label": "Hild departed, reason unknown",
+  "mark": "unsure"
+ },
+ {
+  "label": "Bandits and poor harvests plague us",
+  "mark": "dull"
+ },
+ {
+  "label": "Storm destroyed crops, food supply affected",
+  "mark": "dull",
+  "grain": true
+ },
+ {
+  "label": "Edric's words were too smooth",
+  "mark": "unsure"
+ },
+ {
+  "label": "Beorn's traders are well-behaved",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfstan and Eadburh argue over crops",
+  "mark": "unsure"
+ },
+ {
+  "label": "Traders bring less gold",
+  "mark": "dull"
+ },
+ {
+  "label": "Oswin farms successfully",
+  "mark": "dull"
+ },
+ {
+  "label": "Sigeric: You've always thought she was one for careful words and calculated smiles - but now I'm wondering if there's something more at play with Leofrun than just a well-reasoned head on her shoulders.",
+  "mark": "dull"
+ },
+ {
+  "label": "Hild observes wild hogs eating food",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred Cotter plants recklessly",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred has a grudge against Beorn",
+  "mark": "interesting"
+ },
+ {
+  "label": "Hild runs tavern",
+  "mark": "dull"
+ },
+ {
+  "label": "Godwin Marsh would invite the whole village over for a feast if he was one for company and warmth.",
+  "mark": "dull"
+ },
+ {
+  "label": "The same thing that has got her sniffing around the mix-up business.",
+  "mark": "dull"
+ },
+ {
+  "label": "Food-rent not distributed fairly among all members",
+  "mark": "interesting"
+ },
+ {
+  "label": "Wulfric practices strange rituals at night",
+  "mark": "interesting"
+ },
+ {
+  "label": "The talk about Ceolwulf has been flowing freely since then.",
+  "mark": "dull"
+ },
+ {
+  "label": "Sigeric Fenn confronted Wynflaed Hale about clearing misunderstandings between Wynflaed and Tostig",
+  "mark": "dull"
+ },
+ {
+  "label": "Osgyth has seen wild hogs targeting their fields on purpose.",
+  "mark": "dull"
+ },
+ {
+  "label": "The stranger knows something they don't",
+  "mark": "dull"
+ },
+ {
+  "label": "Bread consumption has increased",
+  "mark": "dull"
+ },
+ {
+  "label": "Godgifu's involvement requires personal gain.",
+  "mark": "dull"
+ },
+ {
+  "label": "Wynflaed Hereward's wife confronted Aelfwynn of the hollow about Beorn's drinking habits and losses",
+  "mark": "unsure"
+ },
+ {
+  "label": "Aldred's actions and salt shortage",
+  "mark": "dull"
+ },
+ {
+  "label": "Martinmas debts are unpaid by coin.",
+  "mark": "unsure"
+ },
+ {
+  "label": "Oswin avoids trouble when convenient",
+  "mark": "dull"
+ },
+ {
+  "label": "Alehouse conversations stay in alehouse",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn knows something others do not",
+  "mark": "dull"
+ },
+ {
+  "label": "Nuneaton grain sacks are different",
+  "mark": "dull"
+ },
+ {
+  "label": "Pointing out problems only leads to more trouble for others.",
+  "mark": "dull"
+ },
+ {
+  "label": "Osgyth Beorn's wife confronted Aelfwynn of the hollow about who accused Wilfrith",
+  "mark": "unsure"
+ },
+ {
+  "label": "Strangers are kept at arm's length",
+  "mark": "dull"
+ },
+ {
+  "label": "Crops are blighted by the blight",
+  "mark": "dull",
+  "grain": true
+ },
+ {
+  "label": "Eadburh makes accurate claims about her work",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfstan Hale and 3 others drove Hild Cotter out of Ashwick",
+  "mark": "interesting"
+ },
+ {
+  "label": "Troubles that need deflection are usually the ones he is most concerned about.",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn: The traders are slippery and false.",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfric knows something about the forest",
+  "mark": "dull"
+ },
+ {
+  "label": "Wynflaed poisons the well water",
+  "mark": "interesting"
+ },
+ {
+  "label": "Saethryth drinks trouble",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfrun, distracted from her fields",
+  "mark": "dull"
+ },
+ {
+  "label": "Grain stores are running low",
+  "mark": "dull",
+  "grain": true
+ },
+ {
+  "label": "Godgifu carries emotional weight",
+  "mark": "dull"
+ },
+ {
+  "label": "Godwin's wife will bring trouble",
+  "mark": "dull"
+ },
+ {
+  "label": "A market is coming",
+  "mark": "dull"
+ },
+ {
+  "label": "Leofrun Ashby at old well",
+  "mark": "dull"
+ },
+ {
+  "label": "Godwin pays rent to God",
+  "mark": "dull"
+ },
+ {
+  "label": "Godgifu fears Aldred, Eadburh gossip",
+  "mark": "dull"
+ },
+ {
+  "label": "Hild knows Aldred's dealings",
+  "mark": "dull"
+ },
+ {
+  "label": "Wynflaed's lands near stream have failed",
+  "mark": "unsure"
+ },
+ {
+  "label": "Edric's family receives aid from Hild",
+  "mark": "dull"
+ },
+ {
+  "label": "Tostig thought it couldn't stay hidden if the whole village talked about it.",
+  "mark": "dull"
+ },
+ {
+  "label": "The village has waited for years without complaining.",
+  "mark": "dull"
+ },
+ {
+  "label": "Hild offers kindness",
+  "mark": "dull"
+ },
+ {
+  "label": "Oswin: The fields haven't been ravaged yet",
+  "mark": "dull"
+ },
+ {
+  "label": "Wigmund's farm fails; poor luck",
+  "mark": "unsure"
+ },
+ {
+  "label": "Beorn is a giant",
+  "mark": "dull"
+ },
+ {
+  "label": "Eadburh talks at alehouse",
+  "mark": "dull"
+ },
+ {
+  "label": "The barrel mix-up is not the whole story.",
+  "mark": "dull"
+ },
+ {
+  "label": "Osgyth argues with Beorn over salt cart",
+  "mark": "unsure"
+ },
+ {
+  "label": "Wulfric's tenants are collecting grain at night",
+  "mark": "unsure"
+ },
+ {
+  "label": "Beorn protects his own interests",
+  "mark": "dull"
+ },
+ {
+  "label": "Wild hogs are looking for food",
+  "mark": "dull"
+ },
+ {
+  "label": "Wilfrith Wanderer brings cloth and wool",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfrun, Hereward work late nights",
+  "mark": "dull"
+ },
+ {
+  "label": "Traders avoid village due to lack of salt",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred Cotter has something hidden",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred's goods may come with a price",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred trades goods eastbound",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred Cotter tight-lipped about his work",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn fixes casks poorly",
+  "mark": "dull"
+ },
+ {
+  "label": "A poor harvest will be one less burden on the rest of the villagers this winter.",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred values good business from strangers.",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred was on Edric's side",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfric fears Wilfrith Wanderer",
+  "mark": "dull"
+ },
+ {
+  "label": "Debts won't increase grain supplies",
+  "mark": "dull"
+ },
+ {
+  "label": "Wilfrith's new apprentice made Aelfwynn's ears perk up",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfstan's lands were damaged by hogs",
+  "mark": "unsure"
+ },
+ {
+  "label": "Aldred the smith questioned Wulfrun of the reeve's croft hard about what she knows about Wilfrith's involvement in the plot",
+  "mark": "dull"
+ },
+ {
+  "label": "Lord's steward asks about low fields",
+  "mark": "dull"
+ },
+ {
+  "label": "Werburh: Someone else is involved in missing salt",
+  "mark": "dull"
+ },
+ {
+  "label": "Grain stores are not much",
+  "mark": "dull",
+  "grain": true
+ },
+ {
+  "label": "Tax collectors' silence speaks poorly of villagers",
+  "mark": "dull"
+ },
+ {
+  "label": "Eadburh troubles Wynflaed",
+  "mark": "dull"
+ },
+ {
+  "label": "Aelfwynn Marsh and Tostig Brook discussed their approaches to Wynflaed's disappearance",
+  "mark": "unsure"
+ },
+ {
+  "label": "Godwin admires Osric's land management",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn looks tight and tense",
+  "mark": "dull"
+ },
+ {
+  "label": "The wild hogs could have been kept under better control than they were.",
+  "mark": "dull"
+ },
+ {
+  "label": "Osgyth spreads rumors about Beorn",
+  "mark": "interesting"
+ },
+ {
+  "label": "Hild: The alehouse larder is empty",
+  "mark": "dull",
+  "grain": true
+ },
+ {
+  "label": "Aldred's tolls have gone up again this year.",
+  "mark": "interesting"
+ },
+ {
+  "label": "Leofrun deflects attention from her shortcomings",
+  "mark": "dull"
+ },
+ {
+  "label": "Sigeric Fenn drinks too much",
+  "mark": "unsure"
+ },
+ {
+  "label": "Aldred Cotter should look at himself",
+  "mark": "dull"
+ },
+ {
+  "label": "Eadburh's tale contains more than Wynflaed knows",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfstan should be consulted about land dispute",
+  "mark": "unsure"
+ },
+ {
+  "label": "Aldred Cotter confronted Cuthbert Ashby about Wynflaed's disappearance and your refusal",
+  "mark": "unsure"
+ },
+ {
+  "label": "Wilfrith traders should take responsibility",
+  "mark": "dull"
+ },
+ {
+  "label": "Osgyth remembers old millstone was good enough",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfstan treats Hild unfairly",
+  "mark": "interesting"
+ },
+ {
+  "label": "Godwin inquires about alehouse, Hild's husband",
+  "mark": "dull"
+ },
+ {
+  "label": "Some villagers are willing to let others do the work for them.",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn's welcome for strangers always makes him think of Beorn's welcome for strangers.",
+  "mark": "dull"
+ },
+ {
+  "label": "Edric drove Hereswith Dunstan's wife and her kin out of Ashwick, Hereswith's kin standing in the way",
+  "mark": "interesting"
+ },
+ {
+  "label": "Saethryth: Someone must have taken it.",
+  "mark": "dull"
+ },
+ {
+  "label": "Osric spreads rumors",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfric of the reeve's croft has been asking Oswin of the marsh about Beorn's alehouse spending habits closely",
+  "mark": "unsure"
+ },
+ {
+  "label": "Mildrith and Hild Cotter answered for Aldred Cotter's hesitation",
+  "mark": "dull"
+ },
+ {
+  "label": "Godwin's anger is related to Hild.",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred Cotter gets rich from trade",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfric prioritizes his own financial interests over the well-being of neighbors' children.",
+  "mark": "interesting"
+ },
+ {
+  "label": "Beorn talks little, keeps quiet",
+  "mark": "dull"
+ },
+ {
+  "label": "Storekeeper fails inventory, incompetent",
+  "mark": "unsure"
+ },
+ {
+  "label": "Wulfstan's information is untrustworthy",
+  "mark": "interesting"
+ },
+ {
+  "label": "Aelfwynn of the hollow doubts rumor",
+  "mark": "dull"
+ },
+ {
+  "label": "The lord owes taxes, and so does he",
+  "mark": "dull"
+ },
+ {
+  "label": "Oswin heard Hild Cotter saying that Beorn used to sit with Eadburh Thatch after her cow died in the night.",
+  "mark": "unsure"
+ },
+ {
+  "label": "Leofrun Ashby has joined Aldred Cotter to stand against Hild Cotter's plan to get Aldred to act",
+  "mark": "dull"
+ },
+ {
+  "label": "Osgyth spoke out against Aldred's grain",
+  "mark": "dull"
+ },
+ {
+  "label": "Bebba has heard Wilfrith Wanderer tell tales of far-off lands by the fire at their table.",
+  "mark": "dull"
+ },
+ {
+  "label": "Grain shipments have not arrived yet",
+  "mark": "dull",
+  "grain": true
+ },
+ {
+  "label": "Harvest failure will increase taxes",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred Cotter takes risks for better prices",
+  "mark": "dull"
+ },
+ {
+  "label": "Edric's impertinence will not be tolerated",
+  "mark": "dull"
+ },
+ {
+  "label": "Wilfrith Wanderer would not let stolen",
+  "mark": "dull"
+ },
+ {
+  "label": "Malice towards others.",
+  "mark": "dull"
+ },
+ {
+  "label": "Eadmund hides something",
+  "mark": "dull"
+ },
+ {
+  "label": "Godwin Thatch has ulterior motives",
+  "mark": "dull"
+ },
+ {
+  "label": "Oswin Thatch confronted Eadburh Reeve about Aldred Cotter and strangers",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred's face is a sign of guilt.",
+  "mark": "dull"
+ },
+ {
+  "label": "The marsh will rise",
+  "mark": "dull"
+ },
+ {
+  "label": "Farmers attacked first may have been unlucky",
+  "mark": "dull"
+ },
+ {
+  "label": "Wigmund: Maybe it means someone in our village knows more than they're letting on.",
+  "mark": "dull"
+ },
+ {
+  "label": "Lord Wulfhere's taxes are eating resources",
+  "mark": "unsure"
+ },
+ {
+  "label": "Leofrun, cold temperatures, talking",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn knows nothing of missing cart",
+  "mark": "dull"
+ },
+ {
+  "label": "Osgyth: Beorn looks at his wife",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulrun stirs trouble",
+  "mark": "dull"
+ },
+ {
+  "label": "The steward took grain from their stores.",
+  "mark": "interesting"
+ },
+ {
+  "label": "Wynflaed's fields failed",
+  "mark": "unsure"
+ },
+ {
+  "label": "Leofrun needs more grain",
+  "mark": "dull",
+  "grain": true
+ },
+ {
+  "label": "Hild suspects irregularities with stores",
+  "mark": "unsure"
+ },
+ {
+  "label": "Aldred's actions are influenced by the village's struggles with the harvest and tax payments.",
+  "mark": "dull"
+ },
+ {
+  "label": "Edric worries about food-rent",
+  "mark": "dull",
+  "grain": true
+ },
+ {
+  "label": "The villagers were already making up stories about it before he even played.",
+  "mark": "dull"
+ },
+ {
+  "label": "Saethryth covers for her household",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred Cotter troubles folk",
+  "mark": "dull"
+ },
+ {
+  "label": "Godwin talks too much.",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn has few goods on wagon",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred digs past",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred's family will go hungry",
+  "mark": "unsure"
+ },
+ {
+  "label": "Tostig gathers secrets from wise ones",
+  "mark": "dull"
+ },
+ {
+  "label": "Lord Wulfhere imposes heavy taxes",
+  "mark": "unsure"
+ },
+ {
+  "label": "Saethryth reads too much into that",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred Cotter's goods have been more expensive since eastern traders passed through.",
+  "mark": "interesting"
+ },
+ {
+  "label": "Aldred hides Tostig's rebellion plans",
+  "mark": "interesting"
+ },
+ {
+  "label": "Aldred is short-tempered",
+  "mark": "dull"
+ },
+ {
+  "label": "Eadmund was murdered",
+  "mark": "interesting"
+ },
+ {
+  "label": "Rumors about his behavior are being used",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred tight-lipped about harvest",
+  "mark": "dull"
+ },
+ {
+  "label": "Hereward and Wynflaed carry grain sacks",
+  "mark": "dull"
+ },
+ {
+  "label": "Steward talks to Eadburh's husband",
+  "mark": "dull"
+ },
+ {
+  "label": "Godwin Marsh talks to villagers",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn best among all villagers, which may lead her to notice his trouble more often.",
+  "mark": "dull"
+ },
+ {
+  "label": "Hild is tight-lipped about Wulfrun",
+  "mark": "dull"
+ },
+ {
+  "label": "Osric is a farmer like Wulfstan.",
+  "mark": "dull"
+ },
+ {
+  "label": "Strangers view villagers as charity",
+  "mark": "dull"
+ },
+ {
+  "label": "The tax is eating into their crops.",
+  "mark": "dull"
+ },
+ {
+  "label": "Cuthbert points fingers at others",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfric hides something, his honor taints him",
+  "mark": "dull"
+ },
+ {
+  "label": "Ceolwulf takes his duties seriously.",
+  "mark": "dull"
+ },
+ {
+  "label": "Hild cares for Wulfstan deeply",
+  "mark": "unsure"
+ },
+ {
+  "label": "The stranger looked sharp about cart",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred has already been asked about traders' disputes",
+  "mark": "dull"
+ },
+ {
+  "label": "The tax collectors are more careful with words than he was when the harvest failed last year.",
+  "mark": "dull"
+ },
+ {
+  "label": "A stranger would not be at their well.",
+  "mark": "dull"
+ },
+ {
+  "label": "Wynflaed: The land troubles us",
+  "mark": "dull"
+ },
+ {
+  "label": "Edric knows Aldred works late plots",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred's strip trampled by hogs",
+  "mark": "unsure"
+ },
+ {
+  "label": "Eadburh failed to get Oswin Thatch to admit or deny involvement",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred asserts someone else hunts crops",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred posts before winter sets in",
+  "mark": "dull"
+ },
+ {
+  "label": "Godgifu: The traders from the east swindle",
+  "mark": "dull"
+ },
+ {
+  "label": "Dunstan denies someone cursed",
+  "mark": "dull"
+ },
+ {
+  "label": "Edric supposes stranger wants to start",
+  "mark": "dull"
+ },
+ {
+  "label": "Osgyth doubts Hild's judgment",
+  "mark": "dull"
+ },
+ {
+  "label": "Oswald's strange behavior",
+  "mark": "dull"
+ },
+ {
+  "label": "Hild serves ale more often",
+  "mark": "dull"
+ },
+ {
+  "label": "Godwin Thatch hasn't touched his fields all season.",
+  "mark": "unsure"
+ },
+ {
+  "label": "Aldred and his wife lie about Beorn's traders",
+  "mark": "interesting"
+ },
+ {
+  "label": "Stranger's alehouse visits reveal honesty",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfric talks of impending doom",
+  "mark": "dull"
+ },
+ {
+  "label": "Harvest failure is a communal burden",
+  "mark": "dull"
+ },
+ {
+  "label": "Hogs raid farms",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred spins the truth about work",
+  "mark": "dull"
+ },
+ {
+  "label": "Strangers at alehouse",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn's bones are not warmed",
+  "mark": "dull"
+ },
+ {
+  "label": "Hereward's family troubles",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfric reeves are strict",
+  "mark": "dull"
+ },
+ {
+  "label": "The well no longer smells of iron.",
+  "mark": "dull"
+ },
+ {
+  "label": "People from the east are coming",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred says Wilfrith is a stranger",
+  "mark": "dull"
+ },
+ {
+  "label": "Hild's beer runs low",
+  "mark": "dull"
+ },
+ {
+  "label": "Wynflaed's emotions are misjudged",
+  "mark": "dull"
+ },
+ {
+  "label": "Hild keeps jar full",
+  "mark": "dull"
+ },
+ {
+  "label": "Hereswith struggles to keep up with her own harvest this year.",
+  "mark": "dull",
+  "grain": true
+ },
+ {
+  "label": "Aldred Cotter cheats coin",
+  "mark": "interesting"
+ },
+ {
+  "label": "Aldred's strangers stir Wigmund's ire",
+  "mark": "unsure"
+ },
+ {
+  "label": "Lord Edgar's steward embezzles village funds",
+  "mark": "interesting"
+ },
+ {
+  "label": "Edric wants to know the river's source",
+  "mark": "dull"
+ },
+ {
+  "label": "Cuthbert Ashby joined Wulfstan's plan, along with Oswin Thatch, to confront Hild",
+  "mark": "unsure"
+ },
+ {
+  "label": "Edric oversees construction projects",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred's business acumen is questionable for Wulfric.",
+  "mark": "dull"
+ },
+ {
+  "label": "Strangers asked for salt and goods without leaving with any.",
+  "mark": "dull"
+ },
+ {
+  "label": "Wild hogs rooted up Edric Cotter's strip of the fields",
+  "mark": "unsure"
+ },
+ {
+  "label": "Hild questions are not thorough enough",
+  "mark": "dull"
+ },
+ {
+  "label": "Osgyth Beorn's wife knows Beorn's alehouse spending habits closely (failed)",
+  "mark": "dull"
+ },
+ {
+  "label": "Hild is unsafe at home",
+  "mark": "unsure"
+ },
+ {
+  "label": "Aldred's wife will whip up something tasty for their guests if they get the firewood chopped and ready.",
+  "mark": "dull"
+ },
+ {
+  "label": "Brihtric has seen better summers for less in the past.",
+  "mark": "dull"
+ },
+ {
+  "label": "Eadburh is too busy with the harvest.",
+  "mark": "dull"
+ },
+ {
+  "label": "Oswin: Aldred cuts corners on ironwork",
+  "mark": "interesting"
+ },
+ {
+  "label": "Aldred Cotter has unsavory patrons",
+  "mark": "dull"
+ },
+ {
+  "label": "Hogs are most active when there's grain around",
+  "mark": "dull"
+ },
+ {
+  "label": "The stranger lends a hand",
+  "mark": "dull"
+ },
+ {
+  "label": "Wild hogs are telling the truth",
+  "mark": "dull"
+ },
+ {
+  "label": "Lord gave Wilfrith a gift",
+  "mark": "unsure"
+ },
+ {
+  "label": "The tax collectors take most of what's left after paying for goods.",
+  "mark": "dull"
+ },
+ {
+  "label": "Oswin: Wilfrith Wanderer's promises are empty",
+  "mark": "interesting"
+ },
+ {
+  "label": "Hild Cotter sees things clearly",
+  "mark": "dull"
+ },
+ {
+  "label": "Godgifu Godwin's wife confronted Oswin of the marsh about Aldred's name",
+  "mark": "dull"
+ },
+ {
+  "label": "Ceolwulf observes people sitting at tables",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred Cotter is acting desperate.",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn's late-night dealings are causing trouble for us.",
+  "mark": "dull"
+ },
+ {
+  "label": "Grain prices are lower now",
+  "mark": "dull"
+ },
+ {
+  "label": "Saethryth struggles, family hides it",
+  "mark": "unsure"
+ },
+ {
+  "label": "Oswin has seen the poor harvest",
+  "mark": "dull"
+ },
+ {
+  "label": "Hereward knows more than he lets on",
+  "mark": "dull"
+ },
+ {
+  "label": "Godwin holds back land for his family.",
+  "mark": "unsure"
+ },
+ {
+  "label": "Hild speaks little of her husband",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred owes taxes, Hild Cotter spreads gossip",
+  "mark": "interesting"
+ },
+ {
+  "label": "Traders from east arrive last harvest",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred knew something all along.",
+  "mark": "dull"
+ },
+ {
+  "label": "Tostig seeks Eadburh's secrets",
+  "mark": "unsure"
+ },
+ {
+  "label": "Aelfwynn Marsh questioned Aldred Cotter hard about Saethryth’s innocence and Hild’s name",
+  "mark": "dull"
+ },
+ {
+  "label": "Eadburh might be talking about something that has been too afraid to say.",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred works for credit, causes stress",
+  "mark": "dull"
+ },
+ {
+  "label": "Luck may be a factor in current situation",
+  "mark": "dull"
+ },
+ {
+  "label": "Osgyth has seen Tostig and Aelfwynn questioning Aldred Cotter about her husband's death.",
+  "mark": "unsure"
+ },
+ {
+  "label": "Dunstan Brook pleases Lord Wulfhere",
+  "mark": "dull"
+ },
+ {
+  "label": "Godwin overestimates others' actions",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred would not let his son get into trouble.",
+  "mark": "dull"
+ },
+ {
+  "label": "Godgifu pale",
+  "mark": "dull"
+ },
+ {
+  "label": "The village is fertile",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn's restlessness spreads blame",
+  "mark": "dull"
+ },
+ {
+  "label": "Godgifu Thatch broke with Osgyth Brook over how to resolve the mix-up",
+  "mark": "unsure"
+ },
+ {
+  "label": "Godwin: People who take care of their own lands shouldn't be looking to others for help.",
+  "mark": "dull"
+ },
+ {
+  "label": "Cyneburh was flushed-faced at alehouse",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred trades with Edric Cotter",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred Cotter's decision will not wait",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfric of the reeve's croft tried to get Wynflaed Hereward's wife to stand against Hereward of the hollow's plan to clear Wulfric's name",
+  "mark": "dull"
+ },
+ {
+  "label": "Truth lies in plain sight",
+  "mark": "dull"
+ },
+ {
+  "label": "Tostig takes blame",
+  "mark": "dull"
+ },
+ {
+  "label": "Edric has arrangement with Wulfhere",
+  "mark": "unsure"
+ },
+ {
+  "label": "Lord Wulfhere's influence will hinder listening",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred Cotter refused to join Tostig Brook to clear up misunderstandings about Wynflaed",
+  "mark": "dull"
+ },
+ {
+  "label": "Half a bushel grain missing all season",
+  "mark": "unsure"
+ },
+ {
+  "label": "Osgyth meets Sigeric Fenn secretly",
+  "mark": "interesting"
+ },
+ {
+  "label": "The men from the north who lodge here by the fire know where his coins have gone.",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred advises poorly on barley planting",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred's thoughts on farming are unknown",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn Fenn lets wild hogs into his fields",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfstan's heart does not match his influence",
+  "mark": "dull"
+ },
+ {
+  "label": "Bebba struggles with poor crops",
+  "mark": "dull",
+  "grain": true
+ },
+ {
+  "label": "Godwin saw Eastmarch traders",
+  "mark": "dull"
+ },
+ {
+  "label": "Eadgifu takes in remedies",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfrun is vindictive.",
+  "mark": "unsure"
+ },
+ {
+  "label": "Hild sounds alarm about trouble",
+  "mark": "dull"
+ },
+ {
+  "label": "Barley is not growing right",
+  "mark": "dull",
+  "grain": true
+ },
+ {
+  "label": "Salt shortage causes poor harvest",
+  "mark": "dull"
+ },
+ {
+  "label": "Brihtric: Folk point fingers at troubles",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn talks of eastern spices",
+  "mark": "dull"
+ },
+ {
+  "label": "Something that no one else does.",
+  "mark": "dull"
+ },
+ {
+  "label": "A new tax or the mill's work may be the cause of higher tolls.",
+  "mark": "dull"
+ },
+ {
+  "label": "Godwin Marsh steals cartloads of salt",
+  "mark": "interesting"
+ },
+ {
+  "label": "Aldred mixed barrels with old water",
+  "mark": "unsure"
+ },
+ {
+  "label": "The village is currently facing troubles such as crop failures and disease.",
+  "mark": "dull"
+ },
+ {
+  "label": "Brihtric faults our farming skills",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred Cotter died of the sickness",
+  "mark": "unsure"
+ },
+ {
+  "label": "Untended land",
+  "mark": "dull"
+ },
+ {
+  "label": "The traders from last summer did not receive their salt on time.",
+  "mark": "dull"
+ },
+ {
+  "label": "Sickness can come from uncontrollable factors.",
+  "mark": "dull"
+ },
+ {
+  "label": "Aelfwynn thinks Osric knows hidden spring",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred does it for himself",
+  "mark": "dull"
+ },
+ {
+  "label": "Cotters struggle with hordes",
+  "mark": "dull"
+ },
+ {
+  "label": "Bandits are on that road",
+  "mark": "dull"
+ },
+ {
+  "label": "Wynflaed has been not knowing the whole story about Aldred.",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn: Eastern traders play with words",
+  "mark": "dull"
+ },
+ {
+  "label": "Many villagers are too distracted by their own problems to pay much heed to her warnings.",
+  "mark": "dull"
+ },
+ {
+  "label": "Edric's daughter has a hand in Hild's sudden change in pricing behavior.",
+  "mark": "unsure"
+ },
+ {
+  "label": "The miller is doing well financially.",
+  "mark": "dull"
+ },
+ {
+  "label": "Wilfrith asks too many questions",
+  "mark": "dull"
+ },
+ {
+  "label": "Sigeric spends time at alehouse",
+  "mark": "dull"
+ },
+ {
+  "label": "Hild's temper",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred raises prices yearly",
+  "mark": "interesting"
+ },
+ {
+  "label": "Crops failed at the village",
+  "mark": "dull",
+  "grain": true
+ },
+ {
+  "label": "Hild argues with customers over prices",
+  "mark": "unsure"
+ },
+ {
+  "label": "Hild's and Aldred's fields are trampled by hogs",
+  "mark": "unsure"
+ },
+ {
+  "label": "Beorn's alehouse visits may involve clandestine meetings.",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred takes in credit, farm looks good",
+  "mark": "dull"
+ },
+ {
+  "label": "Farmers are making excuses for not paying taxes",
+  "mark": "dull"
+ },
+ {
+  "label": "Eadburh Reeve denies Sigeric aid",
+  "mark": "unsure"
+ },
+ {
+  "label": "Alewife's husband is straightforward",
+  "mark": "dull"
+ },
+ {
+  "label": "Hereward's web of lies",
+  "mark": "interesting"
+ },
+ {
+  "label": "Aldred Cotter's millstone, taxes unpaid with grain",
+  "mark": "dull"
+ },
+ {
+  "label": "Wilfrith Wanderer heard talk from neighbors",
+  "mark": "dull"
+ },
+ {
+  "label": "Tostig stirs trouble in our village",
+  "mark": "dull"
+ },
+ {
+  "label": "Wilfrith Wanderer has village's best interests",
+  "mark": "dull"
+ },
+ {
+  "label": "Ceolwulf took grain for himself",
+  "mark": "interesting"
+ },
+ {
+  "label": "Saethryth seeks something bad for all",
+  "mark": "dull"
+ },
+ {
+  "label": "Wilfrith boasts about his travels and wealth",
+  "mark": "dull"
+ },
+ {
+  "label": "Leofrun Brook has joined Hild Cotter to drive wild hogs away",
+  "mark": "dull"
+ },
+ {
+  "label": "Travelers with unknown knowledge spin yarns",
+  "mark": "dull"
+ },
+ {
+  "label": "Hereward sees more folk now",
+  "mark": "dull"
+ },
+ {
+  "label": "Poor grain storage troubles Eadburh",
+  "mark": "dull",
+  "grain": true
+ },
+ {
+  "label": "Rumors and idle chatter surround the lord",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred eats Wulfric's land",
+  "mark": "interesting"
+ },
+ {
+  "label": "Aldred works for credit",
+  "mark": "dull"
+ },
+ {
+  "label": "Brihtric: Eadburh hides pain behind smile",
+  "mark": "dull"
+ },
+ {
+  "label": "Eadgyth Hale confronted Aelfwynn Marsh about Aldred Cotter taking strangers",
+  "mark": "dull"
+ },
+ {
+  "label": "Wilfrith has not brought goods with Hereward",
+  "mark": "dull"
+ },
+ {
+  "label": "Someone not fixing boundaries",
+  "mark": "dull"
+ },
+ {
+  "label": "Wynflaed could have done better",
+  "mark": "dull"
+ },
+ {
+  "label": "Godgifu is devoted at chapel services.",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred didn't fix his fields",
+  "mark": "dull"
+ },
+ {
+  "label": "Aelfwynn's actions will lead to more problems than benefits.",
+  "mark": "dull"
+ },
+ {
+  "label": "Hogs eat good land",
+  "mark": "dull"
+ },
+ {
+  "label": "Godgifu Thatch is being too hard on her brother Oswin for those swindling villagers.",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred hoards grain prices rise",
+  "mark": "interesting"
+ },
+ {
+  "label": "Godgifu may be secretly using their well.",
+  "mark": "unsure"
+ },
+ {
+  "label": "Aldred stores more than crafts",
+  "mark": "dull"
+ },
+ {
+  "label": "The speaker barely keeps up harvest",
+  "mark": "dull",
+  "grain": true
+ },
+ {
+  "label": "Tostig Brook and 2 others hunted the wild hogs and killed 1, and Tostig was hurt",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn's trader, Brihtric's man",
+  "mark": "dull"
+ },
+ {
+  "label": "Ceolwulf has seen the emptying of the storehouse.",
+  "mark": "unsure"
+ },
+ {
+  "label": "Aldred blames others for rumors",
+  "mark": "dull"
+ },
+ {
+  "label": "Leofrun Ashby starves her own kin",
+  "mark": "interesting"
+ },
+ {
+  "label": "Aldred's dishonest about Osric",
+  "mark": "interesting"
+ },
+ {
+  "label": "Godwin's excuses are suspicious",
+  "mark": "dull"
+ },
+ {
+  "label": "Osric notices things others overlook",
+  "mark": "dull"
+ },
+ {
+  "label": "Ceolwulf the steward tried to get Wulfric of the reeve's croft to send Ceolwulf to collect",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred and Osgyth have little say",
+  "mark": "dull"
+ },
+ {
+  "label": "About the issue with his hogs.",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfrun advised Saethryth about Hereward",
+  "mark": "dull"
+ },
+ {
+  "label": "Bebba is suspicious.",
+  "mark": "dull"
+ },
+ {
+  "label": "Godgifu argues with brother over Aldred",
+  "mark": "unsure"
+ },
+ {
+  "label": "Osric reflects troubles in others",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred fails firewood duty",
+  "mark": "unsure"
+ },
+ {
+  "label": "Beorn fixes things when broken",
+  "mark": "dull"
+ },
+ {
+  "label": "Edric of the cottages confronted Aldred the smith about his loyalty to Edric",
+  "mark": "dull"
+ },
+ {
+  "label": "Saethryth is hungrier",
+  "mark": "dull",
+  "grain": true
+ },
+ {
+  "label": "Osric observes tolls on bridges and rivers increasing",
+  "mark": "unsure"
+ },
+ {
+  "label": "Hild's motives are still unclear and only partially revealed.",
+  "mark": "dull"
+ },
+ {
+  "label": "Edric needs more grain",
+  "mark": "dull",
+  "grain": true
+ },
+ {
+  "label": "Godwin Thatch shifts blame easily",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn's wife in peril",
+  "mark": "dull"
+ },
+ {
+  "label": "Hild runs on empty beer food",
+  "mark": "dull"
+ },
+ {
+  "label": "Wilfrith's actions were not an accident.",
+  "mark": "unsure"
+ },
+ {
+  "label": "Saethryth wondered if they didn't have anyone trustworthy to deal with the traders.",
+  "mark": "dull"
+ },
+ {
+  "label": "Oswald behaves strangely",
+  "mark": "dull"
+ },
+ {
+  "label": "Hild might know something about the troubles.",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred needs much ale for gatherings",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred's hogs remain a problem",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn shifts blame from Wilfrith",
+  "mark": "dull"
+ },
+ {
+  "label": "Priests should be devout not sneaky",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn's wife struggles without winter stores",
+  "mark": "dull",
+  "grain": true
+ },
+ {
+  "label": "Aldred Cotter's grain shipments are being charged higher tolls.",
+  "mark": "interesting"
+ },
+ {
+  "label": "Wilfrith bought Hereward's land cheaply",
+  "mark": "interesting"
+ },
+ {
+  "label": "Wigmund of the reed-beds tried to get Saethryth Wulfric's wife to stop strangers talking",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred Cotter went after Eadmund Reeve but could not catch them",
+  "mark": "unsure"
+ },
+ {
+  "label": "Frideswide will not provide any further information on the subject.",
+  "mark": "dull"
+ },
+ {
+  "label": "Hild Cotter's actions are not helping the village.",
+  "mark": "dull"
+ },
+ {
+  "label": "Wynflaed: Aldred's wife argues at market",
+  "mark": "dull"
+ },
+ {
+  "label": "Village stores are dwindling",
+  "mark": "dull",
+  "grain": true
+ },
+ {
+  "label": "Godgifu has a part in it",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred Cotter learns village secrets",
+  "mark": "dull"
+ },
+ {
+  "label": "Hild doubts Beorn's dice skills",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfrun plans to scold Hild tonight",
+  "mark": "dull"
+ },
+ {
+  "label": "Oswin: It's hard to know what's true about anyone when everyone's talking about it.",
+  "mark": "dull"
+ },
+ {
+  "label": "Cuthbert Ashby confronted Hild Cotter about wild hogs and field rooting",
+  "mark": "dull"
+ },
+ {
+  "label": "Werburh: The eastern road collapses",
+  "mark": "dull"
+ },
+ {
+  "label": "Blind villagers are blind to truth",
+  "mark": "dull"
+ },
+ {
+  "label": "Illness from strangers is unlikely.",
+  "mark": "dull"
+ },
+ {
+  "label": "Edric got bad grain",
+  "mark": "dull"
+ },
+ {
+  "label": "Godwin's pride is a cover for something more.",
+  "mark": "dull"
+ },
+ {
+  "label": "Eadmund Godwin's son died of the sickness",
+  "mark": "unsure"
+ },
+ {
+  "label": "Beorn Fenn is self-serving.",
+  "mark": "unsure"
+ },
+ {
+  "label": "Osgyth has seen a decline in bread quality.",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred would not have dared confront Sigeric himself.",
+  "mark": "dull"
+ },
+ {
+  "label": "Hild complains Aldred raises toll",
+  "mark": "interesting"
+ },
+ {
+  "label": "Aldred is defensive about his character.",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn's salt stolen, thief won't be taken",
+  "mark": "interesting"
+ },
+ {
+  "label": "Aldred Cotter sells grain to Eadburh Reeve",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn's fields yield as expected",
+  "mark": "dull"
+ },
+ {
+  "label": "Saethryth observes no sickness from it",
+  "mark": "dull"
+ },
+ {
+  "label": "Godwin suffers from Hild's death and fields struggle",
+  "mark": "dull"
+ },
+ {
+  "label": "Godgifu has throat pain",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn sees Wilfrith buying salt",
+  "mark": "dull"
+ },
+ {
+  "label": "Godwin's wife is a hard farmer.",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn and Dunstan Brook argued at tavern",
+  "mark": "dull"
+ },
+ {
+  "label": "Aelfwynn Marsh confronted Aldred Cotter about his stance on the investigation",
+  "mark": "dull"
+ },
+ {
+  "label": "Aelfwynn's land suffers",
+  "mark": "dull"
+ },
+ {
+  "label": "Aelfwynn stumbles into darkness",
+  "mark": "dull"
+ },
+ {
+  "label": "Godwin Thatch spreads rumors about Osric and Wynflaed",
+  "mark": "interesting"
+ },
+ {
+  "label": "Wynflaed and her family arrived",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred keeps his mouth shut tight",
+  "mark": "dull"
+ },
+ {
+  "label": "Sickness from strangers is a real problem.",
+  "mark": "dull"
+ },
+ {
+  "label": "Dunstan's fields will be affected by a salt shortage.",
+  "mark": "dull"
+ },
+ {
+  "label": "Wild hogs rooted up Hild the alewife's strip of the fields",
+  "mark": "unsure"
+ },
+ {
+  "label": "Crops will be ruined",
+  "mark": "dull"
+ },
+ {
+  "label": "Oswin has something Werburh does not",
+  "mark": "dull"
+ },
+ {
+  "label": "Godwin lost a cow",
+  "mark": "unsure"
+ },
+ {
+  "label": "Beorn takes advantage of himself",
+  "mark": "dull"
+ },
+ {
+  "label": "Cuthbert does not find Aelfwynn's argument persuasive when applied to himself.",
+  "mark": "dull"
+ },
+ {
+  "label": "Eadburh's quietness is due to struggles",
+  "mark": "dull"
+ },
+ {
+  "label": "A false accusation can destroy",
+  "mark": "dull"
+ },
+ {
+  "label": "Wulfric's anger will boil over",
+  "mark": "dull"
+ },
+ {
+  "label": "Eadburh notices Aldred Cotter asking questions about it at the tavern.",
+  "mark": "dull"
+ },
+ {
+  "label": "Godgifu's farm will prosper",
+  "mark": "dull"
+ },
+ {
+  "label": "Eadgyth lies about her affair",
+  "mark": "interesting"
+ },
+ {
+  "label": "Aldred tells truth",
+  "mark": "dull"
+ },
+ {
+  "label": "Cuthbert: There must be some cause for that, or Aelfwynn wouldn't have started spreading such talk.",
+  "mark": "dull"
+ },
+ {
+  "label": "Others have not lent a hand",
+  "mark": "dull"
+ },
+ {
+  "label": "Godgifu keeps quiet about her family's problems.",
+  "mark": "dull"
+ },
+ {
+  "label": "Osgyth Brook tried to get Aelfwynn Marsh to stand against Godgifu Thatch's plan to get Tostig to confess",
+  "mark": "unsure"
+ },
+ {
+  "label": "Eadgyth saw something that Hild didn't.",
+  "mark": "dull"
+ },
+ {
+  "label": "Godgifu sold her own seed grain",
+  "mark": "unsure"
+ },
+ {
+  "label": "Wulfrun gives Eadburh an easier path",
+  "mark": "dull"
+ },
+ {
+  "label": "Aelfwynn accuses Osric of knowing something useful",
+  "mark": "dull"
+ },
+ {
+  "label": "Edric's family prospered on Edric's labor",
+  "mark": "dull"
+ },
+ {
+  "label": "Wilfrith's family was in a rush",
+  "mark": "dull"
+ },
+ {
+  "label": "Eadburh Thatch protects herself by making the mill toll sound better.",
+  "mark": "unsure"
+ },
+ {
+  "label": "Food prices are high",
+  "mark": "dull"
+ },
+ {
+  "label": "Godwin's wife warns of darkness coming",
+  "mark": "dull"
+ },
+ {
+  "label": "Godgifu suspects Aldred Cotter",
+  "mark": "dull"
+ },
+ {
+  "label": "Ale consumption is draining coin",
+  "mark": "dull"
+ },
+ {
+  "label": "Hild accuses Aldred of theft",
+  "mark": "interesting"
+ },
+ {
+  "label": "Aldred should be doing real work",
+  "mark": "dull"
+ },
+ {
+  "label": "Edric Cotter would not do such a thing out of friendship with the Cotters.",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn's generosity at alehouse sparks suspicion",
+  "mark": "unsure"
+ },
+ {
+  "label": "Wilfrith's salt, family feud",
+  "mark": "unsure"
+ },
+ {
+  "label": "Traders wait for payment, deliver goods",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn's farm is too comfortable",
+  "mark": "dull"
+ },
+ {
+  "label": "Osgyth inquires about secret meeting",
+  "mark": "unsure"
+ },
+ {
+  "label": "Eadburh implies that not knowing people well enough to trust them is a problem for Aelfwynn.",
+  "mark": "dull"
+ },
+ {
+  "label": "Hild sells ale, Osric's farm hidden",
+  "mark": "dull"
+ },
+ {
+  "label": "Edric shares ale poorly",
+  "mark": "dull"
+ },
+ {
+  "label": "Wigmund's tax collectors take what they like",
+  "mark": "interesting"
+ },
+ {
+  "label": "Wynflaed has ulterior motives",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred gets help from others",
+  "mark": "dull"
+ },
+ {
+  "label": "Beorn talks to Eadburh about accusation",
+  "mark": "dull"
+ },
+ {
+  "label": "Aldred shouted at Beorn over nothing",
+  "mark": "dull"
+ },
+ {
+  "label": "Eadmund's actions are of concern",
+  "mark": "dull"
+ },
+ {
+  "label": "Hild has heard about everyone who's ill in the village.",
+  "mark": "dull"
+ },
+ {
+  "label": "Sigeric Fenn broke with Aldred Cotter over how to find out what happened",
+  "mark": "unsure"
+ },
+ {
+  "label": "Hild's barrel contents are hidden",
+  "mark": "dull"
+ },
+ {
+  "label": "Hereward knows more about Hereward",
+  "mark": "dull"
+ }
+]

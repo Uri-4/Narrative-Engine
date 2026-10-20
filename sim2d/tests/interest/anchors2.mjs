@@ -9,7 +9,8 @@
 //   knn-loo  share of interesting among the 7 nearest other marks
 //   rate     the 3B asked how much the village would care, 0-10 (RATE=1)
 import { readFileSync } from 'fs';
-const marks = JSON.parse(readFileSync(new URL('./marks.json', import.meta.url))), y = marks.map(m => m.mine === 'interesting');
+// MARKS=marks700.json: the 700 marked by the rule Uri dialled in (20 Oct); unsure ones left out
+const marks = JSON.parse(readFileSync(new URL('./' + (process.env.MARKS || 'marks.json'), import.meta.url))).filter(m => (m.mark ?? m.mine) !== 'unsure'), y = marks.map(m => (m.mark ?? m.mine) === 'interesting');
 const MODEL = process.env.MODEL || 'mxbai-embed-large';
 const emb = async t => { const r = await fetch('http://127.0.0.1:11434/api/embed', { method: 'POST', body: JSON.stringify({ model: MODEL, input: t }) }); return (await r.json()).embeddings; };
 const cos = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
