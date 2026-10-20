@@ -1144,6 +1144,21 @@ const goalShot = (sim, x, g) => ({ aim: g.aim, target: g.target || null, topic: 
 // Wynflaed "find out the truth about Wynflaed Hale" (a smoke run, 16 Oct)
 const aboutSelf = (a, aim) => new RegExp(`\\b${first(a)}\\b`, 'i').test(aim) && !/^(clear|defend|protect|prove|restore|save)\b/i.test(aim);
 const named = (a, who) => !!who && new RegExp(`\\b${first(a)}\\b`, 'i').test(who);
+// does a plan help or harm the one it names? (one question per plot, the planner's bigger model; null if it can't say)
+const HELPS = { type: 'object', properties: { what_it_means_for_them: { type: 'string' }, for_them: { type: 'string', enum: ['good', 'bad'] } }, required: ['what_it_means_for_them', 'for_them'] };
+const WANTS = { type: 'object', properties: { wants_it: { type: 'string', enum: ['yes', 'no'] } }, required: ['wants_it'] };
+// asked two ways, kept only when both agree (tests/minds/helps.mjs: "good or bad for them" alone 9/12 with 3 wrong, among
+// them "stop Wilfrith's suspicious activities" good for Wilfrith; "would they want it" alone 8/12, leaning no; both
+// agreeing 7/12 right, 1 wrong, 4 left undecided, and undecided keeps the named one out of it, either side)
+export async function helpsTarget(sim, plot) {
+  const opts = { temperature: 0, model: MIND.planModel || undefined };
+  const [a, b] = await Promise.all([
+    generate([{ role: 'user', content: `Some villagers plan to: ${plot.aim}.\nwhat_it_means_for_them: one short sentence on what it would mean for ${plot.target} if it came about.\n` +
+      `for_them: is that "good" or "bad" for ${plot.target}?` }], { ...opts, format: HELPS }),
+    generate([{ role: 'user', content: `Some villagers plan to: ${plot.aim}.\nPut yourself in ${plot.target}'s place. Would ${plot.target} want this to happen? wants_it: "yes" or "no".` }], { ...opts, format: WANTS })]);
+  const x = a?.for_them === 'good' ? true : a?.for_them === 'bad' ? false : null, y = b?.wants_it === 'yes' ? true : b?.wants_it === 'no' ? false : null;
+  return x !== null && x === y ? x : null;
+}
 function ensurePlot(sim, x) {
   const m = mindOf(sim, x);
   if (m.goal.plot) return;
@@ -1223,14 +1238,19 @@ export async function planLook(sim, opts = {}) {
       if (v.dominant && v.dominant !== q.for && v.conviction >= MIND.joinConviction) { endGoal(sim, k, `no longer for ${first(L)}'s plan`, false, opts.cat); out.push({ who: k, left: plot.id }); continue; }
       if (firm(k, q.lead, q.bad)) out.push(...breakAway(sim, plot, k, opts));
     }
+    // (p15: Wilfrith came to be against plans to clear Wilfrith's name, twice) the one a plan names could only ever oppose
+    // it: kept from joining, never from standing against. Asked once per plot, of the bigger model: does it help or harm
+    // them? They may then join one that helps them, and stand against one that harms them; until it's asked, neither
+    if (plot.target && plot.helps === undefined) plot.helps = await helpsTarget(sim, plot);
     // everyone else: come to be for it, or against it
     for (const a of sim.agents.filter(a => !a.gone && a.role !== 'child' && !plot.members[a.id])) {
       const m = mindOf(sim, a.id), v = lens.inst.view(a.id, q.join);
       if (!v.dominant || v.conviction < MIND.joinConviction || m.goal?.plot === plot.id) continue;
-      if (v.dominant === q.for && !named(a, plot.target) && !aboutSelf(a, plot.aim) && plot.refused?.[a.id] == null) {
+      const isTarget = named(a, plot.target) || aboutSelf(a, plot.aim);
+      if (v.dominant === q.for && (!isTarget || plot.helps === true) && plot.refused?.[a.id] == null) {
         if (await setGoal(sim, a.id, { joinPlot: plot.id, aim: plot.aim, target: plot.target, group: true, topic: plot.topic, from: plot.from, strength: v.conviction, why: 'came to be for it', part: `came to be for ${L.name}'s plan` })) {
           remember(sim, a.id, `On ${when(sim.t)} you came to be for ${L.name}'s plan to ${plot.aim}, and joined it.`); out.push({ who: a.id, joined: plot.id }); }
-      } else if (v.dominant === q.against && !(m.goal?.vs?.plot === plot.id)) {
+      } else if (v.dominant === q.against && !(m.goal?.vs?.plot === plot.id) && (!isTarget || plot.helps === false)) {
         const g = { aim: `stand against ${L.name}'s plan to ${plot.aim}`, target: L.name, group: true, topic: q.join, from: null, vs: { ...goalShot(sim, lead, mindOf(sim, lead).goal || { aim: plot.aim }), plot: plot.id }, strength: v.conviction, why: 'came to be against it' };
         if (await setGoal(sim, a.id, g)) { remember(sim, a.id, `On ${when(sim.t)} you came to be against ${L.name}'s plan to ${plot.aim}, and resolved to stand against it.`); out.push({ who: a.id, against: plot.id }); }
       }
