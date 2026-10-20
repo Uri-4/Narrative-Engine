@@ -27,6 +27,7 @@ export const FOOD = {
   override: 0.5,       // hunger past which it comes before any plot they're in
   stealSeen: 0.35,     // FLAG (Uri: "stealing ok but needs to be tuned"): chance a theft is seen by the house robbed
   stealShare: 0.25,    // of the store taken
+  giveKeep: 30,        // days of their own household's grain a giver keeps back before sparing any (was 60: f4, all 17 asks refused)
   fieldPrice: 5,       // bushels for an acre
   sellAcres: 2,        // a strip
   scale: 1,            // all stores × this (a test lever: --food-scale=0.2 makes a short run hungry)
@@ -167,7 +168,7 @@ export function registerFoodDeeds() {
         // (asked of the lord, it's the hall's grain, the food-rent in: tests/food, the 7B asked Wulfhere twice and nothing happened)
         const lordly = ['lord', 'steward'].includes(sim.agents[st.person]?.role), mine = houseOf(sim, id), theirs = lordly ? sim.food.hall : houseOf(sim, st.person);
         if (!mine || !theirs || mine === theirs) return;
-        const keep = lordly ? 0 : needOf(housesOf(sim)[theirs.family]) * 60;
+        const keep = lordly ? 0 : needOf(housesOf(sim)[theirs.family]) * FOOD.giveKeep;
         const want = Math.max(1, needOf(housesOf(sim)[mine.family]) * 21), can = Math.max(0, theirs.store - keep), give = Math.min(want, can * 0.5);
         const yes = give >= 1 && await decides(sim, st.person, `${say(sim, id)}'s household is short of grain and asks you to give or lend them about ${give.toFixed(0)} bushels. Do you?`);
         if (yes) move(theirs, mine, give);

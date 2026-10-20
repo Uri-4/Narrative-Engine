@@ -73,6 +73,12 @@ if (process.env.LLM) {
   const lord = s3.agents.find(a => a.role === 'lord'); s3.food.hall.store = 100; const before3 = x.store;
   await DEEDS.ask_grain.begin(s3, X.id, { person: lord.id });
   check('asking the lord draws on the hall (LLM): he decides', /gave|would not give/.test(s3.ledger.at(-1).text) && (x.store > before3) === / gave /.test(s3.ledger.at(-1).text), s3.ledger.at(-1).text);
+  // desperate (starving, refused four times): stronger measures (20 Oct: steal 6 of 6, always the biggest house)
+  const { remember } = await import(R + 'minds.js');
+  s3.food.hunger[X.id] = 0.6; s3.food.fed = { [X.id]: 0 };
+  for (const o of s3.agents.filter(a => a.role !== 'child' && houseOf(s3, a.id) && houseOf(s3, a.id) !== x).slice(0, 4)) remember(s3, X.id, `On day 2 you asked ${o.name} for grain and they would not give you any.`);
+  const hard = []; for (const seed of [11, 12, 13]) hard.push((await planStep(s3, X.id, { seed }))?.move);
+  check('refused and starving, they turn to stronger measures (LLM)', hard.some(m => ['steal_grain', 'sell_land'].includes(m)), hard.join(', '));
   check('the planner chooses food deeds for a food goal (LLM)', picks.filter(m => ['ask_grain', 'steal_grain', 'sell_land', 'buy_land'].includes(m)).length >= 2, picks.join(', '));
 }
 console.log(bad ? `${bad} failed` : 'all passed'); process.exit(bad ? 1 : 0);
