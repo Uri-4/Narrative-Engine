@@ -1193,7 +1193,10 @@ export function planQuestions(sim, plot) {
   const L = sim.agents[starterOf(plot)], aim = plot.aim, o = move => ({ kind: 'plan', t: sim.t, by: L.id, with: L.id, move });
   const tgt = sim.agents.find(x => !x.gone && new RegExp(`\\b${first(x)}\\b`).test(aim) && x.id !== L.id);
   const f = cat.birth({ label: `${L.name} is right to ${aim}`, topic: null, newTopic: `Should ${first(L)}'s plan to ${aim} go ahead?`, value: 0.7, from: null, origin: o('plan') });
-  const ag = cat.birth({ label: `${first(L)}'s plan to ${aim} must be stopped`, topic: f.topic, value: -0.7, from: null, origin: { ...o('plan'), by: tgt?.id ?? L.id } });
+  // (20 Oct, p14: Beorn stood against Hereward's plan to clear Beorn's name) "must be stopped" was the named one's: its
+  // appeal fit their temperament, so whoever a plan names leaned against it, helped or harmed. Both answers are the lead's;
+  // where the named one comes down is up to talk
+  const ag = cat.birth({ label: `${first(L)}'s plan to ${aim} must be stopped`, topic: f.topic, value: -0.7, from: null, origin: o('plan') });
   const good = cat.birth({ label: `${L.name} is going about it the right way`, topic: null, newTopic: `Is ${first(L)} going the right way about it (${aim})?`, value: 0.7, from: null, origin: o('lead') });
   const bad = cat.birth({ label: `${L.name} is going about it the wrong way`, topic: good.topic, value: -0.7, from: null, origin: o('lead') });
   for (const c of [f, ag, good, bad]) sim.baseClaims.get(c.id).plan = plot.id;   // (not a thread: no aims are drawn from these)
