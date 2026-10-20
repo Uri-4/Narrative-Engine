@@ -65,6 +65,15 @@ bushels at Martinmas and have 2." The rest is theirs.
 - Stores from field size × blight. Stealing from any store, flagged to tune. Hunger per villager, leading to death; a
   village starvation meter in the setting lore. Fields bought and sold: v2/v3. The player: a light inventory.
 
+## Dry-run numbers (tests/food/dryrun.mjs, no model, the seed-13 village's 8 households, 20 Oct)
+- A first guess (10 bu an acre, all of it food) gave most houses 1-5 years of grain: no stakes. All of a hard year's
+  grain as food at 6 bu an acre, a third to ale, beasts and sales, killed every house by spring: too harsh.
+- The middle: about 8 bu an acre net of seed, 20-30% to other uses, a feorm of 1-1.5 bu an acre, an adult eating 0.02 bu
+  a day (about 1.2 lb of grain), a child 0.012; hunger rising 0.012 a day unfed (children ×1.5), so about 85 days with
+  nothing kills. Then, with no one helping anyone: 3 of 8 houses short at Martinmas, the blighted house's first death
+  near day 60, half the houses with a death by spring. A hungry winter; sharing, lending, theft and the lord's mercy
+  decide who lives. A 3-day run sees no deaths: its stakes are the foresight ("three weeks of grain left").
+
 ## Still open
 1. The feorm: by field size (assumed, since stores are), or flat per household?
 2. The numbers (a mouth's daily share, yield an acre, the hunger rate and the point of death): Claude proposes them
