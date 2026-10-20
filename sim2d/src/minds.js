@@ -954,8 +954,16 @@ const STOP = new Set('a an the to of in on at for and or but is are was be it it
 const words = t => (t.toLowerCase().match(/[a-z']+/g) || []).map(w => w.replace(/'s$/, '').replace(/s$/, '')).filter(w => w.length > 2 && !STOP.has(w));
 // (p4: "Hild returns to Ashwick" became a plot of 10) an aim that is only someone going somewhere isn't one
 const MOVE_ONLY = /^(\w+\s+)?(returns?|goes|go|comes?|come back|walks?|heads?|travels?|leaves?|stays?|moves?)\b( (back|home|away))?( to| from| in| at)?\b/i;
+// (PROJECT.md weak spot: "answer for X's disappearance" while X is alive) an aim that speaks of someone in the village as
+// gone, dead or missing is built on a false rumour: the code knows who is here. Only words tied to their name count
+// ("who killed Osgyth's brother" names Osgyth, alive, and is fine)
+const GONE_OF = n => new RegExp(`\\b${n}(?:'s)? (?:disappearance|death|murder|killing|body|grave|whereabouts|vanishing)\\b|` +
+  `\\b(?:disappearance|death|murder|killing|body|grave|whereabouts) of ${n}\\b|\\b${n} (?:is|was|has|had)(?: been)? (?:missing|dead|gone missing|vanished|disappeared|killed|murdered|drowned)\\b|` +
+  `\\b(?:killed|murdered|drowned) ${n}\\b(?!'s)|\\bwhere ${n} (?:went|is|has gone|vanished)\\b`, 'i');
+export const deadWrong = (sim, aim) => sim.agents.some(a => !a.gone && a.role !== 'child' && GONE_OF(a.name.split(' ')[0]).test(aim));
 export function grounded(sim, aim, rec) {
   if (MOVE_ONLY.test(aim.trim()) && !/\b(ask|tell|find|confront|bring|drive|make|stop|clear|prove)\b/i.test(aim)) return false;
+  if (deadWrong(sim, aim)) return false;
   if (namesIn(sim, aim).length) return true;
   const q = new Set(words(sim.topics.find(t => t.id === rec.topic)?.label || ''));
   return words(aim).some(w => q.has(w));
