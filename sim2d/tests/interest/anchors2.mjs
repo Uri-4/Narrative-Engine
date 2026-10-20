@@ -33,6 +33,9 @@ const SETS = {
   'power (injustice+power+lord+ambition)': ['injustice', 'power', 'lord', 'ambition'],
   'stakes (want+money+change+trouble)': ['want', 'money', 'change', 'trouble'],
   'wrong+ambition+injustice+trouble': ['wrong', 'ambition', 'injustice', 'trouble'],
+  'people acts (revenge+theft+betrayal+accusation)': ['revenge', 'theft', 'betrayal', 'accusation'],
+  'people acts + ambition': ['revenge', 'theft', 'betrayal', 'accusation', 'ambition'],
+  'revenge+ambition': ['revenge', 'ambition'],
 };
 
 const X = await emb(marks.map(m => m.label)), keys = Object.keys(A), AV = Object.fromEntries((await emb(keys.map(k => A[k]))).map((v, i) => [keys[i], v])), [M] = await emb([mild]);
