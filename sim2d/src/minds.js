@@ -53,6 +53,7 @@ export const MIND = {
                        // gating on the question saved nothing
   planModel: 'qwen2.5:7b',   // the planner's model (null: the default)
   planSmall: true,     // ...only for leaders of standing (MIND.deliberate) and the lord; the rest plan with the small model
+  prefetch: true,      // the objective checks of everyone queued asked at once at the look (runPlans), before the steps in turn
   stepChance: 0.7,     // chance a meeting with the person your step names is voiced
   staleDays: 1,        // a step not done in this long is planned again
   actionable: false,   // a goal forms only if the planner model judges it can be pursued with the moves the sim has (talk moves).
@@ -586,9 +587,11 @@ const planSchema = (sim, deep, id) => ({ type: 'object', properties: {
 const OBJ = { type: 'object', properties: { evidence: { type: 'string' }, objective_now: { type: 'string', enum: ['got it', 'lost it', 'still open'] },
   outcome_evidence: { type: 'string' }, outcome_come_about: { type: 'boolean' }, what_happened: { type: 'string' }, next_objective: { type: 'string' } },
   required: ['evidence', 'objective_now', 'outcome_evidence', 'outcome_come_about', 'what_happened', 'next_objective'] };
+// who plans with the bigger model: everyone, or with MIND.planSmall only leaders of standing and the lord
+const bigPlanner = (sim, id) => !MIND.planSmall || standingOf(sim, id) >= MIND.deliberate || isLord(sim.agents[id]);
 export async function planObjective(sim, id, opts = {}) {
   const a = sim.agents[id], m = mindOf(sim, id), g = m.goal, known = knownText(sim, id);
-  const r = await generate([{ role: 'user', content: `In the medieval village of Ashwick, ${a.name} wants to ${g.aim}.` +
+  const prompt = `In the medieval village of Ashwick, ${a.name} wants to ${g.aim}.` +
     (g.why && g.why !== 'said it' ? ` People are saying: "${g.why}".` : '') + '\n' +
     (g.objective ? `What ${first(a)} has been working toward: ${g.objective}.\n` : '') +
     (m.memory.length ? `What has happened to ${first(a)}: ${m.memory.map(x => x.text.replace(/\byou\b/g, first(a)).replace(/\byour\b/g, `${first(a)}'s`)).join(' ')}\n` : '') +
@@ -605,11 +608,19 @@ export async function planObjective(sim, id, opts = {}) {
     `next_objective: the one thing that must come true next to bring it closer, and a step further than what is already got (not the same thing in other words): a state of affairs, not an action (who knows ` +
     `something, who believes it, who has taken a side, who has been made to answer, what has been found out, what has been done), at most 12 words. ` +
     (Object.keys((sim.plots || []).find(p => p.id === g.plot)?.members || {}).length >= 3 ? `There are already enough with ${first(a)}: not another person won over.` : '') +
-    (g.objective ? `If objective_now is "still open", repeat the objective.` : '') }],
-    { format: OBJ, temperature: 0.3, seed: opts.seed, model: !MIND.planSmall || standingOf(sim, id) >= MIND.deliberate || isLord(sim.agents[id]) ? MIND.planModel || undefined : undefined });   // (the 7B for leaders and the lord only, as the step: planSmall)
+    (g.objective ? `If objective_now is "still open", repeat the objective.` : '');
+  const r = await generate([{ role: 'user', content: prompt }],
+    { format: OBJ, temperature: 0.3, seed: opts.seed, model: bigPlanner(sim, id) ? MIND.planModel || undefined : undefined });   // (the 7B for leaders and the lord only, as the step: planSmall)
   if (!r) return null;
   // (met needs the evidence quoted: asked bare, Beatrix "found out who took the salt cart" from one sighting, tests/minds plan)
-  return { status: g.objective ? ({ 'got it': 'got', 'lost it': 'lost' }[r.objective_now] || 'open') : 'none', met: !!r.outcome_come_about && (r.outcome_evidence || '').trim().length > 10,
+  // (20 Oct, p9: Wulfrun "cleared Osgyth's name" at her first look, before any step: the evidence was made up) the evidence
+  // must be words from what they know (the prompt with the aim and objective cut out: quoting the aim back passed), most of
+  // its words there, checked in code. PLACEHOLDER: 3 words, 80%
+  const n = x => (x || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const facts = new Set([g.aim, g.objective].filter(Boolean).reduce((t, x) => t.split(n(x)).join(' '), n(prompt)).split(' '));
+  const quoted = ev => { const w = n(ev).split(' ').filter(x => x.length >= 4); return w.length >= 3 && w.filter(x => facts.has(x)).length >= 0.8 * w.length; };
+  const status = g.objective ? ({ 'got it': 'got', 'lost it': 'lost' }[r.objective_now] || 'open') : 'none';
+  return { status: status !== 'open' && status !== 'none' && !quoted(r.evidence) ? 'open' : status, met: !!r.outcome_come_about && quoted(r.outcome_evidence), said: { come: !!r.outcome_come_about, evidence: r.outcome_evidence },
     news: (r.what_happened || '').trim().replace(/\.$/, ''), next: (r.next_objective || '').trim().replace(/\.$/, '') };
 }
 // those who share a goal's news without a news claim (an objective): the holder and their plot
@@ -845,10 +856,17 @@ export async function runPlans(sim, opts = {}) {
     if (st?.status === 'open' && sim.t - st.t >= MIND.staleDays * 1440) needPlan(sim, +id, 'stale');
   }
   const out = [], later = [];
+  // (20 Oct, p8: planning was half the look, one villager at a time) the objective checks only read, so they're asked for
+  // everyone queued at once, the small model's and the big model's apart (the card holds one at a time), from the state at the
+  // start of the look; each step is then planned in turn as before
+  const pre = new Map(), queued = [...new Set([...(sim.planQueue || [])].map(([id]) => id))].filter(id => mindOf(sim, id).goal && !sim.agents[id].gone);
+  if (MIND.prefetch) for (const big of [false, true])
+    await Promise.all(queued.filter(id => bigPlanner(sim, id) === big).map(async id => pre.set(id, { goal: mindOf(sim, id).goal, o: await planObjective(sim, id, opts) })));
   for (const [id, why] of sim.planQueue || []) {
     const m = mindOf(sim, id);
     if (!m.goal || sim.agents[id].gone) continue;
-    const t0 = Date.now(), g = m.goal, o = (await goneMeets(sim, id, opts)) || await planObjective(sim, id, opts);
+    const p = pre.get(id); pre.delete(id);
+    const t0 = Date.now(), g = m.goal, o = (await goneMeets(sim, id, opts)) || (p?.goal === g ? p.o : await planObjective(sim, id, opts));
     if (o?.met) {
       // a match needs the other's yes (the planner alone would wed anyone it judged willing)
       const w = await matchOf(sim, id, g, opts);
