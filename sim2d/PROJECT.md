@@ -254,7 +254,8 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
 - Knob sweep plus bug hunt across the project (cheap replays), written into the lab report doc.
   Don't compete with Uri's play for the GPU.
 - Update the lab report with minds/ledger/world/player findings.
-- Known weak spots: talk-step aims (false-rumour aims about the living as gone are now rejected in code: minds.js
+- Known weak spots: talk-step aims (rare: 3 of 159 real aims are one talk, e.g. "ask Edric about his field failure",
+  met in one step; left alone, whether that counts as a goal is Uri's call) (false-rumour aims about the living as gone are now rejected in code: minds.js
   deadWrong, 20 Oct; 1 of 161 real aims, the w12 case), few goals met in short runs, speed (one GPU; Uri: "might need a bigger
   gpu").
 - Runs don't repeat (20 Oct): Ollama answers the same prompt and seed differently (prompt cache, q8_0 KV cache), so
