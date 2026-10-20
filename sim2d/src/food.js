@@ -79,7 +79,7 @@ export function foodDay(sim) {
     h.store -= eat;
     for (const a of members) {
       const x = Math.max(0, (F.hunger[a.id] || 0) + (fed < 1 ? FOOD.hungerUp * (1 - fed) * frailty(a) : -FOOD.hungerDown));
-      F.hunger[a.id] = x;
+      F.hunger[a.id] = x; (F.fed ||= {})[a.id] = fed;   // (fed: the share they ate today; hungry is going short today, f1)
       if (x >= 1) { starve(sim, a); continue; }
       if (a.role === 'child') continue;
       urge(sim, a, h, x);
@@ -116,9 +116,10 @@ export function foodText(sim, a) {
     if (!h.rentDone) out.push(`The lord's food-rent, ${rentOf(sim, h).toFixed(0)} bushels, is due at Martinmas, in ${Math.max(0, FOOD.martinmas - day)} days.`);
     else if (h.owed > 0.05) out.push(`You still owe the lord ${h.owed.toFixed(0)} bushels of the food-rent.`);
     const x = F.hunger[a.id] || 0;
-    if (x >= 0.6) out.push('You are starving.'); else if (x >= 0.2) out.push('You are hungry.');
+    const ate = F.fed?.[a.id] ?? 1;
+    if (x >= 0.4) out.push('You are starving.'); else if (ate < 1 || x >= 0.1) out.push(ate < 0.5 ? 'You have gone hungry: there was little or nothing to eat today.' : 'You are hungry.');
     // (the urge, for those busy with a plot too: a nudge reaches only those without a goal, mechanics test)
-    if (left < FOOD.worry || x >= 0.2) out.push(left < 1 ? 'Your household has nothing left to eat: you must find food, now, whatever it takes.'
+    if (left < FOOD.worry || ate < 1 || x >= 0.1) out.push(left < 1 ? 'Your household has nothing left to eat: you must find food, now, whatever it takes.'
       : `Your household will go hungry within ${Math.round(left)} days unless you do something about it.`);
   }
   out.push(villageMeter(sim));
@@ -126,7 +127,7 @@ export function foodText(sim, a) {
 }
 export function villageMeter(sim) {
   const F = sim.food, hs = Object.values(F.houses).filter(h => (housesOf(sim)[h.family] || []).length), empty = hs.filter(h => daysLeft(sim, h) < 1).length,
-    low = hs.filter(h => daysLeft(sim, h) < FOOD.worry).length, hungry = farmers(sim).filter(a => (F.hunger[a.id] || 0) >= 0.2).length;
+    low = hs.filter(h => daysLeft(sim, h) < FOOD.worry).length, hungry = farmers(sim).filter(a => (F.fed?.[a.id] ?? 1) < 1 || (F.hunger[a.id] || 0) >= 0.1).length;
   return `In Ashwick: ${empty} of ${hs.length} households have no grain left, ${low} have less than a month's; ${hungry} villagers go hungry` +
     (F.starved ? `, and ${F.starved} have starved.` : '.');
 }
@@ -147,7 +148,7 @@ function move(from, to, n) { from.store -= n; to.store += n; }
 export function registerFoodDeeds() {
   const has = (sim, id) => FOOD.on && !!houseOf(sim, id);
   Object.assign(DEEDS, {
-    ask_grain: { text: 'ask {person} to give or lend your household grain', target: 'person', who: has,
+    ask_grain: { spoken: true, text: 'ask {person} to give or lend your household grain', target: 'person', who: has,
       async begin(sim, id, st) {
         const mine = houseOf(sim, id), theirs = houseOf(sim, st.person); if (!mine || !theirs || mine === theirs) return;
         const want = Math.max(1, needOf(housesOf(sim)[mine.family]) * 21), can = Math.max(0, theirs.store - needOf(housesOf(sim)[theirs.family]) * 60), give = Math.min(want, can * 0.5);
@@ -165,7 +166,7 @@ export function registerFoodDeeds() {
         if (seen) deedDone(sim, id, { text: `${say(sim, id)} stole ${take.toFixed(0)} bushels of grain from the ${theirs.family} household's store`, did: [id], to: [st.person], saw: robbed, result: 'seen' });
         else deedDone(sim, id, { text: `Someone took ${take.toFixed(0)} bushels of grain from the ${theirs.family} household's store`, did: [id], to: robbed, result: 'unseen' });
       } },
-    sell_land: { text: 'sell a strip of your land to {person} for grain', target: 'person', who: (sim, id) => has(sim, id) && houseOf(sim, id).acres > FOOD.sellAcres,
+    sell_land: { spoken: true, text: 'sell a strip of your land to {person} for grain', target: 'person', who: (sim, id) => has(sim, id) && houseOf(sim, id).acres > FOOD.sellAcres,
       async begin(sim, id, st) {
         const mine = houseOf(sim, id), theirs = houseOf(sim, st.person); if (!mine || !theirs || mine === theirs) return;
         const price = FOOD.sellAcres * FOOD.fieldPrice, yes = theirs.store >= price && await decides(sim, st.person, `${say(sim, id)} offers to sell you ${FOOD.sellAcres} acres of land for ${price} bushels of grain. Do you buy?`);
@@ -173,7 +174,7 @@ export function registerFoodDeeds() {
         deedDone(sim, id, { text: yes ? `${say(sim, id)} sold ${FOOD.sellAcres} acres to ${say(sim, st.person)} for ${price} bushels of grain` : `${say(sim, st.person)} would not buy ${say(sim, id)}'s land`,
           did: [id], to: [st.person], result: yes ? 'agreed' : 'refused' });
       } },
-    buy_land: { text: 'buy a strip of land from {person} with grain', target: 'person', who: (sim, id) => has(sim, id) && houseOf(sim, id).store >= FOOD.sellAcres * FOOD.fieldPrice * 2,
+    buy_land: { spoken: true, text: 'buy a strip of land from {person} with grain', target: 'person', who: (sim, id) => has(sim, id) && houseOf(sim, id).store >= FOOD.sellAcres * FOOD.fieldPrice * 2,
       async begin(sim, id, st) {
         const mine = houseOf(sim, id), theirs = houseOf(sim, st.person); if (!mine || !theirs || mine === theirs || theirs.acres <= FOOD.sellAcres) return;
         const price = FOOD.sellAcres * FOOD.fieldPrice, yes = await decides(sim, st.person, `${say(sim, id)} offers you ${price} bushels of grain for ${FOOD.sellAcres} acres of your land. Do you sell?`);

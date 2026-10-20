@@ -63,4 +63,13 @@ if (process.env.LLM) {
   await DEEDS.sell_land.begin(s2, X.id, { person: Y.id });
   check('selling land: the buyer decides; land and grain move together (LLM)', /sold|would not buy/.test(s2.ledger.at(-1).text), `${s2.ledger.at(-1).text} · acres ${x.acres}/${y.acres}`);
 }
+if (process.env.LLM) {
+  // the planner, given an empty store and a goal to get food, can choose a food deed (f1: it never did; it never saw the grain,
+  // and an "ask" step was always turned into talk)
+  const { planStep } = await import(R + 'minds.js');
+  const s3 = fresh(); const [x] = Object.values(s3.food.houses); x.store = 0;
+  const X = s3.agents.find(a => houseOf(s3, a.id) === x && a.role !== 'child'); mindOf(s3, X.id).goal = { aim: `get food for the ${x.family} household`, strength: 0.9, t: s3.t, objectives: [] };
+  const picks = []; for (const seed of [1, 2, 3, 4]) { const st = await planStep(s3, X.id, { seed }); picks.push(st?.move || 'none'); }
+  check('the planner chooses food deeds for a food goal (LLM)', picks.filter(m => ['ask_grain', 'steal_grain', 'sell_land', 'buy_land'].includes(m)).length >= 2, picks.join(', '));
+}
 console.log(bad ? `${bad} failed` : 'all passed'); process.exit(bad ? 1 : 0);

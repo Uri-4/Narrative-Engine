@@ -571,6 +571,7 @@ export function planPrompt(sim, id) {
     (m.memory.length ? `What has happened so far: ${m.memory.map(x => x.text).join(' ')}\n` : '') +
     ((m.moves || []).slice(-2).length === 2 && m.moves.at(-1) === m.moves.at(-2) ? `Your last two steps were both "${m.moves.at(-1)}": unless it is plainly working, try another way.\n` : '') +
     (knownText(sim, id) ? `What else you know has happened: ${knownText(sim, id)}.\n` : '') +
+    (sim.foodText ? `${sim.foodText(a)}\n` : '') +   // (f1: the planner never saw the house's grain, and no food deed was ever chosen)
     `Villagers: ${people}.\n` + (goneText(sim) ? `No longer in Ashwick: ${goneText(sim)}.\n` : '') + '\n' +
     // (alone only: with the push at fewer than 3, the planner chose "convince" every time, even with a deed to hand)
     (g.group && withMe.length < 1 ? `This needs others, and you have no one with you: ` +
@@ -645,13 +646,16 @@ export async function planStep(sim, id, opts = {}) {
   const r = await generate(msgs, { format: planSchema(sim, deep, id), temperature: 0.3, seed: opts.seed, model: big ? MIND.planModel || undefined : undefined, max: deep ? 400 : undefined });
   if (r?.move === 'done') return { move: 'done', text: r.step?.trim() || 'stop', t: sim.t };
   if (!r?.step?.trim()) return null;
+  // (the other way round: a talk step that asks someone for grain or food is that deed, f1 / tests/food: "ask" was chosen
+  // over ask_grain every time, and nothing changed hands)
+  if (TALK_MOVES.has(r.move) && DEEDS.ask_grain?.who?.(sim, id) && /\b(grain|food|bread|bushels?|lend|loan|spare)\b/i.test(r.step || '')) r.move = 'ask_grain';
   if (DEEDS[r.move]) {   // a deed: at a villager, or at a kind of thing the world has
     const d = DEEDS[r.move], who = sim.agents.find(x => x.name === r.person && x.id !== id && !x.gone), kind = (MIND.targets?.(sim) || []).includes(r.person) ? r.person : null;
     if (d.target === 'person' ? !who : d.target === 'none' ? false : !kind && !who) return null;   // ('none': a decree, to all)
     if (who && aboutSelf(sim.agents[id], who.name)) return null;
     // a step worded as talk is talk, whatever move was picked (run w5: "convince Hild to join in driving out the hogs"
     // came as drive_out, and Aldred drove his own kinswoman out of Ashwick)
-    const talk = who && TALK_WORDS.find(([re]) => re.test(r.step.trim()));
+    const talk = who && !d.spoken && TALK_WORDS.find(([re]) => re.test(r.step.trim()));   // (a spoken deed, asked or offered, is the deed: food.js)
     if (talk) return planTalk(sim, id, { ...r, move: talk[1] });
     // harm to your own kin or those with you only if the aim names them
     const plot = g0(sim, id)?.plot && sim.plots.find(p => p.id === g0(sim, id).plot);
