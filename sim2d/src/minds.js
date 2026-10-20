@@ -1182,7 +1182,7 @@ export async function react(sim, id, g, how) {
 export function planQuestions(sim, plot) {
   if (plot.q) return plot.q;
   const cat = sim.cat;
-  if (!cat || plot.status === 'over') return null;
+  if (!cat || plot.status === 'over' || !Object.keys(plot.members).length) return null;
   const L = sim.agents[starterOf(plot)], aim = plot.aim, o = move => ({ kind: 'plan', t: sim.t, by: L.id, with: L.id, move });
   const tgt = sim.agents.find(x => !x.gone && new RegExp(`\\b${first(x)}\\b`).test(aim) && x.id !== L.id);
   const f = cat.birth({ label: `${L.name} is right to ${aim}`, topic: null, newTopic: `Should ${first(L)}'s plan to ${aim} go ahead?`, value: 0.7, from: null, origin: o('plan') });
@@ -1202,6 +1202,9 @@ export async function planLook(sim, opts = {}) {
   for (const plot of (sim.plots || []).filter(p => p.status !== 'over' && !p.vs)) {
     if (!planQuestions(sim, plot)) continue;
     const lead = starterOf(plot), L = sim.agents[lead], q = plot.q;
+    // (p12 crashed here: a plot with no members left, not yet marked over: with no one on it, it's over and came to nothing)
+    if (!Object.keys(plot.members).length) { plot.status = 'over'; plot.ended ??= { t: sim.t, how: 'came to nothing', met: false }; continue; }
+    if (!L || !q) continue;
     const firm = (id, topic, claim) => { const v = lens.inst.view(id, topic); return v.dominant === claim && v.conviction >= MIND.joinConviction; };
     // members: still for it? still trust the lead?
     for (const k of Object.keys(plot.members).map(Number).filter(k => k !== lead)) {
