@@ -867,7 +867,14 @@ export async function runPlans(sim, opts = {}) {
     const m = mindOf(sim, id);
     if (!m.goal || sim.agents[id].gone) continue;
     const p = pre.get(id); pre.delete(id);
-    const t0 = Date.now(), g = m.goal, o = (await goneMeets(sim, id, opts)) || (p?.goal === g ? p.o : await planObjective(sim, id, opts));
+    const t0 = Date.now(), g = m.goal, gm = await goneMeets(sim, id, opts);
+    let o = gm || (p?.goal === g ? p.o : await planObjective(sim, id, opts));
+    // (p13: Wilfrith "stood against" Beorn's plan, met at his first look on the news that Beorn confronted him) standing
+    // against a plan is met only when that plan is over and came to nothing: the code knows
+    const opp = g.vs?.plot && sim.plots?.find(x => x.id === g.vs.plot);
+    if (!gm && o?.met && opp && !(opp.status === 'over' && !opp.ended?.met)) o = { ...o, met: false };
+    // and when it has come to nothing, they have what they wanted
+    else if (!gm && opp && opp.status === 'over' && !opp.ended?.met && !o?.met) o = { ...(o || {}), met: true, news: `${g.target ? `${g.target}'s plan` : 'The plan'} to ${opp.aim} came to nothing` };
     if (o?.met) {
       // a match needs the other's yes (the planner alone would wed anyone it judged willing)
       const w = await matchOf(sim, id, g, opts);
