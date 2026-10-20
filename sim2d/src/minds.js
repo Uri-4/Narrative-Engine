@@ -542,7 +542,7 @@ export const DEEDS = {};
 const movesNow = (sim, id) => { const { done, ...talk } = MOVES, kinds = (sim && MIND.targets?.(sim)) || [];   // (id: a deed only some may do, lord.js decree)
   // (deeds first: listed after the talk moves, Qwen took "convince" every time, tests 16 Oct)
   return { ...Object.fromEntries(Object.entries(DEEDS).filter(([, d]) => (d.target !== 'kind' || kinds.length) && (!d.who || (id != null && d.who(sim, id))))
-    .map(([k, d]) => [k, d.target === 'kind' ? d.text.replace('{kind}', `${kinds.join(' or ')} (person: ${kinds.join(' / ')})`) : d.text])), ...talk, done }; };
+    .map(([k, d]) => [k, (d.target === 'kind' ? d.text.replace('{kind}', `${kinds.join(' or ')} (person: ${kinds.join(' / ')})`) : d.text) + (d.urgent?.(sim, id) ? ` (${d.urgent(sim, id)})` : '')])), ...talk, done }; };   // (urgent: food.js, the hungry)
 const PLACES = ['the alehouse', 'the chapel', 'the hall', 'the smithy', 'the old well', 'the mill', 'the low fields', 'the eastern road', 'home'];
 // who has left the village for good: run w14, the plotters drove Hild out and went on planning to drive her out, and the
 // outcome check never saw that "stop Hild's interference" had come about
@@ -597,7 +597,9 @@ const OBJ = { type: 'object', properties: { evidence: { type: 'string' }, object
   outcome_evidence: { type: 'string' }, outcome_come_about: { type: 'boolean' }, what_happened: { type: 'string' }, next_objective: { type: 'string' } },
   required: ['evidence', 'objective_now', 'outcome_evidence', 'outcome_come_about', 'what_happened', 'next_objective'] };
 // who plans with the bigger model: everyone, or with MIND.planSmall only leaders of standing and the lord
-const bigPlanner = (sim, id) => !MIND.planSmall || standingOf(sim, id) >= MIND.deliberate || isLord(sim.agents[id]);
+// (and the hungry: on food, the small model only asked who might have grain, 4 of 4; the bigger asked for it, 4 of 4)
+const hungry = (sim, id) => !!sim.foodUrgent?.(id);
+const bigPlanner = (sim, id) => !MIND.planSmall || standingOf(sim, id) >= MIND.deliberate || isLord(sim.agents[id]) || hungry(sim, id);
 export async function planObjective(sim, id, opts = {}) {
   const a = sim.agents[id], m = mindOf(sim, id), g = m.goal, known = knownText(sim, id);
   const prompt = `In the medieval village of Ashwick, ${a.name} wants to ${g.aim}.` +
@@ -642,7 +644,7 @@ export async function planStep(sim, id, opts = {}) {
     `what has failed, and which step would move things most. Then choose.`;
   // (surgical compute, 19 Oct: the bigger model plans for leaders of standing and the lord; everyone else plans with the
   // small one. p3's looks took 44 s each, mostly the 7B planning twelve goals)
-  const big = !MIND.planSmall || deep;
+  const big = !MIND.planSmall || deep || hungry(sim, id);
   const r = await generate(msgs, { format: planSchema(sim, deep, id), temperature: 0.3, seed: opts.seed, model: big ? MIND.planModel || undefined : undefined, max: deep ? 400 : undefined });
   if (r?.move === 'done') return { move: 'done', text: r.step?.trim() || 'stop', t: sim.t };
   if (!r?.step?.trim()) return null;
