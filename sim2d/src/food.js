@@ -7,7 +7,7 @@
 // of land for grain, buy one with grain. The one asked decides in character (one yes/no of the model, with their numbers).
 // Seasons and a market: v2; the player trading land: v2/v3. All numbers PLACEHOLDER (tests/food/sweep.mjs tunes them).
 import { makeRng, hashSeed } from './rng.js';
-import { DEEDS, mindOf, nudge, deedDone, endGoal, remember } from './minds.js';
+import { DEEDS, mindOf, nudge, deedDone, endGoal, remember, addSide } from './minds.js';
 import { generate } from './llm.js';
 
 export const FOOD = {
@@ -29,6 +29,7 @@ export const FOOD = {
   stealShare: 0.25,    // of the store taken
   fieldPrice: 5,       // bushels for an acre
   sellAcres: 2,        // a strip
+  scale: 1,            // all stores × this (a test lever: --food-scale=0.2 makes a short run hungry)
   craft: 60,           // days of grain a craft or office household (smith, priest, steward, alehouse) starts with, paid in kind
 };
 const CRAFT = ['smith', 'priest', 'steward', 'tavernkeeper'];
@@ -51,7 +52,7 @@ export function setupFood(sim) {
     const loss = /sold (your|his|her|their) seed/.test(lore) ? 0.3 : 0;
     const need = needOf(members);
     const store = Math.max(0, acres * FOOD.yield * (1 - blight) * (1 - loss) * (1 - FOOD.other) - acres * FOOD.seed) + (craft ? FOOD.craft * need : 0);
-    houses[f] = { family: f, acres, blight: +blight.toFixed(2), store, paid: 0, owed: 0, rentDone: false };
+    houses[f] = { family: f, acres, blight: +blight.toFixed(2), store: store * FOOD.scale, paid: 0, owed: 0, rentDone: false };
   }
   const hall = { store: 0 };
   sim.foodDay = () => foodDay(sim); sim.foodText = a => foodText(sim, a);   // (hooks, so sim.js and minds.js don't import this)
@@ -99,9 +100,10 @@ function urge(sim, a, h, hunger) {
     endGoal(sim, a.id, 'hunger came first', false, sim.cat);
     remember(sim, a.id, `Your household's hunger came before everything else; you put aside what you meant to do.`);
   }
-  if (!m.goal || hunger >= FOOD.override)
-    nudge(sim, a.id, { aim: `get food for the ${h.family} household`, why: left < 1 ? `Your household has no grain left` : `Your household has grain for about ${Math.round(left)} days`,
-      event: true, group: false, drive: Math.min(1, 0.6 + 0.4 * worry) });
+  const n = { aim: `get food for the ${h.family} household`, why: left < 1 ? `Your household has no grain left` : `Your household has grain for about ${Math.round(left)} days`,
+    event: true, group: false, drive: Math.min(1, 0.6 + 0.4 * worry) };
+  if (!m.goal || hunger >= FOOD.override) nudge(sim, a.id, n);
+  else if (!food.test(m.goal.aim)) addSide(sim, a.id, { aim: n.aim, group: false, strength: 0.7, why: n.why });   // (busy with a plot: a side aim, first when the plot ends)
 }
 
 // in each villager's prompt: their own household's numbers, plainly, and the village's starvation meter (the setting)

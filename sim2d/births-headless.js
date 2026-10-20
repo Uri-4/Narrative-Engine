@@ -71,7 +71,7 @@ if (args['kin-hear'] !== undefined) MIND.kinHear = args['kin-hear'] !== 'false';
 // --world: bodies, creatures, deeds, births and deaths (src/world/world.js); needs --minds for deeds to be planned
 if ('world' in args) { WORLD.on = true; sim.world = createWorld(sim); }
 // --food: grain stores, eating, the food-rent, hunger (src/food.js; --martinmas=N to bring the rent day near, for testing)
-if ('food' in args) { FOOD.on = true; if (args.martinmas) FOOD.martinmas = Number(args.martinmas); setupFood(sim); registerFoodDeeds(); }
+if ('food' in args) { FOOD.on = true; if (args.martinmas) FOOD.martinmas = Number(args.martinmas); if (args['food-scale']) FOOD.scale = Number(args['food-scale']); setupFood(sim); registerFoodDeeds(); }
 sim.cat = cat;   // (deeds and deaths are news: minds.js deedDone, world.js)
 let ledgerSeen = 0;
 const TALKS = new Set(['convince', 'ask', 'confront', 'tell', 'question']);

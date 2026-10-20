@@ -84,6 +84,8 @@ export const MIND = {
   heldShare: 0.3,      // you know of a step once its news is at least this share of what you hold on its question
   targetStrength: 0.7, // the one a goal is aimed at sets against it at this strength
   kinConviction: 0.6,
+  sideAims: { base: 1, more: 2, witAt: 0.6 },   // (Uri, 20 Oct) aims held beside the goal, never planned: 1, 2 for the quick-witted and leaders of standing
+  sideDays: 5,         // a side aim not renewed for this long fades
   impossibleAfter: 2,  // looks in a row with no step the planner can name: the aim is dropped (PLACEHOLDER)
   patience: 3,         // setbacks taken before giving up, for a middling villager holding a goal at 0.5; see patienceOf  // kin of the target lean against it, of the goal's holder for it, as if this sure
 };
@@ -150,6 +152,7 @@ export function mindText(sim, a) {
   }
   const n = !m.goal && nudgeOf(sim, a.id);
   if (n && !(n.from && sim.baseClaims.get(n.from)?.gone)) out.push(n.event ? `${n.why}. Some in your place would want to ${n.aim}.` : `You are sure that ${n.why.replace(/\.$/, '')}. Some who think so want to ${n.aim}.`);   // (no "say so": the wording alone steers the model, the user, 19 Oct)
+  if (m.side?.length) out.push(`You also mean to ${m.side.map(x => x.aim).join(', and to ')}, when you can.`);   // (side aims)
   if (sim.foodText) out.push(sim.foodText(a));   // their household's grain, the food-rent, their hunger, the village's (food.js)
   if (m.memory.length) out.push(`Lately: ${m.memory.map(x => x.text).join(' ')}`);
   const known = knownText(sim, a.id);
@@ -230,7 +233,10 @@ export async function hearMinds(sim, rec, opts = {}, cat = null) {
     // (perception, 19 Oct: a plan heard must be about the matter talked of: it names someone, a household or a creature, or shares a
     // word with the question. "Go get some work done" was read as a plan on w22 and four joined it)
     if (r.aim && !grounded(sim, r.aim, rec)) { rec.minds.push({ who: who.id, said: r.aim, ungrounded: true }); r.aim = null; }
-    if (r.aim && m.goal) { m.goal.strength = Math.max(m.goal.strength, MIND.declared); m.goal.said = (m.goal.said || 0) + 1; rec.minds.push({ who: who.id, said: r.aim }); }
+    if (r.aim && m.goal) { m.goal.strength = Math.max(m.goal.strength, MIND.declared); m.goal.said = (m.goal.said || 0) + 1; rec.minds.push({ who: who.id, said: r.aim });
+      // (an aim of their own beside the goal: kept as a side aim; the readMind aim is often the goal said again, word for word or near)
+      if (r.aim !== m.goal.aim && words(r.aim).filter(w => words(m.goal.aim).includes(w)).length < 2 && addSide(sim, who.id, { aim: r.aim, topic: rec.topic && !sim.topics.find(t => t.id === rec.topic)?.open ? rec.topic : null, group: r.group, strength: MIND.declared, why: 'said it' }))
+        rec.minds.push({ who: who.id, side: r.aim }); }
     else if (r.aim && !(await actionable(r.aim, { ...opts, sim })).ok) { (sim.unactionable ||= []).push({ t: sim.t, who: who.id, aim: r.aim }); rec.minds.push({ who: who.id, said: r.aim, unactionable: true }); }
     else if (r.aim) {
       const topic = rec.topic && !sim.topics.find(t => t.id === rec.topic)?.open ? rec.topic : null, n = nudgeOf(sim, who.id);
@@ -997,7 +1003,12 @@ async function resolveLook(sim, out) {
   for (const a of sim.agents) {
     if (a.gone || a.role === 'child') continue;
     const m = mindOf(sim, a.id), n = nudgeOf(sim, a.id);
-    if (m.goal) { delete R[a.id]; continue; }
+    // a side aim takes over when the goal has ended (side aims)
+    const next = sideLook(sim, a.id);
+    if (next && await setGoal(sim, a.id, { ...next, strength: Math.max(next.strength || 0, MIND.declared), why: next.why || 'meant to all along' })) { out.push({ who: a.id, aim: next.aim }); continue; }
+    if (m.goal) {   // (with a goal: an event's nudge that gathers resolve becomes a side aim, not lost)
+      if (n?.event && n.aim !== m.goal.aim) addSide(sim, a.id, { aim: n.aim, topic: n.topic, from: n.from, group: n.group, target: n.target, strength: 0.6, why: n.why });
+      delete R[a.id]; continue; }
     if (!n) { if (R[a.id] && (R[a.id].sum *= MIND.resolveFade) < 0.1) delete R[a.id]; continue; }
     const drive = n.drive ?? driveOf(0.8, sim.dispositions[a.id], m.mood);   // (an event's nudge: as if sure of it)
     const g = resolveToward(sim, a.id, { aim: n.aim, topic: n.topic, from: n.from, group: n.group, target: n.target }, drive);
@@ -1009,6 +1020,22 @@ async function resolveLook(sim, out) {
   }
 }
 export function nudge(sim, id, n) { (sim.eventNudges ||= {})[id] = { ...n, t: sim.t }; }
+// ── side aims (Uri, 20 Oct: "1 maybe 2"): what someone also means to do, beside their goal. Never planned (no model calls):
+// in their prompt, so it can come up in talk; when the goal ends, the first takes over at the next look. An aim that would
+// have been lost because they already had a goal (said in talk, a nudge's resolve, hunger) goes here
+const sideCap = (sim, id) => { const S = MIND.sideAims; return (sim.dispositions[id]?.intelligence ?? 0.5) >= S.witAt || standingOf(sim, id) >= MIND.deliberate ? S.more : S.base; };
+export function addSide(sim, id, g) {
+  const m = mindOf(sim, id); if (!g?.aim || m.goal?.aim === g.aim) return false;
+  const side = (m.side ||= []), had = side.find(x => x.aim === g.aim);
+  if (had) { had.t = sim.t; return false; }
+  side.unshift({ ...g, t: sim.t }); side.length = Math.min(side.length, sideCap(sim, id));
+  return true;
+}
+function sideLook(sim, id) {
+  const m = mindOf(sim, id); if (!m.side?.length) return null;
+  m.side = m.side.filter(x => sim.t - x.t < MIND.sideDays * 1440 && grounded(sim, x.aim, { topic: x.topic }));
+  return !m.goal && m.side.length ? m.side.shift() : null;
+}
 const nudgeOf = (sim, id) => { const e = sim.eventNudges?.[id]; return e && sim.t - e.t < MIND.nudgeDays * 1440 ? e : sim.nudges?.[id]; };
 const MOVE_SEEN = { confront: 'confront', tell: 'go to', ask: 'questioning', convince: 'trying to win over', question: 'questioning' };
 // a secret slips in the talk itself (the user, 19 Oct: giving it up is part of the dialogue): the keeper is voiced knowing it and
