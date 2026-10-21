@@ -184,11 +184,12 @@ export const PROMPTS = {
   // BIRTH.quote: the same, but each statement after the words of the line that say it
   extractQuote: dialogue => [{ role: 'user', content:
     `A conversation in a medieval village, line by line:\n${dialogue.split('\n').map((l, i) => `${i + 1}. ${l}`).join('\n')}\n\n` +
-    `For EVERY line: first copy the few exact words of that line (at most 8) which assert something as true (an accusation, something ` +
-    `seen, something that happened, what someone is like, or what will happen), then give it as one short plain statement in the third person. ` +
+    `For EVERY line: first copy the exact words of that line which assert something as true, one whole clause of at most 15 words (an ` +
+    `accusation, something seen, something that happened, what someone is like, or what will happen), then give it as one short plain ` +
+    `statement in the third person. ` +
     `Name who or what it is about (not "he" or "they"), keep every "not" and every particular detail. If a line only asks, prays, wishes ` +
     `or advises, write none for it.\n\nAnswer with exactly ${dialogue.split('\n').length} numbered lines and nothing else:\n` +
-    dialogue.split('\n').map((_, i) => `${i + 1}. "<at most 8 of the line's own words>" => <statement>   (or: ${i + 1}. none)`).join('\n') }],
+    dialogue.split('\n').map((_, i) => `${i + 1}. "<the line's own words>" => <statement>   (or: ${i + 1}. none)`).join('\n') }],
   // for a claim that's about to be born: which topic it belongs to, and where it leans on that topic's scale
   // Rewritten 15 Oct: asked for a number, the model said 0 for nearly everything (9/28 sides right on tests/topic) and
   // filed most claims under "Lord Garen". Now: reason first, then the side by name, with each end spelled out.
@@ -534,12 +535,17 @@ const shared = (a, b) => [...a].filter(w => [...b].some(v => v === w || (Math.mi
 const PARTS = /,|;| - |\u2014|\bbut\b/i;
 // phrases that only look negative or doubtful; a "not"; a doubt or hedge in the words, and one kept in the claim
 const LOOKS = /\b(might be right|may be right|not just|not only|nothing compared|not surprising|no wonder|no more than|more often than not)\b/gi;
-const NOT = /\b(not|no|never|nothing|none|nobody|cannot|nor|doubts?|denies|hardly)\b|n't\b/i;
+const NOT = /\b(not|no|never|nothing|none|nobody|cannot|nor|doubts?|denies|hardly|unable|fail(s|ed|ing)?|refus\w*|lack\w*|without)\b|n't\b/i;
 const HEDGE = /\b(not so sure|not sure|don'?t recall|do not recall|don'?t know if|do not know if|don'?t think|do not think|doubt|might|maybe|what if|if anyone|i wonder|perhaps)\b/i;
 const KEPT = /\b(not sure|unsure|doubts?|does not know|doesn'?t know|does not recall|doesn'?t recall|does not think|may|might|maybe|wonders?|possibl[ey]|perhaps|suspects?|thinks?|believes?)\b/i;
-export function unsaidWhy(sim, quote, claim, speaker) {
+export function unsaidWhy(sim, quote, claim, speaker, line = quote) {
   const q = quote.replace(LOOKS, ' '), c = claim.replace(LOOKS, ' '), cw = qwords(c);
-  if (/\?\s*$/.test(quote)) return 'the words are a question';
+  // the sentence of the line the words are in, not the words as copied (q1: "Has the eastern trader been to our stream to trade",
+  // its "?" left off, became "The eastern trader has visited our stream")
+  const sentence = (line.match(/[^.!?…]+[.!?…]*/g) || [line]).map(x => x.trim()).sort((a, b) => shared(qwords(b), qwords(q)) - shared(qwords(a), qwords(q)))[0] || quote;
+  if (/\?\s*$/.test(quote) || /\?\s*["'”’]?\s*$/.test(sentence)) return 'the words are a question';
+  // a scrap of a few words can't carry a claim (q1, quotes capped at 8 words: "the rent itself" → "The rent is itself")
+  if (quote.trim().split(/\s+/).length < 4) return 'too few words';
   // a doubt counts in the part of the words the claim comes from; a bare one ("but I'm not so sure") counts for all of them
   if (!KEPT.test(c) && q.split(PARTS).some(p => HEDGE.test(p) && (shared(qwords(p), cw) >= 2 || qwords(p.replace(HEDGE, ' ')).size <= 1))) return 'a doubt made certain';
   if (NOT.test(c) && !NOT.test(q)) return 'a not added';
@@ -554,13 +560,17 @@ export function unsaidWhy(sim, quote, claim, speaker) {
 async function quoted(sim, rec, out, unsaid) {
   const lines = rec.dialogue.split('\n'), text = l => l.replace(/^[^:]+:\s*/, ''), lines_ = [];
   const pairs = quotePairs(out);
-  const v = pairs.length ? await embed(pairs.flatMap(p => [p.q, p.s])) : null;
+  // the words as the claim would say them: "I've been working hard" → "Wulfric has been working hard" (q1: 0.54 as copied)
+  const third = (p, who) => !who || who === 'Stranger' ? p.q : p.q.replace(/\bI'm\b/gi, `${who} is`).replace(/\bI've\b/gi, `${who} has`)
+    .replace(/\bI'll\b/gi, `${who} will`).replace(/\bI'd\b/gi, `${who} would`).replace(/\bI\b/g, who).replace(/\b(my|My)\b/g, `${who}'s`).replace(/\bme\b/g, who);
+  const whoOf = p => { const qw = qwords(p.q); return lines.map(l => [l, shared(qw, qwords(text(l)))]).sort((a, b) => b[1] - a[1])[0]?.[0].split(':')[0].trim(); };
+  const v = pairs.length ? await embed(pairs.flatMap(p => [third(p, whoOf(p)), p.s])) : null;
   const cos = (a, b) => { const m = x => Math.hypot(...x); return a.reduce((t, x, i) => t + x * b[i], 0) / m(a) / m(b); };
   pairs.forEach((p, k) => {
     // the line is the one the words are in, whatever number the model gave it (its numbers drift by one)
     const qw = qwords(p.q), fit = lines.map((l, i) => ({ i, k: shared(qw, qwords(text(l))) })).sort((a, b) => b.k - a.k || Math.abs(a.i + 1 - p.n) - Math.abs(b.i + 1 - p.n))[0];
     const line = fit.i + 1, speaker = lines[fit.i].split(':')[0].trim(), same = v ? cos(v[2 * k], v[2 * k + 1]) : 1;
-    const why = fit.k < Math.max(1, 0.8 * qw.size) ? 'the words are in no line' : unsaidWhy(sim, p.q, p.s, speaker)
+    const why = fit.k < Math.max(1, 0.8 * qw.size) ? 'the words are in no line' : unsaidWhy(sim, p.q, p.s, speaker, text(lines[fit.i]))
       || (same < BIRTH.quoteSame ? `not what the words say (${same.toFixed(2)})` : null);
     if (why) unsaid.push({ outcome: 'unsaid', line, label: p.s, why: `${why} ← "${p.q}"` });
     else lines_.push({ line, claim: p.s, quote: p.q });
