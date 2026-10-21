@@ -1,4 +1,4 @@
-# Ashwick: project notes (state at 21 Oct 2026)
+# Ashwick: project notes (state at 22 Oct 2026, night)
 
 A handover document. If the laptop dies or a new session starts cold, start here. `README.md`
 covers how to run the belief lab; this file covers what the project is for, what exists now,
@@ -384,31 +384,50 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
   model's. Headless logs `═   sanity:` at each day's end. Open for Uri: the numbers, the words, whether derangement
   should also change behaviour in code (wandering at night, refusing company, a confession).
 
-## 7. Open: Claude's queue (handoff, 21 Oct evening)
+## 7. Open: Claude's queue (handoff, night of 21-22 Oct)
 
-**Next, in order:**
-1. DONE (`8148d82`). Fix the junk aim seen in t6: "need to tread carefully, what we say has to be true, and not just some whispered
-   rumors, or it'll be Lord Wulfhere's word against ours" became a goal and a plot (a split, the lord driven out "to" it).
-   The aim filter must refuse a sentence that isn't an aim. Also the doubled word in news ("asking X about about grain").
-2. A Haiku-played 5-day run on seed 13 with everything since t6 (engagement fix, alignment, sanity and baselines: on
-   seed 13 the lord is born mad, 0.21; the doer kept out of the setting). Measure with `tests/interest/pressure.mjs` and
-   `tests/memes/tastepredict.mjs OWN=1`. How: start the run with `--play=runs/play-tN --play-every=30 --play-wait=600
-   --plan-log`, then one Haiku subagent per sim day (Agent tool, model haiku, 26 turns: N = 26·day … 26·day+25), each
-   given the previous day's note; it plays with `node tests/play/turn.mjs DIR N` and `… N "Name" "line" "line"`.
-   About 60k Haiku tokens a day. Tell the player it is the stranger in the blue cloak and that **Wilfrith Wanderer is an NPC**
-   (role 'stranger', not the player): t7's Haiku took his name from the talk, the village mixed the two, stopped on day 2.
-   t8 (21 Oct evening) is that run, with today's fixes. `python3 tests/story/score.py t6 t8` scores it.
-3. The agentic bot (`tests/play/agent.mjs`) on the same seed, to compare with Haiku; then seed 7, Haiku and the bot.
-4. Look-grouping measured: `--timing` prints `⏱ look …: N calls, S model switches` per look (t4: 0 switches, but few
-   plans that day).
-5. Uri's flags in §6 (learning track, planner split, story regression suite, lie rule, generating ahead): not started.
+**Done 21 Oct evening and night** (all on `world`, committed, not pushed):
+- *Aims and spoken plans:* a spoken plan's words come from the line (plan phrase to the end of its clause), not the model's quote;
+  one short clause only; turns of speech, asking the listener, believe/think/hope/wish and I/we/you openings aren't plans.
+  tests/minds/planread.mjs (60 real talks, Claude's labels): plans read 8/28 → 26/28, aims with no plan 22/76 → 12/76.
+- *Goals must be actionable (Uri's decision, relayed 21 Oct):* an aim that is only a word with someone (speak / talk / ask / tell /
+  complain to X) isn't a goal (`TALK_ONLY`; "talk X into…" is); an objective that only has someone knowing another's wish isn't
+  taken (`TRIVIAL_OBJ`); "who knows something" dropped from the objective prompt.
+- *Claim extraction, `BIRTH.quote` (OFF, `--quote`; Uri to decide):* the extractor copies the words of each claim (one clause,
+  ≤15 words), then words it; code drops it as *unsaid* if the words are in no line, are a question (judged on the line's own
+  sentence; a trailing tag "…, don't you think?" is a statement), carry a doubt or hedge made certain, a not added or lost (in the
+  part the claim comes from), an "I" put on someone else, are under 4 words, or mxbai (Uri's idea) puts claim and words below 0.6
+  (I/my/you read as names first). Fresh runs, one sim day each, seed 13, kept claims judged by hand: **~13% bad with quote,
+  ~40% without** (q2 / q0); quote keeps fewer claims per talk (~1.2-1.6 vs 2.4); extraction 1.36 s vs 1.18 s a talk.
+  Tried and failed first (tests/extractor/README.md): a checker after extraction (3B, 7B, six embedding models, main words, both
+  tuned leave-one-out); two passes (pick lines, then word each: 12× slower, no better).
+- *Gist:* may not add a charge (dead, killed, thief, betray, witch…) or lose/add a not ("…since Edric and Eadgyth were young" →
+  "Edric and Eadgyth are dead").
+- *Ledger truth:* the planner's "what happened" may not make up a death (must name someone really dead and agree on how);
+  bare-verb news ("Hereswith force him to…") isn't news.
+- *Junk claims:* "X is X" and bare "X happened"; a chat message or reply that is all questions no longer stands in whole for a claim
+  ("Witchcraft?" → "Hild practices witchcraft"; "did the lord's men take your grain?" → the player's claim that they did).
+- *Logs:* a dead family root named "(died)" not "undefined"; "rent due at Martinmas, day N"; side aims shown; each claim's words.
+- *Play runs:* a pass needs a reason (`turn.mjs N pass "why"`): t8's day-2 Haiku passed 24/26 turns (reward hacking). Check
+  talks vs passes before trusting a play run. **Wilfrith Wanderer is an NPC**; the player is the stranger in the blue cloak.
+- *Story suite:* `tests/story/suite.sh LABEL [DAYS] [flags]` (3 seeds × 2 days, the naive bot), `tests/story/score.py` (with a
+  rough contradictions column, the lie rule measured: t6 had 1). Overnight: A = 719ecaf (before the aim changes), B = now,
+  C = now `--quote` → `runs/suite-ABC.score`.
+- *Measured:* look-grouping works (13/18 looks one switch); the extra qwen↔mxbai switches cost ~30 ms (mxbai runs on the CPU
+  beside the 7B, which itself is 13% on the CPU: it doesn't quite fit the 6 GB card).
+- *Runs:* t7 (stopped: Wilfrith mix-up), t8 (5 days, Haiku; 4 of 5 days really played).
 
-**Spoken plans (21 Oct, `4a2d2b3`):** the words now come from the line, not the model's quote; tests/minds/planread.mjs
-on 60 real talks: plans read 8/28 → 26/28, aims with no plan 22/76 → 12/76. The labels are Claude's, by one rule (plans.json
-note): Uri may want to check them. t7 started before this fix.
-**Known weak spots:** talk-step aims (rare); few goals met in short runs; selection pressure only shows with a selective
-player over days (pressure.mjs 46-60% so far); the 7B lord prices without regard to his temper; one run never repeats
-another (judge by tests or several runs).
+**For Uri (decisions):** switch `BIRTH.quote` on?; the labels in tests/minds/plans.json, tests/extractor/said.json and the hand
+judgements behind the quote numbers; relayed flags not built: defeat persistence (latent factions, NARRATIVE_LAYER_BRIEF §2),
+a broad shared grievance for factions to gather around (t6's 19-member faction gathered around a junk aim that 8148d82 removed),
+drive-outs closing unrelated goals ("an aim met by someone leaving is seen as met"). Reference runs (Uri, relayed): t6 best; w14
+for opposed factions around one person and story after the turning point.
+
+**Next:** read suite-ABC (does the aim work cost goals and plots? does quote?); planner split, generating ahead, learning track
+(not started, §6).
+
+**Known weak spots:** few goals met in short runs; selection pressure only shows with a selective player over days; the 7B lord
+prices without regard to his temper; one run never repeats another (judge by tests or several runs).
 
 **Usage:** this session ran long on Opus. Prefer letting runs and Haiku players work alone and reporting at the end.
 
