@@ -86,8 +86,7 @@ everyone in Ashwick says"; **individual beliefs**. Belief never becomes setting.
   `/etc/systemd/system/ollama.service.d/override.conf`): `llama3.2:3b` voices talk and does extraction and the small
   checks; `qwen2.5:7b` is the planner for leaders, the lord and the hungry, the meme family judge, helpsTarget and the
   lord's price (`MIND.planModel`, `MEME.familyJudge`; `PLANNER=model` sets all of them for a test); `mxbai-embed-large`
-  for duplicates, meme families, charge and the taste; `nomic-embed-text` still for question sorting, the gist check and
-  plot merging (to be dropped: §6 speed). On disk for tests: qwen3:4b (thinking build), qwen3:4b-instruct-2507, phi4-mini,
+  for duplicates, meme families, charge and the taste; everything embedded (nomic dropped 21 Oct). On disk for tests: qwen3:4b (thinking build), qwen3:4b-instruct-2507, phi4-mini,
   gemma3:4b; qwen3-embedding:0.6b, embeddinggemma, bge-m3, snowflake-arctic-embed2. A Claude Haiku route for player chat
   is built but untested (no key on the machine).
 - **Uri's log viewer:** `~/Projects/claude_make_no_mistakes/runwatch.py` (read-only, port 8790, also on Tailscale
@@ -305,9 +304,9 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
   ledger / personal knowledge / beliefs; History permanent); leadership challenge + lasting reputation;
   plot endings that change the village.
 
-- **Speed (Uri, 21 Oct, from t2: 103 model loads in 30 min).** (a) *mxbai only*: drop nomic (question sorting 0.25, the
-  gist 0.75, plot merging 0.8 were set on it) and retune with tests. QUEUED, after the embedding comparison (if another
-  model wins, retune for that). (b) *Group calls by model in a look*: DONE (`5e825ff`): the 7B's planners first, then the
+- **Speed (Uri, 21 Oct, from t2: 103 model loads in 30 min).** (a) *mxbai only*: DONE (21 Oct). tests/memes/embeds.mjs: mxbai
+  best on the marks (81%), embeddinggemma close, nomic worst at rewording vs retelling. Retuned on real cases
+  (tests/memes/retune.mjs): question sorting 0.25 → 0.19, gist 0.75 → 0.6, plot merging 0.8 → 0.7, plus same people only. (b) *Group calls by model in a look*: DONE (`5e825ff`): the 7B's planners first, then the
   3B's, deeds after; `--timing` logs each look's calls and switches. Not yet measured in a run.
 - **Small planner (Uri's call to switch).** runs/planners.txt, runs/planners2.txt (21 Oct). No 4B fits beside llama3.2:3b
   on the 6 GB card with two lanes: loading one unloads the 3B, so they'd still swap; one 4B for everything (talk too) is

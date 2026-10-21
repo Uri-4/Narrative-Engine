@@ -352,8 +352,11 @@ export async function setGoal(sim, id, g) {
       if (open.length) {
         const v = await embed([g.aim, ...open.map(p => p.aim)]);
         if (v) { const cos = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0) / Math.hypot(...a) / Math.hypot(...b);
-          const best = open.map((p, i) => [p, cos(v[0], v[i + 1])]).sort((a, b) => b[1] - a[1])[0];
-          if (best[1] >= 0.8) plot = best[0]; }
+          // (mxbai, 21 Oct: 0.8 on nomic; 0.7 by tests/memes/retune.mjs on 266 real pairs, and only aims about the same people:
+          // both models joined "clear Godwin's name" with "clear Beorn's name")
+          const names = sim.agents.map(a => first(a)), named = t => names.filter(n => new RegExp(`\\b${n}\\b`).test(t)), mine = named(g.aim);
+          const best = open.map((p, i) => [p, cos(v[0], v[i + 1])]).filter(([p]) => { const th = named(p.aim); return !mine.length && !th.length || th.some(n => mine.includes(n)); }).sort((a, b) => b[1] - a[1])[0];
+          if (best && best[1] >= 0.7) plot = best[0]; }
       }
     }
     if (!plot) { plot = { id: `p${sim.plots.length + 1}`, aim: g.aim, from: g.from, topic: g.topic, members: {}, t: sim.t, status: 'forming', vs: g.vs ? g.vs.plot || true : undefined }; sim.plots.push(plot); }

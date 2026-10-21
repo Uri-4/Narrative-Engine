@@ -152,7 +152,8 @@ export async function villagerReply(agent, system, history, playerText, tone = {
 // Sentence embeddings (nomic-embed-text): a list of numbers per text, close for texts that mean the same. Same queue as
 // the chat calls. Returns null on failure.
 // model: another embedding model (mxbai-embed-large for telling a meme from a different one: births.js dupEmbed); nomic takes a task prefix
-export async function embed(texts, model = 'nomic-embed-text') {
+// (Uri, 21 Oct: mxbai only; nomic dropped, its bars retuned on real cases: tests/memes/retune.mjs)
+export async function embed(texts, model = 'mxbai-embed-large') {
   try {
     const url = LLM.url.replace(/api\/chat$/, 'api/embed');
     note(model); LLM.busy++;

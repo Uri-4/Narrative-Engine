@@ -69,7 +69,8 @@ export const BIRTH = {
   nudge: false,           // experimental: invite one speaker to voice a thought of their own (see lab report)
   sorting: 'meaning',     // which question a claim answers: 'meaning' (embeddings, catalogue.js Meaning) or 'words'
   meaningSame: 0.7,       // this close in meaning to a known claim → ask the LLM whether it's the same claim
-  meaningMatch: 0.25,     // how alike (centred embeddings) a claim must be to the claim that raised a question to join it
+  meaningMatch: 0.19,     // how alike (centred embeddings) a claim must be to the claim that raised a question to join it
+                          // (mxbai, 21 Oct: 0.25 on nomic; 0.19 makes the same call on 93% of 1479 real cases, tests/memes/retune.mjs)
   settingRepeat: 0.6,     // a claim with this share of its words in one sentence of the setting is just repeating it
   strangerStrength: 1,
   // Gossip check (15 Oct): one LLM call asks whether a new claim blames someone or claims a secret. One that doesn't is
@@ -100,7 +101,9 @@ export const BIRTH = {
   // An accusing example ("…becomes 'The baker's boy is a thief'") made it turn plain news into crimes ("Wat Hale was with a
   // man from the market town" → "Wat Hale is a thief"); with blame-free examples and "never make it harsher" it stays faithful.
   gist: true,
-  gistFaithful: 0.75,     // was 0.73: "The troubles with the mill are suspicious" → "The miller rises before dawn" (copied from an example) scored 0.73
+  gistFaithful: 0.6,      // (mxbai, 21 Oct: nomic's 0.75 kept 594 of 600 real gists; at 0.6 mxbai drops 10, 9 of them distortions:
+                          // "Hereward works for days without a scrap" → "Hereward rises before dawn")
+                          // (nomic history:)     // was 0.73: "The troubles with the mill are suspicious" → "The miller rises before dawn" (copied from an example) scored 0.73
   gistStyle: 'plain',
   dullStrength: 0.5,    // how firmly a villager takes what you (the player) tell them, before credulity and wariness (placeholder)
   reinventStrength: 2,    // someone who reaches a known claim on their own holds it this firmly (a hearing is 1)
