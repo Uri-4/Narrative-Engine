@@ -517,7 +517,10 @@ async function checkClaims(sim, cat, rec, raw, A, B, who_, opts) {
   if (MIND.on) rec.slipped = slips(sim, rec);   // a secret let slip in what was said (minds.js)
   if (MEME.on) {
     await chargeLook(sim, cat);   // (new memes' charge, at once)
-    if (rec.a === 'you' || rec.b === 'you') noteAttention(sim, cat, rec.candidates.filter(c => c.claim).map(c => c.claim));   // the player engaged with these
+    // the player engaged with what they said themselves (t6: counting every claim in their talks, the villagers' replies too,
+    // the taste predicted their next pick 59/100; their own lines only, 68: tests/memes/tastepredict.mjs OWN=1). What a
+    // villager tells them counts once they take it up
+    if (rec.a === 'you' || rec.b === 'you') noteAttention(sim, cat, rec.candidates.filter(c => c.claim && c.by === 'you').map(c => c.claim));
     if (rec.a === 'you' || rec.b === 'you') noteMet(sim, cat, rec.a === 'you' ? rec.b : rec.a, rec.candidates.filter(c => c.claim).map(c => c.claim));
   }
   rec.candidates.sort((p, q) => RANK.indexOf(p.outcome) - RANK.indexOf(q.outcome));

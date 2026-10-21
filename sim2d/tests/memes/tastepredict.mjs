@@ -15,7 +15,7 @@ const talks = r.talks.filter(t => t.a === 'you' || t.b === 'you').sort((a, b) =>
 const log = [], res = { marks: [], fade: [], all: [], floor: [] };
 for (const tk of talks) {
   const alive = all.filter(e => (e.bornAt ?? e.origin?.t ?? 0) < tk.t && !(e.goneAt <= tk.t));
-  const targets = [...new Set((tk.candidates || []).filter(c => c.claim && /duplicate|restated|pending/.test(c.outcome) && byId.has(c.claim) && (byId.get(c.claim).bornAt ?? 0) < tk.t).map(c => c.claim))];
+  const targets = [...new Set((tk.candidates || []).filter(c => c.claim && (!process.env.OWN || c.by === 'you') && /duplicate|restated|pending/.test(c.outcome) && byId.has(c.claim) && (byId.get(c.claim).bornAt ?? 0) < tk.t).map(c => c.claim))];
   if (targets.length && log.length && alive.length > 20) for (const mode of Object.keys(res)) {
     let d = prior;
     if (mode !== 'marks') { const eng = tasteWeights(log, tk.t, id => id, mode).map(([id, w]) => [V.get(id), w]).filter(([v]) => v), n = eng.reduce((s, [, w]) => s + w, 0);
@@ -25,6 +25,7 @@ for (const tk of talks) {
     const sc = alive.map(e => [e.id, cos(V.get(e.id), d)]).sort((x, y) => x[1] - y[1]);
     for (const id of targets) { const i = sc.findIndex(([x]) => x === id); if (i >= 0) res[mode].push(100 * i / (sc.length - 1)); }
   }
-  for (const c of tk.candidates || []) if (c.claim) log.push({ id: c.claim, t: tk.t });
+  // OWN=1: only what the player said themselves counts as their engagement (not what was said back to them)
+  for (const c of tk.candidates || []) if (c.claim && (!process.env.OWN || c.by === 'you')) log.push({ id: c.claim, t: tk.t });
 }
 for (const [m, xs] of Object.entries(res)) console.log(`${m.padEnd(6)} mean rank of what they took up next: ${(xs.reduce((s, x) => s + x, 0) / (xs.length || 1)).toFixed(0)} (of 100; ${xs.length} cases)`);
