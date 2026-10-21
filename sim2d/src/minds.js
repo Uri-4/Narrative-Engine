@@ -680,7 +680,24 @@ export async function planObjective(sim, id, opts = {}) {
   const quoted = ev => { const w = n(ev).split(' ').filter(x => x.length >= 4); return w.length >= 3 && w.filter(x => facts.has(x)).length >= 0.8 * w.length; };
   const status = g.objective ? ({ 'got it': 'got', 'lost it': 'lost' }[r.objective_now] || 'open') : 'none';
   return { status: status !== 'open' && status !== 'none' && !quoted(r.evidence) ? 'open' : status, met: !!r.outcome_come_about && quoted(r.outcome_evidence), said: { come: !!r.outcome_come_about, evidence: r.outcome_evidence },
-    news: (r.what_happened || '').trim().replace(/\.$/, ''), next: (r.next_objective || '').trim().replace(/\.$/, '') };
+    news: trueToLedger(sim, (r.what_happened || '').trim().replace(/\.$/, '')), next: (r.next_objective || '').trim().replace(/\.$/, '') };
+}
+// The planner's account of what happened may not make up a death: one that speaks of someone's death must name someone really dead
+// and agree with the ledger on how (who killed them, or the sickness). t6 told Aelfwynn's killing by Wulfric as "killed by wild hogs,
+// brought about by Aldred's inaction" and "killed by Edric's back turn". Otherwise "" (the plain wording is used).
+const DEATH = /\b(kill(ed|ing)?|died|dies|dead|death|demise|slain|slew|murder(ed)?|perished|buried)\b/i;
+export function trueToLedger(sim, news) {
+  if (!news || !DEATH.test(news)) return news;
+  const deaths = (sim.ledger || []).filter(e => e.kind === 'death');
+  const named = sim.agents.filter(a => new RegExp(`\\b${first(a)}\\b`).test(news));
+  const ok = deaths.some(e => {
+    const dead = e.who.map(i => sim.agents[i]).filter(a => a?.gone === 'dead');
+    if (!dead.some(a => named.includes(a))) return false;
+    const others = e.who.map(i => sim.agents[i]).filter(a => a && !dead.includes(a));   // the killer, if any
+    return others.length ? others.some(a => named.includes(a)) && !/\bby (wild )?(hogs?|boars?|wolves|sickness)\b/i.test(news)
+      : /sick|fever|plague|illness/i.test(e.text) ? /sick|fever|plague|illness/i.test(news) : true;
+  });
+  return ok ? news : '';
 }
 // those who share a goal's news without a news claim (an objective): the holder and their plot
 const circle = (sim, id) => { const g = mindOf(sim, id).goal, plot = g?.plot && sim.plots?.find(p => p.id === g.plot);
