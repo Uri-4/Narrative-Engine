@@ -109,8 +109,8 @@ export const BIRTH = {
   // and code checks the claim against those words: the line is the one the words are in (the model's numbers drift), the words
   // aren't a question, a "not" or a doubt isn't lost or added, a first-person "I" isn't put on someone else, and the claim
   // means the same as the words (mxbai, Uri's idea). On 25 hard talks: 9% of kept claims made up against 35%. Off until tested
-  // in whole runs.
-  quote: false,
+  // in whole runs. ON since 22 Oct (Uri; fresh runs q2/q0: ~13% of kept claims bad against ~40%); headless --quote=false for the old way.
+  quote: true,
   quoteSame: 0.6,         // claim and quoted words at least this close in meaning (mxbai); tuned on 75 claims (PLACEHOLDER)
   dullStrength: 0.5,    // how firmly a villager takes what you (the player) tell them, before credulity and wariness (placeholder)
   reinventStrength: 2,    // someone who reaches a known claim on their own holds it this firmly (a hearing is 1)
