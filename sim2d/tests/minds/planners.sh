@@ -11,8 +11,8 @@ for M in "$@"; do
   curl -s http://127.0.0.1:11434/api/generate -d '{"model":"llama3.2:3b","prompt":"hi","stream":false,"options":{"num_predict":1}}' > /dev/null
   echo "-- resident after loading 3b, $M, mxbai, then 3b again:"; ollama ps | tail -n +2 | awk '{print "   "$1, $3, $4, $5, $6}'
   nvidia-smi --query-gpu=memory.used --format=csv,noheader | sed 's/^/   VRAM used: /'
-  for T in tests/memes/stakes.mjs tests/minds/helps.mjs tests/minds/evidence.mjs; do
+  for T in tests/memes/stakes.mjs tests/minds/helps.mjs tests/minds/evidence.mjs tests/food/buygrain.mjs; do
     S=$(date +%s); echo "-- $T"; PLANNER="$M" timeout 1200 node "$T" 2>&1 | tail -n 4; echo "   ($(( $(date +%s) - S )) s)"
   done
-  S=$(date +%s); echo "-- plan bench"; PLANNER="$M" timeout 1200 node tests/minds/bench.mjs plan 2>&1 | tail -n 30; echo "   ($(( $(date +%s) - S )) s)"
+  for TH in 1 0; do S=$(date +%s); echo "-- plan bench (written reasoning: $TH)"; THINK=$TH PLANNER="$M" timeout 1200 node tests/minds/bench.mjs plan 2>&1 | tail -n 30; echo "   ($(( $(date +%s) - S )) s)"; done
 done

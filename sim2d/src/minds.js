@@ -68,6 +68,7 @@ export const MIND = {
   newsSelf: 4,         // firmly as a belief about yourself (BIRTH.selfStrength), the user's rule, 16 Oct (was 1.2 / 1.5)
   witnessRadius: 5,    // tiles, in the open; indoors, everyone in the same building
   standingDays: 3,     // days a plan must run for its leader's standing to count in full (standingOf)
+  think: process.env.THINK !== '0',   // leaders and the lord write their reasoning before the step (THINK=0 to test without: about 2 s a leader step)
   deliberate: 0.5,     // standing from which a leader's planner thinks it through first (more tokens, a better plan)
   chooser: null,       // (tests: a stand-in for the model in choose())
   secretBase: 0.1,     // chance someone with a stake keeps a step to themselves, before character and its nature (keepSecret). PLACEHOLDER
@@ -659,7 +660,7 @@ export async function planObjective(sim, id, opts = {}) {
 const circle = (sim, id) => { const g = mindOf(sim, id).goal, plot = g?.plot && sim.plots?.find(p => p.id === g.plot);
   return Object.fromEntries([id, ...(plot ? Object.keys(plot.members).map(Number) : [])].map(i => [i, i === id ? 'did it' : 'with them'])); };
 export async function planStep(sim, id, opts = {}) {
-  const deep = standingOf(sim, id) >= MIND.deliberate || isLord(sim.agents[id]);   // (the lord always thinks it through: lord.js)
+  const deep = MIND.think && (standingOf(sim, id) >= MIND.deliberate || isLord(sim.agents[id]));   // (the lord always thinks it through: lord.js)
   const msgs = planPrompt(sim, id), extras = (sim.planExtras || []).filter(x => x.who(sim, id));   // (food.js: the lord's grain price)
   for (const x of extras) msgs[0].content += `\n${x.prompt(sim)}`;
   if (deep) msgs[0].content += `\nthinking: first think it through in a few sentences: who is with you and against you, what you know, ` +

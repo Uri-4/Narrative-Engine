@@ -26,6 +26,10 @@ export const FOOD = {
   hungerDown: 0.02,
   worry: 30,           // days of grain left below which a house worries (the nudge begins)
   override: 0.5,       // hunger past which it comes before any plot they're in
+  // (Uri, 21 Oct: "character should influence crime on a scale, but not hardcode"; f2-f5: all 6 of 6 hungry houses stole)
+  // stealing is open to a villager on a given day with this chance, from their temperament: who feels wronged, doubts the
+  // Church, resents those above them. Whether they steal when it is open is still the planner's choice. PLACEHOLDER weights
+  stealBold: { base: 0.35, grievance: 0.5, piety: -0.25, loyalty: -0.25 },   // (middling: 0.35; wronged, doubting, resentful: 0.85; content, devout, loyal: 0)
   stealSeen: 0.35,     // FLAG (Uri: "stealing ok but needs to be tuned"): chance a theft is seen by the house robbed
   stealShare: 0.25,    // of the store taken
   giveKeep: 30,        // days of their own household's grain a giver keeps back before sparing any (was 60: f4, all 17 asks refused)
@@ -221,6 +225,11 @@ export function lordPriceExtra(sim) {
     props: PRICE, apply: (sim, id, r) => { const before = JSON.stringify(sim.food.price); setPrice(sim, r);
       if (JSON.stringify(sim.food.price) !== before) (sim.food.priceLog ||= []).push({ t: sim.t, how: 'his planning', ...sim.food.price }); } };
 }
+// how open a villager is to stealing, 0..1, from temperament (FOOD.stealBold): base + each weight × the trait (0..1)
+export function boldness(sim, id) {
+  const d = sim.dispositions[id] || {}, B = FOOD.stealBold;
+  return Math.max(0, Math.min(1, Object.entries(B).reduce((s, [k, w]) => s + (k === 'base' ? w : w * (d[k] ?? 0.5)), 0)));
+}
 const say = (sim, id) => sim.agents[id].name;
 function move(from, to, n) { from.store -= n; to.store += n; }
 
@@ -260,7 +269,7 @@ export function registerFoodDeeds() {
         deedDone(sim, id, { text: `${say(sim, id)} bought ${bushels.toFixed(0)} bushels of grain from ${lord.name}'s hall for ${p.pay === 'land' ? `${acres} acre${acres > 1 ? 's' : ''} of land` : `${(bushels * p.rate).toFixed(0)} bushels owed at next harvest`}`,
           did: [id], to: [lord.id], result: 'agreed' });
       } },
-    steal_grain: { otherHouse: true, urgent, text: "steal grain from {person}'s store", target: 'person', harms: true, who: has,
+    steal_grain: { otherHouse: true, urgent, text: "steal grain from {person}'s store", target: 'person', harms: true, who: (sim, id) => has(sim, id) && makeRng(hashSeed(sim.seed, `bold ${id} ${Math.floor(sim.t / 1440)}`)).chance(boldness(sim, id)),
       begin(sim, id, st) {
         const mine = houseOf(sim, id), theirs = houseOf(sim, st.person); if (!mine || !theirs || mine === theirs) return;
         const take = theirs.store * FOOD.stealShare, rng = makeRng(hashSeed(sim.seed, `steal ${id} ${sim.t}`)), seen = rng.chance(FOOD.stealSeen);
