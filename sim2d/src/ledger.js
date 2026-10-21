@@ -17,7 +17,9 @@ export const LEDGER = {
   // (Uri, 21 Oct, "per kind": t2, the lord driven out, known by 9 of ~30, never reached the setting) some things are public by
   // nature: each kind of entry its own bar, the lower of it and the intensity bar above. PLACEHOLDER numbers, Uri's to set
   kindBar: { death: 0.2, drive_out: 0.25, sickness: 0.3, outcome: 0.4 },
-  lordBar: 0.15,   // ...and anything that befalls the lord (he is in it)
+  tier2Bar: 0.15,  // ...and anything that befalls a tier 2 character (Uri, 21 Oct: "not the lord only: tier 2 characters, the
+                   // player too"): one of tier2Roles, or the player ('you'), is in it
+  tier2Roles: ['lord', 'steward', 'reeve', 'priest', 'smith', 'tavernkeeper'],   // PLACEHOLDER: Uri's list (the stranger?)
   intensity: { harm: 0.5, size: 0.3, days: 0.2, fullSize: 0.33, fullDays: 5 },   // what makes an entry intense, and when each counts in full
   recent: 3,       // days an entry stays in a villager's "what you know has happened"
   shown: 5,        // most entries shown to a villager at once
@@ -68,7 +70,7 @@ export function intensityOf(sim, e) {
   return Math.min(1, I.harm * !!(e.harm || e.kind === 'death') + I.size * Math.min(1, size / I.fullSize) + I.days * Math.min(1, days / I.fullDays));
 }
 export const barOf = (sim, e) => Math.min(LEDGER.common - (LEDGER.common - LEDGER.commonIntense) * intensityOf(sim, e), LEDGER.kindBar[e.kind] ?? 1,
-  e.who.some(i => sim.agents[i]?.role === 'lord') ? LEDGER.lordBar : 1);
+  e.who.some(i => i === 'you' || LEDGER.tier2Roles.includes(sim.agents[i]?.role)) ? LEDGER.tier2Bar : 1);
 export const isCommon = (sim, e) => Object.keys(e.known).filter(i => sim.agents[+i]?.role !== 'child').length >= barOf(sim, e) * adults(sim).length;
 // the setting's line: what everyone knows has happened
 export function commonText(sim) {
