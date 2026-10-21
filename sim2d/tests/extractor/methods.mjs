@@ -21,12 +21,7 @@ const old = async (d, seed) => {
   return [...(out || '').matchAll(/^\s*(\d+)[.)]\s*(.+)$/gm)].map(m => ({ line: +m[1], claim: m[2].trim() })).filter(x => !/^none\.?$/i.test(x.claim));
 };
 
-const quotePrompt = d => [{ role: 'user', content: `A conversation in a medieval village, line by line:\n${numbered(d)}\n\n` +
-  `For EVERY line: first copy the exact words of that line which assert something as true (an accusation, something seen, something ` +
-  `that happened, what someone is like, or what will happen), then give it as one short plain statement in the third person. ` +
-  `Name who or what it is about (not "he" or "they"), keep every "not" and every particular detail. If a line only asks, prays, wishes ` +
-  `or advises, write none for it.\n\nAnswer with exactly ${d.split('\n').length} numbered lines and nothing else:\n` +
-  d.split('\n').map((_, i) => `${i + 1}. "<the line's own words>" => <statement>   (or: ${i + 1}. none)`).join('\n') }];
+const quotePrompt = d => PROMPTS.extractQuote(d);   // (births.js; 21 Oct: at most 8 words quoted, a whole line doubled the call)
 // the model's answers came in several layouts ("N. "q" => s", "N. q => s", the quote on one line and the statement on the
 // next, each number written twice): each numbered part is read as the quote, then the statement
 const pairs = out => {

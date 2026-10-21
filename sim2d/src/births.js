@@ -184,11 +184,11 @@ export const PROMPTS = {
   // BIRTH.quote: the same, but each statement after the words of the line that say it
   extractQuote: dialogue => [{ role: 'user', content:
     `A conversation in a medieval village, line by line:\n${dialogue.split('\n').map((l, i) => `${i + 1}. ${l}`).join('\n')}\n\n` +
-    `For EVERY line: first copy the exact words of that line which assert something as true (an accusation, something seen, something ` +
-    `that happened, what someone is like, or what will happen), then give it as one short plain statement in the third person. ` +
+    `For EVERY line: first copy the few exact words of that line (at most 8) which assert something as true (an accusation, something ` +
+    `seen, something that happened, what someone is like, or what will happen), then give it as one short plain statement in the third person. ` +
     `Name who or what it is about (not "he" or "they"), keep every "not" and every particular detail. If a line only asks, prays, wishes ` +
     `or advises, write none for it.\n\nAnswer with exactly ${dialogue.split('\n').length} numbered lines and nothing else:\n` +
-    dialogue.split('\n').map((_, i) => `${i + 1}. "<the line's own words>" => <statement>   (or: ${i + 1}. none)`).join('\n') }],
+    dialogue.split('\n').map((_, i) => `${i + 1}. "<at most 8 of the line's own words>" => <statement>   (or: ${i + 1}. none)`).join('\n') }],
   // for a claim that's about to be born: which topic it belongs to, and where it leans on that topic's scale
   // Rewritten 15 Oct: asked for a number, the model said 0 for nearly everything (9/28 sides right on tests/topic) and
   // filed most claims under "Lord Garen". Now: reason first, then the side by name, with each end spelled out.
