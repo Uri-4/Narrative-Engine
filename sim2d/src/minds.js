@@ -348,8 +348,12 @@ export async function readMind(name, lines, opts = {}) {
 }
 
 // a villager takes up a goal: kept if stronger than the one they have; a group goal joins (or starts) a plotline
+const TRIVIAL_OBJ = /\b(aware|knows?|told|informed|heard|learns?|understands?)\b.*\b(desire|wish|want|intention|request|plan|concern|feeling|need|hope)s?\b/i;
+// (Uri, 21 Oct: "speak with X" is not a goal: goals need to be actionable) an aim that is only a word with someone is a step
+export const TALK_ONLY = /^(go and |go to )?(speak|talk|have a word|chat|ask|tell|complain|mention it)\b(?!.*\b(into|to give|to stop|to pay|to leave|to return)\b)/i;   // ("talk Wulfric into giving grain" is a goal)
 export async function setGoal(sim, id, g) {
   const m = mindOf(sim, id);
+  if (!g.vs && !g.match && TALK_ONLY.test(g.aim || '')) return false;
   // (m3: "Beorn is right to Godwin's land measured", "Osgyth is right to Beorn fed") an aim with no verb, a state wanted, is to see it so
   if (/^[A-Z]/.test(g.aim || '')) g = { ...g, aim: `see ${g.aim}` };
   // no courting someone of one's own sex (the user, 19 Oct: no same-sex relationships in this setting)
@@ -660,8 +664,8 @@ export async function planObjective(sim, id, opts = {}) {
     `what_happened: if the objective was got or lost, or the outcome came about: one plain sentence in the past tense, as the village ` +
     `would tell it, saying what came about and who brought it about or stood in the way, by name. Otherwise "".\n` +
     ((g.objectives || []).length ? `Already done or failed: ${g.objectives.map(o => `${o.text} (${o.status === 'got' ? 'got' : 'failed'})`).join('; ')}.\n` : '') +
-    `next_objective: the one thing that must come true next to bring it closer, and a step further than what is already got (not the same thing in other words): a state of affairs, not an action (who knows ` +
-    `something, who believes it, who has taken a side, who has been made to answer, what has been found out, what has been done), at most 12 words. ` +
+    `next_objective: the one thing that must come true next to bring it closer, and a step further than what is already got (not the same thing in other words): a state of affairs, not an action (` +
+    `who believes something, who has taken a side, who has been made to answer, what has been found out, what has been done), at most 12 words. ` +
     (Object.keys((sim.plots || []).find(p => p.id === g.plot)?.members || {}).length >= 3 ? `There are already enough with ${first(a)}: not another person won over.` : '') +
     (g.objective ? `If objective_now is "still open", repeat the objective.` : '');
   const r = await generate([{ role: 'user', content: prompt }],
@@ -965,6 +969,9 @@ export async function runPlans(sim, opts = {}) {
     if (o && (o.status === 'got' || o.status === 'lost') && settle(sim, id, o.status, o.news, opts.cat, out, why)) continue;
     // (v2: the planner rewords the objective at nearly every plan, so a new wording isn't progress; an objective got is)
     const fresh = o?.status === 'got' || o?.met;
+    // (Uri, 21 Oct: goals must be actionable; t8's "Wilfrith Wanderer is aware of Hild's desire to speak with him" was met by
+    // mentioning it) an objective that only someone knows of another's wish is not taken; the next look asks again
+    if (o?.next && TRIVIAL_OBJ.test(o.next)) { out.push({ who: id, why, trivialObjective: o.next }); o.next = null; }
     if (o?.next && (!g.objective || o.status !== 'open')) { g.objective = o.next; out.push({ who: id, why, newObjective: o.next }); }
     g.flat = fresh || EVENT.test(why) ? 0 : (g.flat || 0) + 1;
     // an unusable answer is asked again once, then left for the next look (w3: three goals sat a day after one)
