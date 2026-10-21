@@ -59,10 +59,13 @@ export function hearLedger(sim, view, share) {
 // is this villager in on the goal behind an entry (they hold it, or are in its plot)?
 export const inOnIt = (sim, e, id) => !!e.cause && (e.cause.by === id || !!(e.cause.plot && sim.plots?.find(p => p.id === e.cause.plot)?.members[id]));
 // the entry as a villager knows it: with its cause only if they're in on it
-export const asKnown = (sim, e, id) => e.text + (inOnIt(sim, e, id) && e.cause.by !== id && !e.text.includes(e.cause.aim) ? `, for ${sim.agents[e.cause.by].name.split(' ')[0]}'s aim to ${e.cause.aim}` : '');
+export const asKnown = (sim, e, id) => (e.known[id]?.how === 'at the burial' ? publicText(sim, e) : e.text) +   // (the burial shows a death, not who did it)
+   (inOnIt(sim, e, id) && e.cause.by !== id && !e.text.includes(e.cause.aim) ? `, for ${sim.agents[e.cause.by].name.split(' ')[0]}'s aim to ${e.cause.aim}` : '');
 // what a villager knows has happened lately, leaving out what they took part in (their own memory has that, in their words)
 export function knownText(sim, id) {
-  const es = (sim.ledger || []).filter(e => e.known[id] && !e.who.includes(id) && sim.t - e.t < LEDGER.recent * 1440 && !(e.level === 'goal' && isCommon(sim, e)));   // (those are in the setting)
+  // (those in the setting are left out, unless the setting hides what they know: who did it, for a witness or one who heard it)
+  const es = (sim.ledger || []).filter(e => e.known[id] && !e.who.includes(id) && sim.t - e.t < LEDGER.recent * 1440 &&
+    !(e.level === 'goal' && isCommon(sim, e) && (publicText(sim, e) === e.text || e.known[id].how === 'at the burial')));
   const how = { 'saw it': 'you saw it', 'with them': 'you were with them', 'was there': 'you were there' };
   return es.slice(-LEDGER.shown).map(e => `${asKnown(sim, e, id)} (${how[e.known[id].how] || 'you heard'})`).join('; ');
 }

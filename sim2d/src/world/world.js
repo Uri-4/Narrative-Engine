@@ -212,7 +212,9 @@ export function createWorld(sim, opts = {}) {
     for (const e of sim.ledger || []) {
       if (e.kind !== 'death' || e.buried || t - e.t < 6 * 60) continue;   // (died in the small hours: buried the next day)
       e.buried = true;
-      for (const a of present()) if (a.role !== 'child' && know(e, a.id, 'at the burial', t) && e.claim) sim.whisper(a.id, e.claim, MIND.newsWitness ?? 1, 'at the burial');
+      // (a killing's news names the killer: the burial shows the death, not who did it, so no rumour is handed out with it)
+      const killing = / was killed by /.test(e.text);
+      for (const a of present()) if (a.role !== 'child' && know(e, a.id, 'at the burial', t) && e.claim && !killing) sim.whisper(a.id, e.claim, MIND.newsWitness ?? 1, 'at the burial');
     }
   }
   function strike(a, foe, reach, dmg) {
