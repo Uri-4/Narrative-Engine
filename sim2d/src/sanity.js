@@ -12,7 +12,7 @@ export const SANITY = {
   mend: 0.02,          // a day, at the least, for the middling; the steady mend faster, the anxious slower (Uri, 21 Oct)
   mendFond: 0.02,      // ...more a day, with kin or a friend about
   floor: 0.25,         // below this a mind doesn't mend on its own (Uri, 21 Oct: "a floor below which it doesn't mend")
-  bars: [0.7, 0.5, 0.3],   // uneasy, troubled, coming apart
+  bars: [0.7, 0.5, 0.25],   // uneasy, troubled, coming apart (Uri, 22 Oct: mad is below the floor, 0.25)
   // (Uri, 21 Oct: "some people should just be naturally crazy") a baseline each: most are whole (1), a few were born
   // strange, somewhere in odd .. mad; a mind mends only back to its own baseline. The anxious likelier
   oddShare: 0.1, oddLow: 0.2, oddHigh: 0.65,

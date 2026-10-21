@@ -9,6 +9,7 @@
 import { makeRng, hashSeed } from './rng.js';
 import { MIND, DEEDS, mindOf, nudge, deedDone, endGoal, remember, addSide } from './minds.js';
 import { generate } from './llm.js';
+import { holderOf, obeys, refused } from './authority.js';
 import { describeDisposition, alignmentText } from './dispositions.js';
 
 export const FOOD = {
@@ -95,6 +96,11 @@ export function foodDay(sim) {
   const day = Math.round(sim.t / 1440), byHouse = housesOf(sim);
   for (const [f, members] of Object.entries(byHouse)) {
     const h = F.houses[f]; if (!h) continue;
+    // (authority.js: the rent goes to whoever holds it; no one holding it, no one collects; under anyone but the lord each
+    // household head obeys or refuses, and a refusal is an event)
+    const rh = sim.powers ? holderOf(sim, 'rent') : undefined, lordly = rh !== undefined && typeof rh === 'number' && sim.agents[rh]?.role === 'lord';
+    if (day === FOOD.martinmas && !h.rentDone && sim.powers && rh == null) h.rentDone = true;
+    if (day === FOOD.martinmas && !h.rentDone && sim.powers && !lordly && !obeys(sim, members[0].id, rh, 'rent')) { h.rentDone = true; h.owed = rentOf(sim, h); refused(sim, members[0].id, rh, 'rent'); }
     if (day === FOOD.martinmas && !h.rentDone) {
       const due = rentOf(sim, h), paid = Math.min(due, h.store);
       h.store -= paid; h.paid = paid; h.owed = due - paid; h.rentDone = true; F.hall.store += paid; F.rentIn += paid; F.rentDue += due;
@@ -223,7 +229,7 @@ async function firstPrice(sim, L, buyerId) {
 }
 // the lord's planner: the price before him, his to change
 export function lordPriceExtra(sim) {
-  return { who: (sim, id) => FOOD.on && sim.food && sim.agents[id]?.role === 'lord' && sim.food.hall.store >= 1,
+  return { who: (sim, id) => FOOD.on && sim.food && (sim.powers ? holderOf(sim, 'prices') === id : sim.agents[id]?.role === 'lord') && sim.food.hall.store >= 1,
     prompt: sim => `${priceText(sim.food.price)} (Your hall holds ${sim.food.hall.store.toFixed(0)} bushels.) ${pricesText(sim)} You may keep your price or change it as you see fit. ${priceAsk()}`,
     props: PRICE, apply: (sim, id, r) => { const before = JSON.stringify(sim.food.price); setPrice(sim, r);
       if (JSON.stringify(sim.food.price) !== before) (sim.food.priceLog ||= []).push({ t: sim.t, how: 'his planning', ...sim.food.price }); } };
@@ -257,7 +263,7 @@ export function registerFoodDeeds() {
   // (Uri: the hungry "strongly urged"; tests/food: with grain gone, the small planner only asked who might have some)
   const urgent = (sim, id) => { const h = houseOf(sim, id); return h && daysLeft(sim, h) < FOOD.worry / 2 ? 'your household is going hungry: the plainest way to feed it now' : ''; };
   Object.assign(DEEDS, {
-    ask_grain: { otherHouse: true, urgent, spoken: true, text: 'ask {person} to give or lend your household grain', target: 'person', who: has,
+    ask_grain: { otherHouse: true, urgent, spoken: true, text: 'ask {person}, of another household, to give or lend your household grain', target: 'person', who: has,
       async begin(sim, id, st) {
         // (asked of the lord, it's the hall's grain, the food-rent in: tests/food, the 7B asked Wulfhere twice and nothing happened)
         const lordly = ['lord', 'steward'].includes(sim.agents[st.person]?.role), mine = houseOf(sim, id), theirs = lordly ? sim.food.hall : houseOf(sim, st.person);
@@ -273,7 +279,8 @@ export function registerFoodDeeds() {
       who: (sim, id) => has(sim, id) && sim.food.hall.store >= 1 && sim.food.price?.sell !== 'no',
       async begin(sim, id, st) {
         // whoever was named, it's the lord's grain at the lord's price; the first to ask has him set it (a call), the rest pay it
-        const lord = sim.agents.find(a => a.role === 'lord' && !a.gone), mine = houseOf(sim, id);
+        // (authority.js: whoever holds the hall's grain price sells it; the lord until someone takes it)
+        const h = holderOf(sim, 'prices'), lord = (typeof h === 'number' ? sim.agents[h] : null) || sim.agents.find(a => a.role === 'lord' && !a.gone), mine = houseOf(sim, id);
         if (!lord || !mine) return deedDone(sim, id, { text: `${say(sim, id)} went to buy grain at the hall, but there was no lord to sell it`, did: [id], to: [], result: 'refused' });
         if (!sim.food.price) await firstPrice(sim, lord, id);
         const p = sim.food.price, want = Math.max(1, needOf(housesOf(sim)[mine.family]) * 30);
@@ -287,7 +294,7 @@ export function registerFoodDeeds() {
         deedDone(sim, id, { text: `${say(sim, id)} bought ${bushels.toFixed(0)} bushels of grain from ${lord.name}'s hall for ${p.pay === 'land' ? `${acres} acre${acres > 1 ? 's' : ''} of land` : `${(bushels * p.rate).toFixed(0)} bushels owed at next harvest`}`,
           did: [id], to: [lord.id], result: 'agreed' });
       } },
-    steal_grain: { otherHouse: true, urgent, text: "steal grain from {person}'s store", target: 'person', harms: true, who: (sim, id) => has(sim, id) && makeRng(hashSeed(sim.seed, `bold ${id} ${Math.floor(sim.t / 1440)}`)).chance(boldness(sim, id)),
+    steal_grain: { otherHouse: true, urgent, text: "steal grain from {person}'s store (another household's)", target: 'person', harms: true, who: (sim, id) => has(sim, id) && makeRng(hashSeed(sim.seed, `bold ${id} ${Math.floor(sim.t / 1440)}`)).chance(boldness(sim, id)),
       begin(sim, id, st) {
         const mine = houseOf(sim, id), theirs = houseOf(sim, st.person); if (!mine || !theirs || mine === theirs) return;
         const take = theirs.store * FOOD.stealShare, rng = makeRng(hashSeed(sim.seed, `steal ${id} ${sim.t}`)), seen = rng.chance(FOOD.stealSeen);

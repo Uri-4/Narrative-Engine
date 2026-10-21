@@ -417,6 +417,21 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
   beside the 7B, which itself is 13% on the CPU: it doesn't quite fit the 6 GB card).
 - *Runs:* t7 (stopped: Wilfrith mix-up), t8 (5 days, Haiku; 4 of 5 days really played).
 
+- *Authority and coercion (Uri, 22 Oct, MUST; src/authority.js, `AUTH`, all numbers PLACEHOLDER; headless `--auth=false` off):*
+  at bladepoint ('threaten' deed; player `turn.mjs N "Name" threaten "demand"`): compliance is a chance from force (health,
+  plot-fellows near) against nerve (steadiness, grievance, health); they comply without believing; a ledger event with witnesses;
+  a grudge (`sim.grudges`) that builds with each threat and nudges them toward making the threatener answer. Powers (`sim.powers`):
+  the hall's grain price and the food-rent (gatekeeper: the steward), judging (the priest), the tally (a reeve: none yet); the lord
+  holds them at the start. 'command' (holders, or anyone once the lord is gone): to a gatekeeper, take my word on it (they decide
+  in character, one call; or at bladepoint); to anyone else, obey my word (loyalty, law, fear, having agreed; each refusal an event
+  nudging the holder to enforce); a gatekeeper with no one over them takes the power first. Changes are setting facts ("X collects
+  the food-rent at Y's word", kindBar 0.15). Used by: the Martinmas rent, the hall's price. Mad below 0.25.
+  tests/authority/authority.mjs (no model). tests/authority/planner.mjs (a few planner calls): the hungry farmer chose steal or
+  ask_grain, the steward after the lord's expulsion chose 'convince' 6 of 6, never 'command' (the moves are offered; the choice is
+  the model's). **Flagged for later (Uri, relayed):** a whole LLM run to see whether planners pick threaten / command; drive-outs
+  made harder (t2 drove the lord out on day 1, f5 had 7 in 4 days); overlays from existing data (bubbles, intent / belief popups,
+  status badges); the lab UI for authority and bladepoint (headless only so far).
+
 **For Uri (decisions):** the labels in tests/minds/plans.json, tests/extractor/said.json and the hand
 judgements behind the quote numbers; relayed flags not built: defeat persistence (latent factions, NARRATIVE_LAYER_BRIEF §2),
 a broad shared grievance for factions to gather around (t6's 19-member faction gathered around a junk aim that 8148d82 removed),
