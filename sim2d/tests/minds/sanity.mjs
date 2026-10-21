@@ -21,7 +21,10 @@ const C = ad[3]; s.dispositions[C.id].good = 0.05; s.dispositions[C.id].neurotic
 record(s, { kind: 'death', level: 'goal', text: `${ad[4].name} was killed by ${C.name}`, who: [ad[4].id, C.id], known: {} });
 check('a cold, steady killer shrugs it off', s.sanity[C.id].v > 0.8, s.sanity[C.id].v.toFixed(2));
 s.sanity[K.id].v = 0.2; check('coming apart: the strongest words', /come loose/.test(sanityText(s, K)), sanityText(s, K).slice(0, 80));
-const v0 = s.sanity[K.id].v; for (let d = 0; d < 10; d++) sanityDay(s);
-check('it mends with the days', s.sanity[K.id].v > v0 + 0.2, `${v0.toFixed(2)} → ${s.sanity[K.id].v.toFixed(2)}`);
+for (let d = 0; d < 10; d++) sanityDay(s);
+check('below the floor it does not mend', s.sanity[K.id].v === 0.2);
+const mendOf = n => { s.dispositions[K.id].neuroticism = n; s.sanity[K.id].v = 0.4; for (let d = 0; d < 10; d++) sanityDay(s); return s.sanity[K.id].v; };
+const calm = mendOf(0.1), anxious = mendOf(0.9);
+check('above it, the steady mend faster than the anxious', calm > anxious + 0.2, `10 days from 0.40: steady ${calm.toFixed(2)}, anxious ${anxious.toFixed(2)}`);
 SANITY.on = false; check('off: nothing in the prompt', !sanityText(s, K));
 console.log(bad ? `${bad} FAILED` : 'all passed'); process.exit(bad ? 1 : 0);

@@ -8,8 +8,9 @@ import { mindOf } from './minds.js';
 export const SANITY = {
   on: true,
   shock: { kill: 0.5, sawKill: 0.2, sawDeath: 0.1, kinKilled: 0.35, kinDied: 0.25, kinDriven: 0.15, attacked: 0.15, starving: 0.03 },
-  mend: 0.02,          // a day, at the least
+  mend: 0.02,          // a day, at the least, for the middling; the steady mend faster, the anxious slower (Uri, 21 Oct)
   mendFond: 0.02,      // ...more a day, with kin or a friend about
+  floor: 0.25,         // below this a mind doesn't mend on its own (Uri, 21 Oct: "a floor below which it doesn't mend")
   bars: [0.7, 0.5, 0.3],   // uneasy, troubled, coming apart
 };
 const first = a => a.name.split(' ')[0];
@@ -55,8 +56,10 @@ export function sanityDay(sim) {
     if (a.gone || a.role === 'child') continue;
     if ((sim.food?.hunger?.[a.id] || 0) >= 0.4) hit(sim, a.id, 'starving', 'you began to starve');
     const s = sim.sanity?.[a.id]; if (!s || s.v >= 1) continue;
+    if (s.v < SANITY.floor) continue;   // broken: it stays so
     const fond = Object.values(sim.fond?.[a.id] || {}).some(x => x > 0.3) || sim.agents.some(o => o !== a && !o.gone && o.family === a.family);
-    s.v = Math.min(1, s.v + SANITY.mend + (fond ? SANITY.mendFond : 0));
+    const steady = 0.4 + 1.2 * (1 - (sim.dispositions[a.id]?.neuroticism ?? 0.5));   // 0.4 (the most anxious) .. 1.6 (the steadiest)
+    s.v = Math.min(1, s.v + steady * (SANITY.mend + (fond ? SANITY.mendFond : 0)));
   }
 }
 // in their prompts: nothing while they're themselves; then, with what did it, stronger as it falls
