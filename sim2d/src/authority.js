@@ -1,0 +1,178 @@
+// Authority and coercion (Uri, 22 Oct, relayed: MUST). Two pieces, both deeds the planner may choose, and both open to the player.
+//
+// 1. At bladepoint (threaten): make someone hand over grain, keep quiet, or obey, under threat of force. They comply without
+//    believing (no belief moves). It is a ledger event (who threatened whom, who saw it) and leaves a grudge that builds with
+//    each threat and nudges them toward making the threatener answer for it: latent pressure that may surface later.
+//    Whether they comply is a chance from the two of them (force against nerve), not a model call: chances from character
+//    are the sim's own math (the emergence thesis).
+// 2. Powers, not a seat: setting the hall's grain price, collecting the food-rent, judging, the tally. Each has a gatekeeper
+//    who carries it out (the steward, the priest, a reeve if there is one) and subjects who obey or refuse. A power changes
+//    hands when its gatekeeper takes someone's word on it (command): won by talk (the gatekeeper decides, in character) or at
+//    bladepoint. The setting records only facts ("the steward sets the hall's grain price at Hereward's word", "Leofrun
+//    refused to pay"); who may rightly command stays belief. The same for villagers and the player: after the lord is driven
+//    out, anyone may start giving orders, and the village decides whether to obey.
+// Every number here is a PLACEHOLDER (Uri owns them).
+import { DEEDS, MIND, mindOf, deedDone, remember, nudge } from './minds.js';
+import { record } from './ledger.js';
+import { makeRng, hashSeed } from './rng.js';
+import { generate } from './llm.js';
+
+export const AUTH = {
+  on: true,
+  // compliance at bladepoint: logistic(k · (force − nerve − mid)); force from the threatener's health and their plot-fellows
+  // close by, nerve from the target's steadiness, grievance and health (PLACEHOLDER)
+  threat: { k: 6, mid: 0.1, ally: 0.25, pcForce: 0.6 },
+  grainShare: 0.5,        // of the target's store, handed over at bladepoint (PLACEHOLDER)
+  grudgeDrive: 0.35,      // how hard one threat pushes the victim toward making the threatener answer; each more adds this (PLACEHOLDER)
+  // obeying an order under a power held by someone who isn't the lord: logistic(k · (loyalty·w + law·w + fear − mid)) (PLACEHOLDER)
+  obey: { k: 5, loyalty: 0.5, law: 0.5, fear: 0.6, mid: 0.45 },
+  powers: {
+    prices: { gate: 'steward', text: "the hall's grain price", carry: "sets the hall's grain price" },
+    rent: { gate: 'steward', text: 'the food-rent', carry: 'collects the food-rent' },
+    judge: { gate: 'priest', text: 'judging disputes', carry: 'judges disputes' },
+    tally: { gate: 'reeve', text: 'the tally of the fields', carry: 'keeps the tally' },
+  },
+};
+
+const name = (sim, id) => id === 'you' ? 'the stranger in the blue cloak' : sim.agents[id].name;
+const first = (sim, id) => id === 'you' ? 'the stranger' : sim.agents[id].name.split(' ')[0];
+const logistic = x => 1 / (1 + Math.exp(-x));
+const houseOf = (sim, id) => id !== 'you' && sim.food?.houses[sim.agents[id]?.family];
+
+// ── powers
+export function setupPowers(sim) {
+  const lord = sim.agents.find(a => a.role === 'lord' && !a.gone);
+  sim.powers = Object.fromEntries(Object.entries(AUTH.powers).map(([k, p]) => [k, { holder: lord?.id ?? null, since: 0 }]));
+}
+const gatekeeper = (sim, p) => sim.agents.find(a => !a.gone && a.role === AUTH.powers[p].gate);
+// who holds a power now (null if no one: the lord gone and no one has taken it)
+export function holderOf(sim, p) {
+  const h = sim.powers?.[p]?.holder;
+  return h == null || h === 'you' ? h ?? null : sim.agents[h]?.gone ? null : h;
+}
+const powerIn = text => Object.keys(AUTH.powers).find(k => ({ prices: /price|sell|buy|grain from the hall/i, rent: /rent|collect|due|levy|feorm/i,
+  judge: /judg|dispute|justice|verdict|punish/i, tally: /tally|count|reckon/i })[k].test(text || ''));
+const lordGone = sim => !sim.agents.some(a => a.role === 'lord' && !a.gone);
+// a fact, for the setting: kind 'power', low bar (LEDGER.kindBar)
+function powerFact(sim, p, holder, gk, how) {
+  const text = holder === gk ? `${name(sim, gk)} ${AUTH.powers[p].carry} at no one's word but their own` : `${name(sim, gk)} ${AUTH.powers[p].carry} at ${name(sim, holder)}'s word${how ? ` (${how})` : ''}`;
+  return record(sim, { kind: 'power', level: 'goal', text, who: [holder, gk].filter(x => x !== 'you'),
+    known: Object.fromEntries(sim.agents.filter(a => !a.gone && a.role !== 'child').map(a => [a.id, 'heard'])) });
+}
+
+// ── grudges: who bears whom a grudge for being threatened; each threat adds to it and nudges them (minds.js nudge: whether
+// they take it up is theirs)
+function grudge(sim, victim, doer, what) {
+  if (victim === 'you') return;
+  const g = ((sim.grudges ||= {})[victim] ||= {})[doer] ||= { n: 0, t: sim.t };
+  g.n += 1; g.t = sim.t;
+  nudge(sim, victim, { aim: `make ${name(sim, doer)} answer for threatening you`, why: `${name(sim, doer)} ${what}${g.n > 1 ? `, ${g.n} times now` : ''}`,
+    event: true, group: true, target: doer === 'you' ? null : name(sim, doer), drive: Math.min(1, AUTH.grudgeDrive * g.n + 0.2) });
+}
+export const grudgeText = (sim, id) => Object.entries(sim.grudges?.[id] || {}).map(([d, g]) => `You bear ${d === 'you' ? 'the stranger in the blue cloak' : sim.agents[d].name} a grudge: they threatened you${g.n > 1 ? ` ${g.n} times` : ''}.`).join(' ');
+
+// ── at bladepoint
+function force(sim, id) {
+  if (id === 'you') return AUTH.threat.pcForce;
+  const a = sim.agents[id], plot = mindOf(sim, id).goal?.plot, p = plot && sim.plots?.find(x => x.id === plot);
+  const near = p ? Object.keys(p.members).map(Number).filter(k => k !== id && !sim.agents[k].gone && Math.hypot(sim.agents[k].x - a.x, sim.agents[k].y - a.y) < 8).length : 0;
+  return (a.hp ?? 10) / 10 * (1 + AUTH.threat.ally * near);
+}
+function nerve(sim, id) {
+  const d = sim.dispositions[id] || {};
+  return 0.5 * (1 - (d.neuroticism ?? 0.5)) + 0.3 * (d.grievance ?? 0.5) + 0.2 * (sim.agents[id].hp ?? 10) / 10;
+}
+export const complyChance = (sim, by, to) => logistic(AUTH.threat.k * (force(sim, by) - nerve(sim, to) - AUTH.threat.mid));
+// (checked in this order: "keep quiet about the grain" is silence, "obey my word on the food-rent" is obeying)
+const DEMAND = { quiet: /quiet|silent|silence|tell no one|say nothing|tongue|secret|never speak/i,
+  obey: /obey|order|word|serve|answer to|command|collect|price|rent|tally|judg/i, grain: /grain|bushel|food|store|harvest/i };
+const demandOf = text => Object.keys(DEMAND).find(k => DEMAND[k].test(text || '')) || 'other';
+
+// threaten: by (a villager's id or 'you') makes to comply, or not. Returns { yes, kind, text }
+export function threaten(sim, by, to, demand) {
+  const kind = demandOf(demand), p = complyChance(sim, by, to);
+  const yes = makeRng(hashSeed(sim.seed, `threat ${by} ${to} ${sim.t}`)).chance(p);
+  const X = name(sim, by), Y = name(sim, to), what = demand.replace(/^(to |that )/i, '').replace(/\.$/, '');
+  let text = yes ? `${X} made ${Y}, at bladepoint, ${what}` : `${Y} would not ${what}, though ${X} threatened them at bladepoint`;
+  if (yes && kind === 'grain') {
+    const from = houseOf(sim, to), into = by === 'you' ? null : houseOf(sim, by);
+    if (from && from !== into) { const n = from.store * AUTH.grainShare; from.store -= n; if (into) into.store += n; text = `${X} made ${Y} hand over ${n.toFixed(0)} bushels of grain at bladepoint`; }
+  }
+  if (yes && kind === 'obey') {
+    // a gatekeeper made to take the threatener's word on a power: the power changes hands, by force
+    const pw = powerIn(demand) || (AUTH.powers[Object.keys(AUTH.powers).find(k => AUTH.powers[k].gate === sim.agents[to]?.role)] ? Object.keys(AUTH.powers).find(k => AUTH.powers[k].gate === sim.agents[to]?.role) : null);
+    if (pw && AUTH.powers[pw].gate === sim.agents[to]?.role) { sim.powers[pw] = { holder: by, since: sim.t, how: 'at bladepoint' }; powerFact(sim, pw, by, to, 'made to, at bladepoint'); }
+    else ((sim.coerced ||= {})[to] ||= {})[by] = sim.t;   // a subject made to obey: they obey this one's orders (obeyChance)
+  }
+  if (yes && kind === 'quiet') ((sim.silenced ||= {})[to] ||= {})[by] = { about: what, t: sim.t };
+  grudge(sim, to, by, yes ? `made you, at bladepoint, ${what}` : `threatened you at bladepoint to ${what}`);
+  return { yes, kind, text };
+}
+
+// would this villager obey an order under a power held by someone who isn't the lord? (the lord's orders go on as they always did)
+export function obeyChance(sim, id, holder) {
+  if (holder != null && holder !== 'you' && sim.agents[holder]?.role === 'lord') return 1;
+  const d = sim.dispositions[id] || {}, O = AUTH.obey, fear = sim.coerced?.[id]?.[holder] != null ? O.fear : 0;
+  return logistic(O.k * (O.loyalty * (d.loyalty ?? 0.5) + O.law * (d.law ?? 0.5) + fear - O.mid));
+}
+export function obeys(sim, id, holder, why) {
+  return makeRng(hashSeed(sim.seed, `obey ${id} ${holder} ${why} ${Math.floor(sim.t / 1440)}`)).chance(obeyChance(sim, id, holder));
+}
+// a subject's refusal is an event, and nudges the holder toward making them obey (enforcement is the holder's to choose)
+export function refused(sim, id, holder, p) {
+  const text = `${name(sim, id)} refused ${name(sim, holder)}'s order on ${AUTH.powers[p].text}`;
+  const e = record(sim, { kind: 'refused order', level: 'goal', text, who: [id, holder].filter(x => x !== 'you'),
+    known: { [id]: 'did it', ...(holder !== 'you' ? { [holder]: 'was there' } : {}) } });
+  if (holder !== 'you') nudge(sim, holder, { aim: `make ${name(sim, id)} obey your word on ${AUTH.powers[p].text}`, why: text, event: true, group: true, target: name(sim, id) });
+  remember(sim, id, `You refused ${name(sim, holder)}'s order on ${AUTH.powers[p].text}.`);
+  return e;
+}
+
+// ── the gatekeeper's choice, in character (one call, rare): take this one's word on the power?
+const YES = { type: 'object', properties: { answer: { type: 'string', enum: ['yes', 'no'] } }, required: ['answer'] };
+async function gatekeeperTakes(sim, gk, by, p) {
+  if (sim.coerced?.[gk]?.[by] != null) return true;
+  const a = sim.agents[gk], h = holderOf(sim, p), lordHere = !lordGone(sim);
+  const q = `You are ${a.name}, the ${a.role} of Ashwick${a.lore?.public ? `: you ${a.lore.public}` : ''}. You carry out ${AUTH.powers[p].text}. ` +
+    `${h != null ? `Until now you have done it at ${name(sim, h)}'s word.` : 'No one has given you orders on it since the lord left.'} ${lordHere ? '' : 'The lord is gone from Ashwick. '}` +
+    `${name(sim, by)} orders you to carry it out at their word from now on. Do you take ${first(sim, by)}'s word on it?\nanswer: "yes" or "no".`;
+  const r = await generate([{ role: 'user', content: q }], { format: YES, temperature: 0.3, seed: hashSeed(sim.seed, `gate ${gk} ${by} ${sim.t}`) });
+  return r?.answer === 'yes';
+}
+// command: by orders the gatekeeper of a power to take their word on it. Returns { yes, text, p }
+export async function command(sim, by, gk, about) {
+  const p = powerIn(about) || Object.keys(AUTH.powers).find(k => AUTH.powers[k].gate === sim.agents[gk]?.role);
+  if (!p || AUTH.powers[p].gate !== sim.agents[gk]?.role) return { yes: false, p: null, text: `${name(sim, by)} gave ${name(sim, gk)} an order on ${about}, but it is not theirs to carry out` };
+  const yes = by === gk || await gatekeeperTakes(sim, gk, by, p);
+  if (yes) { sim.powers[p] = { holder: by, since: sim.t, how: 'took their word' }; powerFact(sim, p, by, gk); }
+  return { yes, p, text: by === gk ? `${name(sim, gk)} now ${AUTH.powers[p].carry} at no one's word but their own`
+    : yes ? `${name(sim, gk)} took ${name(sim, by)}'s word on ${AUTH.powers[p].text}` : `${name(sim, gk)} would not take ${name(sim, by)}'s word on ${AUTH.powers[p].text}` };
+}
+
+// ── the deeds, for the planner (and so for any villager); the player reaches the same functions through play.js
+export function registerAuthority(sim) {
+  if (!AUTH.on) return;
+  setupPowers(sim);
+  Object.assign(DEEDS, {
+    threaten: { text: 'threaten {person} at bladepoint to make them {about} (hand over grain, keep quiet, obey you, or something else)', target: 'person', harms: true,
+      begin(sim, id, st) {
+        if (st.person == null || sim.agents[st.person]?.gone) return;
+        const r = threaten(sim, id, st.person, st.about || st.text || 'do as told');
+        const seen = sim.agents.filter(o => !o.gone && o.id !== id && o.id !== st.person && Math.hypot(o.x - sim.agents[id].x, o.y - sim.agents[id].y) < (MIND.witnessRadius || 6)).map(o => o.id);
+        deedDone(sim, id, { text: r.text, did: [id], to: [st.person], saw: seen, result: r.yes ? 'complied' : 'refused' });
+      } },
+    command: { spoken: true, text: 'order {person} to carry out {about} at your word from now on (the steward: the hall\'s grain price or the food-rent; the priest: judging)', target: 'person',
+      // (a holder of a power, or anyone once the lord is gone: after an expulsion someone may start giving orders)
+      who: (sim, id) => lordGone(sim) || Object.values(sim.powers || {}).some(p => p.holder === id),
+      async begin(sim, id, st) {
+        if (st.person == null || sim.agents[st.person]?.gone) return;
+        const r = await command(sim, id, st.person, st.about || st.text || '');
+        deedDone(sim, id, { text: r.text, did: [id], to: [st.person], result: r.yes ? 'agreed' : 'refused' });
+      } },
+  });
+  // who holds what, in the planner of anyone who holds a power or once the lord is gone (no extra answer asked)
+  (sim.planExtras ||= []).push({ who: (sim, id) => AUTH.on && (lordGone(sim) || Object.values(sim.powers || {}).some(p => p.holder === id)),
+    prompt: sim => `Who gives the orders now: ${powersText(sim)}`, props: {}, apply() {} });
+}
+export const powersText = sim => Object.entries(sim.powers || {}).map(([k, p]) => { const gk = gatekeeper(sim, k), h = holderOf(sim, k);
+  return gk ? `${AUTH.powers[k].text}: ${gk.name} carries it out${h != null ? ` at ${name(sim, h)}'s word` : ', at no one\'s word'}` : null; }).filter(Boolean).join('; ') + '.';

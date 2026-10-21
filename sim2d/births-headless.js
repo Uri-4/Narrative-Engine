@@ -14,6 +14,7 @@ import { MEME } from './src/memes.js';
 import { FOOD, setupFood, registerFoodDeeds, villageMeter } from './src/food.js';
 import { commonText } from './src/ledger.js';
 import { WORLD, createWorld } from './src/world/world.js';
+import { AUTH, registerAuthority, powersText } from './src/authority.js';
 import { describeDisposition } from './src/dispositions.js';
 import { makeRng, hashSeed } from './src/rng.js';
 import { LLM } from './src/llm.js';
@@ -74,8 +75,11 @@ if (args['pc-weight'] !== undefined) MIND.pcWeight = Number(args['pc-weight']); 
 if (args['kin-hear'] !== undefined) MIND.kinHear = args['kin-hear'] !== 'false';   // --kin-hear=false: kin learn of a death or harm by talk, like anyone
 // --world: bodies, creatures, deeds, births and deaths (src/world/world.js); needs --minds for deeds to be planned
 if ('world' in args) { WORLD.on = true; sim.world = createWorld(sim); }
+// --auth=false: no bladepoint and no powers (authority.js; on with the world)
+if ('auth' in args) AUTH.on = args.auth !== 'false';
 // --food: grain stores, eating, the food-rent, hunger (src/food.js; --martinmas=N to bring the rent day near, for testing)
 if ('food' in args) { FOOD.on = true; if (args.martinmas) FOOD.martinmas = Number(args.martinmas); if (args['food-scale']) FOOD.scale = Number(args['food-scale']); setupFood(sim); registerFoodDeeds(); }
+if (WORLD.on) registerAuthority(sim);
 sim.cat = cat;   // (deeds and deaths are news: minds.js deedDone, world.js)
 let ledgerSeen = 0;
 const TALKS = new Set(['convince', 'ask', 'confront', 'tell', 'question']);

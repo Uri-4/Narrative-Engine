@@ -8,7 +8,10 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'fs';
 import { villagerReply, LLM } from './llm.js';
 import { chatSystem, toneNote, takeOffence, leftYou } from './chat.js';
 import { hearChat } from './births.js';
-import { commonText } from './ledger.js';
+import { commonText, record } from './ledger.js';
+import { remember } from './minds.js';
+import { threaten, command } from './authority.js';
+const when = t => `day ${Math.floor(t / 1440)}`;
 import { towardYou, noteChat, familiarity } from './familiar.js';
 
 const PLACES = { tavern: 'in the alehouse', chapel: 'in the chapel', manor: 'at the hall', smithy: 'at the smithy', house: 'at home' };
@@ -56,6 +59,15 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180) {
   if (mv.pass || !mv.to) return { said: [] };
   const a = sim.agents.find(x => !x.gone && (x.name === mv.to || x.name.split(' ')[0] === mv.to || x.role === mv.to));   // (or by role: the same move on any seed)
   if (!a) return { said: [], error: `no one called ${mv.to}` };
+  // (authority.js, Uri 22 Oct) the player at bladepoint, or giving an order: the same as a villager's deed
+  if (mv.threaten || mv.command) {
+    const r = mv.threaten ? threaten(sim, 'you', a.id, mv.threaten) : await command(sim, 'you', a.id, mv.command);
+    const seen = sim.agents.filter(o => !o.gone && o.id !== a.id && Math.hypot(o.x - a.x, o.y - a.y) < 6).map(o => o.id);
+    record(sim, { kind: mv.threaten ? 'threaten' : 'command', level: 'goal', harm: !!mv.threaten, text: r.text, who: [a.id],
+      known: { ...Object.fromEntries(seen.map(k => [k, 'saw it'])), [a.id]: 'was there' } });
+    remember(sim, a.id, `On ${when(sim.t)} ${r.text}.`);
+    return { to: a.name, did: mv.threaten ? 'threaten' : 'command', result: r.yes ? 'yes' : 'no', text: r.text };
+  }
   const hist = chats.get(a.id) || []; chats.set(a.id, hist);
   const said = [];
   for (const text of [].concat(mv.say || [])) {
