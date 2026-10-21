@@ -14,6 +14,10 @@ export const LEDGER = {
   common: 0.9,     // share of adults who must know an entry for it to be in the setting, as common knowledge...
   commonIntense: 0.5,   // ...falling to this for the most intense (intensityOf): the user, 17 Oct, "lower the bar for setting in
                         // relation to the intensity of a plot" (w14: Hild driven out by a plot of 8, known by 13 of 17, not in)
+  // (Uri, 21 Oct, "per kind": t2, the lord driven out, known by 9 of ~30, never reached the setting) some things are public by
+  // nature: each kind of entry its own bar, the lower of it and the intensity bar above. PLACEHOLDER numbers, Uri's to set
+  kindBar: { death: 0.2, drive_out: 0.25, sickness: 0.3, outcome: 0.4 },
+  lordBar: 0.15,   // ...and anything that befalls the lord (he is in it)
   intensity: { harm: 0.5, size: 0.3, days: 0.2, fullSize: 0.33, fullDays: 5 },   // what makes an entry intense, and when each counts in full
   recent: 3,       // days an entry stays in a villager's "what you know has happened"
   shown: 5,        // most entries shown to a villager at once
@@ -63,8 +67,9 @@ export function intensityOf(sim, e) {
   const size = p ? (Object.keys(p.members).length + Object.keys(p.left || {}).length) / Math.max(1, adults(sim).length) : 0, days = p ? (e.t - (p.t ?? e.t)) / 1440 : 0;
   return Math.min(1, I.harm * !!(e.harm || e.kind === 'death') + I.size * Math.min(1, size / I.fullSize) + I.days * Math.min(1, days / I.fullDays));
 }
-export const isCommon = (sim, e) => Object.keys(e.known).filter(i => sim.agents[+i]?.role !== 'child').length >=
-  (LEDGER.common - (LEDGER.common - LEDGER.commonIntense) * intensityOf(sim, e)) * adults(sim).length;
+export const barOf = (sim, e) => Math.min(LEDGER.common - (LEDGER.common - LEDGER.commonIntense) * intensityOf(sim, e), LEDGER.kindBar[e.kind] ?? 1,
+  e.who.some(i => sim.agents[i]?.role === 'lord') ? LEDGER.lordBar : 1);
+export const isCommon = (sim, e) => Object.keys(e.known).filter(i => sim.agents[+i]?.role !== 'child').length >= barOf(sim, e) * adults(sim).length;
 // the setting's line: what everyone knows has happened
 export function commonText(sim) {
   // (each told once: long-a's setting had "Wynflaed Hale refused to reveal..." twice)
