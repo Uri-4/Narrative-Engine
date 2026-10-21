@@ -387,7 +387,7 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
 ## 7. Open: Claude's queue (handoff, 21 Oct evening)
 
 **Next, in order:**
-1. Fix the junk aim seen in t6: "need to tread carefully, what we say has to be true, and not just some whispered
+1. DONE (`8148d82`). Fix the junk aim seen in t6: "need to tread carefully, what we say has to be true, and not just some whispered
    rumors, or it'll be Lord Wulfhere's word against ours" became a goal and a plot (a split, the lord driven out "to" it).
    The aim filter must refuse a sentence that isn't an aim. Also the doubled word in news ("asking X about about grain").
 2. A Haiku-played 5-day run on seed 13 with everything since t6 (engagement fix, alignment, sanity and baselines: on
@@ -401,7 +401,8 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
    plans that day).
 5. Uri's flags in §6 (learning track, planner split, story regression suite, lie rule, generating ahead): not started.
 
-**Known weak spots:** talk-step aims (rare); few goals met in short runs; selection pressure only shows with a selective
+**Known weak spots:** the 3B often quotes a plan too short ("I'll drive" for "I'll drive the wild hogs out of the wood
+myself") and writes "yes" as the aim, so a real spoken plan is lost (resolve and wants still form goals); talk-step aims (rare); few goals met in short runs; selection pressure only shows with a selective
 player over days (pressure.mjs 46-60% so far); the 7B lord prices without regard to his temper; one run never repeats
 another (judge by tests or several runs).
 
