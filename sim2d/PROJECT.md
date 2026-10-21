@@ -1,4 +1,4 @@
-# Ashwick: project notes (state at 17 Oct 2026)
+# Ashwick: project notes (state at 21 Oct 2026)
 
 A handover document. If the laptop dies or a new session starts cold, start here. `README.md`
 covers how to run the belief lab; this file covers what the project is for, what exists now,
@@ -61,14 +61,14 @@ everyone in Ashwick says"; **individual beliefs**. Belief never becomes setting.
 
 ## 3. Where things are
 
-- **Branches:** `narrative-lab` (main worktree `~/Projects/engine`) and `world` (worktree
-  `~/Projects/engine-world`). They are currently the **same commit** (`d1d90bf`). After each commit
-  on narrative-lab: `cd ../engine-world && git merge --ff-only narrative-lab`. `master` is the
-  old pre-lab base. `~/Projects/engine-long` is a detached worktree used for the stopped long-b
-  run (it can be removed).
+- **Branches:** `world` (worktree `~/Projects/engine-world`) is the only active branch since 19 Oct: every
+  change since then is there, not pushed. `narrative-lab` (main worktree `~/Projects/engine`) is behind it (its
+  PROJECT.md is the 19 Oct copy). `master` is the old pre-lab base. `~/Projects/engine-long` is a detached worktree
+  from the stopped long-b run (can be removed).
 - **Labs:** `python3 serve.py 8765` in `engine/sim2d` (main) and `python3 serve.py 8766` in
   `engine-world/sim2d`. Open `http://localhost:8765`. The World switch is in Settings.
-- **Headless:** `node births-headless.js --days=2 --seed=13 [flags]`. Useful flags: `--world`,
+- **Headless:** `node births-headless.js --days=2 --seed=13 [flags]`. Useful flags: `--food`, `--martinmas=N`, `--plan-log`
+  (each planner call to runs/<out>-plans.jsonl), `--play=DIR`, `--viable` (off), `--world`,
   `--minds`, `--lore`, `--lore-small`, `--kin-hear=false`, `--pc-weight=`, `--aggression=`,
   `--households= --adults=`, `--cool=750`, `--replay=runs/x.json` (no LLM, seconds), `--timing`,
   plus any model param as `--rule.param=value`.
@@ -76,11 +76,22 @@ everyone in Ashwick says"; **individual beliefs**. Belief never becomes setting.
   long-b: 26 days). Analysis tools are `tests/storyline.py`, `tests/threads.py`,
   `tests/threadlog.py`, `tests/storylines.mjs`.
 - **Tests (mechanical, no LLM):** `node tests/minds/standing.mjs`, `node tests/minds/ledger.mjs`,
-  `node tests/world/world.mjs`. These need the LLM: `tests/minds/gone.mjs` (6/7), `tests/minds/bench.mjs`,
+  `node tests/world/world.mjs`, `tests/minds/{viable,side,against,emptyplot,deadwrong}.mjs`, `tests/memes/{memes,death}.mjs`,
+  `tests/food/{mechanics,setting,crime,dryrun}.mjs`. With the LLM also: `tests/food/buygrain.mjs`, `tests/memes/{stakes,taste,
+  embeds}.mjs`, `tests/minds/{evidence,helps,alignment}.mjs`, `tests/interest/pressure.mjs runs/x.json` (selection pressure on a
+  run), `tests/memes/tastepredict.mjs`, `tests/minds/planners.sh` (planner candidates). Players for play runs:
+  `tests/play/naive.mjs`, `tests/play/agent.mjs` (with `--play=DIR --play-every=30`). These need the LLM: `tests/minds/gone.mjs` (6/7), `tests/minds/bench.mjs`,
   `tests/extractor/*`, `tests/topic/topic.mjs`, `tests/chat/*`.
-- **Models:** Ollama `llama3.2:3b` (voicing, extraction, judges) and `nomic-embed-text`
-  (sorting by meaning). `qwen2.5:7b` was tried: about 3× slower, subtler. A Claude Haiku route for
-  player chat is built but untested (no key on the machine).
+- **Models** (Ollama 0.40.7, upgraded 21 Oct; `OLLAMA_NUM_PARALLEL=2`, flash attention, q8_0 KV cache in
+  `/etc/systemd/system/ollama.service.d/override.conf`): `llama3.2:3b` voices talk and does extraction and the small
+  checks; `qwen2.5:7b` is the planner for leaders, the lord and the hungry, the meme family judge, helpsTarget and the
+  lord's price (`MIND.planModel`, `MEME.familyJudge`; `PLANNER=model` sets all of them for a test); `mxbai-embed-large`
+  for duplicates, meme families, charge and the taste; `nomic-embed-text` still for question sorting, the gist check and
+  plot merging (to be dropped: §6 speed). On disk for tests: qwen3:4b (thinking build), qwen3:4b-instruct-2507, phi4-mini,
+  gemma3:4b; qwen3-embedding:0.6b, embeddinggemma, bge-m3, snowflake-arctic-embed2. A Claude Haiku route for player chat
+  is built but untested (no key on the machine).
+- **Uri's log viewer:** `~/Projects/claude_make_no_mistakes/runwatch.py` (read-only, port 8790, also on Tailscale
+  100.102.46.71:8790). It parses runs/*.txt, including the `═ plots …` line logged at every planner look.
 - **Lab report** (Claude Doc): https://claude.ai/code/artifact/57cde695-8198-4a39-b091-f297a0cd1b3b
   has findings through 16 Oct. It doesn't yet cover minds/ledger/world in depth.
 - **Gossip marking page:** https://claude.ai/artifact/DHitKS4R5KZRgwF2xbXRxK
@@ -95,12 +106,39 @@ everyone in Ashwick says"; **individual beliefs**. Belief never becomes setting.
 
 ## 4. How each piece works (short)
 
-**Births.** About 3–4% of adult meetings get voiced (4 lines, cheap). Each line goes through
-extraction (one claim per line), gist (≤6 words, kept if close in meaning), dedupe (meaning ≥0.7
-→ LLM same-check), and a question match (by meaning, 0.3; else the LLM writes a new question).
-Born questions carry a built-in "there's nothing to it" doubt. The judge and clash checks are
-off. The gossip check ("blames or secret", dull claims born weak) is on but **flagged to
-rethink**: it was never checked against Uri's marks.
+**Births.** About 3–5% of adult meetings get voiced (4 lines, cheap). Each line goes through
+extraction (one claim per line), a junk filter in code (vague, sayings, cut off, repeated, a speaker's tag dropped), gist
+(≤6 words, kept if close in meaning, nomic 0.75), the duplicate check (mxbai `BIRTH.dupEmbed`, no model call), a meme
+family check (mxbai ≥0.78 → the 7B asks same / higher / lower stakes at the next look), and a question match (by meaning,
+nomic 0.25; else the LLM writes a new question). Born questions carry a built-in "there's nothing to it" doubt. The
+judge, clash, same-claim and gossip checks are off.
+
+**Memetics (19-21 Oct).** Claims are memes in families (a retelling that changes the stakes is a child). Each meme has a
+charge from the *taste* (21 Oct): how near it lies to what is wanted, starting from Uri's 700 marks and moving toward what
+the player engages with (episodes fade to a floor; returning brings a family back), ranked again at every look. Charge,
+novelty and attention pull talk and land harder when heard. Each villager raises a few questions (the forefront). Memes
+die: one no one passed on in 2 days, held by 3 or fewer, goes (spared: high taste, a live plot's, the player's, a goal's
+source). News lands as hearsay on those who only saw or heard it. tests/interest/pressure.mjs: pressure shows only with a
+selective player (t1 60%; the naive player t2, who touched most memes, 53-54%).
+
+**Food (20-21 Oct, `--food`, FARMING.md).** Households hold acres with blight; grain = acres × yield × (1 − blight);
+eating, hunger and starving; the food-rent at Martinmas (acres × mouths; the steward takes up to all of it, the rest owed).
+Deeds: ask for grain, steal, sell or buy land, buy grain from the lord's hall at his standing price (he sets it at the
+first ask, in character, and may change it when he plans; buyers pay it with no model call). The lord and the buyer see
+the village's average prices and a placeholder market price (`FOOD.market`, for v2). One line on the village's hunger in
+the setting.
+
+**Alignment and crime (21 Oct).** Two traits, law and good, said in plain sentences in the talk, chat, planner and lord
+prompts (`ALIGN.style`; tests/minds/alignment.mjs: sentences moved the 3B more than "lawful good"; the 7B barely moves).
+Stealing is open to a villager on a day by alignment and grievance through a logistic, against retribution (seen × how
+hard the village came down on caught thieves × fear): FOOD.crime, flagged for review.
+
+**The lord (19-21 Oct).** A villager of the manor with a mind and goals (lord.js): decrees come from his goal; he plans
+with the 7B, always thinking it through; he sets the hall's grain price.
+
+**Familiarity, names, the alehouse (19-20 Oct).** Each villager grows familiar with the player by exchange (familiar.js)
+and less wary of a stranger living among them. Households have place bynames ("of the reed-beds"), never surnames. A
+drinking habit sends some to the alehouse of an evening, where drink loosens secrets (drink.js).
 
 **Story director.** It decides which meetings get voiced. If two people who hold opposite answers
 to a hot question meet (≥15% of the village firmly cares, both conviction >0.3), that meeting is
@@ -143,8 +181,11 @@ and an aim met by someone leaving is seen as met. A vague-aim filter is a growin
 **ask Uri** whether an LLM judge should replace it.
 
 **Ledger.** Records events with harm and who knows them. Intensity = harm 0.5 + plot size 0.3 +
-plot age 0.2. The setting bar falls with intensity (common 0.9 → 0.5 for the most intense).
-Kin hear of harms and deaths at once (toggle `MIND.kinHear`).
+plot age 0.2. The setting bar falls with intensity (common 0.9 → 0.5 for the most intense), with a bar per kind
+(`LEDGER.kindBar`: a death 20% of adults, driven out 25%, sickness 30%, an outcome 40%) and tier 2 (the lord, the priest,
+the player: 15%). The setting keeps every known event, oldest first, each with when ("3 days ago"); the latest 6 and any
+whose news is still being passed on in full, the rest shortened and grouped. Martinmas and the lord's line follow the sim.
+Kin hear of harms and deaths at once (toggle `MIND.kinHear`). The driven out leave at once: no talk, plans or seeking.
 
 **World (switch, off by default).** Creatures and deeds are data, not hard-coded. Hogs forage,
 scatter and hide, and attack by the aggression dial. Deeds come from goals (harm, drive out),
@@ -190,6 +231,17 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
 
 ---
 
+- 19 Oct: goals come from resolve, not handed out; the director's slide down a plot; warmth from talk; speed (two lanes,
+  checks in parallel; the fair test: 13.85 → 9.2 s a talk); mxbai duplicates; the memetics core (`ea005d9`), named memes;
+  the lord, drink, wit; familiarity; player play-tests p1-p3.
+- 20 Oct: player outcomes, play-tests p4-p15; the evidence check and the outcome bar; side aims; the charge anchors and
+  the 700 marks; food v1 (FARMING.md), runs f1-f5 and the food fixes; runs don't repeat (Ollama).
+- 21 Oct: the viability rule (tested, kept off); meme selection (death, weaker news, junk filter, the taste selector,
+  fading to a floor); play runs t1 (Claude as player), t2 (a naive player bot, every 30 sim minutes); the setting (per-kind
+  bars, tier 2, Martinmas, the lord's line, history kept and shortened); the lord driven out in t2 and the walk-out fix
+  (`672f196`); buying grain from the lord, standing price; alignment and crime; planner calls grouped by model in a look;
+  `--plan-log`; the plot line for the log viewer; Ollama upgraded; the planner and embedding comparisons.
+
 ## 6. Open: waiting on Uri
 
 - **Placeholders to set:** fractureGap, LEDGER.commonIntense + intensity weights, MIND.pcWeight,
@@ -214,7 +266,9 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
 - **Version 2 (flagged 19 Oct):** geospreaders (caravans, messengers, bards between settlements); RL on the
   story director; a small model trained only for claim extraction (runs hold thousands of line → claim pairs;
   fastest option, but real setup work, and its labels would be the 3B's own extractions). All wait for v2 with note 9.
-- **Memetics plan (Uri, 19 Oct). WAITING FOR HIS GO-AHEAD.** Claims are to be called *memes*. "Best meme" =
+- **Memetics (Uri, 19 Oct): BUILT** (ea005d9 and after): 1 child memes and families, 2 charge (now the taste), 3 recency, 4
+  the forefront, 5 player attention, 6 the lord's decrees from his goal, 7 the tavern and drink. Left: nothing of the seven;
+  what's open is how strong the selection is (pressure.mjs). The plan as it was: "Best meme" =
   most story-generative, weighted by player attention (other modes possible).
   1. Child memes: a retelling that changes the stakes becomes a child of its parent, tracked as one memetic
      family, so weight is attributed and selected per family. Plain rewordings still merge.
@@ -239,7 +293,9 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
   doesn't scale it); the address gate is a word rule; the prompt wording was tuned on 4-5 test talks only.
 - **FLAGGED by Uri (19 Oct): goals must be able to form from one person or a small group.** The 30% bar
   (`MIND.hotShare`) is too weak a gate: w17/w18 had no gossip goals by day 4. Real plots start with 2-3 people.
-  Not built yet.
+  Partly done (19 Oct): goals now form from resolve, which a belief held by a few (`MIND.nudgeShare`) can feed in a
+  driven believer, and a stated want counts. Left: a goal shared by a small group from the start (2-3 who talked it over
+  forming a plot together), rather than one person forming it and recruiting.
 - **FLAGGED by Uri (19 Oct): widen the interest filter (gossip check).** "Blames or secret" misses fear, love,
   grief, ambition, opportunity; "Godwin meets traders" came out dull though it could be suspicious. Proposed
   direction: ask "does this claim create fear, opportunity, suspicion, or conflict?" (BIRTH.gossipCheck).
@@ -249,10 +305,15 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
   ledger / personal knowledge / beliefs; History permanent); leadership challenge + lasting reputation;
   plot endings that change the village.
 
-- **FLAGGED by Uri (21 Oct): upgrade Ollama, then test gemma3:4b as the planner.** `ollama pull gemma3:4b` fails on
-  Ollama 0.24.0, most likely because it needs a newer version. Uri will upgrade later. After that, run
-  `bash tests/minds/planners.sh gemma3:4b` (VRAM fit beside llama3.2:3b + mxbai, stakes pairs, helps, evidence, plan bench)
-  and compare with the qwen2.5:7b / qwen3:4b / phi4-mini results in runs/planners.txt.
+- **Speed (Uri, 21 Oct, from t2: 103 model loads in 30 min).** (a) *mxbai only*: drop nomic (question sorting 0.25, the
+  gist 0.75, plot merging 0.8 were set on it) and retune with tests. QUEUED, after the embedding comparison (if another
+  model wins, retune for that). (b) *Group calls by model in a look*: DONE (`5e825ff`): the 7B's planners first, then the
+  3B's, deeds after; `--timing` logs each look's calls and switches. Not yet measured in a run.
+- **Small planner (Uri's call to switch).** runs/planners.txt, runs/planners2.txt (21 Oct). No 4B fits beside llama3.2:3b
+  on the 6 GB card with two lanes: loading one unloads the 3B, so they'd still swap; one 4B for everything (talk too) is
+  the way to stop swapping (Uri's idea; needs the extractor bench, talk speed and voice checked). Stakes pairs (the family
+  judge): qwen2.5:7b 24/26, phi4-mini 15, gemma3:4b 14, qwen3:4b (thinking build) 10; helpsTarget about level (7-8 of 12).
+  The plan bench and the qwen3 instruct build: in runs/planners2.txt (the first plan bench used the 3B by mistake).
 
 - **FLAGGED by Uri (21 Oct) for review: the crime curve and weights** (`FOOD.crime`, food.js `boldness`). Stealing is open to
   a villager on a day with a chance from alignment (good 0.6, law 0.25) and grievance (0.15), through a logistic (k 8, the
@@ -330,7 +391,7 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
 ## 8. Restarting cold
 
 ```
-cd ~/Projects/engine/sim2d && python3 serve.py 8765        # lab
+cd ~/Projects/engine-world/sim2d && python3 serve.py 8766  # lab (world: the active branch)
 ollama serve   # if not already running (127.0.0.1:11434)
 node tests/minds/standing.mjs && node tests/minds/ledger.mjs && node tests/world/world.mjs
 git log --oneline -15                                       # what changed last
