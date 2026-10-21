@@ -74,4 +74,15 @@ FOOD.martinmas = 1; s.t = 1440; for (const h of Object.values(s.food.houses)) h.
 const hall0 = s.food.hall.store; foodDay(s);
 check('no one holding the rent, no one collects it', Object.values(s.food.houses).every(h => !h.paid) && s.food.hall.store <= hall0 && s.food.rentIn === 0, `${s.food.rentIn} in`);
 
+// an order to an ordinary villager: the steward, with no one over him, takes the rent and orders a farmer to pay
+s = fresh(); { const L = s.agents.find(a => a.role === 'lord'), S = s.agents.find(a => a.role === 'steward'), fs = s.agents.filter(a => a.role === 'farmer');
+  L.gone = 'driven out';
+  const outs = []; for (const f of fs.slice(0, 8)) outs.push(await command(s, S.id, f.id, 'pay the food-rent'));
+  check('the steward giving orders on the rent takes it himself first', holderOf(s, 'rent') === S.id, powersText(s));
+  check('the village decides: some agree, some refuse, each refusal an event', outs.some(o => o.yes) && outs.some(o => !o.yes)
+    && s.ledger.filter(e => e.kind === 'refused order').length === outs.filter(o => !o.yes).length, `${outs.filter(o => o.yes).length} agreed, ${outs.filter(o => !o.yes).length} refused`);
+  const f0 = fs.find((f, i) => outs[i].yes); check('one who agreed obeys more readily after', !f0 || obeyChance(s, f0.id, S.id) > 0.5, f0 ? obeyChance(s, f0.id, S.id).toFixed(2) : '');
+  const x2 = fs[9]; const o2 = await command(s, x2.id, fs[10].id, 'the food-rent');
+  check('an order from one with no say over it is refused', !o2.yes && /not theirs to give/.test(o2.text), o2.text); }
+
 console.log(bad ? `${bad} FAILED` : 'all passed'); process.exit(bad ? 1 : 0);

@@ -25,7 +25,7 @@ export const AUTH = {
   grainShare: 0.5,        // of the target's store, handed over at bladepoint (PLACEHOLDER)
   grudgeDrive: 0.35,      // how hard one threat pushes the victim toward making the threatener answer; each more adds this (PLACEHOLDER)
   // obeying an order under a power held by someone who isn't the lord: logistic(k · (loyalty·w + law·w + fear − mid)) (PLACEHOLDER)
-  obey: { k: 5, loyalty: 0.5, law: 0.5, fear: 0.6, mid: 0.45 },
+  obey: { k: 5, loyalty: 0.5, law: 0.5, fear: 0.6, agreed: 0.4, mid: 0.45 },   // (agreed: one who said they'd obey)
   powers: {
     prices: { gate: 'steward', text: "the hall's grain price", carry: "sets the hall's grain price" },
     rent: { gate: 'steward', text: 'the food-rent', carry: 'collects the food-rent' },
@@ -112,8 +112,8 @@ export function threaten(sim, by, to, demand) {
 // would this villager obey an order under a power held by someone who isn't the lord? (the lord's orders go on as they always did)
 export function obeyChance(sim, id, holder) {
   if (holder != null && holder !== 'you' && sim.agents[holder]?.role === 'lord') return 1;
-  const d = sim.dispositions[id] || {}, O = AUTH.obey, fear = sim.coerced?.[id]?.[holder] != null ? O.fear : 0;
-  return logistic(O.k * (O.loyalty * (d.loyalty ?? 0.5) + O.law * (d.law ?? 0.5) + fear - O.mid));
+  const d = sim.dispositions[id] || {}, O = AUTH.obey, fear = sim.coerced?.[id]?.[holder] != null ? O.fear : 0, gave = sim.obeyed?.[id]?.[holder] != null ? O.agreed : 0;
+  return logistic(O.k * (O.loyalty * (d.loyalty ?? 0.5) + O.law * (d.law ?? 0.5) + fear + gave - O.mid));
 }
 export function obeys(sim, id, holder, why) {
   return makeRng(hashSeed(sim.seed, `obey ${id} ${holder} ${why} ${Math.floor(sim.t / 1440)}`)).chance(obeyChance(sim, id, holder));
@@ -139,14 +139,26 @@ async function gatekeeperTakes(sim, gk, by, p) {
   const r = await generate([{ role: 'user', content: q }], { format: YES, temperature: 0.3, seed: hashSeed(sim.seed, `gate ${gk} ${by} ${sim.t}`) });
   return r?.answer === 'yes';
 }
-// command: by orders the gatekeeper of a power to take their word on it. Returns { yes, text, p }
+// command: by gives to an order on a power. To its gatekeeper: take my word on it from now on (the power changes hands). To anyone
+// else, a subject: obey my word on it (they obey or refuse; a gatekeeper with no one over them takes the power themselves first:
+// after the lord is gone the steward may start giving orders, and the village decides whether to obey). Returns { yes, text, p }
 export async function command(sim, by, gk, about) {
-  const p = powerIn(about) || Object.keys(AUTH.powers).find(k => AUTH.powers[k].gate === sim.agents[gk]?.role);
-  if (!p || AUTH.powers[p].gate !== sim.agents[gk]?.role) return { yes: false, p: null, text: `${name(sim, by)} gave ${name(sim, gk)} an order on ${about}, but it is not theirs to carry out` };
+  const gates = id => id !== 'you' && Object.keys(AUTH.powers).filter(k => AUTH.powers[k].gate === sim.agents[id]?.role);
+  const p = powerIn(about) || (gates(gk) || [])[0] || (gates(by) || [])[0];
+  if (!p) return { yes: false, p: null, text: `${name(sim, by)} gave ${name(sim, gk)} an order on ${about}, but no one carries that out` };
+  if (AUTH.powers[p].gate !== sim.agents[gk]?.role) return orderSubject(sim, by, gk, p);
   const yes = by === gk || await gatekeeperTakes(sim, gk, by, p);
   if (yes) { sim.powers[p] = { holder: by, since: sim.t, how: 'took their word' }; powerFact(sim, p, by, gk); }
   return { yes, p, text: by === gk ? `${name(sim, gk)} now ${AUTH.powers[p].carry} at no one's word but their own`
     : yes ? `${name(sim, gk)} took ${name(sim, by)}'s word on ${AUTH.powers[p].text}` : `${name(sim, gk)} would not take ${name(sim, by)}'s word on ${AUTH.powers[p].text}` };
+}
+
+function orderSubject(sim, by, to, p) {
+  if (holderOf(sim, p) == null && by !== 'you' && AUTH.powers[p].gate === sim.agents[by]?.role) { sim.powers[p] = { holder: by, since: sim.t, how: 'took it' }; powerFact(sim, p, by, by); }
+  if (holderOf(sim, p) !== by) { refused(sim, to, by, p); return { yes: false, p, text: `${name(sim, to)} would not take ${name(sim, by)}'s word on ${AUTH.powers[p].text}: it is not theirs to give` }; }
+  if (!obeys(sim, to, by, p)) { refused(sim, to, by, p); return { yes: false, p, text: `${name(sim, to)} refused ${name(sim, by)}'s order on ${AUTH.powers[p].text}` }; }
+  ((sim.obeyed ||= {})[to] ||= {})[by] = sim.t;
+  return { yes: true, p, text: `${name(sim, to)} agreed to obey ${name(sim, by)}'s word on ${AUTH.powers[p].text}` };
 }
 
 // ── the deeds, for the planner (and so for any villager); the player reaches the same functions through play.js
@@ -154,14 +166,14 @@ export function registerAuthority(sim) {
   if (!AUTH.on) return;
   setupPowers(sim);
   Object.assign(DEEDS, {
-    threaten: { text: 'threaten {person} at bladepoint to make them {about} (hand over grain, keep quiet, obey you, or something else)', target: 'person', harms: true,
+    threaten: { text: 'force {person} at knifepoint to {about} (hand over grain, keep quiet, or obey you): they may give way or stand firm', target: 'person', harms: true,
       begin(sim, id, st) {
         if (st.person == null || sim.agents[st.person]?.gone) return;
         const r = threaten(sim, id, st.person, st.about || st.text || 'do as told');
         const seen = sim.agents.filter(o => !o.gone && o.id !== id && o.id !== st.person && Math.hypot(o.x - sim.agents[id].x, o.y - sim.agents[id].y) < (MIND.witnessRadius || 6)).map(o => o.id);
         deedDone(sim, id, { text: r.text, did: [id], to: [st.person], saw: seen, result: r.yes ? 'complied' : 'refused' });
       } },
-    command: { spoken: true, text: 'order {person} to carry out {about} at your word from now on (the steward: the hall\'s grain price or the food-rent; the priest: judging)', target: 'person',
+    command: { spoken: true, text: "give {person} an order as one who rules here: to carry out or obey your word on {about} (the hall's grain price, the food-rent, judging); they may obey or refuse", target: 'person',
       // (a holder of a power, or anyone once the lord is gone: after an expulsion someone may start giving orders)
       who: (sim, id) => lordGone(sim) || Object.values(sim.powers || {}).some(p => p.holder === id),
       async begin(sim, id, st) {
