@@ -1,10 +1,13 @@
 // For a model playing a headless play run (Uri, 21 Oct: Haiku as the player): waits for turn N (up to 15 min), then prints
 // what a player would see, briefly; or, with a move, writes it.
 //   node tests/play/turn.mjs DIR N                 → the turn, or "ENDED" / "TIMEOUT"
-//   node tests/play/turn.mjs DIR N "Name" "line 1" "line 2"   → writes move N (or "pass")
+//   node tests/play/turn.mjs DIR N "Name" "line 1" "line 2"   → writes move N
+//   node tests/play/turn.mjs DIR N pass "why"                → passes, with a reason (refused without one)
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 const [dir, n, to, ...say] = process.argv.slice(2), f = `${dir}/turn-${n}.json`;
-if (to) { writeFileSync(`${dir}/move-${n}.json`, JSON.stringify(to === 'pass' ? { pass: true } : { to, say: say.slice(0, 2) })); console.log('ok'); process.exit(0); }
+// (a pass needs a reason, saved with it: t8's day-2 player passed 24 of 26 turns, "pass N && fetch N+1", to get the task done)
+if (to === 'pass' && (say[0] || '').trim().split(/\s+/).length < 3) { console.log('REFUSED: a pass needs a reason of a few words: pass "why"'); process.exit(1); }
+if (to) { writeFileSync(`${dir}/move-${n}.json`, JSON.stringify(to === 'pass' ? { pass: true, why: say[0] } : { to, say: say.slice(0, 2) })); console.log('ok'); process.exit(0); }
 for (let s = 0; !existsSync(f); s++) { if (existsSync(`${dir}/ENDED`)) { console.log('ENDED'); process.exit(0); } if (s > 900) { console.log('TIMEOUT'); process.exit(0); } await new Promise(r => setTimeout(r, 1000)); }
 await new Promise(r => setTimeout(r, 300));
 const t = JSON.parse(readFileSync(f, 'utf8')), cut = (x, k) => x.length > k ? x.slice(0, k) + '…' : x;

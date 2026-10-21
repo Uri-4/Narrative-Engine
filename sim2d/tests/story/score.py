@@ -41,7 +41,7 @@ def score(name):
         'counter-plots': sum(1 for a in aims if a.startswith('stand against')),
         'plots met': sum(1 for p in plots if (p.get('ended') or {}).get('met')),
         'plots came to nothing': sum(1 for p in plots if (p.get('ended') or {}).get('how') == 'came to nothing'),
-        'junk plot aims': sum(1 for a in aims if junk(a)),
+        'junk plot aims': sum(1 for a in aims if junk(a) and not a.startswith('stand against')),   # (a counter-plot's aim is long by construction)
         'deeds (attack, drive out, steal)': sum(1 for e in d.get('ledger', []) if e['kind'] in ('attack', 'drive_out', 'steal_grain')),
         'deaths': sum(1 for e in d.get('ledger', []) if e['kind'] in ('death', 'killed', 'killing')),
         'player lines turned claims': sum(1 for c in d['catalogue'] if c['origin']['kind'] == 'player'),
