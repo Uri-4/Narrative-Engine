@@ -21,7 +21,7 @@ export const MEME = {
   childAt: 0.78,       // this close (mxbai, about the same one): in the meme family; same or a child is asked of familyJudge. (0.65 put
                        // other stories in: "Beorn trades with a merchant" under "The trader cheats", m1. On the 60 labelled pairs, with the stakes
                        // question: 0.65 → 46/60, 8 wrongly joined; 0.78 → 53/60, none wrongly joined)
-  familyJudge: 'qwen2.5:7b',   // null: no question; by closeness alone (dupAt merges, below it a child: weaker, tests/memes/children.mjs)
+  familyJudge: process.env.PLANNER || 'qwen2.5:7b',   // null: no question; by closeness alone (dupAt merges, below it a child: weaker, tests/memes/children.mjs)
   anchors: ['a cruel, wicked, ruinous wrong', 'a deadly danger, people in terror', 'love and longing, a broken heart'],
   mild: 'a small, harmless, ordinary matter',
   sharpEps: 0.01,      // severity gap that makes a child sharper or softer (else a variant)

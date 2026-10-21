@@ -249,6 +249,11 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
   ledger / personal knowledge / beliefs; History permanent); leadership challenge + lasting reputation;
   plot endings that change the village.
 
+- **FLAGGED by Uri (21 Oct): upgrade Ollama, then test gemma3:4b as the planner.** `ollama pull gemma3:4b` fails on
+  Ollama 0.24.0, most likely because it needs a newer version. Uri will upgrade later. After that, run
+  `bash tests/minds/planners.sh gemma3:4b` (VRAM fit beside llama3.2:3b + mxbai, stakes pairs, helps, evidence, plan bench)
+  and compare with the qwen2.5:7b / qwen3:4b / phi4-mini results in runs/planners.txt.
+
 ## 7. Open: Claude's queue
 
 - Knob sweep plus bug hunt across the project (cheap replays), written into the lab report doc.

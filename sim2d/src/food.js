@@ -7,7 +7,7 @@
 // of land for grain, buy one with grain. The one asked decides in character (one yes/no of the model, with their numbers).
 // Seasons and a market: v2; the player trading land: v2/v3. All numbers PLACEHOLDER (tests/food/sweep.mjs tunes them).
 import { makeRng, hashSeed } from './rng.js';
-import { DEEDS, mindOf, nudge, deedDone, endGoal, remember, addSide } from './minds.js';
+import { MIND, DEEDS, mindOf, nudge, deedDone, endGoal, remember, addSide } from './minds.js';
 import { generate } from './llm.js';
 import { describeDisposition } from './dispositions.js';
 
@@ -211,7 +211,7 @@ async function firstPrice(sim, L, buyerId) {
   const r = await generate([{ role: 'user', content: `You are ${L.name}, lord of Ashwick, a medieval village. ${lordSelf(sim, L)}Your hall holds ${sim.food.hall.store.toFixed(0)} bushels of grain, ` +
     `the food-rent taken in. ${sim.agents[buyerId].name}, whose household holds ${h.acres} acres and has ${h.store < 1 ? 'no grain left' : `about ${Math.round(daysLeft(sim, h))} days of grain`}, ` +
     `is the first to ask to buy grain from your hall. (An acre yields about ${FOOD.yield} bushels in a year; a household eats about 2 a month.) ${pricesText(sim)} ` +
-    `There is no coin to speak of. ${priceAsk()}` }], { format: { type: 'object', properties: PRICE, required: ['sell', 'pay', 'rate'] }, temperature: 0.4, seed: hashSeed(sim.seed, `price ${sim.t}`), model: 'qwen2.5:7b' });
+    `There is no coin to speak of. ${priceAsk()}` }], { format: { type: 'object', properties: PRICE, required: ['sell', 'pay', 'rate'] }, temperature: 0.4, seed: hashSeed(sim.seed, `price ${sim.t}`), model: MIND.planModel });
   setPrice(sim, r); (sim.food.priceLog ||= []).push({ t: sim.t, how: 'first ask', ...sim.food.price });
 }
 // the lord's planner: the price before him, his to change

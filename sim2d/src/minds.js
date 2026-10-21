@@ -51,7 +51,7 @@ export const MIND = {
   gate: true,          // read a speaker's mood and plans only if their lines carry a plan phrase, or they matter (a sure
                        // believer of a strong thread, or holding a goal); most conversations are on hot questions, so
                        // gating on the question saved nothing
-  planModel: 'qwen2.5:7b',   // the planner's model (null: the default)
+  planModel: process.env.PLANNER || 'qwen2.5:7b',   // the planner's model (null: the default; PLANNER=... to try another: tests/minds/planners.sh)
   planSmall: true,     // ...only for leaders of standing (MIND.deliberate) and the lord; the rest plan with the small model
   outcomeBar: 'A clue or a suspicion is not enough.',   // the planner's bar for a goal come about (Uri's call: tests/minds/evidence.mjs measures it)
   prefetch: true,      // the objective checks of everyone queued asked at once at the look (runPlans), before the steps in turn
