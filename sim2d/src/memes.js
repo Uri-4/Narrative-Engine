@@ -25,7 +25,7 @@ export const MEME = {
   anchors: ['a cruel, wicked, ruinous wrong', 'a deadly danger, people in terror', 'love and longing, a broken heart'],
   mild: 'a small, harmless, ordinary matter',
   sharpEps: 0.01,      // severity gap that makes a child sharper or softer (else a variant)
-  chargePull: 0.5,     // (halved 19 Oct: charge ranks Uri's tentative marks only 62% right, tests/interest/charge.mjs) a meme's pull on talk, and its strength heard said: × (1 + chargePull × (charge − 0.5))
+  chargePull: 1,       // (back to 1, 21 Oct, with the taste: it is the selector now. Halved 19 Oct when charge ranked the marks only 62% right) a meme's pull on talk, and its strength heard said: × (1 + chargePull × (charge − 0.5))
   front: { base: 2, wit: 3, old: 60, young: 18, leader: 2, member: 1 },   // forefront size: base + wit × intelligence, −1 old / young, + plot heft
   outside: 0.15,
   halfLife: 2,
@@ -43,7 +43,22 @@ export const MEME = {
   die: true,
   dieDays: 2,
   dieHeld: 3,
-  moodTell: 0.5,       // what an angry, afraid or grieving villager is heard say lands × (1 + moodTell × the mood's strength)
+  moodTell: 0.5,
+  // (Uri, 21 Oct: "a strong living, updating selector based on player engagement") the taste: a meme's charge is how near it
+  // lies to what is wanted over what isn't. It starts from Uri's 700 marks (interesting over dull, tests/interest/marks700.json)
+  // and moves toward what the player engages with, the recent most; after tasteK engagements the player's half of it. Ranked
+  // again at every look. Off: the anchor words above (62% on the marks)
+  taste: true,
+  tasteK: 4,
+  tasteHalf: 2,        // days for an engagement to count half, down to its floor:
+  tasteMode: 'floor',  // 'floor' (Uri, 21 Oct: "fade but not die, renewed engagement brings it back, a filter for one-time
+                       // things"), 'fade' (to nothing), 'all' (all history, no fading)
+  tasteGap: 120,       // sim minutes apart for engagements to count as separate episodes (one chat is one)
+  tasteFloor: 0.5,     // the floor a family returned to again and again keeps (reached at tasteFloorAt episodes)
+  tasteFloorAt: 3,
+  tasteOnce: 0.05,     // ...and one engaged in a single episode: almost nothing
+  tasteMarks: '../tests/interest/marks700.json',
+  dieSpare: 0.8,       // a meme charged this high doesn't die quietly (MEME.die)       // what an angry, afraid or grieving villager is heard say lands × (1 + moodTell × the mood's strength)
 };
 
 const cos = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
@@ -60,6 +75,40 @@ async function measure(dups, text) {
   const mild = cos(v, a.mild);
   return { raw: Math.max(...a.strong.map(s => cos(v, s))) - mild, sev: cos(v, a.wrong) - mild };
 }
+// the taste (MEME.taste): the marks' direction, interesting over dull, once
+let marksDir = null;
+async function marksDirection(dups) {
+  if (marksDir) return marksDir;
+  const { readFileSync } = await import('fs');
+  const marks = JSON.parse(readFileSync(new URL(MEME.tasteMarks, import.meta.url))).filter(m => m.mark === 'interesting' || m.mark === 'dull');
+  const vs = await dups.vectors(marks.map(m => m.label)); if (!vs) return null;
+  const mean = want => unit(vs.filter((_, i) => (marks[i].mark === 'interesting') === want).reduce((s, v) => s.map((x, k) => x + v[k]), vs[0].map(() => 0)));
+  const hi = mean(true), lo = mean(false);
+  return (marksDir = unit(hi.map((x, k) => x - lo[k])));
+}
+const unit = v => { const m = Math.hypot(...v) || 1; return v.map(x => x / m); };
+// what the player has engaged with, the recent most, over the village's run of memes: their pull on the taste
+// each engaged meme family's weight now (MEME.tasteMode), with the meme last engaged in it
+export function tasteWeights(log, t, fam = id => id, mode = MEME.tasteMode) {
+  const F = new Map();
+  for (const x of log) { if (x.t > t) continue; const f = fam(x.id), e = F.get(f) || { episodes: 0, last: -Infinity, n: 0, id: x.id };
+    if (x.t - e.last > MEME.tasteGap) e.episodes++; e.last = x.t; e.n++; e.id = x.id; F.set(f, e); }
+  return [...F.values()].map(e => {
+    const fade = 0.5 ** ((t - e.last) / 1440 / MEME.tasteHalf);
+    const floor = e.episodes <= 1 ? MEME.tasteOnce : MEME.tasteFloor * Math.min(1, (e.episodes - 1) / (MEME.tasteFloorAt - 1));
+    return [e.id, mode === 'all' ? e.n : mode === 'fade' ? fade : floor + (1 - floor) * fade];
+  });
+}
+function tasteDirection(sim, prior, vecs) {
+  const eng = tasteWeights(sim.tasteLog || [], sim.t, id => sim.cat?.entries?.get(id)?.family ?? id).map(([id, w]) => [vecs.get(id), w]).filter(([v]) => v);
+  const n = eng.reduce((s, [, w]) => s + w, 0);
+  if (!n) return prior;
+  const all = [...vecs.values()], avg = all.reduce((s, v) => s.map((x, k) => x + v[k] / all.length), prior.map(() => 0));
+  const liked = unit(eng.reduce((s, [v, w]) => s.map((x, k) => x + v[k] * w), prior.map(() => 0)).map((x, k) => x / n - avg[k]));
+  const a = n / (n + MEME.tasteK);
+  sim.tasteShare = a;
+  return unit(prior.map((x, k) => (1 - a) * x + a * liked[k]));
+}
 // the charge of a meme by its id (0.5 until measured)
 export const chargeOf = (sim, id) => sim.memeCharge?.get(id) ?? 0.5;
 export const familyOf = (cat, id) => cat?.entries?.get(id)?.family ?? id;
@@ -69,6 +118,17 @@ export async function chargeLook(sim, cat) {
   const raw = (sim.memeRaw ||= new Map());
   for (const e of cat.list()) if (!raw.has(e.id)) { const m = await measure(cat.dups, e.label); if (m) { raw.set(e.id, m.raw); e.severity = m.sev; } }
   for (const p of sim.plots || []) if (p.aim && !(sim.aimCharge ||= {})[p.aim]) { const m = await measure(cat.dups, p.aim); if (m) sim.aimCharge[p.aim] = m.raw; }
+  // the taste: every meme scored again by the living direction (the anchors' raw score kept for severity only)
+  if (MEME.taste) {
+    const ents = cat.list(), vs = await cat.dups.vectors(ents.map(e => e.label)), prior = await marksDirection(cat.dups);
+    const aims = Object.keys(sim.aimCharge || {}), av = aims.length ? await cat.dups.vectors(aims) : [];
+    if (vs && prior) {
+      const vecs = new Map(ents.map((e, i) => [e.id, vs[i]])), d = tasteDirection(sim, prior, vecs);
+      sim.memeVec = vecs;
+      for (const [e, v] of ents.map((e, i) => [e, vs[i]])) raw.set(e.id, cos(v, d));
+      aims.forEach((a, i) => { if (av?.[i]) sim.aimCharge[a] = cos(av[i], d); });
+    }
+  }
   const all = [...raw.values()].sort((a, b) => a - b), rank = x => { let lo = 0, hi = all.length; while (lo < hi) { const mid = (lo + hi) >> 1; if (all[mid] < x) lo = mid + 1; else hi = mid; } return all.length ? lo / all.length : 0.5; };
   sim.memeCharge = new Map([...raw].map(([id, x]) => [id, rank(x)]));
   sim.aimRank = Object.fromEntries(Object.entries(sim.aimCharge || {}).map(([a, x]) => [a, rank(x)]));
@@ -95,6 +155,7 @@ export async function childOf(cat, cand, near) {
 
 // attention: the player engaged with these memes (their chat's claims, said or heard)
 export function noteAttention(sim, cat, ids) {
+  for (const id of ids) (sim.tasteLog ||= []).push({ id, t: sim.t });   // (the taste: MEME.taste)
   for (const id of ids) { const f = familyOf(cat, id), t = cat.entries.get(id)?.topic;
     (sim.attention ||= {})[f] = (sim.attention[f] || 0) + 1; if (t) (sim.attentionTopic ||= {})[t] = (sim.attentionTopic[t] || 0) + 1; }
 }
@@ -114,7 +175,7 @@ const novelty = (sim, cat, id) => { const e = cat?.entries?.get(id), t = e?.orig
 
 // should this meme go (MEME.die)? Its question quiet for dieDays, few holding it, and nothing keeping it
 export function quietDeath(sim, c, held) {
-  if (!MEME.on || !MEME.die || held > MEME.dieHeld || !sim.cat?.entries?.has(c.id)) return false;
+  if (!MEME.on || !MEME.die || held > MEME.dieHeld || !sim.cat?.entries?.has(c.id) || chargeOf(sim, c.id) >= MEME.dieSpare) return false;
   // (m3: by its question's last talk only 2 of 613 died: silent meetings raise every question) when it was itself last passed on
   const told = sim.models.map(m => m.inst.sinceTold?.(c.id)).filter(x => x != null), since = told.length ? Math.min(...told) : sim.t - (sim.cat.entries.get(c.id).origin?.t ?? sim.t);
   if (since < MEME.dieDays * 1440) return false;
