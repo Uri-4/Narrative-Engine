@@ -9,7 +9,7 @@
 import { makeRng, hashSeed } from './rng.js';
 import { MIND, DEEDS, mindOf, nudge, deedDone, endGoal, remember, addSide } from './minds.js';
 import { generate } from './llm.js';
-import { describeDisposition } from './dispositions.js';
+import { describeDisposition, alignmentText } from './dispositions.js';
 
 export const FOOD = {
   on: false,
@@ -27,9 +27,12 @@ export const FOOD = {
   worry: 30,           // days of grain left below which a house worries (the nudge begins)
   override: 0.5,       // hunger past which it comes before any plot they're in
   // (Uri, 21 Oct: "character should influence crime on a scale, but not hardcode"; f2-f5: all 6 of 6 hungry houses stole)
-  // stealing is open to a villager on a given day with this chance, from their temperament: who feels wronged, doubts the
-  // Church, resents those above them. Whether they steal when it is open is still the planner's choice. PLACEHOLDER weights
-  stealBold: { base: 0.35, grievance: 0.5, piety: -0.25, loyalty: -0.25 },   // (middling: 0.35; at the extremes, always or never: boldness)
+  // stealing is open to a villager on a given day with a chance from who they are and what it could cost them; whether they
+  // steal when it is open is still the planner's choice. Who they are: alignment (good most, law next) and grievance, through
+  // a logistic, strong at the extremes (Uri: "use logistic but flag for review"). What it could cost: the chance of being
+  // seen times how hard the village has come down on thieves it caught (the ledger), weighed by fear (the lawful and the
+  // anxious fear it more). PLACEHOLDER weights; tests/food/crime.mjs compares the formulas
+  crime: { base: 0.35, k: 8, good: 0.6, law: 0.25, grievance: 0.15, fearBase: 0.5, fearLaw: 0.4, fearAnxious: 0.3, K: 4, retribution: 'logit' },
   stealSeen: 0.35,     // FLAG (Uri: "stealing ok but needs to be tuned"): chance a theft is seen by the house robbed
   stealShare: 0.25,    // of the store taken
   giveKeep: 30,        // days of their own household's grain a giver keeps back before sparing any (was 60: f4, all 17 asks refused)
@@ -209,7 +212,7 @@ export const priceText = p => !p ? 'The lord has set no price for the hall\'s gr
 const setPrice = (sim, r) => { if (!r?.sell) return; const rate = Number(r.rate);
   if (r.sell === 'no') sim.food.price = { sell: 'no', t: sim.t }; else if (rate > 0 && ['land', 'owe'].includes(r.pay)) sim.food.price = { sell: 'yes', pay: r.pay, rate, t: sim.t }; };
 const lordSelf = (sim, L) => { const d = sim.dispositions[L.id], m = sim.mind?.[L.id], g = m?.goal;
-  return `${d ? `You are ${describeDisposition(d)}. ` : ''}${m?.mood?.strength >= 0.3 ? `You are ${m.mood.strength > 0.7 ? 'deeply ' : ''}${m.mood.kind}. ` : ''}${g ? `You mean to ${g.aim}. ` : ''}`; };
+  return `${d ? `You are ${describeDisposition(d)}. ${alignmentText(d) ? alignmentText(d) + ' ' : ''}` : ''}${m?.mood?.strength >= 0.3 ? `You are ${m.mood.strength > 0.7 ? 'deeply ' : ''}${m.mood.kind}. ` : ''}${g ? `You mean to ${g.aim}. ` : ''}`; };
 async function firstPrice(sim, L, buyerId) {
   const h = houseOf(sim, buyerId);
   const r = await generate([{ role: 'user', content: `You are ${L.name}, lord of Ashwick, a medieval village. ${lordSelf(sim, L)}Your hall holds ${sim.food.hall.store.toFixed(0)} bushels of grain, ` +
@@ -225,17 +228,25 @@ export function lordPriceExtra(sim) {
     props: PRICE, apply: (sim, id, r) => { const before = JSON.stringify(sim.food.price); setPrice(sim, r);
       if (JSON.stringify(sim.food.price) !== before) (sim.food.priceLog ||= []).push({ t: sim.t, how: 'his planning', ...sim.food.price }); } };
 }
-// how open a villager is to stealing, 0..1, from temperament (FOOD.stealBold): base + each weight × the trait (0..1)
-export function boldness(sim, id) {
-  const d = sim.dispositions[id] || {}, B = FOOD.stealBold;
-  const lin = Object.entries(B).reduce((s, [k, w]) => s + (k === 'base' ? w : w * (d[k] ?? 0.5)), 0);
-  // (Uri, 21 Oct: "character on morality should be strong at extremes") the middling stay near the base; toward either end
-  // it bends to always (the most wronged and resentful) or never (the content, devout and loyal): the distance from the
-  // middling, squared. PLACEHOLDER curve
-  const mid = B.base + Object.entries(B).filter(([k]) => k !== 'base').reduce((s, [, w]) => s + w * 0.5, 0);
-  const top = B.base + Object.values(B).slice(1).reduce((s, w) => s + Math.max(0, w), 0), bot = B.base + Object.values(B).slice(1).reduce((s, w) => s + Math.min(0, w), 0);
-  const z = lin >= mid ? (lin - mid) / (top - mid) : (lin - mid) / (mid - bot);
-  return Math.max(0, Math.min(1, z >= 0 ? mid + (1 - mid) * z * z : mid - mid * z * z));
+// how hard Ashwick has come down on thieves it caught: of the thefts seen, the share whose thief was then driven out,
+// attacked or killed within 3 days (from 1 caught and 1 let go, before any: a middling 0.5)
+export function punishment(sim) {
+  const L = sim.ledger || [], caught = L.filter(e => e.kind === 'steal_grain' && /^\S/.test(e.text) && !/^Someone/.test(e.text));
+  const hit = caught.filter(e => L.some(x => x.t > e.t && x.t - e.t <= 3 * 1440 && ['drive_out', 'attack', 'death'].includes(x.kind) && x.who.slice(1).concat(x.who).includes(e.who[0]) && x.who[0] !== e.who[0])).length;
+  return (hit + 1) / (caught.length + 2);
+}
+export const risk = sim => FOOD.stealSeen * punishment(sim);
+// the chance stealing is open to them today (FOOD.crime): who they are, then what it could cost; mode to compare formulas
+export function boldness(sim, id, mode = FOOD.crime.retribution) {
+  const d = sim.dispositions[id] || {}, C = FOOD.crime, v = k => (d[k] ?? 0.5) - 0.5;
+  const c = 2 * (C.good * -v('good') + C.law * -v('law') + C.grievance * v('grievance'));   // -1 (saintly) .. 1 (the worst)
+  const logit = Math.log(C.base / (1 - C.base)), sig = x => 1 / (1 + Math.exp(-x));
+  const r = risk(sim), fear = Math.min(1, C.fearBase + C.fearLaw * v('law') * 2 + C.fearAnxious * v('neuroticism') * 2);
+  if (mode === 'none') return sig(C.k * c + logit);
+  if (mode === 'times') return sig(C.k * c + logit) * (1 - r * fear);   // the chance, cut by the fear-weighed risk
+  if (mode === 'gain') { const h = houseOf(sim, id), want = h ? Math.max(0, 1 - daysLeft(sim, h) / FOOD.worry) : 0;   // need against risk
+    return sig(C.k * c + logit) * (want >= r * fear * 2 ? 1 : want / (r * fear * 2 || 1)); }
+  return sig(C.k * c + logit - C.K * r * fear);   // 'logit': the risk weighs against who they are, before the curve
 }
 const say = (sim, id) => sim.agents[id].name;
 function move(from, to, n) { from.store -= n; to.store += n; }

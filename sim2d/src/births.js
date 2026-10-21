@@ -11,7 +11,7 @@
 // LLM are read through one "lens" model (BIRTH.lens), since the models disagree about who holds what.
 import { towardYou } from './familiar.js';
 import { generate, WORLD, LLM } from './llm.js';
-import { describeDisposition } from './dispositions.js';
+import { describeDisposition, alignmentText } from './dispositions.js';
 import { overlap, closestTopic, stems, Meaning, Dups } from './catalogue.js';
 import { embed } from './llm.js';
 import { loreOf, peopleText } from './lore.js';
@@ -270,7 +270,7 @@ function person(sim, i) {
   const role = a.role === 'child' ? 'a child' : a.role === 'farmer' ? 'a farmer' : `the village ${a.role}`;
   const kin = kinText(sim.agents, a);
   return `${a.name}, ${a.age != null ? `${a.age} years old, ` : ''}${role} of the household ${householdWord(a)}${kin ? ` (${kin})` : ''}. ` +
-    `Temperament: ${describeDisposition(sim.dispositions[i])}. Currently ${heldText(sim, i)}.`;
+    `Temperament: ${describeDisposition(sim.dispositions[i])}.${alignmentText(sim.dispositions[i]) ? ' ' + alignmentText(sim.dispositions[i]) : ''} Currently ${heldText(sim, i)}.`;
 }
 
 // Topics only, no claims: given the claim list, the small extractor copied its newest entry verbatim.

@@ -254,6 +254,13 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
   `bash tests/minds/planners.sh gemma3:4b` (VRAM fit beside llama3.2:3b + mxbai, stakes pairs, helps, evidence, plan bench)
   and compare with the qwen2.5:7b / qwen3:4b / phi4-mini results in runs/planners.txt.
 
+- **FLAGGED by Uri (21 Oct) for review: the crime curve and weights** (`FOOD.crime`, food.js `boldness`). Stealing is open to
+  a villager on a day with a chance from alignment (good 0.6, law 0.25) and grievance (0.15), through a logistic (k 8, the
+  middling at 0.35), weighed against retribution: seen (0.35) × how hard the village came down on caught thieves (the
+  ledger), times fear (lawful, anxious). tests/food/crime.mjs shows the curves and the three retribution formulas. Uri chose
+  the logistic, to review. Retribution is mild as set: a middling villager goes from 0.28 to 0.24 when every caught thief
+  was driven out.
+
 ## 7. Open: Claude's queue
 
 - Knob sweep plus bug hunt across the project (cheap replays), written into the lab report doc.

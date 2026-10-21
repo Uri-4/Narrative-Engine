@@ -13,7 +13,7 @@
 // Security rules are unchanged (llm.js: INPUT_FLAGS / BREAK_SIGNALS).
 import { towardYou, familiarText } from './familiar.js';
 import { heldText, world, first } from './births.js';
-import { describeDisposition } from './dispositions.js';
+import { describeDisposition, alignmentText } from './dispositions.js';
 import { MIN_PER_DAY, kinText, ageVoice, householdWord } from './village.js';
 import { generate } from './llm.js';
 import { remember, mindText, MIND } from './minds.js';
@@ -108,7 +108,7 @@ export function chatSystem(sim, cat, a, { where, turns }) {
       (ties ? ` You are the ${ties}. These are your only family: don't invent others.` : '') +
       (nameLine(sim, a.id) ? ` ${nameLine(sim, a.id)}` : ''),
     world(sim),
-    `Right now you are ${where}. ${a.age != null ? `You are ${a.age}. ` : ''}Temperament: ${describeDisposition(d)}. How you talk: ${voiceOf(d)}.${ageVoice(a.age) ? ' ' + ageVoice(a.age) : ''} Talk like who you are: your age, your station and your temper.`,
+    `Right now you are ${where}. ${a.age != null ? `You are ${a.age}. ` : ''}Temperament: ${describeDisposition(d)}.${alignmentText(d) ? ' ' + alignmentText(d) : ''} How you talk: ${voiceOf(d)}.${ageVoice(a.age) ? ' ' + ageVoice(a.age) : ''} Talk like who you are: your age, your station and your temper.`,
     `How you take the way people speak to you: ${reactionsOf(d)} Match your length to theirs: short for short, fuller for long, unless your temperament says otherwise.`,
     `What you hold: ${held}.`,
     // what they know has happened, and who is gone (the user's chat, 17 Oct: Werburh said the raiders killed no one, then

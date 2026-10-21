@@ -44,12 +44,32 @@ export function makeDispositions(agents, seed) {
     // added later, on separate dice, so adding it didn't change anyone's other traits
     d.neuroticism = Math.max(0, Math.min(1, 0.5 + makeRng(hashSeed(seed, 'neuro', a.id)).normal() * 0.2));
     d.intelligence = Math.max(0, Math.min(1, 0.5 + makeRng(hashSeed(seed, 'wit', a.id)).normal() * 0.2));
+    // alignment (Uri, 21 Oct: "an alignment system like D&D"), on its own dice: law (0 a law unto themselves .. 1 keeps to
+    // custom and law) and good (0 cares only for their own .. 1 moral by nature); wider than the other traits, so the
+    // extremes are there. PLACEHOLDER spread and role leans
+    const AL = ALIGN_TILT[a.role] || {};
+    d.law = Math.max(0, Math.min(1, 0.5 + (AL.law || 0) + makeRng(hashSeed(seed, 'law', a.id)).normal() * 0.24));
+    d.good = Math.max(0, Math.min(1, 0.5 + (AL.good || 0) + makeRng(hashSeed(seed, 'good', a.id)).normal() * 0.24));
     // most drink a little, a few a lot (PLACEHOLDER spread)
     d.drink = a.role === 'child' ? 0 : Math.max(0, Math.min(1, 0.35 + makeRng(hashSeed(seed, 'drink', a.id)).normal() * 0.22));
     return d;
   });
 }
 
+const ALIGN_TILT = { priest: { law: 0.25, good: 0.2 }, steward: { law: 0.3 }, lord: { law: 0.25 }, reeve: { law: 0.2 }, stranger: { law: -0.2 } };
+// alignment in a prompt (ALIGN.style): 'sentence', plain words of what kind of person they are (Uri: "lawful good may not be
+// as effective as 'you are a naturally moral person who follows rules'"); 'label', the D&D words; 'off'. tests/minds/alignment.mjs
+export const ALIGN = { style: 'sentence' };
+export function alignmentText(d) {
+  if (!d || d.law == null || ALIGN.style === 'off') return '';
+  const lv = d.law > 0.62 ? 1 : d.law < 0.38 ? -1 : 0, gv = d.good > 0.62 ? 1 : d.good < 0.38 ? -1 : 0, strong = x => x > 0.82 || x < 0.18;
+  if (ALIGN.style === 'label') return lv || gv ? `You are ${[['chaotic', 'neutral', 'lawful'][lv + 1], ['evil', 'neutral', 'good'][gv + 1]].filter((w, i, xs) => !(w === 'neutral' && xs.length === 2 && xs[1 - i] === 'neutral' && i === 1)).join(' ')}.` : 'You are neutral.';
+  const law = lv > 0 ? (strong(d.law) ? 'You keep to custom, the law and your word, always: rules are there to be kept.' : 'You keep to custom and to your word.')
+    : lv < 0 ? (strong(d.law) ? "You are a law unto yourself: custom, oaths and the lord's rules mean nothing to you." : 'You bend rules and custom when they stand in your way.') : '';
+  const good = gv > 0 ? (strong(d.good) ? 'You are moral by nature: you would not wrong anyone for your own gain.' : 'You care what becomes of others.')
+    : gv < 0 ? (strong(d.good) ? 'You care for no one but yourself and yours: you would wrong others if it served you.' : 'You look after yourself and yours first.') : '';
+  return [law, good].filter(Boolean).join(' ');
+}
 // Numbers → a short phrase for prompts. Only traits that stand out from the middle are mentioned.
 export function describeDisposition(d) {
   const parts = [];

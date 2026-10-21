@@ -23,6 +23,8 @@ export const LEDGER = {
   intensity: { harm: 0.5, size: 0.3, days: 0.2, fullSize: 0.33, fullDays: 5 },   // what makes an entry intense, and when each counts in full
   recent: 3,       // days an entry stays in a villager's "what you know has happened"
   shown: 5,        // most entries shown to a villager at once
+  shownFull: 6,    // the setting's latest events in full; older ones shortened unless renewed (commonText)
+  renewDays: 2,    // ...an older one whose news was passed on this lately is in full again
 };
 
 export function record(sim, { kind, level = 'step', text, who = [], claim = null, goal = null, cause = null, after = null, known = {}, harm = false }) {
@@ -73,7 +75,25 @@ export const barOf = (sim, e) => Math.min(LEDGER.common - (LEDGER.common - LEDGE
   e.who.some(i => i === 'you' || LEDGER.tier2Roles.includes(sim.agents[i]?.role)) ? LEDGER.tier2Bar : 1);
 export const isCommon = (sim, e) => Object.keys(e.known).filter(i => sim.agents[+i]?.role !== 'child').length >= barOf(sim, e) * adults(sim).length;
 // the setting's line: what everyone knows has happened
+// (Uri, 21 Oct: the last 6 only meant the lord's expulsion was gone after 6 more; "shorten older events or combine them";
+// "if its beliefs are renewed, its full text") the latest LEDGER.shownFull in full, and any older one whose news is still
+// being passed on (its claim told within LEDGER.renewDays); the rest shortened and grouped by kind, with the day
+// when, as a villager would say it (a prompt has no day count: "day 4" meant nothing to them)
+const ago = (sim, t) => { const d = Math.floor(sim.t / 1440) - Math.floor(t / 1440); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`; };
+const told = (sim, claim) => Math.min(Infinity, ...(sim.models || []).map(m => m.inst.sinceTold?.(claim)).filter(x => x != null));
+function shortOf(sim, e) {
+  const day = ago(sim, e.t);
+  if (e.kind === 'drive_out') return ['driven out', `${e.text.match(/drove (.+?) out of/)?.[1] || e.text} (${day})`];
+  if (e.kind === 'death') return ['died', `${e.text.match(/^(.+?) (died|was killed|starved)/)?.[1] || e.text} (${day})`];
+  return ['also', `${e.text.split(/[,:;]/)[0].split(/\s+/).slice(0, 8).join(' ')} (${day})`];
+}
 export function commonText(sim) {
   // (each told once: long-a's setting had "Wynflaed Hale refused to reveal..." twice)
-  return [...new Set((sim.ledger || []).filter(e => e.level === 'goal' && isCommon(sim, e)).map(e => e.text))].slice(-6).join('; ');
+  const seen = new Set(), all = (sim.ledger || []).filter(e => e.level === 'goal' && isCommon(sim, e) && !seen.has(e.text) && seen.add(e.text));
+  const full = all.filter((e, i) => i >= all.length - LEDGER.shownFull || (e.claim && told(sim, e.claim) < LEDGER.renewDays * 1440));
+  const older = all.filter(e => !full.includes(e)), groups = {};
+  for (const e of older) { const [k, x] = shortOf(sim, e); (groups[k] ||= []).push(x); }
+  const earlier = Object.entries(groups).map(([k, xs]) => k === 'also' ? xs.join('; ') : `${k}: ${xs.join(', ')}`).join('; ');
+  // (Uri: "does setting text have chronology") oldest first, each with its day
+  return (earlier ? `Earlier: ${earlier}. Then: ` : '') + full.map(e => `${e.text} (${ago(sim, e.t)})`).join('; ');
 }

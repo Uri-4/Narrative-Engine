@@ -19,6 +19,7 @@ import { mentionsName, PCNAME } from './pcname.js';
 import { sexOf, kinText } from './village.js';
 import { describeDisposition } from './dispositions.js';
 import { fondText, unwed, canFond, FOND } from './fondness.js';
+import { alignmentText } from './dispositions.js';
 import { drinkText } from './drink.js';
 import { heftOf, isLord } from './lord.js';
 import { MEME, planCharge, pull, chargeLook, progressPull, moodPull } from './memes.js';
@@ -581,7 +582,7 @@ export function planPrompt(sim, id) {
   const refused = plot ? Object.entries(plot.refused || {}).map(([i]) => names(+i)) : [];
   const asked = Object.entries(m.asked || {}).filter(([, t]) => sim.t - t < 1440).map(([i]) => names(+i));
   const people = adults.map(x => `${x.name} (${x.role === 'farmer' ? 'farmer' : x.role})`).join('; ');
-  return [{ role: 'user', content: `You are ${a.name}, ${a.role === 'farmer' ? 'a farmer' : `the village ${a.role}`}, in the village of Ashwick.\n` +
+  return [{ role: 'user', content: `You are ${a.name}, ${a.role === 'farmer' ? 'a farmer' : `the village ${a.role}`}, in the village of Ashwick.${alignmentText(sim.dispositions[id]) ? ' ' + alignmentText(sim.dispositions[id]) : ''}\n` +
     `What you want to come about: ${g.aim}.` + (g.why && g.why !== 'said it' ? ` Because people are saying: "${g.why}".` : '') + '\n' +
     (g.objective ? `What you are working toward now: ${g.objective}.\n` : '') +
     (withMe.length ? `With you: ${withMe.map(names).join(', ')}.\n` : '') +
