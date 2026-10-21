@@ -81,12 +81,20 @@ export const isCommon = (sim, e) => Object.keys(e.known).filter(i => sim.agents[
 // being passed on (its claim told within LEDGER.renewDays); the rest shortened and grouped by kind, with the day
 // when, as a villager would say it (a prompt has no day count: "day 4" meant nothing to them)
 const ago = (sim, t) => { const d = Math.floor(sim.t / 1440) - Math.floor(t / 1440); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`; };
-const told = (sim, claim) => Math.min(Infinity, ...(sim.models || []).map(m => m.inst.sinceTold?.(claim)).filter(x => x != null));
+// how long since any version of this news was passed on: the meme, its family, or anything on its question (t6: the killing
+// was retold as other versions, and the setting shortened it as if forgotten)
+const told = (sim, claim) => {
+  const E = sim.cat?.entries, e = E?.get(claim), fam = e?.family ?? claim, ids = E ? [...E.values()].filter(x => x.id === claim || (x.family ?? x.id) === fam || (e?.topic && x.topic === e.topic)).map(x => x.id) : [claim];
+  return Math.min(Infinity, ...ids.flatMap(id => (sim.models || []).map(m => m.inst.sinceTold?.(id))).filter(x => x != null));
+};
 function shortOf(sim, e) {
   const day = ago(sim, e.t);
   if (e.kind === 'drive_out') return ['driven out', `${e.text.match(/drove (.+?) out of/)?.[1] || e.text} (${day})`];
-  if (e.kind === 'death') return ['died', `${e.text.match(/^(.+?) (died|was killed|starved)/)?.[1] || e.text} (${day})`];
-  return ['also', `${e.text.split(/[,:;]/)[0].split(/\s+/).slice(0, 8).join(' ')} (${day})`];
+  // (t6: "died: Aelfwynn" lost who killed her) a killing keeps the killer
+  if (e.kind === 'death') { const k = e.text.match(/^(.+?) was killed by (.+)$/); return ['died', `${k ? `${k[1]}, killed by ${k[2].split(' ')[0]}` : e.text.match(/^(.+?) (died|was killed|starved)/)?.[1] || e.text} (${day})`]; }
+  // (t6: "Bebba failed to bring about" cut before what) the first clause, past a colon, up to 12 words
+  const w = e.text.split(/[,;]/)[0].split(/\s+/);
+  return ['also', `${w.slice(0, 12).join(' ')}${w.length > 12 ? '…' : ''} (${day})`];
 }
 export function commonText(sim) {
   // (each told once: long-a's setting had "Wynflaed Hale refused to reveal..." twice)
