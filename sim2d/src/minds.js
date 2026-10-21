@@ -328,7 +328,8 @@ export async function readMind(name, lines, opts = {}) {
   const short = t => t.split(/\s+/).length <= 12 && !/[,;:\u2014]| - /.test(t);
   // turns of speech aren't plans ("I'll be honest with you", "I'll tell the truth", "we'll all be in trouble"), nor is asking the
   // one they're talking to ("I mean to find out if you're hiding something": that's this talk, not something to go and do)
-  const speech = t => /^(yes|no|none|tell you|tell the truth|say|admit|ask you|be|all|wager|warrant|grant|press you)\b/i.test(t) ||
+  // (t8: "believe that you're not just trying to cover for someone", and the model's own "we will help the poor")
+  const speech = t => /^(yes|no|none|tell you|tell the truth|say|admit|ask you|be|all|wager|warrant|grant|press you|believe|think|hope|wish|i|we|you)\b/i.test(t) ||
     /^(ask|know|find out|hear|learn|press|understand)\b.*\byour?\b/i.test(t);
   // The model's aim stands in only when the own words are too few, or name no one where it names someone and it is the same
   // plan ("find out what happened" → "find Wynflaed", run w12: they share a word). Taking it over unrelated own words made
