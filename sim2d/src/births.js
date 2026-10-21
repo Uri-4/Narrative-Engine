@@ -534,9 +534,10 @@ const QSTOP = new Set('the a an and or but of to in on at by for with from as is
 const qwords = t => new Set((t.match(/[A-Za-z]+/g) || []).filter(w => w.length > 2 && !QSTOP.has(w.toLowerCase())).map(w => w.toLowerCase().replace(/s$/, '')));
 // (a word matches another that starts the same: "talks" and "talkative")
 const shared = (a, b) => [...a].filter(w => [...b].some(v => v === w || (Math.min(v.length, w.length) >= 4 && (v.startsWith(w) || w.startsWith(v))))).length;
-const PARTS = /,|;| - |\u2014|\bbut\b/i;
+const PARTS = /,|;| - |\u2014|\bbut\b|\band\b/i;
 // phrases that only look negative or doubtful; a "not"; a doubt or hedge in the words, and one kept in the claim
 const LOOKS = /\b(might be right|may be right|not just|not only|nothing compared|not surprising|no wonder|no more than|more often than not)\b/gi;
+const LOADED = /\b(dead|died|dies|death|kill\w*|murder\w*|slain|thie\w+|theft|steal\w*|stole\w*|betray\w*|lie[sd]?|liars?|witch\w*|curse\w*|poison\w*|cheat\w*|hoard\w*|traitor\w*|adulter\w*|sin|sins|sinful|sinned|sinner|devil\w*|plague|guilty|crim\w+|bribe\w*|smuggl\w*|spy|spies|spying)\b/gi;
 const NOT = /\b(not|no|never|nothing|none|nobody|cannot|nor|doubts?|denies|hardly|unable|fail(s|ed|ing)?|refus\w*|lack\w*|without)\b|n't\b/i;
 const HEDGE = /\b(not so sure|not sure|don'?t recall|do not recall|don'?t know if|do not know if|don'?t think|do not think|doubt|might|maybe|what if|if anyone|i wonder|perhaps)\b/i;
 const KEPT = /\b(not sure|unsure|doubts?|does not know|doesn'?t know|does not recall|doesn'?t recall|does not think|may|might|maybe|wonders?|possibl[ey]|perhaps|suspects?|thinks?|believes?)\b/i;
@@ -741,7 +742,12 @@ async function assess(sim, cat, rec, x, A, B, who_, opts) {
       // a gist that borrows the examples' words is the model copying them, not shortening the claim
       const copied = /\b(before dawn|rises|ford|bridge|collapse|baker)\b/i.test(g) && !/\b(before dawn|rises|ford|bridge|collapse|baker)\b/i.test(cand.label);
       if (copied) cand.gistTried.copied = true;
-      if (same != null && same >= BIRTH.gistFaithful && !copied) { cand.full = cand.label; cand.label = g.charAt(0).toUpperCase() + g.slice(1); }
+      // a gist may not add a charge the claim doesn't carry, or lose or add a not (21 Oct, hear.mjs: "…since Edric and Eadgyth were
+      // young" → "Edric and Eadgyth are dead"; "…too well to be swayed by empty promises" → "The village elder will betray")
+      const loaded = t => new Set((t.toLowerCase().match(LOADED) || []).map(w => w.slice(0, 5)));
+      const adds = [...loaded(g)].filter(w => !loaded(cand.label).has(w));
+      if (adds.length || NOT.test(g) !== NOT.test(cand.label)) cand.gistTried.unfaithful = adds.length ? `adds ${adds.join(', ')}` : 'a not lost or added';
+      if (same != null && same >= BIRTH.gistFaithful && !copied && !cand.gistTried.unfaithful) { cand.full = cand.label; cand.label = g.charAt(0).toUpperCase() + g.slice(1); }
     }
   }
 
