@@ -315,14 +315,17 @@ export async function readMind(name, lines, opts = {}) {
   const quoted = q.length >= 2 && q.filter(w => said.includes(w)).length / q.length >= 0.8;
   // the aim in the speaker's own words where they're enough ("I'll keep an eye on everyone" → "keep an eye on everyone"):
   // the model's own aim was mostly one word ("Monitor", "Gather")
-  const own = (r.plan_quote || '').trim().replace(/[.!?]+$/, '').replace(/^.*?\b(i'm going to|i am going to|i'll|i will|i mean to|i want to|i intend to|i've a mind to|let's|let us|we're going to|we will|we'll|i've been meaning to|we should)\s+/i, '');
+  const own = (r.plan_quote || '').trim().replace(/[.!?]+$/, '').replace(/^.*?\b(i'm going to|i am going to|i'll|i will|i mean to|i want to|i intend to|i've a mind to|let's|let us|we're going to|we will|we'll|i've been meaning to|we should)\s+/i, '').replace(/^(need to|have to|must|ought to|should|got to)\s+/i, '');
   // (but not when the own words name no one and the model's aim does: "find out what happened" over "find Wynflaed", run w12)
   const named = t => (opts.names || []).some(n => new RegExp(`\\b${n}\\b`).test(t || ''));
-  const a = own.split(/\s+/).length >= 3 && !/^(i|we|you)\b/i.test(own) && (named(own) || !named(r.aim)) ? own : r.aim?.trim().replace(/\.$/, '') || '';
+  // (and only when they're one short clause: t6, "we'll need to tread carefully, what we say has to be true, and not just some
+  // whispered rumors, or it'll be Lord Wulfhere's word against ours" became a goal and a plotline word for word)
+  const short = t => t.split(/\s+/).length <= 10 && !/[,;:\u2014]| - /.test(t);
+  const a = own.split(/\s+/).length >= 3 && short(own) && !/^(i|we|you)\b/i.test(own) && (named(own) || !named(r.aim)) ? own : r.aim?.trim().replace(/\.$/, '') || '';
   // ...and says what or whom it's about: "give them that", "clear their names" became plotlines on the 40-day run (16 Oct):
   // an aim leaning on them / that / it with no villager named in it is the talk's, not a goal
   const vague = /\b(them|their|they|him|her|his|it|that|this|those|these)\b/i.test(a) && !(opts.names || []).some(n => new RegExp(`\\b${n}\\b`).test(a));
-  const aim = DECLARE.test(said) && quoted && !vague && a.split(/\s+/).length >= 3 && !/^(yes|no|none|tell you|say|admit|ask you)\b/i.test(a) ? a.charAt(0).toLowerCase() + a.slice(1) : null;
+  const aim = DECLARE.test(said) && quoted && !vague && a.split(/\s+/).length >= 3 && short(a) && !/^(yes|no|none|tell you|say|admit|ask you)\b/i.test(a) ? a.charAt(0).toLowerCase() + a.slice(1) : null;
   // a want is what their words show they'd like done, said as a plan or not: it adds to their resolve (MIND.wantGain).
   // It must name someone (then a verb and the name is enough: "punish Aldred")
   const w = (r.wants_done || '').trim().replace(/\.$/, ''), wNamed = named(w);
@@ -1168,7 +1171,7 @@ export function witnesses(sim, x, y) {
 async function news(sim, cat, rec, x, y, st, result, goal, opts = {}) {
   if (!MIND.news) return;
   // (f5: "asking Aldred about what he knows about what he knows": the planner's words said twice over, said once)
-  const X = sim.agents[x].name, Y = sim.agents[y].name, about = (st.about || goal.aim).replace(/\b(\w+(?: \w+){2,})(?: about)? \1\b/gi, '$1');
+  const X = sim.agents[x].name, Y = sim.agents[y].name, about = (st.about || goal.aim).replace(/^(about|over|regarding|concerning)\s+/i, '').replace(/\b(\w+(?: \w+){2,})(?: about)? \1\b/gi, '$1');
   const [label, question] =
     st.move === 'question' ? [`${X} questioned ${Y} hard about ${about}${/^admitted/.test(result) ? `, and ${first(sim.agents[y])} ${result}` : ''}`, `What did ${first(sim.agents[x])} want out of ${first(sim.agents[y])}?`]
     : st.move === 'confront' ? [`${X} confronted ${Y} about ${about}`, `Why did ${first(sim.agents[x])} confront ${first(sim.agents[y])}?`]
