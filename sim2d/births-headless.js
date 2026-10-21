@@ -65,6 +65,7 @@ if (args.salience) sim.salience = Number(args.salience);   // talk about what's 
 const rng = makeRng(hashSeed(seed, 'births'));
 // --minds: moods, goals and plotlines (src/minds.js)
 if ('minds' in args) { MIND.on = true; sim.extraPull = (a, t) => goalPull(sim, a, t); }
+if ('viable' in args) MIND.viable = args.viable !== 'false';   // --viable: goals that got nowhere and have little support coast (MIND.viable)
 if (args.aggression !== undefined) WORLD.aggression = Number(args.aggression);   // creatures' temper (WORLD.aggression)
 if (args['pc-weight'] !== undefined) MIND.pcWeight = Number(args['pc-weight']);   // the player's narrative weight (MIND.pcWeight)
 if (args['kin-hear'] !== undefined) MIND.kinHear = args['kin-hear'] !== 'false';   // --kin-hear=false: kin learn of a death or harm by talk, like anyone
@@ -187,7 +188,7 @@ for (let i = 0; i < days * 1440; i++) {
       // story showed held by 3, and 8 held it by midnight, spread test 20 Oct)
       if (args.play) for (const y of yourStories(sim, cat)) log(`═   your story "${y.story}" (${y.versions} versions, engaged ${y.engaged}×): held by ${y.held_by.length}${y.nudged.length ? `, nudging ${y.nudged.join(', ')}` : ''}${y.goals.length ? `, goals: ${y.goals.join('; ')}` : ''}`);
       if (sim.food) { const hs = Object.values(sim.food.houses); log(`═   food: ${villageMeter(sim)} · stores ${hs.map(h => `${h.family} ${h.store.toFixed(0)}`).join(', ')} · rent in ${sim.food.rentIn.toFixed(0)} of ${sim.food.rentDue.toFixed(0)}`); }
-      log(`═   goals ${Object.values(sim.mind || {}).filter(m => m.goal).length} · ended ${(sim.goalsDone || []).length} (${(sim.goalsDone || []).filter(g => g.met).length} met) · ` +
+      log(`═   goals ${Object.values(sim.mind || {}).filter(m => m.goal).length}${MIND.viable ? ` (${sim.coasted || 0} plans skipped as coasting)` : ''} · ended ${(sim.goalsDone || []).length} (${(sim.goalsDone || []).filter(g => g.met).length} met) · ` +
         `ledger ${(sim.ledger || []).length} · secrets ${Object.values(sim.secrets || {}).reduce((n, x) => n + Object.keys(x).length, 0)} · ` +
         `communal ${sim.communal.length} · live beliefs ${cat.list().filter(c => !sim.baseClaims.get(c.id)?.gone).length}`);
       const fond = Object.entries(sim.fond || {}).flatMap(([x, m]) => Object.entries(m).filter(([, v]) => v >= FOND.at).map(([y, v]) => `${name(+x)} → ${name(+y)} ${v.toFixed(2)}`));
@@ -254,7 +255,7 @@ const H = cat.holders();
 writeFileSync(out, JSON.stringify({
   seed, days, args, BIRTH, secs: (Date.now() - t0) / 1000, topics: sim.topics,
   communal: sim.communal, catalogue: cat.list(), goneEntries: cat.goneEntries || [], rejected: cat.rejected, talks: cat.talks, holders: H, daily,
-  minds: sim.mind || null, plots: sim.plots || [], threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [], ledger: sim.ledger || [], secrets: sim.secrets || {}, fond: sim.fond || {}, influence: sim.influence || {},
+  minds: sim.mind || null, plots: sim.plots || [], threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], coastLog: sim.coastLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [], ledger: sim.ledger || [], secrets: sim.secrets || {}, fond: sim.fond || {}, influence: sim.influence || {},
   dispositions: sim.dispositions, agents: sim.agents.map(a => ({ id: a.id, name: a.name, role: a.role, family: a.family, gone: a.gone || null, goneAt: a.goneAt ?? null, hp: a.hp })),
   creatures: (sim.creatures || []).map(({ foe, ...c }) => ({ ...c, foe: foe ? foe.id : null })), population: sim.population ? { ...sim.population, sick: Object.keys(sim.population.sick) } : null,
 }, null, 1));

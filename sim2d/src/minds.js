@@ -63,7 +63,8 @@ export const MIND = {
   convinceGain: 0.15,  // a yes to "join me" strengthens the asker's goal by this; a no weakens it by the same
   convinceLoss: 0.15,  // (the user's rule, 16 Oct); no answer weakens it by a third of that
   news: true,          // a step that happens is news: a belief born into the two who were there and anyone nearby
-  newsWitness: 4,      // ...at this strength for bystanders; the two in it hold it at newsSelf. What you saw or did is held as
+  newsWitness: 1,      // (Uri, 21 Oct: "nerf news"; was 4: event news was most of the widest-held memes, put in by code, never
+                       // retold, v2/f5) ...at this strength for bystanders, as heard said (BIRTH.heardStrength); the two in it hold it at newsSelf. What you saw or did is held as
   newsSelf: 4,         // firmly as a belief about yourself (BIRTH.selfStrength), the user's rule, 16 Oct (was 1.2 / 1.5)
   witnessRadius: 5,    // tiles, in the open; indoors, everyone in the same building
   standingDays: 3,     // days a plan must run for its leader's standing to count in full (standingOf)
@@ -86,6 +87,12 @@ export const MIND = {
   kinConviction: 0.6,
   sideAims: { base: 1, more: 2, witAt: 0.6 },   // (Uri, 20 Oct) aims held beside the goal, never planned: 1, 2 for the quick-witted and leaders of standing
   sideDays: 5,         // a side aim not renewed for this long fades
+  viable: false,       // TENTATIVE (Uri, 20 Oct: "only viable goals planned"): a goal with little support that two plans in a row
+                       // moved nowhere coasts (keeps its step, fades as goals do) and is planned again only when something happens
+  viableAfter: 2,      // ...plans in a row with no new objective (13 runs: lone goals took 72% of plans, 17% got anywhere)
+  viableSupport: 3,    // ...plots this big always plan (7+ members: 67% got somewhere)
+  viableCharge: 0.8,   // ...and a goal this charged (its rank among the memes, memes.js) always plans: the lone revenge or betrayal
+                       // keeps going (PLACEHOLDER)
   impossibleAfter: 2,  // looks in a row with no step the planner can name: the aim is dropped (PLACEHOLDER)
   patience: 3,         // setbacks taken before giving up, for a middling villager holding a goal at 0.5; see patienceOf  // kin of the target lean against it, of the goal's holder for it, as if this sure
 };
@@ -323,6 +330,8 @@ export async function readMind(name, lines, opts = {}) {
 // a villager takes up a goal: kept if stronger than the one they have; a group goal joins (or starts) a plotline
 export async function setGoal(sim, id, g) {
   const m = mindOf(sim, id);
+  // (m3: "Beorn is right to Godwin's land measured", "Osgyth is right to Beorn fed") an aim with no verb, a state wanted, is to see it so
+  if (/^[A-Z]/.test(g.aim || '')) g = { ...g, aim: `see ${g.aim}` };
   // no courting someone of one's own sex (the user, 19 Oct: no same-sex relationships in this setting)
   if (g.match ? sexOf(sim.agents[g.match.a]) === sexOf(sim.agents[g.match.b]) : MATCH.test(g.aim) && sim.agents.some(o => o.id !== id && sexOf(o) === sexOf(sim.agents[id]) && new RegExp(`\\b${first(o)}\\b`).test(g.aim))) return false;
   if (m.goal && m.goal.aim !== g.aim && g.strength < m.goal.strength + (g.part ? 0 : MIND.switchMargin)) return false;   // (won over in talk: no margin)
@@ -520,6 +529,18 @@ export async function actionable(aim, opts = {}) {
 }
 
 // ── steps: planned by the bigger model, only when something changed
+// what happened that a coasting goal is planned again for: someone joined, agreed or broke away, a new lead, a new goal
+const EVENT = /joined|agreed|took the lead|broke away|new goal/;
+// a goal coasts (MIND.viable) when it has little support, got nowhere at its last plans, and nothing has happened since; the
+// player's stories, a large plot and the hungry always plan
+export function coasts(sim, id, why) {
+  const g = mindOf(sim, id).goal; if (!g || EVENT.test(why) || (g.flat || 0) < MIND.viableAfter) return false;
+  const plot = g.plot && sim.plots?.find(p => p.id === g.plot);
+  if ((plot ? Object.keys(plot.members).length : 1) >= MIND.viableSupport) return false;
+  if (g.from != null && famAttention(sim, g.from) > 0) return false;
+  if (planCharge(sim, plot, g) >= MIND.viableCharge) return false;
+  return !sim.foodUrgent?.(id);
+}
 function needPlan(sim, id, why) { if (!sim.agents[id]?.gone) (sim.planQueue ||= new Map()).set(id, why); }   // (the gone don't plan: w14, Hild planned on after she was driven out)
 
 const MOVES = {
@@ -701,7 +722,7 @@ function spread(sim, cat, e, by, question, from) {
   if (!cat || !MIND.news) return;
   const c = cat.birth({ label: e.text, topic: null, newTopic: question, value: 0.7, from: from || null, origin: { kind: 'event', t: sim.t, by, with: by, move: e.kind } });
   e.claim = c.id;
-  for (const k of Object.keys(e.known)) sim.whisper(+k, c.id, MIND.newsSelf, 'was there');
+  for (const [k, how] of Object.entries(e.known)) sim.whisper(+k, c.id, how === 'saw it' || how === 'heard' ? MIND.newsWitness : MIND.newsSelf, how);
 }
 // ── marriage (the user, 19 Oct): weddings and new households are events that can happen; nothing in the code decides who
 // weds whom or how anyone takes it ("no hardcoding story elements, only encouraging"). The code sets out the situation and
@@ -871,6 +892,7 @@ export async function runPlans(sim, opts = {}) {
     const st = m.goal?.step;
     if (st?.status === 'open' && sim.t - st.t >= MIND.staleDays * 1440) needPlan(sim, +id, 'stale');
   }
+  if (MIND.viable) for (const [id, why] of [...(sim.planQueue || [])]) if (coasts(sim, id, why)) { sim.planQueue.delete(id); sim.coasted = (sim.coasted || 0) + 1; (sim.coastLog ||= []).push({ t: sim.t, who: id, why, aim: mindOf(sim, id).goal.aim }); }
   const out = [], later = [];
   // (20 Oct, p8: planning was half the look, one villager at a time) the objective checks only read, so they're asked for
   // everyone queued at once, the small model's and the big model's apart (the card holds one at a time), from the state at the
@@ -897,7 +919,10 @@ export async function runPlans(sim, opts = {}) {
       else { out.push({ who: id, why, outcome: g.aim }); endGoal(sim, id, 'it came about', true, opts.cat, { news: o.news }); if (w?.yes) wed(sim, ...w.pair, opts.cat, w.defied); continue; }
     }
     if (o && (o.status === 'got' || o.status === 'lost') && settle(sim, id, o.status, o.news, opts.cat, out, why)) continue;
+    // (v2: the planner rewords the objective at nearly every plan, so a new wording isn't progress; an objective got is)
+    const fresh = o?.status === 'got' || o?.met;
     if (o?.next && (!g.objective || o.status !== 'open')) { g.objective = o.next; out.push({ who: id, why, newObjective: o.next }); }
+    g.flat = fresh || EVENT.test(why) ? 0 : (g.flat || 0) + 1;
     // an unusable answer is asked again once, then left for the next look (w3: three goals sat a day after one)
     const st = (await planStep(sim, id, opts)) || (await planStep(sim, id, { ...opts, seed: (opts.seed || 0) + 7 }));
     // (Uri, 19 Oct: an impossible aim, for which the planner can name no real step, look after look, drops fast; a stalled one,
@@ -1119,7 +1144,8 @@ export function witnesses(sim, x, y) {
 }
 async function news(sim, cat, rec, x, y, st, result, goal, opts = {}) {
   if (!MIND.news) return;
-  const X = sim.agents[x].name, Y = sim.agents[y].name, about = st.about || goal.aim;
+  // (f5: "asking Aldred about what he knows about what he knows": the planner's words said twice over, said once)
+  const X = sim.agents[x].name, Y = sim.agents[y].name, about = (st.about || goal.aim).replace(/\b(\w+(?: \w+){2,})(?: about)? \1\b/gi, '$1');
   const [label, question] =
     st.move === 'question' ? [`${X} questioned ${Y} hard about ${about}${/^admitted/.test(result) ? `, and ${first(sim.agents[y])} ${result}` : ''}`, `What did ${first(sim.agents[x])} want out of ${first(sim.agents[y])}?`]
     : st.move === 'confront' ? [`${X} confronted ${Y} about ${about}`, `Why did ${first(sim.agents[x])} confront ${first(sim.agents[y])}?`]

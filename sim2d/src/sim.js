@@ -8,7 +8,7 @@ import { Claims } from './claims.js';
 import { applyLore } from './lore.js';
 import { createLord } from './lord.js';
 import { drinkLore, tickDrink } from './drink.js';
-import { reshape, noteTalk } from './memes.js';
+import { reshape, noteTalk, quietDeath } from './memes.js';
 import { noteFondness, fadeFondness, seekFondly } from './fondness.js';
 import { MODELS } from './models/index.js';
 import { makeDispositions } from './dispositions.js';
@@ -202,7 +202,7 @@ export class Sim {
       const held = Math.max(...this.models.map(m => { const r = snap[m.def.id][c.topic]; return Math.round(((r?.dom[c.id] || 0) + (r?.lat[c.id] || 0)) * n); }));
       const low = held <= 1 ? (this.lowDays.get(c.id) || 0) + 1 : 0;
       this.lowDays.set(c.id, low);
-      if (low >= this.exitDays) this.retire(c.id);
+      if (low >= this.exitDays || quietDeath(this, c, held)) { this.retire(c.id); this.died = (this.died || 0) + 1; }
     }
   }
 

@@ -37,6 +37,12 @@ export const MEME = {
   // (Uri, 19 Oct, relayed from his other session) recruitment easier the further a plot has got; the teller's mood counts
   progress: 0.5,       // a plan's pull × (1 + progress × min(1, objectives got / progressAt))
   progressAt: 3,
+  // (Uri, 21 Oct: "make memes die") a meme no one has passed on in dieDays, held by dieHeld or fewer, is
+  // gone (sim.js retireIdle); kept: a live plot's, the player's, a live goal's source. (Fading alone left 77-81% of memes held
+  // after 5 days, v2/m2: the slow trace's half-life is months)
+  die: true,
+  dieDays: 2,
+  dieHeld: 3,
   moodTell: 0.5,       // what an angry, afraid or grieving villager is heard say lands × (1 + moodTell × the mood's strength)
 };
 
@@ -105,6 +111,17 @@ export function noteTalk(sim, events) { if (!MEME.on) return; const L = (sim.top
 const recency = (sim, t) => { const last = sim.topicLast?.[t.id] ?? t.t ?? 0, days = (sim.t - last) / 1440;
   return Math.max(MEME.recencyFloor, 0.5 ** (days / MEME.halfLife)); };
 const novelty = (sim, cat, id) => { const e = cat?.entries?.get(id), t = e?.origin?.t; return t == null ? 1 : 1 + MEME.novelty * 0.5 ** ((sim.t - t) / 1440 / MEME.halfLife); };
+
+// should this meme go (MEME.die)? Its question quiet for dieDays, few holding it, and nothing keeping it
+export function quietDeath(sim, c, held) {
+  if (!MEME.on || !MEME.die || held > MEME.dieHeld || !sim.cat?.entries?.has(c.id)) return false;
+  // (m3: by its question's last talk only 2 of 613 died: silent meetings raise every question) when it was itself last passed on
+  const told = sim.models.map(m => m.inst.sinceTold?.(c.id)).filter(x => x != null), since = told.length ? Math.min(...told) : sim.t - (sim.cat.entries.get(c.id).origin?.t ?? sim.t);
+  if (since < MEME.dieDays * 1440) return false;
+  if (c.plan && sim.plots?.find(p => p.id === c.plan)?.status !== 'over') return false;
+  if (attentionOf(sim, sim.cat, c.id) > 0) return false;
+  return !Object.values(sim.mind || {}).some(m => m.goal?.from === c.id || m.goal?.topic === c.topic);
+}
 
 // how many questions a villager actively raises
 export function frontSize(sim, a) {

@@ -59,6 +59,7 @@ export const EVIDENCE = {
       pile.set(claim.id, e);
     }
 
+    const told = new Map();
     const view = (i, topic) => {
       const pile = S(i, topic);
       const byRoot = new Map();
@@ -100,6 +101,7 @@ export const EVIDENCE = {
           if (fresh.length) pick = fresh[rng.weighted(fresh.map(id => 1 / (1 + (now - pile.get(id).first) / 60)))];
         }
         let c = claims.get(pick ?? ids[rng.weighted(ids.map(id => weight(pile.get(id)) ** p.sharpness.value))]);
+        told.set(c.root, now);   // (memes.js quietDeath: when each story was last passed on)
         if (rng.chance(p.mutate.value))
           c = claims.variant(c, Math.max(-1, Math.min(1, c.value + rng.normal() * 0.25)));
         // experimental uptake switches; with all three at 0 this is exactly 1
@@ -139,6 +141,7 @@ export const EVIDENCE = {
           for (const id of [...mine.keys()]) if (claims.get(claims.get(id).root)?.about === who) { hear(mine, claims.get(id), p.selfEcho.value); break; }
         }
       },
+      sinceTold: root => told.has(root) ? now - told.get(root) : null,
       forget(rootId) {
         for (const agent of st) for (const pile of Object.values(agent))
           for (const id of [...pile.keys()]) if (claims.get(id).root === rootId) pile.delete(id);

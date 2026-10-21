@@ -554,6 +554,8 @@ async function assess(sim, cat, rec, x, A, B, who_, opts) {
     .replace(/\s+(?:in|of|from|around)\s+(?:the\s+)?village\s+of\s+[\w ]+?(?=[.!]?$)/i, '');
   // the small extractor sometimes tags words: "burying (action) chest (object)"
   text = text.replace(/\s*\([^)]*\)/g, '');
+  // (21 Oct: "Brihtric: The lord's house will burn", 21 of 759 in f5) a speaker's tag, carried over from the talk, dropped
+  text = text.replace(/^[A-Z]\w+:\s+/, '');
   text = text.replace(/^(still|but|and|so|well|aye|nay|yes|no|ah|oh)\b[,!]?\s+/i, '').replace(/\s*[,;:…-]+$/, '').trim();
   text = text.charAt(0).toUpperCase() + text.slice(1);
   text = text.replace(/^(my|our)\s+/i, `${first(who)}'s `);
@@ -593,6 +595,11 @@ async function assess(sim, cat, rec, x, A, B, who_, opts) {
     : aboutTalk ? "about the speaker's feelings or part in the talk, not the world"
     : aboutGossip ? 'only says people are talking, not what is true'
     : isScaleLabel ? "only the topic's scale label, not something anyone said"
+    // (Uri, 21 Oct: "filter junk"; f5: "Relying on others' generosity will happen." held by 15)
+    : /\b(\w+ \w+ \w+ \w+)\b.*\b\1\b/i.test(sim.agents.reduce((s, o) => s.split(o.name).join('X'), text)) ? 'garbled: says the same thing twice'
+    : /^[a-z]+ing\b/i.test(text) && !sim.agents.some(o => new RegExp(`\\b(${first(o)}${o.family ? `|${o.family}` : ''})\\b`, 'i').test(text)) ? 'a general saying, not news about anyone in particular'
+    : /\b(will happen|is happening|happens)\W*$/i.test(text) ? 'says only that something happens'
+    : /\b(said|says|told|tells|that)(\s+[A-Z]\w*){0,2}\W*$/.test(text) ? 'cut off: ends before saying what'
     : text.endsWith('?') ? 'only a question'
     : text.split(/\s+/).length < 3 || /^a (personal )?story\b/i.test(text) ? 'too short to say anything'
     : /^(if|unless|whether)\b/i.test(text) ? 'only a what-if'
