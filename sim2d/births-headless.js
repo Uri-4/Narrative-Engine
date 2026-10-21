@@ -215,6 +215,18 @@ for (let i = 0; i < days * 1440; i++) {
     const lookT2 = Date.now();
     for (const x of await runPlans(sim, { seed, cat })) log(`   ✎ ${cat.when(sim.t)} ${name(x.who)} ` + (x.split ? `⚡ broke away from ${name(x.from)}'s plotline` : x.follows != null ? `⚡ follows ${name(x.follows)}` : x.doubts != null ? `doubts ${name(x.doubts)}'s way` : x.outcome ? `★ got what they wanted: ${x.outcome}`
       : x.objective ? `${x.status === 'got' ? '✓ got' : '✗ lost'}: ${x.objective}` : x.newObjective ? `now works toward: ${x.newObjective}` : `plans (${x.why}): ${x.step.move} · ${x.step.text}`));
+    // every plot at every look, for a log viewer (Uri, 21 Oct, relayed: runwatch.py can't follow plots from the day summary):
+    // ═ plots day D HH:MM · p1 "aim" lead NAME · 3 with: A, B, C · 1 against: D · open | split from p2 | ended: met | came to nothing; p2 …
+    // (the open ones, and those that ended since the last look; "against" are the members of plots standing against it)
+    if (sim.plots?.length) {
+      const lead = p => Number(Object.keys(p.members).find(k => p.members[k].part === 'started it') ?? Object.keys(p.members)[0]);
+      const shown = sim.plots.filter(p => p.status !== 'over' || (p.ended?.t ?? sim.t) > sim.t - MIND.every);
+      if (shown.length) log(`═ plots ${cat.when(sim.t)} · ` + shown.map(p => {
+        const w = Object.keys(p.members).map(k => name(+k)), ag = sim.plots.filter(q => q.vs === p.id && q.status !== 'over').flatMap(q => Object.keys(q.members).map(k => name(+k)));
+        return `${p.id} "${p.aim}" lead ${w.length ? name(lead(p)) : '-'} · ${w.length} with: ${w.join(', ') || '-'} · ${ag.length} against: ${ag.join(', ') || '-'} · ` +
+          (p.status === 'over' ? `ended: ${p.ended?.met ? 'met' : p.ended?.how || 'came to nothing'}` : p.vs ? `against ${p.vs}` : p.splitFrom ? `split from ${p.splitFrom}` : 'open');
+      }).join('; '));
+    }
     timing.lookParts = (timing.lookParts || [0, 0, 0]).map((v, i) => v + [lookT1 - lookT0, lookT2 - lookT1, Date.now() - lookT2][i]);
     timing.looks = (timing.looks || 0) + Date.now() - lookT0; timing.lookN = (timing.lookN || 0) + 1;
   }
