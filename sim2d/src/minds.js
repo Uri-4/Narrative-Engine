@@ -660,13 +660,17 @@ const circle = (sim, id) => { const g = mindOf(sim, id).goal, plot = g?.plot && 
   return Object.fromEntries([id, ...(plot ? Object.keys(plot.members).map(Number) : [])].map(i => [i, i === id ? 'did it' : 'with them'])); };
 export async function planStep(sim, id, opts = {}) {
   const deep = standingOf(sim, id) >= MIND.deliberate || isLord(sim.agents[id]);   // (the lord always thinks it through: lord.js)
-  const msgs = planPrompt(sim, id);
+  const msgs = planPrompt(sim, id), extras = (sim.planExtras || []).filter(x => x.who(sim, id));   // (food.js: the lord's grain price)
+  for (const x of extras) msgs[0].content += `\n${x.prompt(sim)}`;
   if (deep) msgs[0].content += `\nthinking: first think it through in a few sentences: who is with you and against you, what you know, ` +
     `what has failed, and which step would move things most. Then choose.`;
   // (surgical compute, 19 Oct: the bigger model plans for leaders of standing and the lord; everyone else plans with the
   // small one. p3's looks took 44 s each, mostly the 7B planning twelve goals)
   const big = !MIND.planSmall || deep || hungry(sim, id);
-  const r = await generate(msgs, { format: planSchema(sim, deep, id), temperature: 0.3, seed: opts.seed, model: big ? MIND.planModel || undefined : undefined, max: deep ? 400 : undefined });
+  const fmt = planSchema(sim, deep, id);
+  for (const x of extras) { Object.assign(fmt.properties, x.props); fmt.required.push(...Object.keys(x.props)); }
+  const r = await generate(msgs, { format: fmt, temperature: 0.3, seed: opts.seed, model: big ? MIND.planModel || undefined : undefined, max: deep ? 400 : undefined });
+  for (const x of extras) x.apply(sim, id, r || {});
   if (r?.move === 'done') return { move: 'done', text: r.step?.trim() || 'stop', t: sim.t };
   if (!r?.step?.trim()) return null;
   // (the other way round: a talk step that asks someone for grain or food is that deed, f1 / tests/food: "ask" was chosen
@@ -900,9 +904,16 @@ export async function runPlans(sim, opts = {}) {
   // everyone queued at once, the small model's and the big model's apart (the card holds one at a time), from the state at the
   // start of the look; each step is then planned in turn as before
   const pre = new Map(), queued = [...new Set([...(sim.planQueue || [])].map(([id]) => id))].filter(id => mindOf(sim, id).goal && !sim.agents[id].gone);
-  if (MIND.prefetch) for (const big of [false, true])
-    await Promise.all(queued.filter(id => bigPlanner(sim, id) === big).map(async id => pre.set(id, { goal: mindOf(sim, id).goal, o: await planObjective(sim, id, opts) })));
-  for (const [id, why] of sim.planQueue || []) {
+  // (Uri, 21 Oct, t2: 103 model loads in 30 min, the 7B and the 3B taking turns within each look) by model: the bigger model's
+  // planners first, straight after the family settling (also the bigger model), each group's objectives then its steps; the
+  // deeds, which ask other models (the one asked, the lord's price), after all the planning
+  const isBig = new Map(queued.map(id => [id, bigPlanner(sim, id)])), prefetch = async big => { if (MIND.prefetch)
+    await Promise.all(queued.filter(id => isBig.get(id) === big).map(async id => pre.set(id, { goal: mindOf(sim, id).goal, o: await planObjective(sim, id, opts) }))); };
+  const order = [...(sim.planQueue || [])].sort((a, b) => (isBig.get(b[0]) ? 1 : 0) - (isBig.get(a[0]) ? 1 : 0)), deeds = [];
+  let smallStarted = false;
+  await prefetch(true);
+  for (const [id, why] of order) {
+    if (!isBig.get(id) && !smallStarted) { smallStarted = true; await prefetch(false); }
     const m = mindOf(sim, id);
     if (!m.goal || sim.agents[id].gone || sim.agents[id].leaving) continue;
     const p = pre.get(id); pre.delete(id);
@@ -946,10 +957,11 @@ export async function runPlans(sim, opts = {}) {
       (m.moves ||= []).push(st.move); if (m.moves.length > 6) m.moves.shift();   // (34 of 38 steps were "confront" on run w2)
       // a talk step: go and find them (village.js), for up to a day
       if (TALK_MOVES.has(st.move)) sim.agents[id].seek = { target: st.person, until: sim.t + 1440 };
-      else if (st.deed) await DEEDS[st.move].begin(sim, id, st);   // the world carries it out, and calls deedDone (a food deed asks the other first: food.js)
+      else if (st.deed) deeds.push([id, st]);   // the world carries it out, and calls deedDone (a food deed asks the other first: food.js): below
     }
   }
   sim.planQueue?.clear();
+  for (const [id, st] of deeds) if (mindOf(sim, id).goal?.step === st && !sim.agents[id].gone) await DEEDS[st.move].begin(sim, id, st);
   for (const id of later) needPlan(sim, id, 'setback');
   return out;
 }

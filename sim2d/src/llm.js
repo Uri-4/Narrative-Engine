@@ -42,7 +42,10 @@ async function claude(system, messages, { max_tokens = 160, temperature = 0.8 } 
 // in flight, for an Ollama started with OLLAMA_NUM_PARALLEL > 1; headless --llm-parallel=N
 const waiting = [];
 let running = 0;
+// every call's model in order (births-headless --timing: how often a look switches model, each switch a reload on a small card)
+const note = model => { (LLM.trace ||= []).push(model); if (LLM.trace.length > 20000) LLM.trace.splice(0, 10000); };
 function post(body, urgent = false) {
+  note(body.model || LLM.model);
   LLM.busy++;
   return new Promise((resolve, reject) => {
     const job = { body, resolve, reject };
@@ -152,7 +155,7 @@ export async function villagerReply(agent, system, history, playerText, tone = {
 export async function embed(texts, model = 'nomic-embed-text') {
   try {
     const url = LLM.url.replace(/api\/chat$/, 'api/embed');
-    LLM.busy++;
+    note(model); LLM.busy++;
     const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ model, input: model.startsWith('nomic') ? texts.map(t => 'clustering: ' + t) : texts }) }).then(r => r.json()).finally(() => { LLM.busy--; });
     return r.embeddings;

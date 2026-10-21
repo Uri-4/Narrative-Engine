@@ -201,7 +201,7 @@ for (let i = 0; i < days * 1440; i++) {
     if ('checkpoint' in args) save();   // a long run loses at most a day if it stops
   }
   if (MIND.on && !replay && sim.t % MIND.every === 0) {
-    const lookT0 = Date.now();
+    const lookT0 = Date.now(), traceAt = (LLM.trace || []).length;
     sim._told ||= new Set();
     for (const x of await updateMinds(sim, { seed, cat })) {
       const key = x.who + (x.nudged || x.aim || x.joined || x.against || x.left || x.split || x.follows);
@@ -227,6 +227,9 @@ for (let i = 0; i < days * 1440; i++) {
           (p.status === 'over' ? `ended: ${p.ended?.met ? 'met' : p.ended?.how || 'came to nothing'}` : p.vs ? `against ${p.vs}` : p.splitFrom ? `split from ${p.splitFrom}` : 'open');
       }).join('; '));
     }
+    { const tr = (LLM.trace || []).slice(traceAt), sw = tr.filter((m, i) => i && m !== tr[i - 1]).length;
+      timing.lookCalls = (timing.lookCalls || 0) + tr.length; timing.lookSwitches = (timing.lookSwitches || 0) + sw;
+      if ('timing' in args && tr.length) log(`   ⏱ look ${cat.when(sim.t)}: ${tr.length} calls, ${sw} model switches (${tr.filter((m, i) => !i || m !== tr[i - 1]).map(m => m.split(/[:-]/)[0]).join('→')})`); }
     timing.lookParts = (timing.lookParts || [0, 0, 0]).map((v, i) => v + [lookT1 - lookT0, lookT2 - lookT1, Date.now() - lookT2][i]);
     timing.looks = (timing.looks || 0) + Date.now() - lookT0; timing.lookN = (timing.lookN || 0) + 1;
   }
