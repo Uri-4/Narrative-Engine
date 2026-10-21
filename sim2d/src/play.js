@@ -65,7 +65,7 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180) {
     const left = LLM.left;
     noteChat(sim, a.id, (off.feels && off.feels !== 'fine' && off.feels !== 'pleased') || left);   // (familiar.js)
     const rec = await hearChat(sim, cat, a, [text, reply]);   // (walking off, they still heard it)
-    said.push({ you: text, them: reply, left: !!left, claims: (rec?.candidates || []).map(c => `${c.outcome}: ${c.label}`) });
+    said.push({ you: text, them: reply, left: !!left, claims: (rec?.candidates || []).map(c => `${c.outcome}: ${c.label}${c.outcome === 'unsaid' ? ` [${c.why}]` : c.quote ? `  ← "${c.quote}"` : ''}`) });
     if (left) { leftYou(sim, a); break; }
   }
   return { to: a.name, said, familiarity: +familiarity(sim, a.id).toFixed(2) };

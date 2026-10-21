@@ -105,6 +105,13 @@ export const BIRTH = {
                           // "Hereward works for days without a scrap" → "Hereward rises before dawn")
                           // (nomic history:)     // was 0.73: "The troubles with the mill are suspicious" → "The miller rises before dawn" (copied from an example) scored 0.73
   gistStyle: 'plain',
+  // (21 Oct, tests/extractor/methods.mjs, quote-embed.py) the extractor copies the words that say each claim, then words the claim,
+  // and code checks the claim against those words: the line is the one the words are in (the model's numbers drift), the words
+  // aren't a question, a "not" or a doubt isn't lost or added, a first-person "I" isn't put on someone else, and the claim
+  // means the same as the words (mxbai, Uri's idea). On 25 hard talks: 9% of kept claims made up against 35%. Off until tested
+  // in whole runs.
+  quote: false,
+  quoteSame: 0.6,         // claim and quoted words at least this close in meaning (mxbai); tuned on 75 claims (PLACEHOLDER)
   dullStrength: 0.5,    // how firmly a villager takes what you (the player) tell them, before credulity and wariness (placeholder)
   reinventStrength: 2,    // someone who reaches a known claim on their own holds it this firmly (a hearing is 1)
   examples: true,         // the extractor prompt lists example kinds of claim (they may steer a small model)
@@ -174,6 +181,14 @@ export const PROMPTS = {
     // 12 talks, 16 Oct), with the same claims and none misread
     `\n\nAnswer with exactly ${dialogue.split('\n').length} numbered lines, one per line of the conversation, and nothing else:\n` +
     dialogue.split('\n').map((_, i) => `${i + 1}. <statement, or none>`).join('\n') }],
+  // BIRTH.quote: the same, but each statement after the words of the line that say it
+  extractQuote: dialogue => [{ role: 'user', content:
+    `A conversation in a medieval village, line by line:\n${dialogue.split('\n').map((l, i) => `${i + 1}. ${l}`).join('\n')}\n\n` +
+    `For EVERY line: first copy the exact words of that line which assert something as true (an accusation, something seen, something ` +
+    `that happened, what someone is like, or what will happen), then give it as one short plain statement in the third person. ` +
+    `Name who or what it is about (not "he" or "they"), keep every "not" and every particular detail. If a line only asks, prays, wishes ` +
+    `or advises, write none for it.\n\nAnswer with exactly ${dialogue.split('\n').length} numbered lines and nothing else:\n` +
+    dialogue.split('\n').map((_, i) => `${i + 1}. "<the line's own words>" => <statement>   (or: ${i + 1}. none)`).join('\n') }],
   // for a claim that's about to be born: which topic it belongs to, and where it leans on that topic's scale
   // Rewritten 15 Oct: asked for a number, the model said 0 for nearly everything (9/28 sides right on tests/topic) and
   // filed most claims under "Lord Garen". Now: reason first, then the side by name, with each end spelled out.
@@ -470,13 +485,15 @@ export async function voice(sim, cat, enc) {
   // 2. extract: up to three separate claims. One per conversation threw away the rest: Maud's
   // restated grain story hid her dead father's "false prophecies" in the same exchange.
   const n = rec.dialogue.split('\n').length;
-  const [xt, side] = await Promise.all([ask('extract claims', PROMPTS.extract(sim, cat, A, B, rec.dialogue), { ...opts, temperature: 0.1, max: 60 * n }),
+  const [xt, side] = await Promise.all([BIRTH.quote ? ask('extract claims (quoted)', PROMPTS.extractQuote(rec.dialogue), { ...opts, temperature: 0.1, max: 90 * n })
+    : ask('extract claims', PROMPTS.extract(sim, cat, A, B, rec.dialogue), { ...opts, temperature: 0.1, max: 60 * n }),
     // A second, narrow question for side stories (a cousin gone missing, a dead father's visions): the main
     // extractor sticks to the headline argument and skipped them even when told not to.
     BIRTH.side ? ask('side stories', PROMPTS.side(cat, rec.dialogue), { ...opts, format: SIDE, temperature: 0.1 }) : null]);
   await minds;
   if (!xt) { rec.outcome = 'failed'; return rec; }
-  const x = { lines: [...xt.matchAll(/^\s*(\d+)[.)]\s*(.+)$/gm)].map(m => ({ line: +m[1], claim: m[2].trim() })).filter(l => l.line >= 1 && l.line <= n) };
+  const unsaid = [];
+  const x = BIRTH.quote ? await quoted(sim, rec, xt, unsaid) : { lines: [...xt.matchAll(/^\s*(\d+)[.)]\s*(.+)$/gm)].map(m => ({ line: +m[1], claim: m[2].trim() })).filter(l => l.line >= 1 && l.line <= n) };
   // each line's claim belongs to that line's speaker; the side story names its own speaker
   const lineOf = s => rec.dialogue.split('\n')[s - 1] || '';
   const speakerOf = line => [A, B].find(p => line.toLowerCase().startsWith(first(p).toLowerCase() + ':'));
@@ -484,14 +501,71 @@ export async function voice(sim, cat, enc) {
   const raw = [
     // one claim per real line: a runaway list once gave 16 fragments for a 6-line conversation
     ...(x.lines || []).filter((l, i, all) => l?.claim?.trim() && !/^none\.?$/i.test(l.claim.trim()) && speakerOf(lineOf(l.line))
-      && all.findIndex(o => o.line === l.line) === i).map(l => ({ claim: l.claim, line: l.line, by: speakerOf(lineOf(l.line)).id })),
+      && all.findIndex(o => o.line === l.line) === i).map(l => ({ claim: l.claim, line: l.line, by: speakerOf(lineOf(l.line)).id, ...(l.quote ? { quote: l.quote } : {}) })),
     ...(side?.found && side.claim?.trim() ? [{ ...side, topic: 'new', lean: 0, side: true }] : []),
   ].filter(c => !seen.has(c.claim.trim().toLowerCase()) && seen.add(c.claim.trim().toLowerCase()));
-  if (!raw.length) return rec;
+  // the claims the checks found unsaid are shown with the talk's candidates
+  const withUnsaid = r => { if (unsaid.length) r.candidates = [...unsaid.map(u => ({ ...u, by: speakerOf(lineOf(u.line))?.id })), ...(r.candidates || [])]; return r; };
+  if (!raw.length) return withUnsaid(rec);
   // (talks are voiced two at a time, births-headless.js: each checks its claims against the catalogue in turn, so a duplicate
   // is still caught as it's made; only the writing and the reading run side by side)
   const release = await checkTurn(cat);
-  try { return await checkClaims(sim, cat, rec, raw, A, B, who_, opts); } finally { release(); }
+  try { return withUnsaid(await checkClaims(sim, cat, rec, raw, A, B, who_, opts)); } finally { release(); }
+}
+
+// ── BIRTH.quote: the extractor's answer read as (words, statement) per line, and each statement checked against its words.
+// The answers came in several layouts ("N. "q" => s", "N. q => s", the words on one line and the statement on the next, each
+// number written twice): each numbered part is read as the words, then the statement.
+function quotePairs(out) {
+  const parts = [];
+  for (const l of (out || '').split('\n').map(l => l.trim()).filter(Boolean)) {
+    const m = l.match(/^(\d+)[.)]\s*(.*)$/), text = (m ? m[2] : l).trim(), last = parts.at(-1);
+    if (m && (!last || last.n !== +m[1] || last.bits.length >= 2 || /=>/.test(last.bits[0] || ''))) parts.push({ n: +m[1], bits: [] });
+    parts.at(-1)?.bits.push(text);
+  }
+  return parts.map(({ n, bits }) => { const all = bits.join(' => ').split(/\s*=>\s*/);
+    return { n, q: (all[0] || '').replace(/^["'“]|["'”]$/g, '').trim(), s: (all.slice(1).join(' ') || '').trim() }; })
+    .filter(x => x.q && x.s && !/^none\.?$/i.test(x.s) && !/^none\.?$/i.test(x.q));
+}
+const QSTOP = new Set('the a an and or but of to in on at by for with from as is are was were be been has have had do does did will would that this it he she they his her their him them i we you our us my your there what who'.split(' '));
+const qwords = t => new Set((t.match(/[A-Za-z]+/g) || []).filter(w => w.length > 2 && !QSTOP.has(w.toLowerCase())).map(w => w.toLowerCase().replace(/s$/, '')));
+// (a word matches another that starts the same: "talks" and "talkative")
+const shared = (a, b) => [...a].filter(w => [...b].some(v => v === w || (Math.min(v.length, w.length) >= 4 && (v.startsWith(w) || w.startsWith(v))))).length;
+const PARTS = /,|;| - |\u2014|\bbut\b/i;
+// phrases that only look negative or doubtful; a "not"; a doubt or hedge in the words, and one kept in the claim
+const LOOKS = /\b(might be right|may be right|not just|not only|nothing compared|not surprising|no wonder|no more than|more often than not)\b/gi;
+const NOT = /\b(not|no|never|nothing|none|nobody|cannot|nor|doubts?|denies|hardly)\b|n't\b/i;
+const HEDGE = /\b(not so sure|not sure|don'?t recall|do not recall|don'?t know if|do not know if|don'?t think|do not think|doubt|might|maybe|what if|if anyone|i wonder|perhaps)\b/i;
+const KEPT = /\b(not sure|unsure|doubts?|does not know|doesn'?t know|does not recall|doesn'?t recall|does not think|may|might|maybe|wonders?|possibl[ey]|perhaps|suspects?|thinks?|believes?)\b/i;
+export function unsaidWhy(sim, quote, claim, speaker) {
+  const q = quote.replace(LOOKS, ' '), c = claim.replace(LOOKS, ' '), cw = qwords(c);
+  if (/\?\s*$/.test(quote)) return 'the words are a question';
+  // a doubt counts in the part of the words the claim comes from; a bare one ("but I'm not so sure") counts for all of them
+  if (!KEPT.test(c) && q.split(PARTS).some(p => HEDGE.test(p) && (shared(qwords(p), cw) >= 2 || qwords(p.replace(HEDGE, ' ')).size <= 1))) return 'a doubt made certain';
+  if (NOT.test(c) && !NOT.test(q)) return 'a not added';
+  // (the claim's own words, less the speaker's name: "Ceolwulf talks much" has two, and one shared is enough)
+  const own = new Set([...cw].filter(w => w !== speaker.toLowerCase()));
+  if (!NOT.test(c) && q.split(PARTS).some(p => NOT.test(p) && shared(qwords(p), own) >= Math.min(2, Math.ceil(own.size / 2)))) return 'a not lost';
+  // "I asked about grain for you" → "Godgifu asked about grain": an I put on someone the words don't name
+  const who = sim.agents.find(a => new RegExp(`^${first(a)}\\b`, 'i').test(claim.trim()));
+  if (who && /\b(i|i'm|i've|i'd|i'll|me|my)\b/i.test(quote) && first(who) !== speaker && !new RegExp(`\\b${first(who)}\\b`, 'i').test(quote)) return `"I" put on ${first(who)}`;
+  return null;
+}
+async function quoted(sim, rec, out, unsaid) {
+  const lines = rec.dialogue.split('\n'), text = l => l.replace(/^[^:]+:\s*/, ''), lines_ = [];
+  const pairs = quotePairs(out);
+  const v = pairs.length ? await embed(pairs.flatMap(p => [p.q, p.s])) : null;
+  const cos = (a, b) => { const m = x => Math.hypot(...x); return a.reduce((t, x, i) => t + x * b[i], 0) / m(a) / m(b); };
+  pairs.forEach((p, k) => {
+    // the line is the one the words are in, whatever number the model gave it (its numbers drift by one)
+    const qw = qwords(p.q), fit = lines.map((l, i) => ({ i, k: shared(qw, qwords(text(l))) })).sort((a, b) => b.k - a.k || Math.abs(a.i + 1 - p.n) - Math.abs(b.i + 1 - p.n))[0];
+    const line = fit.i + 1, speaker = lines[fit.i].split(':')[0].trim(), same = v ? cos(v[2 * k], v[2 * k + 1]) : 1;
+    const why = fit.k < Math.max(1, 0.8 * qw.size) ? 'the words are in no line' : unsaidWhy(sim, p.q, p.s, speaker)
+      || (same < BIRTH.quoteSame ? `not what the words say (${same.toFixed(2)})` : null);
+    if (why) unsaid.push({ outcome: 'unsaid', line, label: p.s, why: `${why} ← "${p.q}"` });
+    else lines_.push({ line, claim: p.s, quote: p.q });
+  });
+  return { lines: lines_ };
 }
 // one talk at a time through the claim checks: resolves to the function that lets the next one in
 const checkTurn = cat => { let free; const mine = new Promise(r => { free = r; }), prev = cat._checks || Promise.resolve(); cat._checks = prev.then(() => mine); return prev.then(() => free); };
@@ -582,7 +656,7 @@ async function assess(sim, cat, rec, x, A, B, who_, opts) {
     else text = text.replace(/^(the\s+)?stranger\b/i, who === STRANGER ? 'A stranger' : 'The stranger');
   }
   const cand = {
-    raw: x.claim, line: x.line, scores: { [first(A)]: +sa.toFixed(2), [first(B)]: +sb.toFixed(2) }, llmWho: x.who,
+    raw: x.claim, line: x.line, ...(x.quote ? { quote: x.quote } : {}), scores: { [first(A)]: +sa.toFixed(2), [first(B)]: +sb.toFixed(2) }, llmWho: x.who,
     by: who.id, with: (who === A ? B : A).id, label: text,
     topic: sim.topics.some(t => t.id === x.topic) ? x.topic : null,
     from: cat.entries.has(x.grew_from) ? x.grew_from : null,

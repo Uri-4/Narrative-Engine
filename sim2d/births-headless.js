@@ -35,6 +35,7 @@ if (args['gist-style']) BIRTH.gistStyle = args['gist-style'];   // faithful | pl
 if ('hearsay' in args) BIRTH.hearsay = true;
 if ('thoughts' in args) BIRTH.thoughts = true;
 if ('hear-said' in args) BIRTH.hearSaid = true;
+if ('quote' in args) BIRTH.quote = args.quote !== 'false';   // the extractor quotes the words, code checks the claim against them
 if ('director' in args) BIRTH.director = true;
 if (args.lines) BIRTH.lines = Number(args.lines);
 if (args.side === 'false') BIRTH.side = false;
@@ -145,7 +146,7 @@ function told(enc, r, t1) {
   for (const x of r.warmth || []) log(`   ♥ ${name(x.who)} came away ${x.how} toward ${name(x.to)}`);
   for (const x of r.slipped || []) log(`   ✦ ${name(x.who)} let slip to ${name(x.to)}: ${x.secret}`);
   for (const c of r.candidates || []) log(`   ⇒ ${c.outcome.padEnd(9)} ${name(c.by)}: "${c.label}"` +
-    (c.outcome === 'duplicate' || c.outcome === 'restated' ? `  ≈ ${c.claim} (${c.why})` : c.judge ? `  [judge: ${c.judge.reason}]` : c.why ? `  [${c.why}]` : ''));
+    (c.outcome === 'duplicate' || c.outcome === 'restated' ? `  ≈ ${c.claim} (${c.why})` : c.judge ? `  [judge: ${c.judge.reason}]` : c.why ? `  [${c.why}]` : '') + (c.quote ? `  ← "${c.quote}"` : ''));
   log();
 }
 const PARALLEL = Math.max(1, Number(args.parallel) || 2), flying = new Set();
