@@ -277,6 +277,29 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
      layer: a small library of past plans and lines the player engaged with, retrieved as 1-2 few-shot examples for the
      planner and voicing. No training, easy to undo.
 
+- **FLAGGED by Uri (21 Oct) for later: planning, testing, lies, speed** (relayed). Not started.
+  1. *Planner split.* Only complex storylines think ahead: leaders, big plots and the lord keep a deep planner (a few
+     objectives ahead, big model, like the deep/standing path). Every single next step is chosen from a menu that code
+     builds from real options (move × target × topic the sim can do); the model returns an index and a short reason.
+     Kills impossible or vague steps, about 5 output tokens instead of about 100, and a 3B may choose as well as the 7B
+     writes. Goals still come from beliefs. Optional cascade: the small model first, code checks (a target, a real move,
+     not vague), escalate to the big model only on failure.
+  2. *Story regression suite* (Uri wants it explained and built when there's room): about 3 fixed seeds, the same
+     settings, 1-2 sim-day runs, then a score table: goals formed / met / failed, plots of 2+, counter-plots, junk aims,
+     contradictions (3), reactions to the player, real minutes per sim day. Run before and after each change, compare.
+     Several seeds because single runs vary a lot (t2 vs t3). Also the yardstick for hosted models and later training.
+  3. *Lie rule* (Uri's distinction): believing or inventing something false is fine; that's gossip, and inventions
+     become rumours (beliefs, never the ledger). The problem is only a speaker contradicting their own knowledge (saw the
+     burial, says he's alive): detect it against the speaker's ledger knowledge, then block it, or mark it a deliberate
+     lie. Lying as a trait: Uri's call, PLACEHOLDER.
+  4. *Generating ahead.* When the player walks toward a villager, start the greeting before E is pressed; use idle and
+     reading time to voice background talks. The player always has GPU priority. Some wasted calls are accepted.
+  5. *OPTIONAL: hosted open models* (Groq / Together / OpenRouter) for fast dev runs. Same weights but higher precision
+     than local Q4, so outputs and thresholds may shift; seeds won't reproduce; JSON format needs an adapter; embeddings
+     stay local. Check which models are hosted; validate with the suite (2). Needs an API key, which only Uri sets up.
+- **v2 (Uri, 21 Oct, confirmed):** chunking; spending voiced talk where the player is (near them, or on what they've
+  engaged with). With the other v2 items (seasons, the market, FARMING.md).
+
 ## 7. Open: Claude's queue
 
 - Knob sweep plus bug hunt across the project (cheap replays), written into the lab report doc.
