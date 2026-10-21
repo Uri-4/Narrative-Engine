@@ -555,7 +555,7 @@ async function assess(sim, cat, rec, x, A, B, who_, opts) {
   // the small extractor sometimes tags words: "burying (action) chest (object)"
   text = text.replace(/\s*\([^)]*\)/g, '');
   // (21 Oct: "Brihtric: The lord's house will burn", 21 of 759 in f5) a speaker's tag, carried over from the talk, dropped
-  text = text.replace(/^[A-Z]\w+:\s+/, '');
+  { const tag = text.match(/^([A-Z]\w+):\s+/); if (tag && sim.agents.some(o => first(o) === tag[1])) text = text.slice(tag[0].length); }   // (only a villager's name: 834 of 834 tags in the saved runs were)
   text = text.replace(/^(still|but|and|so|well|aye|nay|yes|no|ah|oh)\b[,!]?\s+/i, '').replace(/\s*[,;:…-]+$/, '').trim();
   text = text.charAt(0).toUpperCase() + text.slice(1);
   text = text.replace(/^(my|our)\s+/i, `${first(who)}'s `);
