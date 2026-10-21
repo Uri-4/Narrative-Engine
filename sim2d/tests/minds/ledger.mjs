@@ -64,7 +64,7 @@ console.log('the setting\'s bar falls with intensity; kin hear of a harm');
 { const s3 = new Sim({ seed: 5, scenario: LORE_RICH }); while (s3.t < 600) s3.step();
   const ad = s3.agents.filter(a => !a.gone && a.role !== 'child'), half = Object.fromEntries(ad.slice(0, Math.ceil(ad.length * 0.6)).map(a => [a.id, 'heard']));
   s3.plots = [{ id: 'p1', aim: 'drive Godwin out', t: s3.t - 6 * 1440, members: Object.fromEntries(ad.slice(0, Math.ceil(ad.length / 3)).map(a => [a.id, { part: 'joined' }])) }];
-  const plain = record(s3, { kind: 'outcome', level: 'goal', text: 'a small thing', known: half });
+  const plain = record(s3, { kind: 'setback', level: 'goal', text: 'a small thing', known: half });
   const fierce = record(s3, { kind: 'drive_out', level: 'goal', text: 'a big thing', harm: true, cause: { by: ad[0].id, aim: 'x', plot: 'p1' }, known: half });
   check('a plain entry known by 60% is not in the setting', !isCommon(s3, plain), intensityOf(s3, plain).toFixed(2));
   check('a harm by a big, long plotline known by 60% is', isCommon(s3, fierce), intensityOf(s3, fierce).toFixed(2));
