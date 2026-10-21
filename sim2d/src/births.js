@@ -441,8 +441,10 @@ const tellStrength = (sim, to) => { const d = towardYou(sim, to); return BIRTH.s
 const sentences = text => (text.replace(/\s+/g, ' ').match(/[^.!?…]+[.!?…]*["'”’]?/g) || []).map(x => x.trim()).filter(x => x.split(' ').length >= 3);
 // (no reply: they walked off or said nothing, but heard you; 20 Oct, spread-21-1: the player's grain-theft accusation was lost)
 export function chatLines(said, reply, name) {
-  const silent = !reply || reply === '...', mine = sentences(said).filter(x => !x.endsWith('?')).slice(0, 3), theirs = silent ? [] : sentences(reply).slice(0, 3);
-  return [...(mine.length ? mine : [said]).map(x => `Stranger: ${x}`), ...(silent ? [] : theirs.length ? theirs : [reply]).map(x => `${name}: ${x}`)];
+  // (the whole message stands in only when it can't be split into sentences, never when it is all questions: t8, "Osgyth, did the
+  // lord's men take your grain? Has anyone made it right?" was born as the player's claim "The lord's men took Osgyth's grain")
+  const silent = !reply || reply === '...', all = sentences(said), mine = all.filter(x => !x.endsWith('?')).slice(0, 3), theirs = silent ? [] : sentences(reply).slice(0, 3);
+  return [...(mine.length ? mine : all.length || /\?\s*$/.test(said) ? [] : [said]).map(x => `Stranger: ${x}`), ...(silent ? [] : theirs.length ? theirs : /\?\s*$/.test(reply) ? [] : [reply]).map(x => `${name}: ${x}`)];   // (t8: "Witchcraft?" → "Hild practices witchcraft")
 }
 export function hearChat(sim, cat, agent, [said, reply], trace) {
   return voice(sim, cat, { t: sim.t, speaker: 'you', listener: agent.id, topic: sim.topics[0].id, kind: 'street', trace,
@@ -698,6 +700,9 @@ async function assess(sim, cat, rec, x, A, B, who_, opts) {
     : /\b(\w+ \w+ \w+ \w+)\b.*\b\1\b/i.test(sim.agents.reduce((s, o) => s.split(o.name).join('X'), text)) ? 'garbled: says the same thing twice'
     : /^[a-z]+ing\b/i.test(text) && !sim.agents.some(o => new RegExp(`\\b(${first(o)}${o.family ? `|${o.family}` : ''})\\b`, 'i').test(text)) ? 'a general saying, not news about anyone in particular'
     : /\b(will happen|is happening|happens)\W*$/i.test(text) ? 'says only that something happens'
+    // (t8: "The stranger is a stranger" grew a family of 13; q1: "The rent is itself", "The troubles we had last year happened")
+    : /^(?:the |a |an )?([\w']+(?: [\w']+)?) (?:is|are|was|were) (?:a |an |the )?(?:\1|itself|themselves|himself|herself)\W*$/i.test(text) ? 'says nothing: it is what it is'
+    : /^(?:the |a |an )?[\w' ]{1,40} (?:happened|happens|exists?|occurred)\W*$/i.test(text) && !/\b(to|with|at|in|on|by)\b/i.test(text) ? 'says only that something happened'
     : /\b(said|says|told|tells|that)(\s+[A-Z]\w*){0,2}\W*$/.test(text) ? 'cut off: ends before saying what'
     : text.endsWith('?') ? 'only a question'
     : text.split(/\s+/).length < 3 || /^a (personal )?story\b/i.test(text) ? 'too short to say anything'

@@ -193,14 +193,14 @@ for (let i = 0; i < days * 1440; i++) {
       // (sanity.js) whose mind is going, and what did it
       { const low = Object.entries(sim.sanity || {}).filter(([, x]) => x.v < 0.7 && (x.causes.length || x.v < x.base)).sort((a, b) => a[1].v - b[1].v);
         if (low.length) log(`═   sanity: ${low.map(([i, x]) => `${name(+i)} ${x.v.toFixed(2)} (${x.causes[0]?.text || ''})`).join('; ')}`); }
-      if (sim.food) { const hs = Object.values(sim.food.houses); log(`═   food: ${villageMeter(sim)} · stores ${hs.map(h => `${h.family} ${h.store.toFixed(0)}`).join(', ')} · rent in ${sim.food.rentIn.toFixed(0)} of ${sim.food.rentDue.toFixed(0)}`); }
+      if (sim.food) { const hs = Object.values(sim.food.houses); log(`═   food: ${villageMeter(sim)} · stores ${hs.map(h => `${h.family} ${h.store.toFixed(0)}`).join(', ')} · ${sim.food.rentDue ? `rent in ${sim.food.rentIn.toFixed(0)} of ${sim.food.rentDue.toFixed(0)}` : `rent due at Martinmas, day ${FOOD.martinmas}`}`); }
       log(`═   goals ${Object.values(sim.mind || {}).filter(m => m.goal).length}${MIND.viable ? ` (${sim.coasted || 0} plans skipped as coasting)` : ''} · ended ${(sim.goalsDone || []).length} (${(sim.goalsDone || []).filter(g => g.met).length} met) · ` +
         `ledger ${(sim.ledger || []).length} · secrets ${Object.values(sim.secrets || {}).reduce((n, x) => n + Object.keys(x).length, 0)} · ` +
         `communal ${sim.communal.length} · live beliefs ${cat.list().filter(c => !sim.baseClaims.get(c.id)?.gone).length}`);
       const fond = Object.entries(sim.fond || {}).flatMap(([x, m]) => Object.entries(m).filter(([, v]) => v >= FOND.at).map(([y, v]) => `${name(+x)} → ${name(+y)} ${v.toFixed(2)}`));
       log(`═   fond: ${fond.join('; ') || 'none'} · wed ${(sim.ledger || []).filter(e => e.kind === 'wedding').length}`);
       if (sim.memeCharge) { const fams = {}; for (const e of cat.list()) if (e.family) (fams[e.family] ||= []).push(e.rel);
-        const top = Object.entries(fams).sort((a, b) => b[1].length - a[1].length).slice(0, 3).map(([f, r]) => `"${cat.entries.get(f)?.label}" +${r.length} (${r.filter(x => x === 'sharper').length} sharper)`);
+        const top = Object.entries(fams).sort((a, b) => b[1].length - a[1].length).slice(0, 3).map(([f, r]) => `"${cat.entries.get(f)?.label ?? `${cat.goneEntries?.find(e => e.id === f)?.label} (died)`}" +${r.length} (${r.filter(x => x === 'sharper').length} sharper)`);
         log(`═   meme families with children ${Object.keys(fams).length}: ${top.join('; ') || 'none'}` + (sim.attention ? ` · attention ${Object.values(sim.attention).reduce((a, b) => a + b, 0)}` : '')); }
       const common = commonText(sim); if (common) log(`═   setting: ${common}`);
     }

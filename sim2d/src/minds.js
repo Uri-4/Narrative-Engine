@@ -892,6 +892,11 @@ export function endGoal(sim, id, how, met = false, cat = null, opts = {}) {
 function settle(sim, id, status, news, cat, out, why, how = '') {
   // (t2: "Oswin of the marsh was made to keep quiet by Oswin himself") the planner's news with someone doing it to themselves: not used
   if (news && /\bby (\w+)(?: [\w']+){0,3} (himself|herself|themselves)\b/i.test(news) || news && (n => n && new RegExp(`^${n}\\b.*\\bby ${n}\\b`).test(news))(news.match(/^(\w+)/)?.[1])) news = '';
+  // (t8: "Hereswith force him to admit it in front of all villagers": the planner wrote the step, not what happened) news whose
+  // doer is followed by a bare verb is not news
+  const after = news && sim.agents.map(a => [a.name, first(a)]).flat().sort((a, b) => b.length - a.length).reduce((t, n) => t.startsWith(n + ' ') ? t.slice(n.length + 1) : t, news);
+  const verb = after && after !== news ? after.split(/\s+/)[0].toLowerCase() : '';
+  if (verb && /^[a-z]+$/.test(verb) && !/(ed|s)$/.test(verb) && !/^(was|had|got|made|took|gave|saw|told|went|came|left|found|lost|kept|held|said|met|ran|fell|won|stood|began|brought|could|would|did|might|swore|wrote|spoke|knew|thought|sent|paid|sold|bought|caught|fought|hid|stole|drove|struck|let|put|set|hit|cut|hurt|beat|shut|quit|spread)$/.test(verb)) news = '';
   const m = mindOf(sim, id), g = m.goal, X = sim.agents[id].name;
   const text = news || (status === 'got' ? `${X} brought about: ${g.objective}` : `${X} failed to bring about: ${g.objective}${how ? ` (${how})` : ''}`);
   const e = record(sim, { kind: status === 'got' ? 'objective got' : 'setback', level: 'goal', text, who: [id], known: circle(sim, id), cause: causeOf(sim, id), after: g.last || null });
