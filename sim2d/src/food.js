@@ -30,6 +30,9 @@ export const FOOD = {
   giveKeep: 30,        // days of their own household's grain a giver keeps back before sparing any (was 60: f4, all 17 asks refused)
   fieldPrice: 5,       // bushels for an acre
   sellAcres: 2,        // a strip
+  // (Uri, 21 Oct: "references: what a bushel goes for in the village, record averages, and a prop market price that the real
+  // market stands in for in v2") the market town's price, for the lord's and the buyer's reference. PLACEHOLDER until v2's market
+  market: { acre: 20, owedPerBushel: 1.5 },   // an acre of land fetches about 20 bushels; grain lent comes back 1.5 for 1
   scale: 1,            // all stores × this (a test lever: --food-scale=0.2 makes a short run hungry)
   // (Uri, 20 Oct: food took over the story, f5: 72 of 118 talks about it against 22-38 before, with one house short) in talk,
   // a house's numbers only when they matter, the village's only in a real dearth; the planner sees them all. PLACEHOLDERS
@@ -71,7 +74,7 @@ export function setupFood(sim) {
   sim.foodDay = () => foodDay(sim); sim.foodText = (a, full) => foodText(sim, a, full);
   sim.foodPublic = () => foodPublic(sim);
   sim.foodUrgent = id => { const h = houseOf(sim, id); return !!h && daysLeft(sim, h) < FOOD.worry / 2; };   // (the hungry plan with the bigger model: minds.js)   // (hooks, so sim.js and minds.js don't import this)
-  return (sim.food = { houses, hall, hunger: {}, starved: 0, rentIn: 0, rentDue: 0 });
+  return (sim.food = { houses, hall, hunger: {}, starved: 0, rentIn: 0, rentDue: 0, trades: [] });
 }
 
 const rentOf = (sim, h) => h.acres * (housesOf(sim)[h.family] || []).length * FOOD.rent;
@@ -126,6 +129,16 @@ export function hungerLine(sim) {
   const hs = Object.values(F.houses).filter(h => (housesOf(sim)[h.family] || []).length), short = hs.filter(h => daysLeft(sim, h) < FOOD.worry).length / Math.max(1, hs.length);
   return (short === 0 ? 'For now, Ashwick is fed.' : short <= 0.25 ? 'A few households in Ashwick are short of grain.' : short <= 0.5 ? 'Many in Ashwick are going hungry.' : 'Most of Ashwick is going hungry.') +
     (F.starved ? ` ${F.starved > 1 ? 'Some have' : 'One has'} starved.` : '');
+}
+// what grain has gone for: the village's own trades, averaged (land for grain; grain owed back), and the market town's (prop)
+function trade(sim, kind, bushels, price) { (sim.food.trades ||= []).push({ t: sim.t, kind, bushels, price }); }
+export function pricesText(sim) {
+  const T = sim.food?.trades || [], land = T.filter(x => x.kind === 'land'), owe = T.filter(x => x.kind === 'owe');
+  const acre = land.length ? land.reduce((s, x) => s + x.bushels, 0) / land.reduce((s, x) => s + x.price, 0) : null;
+  const back = owe.length ? owe.reduce((s, x) => s + x.price, 0) / owe.reduce((s, x) => s + x.bushels, 0) : null;
+  const here = [acre && `an acre has gone for about ${acre.toFixed(acre < 10 ? 1 : 0)} bushels (${land.length} sale${land.length > 1 ? 's' : ''})`,
+    back && `grain bought on credit has been owed back about ${back.toFixed(1)} for 1 (${owe.length} time${owe.length > 1 ? 's' : ''})`].filter(Boolean);
+  return `In Ashwick lately: ${here.length ? here.join('; ') : 'no land or grain has changed hands'}. At the market town an acre fetches about ${FOOD.market.acre} bushels, and grain lent comes back about ${FOOD.market.owedPerBushel} for 1.`;
 }
 // in each villager's prompt: their own household's numbers, plainly, and the village's starvation meter (the setting)
 export function foodText(sim, a, full = false) {
@@ -186,7 +199,7 @@ async function lordOffer(sim, lordId, buyerId, want) {
     `the food-rent taken in.${d.agreeableness >= 0.6 ? ' You are generous by nature.' : d.agreeableness <= 0.35 ? ' You look after your own first.' : ''}${g ? ` You mean to ${g.aim}.` : ''}
 ` +
     `${sim.agents[buyerId].name}, whose household holds ${h.acres} acres and has ${h.store < 1 ? 'no grain left' : `about ${Math.round(daysLeft(sim, h))} days of grain`}${h.owed > 0.05 ? ` and still owes you ${h.owed.toFixed(0)} bushels of the food-rent` : ''}, ` +
-    `asks to buy about ${want.toFixed(0)} bushels from your hall, a month's bread for them. (An acre yields about ${FOOD.yield} bushels in a year.) ` +
+    `asks to buy about ${want.toFixed(0)} bushels from your hall, a month's bread for them. (An acre yields about ${FOOD.yield} bushels in a year.) ${pricesText(sim)} ` +
     `There is no coin to speak of: you may ask for acres of their land, or for grain owed you at next harvest. ` +
     `Do you sell? If so, how many bushels, paid how ("land" or "owe"), and your whole price for them (acres in all, or bushels owed in all)?` }],
     { format: OFFER, temperature: 0.4, seed: hashSeed(sim.seed, `offer ${lordId} ${buyerId} ${sim.t}`), model: 'qwen2.5:7b' });
@@ -224,8 +237,8 @@ export function registerFoodDeeds() {
         if (!lord || !mine) return deedDone(sim, id, { text: `${say(sim, id)} went to buy grain at the hall, but there was no lord to sell it`, did: [id], to: [], result: 'refused' });
         const want = Math.max(1, needOf(housesOf(sim)[mine.family]) * 30), o = await lordOffer(sim, lord.id, id, want);
         const terms = o && (o.pay === 'land' ? `${o.price} acre${o.price > 1 ? 's' : ''} of your land` : `${o.price} bushels owed at next harvest`);
-        const yes = o && !(o.pay === 'land' && o.price >= mine.acres) && await decides(sim, id, `${lord.name} will sell you ${o.bushels.toFixed(0)} bushels of grain for ${terms}. (An acre yields about ${FOOD.yield} bushels in a year; your household eats about ${(needOf(housesOf(sim)[mine.family]) * 30).toFixed(0)} a month.) Do you take it?`);
-        if (yes) { move(sim.food.hall, mine, o.bushels); if (o.pay === 'land') { mine.acres -= o.price; sim.food.hall.acres = (sim.food.hall.acres || 0) + o.price; } else mine.owed = (mine.owed || 0) + o.price; }
+        const yes = o && !(o.pay === 'land' && o.price >= mine.acres) && await decides(sim, id, `${lord.name} will sell you ${o.bushels.toFixed(0)} bushels of grain for ${terms}. (An acre yields about ${FOOD.yield} bushels in a year; your household eats about ${(needOf(housesOf(sim)[mine.family]) * 30).toFixed(0)} a month. ${pricesText(sim)}) Do you take it?`);
+        if (yes) { move(sim.food.hall, mine, o.bushels); trade(sim, o.pay, o.bushels, o.price); if (o.pay === 'land') { mine.acres -= o.price; sim.food.hall.acres = (sim.food.hall.acres || 0) + o.price; } else mine.owed = (mine.owed || 0) + o.price; }
         const text = !o ? `${lord.name} would not sell ${say(sim, id)} grain from the hall`
           : yes ? `${say(sim, id)} bought ${o.bushels.toFixed(0)} bushels of grain from ${lord.name} for ${o.pay === 'land' ? `${o.price} acres of land` : `${o.price} bushels owed at next harvest`}`
           : o.pay === 'land' && o.price >= mine.acres ? `${lord.name} asked ${o.price} acres for ${o.bushels.toFixed(0)} bushels, more land than ${say(sim, id)}'s household holds`
@@ -245,7 +258,7 @@ export function registerFoodDeeds() {
       async begin(sim, id, st) {
         const mine = houseOf(sim, id), theirs = houseOf(sim, st.person); if (!mine || !theirs || mine === theirs) return;
         const price = FOOD.sellAcres * FOOD.fieldPrice, yes = theirs.store >= price && await decides(sim, st.person, `${say(sim, id)} offers to sell you ${FOOD.sellAcres} acres of land for ${price} bushels of grain. Do you buy?`);
-        if (yes) { move(theirs, mine, price); mine.acres -= FOOD.sellAcres; theirs.acres += FOOD.sellAcres; }
+        if (yes) { move(theirs, mine, price); mine.acres -= FOOD.sellAcres; theirs.acres += FOOD.sellAcres; trade(sim, 'land', price, FOOD.sellAcres); }
         deedDone(sim, id, { text: yes ? `${say(sim, id)} sold ${FOOD.sellAcres} acres to ${say(sim, st.person)} for ${price} bushels of grain` : `${say(sim, st.person)} would not buy ${say(sim, id)}'s land`,
           did: [id], to: [st.person], result: yes ? 'agreed' : 'refused' });
       } },
@@ -253,7 +266,7 @@ export function registerFoodDeeds() {
       async begin(sim, id, st) {
         const mine = houseOf(sim, id), theirs = houseOf(sim, st.person); if (!mine || !theirs || mine === theirs || theirs.acres <= FOOD.sellAcres) return;
         const price = FOOD.sellAcres * FOOD.fieldPrice, yes = await decides(sim, st.person, `${say(sim, id)} offers you ${price} bushels of grain for ${FOOD.sellAcres} acres of your land. Do you sell?`);
-        if (yes) { move(mine, theirs, price); theirs.acres -= FOOD.sellAcres; mine.acres += FOOD.sellAcres; }
+        if (yes) { move(mine, theirs, price); theirs.acres -= FOOD.sellAcres; mine.acres += FOOD.sellAcres; trade(sim, 'land', price, FOOD.sellAcres); }
         deedDone(sim, id, { text: yes ? `${say(sim, id)} bought ${FOOD.sellAcres} acres from ${say(sim, st.person)} for ${price} bushels of grain` : `${say(sim, st.person)} would not sell land to ${say(sim, id)}`,
           did: [id], to: [st.person], result: yes ? 'agreed' : 'refused' });
       } },
