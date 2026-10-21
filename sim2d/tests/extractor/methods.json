@@ -1,0 +1,130 @@
+{
+ "note": "Talks and chats behind the said.json claims (all the bad ones, some good ones), for comparing extraction methods (methods.mjs).",
+ "dialogues": [
+  {
+   "id": 5,
+   "kind": "chat",
+   "dialogue": "Stranger: Wulfric has said your men beat Aelfwynn at the brook.\nBebba: it wasn't us who did her harm, if you're asking me.\nBebba: That's what I've heard from people in Ashwick, anyway - there was some sort of fight at the brook, but I don't know any details about it myself.\nBebba: You seem like someone who might have an idea what really happened to Aelfwynn."
+  },
+  {
+   "id": 7,
+   "kind": "chat",
+   "dialogue": "Stranger: Then I will ask him myself.\nOswin: I'm sure Edric did see something that made an impression on him.\nOswin: He's a quiet man, but he's got eyes in the back of his head, if you know what I mean.\nOswin: And Hild can be quite perceptive too - she's always watching and listening, like she's trying to read minds or something!"
+  },
+  {
+   "id": 10,
+   "kind": "chat",
+   "dialogue": "Stranger: Your sister says you keep to yourself and act strange.\nCeolwulf: She's probably right to notice that I'm not as talkative as usual today.\nCeolwulf: There's just been too much talk about the Martinmas rent, and it's weighing on my mind."
+  },
+  {
+   "id": 15,
+   "kind": "chat",
+   "dialogue": "Stranger: Who here would know the steward's secret for sure?\nHild: I think only one person might truly know what's going on between Ceolwulf and Frideswide, if you ask me.\nHild: It's Saethryth Wulfric's wife - she keeps track of all the accounts for everyone in Ashwick, including our food-rent to the lord.\nHild: If anyone would be privy to Ceolwulf's private concerns..."
+  },
+  {
+   "id": 21,
+   "kind": "chat",
+   "dialogue": "Stranger: Ask the miller's toll to be seen too.\nHild: The miller's profit on this poor crop is a good question to ask about, isn't it?\nHild: And what if he doesn't just take his share of the tax as well, but also takes some for himself from each household that buys grain?\nHild: I've heard him talking with Wulfric and Ceolwulf about how hard it's been on them this harvest."
+  },
+  {
+   "id": 22,
+   "kind": "chat",
+   "dialogue": "Stranger: He asks that we drop it now.\nOswin: I see what you're getting at!\nOswin: You want me to forget about the whole thing, just let it slide away like nothing ever happened?\nOswin: I'll be honest with you, friend - as much as I'd love to put my mind at ease, I'm having trouble doing that."
+  },
+  {
+   "id": 23,
+   "kind": "chat",
+   "dialogue": "Stranger: Did he say where he was bound?\nEdric: He said he was headed to the market town, but I didn't see much interest in our low fields when we spoke about them."
+  },
+  {
+   "id": 34,
+   "kind": "talk",
+   "dialogue": "Wynflaed: You're one of the ones who was supposed to help with grain collection, weren't you?\nHereward: I was supposed to, but he refuses to lend us grain when we need it most, and now I'm starting to think he's not just unwilling, he's unwilling because he doesn't want to give it to us at all.\nWynflaed: That's a hard thing to believe.\nHereward: You're not one to question a man's generosity, are you?"
+  },
+  {
+   "id": 36,
+   "kind": "talk",
+   "dialogue": "Wynflaed: You think Eadburh would have given to us if she wanted to, but I'm not so sure.\nWulfrun: You seem to think she's being stubborn, but what if she's just making a point?\nWynflaed: I think it's more than that, she's got a point to make and she's not going to back down, even if it means we're the ones she's pointing at.\nWulfrun: You're right, that's what makes it suspicious, that she's willing to stand up to her husband and the rest of us, if that's what you say happened."
+  },
+  {
+   "id": 39,
+   "kind": "talk",
+   "dialogue": "Aelfwynn: I'd rather talk about how few chickens we've had all summer, you know how hard that is to keep up with now that the harvest's done.\nFrideswide: Chickens are hard work, I've seen hereswith's chickens doing well, did you ask her if it's the feed or something?\nAelfwynn: I wonder if Hild has had any trouble getting to the market to buy feed, she's always been a bit short-handed helping out at the alehouse.\nFrideswide: You do seem to be going around helping out a lot lately, especially with the alehouse..."
+  },
+  {
+   "id": 52,
+   "kind": "talk",
+   "dialogue": "Edric: You seem to think the trader had something to do with the salt, don't you?\nFrideswide: I think it's possible, the trader came in just as the salt shortage was hitting us, and Hild noticed him asking questions about the price.\nEdric: You'd think the trader would know better than to ask about the price when the salt's already in short supply.\nFrideswide: Maybe the trader doesn't know much about this village, and if he was asking about the price, that's exactly what he's looking for."
+  },
+  {
+   "id": 53,
+   "kind": "talk",
+   "dialogue": "Edric: You said it yourself, that Aelfwynn was beaten off, not Wulfric.\nFrideswide: I think that's what everyone's saying, anyway.\nEdric: That's what I saw, but I saw them shouting at each other before she was beaten off, and Wulfric's face was red, like he'd been hit.\nFrideswide: You seem to think that Wulfric got the worst of it, but I don't recall seeing that."
+  },
+  {
+   "id": 2,
+   "kind": "chat",
+   "dialogue": "Stranger: Edric, Godgifu says you saw the eastern trader pass through before harvest.\nEdric: The trader had no cart of his own, just rode on some other man's horse.\nEdric: Not that I think much of his business in our village anyway."
+  },
+  {
+   "id": 6,
+   "kind": "chat",
+   "dialogue": "Stranger: Tell me, who in this village is worth knowing?\nWilfrith: Well, that's an easy one!\nWilfrith: You'll find Aldred the smith is someone you should get to know.\nWilfrith: He's a hard worker and does business with just about everyone here."
+  },
+  {
+   "id": 14,
+   "kind": "chat",
+   "dialogue": "Stranger: I asked about grain for you.\nStranger: Godwin says the stores are low after the hogs.\nGodgifu: The wild hogs did cause a lot of damage to our fields this year...\nGodgifu: and now with the store low as it is, we're in a precarious position come winter.\nGodgifu: The hogs must have eaten most of what was left from last season's harvest."
+  },
+  {
+   "id": 26,
+   "kind": "talk",
+   "dialogue": "Saethryth: The food-rent is overdue, and I fear we're not as well-stocked as we should be this winter.\nWulfrun: We all know that, what's surprising is that the lord's steward hasn't come to collect yet.\nSaethryth: It's not surprising, though - he's always been one to turn a blind eye to our struggles.\nWulfrun: I think it's more like he's just looking for an excuse to increase the toll, doesn't he, to make up for the land's supposed shortcomings?"
+  },
+  {
+   "id": 27,
+   "kind": "talk",
+   "dialogue": "Oswin: I don't know if it's true, but I've heard that some of the grain has been sold to the miller already.\nSaethryth: I've seen the miller's cart emptying out more often than not lately, and he's been raising the price of grain by half a penny a pound, so I think there's some truth to it.\nOswin: You might be right, I've seen him too, and he's been taking more grain than usual, so maybe we should be thinking about how to get some more for ourselves.\nSaethryth: You might be right, I've seen the miller's tolls rising this year, and I've been trying to figure out how to get some more grain for the store without drawing too much attention to myself, but it's hard to know what the villagers can and can't afford."
+  },
+  {
+   "id": 31,
+   "kind": "talk",
+   "dialogue": "Osgyth: I've lived in this village all my life and I've never seen anyone go hungry, at least not when there was food to be had, you've heard the steward's men collecting grain under the cover of night, haven't you?\nWulfrun: You've noticed that, have you? It seems to me the steward's men are just making sure we don't overstay our welcome on Lord Wulfhere's land.\nOsgyth: I've seen them taking grain from the fields I've worked for years, when there's barely enough to feed us through the winter. You'd think the lord would know better than to take more than he gives.\nWulfrun: You're as sharp-eyed as ever, Osgyth, and I'm starting to think you're not just drinking your ale too freely, because you seem to know things that nobody else does."
+  },
+  {
+   "id": 33,
+   "kind": "talk",
+   "dialogue": "Beorn: What's this I hear about grain being scarce?\nLeofrun: It's not just grain, but salt that's been lacking. I heard from Hild that some traders from the east came through before harvest, but the cart that was supposed to bring it never arrived.\nBeorn: But I've seen those traders myself, come to the alehouse on many nights, and I can tell you they're a slippery lot, they'd sell their own mother for a penny.\nLeofrun: Maybe they're not the ones who's short on salt, you."
+  },
+  {
+   "id": 38,
+   "kind": "talk",
+   "dialogue": "Hereward: I don't trust what the traders from the east are telling us. They're always talking about low prices and big profits, but I've seen the look in their eyes, and I know it's just a way to get us to buy more than we need.\nLeofrun: I think it's not just the traders, though - the miller's been making it hard to afford even what we need.\nHereward: The miller's tight-fistedness is nothing compared to the lord's hoarding of grain - I've heard him say we owe him 27 bushels, but I'm not sure that's a fair price.\nLeofrun: You must be telling the truth about the traders - I saw one of them arguing with Hild about the price of salt, and she's been acting mighty secretive about it ever since."
+  },
+  {
+   "id": 40,
+   "kind": "talk",
+   "dialogue": "Saethryth: I saw Godgifu's fields by the stream have had more visitors than usual since the harvest, and her livestock seems healthy.\nBebba: I recall seeing her out in the fields a few days past, helping a young lad from Godwin's farm who's new to the village, and she seems to be going out of her way to ensure she's got enough for the winter.\nSaethryth: You might be making a point about Godgifu's hospitality, but I've heard that a new cart of grain is expected from the east, and if that arrives, we'll all be in a better spot for the winter, not relying on her generosity.\nBebba: I think that's a welcome news, and if the new grain arrives, it's likely we'll be less inclined to wonder how Godgifu's doing, won't we?"
+  },
+  {
+   "id": 46,
+   "kind": "talk",
+   "dialogue": "Wigmund: What's this talk of the lord's generosity? I've not seen him out in the fields himself this year, only heard he's got more grain stored away than we do.\nBebba: It's not just the stores, it's what's coming from them. I've heard we won't have enough to get through the winter.\nWigmund: It's not surprising, but it doesn't feel right. What's the point of storing more grain if we're struggling to get by?\nBebba: It's not just the quantity, it's what's being distributed to who. I've seen families struggling to feed their own children, and grain is being sent to the lord's own household instead."
+  },
+  {
+   "id": 57,
+   "kind": "talk",
+   "dialogue": "Wulfric: The eastern trader was in Ashwick a fortnight ago, buying salt from Wynflaed, and I've been asking her if she remembers how much they paid for it, you.\nFrideswide: It's possible that the trader gave her more salt than they bought, and now she's trying to get some compensation back.\nWulfric: It sounds like there's more to it than just a simple barter, something's not adding up, and if someone's trying to get salt back, it's likely because they were ripped off.\nFrideswide: It's not as if the trader's word is worth much in the first place, you're just trying to get salt back, but what's to stop them from taking it all anyway?"
+  },
+  {
+   "id": "witch",
+   "kind": "chat",
+   "dialogue": "Stranger: Godgifu, Hild says you were in the alehouse late.\nGodgifu: Witchcraft?"
+  },
+  {
+   "id": "edric",
+   "kind": "chat",
+   "dialogue": "Edric: Just Wynflaed.\nEdric: Although I did notice Aldred looking on from his shop across the way, like he was waiting to see if she'd get shortchanged again..."
+  }
+ ]
+}
