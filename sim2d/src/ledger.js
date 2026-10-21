@@ -17,6 +17,7 @@ export const LEDGER = {
   // (Uri, 21 Oct, "per kind": t2, the lord driven out, known by 9 of ~30, never reached the setting) some things are public by
   // nature: each kind of entry its own bar, the lower of it and the intensity bar above. PLACEHOLDER numbers, Uri's to set
   kindBar: { death: 0.2, drive_out: 0.25, sickness: 0.3, outcome: 0.4 },
+  doerSeen: 0.5,   // a killing's or an attack's doer is named in the setting only if this share of adults saw it (Uri: the intrigue). PLACEHOLDER
   tier2Bar: 0.15,  // ...and anything that befalls a tier 2 character (Uri, 21 Oct: "not the lord only: tier 2 characters, the
                    // player too"): one of tier2Roles, or the player ('you'), is in it
   tier2Roles: ['lord', 'priest'],   // (Uri, 21 Oct: "tier 2 is lord, priest, player")
@@ -87,11 +88,23 @@ const told = (sim, claim) => {
   const E = sim.cat?.entries, e = E?.get(claim), fam = e?.family ?? claim, ids = E ? [...E.values()].filter(x => x.id === claim || (x.family ?? x.id) === fam || (e?.topic && x.topic === e.topic)).map(x => x.id) : [claim];
   return Math.min(Infinity, ...ids.flatMap(id => (sim.models || []).map(m => m.inst.sinceTold?.(id))).filter(x => x != null));
 };
+// (Uri, 21 Oct: "if the setting credits the killer, there goes the intrigue") a killing or an attack is public, but who did it
+// is known only to those who saw it; the rest have heard it said, a belief. The setting names the doer only if LEDGER.doerSeen
+// of the adults saw it (t6: 10 of 23 saw Wulfric kill Aelfwynn at noon; the death's own 20% bar named him)
+const SEEN = new Set(['saw it', 'was there', 'did it']);
+export function publicText(sim, e) {
+  const k = e.kind === 'death' && e.text.match(/^(.+?) was killed by (.+)$/), at = e.kind === 'attack' && e.text.match(/^(.+?) attacked (.+?)(,| and |$)/);
+  if (!k && !at) return e.text;
+  const seen = Object.entries(e.known).filter(([i, x]) => SEEN.has(x.how) && sim.agents[+i]?.role !== 'child').length;
+  if (seen >= LEDGER.doerSeen * adults(sim).length) return e.text;
+  return k ? `${k[1]} was found killed; who did it is not known for certain` : `${at[2]} was attacked`;
+}
 function shortOf(sim, e) {
   const day = ago(sim, e.t);
   if (e.kind === 'drive_out') return ['driven out', `${e.text.match(/drove (.+?) out of/)?.[1] || e.text} (${day})`];
   // (t6: "died: Aelfwynn" lost who killed her) a killing keeps the killer
-  if (e.kind === 'death') { const k = e.text.match(/^(.+?) was killed by (.+)$/); return ['died', `${k ? `${k[1]}, killed by ${k[2].split(' ')[0]}` : e.text.match(/^(.+?) (died|was killed|starved)/)?.[1] || e.text} (${day})`]; }
+  if (e.kind === 'death') { const k = publicText(sim, e).match(/^(.+?) was killed by (.+)$/), f = publicText(sim, e).match(/^(.+?) was found killed/);
+    return ['died', `${k ? `${k[1]}, killed by ${k[2].split(' ')[0]}` : f ? `${f[1]}, found killed` : e.text.match(/^(.+?) (died|was killed|starved)/)?.[1] || e.text} (${day})`]; }
   // (t6: "Bebba failed to bring about" cut before what) the first clause, past a colon, up to 12 words
   const w = e.text.split(/[,;]/)[0].split(/\s+/);
   return ['also', `${w.slice(0, 12).join(' ')}${w.length > 12 ? '…' : ''} (${day})`];
@@ -104,5 +117,5 @@ export function commonText(sim) {
   for (const e of older) { const [k, x] = shortOf(sim, e); (groups[k] ||= []).push(x); }
   const earlier = Object.entries(groups).map(([k, xs]) => k === 'also' ? xs.join('; ') : `${k}: ${xs.join(', ')}`).join('; ');
   // (Uri: "does setting text have chronology") oldest first, each with its day
-  return (earlier ? `Earlier: ${earlier}. Then: ` : '') + full.map(e => `${e.text} (${ago(sim, e.t)})`).join('; ');
+  return (earlier ? `Earlier: ${earlier}. Then: ` : '') + full.map(e => `${publicText(sim, e)} (${ago(sim, e.t)})`).join('; ');
 }
