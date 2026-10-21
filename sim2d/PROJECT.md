@@ -132,6 +132,13 @@ prompts (`ALIGN.style`; tests/minds/alignment.mjs: sentences moved the 3B more t
 Stealing is open to a villager on a day by alignment and grievance through a logistic, against retribution (seen × how
 hard the village came down on caught thieves × fear): FOOD.crime, flagged for review.
 
+**Sanity (21 Oct, src/sanity.js).** Shocks the ledger records (a killing, seeing one, a death, kin killed, dead or driven
+out, attacked, starving) wear at a villager's mind by temperament; mends toward their own baseline, faster for the steady,
+not at all below a floor; about 7% are born odd to mad. Below 0.7 / 0.5 / 0.3 it's in their prompts with what did it.
+
+**The player's engagement (21 Oct).** Only the player's own lines count (not what villagers say back): the taste predicted
+Haiku's next pick 68/100 that way against 59. Haiku can play headless runs as a subagent (below).
+
 **The lord (19-21 Oct).** A villager of the manor with a mind and goals (lord.js): decrees come from his goal; he plans
 with the 7B, always thinking it through; he sets the hall's grain price.
 
@@ -185,6 +192,8 @@ plot age 0.2. The setting bar falls with intensity (common 0.9 → 0.5 for the m
 the player: 15%). The setting keeps every known event, oldest first, each with when ("3 days ago"); the latest 6 and any
 whose news is still being passed on in full, the rest shortened and grouped. Martinmas and the lord's line follow the sim.
 Kin hear of harms and deaths at once (toggle `MIND.kinHear`). The driven out leave at once: no talk, plans or seeking.
+A killing or attack is public, but its doer is named in the setting only if half the adults saw it (`LEDGER.doerSeen`);
+witnesses keep who did it in their own list, those who heard it have it as rumour, a burial shows only the death.
 
 **World (switch, off by default).** Creatures and deeds are data, not hard-coded. Hogs forage,
 scatter and hide, and attack by the aggression dial. Deeds come from goals (harm, drive out),
@@ -239,7 +248,11 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
   fading to a floor); play runs t1 (Claude as player), t2 (a naive player bot, every 30 sim minutes); the setting (per-kind
   bars, tier 2, Martinmas, the lord's line, history kept and shortened); the lord driven out in t2 and the walk-out fix
   (`672f196`); buying grain from the lord, standing price; alignment and crime; planner calls grouped by model in a look;
-  `--plan-log`; the plot line for the log viewer; Ollama upgraded; the planner and embedding comparisons.
+  `--plan-log`; the plot line for the log viewer; Ollama upgraded; the planner and embedding comparisons (keep the 7B and
+  mxbai; nomic dropped, bars retuned); Haiku as the player (t5, t6: 5 days, ~300k Haiku tokens: hunger → refused grain →
+  theft → Aelfwynn attacks Wulfric and is killed → days of suspicion, shifting stories, a confession to the priest);
+  sanity (with baselines and a floor); only the player's own lines count as engagement; the doer of a killing kept out
+  of the setting unless half saw it.
 
 ## 6. Open: waiting on Uri
 
@@ -371,32 +384,28 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
   model's. Headless logs `═   sanity:` at each day's end. Open for Uri: the numbers, the words, whether derangement
   should also change behaviour in code (wandering at night, refusing company, a confession).
 
-## 7. Open: Claude's queue
+## 7. Open: Claude's queue (handoff, 21 Oct evening)
 
-- Knob sweep plus bug hunt across the project (cheap replays), written into the lab report doc.
-  Don't compete with Uri's play for the GPU.
-- Update the lab report with minds/ledger/world/player findings.
-- Known weak spots: talk-step aims (rare: 3 of 159 real aims are one talk, e.g. "ask Edric about his field failure",
-  met in one step; left alone, whether that counts as a goal is Uri's call) (false-rumour aims about the living as gone are now rejected in code: minds.js
-  deadWrong, 20 Oct; 1 of 161 real aims, the w12 case), few goals met in short runs, speed (one GPU; Uri: "might need a bigger
-  gpu").
-- Runs don't repeat (20 Oct): Ollama answers the same prompt and seed differently (prompt cache, q8_0 KV cache), so
-  same-seed runs split at the first talk; day-1 voiced talks ran 28–92 over 8 identical runs (p4–p11). Judge a change
-  by a focused test (tests/…) or several runs and per-unit measures (s a plan, holders at day's end), not one run
-  against another.
-- Charge anchor words (MEME.anchors, Uri's call). tests/interest/charge.mjs against the 48 tentative marks, mxbai,
-  share of (interesting, dull) pairs ranked right (50 = chance), 20 Oct: now (wrong+danger+love) 62 · wrong 63 ·
-  danger 49 · love 34 · grief 33 · hope 47 · pride 55 · ambition 69 · wrong+ambition 64 · wrong+danger+ambition 64.
-  Love and grief rank against the marks (what's near them was mostly marked dull); ambition alone ranks best. 48
-  marks is few: a few points either way is noise. MODEL=mxbai-embed-large node tests/interest/charge.mjs
-- The planner rarely calls a goal met even with the outcome in the holder's memory; the bar is MIND.outcomeBar, Uri's
-  call (how hard goals are to win). tests/minds/evidence.mjs, 3 told cases × 3 seeds × both models, plus 3 fresh goals
-  (must never be met) and a rumour-only case (should not be), 20 Oct:
-    "A clue or a suspicion is not enough." (now)          told met 6/18 (3B 4/9, 7B 2/9) · fresh 0 · rumour 0/6
-    "It has come about if the evidence says it happened;   told met 9/18 · fresh 0 · rumour 1/6
-     a rumour or a guess is not enough."
-    "Say true if what is above says it happened."          told met 9/18 (3B 3/9, 7B 6/9) · fresh 0 · rumour 0/6
-  The last helps the 7B (leaders, the lord) most and let no rumour through. Try one: BAR='...' node tests/minds/evidence.mjs
+**Next, in order:**
+1. Fix the junk aim seen in t6: "need to tread carefully, what we say has to be true, and not just some whispered
+   rumors, or it'll be Lord Wulfhere's word against ours" became a goal and a plot (a split, the lord driven out "to" it).
+   The aim filter must refuse a sentence that isn't an aim. Also the doubled word in news ("asking X about about grain").
+2. A Haiku-played 5-day run on seed 13 with everything since t6 (engagement fix, alignment, sanity and baselines: on
+   seed 13 the lord is born mad, 0.21; the doer kept out of the setting). Measure with `tests/interest/pressure.mjs` and
+   `tests/memes/tastepredict.mjs OWN=1`. How: start the run with `--play=runs/play-tN --play-every=30 --play-wait=600
+   --plan-log`, then one Haiku subagent per sim day (Agent tool, model haiku, 26 turns: N = 26·day … 26·day+25), each
+   given the previous day's note; it plays with `node tests/play/turn.mjs DIR N` and `… N "Name" "line" "line"`.
+   About 60k Haiku tokens a day.
+3. The agentic bot (`tests/play/agent.mjs`) on the same seed, to compare with Haiku; then seed 7, Haiku and the bot.
+4. Look-grouping measured: `--timing` prints `⏱ look …: N calls, S model switches` per look (t4: 0 switches, but few
+   plans that day).
+5. Uri's flags in §6 (learning track, planner split, story regression suite, lie rule, generating ahead): not started.
+
+**Known weak spots:** talk-step aims (rare); few goals met in short runs; selection pressure only shows with a selective
+player over days (pressure.mjs 46-60% so far); the 7B lord prices without regard to his temper; one run never repeats
+another (judge by tests or several runs).
+
+**Usage:** this session ran long on Opus. Prefer letting runs and Haiku players work alone and reporting at the end.
 
 ## 8. Restarting cold
 
