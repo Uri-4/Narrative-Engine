@@ -30,7 +30,8 @@ const odd = s.agents.find(a => a.role !== 'child' && baselineOf(s, a.id) < 0.65)
 if (odd) { check('born odd: in their prompt with no cause', /always/.test(sanityText(s, odd)), `${odd.name} ${baselineOf(s, odd.id).toFixed(2)}: ${sanityText(s, odd)}`);
   s.sanity[odd.id].v = s.sanity[odd.id].base - 0.1; s.sanity[odd.id].causes = [{ text: 'x' }]; for (let d = 0; d < 30; d++) sanityDay(s);
   check('and mends only back to it', Math.abs(s.sanity[odd.id].v - s.sanity[odd.id].base) < 1e-9 || s.sanity[odd.id].v < SANITY.floor); }
-const share = s.agents.filter(a => a.role !== 'child' && baselineOf(s, a.id) < 1).length / s.agents.filter(a => a.role !== 'child').length;
-check('a few, not many', share > 0 && share < 0.3, `${(share * 100).toFixed(0)}% of adults`);
+// (one village can have none: the share over ten)
+let oddN = 0, allN = 0; for (let seed = 1; seed <= 10; seed++) { const v = new Sim({ seed, scenario: LORE_RICH }); for (const a of v.agents.filter(a => a.role !== 'child')) { allN++; oddN += baselineOf(v, a.id) < 1; } }
+check('a few, not many (10 villages)', oddN / allN > 0.04 && oddN / allN < 0.2, `${oddN} of ${allN} adults`);
 SANITY.on = false; check('off: nothing in the prompt', !sanityText(s, K));
 console.log(bad ? `${bad} FAILED` : 'all passed'); process.exit(bad ? 1 : 0);
