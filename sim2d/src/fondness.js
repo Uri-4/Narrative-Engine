@@ -22,7 +22,8 @@ export const FOND = {
                   // warms one toward the other adds this, one that cools takes it away (warmth)
 };
 
-export const unwed = (sim, a) => a && !a.gone && a.role !== 'child' && !a.raider && (a.spouse == null || !!sim.agents[a.spouse]?.gone);
+// (21 Oct, f5: Hereward, his wife driven out, was told he was widowed) only a death ends a marriage; one driven out is still wed
+export const unwed = (sim, a) => a && !a.gone && a.role !== 'child' && !a.raider && (a.spouse == null || sim.agents[a.spouse]?.gone === 'dead');
 export const canFond = (sim, a, b) => a !== b && unwed(sim, a) && unwed(sim, b) && sexOf(a) && sexOf(b) && sexOf(a) !== sexOf(b);
 // how much a likes b, by chance and for good (a's for b is not b's for a); a stranger, or for a stranger, less by wariness
 // (toward a stranger, the wariness eases as they come to know them)

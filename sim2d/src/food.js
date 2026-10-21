@@ -48,6 +48,11 @@ export const houseOf = (sim, id) => sim.food?.houses[sim.agents[id]?.family || `
 // the households, their fields and stores, from the setting and each one's lore
 export function setupFood(sim) {
   if (!FOOD.on) return null;
+  // the setting's Martinmas follows the calendar (births.js settingNow)
+  (sim.settingFix ||= []).push(text => text.replace(/Martinmas, when the food-rent is due, is two weeks away; it must be paid whatever the harvest\./, () => {
+    const d = FOOD.martinmas - Math.floor(sim.t / 1440);
+    return d > 1 ? `Martinmas, when the food-rent is due, is ${d} days away; it must be paid whatever the harvest.` : d === 1 ? 'Martinmas, when the food-rent is due, is tomorrow; it must be paid whatever the harvest.'
+      : d === 0 ? 'Today is Martinmas: the food-rent is due, whatever the harvest.' : `Martinmas has passed, ${-d} day${d < -1 ? 's' : ''} ago: the steward has collected the food-rent.`; }));
   const rng = makeRng(hashSeed(sim.seed, 'food')), houses = {};
   for (const [f, members] of Object.entries(housesOf(sim))) {
     const lore = members.map(a => `${a.lore?.public || ''} ${a.lore?.private || ''}`).join(' ').toLowerCase();

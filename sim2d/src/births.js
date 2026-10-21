@@ -294,7 +294,16 @@ const topicWords = t => t.open ? 'whatever is on your minds: news, worries, some
   : t.born ? `the question going round the village: "${t.label}"` : t.label;
 // the setting: the scenario's own (with what everyone takes for granted), or the one-line default
 // the setting (facts) and, apart from it, what the whole village says (sim.promoteCommunal): framed as talk, not truth
-export const world = sim => (sim.scenario.world || WORLD) + (sim.scenario.lore ? `\nPeople: ${peopleText(sim.agents)}.` : '') + (sim.communal.length ? `\nWhat everyone in Ashwick says: ${sim.communal.map(f => f.label).join('; ')}.` : '') +
+// (Uri, 21 Oct: "scenario text needs to update"; f5's setting kept "Lord Wulfhere, who holds the hall" after he was driven
+// out, and "Martinmas is two weeks away" after it) the setting's lines that the sim can make untrue follow it: the lord's,
+// and whatever a module adds to sim.settingFix (food.js: Martinmas)
+function settingNow(sim, text) {
+  const lord = sim.agents.find(a => a.role === 'lord');
+  if (lord?.gone) text = text.replace(/(Lord: [^,;]+), who holds the hall on the hill;/, `$1, who held the hall on the hill until he ${lord.gone === 'dead' ? 'died' : `was ${lord.gone}`};`);
+  for (const fix of sim.settingFix || []) text = fix(text);
+  return text;
+}
+export const world = sim => settingNow(sim, sim.scenario.world || WORLD) + (sim.scenario.lore ? `\nPeople: ${peopleText(sim.agents)}.` : '') + (sim.communal.length ? `\nWhat everyone in Ashwick says: ${sim.communal.map(f => f.label).join('; ')}.` : '') +
   // what has happened that nearly everyone knows (the ledger, ledger.js); the rest only those who know it are told
   (commonText(sim) ? `\nWhat everyone knows has happened: ${commonText(sim)}.` : '');
 const PLACE = { sought: 'where the first of them sought the other out', street: 'in the lane', family: 'at home', tavern: 'in the alehouse', manor: 'at the hall', smithy: 'at the smithy', sermon: 'after the sermon' };

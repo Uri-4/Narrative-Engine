@@ -738,7 +738,7 @@ function spread(sim, cat, e, by, question, from) {
 export const MATCH = /\b(marry|marriage|wed|wedding|betroth\w*|hand in marriage|court\w*|win \w+('s)? (heart|hand))\b/i;
 export const MARRY = { nudge: true, at: 0.4, family: 0.4, need: 0.4, older: 30, familyHead: true };
 const STANDING_ROLES = new Set(['steward', 'reeve', 'smith', 'priest', 'tavernkeeper']);
-const widowedOf = (sim, a) => a.spouse != null && !!sim.agents[a.spouse]?.gone;
+const widowedOf = (sim, a) => a.spouse != null && sim.agents[a.spouse]?.gone === 'dead';   // (driven out is not widowed: fondness.js unwed)
 export function matchReasons(sim, a, b) {
   const family = sim.agents.some(o => o.family === b.family && !o.gone && STANDING_ROLES.has(o.role)) ? 1 : 0;
   const widowed = widowedOf(sim, a) && sim.agents.some(c => c.role === 'child' && !c.gone && c.parents?.includes(a.id));
