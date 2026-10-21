@@ -5,6 +5,7 @@
 // friends. Below a bar it is in their prompts, in plain words with what did it, and stronger as it falls; their mood darkens.
 // What they do about it is theirs (the model's): nothing here sets an aim or an act. PLACEHOLDER numbers and words
 import { mindOf } from './minds.js';
+import { makeRng, hashSeed } from './rng.js';
 export const SANITY = {
   on: true,
   shock: { kill: 0.5, sawKill: 0.2, sawDeath: 0.1, kinKilled: 0.35, kinDied: 0.25, kinDriven: 0.15, attacked: 0.15, starving: 0.03 },
@@ -12,7 +13,17 @@ export const SANITY = {
   mendFond: 0.02,      // ...more a day, with kin or a friend about
   floor: 0.25,         // below this a mind doesn't mend on its own (Uri, 21 Oct: "a floor below which it doesn't mend")
   bars: [0.7, 0.5, 0.3],   // uneasy, troubled, coming apart
+  // (Uri, 21 Oct: "some people should just be naturally crazy") a baseline each: most are whole (1), a few were born
+  // strange, somewhere in odd .. mad; a mind mends only back to its own baseline. The anxious likelier
+  oddShare: 0.1, oddLow: 0.2, oddHigh: 0.65,
 };
+// their own baseline (a few, on their own dice; more likely among the anxious)
+export function baselineOf(sim, id) {
+  const a = sim.agents[id]; if (!a || a.role === 'child') return 1;
+  const r = makeRng(hashSeed(sim.seed, 'sanity', id)), n = sim.dispositions[id]?.neuroticism ?? 0.5;
+  return r.chance(SANITY.oddShare * (0.5 + n)) ? SANITY.oddLow + (SANITY.oddHigh - SANITY.oddLow) * r.next() : 1;
+}
+const stateOf = (sim, id) => ((sim.sanity ||= {})[id] ||= { v: baselineOf(sim, id), base: baselineOf(sim, id), causes: [] });
 const first = a => a.name.split(' ')[0];
 // how hard a shock lands on them: the anxious more, the steady less; a killing they did themselves by how much they care for others
 function weight(sim, id, kind) {
@@ -21,7 +32,7 @@ function weight(sim, id, kind) {
 }
 function hit(sim, id, kind, cause) {
   const a = sim.agents[id]; if (!a || a.gone || a.role === 'child' || typeof id !== 'number') return;
-  const S = (sim.sanity ||= {}), s = (S[id] ||= { v: 1, causes: [] }), x = SANITY.shock[kind] * weight(sim, id, kind);
+  const s = stateOf(sim, id), x = SANITY.shock[kind] * weight(sim, id, kind);
   s.v = Math.max(0, s.v - x); s.causes.unshift({ t: sim.t, kind, text: cause, x }); s.causes = s.causes.slice(0, 3);
   // the mood darkens with it: fear, or for a killer, dread
   const m = mindOf(sim, id), kindOf = kind === 'kill' || kind === 'attacked' || kind === 'sawKill' ? 'afraid' : 'sad';
@@ -55,17 +66,23 @@ export function sanityDay(sim) {
   for (const a of sim.agents) {
     if (a.gone || a.role === 'child') continue;
     if ((sim.food?.hunger?.[a.id] || 0) >= 0.4) hit(sim, a.id, 'starving', 'you began to starve');
-    const s = sim.sanity?.[a.id]; if (!s || s.v >= 1) continue;
+    const s = stateOf(sim, a.id); if (s.v >= s.base) continue;   // (mends back to their own baseline, no further)
     if (s.v < SANITY.floor) continue;   // broken: it stays so
     const fond = Object.values(sim.fond?.[a.id] || {}).some(x => x > 0.3) || sim.agents.some(o => o !== a && !o.gone && o.family === a.family);
     const steady = 0.4 + 1.2 * (1 - (sim.dispositions[a.id]?.neuroticism ?? 0.5));   // 0.4 (the most anxious) .. 1.6 (the steadiest)
-    s.v = Math.min(1, s.v + steady * (SANITY.mend + (fond ? SANITY.mendFond : 0)));
+    s.v = Math.min(s.base, s.v + steady * (SANITY.mend + (fond ? SANITY.mendFond : 0)));
   }
 }
 // in their prompts: nothing while they're themselves; then, with what did it, stronger as it falls
 export function sanityText(sim, a) {
-  const s = sim.sanity?.[a.id]; if (!SANITY.on || !s || s.v >= SANITY.bars[0]) return '';
-  const why = s.causes[0]?.text || 'all that has happened', [, mid, low] = SANITY.bars;
+  if (!SANITY.on || !a || a.role === 'child') return '';
+  const s = stateOf(sim, a.id); if (s.v >= SANITY.bars[0]) return '';
+  const [, mid, low] = SANITY.bars;
+  // born so, nothing since: how they have always been
+  if (!s.causes.length) return s.v >= mid ? 'You have always been a little odd: your thoughts wander where others\' don\'t, and you say what comes into your head.'
+    : s.v >= low ? 'You have always been strange: you hear things others don\'t, and talk to yourself when you think no one is near.'
+    : 'You are mad, and always have been: you see and hear what is not there, and the whole village knows it.';
+  const why = s.causes[0]?.text || 'all that has happened';
   return s.v >= mid ? `Since ${why}, you have not been easy in your mind; it comes back to you at odd moments.`
     : s.v >= low ? `Since ${why}, you can barely sleep. You see it again and again, and you snap at people over nothing.`
     : `Since ${why}, your mind has come loose. You hear and see things that are not there, you trust no one, and what you say and do no longer always makes sense, even to you.`;

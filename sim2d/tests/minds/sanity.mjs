@@ -3,7 +3,7 @@
 //   node tests/minds/sanity.mjs
 const R = '../../src/';
 const { Sim } = await import(R + 'sim.js'); const { LORE_RICH } = await import(R + 'scenario.js');
-const { record } = await import(R + 'ledger.js'); const { SANITY, sanityText, sanityDay } = await import(R + 'sanity.js');
+const { record } = await import(R + 'ledger.js'); const { SANITY, sanityText, sanityDay, baselineOf } = await import(R + 'sanity.js');
 const { MIND, mindOf, mindText } = await import(R + 'minds.js');
 MIND.on = true;
 let bad = 0; const check = (name, ok, more = '') => { if (!ok) bad++; console.log(ok ? 'ok' : 'XX', name, more); };
@@ -26,5 +26,11 @@ check('below the floor it does not mend', s.sanity[K.id].v === 0.2);
 const mendOf = n => { s.dispositions[K.id].neuroticism = n; s.sanity[K.id].v = 0.4; for (let d = 0; d < 10; d++) sanityDay(s); return s.sanity[K.id].v; };
 const calm = mendOf(0.1), anxious = mendOf(0.9);
 check('above it, the steady mend faster than the anxious', calm > anxious + 0.2, `10 days from 0.40: steady ${calm.toFixed(2)}, anxious ${anxious.toFixed(2)}`);
+const odd = s.agents.find(a => a.role !== 'child' && baselineOf(s, a.id) < 0.65);
+if (odd) { check('born odd: in their prompt with no cause', /always/.test(sanityText(s, odd)), `${odd.name} ${baselineOf(s, odd.id).toFixed(2)}: ${sanityText(s, odd)}`);
+  s.sanity[odd.id].v = s.sanity[odd.id].base - 0.1; s.sanity[odd.id].causes = [{ text: 'x' }]; for (let d = 0; d < 30; d++) sanityDay(s);
+  check('and mends only back to it', Math.abs(s.sanity[odd.id].v - s.sanity[odd.id].base) < 1e-9 || s.sanity[odd.id].v < SANITY.floor); }
+const share = s.agents.filter(a => a.role !== 'child' && baselineOf(s, a.id) < 1).length / s.agents.filter(a => a.role !== 'child').length;
+check('a few, not many', share > 0 && share < 0.3, `${(share * 100).toFixed(0)}% of adults`);
 SANITY.on = false; check('off: nothing in the prompt', !sanityText(s, K));
 console.log(bad ? `${bad} FAILED` : 'all passed'); process.exit(bad ? 1 : 0);
