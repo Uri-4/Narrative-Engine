@@ -50,6 +50,7 @@ if (!only || only === 'plan') {
     { who: 'Piers', aim: 'make Lettice Ashby answer for the missing grain', why: 'Lettice Ashby moves grain to the manor at night', with: ['Isolde', 'Tom'], memory: ['On day 2 Giles Ashby refused to join you.'], refused: ['Giles'] },
     { who: 'Beatrix', aim: 'find out who took the salt cart', objective: 'know who was on the eastern road that day', memory: ['On day 2 Alice Marsh told you she saw Tom Brook on the eastern road with a cart that night.'], why: 'The salt cart was taken on the eastern road', with: [], solo: true },
   ];
+  MIND.planSmall = false;   // (21 Oct: the cases aren't leaders, so with planSmall they all planned with the 3B, whatever PLANNER)
   for (const [mname, model] of [['plan', MIND.planModel]]) {
     console.log(`\nplan with ${model || 'the default model'}:`);
     for (const c of cases) {
