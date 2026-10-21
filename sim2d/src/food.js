@@ -126,7 +126,8 @@ export function foodText(sim, a, full = false) {
     (F.fed?.[a.id] ?? 1) < 1 || (F.hunger[a.id] || 0) >= 0.1);
   if (matters) {
     const left = daysLeft(sim, h);
-    out.push(`Your household holds ${h.acres} acres; there is grain in store for about ${left < 1 ? 'no' : Math.round(left)} days.`);
+    // (21 Oct: "grain in store for about no days", beside "nothing left to eat" below) when it's gone, the line below says so
+    out.push(left < 1 ? `Your household holds ${h.acres} acres.` : `Your household holds ${h.acres} acres; there is grain in store for about ${Math.round(left)} days.`);
     if (!h.rentDone) out.push(`The lord's food-rent, ${rentOf(sim, h).toFixed(0)} bushels, is due at Martinmas, in ${Math.max(0, FOOD.martinmas - day)} days.`);
     else if (h.owed > 0.05) out.push(`You still owe the lord ${h.owed.toFixed(0)} bushels of the food-rent.`);
     const x = F.hunger[a.id] || 0;
