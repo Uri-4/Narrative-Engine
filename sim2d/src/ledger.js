@@ -19,7 +19,7 @@ export const LEDGER = {
   kindBar: { death: 0.2, drive_out: 0.25, sickness: 0.3, outcome: 0.4 },
   tier2Bar: 0.15,  // ...and anything that befalls a tier 2 character (Uri, 21 Oct: "not the lord only: tier 2 characters, the
                    // player too"): one of tier2Roles, or the player ('you'), is in it
-  tier2Roles: ['lord', 'steward', 'reeve', 'priest', 'smith', 'tavernkeeper'],   // PLACEHOLDER: Uri's list (the stranger?)
+  tier2Roles: ['lord', 'priest'],   // (Uri, 21 Oct: "tier 2 is lord, priest, player")
   intensity: { harm: 0.5, size: 0.3, days: 0.2, fullSize: 0.33, fullDays: 5 },   // what makes an entry intense, and when each counts in full
   recent: 3,       // days an entry stays in a villager's "what you know has happened"
   shown: 5,        // most entries shown to a villager at once
