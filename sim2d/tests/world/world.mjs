@@ -127,5 +127,10 @@ console.log('a long run without the LLM keeps going');
   check('20 days, no crash', !crash, crash?.stack?.split('\n').slice(0, 3).join(' | '));
   const live = s.agents.filter(a => !a.gone).length;
   console.log(`     after 20 days: ${live} people, ${s.creatures.filter(c => !c.dead).length} hogs, ${s.ledger.length} ledger entries, ${s.population.born} born, ${s.deaths || 0} died, ${s.population.raids || 0} raids`); }
+console.log('driven out (t2: the lord, driven out, went to find Aldred for his talk step and talked with him)');
+{ const s = make(), w = s.agents.find(a => a.role === 'lord'), by = s.agents.find(a => a.role === 'farmer');
+  w.seek = { target: by.id, until: s.t + 1440 }; s.world.expel(w, by); const t0 = s.t;
+  for (let i = 0; i < 300 && !w.gone; i++) s.step();
+  check('the lord leaves, his talk step dropped', w.gone === 'driven out' && s.t - t0 < 120, `${s.t - t0} min`); }
 console.log(fails ? `\n${fails} failed` : '\nall passed');
 process.exit(fails ? 1 : 0);

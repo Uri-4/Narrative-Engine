@@ -419,7 +419,9 @@ export function createWorld(sim, opts = {}) {
   }
   // driven out: they walk to the edge of the village and are gone
   function expel(target, by) {
-    target.fight = null; target.act = null;
+    // (t2: Wulfhere, driven out, went first to find Aldred for his talk step, and talked with him) they go, and no one seeks them
+    target.fight = null; target.act = null; target.seek = null;
+    for (const o of sim.agents) if (o.seek?.target === target.id) o.seek = null;
     const exit = exits.sort((p, q) => dist(xy(p), target) - dist(xy(q), target))[0];
     target.steer = { key: 'leave', tile: exit }; target.leaving = { by: by.id, exit };
   }

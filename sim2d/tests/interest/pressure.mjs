@@ -13,6 +13,18 @@ const held = memes.map(c => run.holders[c.id][lens]?.dom || 0);
 const auc = (x, y) => { let ok = 0, n = 0; for (let i = 0; i < x.length; i++) for (let j = 0; j < x.length; j++) if (y[i] > y[j]) { n++; ok += x[i] > x[j] ? 1 : x[i] === x[j] ? 0.5 : 0; } return ok / n; };
 const top = k => { const ix = held.map((h, i) => i).sort((a, b) => held[b] - held[a]).slice(0, k); return ix.reduce((s, i) => s + score[i], 0) / k; };
 console.log(`${memes.length} memes; held by anyone at the end: ${held.filter(h => h > 0).length}`);
+// against the player (play runs): nearness to what the player engaged with, among memes they never touched themselves, so a
+// meme that spread only because the player said it doesn't count (Uri, 21 Oct: "test stronger correlation")
+const yt = run.talks.filter(t => t.a === 'you' || t.b === 'you');
+if (yt.length) {
+  const touched = new Set([...yt.flatMap(t => (t.candidates || []).map(c => c.claim).filter(Boolean)), ...run.catalogue.filter(c => c.toldByYou).map(c => c.id)]);
+  const ix = memes.map((c, i) => i).filter(i => touched.has(memes[i].id)), rest = memes.map((c, i) => i).filter(i => !touched.has(memes[i].id));
+  if (ix.length) {
+    const cen = V[ix[0]].map((_, k) => ix.reduce((s, i) => s + V[i][k], 0) / ix.length), near = rest.map(i => cos(V[i], cen)), h = rest.map(i => held[i]);
+    console.log(`player: ${yt.length} talks, touched ${ix.length} memes; the other ${rest.length}: AUC held vs nearness to the player's: ${(auc(near, h) * 100).toFixed(0)}%`);
+    console.log(`  (touched ones: mean held ${(ix.reduce((s, i) => s + held[i], 0) / ix.length).toFixed(1)}, the rest ${(h.reduce((s, x) => s + x, 0) / h.length).toFixed(1)})`);
+  }
+}
 console.log(`AUC held vs interesting: ${(auc(score, held) * 100).toFixed(0)}% (50 = no pressure)`);
 console.log(`mean interesting score: all ${(score.reduce((a, b) => a + b) / score.length).toFixed(2)} · top 20 held ${top(20).toFixed(2)} · top 50 ${top(50).toFixed(2)}`);
 const ix = held.map((h, i) => i).sort((a, b) => held[b] - held[a]);

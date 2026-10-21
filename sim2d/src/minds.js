@@ -541,7 +541,7 @@ export function coasts(sim, id, why) {
   if (planCharge(sim, plot, g) >= MIND.viableCharge) return false;
   return !sim.foodUrgent?.(id);
 }
-function needPlan(sim, id, why) { if (!sim.agents[id]?.gone) (sim.planQueue ||= new Map()).set(id, why); }   // (the gone don't plan: w14, Hild planned on after she was driven out)
+function needPlan(sim, id, why) { if (!sim.agents[id]?.gone && !sim.agents[id]?.leaving) (sim.planQueue ||= new Map()).set(id, why); }   // (the gone don't plan: w14, Hild planned on after she was driven out)
 
 const MOVES = {
   convince: 'talk {person} into joining you',
@@ -860,6 +860,8 @@ export function endGoal(sim, id, how, met = false, cat = null, opts = {}) {
 // an objective got or lost: into the ledger (as news, worded as the village would tell it), into memory; a loss is a
 // setback, and past the villager's patience the goal is given up. Returns true if the goal ended.
 function settle(sim, id, status, news, cat, out, why, how = '') {
+  // (t2: "Oswin of the marsh was made to keep quiet by Oswin himself") the planner's news with someone doing it to themselves: not used
+  if (news && /\bby (\w+)(?: [\w']+){0,3} (himself|herself|themselves)\b/i.test(news) || news && (n => n && new RegExp(`^${n}\\b.*\\bby ${n}\\b`).test(news))(news.match(/^(\w+)/)?.[1])) news = '';
   const m = mindOf(sim, id), g = m.goal, X = sim.agents[id].name;
   const text = news || (status === 'got' ? `${X} brought about: ${g.objective}` : `${X} failed to bring about: ${g.objective}${how ? ` (${how})` : ''}`);
   const e = record(sim, { kind: status === 'got' ? 'objective got' : 'setback', level: 'goal', text, who: [id], known: circle(sim, id), cause: causeOf(sim, id), after: g.last || null });
@@ -902,7 +904,7 @@ export async function runPlans(sim, opts = {}) {
     await Promise.all(queued.filter(id => bigPlanner(sim, id) === big).map(async id => pre.set(id, { goal: mindOf(sim, id).goal, o: await planObjective(sim, id, opts) })));
   for (const [id, why] of sim.planQueue || []) {
     const m = mindOf(sim, id);
-    if (!m.goal || sim.agents[id].gone) continue;
+    if (!m.goal || sim.agents[id].gone || sim.agents[id].leaving) continue;
     const p = pre.get(id); pre.delete(id);
     const t0 = Date.now(), g = m.goal, gm = await goneMeets(sim, id, opts);
     let o = gm || (p?.goal === g ? p.o : await planObjective(sim, id, opts));
