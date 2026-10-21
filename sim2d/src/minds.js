@@ -673,6 +673,9 @@ export async function planStep(sim, id, opts = {}) {
   for (const x of extras) { Object.assign(fmt.properties, x.props); fmt.required.push(...Object.keys(x.props)); }
   const r = await generate(msgs, { format: fmt, temperature: 0.3, seed: opts.seed, model: big ? MIND.planModel || undefined : undefined, max: deep ? 400 : undefined });
   for (const x of extras) x.apply(sim, id, r || {});
+  // (Uri, 21 Oct, relayed: the foundation for distilling the planner and learning from the player) every planner call kept
+  // whole: who, the goal, the prompt, the model, the answer; its outcome and the player's attention are joined at save
+  if (sim.planCalls) sim.planCalls.push({ t: sim.t, who: id, aim: mindOf(sim, id).goal?.aim, from: mindOf(sim, id).goal?.from ?? null, model: big ? MIND.planModel : 'small', deep, prompt: msgs.map(m => m.content).join('\n'), answer: r || null });
   if (r?.move === 'done') return { move: 'done', text: r.step?.trim() || 'stop', t: sim.t };
   if (!r?.step?.trim()) return null;
   // (the other way round: a talk step that asks someone for grain or food is that deed, f1 / tests/food: "ask" was chosen

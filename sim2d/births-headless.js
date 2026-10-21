@@ -17,6 +17,7 @@ import { WORLD, createWorld } from './src/world/world.js';
 import { describeDisposition } from './src/dispositions.js';
 import { makeRng, hashSeed } from './src/rng.js';
 import { LLM } from './src/llm.js';
+import { attentionOf } from './src/memes.js';
 import { FOND } from './src/fondness.js';
 import { playTurn, yourStories } from './src/play.js';
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
@@ -263,8 +264,21 @@ if (cat.rejected.length) {
 // --out=name (into runs/), --out=runs/x.json, or an absolute path
 function outPath() { const o = String(args.out || `births-seed${seed}-${days}d`).replace(/\.json$/, ""); return o.startsWith("/") ? `${o}.json` : `runs/${o.replace(/^runs\//, "")}.json`; }   // (a declaration: the daily checkpoint saves before this line runs)
 save();
+// --plan-log: each planner call as one JSONL line (runs/<out>-plans.jsonl), with what came of it: the goal's later objectives
+// got, met or given up, and how often the player engaged with its meme family
+if ('plan-log' in args) sim.planCalls = [];
+function savePlans(out) {
+  if (!sim.planCalls) return;
+  const done = sim.goalsDone || [], log = sim.planLog || [];
+  writeFileSync(out.replace(/\.json$/, '-plans.jsonl'), sim.planCalls.map(c => {
+    const later = log.filter(p => p.who === c.who && p.aim === c.aim && p.t > c.t), end = done.find(g => g.who === c.who && g.aim === c.aim && g.t >= c.t);
+    const outcome = end?.met ? 'met' : later.some(p => p.judged?.status === 'got') ? 'progressed' : end ? 'failed' : later.length ? 'stalled' : 'open';
+    return JSON.stringify({ ...c, outcome, attention: c.from != null ? attentionOf(sim, cat, c.from) : 0 });
+  }).join('\n') + '\n');
+}
 function save() {
 mkdirSync('runs', { recursive: true });
+savePlans(outPath());
 const out = outPath();
 const H = cat.holders();
 writeFileSync(out, JSON.stringify({

@@ -167,7 +167,9 @@ export async function embed(texts, model = 'nomic-embed-text') {
 // meta: an object to fill with what Ollama reports (tokens in and out, milliseconds reading the prompt and writing), for --timing
 export async function generate(messages, { format, temperature = 0.7, seed, model, max, meta } = {}) {
   try {
-    const r = await post({ model: model || LLM.model, stream: false, messages, format, options: { temperature, seed, ...(max ? { num_predict: max } : {}) } });
+    // (a thinking model, qwen3: thinking off, or every answer writes its reasoning first, slow and outside the format)
+    const m = model || LLM.model;
+    const r = await post({ model: m, stream: false, messages, format, ...(/^qwen3|deepseek-r1/.test(m) ? { think: false } : {}), options: { temperature, seed, ...(max ? { num_predict: max } : {}) } });
     if (meta) Object.assign(meta, { inTok: r.prompt_eval_count || 0, outTok: r.eval_count || 0, readMs: (r.prompt_eval_duration || 0) / 1e6, writeMs: (r.eval_duration || 0) / 1e6, loadMs: (r.load_duration || 0) / 1e6 });
     const text = r.message.content.trim();
     return format ? JSON.parse(text) : text;

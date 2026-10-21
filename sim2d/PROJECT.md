@@ -261,6 +261,22 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
   the logistic, to review. Retribution is mild as set: a middling villager goes from 0.28 to 0.24 when every caught thief
   was driven out.
 
+- **FLAGGED by Uri (21 Oct) for later: the learning track.** Not started; for after the small-planner test.
+  1. *Planner distillation*: LoRA-fine-tune the small-planner winner (if it fits beside llama3.2:3b; else llama 3B, one
+     model) on the 7B's successful plans only (steps that progressed, goals met), then retire the 7B. ~1-3k examples;
+     QLoRA on the 6 GB card is tight (or rent a GPU for an hour).
+  2. *Logging*: DONE (21 Oct). `--plan-log` writes runs/<out>-plans.jsonl, one planner call per line: who, aim, model,
+     prompt, answer, outcome (met / progressed / failed / stalled / open) and the player's attention to its meme family.
+  3. *Abliterated or roleplay-tuned 3-4B* for voicing (in-character cruelty, no refusals or softening), and on the
+     planner bench (does the "convince" / "clear up the misunderstanding" bias drop?). Count softened or refused lines
+     against llama3.2:3b. Judges and extraction stay on normal models. For Steam: voicing is player-facing, so an
+     abliterated voice needs our own content filter.
+  4. *Learning from the player* (good story = what the player engages with, attention per meme family). No continuous
+     weight updates in play (drift, reward hacking, no GPU to spare). (a) Periodic offline preference training (DPO-style)
+     on engaged vs ignored pairs, checked on the bench before deploying, versioned with rollback. (b) A safe continuous
+     layer: a small library of past plans and lines the player engaged with, retrieved as 1-2 few-shot examples for the
+     planner and voicing. No training, easy to undo.
+
 ## 7. Open: Claude's queue
 
 - Knob sweep plus bug hunt across the project (cheap replays), written into the lab report doc.
