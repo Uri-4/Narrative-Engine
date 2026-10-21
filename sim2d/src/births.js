@@ -545,26 +545,33 @@ export function unsaidWhy(sim, quote, claim, speaker, line = quote) {
   // the sentence of the line the words are in, not the words as copied (q1: "Has the eastern trader been to our stream to trade",
   // its "?" left off, became "The eastern trader has visited our stream")
   const sentence = (line.match(/[^.!?…]+[.!?…]*/g) || [line]).map(x => x.trim()).sort((a, b) => shared(qwords(b), qwords(q)) - shared(qwords(a), qwords(q)))[0] || quote;
-  if (/\?\s*$/.test(quote) || /\?\s*["'”’]?\s*$/.test(sentence)) return 'the words are a question';
+  // (a sentence that only ends on a tag, "…, don't you think?", is still a statement: q2 dropped many such)
+  const asks = /^(?:(?:but|and|so|well|then|oh|now)[, ]+)?(what|why|how|who|whom|whose|where|when|which|is|are|was|were|do|does|did|can|could|would|will|shall|should|has|have|had|isn't|aren't|don't|doesn't|didn't|won't|wouldn't|couldn't)\b/i;
+  if (/\?\s*$/.test(quote) || /\?\s*["'”’]?\s*$/.test(sentence) && (asks.test(sentence) || asks.test(quote.trim()))) return 'the words are a question';
   // a scrap of a few words can't carry a claim (q1, quotes capped at 8 words: "the rent itself" → "The rent is itself")
   if (quote.trim().split(/\s+/).length < 4) return 'too few words';
   // a doubt counts in the part of the words the claim comes from; a bare one ("but I'm not so sure") counts for all of them
-  if (!KEPT.test(c) && q.split(PARTS).some(p => HEDGE.test(p) && (shared(qwords(p), cw) >= 2 || qwords(p.replace(HEDGE, ' ')).size <= 1))) return 'a doubt made certain';
-  if (NOT.test(c) && !NOT.test(q)) return 'a not added';
-  // (the claim's own words, less the speaker's name: "Ceolwulf talks much" has two, and one shared is enough)
+  // the part of the words the claim comes from (q2: "they don't know Beorn's wife, she's always been very kind to me" → "Beorn's wife
+  // is always kind to Saethryth" was read against the "don't" part)
   const own = new Set([...cw].filter(w => w !== speaker.toLowerCase()));
-  if (!NOT.test(c) && q.split(PARTS).some(p => NOT.test(p) && shared(qwords(p), own) >= Math.min(2, Math.ceil(own.size / 2)))) return 'a not lost';
+  const best = q.split(PARTS).sort((a, b) => shared(qwords(b), own) - shared(qwords(a), own))[0] || q;
+  if (!KEPT.test(c) && (HEDGE.test(best) || q.split(PARTS).some(p => HEDGE.test(p) && qwords(p.replace(HEDGE, ' ')).size <= 1))) return 'a doubt made certain';
+  if (NOT.test(c) && !NOT.test(q)) return 'a not added';
+  if (!NOT.test(c) && NOT.test(best) && shared(qwords(best), own) >= Math.min(2, Math.ceil(own.size / 2))) return 'a not lost';
   // "I asked about grain for you" → "Godgifu asked about grain": an I put on someone the words don't name
   const who = sim.agents.find(a => new RegExp(`^${first(a)}\\b`, 'i').test(claim.trim()));
-  if (who && /\b(i|i'm|i've|i'd|i'll|me|my)\b/i.test(quote) && first(who) !== speaker && !new RegExp(`\\b${first(who)}\\b`, 'i').test(quote)) return `"I" put on ${first(who)}`;
+  // (not when a he / she in the words may be them: "I've seen him drink… he's usually not that eager" → "Beorn is…")
+  if (who && /\b(i|i'm|i've|i'd|i'll|me|my)\b/i.test(quote) && !/\b(he|she|him|her|his|hers)\b/i.test(quote) && first(who) !== speaker && !new RegExp(`\\b${first(who)}\\b`, 'i').test(quote)) return `"I" put on ${first(who)}`;
   return null;
 }
 async function quoted(sim, rec, out, unsaid) {
   const lines = rec.dialogue.split('\n'), text = l => l.replace(/^[^:]+:\s*/, ''), lines_ = [];
   const pairs = quotePairs(out);
   // the words as the claim would say them: "I've been working hard" → "Wulfric has been working hard" (q1: 0.54 as copied)
-  const third = (p, who) => !who || who === 'Stranger' ? p.q : p.q.replace(/\bI'm\b/gi, `${who} is`).replace(/\bI've\b/gi, `${who} has`)
-    .replace(/\bI'll\b/gi, `${who} will`).replace(/\bI'd\b/gi, `${who} would`).replace(/\bI\b/g, who).replace(/\b(my|My)\b/g, `${who}'s`).replace(/\bme\b/g, who);
+  const other = who => lines.map(l => l.split(':')[0].trim()).find(n => n !== who);
+  const third = (p, who) => (!who || who === 'Stranger' ? p.q : p.q.replace(/\bI'm\b/gi, `${who} is`).replace(/\bI've\b/gi, `${who} has`)
+    .replace(/\bI'll\b/gi, `${who} will`).replace(/\bI'd\b/gi, `${who} would`).replace(/\bI\b/g, who).replace(/\b(my|My)\b/g, `${who}'s`).replace(/\bme\b/g, who))
+    .replace(/\b(you|You)\b/g, other(who) && other(who) !== 'Stranger' ? other(who) : '$1').replace(/\b(your|Your)\b/g, other(who) && other(who) !== 'Stranger' ? `${other(who)}'s` : '$1');
   const whoOf = p => { const qw = qwords(p.q); return lines.map(l => [l, shared(qw, qwords(text(l)))]).sort((a, b) => b[1] - a[1])[0]?.[0].split(':')[0].trim(); };
   const v = pairs.length ? await embed(pairs.flatMap(p => [third(p, whoOf(p)), p.s])) : null;
   const cos = (a, b) => { const m = x => Math.hypot(...x); return a.reduce((t, x, i) => t + x * b[i], 0) / m(a) / m(b); };
