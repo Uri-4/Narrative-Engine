@@ -395,7 +395,9 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
    `tests/memes/tastepredict.mjs OWN=1`. How: start the run with `--play=runs/play-tN --play-every=30 --play-wait=600
    --plan-log`, then one Haiku subagent per sim day (Agent tool, model haiku, 26 turns: N = 26·day … 26·day+25), each
    given the previous day's note; it plays with `node tests/play/turn.mjs DIR N` and `… N "Name" "line" "line"`.
-   About 60k Haiku tokens a day.
+   About 60k Haiku tokens a day. Tell the player it is the stranger in the blue cloak and that **Wilfrith Wanderer is an NPC**
+   (role 'stranger', not the player): t7's Haiku took his name from the talk, the village mixed the two, stopped on day 2.
+   t8 (21 Oct evening) is that run, with today's fixes. `python3 tests/story/score.py t6 t8` scores it.
 3. The agentic bot (`tests/play/agent.mjs`) on the same seed, to compare with Haiku; then seed 7, Haiku and the bot.
 4. Look-grouping measured: `--timing` prints `⏱ look …: N calls, S model switches` per look (t4: 0 switches, but few
    plans that day).
