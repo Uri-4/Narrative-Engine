@@ -393,7 +393,7 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
 - *Goals must be actionable (Uri's decision, relayed 21 Oct):* an aim that is only a word with someone (speak / talk / ask / tell /
   complain to X) isn't a goal (`TALK_ONLY`; "talk X into…" is); an objective that only has someone knowing another's wish isn't
   taken (`TRIVIAL_OBJ`); "who knows something" dropped from the objective prompt.
-- *Claim extraction, `BIRTH.quote` (OFF, `--quote`; Uri to decide):* the extractor copies the words of each claim (one clause,
+- *Claim extraction, `BIRTH.quote` (ON since 22 Oct, Uri; `--quote=false` for the old way):* the extractor copies the words of each claim (one clause,
   ≤15 words), then words it; code drops it as *unsaid* if the words are in no line, are a question (judged on the line's own
   sentence; a trailing tag "…, don't you think?" is a statement), carry a doubt or hedge made certain, a not added or lost (in the
   part the claim comes from), an "I" put on someone else, are under 4 words, or mxbai (Uri's idea) puts claim and words below 0.6
@@ -411,13 +411,13 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
 - *Play runs:* a pass needs a reason (`turn.mjs N pass "why"`): t8's day-2 Haiku passed 24/26 turns (reward hacking). Check
   talks vs passes before trusting a play run. **Wilfrith Wanderer is an NPC**; the player is the stranger in the blue cloak.
 - *Story suite:* `tests/story/suite.sh LABEL [DAYS] [flags]` (3 seeds × 2 days, the naive bot), `tests/story/score.py` (with a
-  rough contradictions column, the lie rule measured: t6 had 1). Overnight: A = 719ecaf (before the aim changes), B = now,
-  C = now `--quote` → `runs/suite-ABC.score`.
+  rough contradictions column, the lie rule measured: t6 had 1). Overnight: A = 719ecaf (before the aim changes), B = now
+  `--quote=false`, C = now (quote on) → `runs/suite-ABC.score`.
 - *Measured:* look-grouping works (13/18 looks one switch); the extra qwen↔mxbai switches cost ~30 ms (mxbai runs on the CPU
   beside the 7B, which itself is 13% on the CPU: it doesn't quite fit the 6 GB card).
 - *Runs:* t7 (stopped: Wilfrith mix-up), t8 (5 days, Haiku; 4 of 5 days really played).
 
-**For Uri (decisions):** switch `BIRTH.quote` on?; the labels in tests/minds/plans.json, tests/extractor/said.json and the hand
+**For Uri (decisions):** the labels in tests/minds/plans.json, tests/extractor/said.json and the hand
 judgements behind the quote numbers; relayed flags not built: defeat persistence (latent factions, NARRATIVE_LAYER_BRIEF §2),
 a broad shared grievance for factions to gather around (t6's 19-member faction gathered around a junk aim that 8148d82 removed),
 drive-outs closing unrelated goals ("an aim met by someone leaving is seen as met"). Reference runs (Uri, relayed): t6 best; w14
