@@ -401,8 +401,10 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
    plans that day).
 5. Uri's flags in §6 (learning track, planner split, story regression suite, lie rule, generating ahead): not started.
 
-**Known weak spots:** the 3B often quotes a plan too short ("I'll drive" for "I'll drive the wild hogs out of the wood
-myself") and writes "yes" as the aim, so a real spoken plan is lost (resolve and wants still form goals); talk-step aims (rare); few goals met in short runs; selection pressure only shows with a selective
+**Spoken plans (21 Oct, `4a2d2b3`):** the words now come from the line, not the model's quote; tests/minds/planread.mjs
+on 60 real talks: plans read 8/28 → 26/28, aims with no plan 22/76 → 12/76. The labels are Claude's, by one rule (plans.json
+note): Uri may want to check them. t7 started before this fix.
+**Known weak spots:** talk-step aims (rare); few goals met in short runs; selection pressure only shows with a selective
 player over days (pressure.mjs 46-60% so far); the 7B lord prices without regard to his temper; one run never repeats
 another (judge by tests or several runs).
 
