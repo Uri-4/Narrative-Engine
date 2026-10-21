@@ -29,7 +29,7 @@ export const FOOD = {
   // (Uri, 21 Oct: "character should influence crime on a scale, but not hardcode"; f2-f5: all 6 of 6 hungry houses stole)
   // stealing is open to a villager on a given day with this chance, from their temperament: who feels wronged, doubts the
   // Church, resents those above them. Whether they steal when it is open is still the planner's choice. PLACEHOLDER weights
-  stealBold: { base: 0.35, grievance: 0.5, piety: -0.25, loyalty: -0.25 },   // (middling: 0.35; wronged, doubting, resentful: 0.85; content, devout, loyal: 0)
+  stealBold: { base: 0.35, grievance: 0.5, piety: -0.25, loyalty: -0.25 },   // (middling: 0.35; at the extremes, always or never: boldness)
   stealSeen: 0.35,     // FLAG (Uri: "stealing ok but needs to be tuned"): chance a theft is seen by the house robbed
   stealShare: 0.25,    // of the store taken
   giveKeep: 30,        // days of their own household's grain a giver keeps back before sparing any (was 60: f4, all 17 asks refused)
@@ -228,7 +228,14 @@ export function lordPriceExtra(sim) {
 // how open a villager is to stealing, 0..1, from temperament (FOOD.stealBold): base + each weight × the trait (0..1)
 export function boldness(sim, id) {
   const d = sim.dispositions[id] || {}, B = FOOD.stealBold;
-  return Math.max(0, Math.min(1, Object.entries(B).reduce((s, [k, w]) => s + (k === 'base' ? w : w * (d[k] ?? 0.5)), 0)));
+  const lin = Object.entries(B).reduce((s, [k, w]) => s + (k === 'base' ? w : w * (d[k] ?? 0.5)), 0);
+  // (Uri, 21 Oct: "character on morality should be strong at extremes") the middling stay near the base; toward either end
+  // it bends to always (the most wronged and resentful) or never (the content, devout and loyal): the distance from the
+  // middling, squared. PLACEHOLDER curve
+  const mid = B.base + Object.entries(B).filter(([k]) => k !== 'base').reduce((s, [, w]) => s + w * 0.5, 0);
+  const top = B.base + Object.values(B).slice(1).reduce((s, w) => s + Math.max(0, w), 0), bot = B.base + Object.values(B).slice(1).reduce((s, w) => s + Math.min(0, w), 0);
+  const z = lin >= mid ? (lin - mid) / (top - mid) : (lin - mid) / (mid - bot);
+  return Math.max(0, Math.min(1, z >= 0 ? mid + (1 - mid) * z * z : mid - mid * z * z));
 }
 const say = (sim, id) => sim.agents[id].name;
 function move(from, to, n) { from.store -= n; to.store += n; }
