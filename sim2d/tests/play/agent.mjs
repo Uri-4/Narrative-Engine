@@ -6,9 +6,9 @@
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 const dir = process.argv[2]; let seed = Number(process.argv[3] || 1);
 const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648), pick = xs => xs[Math.floor(rnd() * xs.length)];
-const DRAMA = /\b(stole|stolen|thief|theft|cheat\w*|lie[ds]?|liar|murder\w*|kill\w*|dead|died|drove|driven|accus\w*|guilty|blame\w*|debt|owe[sd]?|plan|plot|confront\w*|against|secret|betray\w*|fraud|hid\w*|stranger|starv\w*|hungry|fight|feud|revenge|wrong|unfair|cruel)\b/gi;
+const DRAMA = /\b(stole|stolen|thief|theft|cheat\w*|lie[ds]?|liar|murder\w*|kill\w*|dead|died|drove|driven|accus\w*|guilty|blame\w*|debt|owe[sd]?|plan|plot|confront\w*|against|secret|betray\w*|fraud|hid\w*|stranger|starv\w*|hungry|fight|feud|revenge|wrong|unfair|cruel|love[sd]?|romantic|feelings for|affair|court\w*|motive|ulterior|extra|favou?r\w*|bribe\w*|suspicious|hiding|hoard\w*)\b/gi;   // (t4: 'romantic feelings', 'ulterior motive' were missed)
 const drama = s => (s.match(DRAMA) || []).length;
-let story = null, cold = 0, told = [];   // told: [who, what] they said about the story, to pass on
+let story = null, cold = 0, told = [], idle = 0;   // told: [who, what] they said about the story, to pass on
 const firstNames = t => t.people.map(p => p.split(' (')[0]);
 // ("Wynflaed Hereward's wife" is not Hereward)
 const namesIn = (t, s) => firstNames(t).filter(n => new RegExp(`\\b${n.split(' ')[0]}\\b(?!'s (wife|son|daughter))`).test(s));
@@ -29,9 +29,11 @@ for (let n = 0; ; n++) {
   // a new storyline: the most dramatic plan, else what is said or overheard
   if (!story) {
     const plan = p => p.replace(/ \(\d+(, [a-z]+)*\)$/, '');
-    const cands = [...t.plots.map(p => [`there is a plan to ${plan(p)}`, drama(p) + 3]), ...t.saying.map(s => [s.replace(/ \(\d+% hold it\)$/, ''), drama(s)]), ...(t.overheard || []).map(o => [o.split(': "')[1]?.replace(/"$/, '') || o, drama(o)])]
+    const cands = [...t.plots.map(p => [`there is a plan to ${plan(p)}`, drama(p) + 3]), ...last.map(c => [c, drama(c) + 1]), ...t.saying.map(s => [s.replace(/ \(\d+% hold it\)$/, ''), drama(s)]), ...(t.overheard || []).map(o => [o.split(': "')[1]?.replace(/"$/, '') || o, drama(o)])]
       .filter(([s, d]) => d > 0 && namesIn(t, s).length).map(([s, d]) => [s, d + (namesIn(t, s).length > 1 ? 2 : 0)]).sort((a, b) => b[1] - a[1]);
-    if (cands.length) { story = { what: cands[0][0], names: namesIn(t, cands[0][0]) }; cold = 0; told = []; console.log(`  ★ story: ${story.what} [${story.names.join(', ')}]`); }
+    // nothing dramatic for a while: the most-held story that names someone
+    const pick = cands.length ? cands[0][0] : ++idle >= 6 ? t.saying.map(s => s.replace(/ \(\d+% hold it\)$/, '')).find(s => namesIn(t, s).length) : null;
+    if (pick) { story = { what: pick, names: namesIn(t, pick) }; cold = 0; told = []; idle = 0; console.log(`  ★ story: ${story.what} [${story.names.join(', ')}]`); }
   }
   let who, say;
   if (story) {

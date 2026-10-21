@@ -58,7 +58,8 @@ for (const [k, v] of Object.entries(args)) {
 // --blank: no starting claims, everything has to come out of conversation
 const sim = new Sim({ seed, scenario: 'lore-small' in args ? LORE_SMALL : 'lore' in args ? LORE_RICH : 'rich' in args ? EMPTY_RICH : 'empty' in args ? EMPTY : 'blank' in args ? BLANK : SCENARIO, params, rngSalt: args.salt || '',
   pop: { households: Number(args.households) || 0, adults: Number(args.adults) || 0 } });   // --households=N --adults=N
-if (args.exitDays !== undefined) sim.exitDays = Number(args.exitDays);   // 0 = beliefs never leave
+if (args.exitDays !== undefined) sim.exitDays = Number(args.exitDays);
+if ('plan-log' in args) sim.planCalls = [];   // (--plan-log: every planner call, saved with what came of it: savePlans)   // 0 = beliefs never leave
 if (args.communal !== undefined) sim.communalShare = Number(args.communal);   // share of villagers that makes a belief communal
 const cat = new Catalogue(sim);
 sim.lens = BIRTH.lens;   // communal beliefs are judged under the rule the villagers are voiced from
@@ -246,6 +247,7 @@ if (timing.talks) {
   console.log(`  ${'(embeddings, other)'.padEnd(22)} ${((timing.total - llm) / timing.talks / 1000).toFixed(1).padStart(5)} s/talk`);
 }
 save();   // (saved before the printout: a crash there lost p2's results)
+if (args.play) writeFileSync(`${args.play}/ENDED`, '');   // (a model playing stops waiting: tests/play/turn.mjs)
 const H = cat.holders();
 const ids = sim.models.map(m => m.def.id);
 log('\n════ CATALOGUE ════  holders per model: dominant+latent  (' + ids.join(' / ') + ')');
@@ -266,7 +268,6 @@ function outPath() { const o = String(args.out || `births-seed${seed}-${days}d`)
 save();
 // --plan-log: each planner call as one JSONL line (runs/<out>-plans.jsonl), with what came of it: the goal's later objectives
 // got, met or given up, and how often the player engaged with its meme family
-if ('plan-log' in args) sim.planCalls = [];
 function savePlans(out) {
   if (!sim.planCalls) return;
   const done = sim.goalsDone || [], log = sim.planLog || [];

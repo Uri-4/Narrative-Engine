@@ -1,0 +1,16 @@
+// For a model playing a headless play run (Uri, 21 Oct: Haiku as the player): waits for turn N (up to 15 min), then prints
+// what a player would see, briefly; or, with a move, writes it.
+//   node tests/play/turn.mjs DIR N                 → the turn, or "ENDED" / "TIMEOUT"
+//   node tests/play/turn.mjs DIR N "Name" "line 1" "line 2"   → writes move N (or "pass")
+import { readFileSync, writeFileSync, existsSync } from 'fs';
+const [dir, n, to, ...say] = process.argv.slice(2), f = `${dir}/turn-${n}.json`;
+if (to) { writeFileSync(`${dir}/move-${n}.json`, JSON.stringify(to === 'pass' ? { pass: true } : { to, say: say.slice(0, 2) })); console.log('ok'); process.exit(0); }
+for (let s = 0; !existsSync(f); s++) { if (existsSync(`${dir}/ENDED`)) { console.log('ENDED'); process.exit(0); } if (s > 900) { console.log('TIMEOUT'); process.exit(0); } await new Promise(r => setTimeout(r, 1000)); }
+await new Promise(r => setTimeout(r, 300));
+const t = JSON.parse(readFileSync(f, 'utf8')), cut = (x, k) => x.length > k ? x.slice(0, k) + '…' : x;
+console.log(`TURN ${n} · ${t.time}`);
+for (const s of t.last?.said || []) console.log(`last, ${t.last.to?.split(' ')[0]}: "${cut(s.them, 220)}"`);
+console.log('talk of the village: ' + t.saying.slice(0, 5).map(x => cut(x, 90)).join(' | '));
+if (t.plots.length) console.log('plans afoot: ' + t.plots.map(x => cut(x, 90)).join(' | '));
+if (t.overheard?.length) console.log('overheard: ' + t.overheard.slice(-3).map(x => cut(x, 120)).join(' | '));
+console.log('about: ' + t.people.filter(p => /alehouse|chapel|smithy|hall|talking|home/.test(p)).slice(0, 12).map(p => p.replace(/ \((\w+)\), /, ' ($1) ')).join('; '));
