@@ -1,0 +1,390 @@
+{
+ "note": "Born claims with the line they came from (t6, t7, t8; 21 Oct). said: true = the speaker's line says it (same people, same way round, as fact or belief); false = turned around, about someone else, a question or guess made fact, or made up. Borderline ones left out. Labelled by Claude by that rule.",
+ "cases": [
+  {
+   "before": "Stranger: I kept my promise to you about Godgifu. Did you keep yours about me?",
+   "line": "Godwin: Now that I think on it, Wilfrith, no, I didn't exactly keep my end of the bargain with you... Well, when we first met at the alehouse, I told Hild that she was asking too many questions about your business. She was worried that you might be a spy or something. And to be honest, there's been some talk around here about bandits on the eastern road and how they might have taken advantage of our situation with the salt cart...",
+   "claim": "Hild fears Wilfrith is a spy",
+   "said": true,
+   "from": "runs/t7.log"
+  },
+  {
+   "before": "Stranger: Who asked for those figures to be written down, and why?",
+   "line": "Saethryth: I did, indeed. Hild the alewife asked me to recount our grain stores so she could balance her own inventory, but I've been keeping them up to date for... well, let's just say it was easier that way. [walks off]",
+   "claim": "Saethryth has been keeping grain stores up to date for a long time.",
+   "said": true,
+   "from": "runs/t6.txt"
+  },
+  {
+   "before": "Stranger: Edric, Godgifu says you saw the eastern trader pass through before harvest. Did he have a cart, and was it laden?",
+   "line": "Edric: The trader had no cart of his own, just rode on some other man's horse. Not that I think much of his business in our village anyway.",
+   "claim": "The eastern trader rode on another man's horse.",
+   "said": true,
+   "from": "runs/t8.txt"
+  },
+  {
+   "before": "Stranger: Who asked for those figures to be written down, and why?",
+   "line": "Saethryth: I did, indeed. Hild the alewife asked me to recount our grain stores so she could balance her own inventory, but I've been keeping them up to date for... well, let's just say it was easier that way. [walks off]",
+   "claim": "Hild asked Saethryth grain stores",
+   "said": true,
+   "from": "runs/t6.txt"
+  },
+  {
+   "before": "Stranger: Did the trader ever come through your door?",
+   "line": "Hild: He came in, yes... but that's all I'll say about him.",
+   "claim": "The trader was seen entering Hild's door.",
+   "said": true,
+   "from": "runs/t8.txt"
+  },
+  {
+   "before": "Stranger: Wulfric has said your men beat Aelfwynn at the brook. Is that true?",
+   "line": "Bebba: Ah, no... it wasn't us who did her harm, if you're asking me. That's what I've heard from people in Ashwick, anyway - there was some sort of fight at the brook, but I don't know any details about it myself. You seem like someone who might have an idea what really happened to Aelfwynn. What do you know? Where are you from?",
+   "claim": "The stranger knows Aelfwynn's fate",
+   "said": false,
+   "from": "runs/t6.txt"
+  },
+  {
+   "before": "Stranger: Tell me, who in this village is worth knowing?",
+   "line": "Wilfrith: Well, that's an easy one! You'll find Aldred the smith is someone you should get to know. He's a hard worker and does business with just about everyone here. His wife, Hild, runs the alehouse where I'm staying, so you've already met her too. She's got a sharp tongue but she's fair and will make sure you're well-fed if you spend any time at her table. If you need work done or anything that requires smithing skills, Aldred is your man.",
+   "claim": "Aldred is hard worker",
+   "said": true,
+   "from": "runs/t6.txt"
+  },
+  {
+   "before": "Stranger: Edric saw more than he says, you think? Then I will ask him myself.",
+   "line": "Oswin: I'm sure Edric did see something that made an impression on him. He's a quiet man, but he's got eyes in the back of his head, if you know what I mean. And Hild can be quite perceptive too - she's always watching and listening, like she's trying to read minds or something! Anyway, speaking of which... have you heard anything about these travelers who came through last week? The ones from the east, with all that salt they were supposed to bring for us?",
+   "claim": "Edric sees the devil",
+   "said": false,
+   "from": "runs/t7.log"
+  },
+  {
+   "before": "Stranger: Tell me more of these eastern traders and their news.",
+   "line": "Godwin: The eastern traders... I've been thinking about it a lot lately. They came through Ashwick just before harvest, and they brought some interesting information. Apparently, the market prices for grain will be higher next year if we can manage to scrape by this season. But that's not all - they also spoke of a great demand for salt in the east. Now, I know what you're thinking: why should that concern us? And yet...",
+   "claim": "Eastern traders passed Ashwick before harvest",
+   "said": true,
+   "from": "runs/t7.log"
+  },
+  {
+   "before": "Stranger: Wulfric's wife says she is troubled by the grain book. What is it that troubles you?",
+   "line": "Hild: The grain book does trouble me, but not just because of what Wulfric's wife said. You see, our village has been having a terrible harvest for years now, and I've seen so many families struggling to make ends meet. The lord's taxes are high, and if we can't get the food we need from him, it's hard to keep up. I'm troubled by how unfair it all seems.",
+   "claim": "The grain book troubles Hild because the lord's taxes are high.",
+   "said": true,
+   "from": "runs/t6.txt"
+  },
+  {
+   "before": "Stranger: Your sister says you keep to yourself and act strange. What troubles you, steward?",
+   "line": "Ceolwulf: She's probably right to notice that I'm not as talkative as usual today. There's just been too much talk about the Martinmas rent, and it's weighing on my mind. That's all. [walks off]",
+   "claim": "Ceolwulf talks much",
+   "said": false,
+   "from": "runs/t6.txt"
+  },
+  {
+   "before": "Stranger: Tell me where the eastern silver goes, and I will carry it to the village.",
+   "line": "Wilfrith: I don't think that's how it works here. The eastern silver goes to Lord Wulfhere for the food-rent, not some individual who just happens to be passing through.",
+   "claim": "Eastern silver is being transported to Lord Wulfhere",
+   "said": true,
+   "from": "runs/t6.txt"
+  },
+  {
+   "before": "Stranger: Where did these traders go after they left? And why would prices rise, Father?",
+   "line": "Godwin: I'm not entirely sure where they went afterwards, but it was said that Wilfrith Wanderer followed them out of the village. As for the price increase, one of the traders mentioned something about a great war in the east, and how grain is scarce there. He spoke of a shortage that will drive up prices... I don't know if we'll be directly affected by it here, but still, it's worrying news. And now, with the poor harvest this year...",
+   "claim": "A shortage of grain will drive up prices.",
+   "said": true,
+   "from": "runs/t7.log"
+  },
+  {
+   "before": "Stranger: Frideswide says the lord takes grain by night. Will you open the books to the village?",
+   "line": "Ceolwulf: I'll make sure our household's records are in order for the lord's visit tomorrow. That's all I can say on the matter. You may leave now, Wilfrith Wanderer, before I decide to show you out myself. [walks off]",
+   "claim": "Ceolwulf will show Wilfrith Wanderer out",
+   "said": true,
+   "from": "runs/t6.txt"
+  },
+  {
+   "before": "Stranger: I asked about grain for you. Godwin says the stores are low after the hogs.",
+   "line": "Godgifu: The wild hogs did cause a lot of damage to our fields this year... and now with the store low as it is, we're in a precarious position come winter. The hogs must have eaten most of what was left from last season's harvest. I've been trying not to think about how we'll make do, but it's hard when there just isn't enough food coming in this year...",
+   "claim": "The hogs ate most of grain",
+   "said": true,
+   "from": "runs/t7.log"
+  },
+  {
+   "before": "Stranger: Who here would know the steward's secret for sure?",
+   "line": "Hild: I think only one person might truly know what's going on between Ceolwulf and Frideswide, if you ask me. It's Saethryth Wulfric's wife - she keeps track of all the accounts for everyone in Ashwick, including our food-rent to the lord. If anyone would be privy to Ceolwulf's private concerns... well, it'd have to be her!",
+   "claim": "Ceolwulf and Frideswide's secret is Saethryth's wife",
+   "said": false,
+   "from": "runs/t6.txt"
+  },
+  {
+   "before": "Stranger: Your sister says you keep to yourself and act strange. What troubles you, steward?",
+   "line": "Ceolwulf: She's probably right to notice that I'm not as talkative as usual today. There's just been too much talk about the Martinmas rent, and it's weighing on my mind. That's all. [walks off]",
+   "claim": "Martinmas rent causes Ceolwulf stress",
+   "said": true,
+   "from": "runs/t6.txt"
+  },
+  {
+   "before": "Stranger: Eadburh, Dunstan says you have been trying to clear my name.",
+   "line": "Eadburh: A man from a nearby village! Come sit down, won't you? I've got some ale left over from last night. You're not Wilfrith Wanderer, are you? Though you do look like someone who's been on the road for a while. Yes, Dunstan says that, and he's right, of course. It's been eating away at me what happened to him - all those rumors flying around... I just can't believe it.",
+   "claim": "Eadburh identifies the stranger as a man from a nearby village.",
+   "said": true,
+   "from": "runs/t7.log"
+  },
+  {
+   "before": "Stranger: Steward, they say you and your lord are careless with the village. Is it so? How is the 27 bushels reckoned?",
+   "line": "Ceolwulf: I think my lord and I work hard to provide for the village, but perhaps some people don't see that when they're short on grain. The food-rent is calculated based on what each household can reasonably produce in their land - 27 bushels was a fair estimate this year, considering the",
+   "claim": "The food-rent was calculated based on 27 bushels",
+   "said": true,
+   "from": "runs/t8.txt"
+  },
+  {
+   "before": "Stranger: Is Eadburh trying to clear my name for real?",
+   "line": "Dunstan: Now that we're talking about Wilfrith Wanderer, I think it's safe to say that most of us in Ashwick are a bit... curious. And Eadburh Wigmund's wife is definitely one for speaking her mind. As far as clearing your name goes, I'd say she is trying, but not out of the goodness of her heart, if you know what I mean.",
+   "claim": "Eadburh clears stranger's name for gain",
+   "said": true,
+   "from": "runs/t7.log"
+  },
+  {
+   "before": "Stranger: Ask the miller's toll to be seen too.",
+   "line": "Hild: The miller's profit on this poor crop is a good question to ask about, isn't it? And what if he doesn't just take his share of the tax as well, but also takes some for himself from each household that buys grain? I've heard him talking with Wulfric and Ceolwulf about how hard it's been on them this harvest. But we need to make sure our voices are heard loud and clear when we talk to Lord Wulfhere. By the way, who might you be?",
+   "claim": "The miller's toll is being asked to be seen as a legitimate tax collector.",
+   "said": false,
+   "from": "runs/t6.txt"
+  },
+  {
+   "before": "Stranger: He asks that we drop it now.",
+   "line": "Oswin: I see what you're getting at! You want me to forget about the whole thing, just let it slide away like nothing ever happened? I'll be honest with you, friend - as much as I'd love to put my mind at ease, I'm having trouble doing that. There's something about these riders that doesn't sit right with me. But... ...I suppose if anyone can help us understand what's going on and put our minds at peace, it's you.",
+   "claim": "The stranger will not leave without a fight",
+   "said": false,
+   "from": "runs/t7.log"
+  },
+  {
+   "before": "Stranger: Did he say where he was bound?",
+   "line": "Edric: He said he was headed to the market town, but I didn't see much interest in our low fields when we spoke about them.",
+   "claim": "Edric accused the stranger of being uninterested in the village's fields.",
+   "said": false,
+   "from": "runs/t8.txt"
+  },
+  {
+   "before": "Stranger: Tell the village what Martinmas rent you will ask for, before the poor households pay it.",
+   "line": "Ceolwulf: I'll be asking for a full share of the grain stores that were set aside earlier this year - not an inch more than what we already agreed on. That's all I can say about it. [walks off]",
+   "claim": "Ceolwulf will take grain stores",
+   "said": true,
+   "from": "runs/t6.txt"
+  },
+  {
+   "before": "",
+   "line": "Frideswide: You'd think someone would tell you what's going on, wouldn't you?",
+   "claim": "The village leaders are hiding information",
+   "said": true,
+   "from": "runs/t6.txt"
+  },
+  {
+   "before": "Wulfrun: We all know that, what's surprising is that the lord's steward hasn't come to collect yet.",
+   "line": "Saethryth: It's not surprising, though - he's always been one to turn a blind eye to our struggles.",
+   "claim": "The lord's steward turns a blind eye",
+   "said": true,
+   "from": "runs/t6.txt"
+  },
+  {
+   "before": "",
+   "line": "Oswin: I don't know if it's true, but I've heard that some of the grain has been sold to the miller already.",
+   "claim": "Oswin heard grain sold to miller",
+   "said": true,
+   "from": "runs/t7.log"
+  },
+  {
+   "before": "",
+   "line": "Wulfrun: I've been noticing the grain's been a poor crop this year, and if we don't get some aid from the lord's store, I fear for what winter will bring.",
+   "claim": "The lord is not generous",
+   "said": true,
+   "from": "runs/t6.txt"
+  },
+  {
+   "before": "",
+   "line": "Osgyth: I've lived in this village all my life and I've never seen anyone go hungry, at least not when there was food to be had, you've heard the steward's men collecting grain under the cover of night, haven't you?",
+   "claim": "Osgyth has noticed the steward's men collecting grain under the cover of night.",
+   "said": true,
+   "from": "runs/t6.txt"
+  },
+  {
+   "before": "Wigmund: It's not just that, is it? It's that Wulfric's got his eye on her, and the others are just following his lead, and that's not right.",
+   "line": "Wulfrun: That's a lot of speculation, and I think Eadburh would have spoken up if she was being pressured.",
+   "claim": "Eadburh would have spoken up if she was being pressured.",
+   "said": true,
+   "from": "runs/t6.txt"
+  },
+  {
+   "before": "Leofrun: It's not just grain, but salt that's been lacking. I heard from Hild that some traders from the east came through before harvest, but the cart that was supposed to bring it never arrived.",
+   "line": "Beorn: But I've seen those traders myself, come to the alehouse on many nights, and I can tell you they're a slippery lot, they'd sell their own mother for a penny.",
+   "claim": "Beorn has seen the traders at the alehouse.",
+   "said": true,
+   "from": "runs/t7.log"
+  },
+  {
+   "before": "Wynflaed: You're one of the ones who was supposed to help with grain collection, weren't you?",
+   "line": "Hereward: I was supposed to, but he refuses to lend us grain when we need it most, and now I'm starting to think he's not just unwilling, he's unwilling because he doesn't want to give it to us at all.",
+   "claim": "Wynflaed is generous",
+   "said": false,
+   "from": "runs/t6.txt"
+  },
+  {
+   "before": "Hereward: You expect me to just accept that because the traders didn't bring the salt, Lord Wulfhere's generosity is clear, but I don't see how a cart not coming in means he's providing for his people.",
+   "line": "Leofrun: You are looking at me like I've gone mad, but isn't it better to think that maybe the traders just couldn't bring it?",
+   "claim": "The traders just couldn't bring the salt.",
+   "said": true,
+   "from": "runs/t6.txt"
+  },
+  {
+   "before": "",
+   "line": "Wynflaed: You think Eadburh would have given to us if she wanted to, but I'm not so sure.",
+   "claim": "Eadburh would not have given to us if she wanted to.",
+   "said": false,
+   "from": "runs/t6.txt"
+  },
+  {
+   "before": "Aelfwynn: I wonder if Hild has had any trouble getting to the market to buy feed, she's always been a bit short-handed helping out at the alehouse.",
+   "line": "Frideswide: You do seem to be going around helping out a lot lately, especially with the alehouse...",
+   "claim": "Aelfwynn helps at the alehouse",
+   "said": true,
+   "from": "runs/t7.log"
+  },
+  {
+   "before": "Hereward: The miller's tight-fistedness is nothing compared to the lord's hoarding of grain - I've heard him say we owe him 27 bushels, but I'm not sure that's a fair price.",
+   "line": "Leofrun: You must be telling the truth about the traders - I saw one of them arguing with Hild about the price of salt, and she's been acting mighty secretive about it ever since.",
+   "claim": "The trader argues with Hild over salt",
+   "said": true,
+   "from": "runs/t7.log"
+  },
+  {
+   "before": "Aelfwynn: I'd rather talk about how few chickens we've had all summer, you know how hard that is to keep up with now that the harvest's done.",
+   "line": "Frideswide: Chickens are hard work, I've seen hereswith's chickens doing well, did you ask her if it's the feed or something?",
+   "claim": "Frideswide's chickens thrive",
+   "said": false,
+   "from": "runs/t7.log"
+  },
+  {
+   "before": "Bebba: I recall seeing her out in the fields a few days past, helping a young lad from Godwin's farm who's new to the village, and she seems to be going out of her way to ensure she's got enough for the winter.",
+   "line": "Saethryth: You might be making a point about Godgifu's hospitality, but I've heard that a new cart of grain is expected from the east, and if that arrives, we'll all be in a better spot for the winter, not relying on her generosity.",
+   "claim": "A new cart of grain is expected from the east.",
+   "said": true,
+   "from": "runs/t7.log"
+  },
+  {
+   "before": "",
+   "line": "Edric: Ay, I saw them with me own eyes, rooting up Aldred's fields, not bandits, not raiders, just wild hogs, but what's the point of saying so?",
+   "claim": "Wild hogs will cause trouble",
+   "said": true,
+   "from": "runs/t7.log"
+  },
+  {
+   "before": "Werburh: What's he trying to do, then, with those grain stores almost empty?",
+   "line": "Bebba: Bare as winter, and that's not even counting Werburh's own wife, Werburh, must be working day and night just to keep them afloat, while others are getting an extra helping hand from...",
+   "claim": "Werburh's wife is working day and night.",
+   "said": true,
+   "from": "runs/t6.txt"
+  },
+  {
+   "before": "Wulfric: That's easy, she's always got her eyes on Wilfrith Wanderer, the one who came up the eastern road a week ago, and I've seen her laughing with him at the alehouse more than once.",
+   "line": "Aelfwynn: That's what I want to know - what does Wilfrith Wanderer know that Hild does, that she's willing to risk the household's food supply?",
+   "claim": "Hild risks food supply",
+   "said": true,
+   "from": "runs/t7.log"
+  },
+  {
+   "before": "",
+   "line": "Wigmund: What's this talk of the lord's generosity? I've not seen him out in the fields himself this year, only heard he's got more grain stored away than we do.",
+   "claim": "The lord is not out in the fields himself this year.",
+   "said": true,
+   "from": "runs/t6.txt"
+  },
+  {
+   "before": "",
+   "line": "Beorn: I don't trust that eastern trader who's been drinking at the alehouse every night, you think he's got a hand in the missing salt?",
+   "claim": "The trader gathers village info",
+   "said": true,
+   "from": "runs/t8.txt"
+  },
+  {
+   "before": "Saethryth: Perhaps Eadburh's land has been hit harder by the drought than anyone is saying?",
+   "line": "Wulfrun: The drought has not been as bad here as it has been in some of the other fields.",
+   "claim": "The drought has not been as bad here as it has been in some of the other fields.",
+   "said": true,
+   "from": "runs/t6.txt"
+  },
+  {
+   "before": "Dunstan: Food's been a problem all year, I've seen.",
+   "line": "Brihtric: We used to manage with less, I've seen, and I'm not convinced this year's harvest will be different.",
+   "claim": "Brihtric has seen less food in the past and is not convinced this year's harvest will be different.",
+   "said": true,
+   "from": "runs/t6.txt"
+  },
+  {
+   "before": "Edric: You seem to think the trader had something to do with the salt, don't you?",
+   "line": "Frideswide: I think it's possible, the trader came in just as the salt shortage was hitting us, and Hild noticed him asking questions about the price.",
+   "claim": "Frideswide, salt trader, asks about price",
+   "said": false,
+   "from": "runs/t8.txt"
+  },
+  {
+   "before": "Edric: That's what I saw, but I saw them shouting at each other before she was beaten off, and Wulfric's face was red, like he'd been hit.",
+   "line": "Frideswide: You seem to think that Wulfric got the worst of it, but I don't recall seeing that.",
+   "claim": "Frideswide recalls Wulfric was hit",
+   "said": false,
+   "from": "runs/t6.txt"
+  },
+  {
+   "before": "Eadburh: I saw the traders from the east, and they looked like they had plenty of grain with them.",
+   "line": "Hereswith: But that's not what I've heard, and what I've heard is that no grain arrived, not even enough to keep the mill running.",
+   "claim": "No grain arrived",
+   "said": true,
+   "from": "runs/t7.log"
+  },
+  {
+   "before": "Hereswith: I've seen Wynflaed's wife asking Wulfric if he'll help with the grain collection, but he's been refusing, and that's worrying me, we really need him on our side.",
+   "line": "Brihtric: We need all hands on deck, and if the steward's not helping out, I reckon we should be having a word with Lord Wulfhere, he's the one who's supposed to be collecting the grain, not Wulfric's just not doing his job.",
+   "claim": "Brihtric says Wulfhere collects grain",
+   "said": true,
+   "from": "runs/t6.txt"
+  },
+  {
+   "before": "Wulfric: The eastern trader was in Ashwick a fortnight ago, buying salt from Wynflaed, and I've been asking her if she remembers how much they paid for it, you.",
+   "line": "Frideswide: It's possible that the trader gave her more salt than they bought, and now she's trying to get some compensation back.",
+   "claim": "The trader gave Wynflaed more salt",
+   "said": true,
+   "from": "runs/t8.txt"
+  },
+  {
+   "before": "",
+   "line": "Hereward: You're one of the ones who's still got grain left, ain't ya?",
+   "claim": "Grain is still available in the village.",
+   "said": true,
+   "from": "runs/t7.log"
+  },
+  {
+   "before": "Wynflaed: If the harvest's failed, maybe that's why they're bothering us more, because we're all thin on resources anyway.",
+   "line": "Oswin: The salt cart not arriving has certainly caused some problems, and now with the harvest failing, it feels like the whole village is running out of steam.",
+   "claim": "The salt cart will not arrive",
+   "said": true,
+   "from": "runs/t7.log"
+  },
+  {
+   "before": "Stranger: Godgifu, Hild says you were in the alehouse late.",
+   "line": "Godgifu: Witchcraft?",
+   "claim": "Hild practices witchcraft",
+   "said": false,
+   "from": "runs/t8.txt"
+  },
+  {
+   "before": "Stranger: Who else was there when it changed hands?",
+   "line": "Edric: Just Wynflaed. Although I did notice Aldred looking on from his shop across the way, like he was waiting to see if she'd get shortchanged again...",
+   "claim": "Edric's wife shortchanged again",
+   "said": false,
+   "from": "runs/t8.txt"
+  },
+  {
+   "before": "Stranger: Who else was there when it changed hands?",
+   "line": "Edric: Just Wynflaed. Although I did notice Aldred looking on from his shop across the way, like he was waiting to see if she'd get shortchanged again...",
+   "claim": "Edric noticed Aldred looking on",
+   "said": true,
+   "from": "runs/t8.txt"
+  }
+ ]
+}

@@ -8,3 +8,16 @@ a side story). An item counts as caught if a claim contains its key words (`trut
     node tests/extractor/score.mjs V8         # extraction step only, one variant (see VARIANTS in the file)
 
 Needs Ollama. Results on 2026-10-15: whole pipeline 24–26 of 42 (was 7); per-line extraction 62–74%.
+
+## Did the speaker say it? (said.json, 21 Oct)
+
+55 born claims from t6-t8 with the line they came from, labelled by Claude (14 the speaker didn't say: turned around,
+put on someone else, a question made a fact, made up). No check after extraction worked:
+- a model judge (`said.mjs`): llama3.2:3b caught 8/14 and dropped 25/41 good ones (strict prompt) or caught 0 (loose);
+  qwen2.5:7b caught 14/14 but dropped 34/41 (strict), 9/14 and 9/41 (loose)
+- embeddings alone (`said-embed.mjs --model=`): at best 10/14 caught for 8/41 good ones lost (bge-m3, snowflake), fitted on
+  the same cases
+- main words (`said-words.py`): 6/14 for 4/41
+- main words + embeddings, tuned and scored leave-one-out (`said-tune.py [--w=1] models…`): at best 3-4/14 for 4-6/41 on
+  claims it wasn't tuned on. The made-up claims use the speaker's own words, rearranged (who, whose, not), which neither
+  word sets nor embeddings see.
