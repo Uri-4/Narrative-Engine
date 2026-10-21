@@ -308,24 +308,37 @@ export async function readMind(name, lines, opts = {}) {
   const r = await generate(readPrompt(name, lines), { format: READ, temperature: 0, seed: opts.seed });
   if (!r) return null;
   const feeling = r.plainly_angry ? 'angry' : r.plainly_grieving ? 'sad' : r.plainly_afraid ? 'afraid' : null;
-  // a plan only counts if the speaker said one in plain words: their lines carry a plan phrase (DECLARE), the quote is
-  // really in them, and the aim is a real phrase. On a 4-day run without these the model wrote aims like "Take", "no",
-  // "warns" for lines with no plan in them.
-  const said = lines.join(' ').toLowerCase(), q = (r.plan_quote || '').toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
-  const quoted = q.length >= 2 && q.filter(w => said.includes(w)).length / q.length >= 0.8;
-  // the aim in the speaker's own words where they're enough ("I'll keep an eye on everyone" → "keep an eye on everyone"):
-  // the model's own aim was mostly one word ("Monitor", "Gather")
-  const own = (r.plan_quote || '').trim().replace(/[.!?]+$/, '').replace(/^.*?\b(i'm going to|i am going to|i'll|i will|i mean to|i want to|i intend to|i've a mind to|let's|let us|we're going to|we will|we'll|i've been meaning to|we should)\s+/i, '').replace(/^(need to|have to|must|ought to|should|got to)\s+/i, '');
-  // (but not when the own words name no one and the model's aim does: "find out what happened" over "find Wynflaed", run w12)
+  // a plan only counts if the speaker said one in plain words: the quote is really in their lines and carries a plan phrase
+  // (DECLARE). On a 4-day run without these the model wrote aims like "Take", "no", "warns" for lines with no plan in them.
+  const said = lines.join(' '), low = said.toLowerCase(), q = (r.plan_quote || '').toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
+  const quoted = q.length >= 2 && q.filter(w => low.includes(w)).length / q.length >= 0.8 && DECLARE.test(r.plan_quote);
+  // The model says whether there's a plan; the words are taken from the line itself, from the plan phrase to the end of its
+  // clause (21 Oct, tests/minds/planread.mjs: the model's quote was too short, "I mean to find out", or the whole run-on
+  // sentence; its own aim was mostly one word, "Monitor", or "yes"). The phrase nearest the quote is the one.
+  const at = Math.max(0, low.indexOf(q.slice(0, 3).join(' ')));
+  // ("let us" only opening a clause: "is the lord just going to let us rot" is no plan)
+  const m = [...said.matchAll(new RegExp(DECLARE.source, 'gi'))].filter(x => !/^let us/i.test(x[0]) || !/[a-z]\s*$/i.test(said.slice(0, x.index))).sort((x, y) => Math.abs(x.index - at) - Math.abs(y.index - at))[0];
+  let own = !m ? '' : said.slice(m.index + m[0].length).split(/[.!?;:,\u2014]| - |\b(?:because|if|unless|while|when|before|until|till|so that|or else|without|but)\b/i)[0]
+    .trim().replace(/^(need to|have to|must|ought to|should|got to)\s+/i, '');
+  // (a long one is cut at its first "and": "go talk to Eadburh Thatch about that sickness and her husband's farm being hit by wild hogs")
+  if (own.split(/\s+/).length > 12) own = own.split(/\s+and\s+/i)[0];
   const named = t => (opts.names || []).some(n => new RegExp(`\\b${n}\\b`).test(t || ''));
-  // (and only when they're one short clause: t6, "we'll need to tread carefully, what we say has to be true, and not just some
-  // whispered rumors, or it'll be Lord Wulfhere's word against ours" became a goal and a plotline word for word)
-  const short = t => t.split(/\s+/).length <= 10 && !/[,;:\u2014]| - /.test(t);
-  const a = own.split(/\s+/).length >= 3 && short(own) && !/^(i|we|you)\b/i.test(own) && (named(own) || !named(r.aim)) ? own : r.aim?.trim().replace(/\.$/, '') || '';
+  // (and only one short clause: t6, "we'll need to tread carefully, what we say has to be true, and not just some whispered
+  // rumors, or it'll be Lord Wulfhere's word against ours" became a goal and a plotline word for word)
+  const short = t => t.split(/\s+/).length <= 12 && !/[,;:\u2014]| - /.test(t);
+  // turns of speech aren't plans ("I'll be honest with you", "I'll tell the truth", "we'll all be in trouble"), nor is asking the
+  // one they're talking to ("I mean to find out if you're hiding something": that's this talk, not something to go and do)
+  const speech = t => /^(yes|no|none|tell you|tell the truth|say|admit|ask you|be|all|wager|warrant|grant|press you)\b/i.test(t) ||
+    /^(ask|know|find out|hear|learn|press|understand)\b.*\byour?\b/i.test(t);
+  // The model's aim stands in only when the own words are too few, or name no one where it names someone and it is the same
+  // plan ("find out what happened" → "find Wynflaed", run w12: they share a word). Taking it over unrelated own words made
+  // up aims: "I want to know what you did with your fields" → "ask Aldred about crop protection".
+  const mAim = r.aim?.trim().replace(/\.$/, '') || '', share = words(own).some(w => w.length > 3 && words(mAim).includes(w));
+  const a = speech(own) || /^(i|we|you)\b/i.test(own) ? '' : own.split(/\s+/).length < 3 ? (m ? mAim : '') : !named(own) && named(mAim) && share ? mAim : own;
   // ...and says what or whom it's about: "give them that", "clear their names" became plotlines on the 40-day run (16 Oct):
-  // an aim leaning on them / that / it with no villager named in it is the talk's, not a goal
-  const vague = /\b(them|their|they|him|her|his|it|that|this|those|these)\b/i.test(a) && !(opts.names || []).some(n => new RegExp(`\\b${n}\\b`).test(a));
-  const aim = DECLARE.test(said) && quoted && !vague && a.split(/\s+/).length >= 3 && short(a) && !/^(yes|no|none|tell you|say|admit|ask you)\b/i.test(a) ? a.charAt(0).toLowerCase() + a.slice(1) : null;
+  // an aim leaning on them / it / that with no villager named in it is the talk's, not a goal ("those wild hogs" is not)
+  const vague = /\b(them|their|they|him|her|his|it)\b|\b(that|this|those|these)\b(?!\s+[a-z])/i.test(a) && !named(a);
+  const aim = quoted && !vague && !speech(a) && a.split(/\s+/).length >= 3 && short(a) ? a.charAt(0).toLowerCase() + a.slice(1) : null;
   // a want is what their words show they'd like done, said as a plan or not: it adds to their resolve (MIND.wantGain).
   // It must name someone (then a verb and the name is enough: "punish Aldred")
   const w = (r.wants_done || '').trim().replace(/\.$/, ''), wNamed = named(w);

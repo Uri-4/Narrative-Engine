@@ -141,7 +141,7 @@ function told(enc, r, t1) {
   log(`── ${cat.when(r.t)} · ${name(r.a)} & ${name(r.b)} · ${r.topic} · ${r.outcome.toUpperCase()}`);
   if (r.dialogue) log(r.dialogue.split('\n').filter(Boolean).map(l => '   ' + l).join('\n'));
   for (const x of r.news || []) log(`   ✶ news: "${x.label}" (seen by ${x.witnesses.length ? x.witnesses.map(name).join(', ') : 'no one else'})`);
-  for (const x of r.minds || []) log(`   ✦ ${name(x.who)} ${x.reacted ? `${x.how}: hears of the plan (${x.heard})` : x.mood ? 'is ' + x.mood : x.said ? `said they mean to ${x.said}${x.ungrounded ? ' (not about the matter: not taken as a plan)' : ''}` : x.step ? `did their step (${x.move} ${name(x.with)})${x.result ? ': ' + x.result : ''}` : x.wanted ? `came to want: ${x.goal}` : `means to ${x.goal}${x.group ? ' (with others)' : ''}`}`);
+  for (const x of r.minds || []) log(`   ✦ ${name(x.who)} ${x.reacted ? `${x.how}: hears of the plan (${x.heard})` : x.mood ? 'is ' + x.mood : x.said ? `said they mean to ${x.said}${x.ungrounded ? ' (not about the matter: not taken as a plan)' : ''}` : x.step ? `did their step (${x.move} ${name(x.with)})${x.result ? ': ' + x.result : ''}` : x.wanted ? `came to want: ${x.goal}` : x.side ? `also means to ${x.side} (a side aim)` : `means to ${x.goal}${x.group ? ' (with others)' : ''}`}`);
   for (const x of r.warmth || []) log(`   ♥ ${name(x.who)} came away ${x.how} toward ${name(x.to)}`);
   for (const x of r.slipped || []) log(`   ✦ ${name(x.who)} let slip to ${name(x.to)}: ${x.secret}`);
   for (const c of r.candidates || []) log(`   ⇒ ${c.outcome.padEnd(9)} ${name(c.by)}: "${c.label}"` +
