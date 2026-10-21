@@ -438,7 +438,17 @@ a broad shared grievance for factions to gather around (t6's 19-member faction g
 drive-outs closing unrelated goals ("an aim met by someone leaving is seen as met"). Reference runs (Uri, relayed): t6 best; w14
 for opposed factions around one person and story after the turning point.
 
-**Next:** read suite-ABC (does the aim work cost goals and plots? does quote?); planner split, generating ahead, learning track
+- *Suite A/B/C (`runs/suite-ABC.score`, 3 seeds × 2 days each; totals A / B / C):* own goals 12 / 9 / 9, joined a plot
+  10 / 0 / 7, plots 4 / 2 / 1 (of 2+: 2 / 0 / 1), aims refused 30 / 20 / 16, claims born 842 / 715 / 530, player lines turned
+  claims 58 / 16 / 34, deeds 5 / 1 / 3, real minutes a sim day ~11.7 / 9.4 / 9.4. Read: quote does what it was built for (37% fewer
+  claims than A, about the share the hand judgements found bad) and costs no time. The aim work (A→B) reads fewer aims (both
+  goals and refusals drop by about a third): fewer junk aims, as meant, but plots are so few in 2 days (one per seed at most) that
+  plot counts are noise here; a 4-5 day suite would tell. Player claims: A's were mostly scraps the new junk rules drop
+  ("Blighted wheat"); some of C's player-origin claims read as the other speaker's words ("Hild asks about the news"): look at
+  how a player talk's origin is set before trusting that column.
+- *Merged:* `authority` into `world` (mechanical tests all pass, a short live run clean).
+
+**Next:** a longer suite (4-5 days) to see whether fewer aims means fewer plots; planner split, generating ahead, learning track
 (not started, §6).
 
 **Known weak spots:** few goals met in short runs; selection pressure only shows with a selective player over days; the 7B lord
