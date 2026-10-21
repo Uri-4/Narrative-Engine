@@ -9,6 +9,7 @@ import { applyLore } from './lore.js';
 import { createLord } from './lord.js';
 import { drinkLore, tickDrink } from './drink.js';
 import { reshape, noteTalk, quietDeath } from './memes.js';
+import { onRecord, sanityDay } from './sanity.js';
 import { noteFondness, fadeFondness, seekFondly } from './fondness.js';
 import { MODELS } from './models/index.js';
 import { makeDispositions } from './dispositions.js';
@@ -23,6 +24,7 @@ export class Sim {
   // rngSalt reshuffles only the belief models' dice (same village, same encounters) — for sensitivity tests
   // only: list of rule ids to run (default all four, for side-by-side comparison)
   constructor({ seed = 1, scenario, params = defaultParams(), rngSalt = '', only = null, pop = {} }) {
+    this.onRecord = e => onRecord(this, e);   // (sanity.js: what the ledger records wears at those it touches)
     this.seed = seed;
     scenario = oeScenario(scenario);   // the setting in the village's names (village.js NAMES)
     this.scenario = scenario;
@@ -165,7 +167,7 @@ export class Sim {
     for (const m of this.models) m.inst.tick();
     this.fireEvents();
     if (this.t % 60 === 0) { this.record(); seekFondly(this, this.fondRng ||= makeRng(hashSeed(this.seed, 'fond'))); }
-    if (this.t % MIN_PER_DAY === 0) { this.foodDay?.(); fadeFondness(this); fadeFamiliar(this); this.noteMinds(); this.retireIdle(); this.promoteCommunal(); }
+    if (this.t % MIN_PER_DAY === 0) { this.foodDay?.(); sanityDay(this); fadeFondness(this); fadeFamiliar(this); this.noteMinds(); this.retireIdle(); this.promoteCommunal(); }
   }
 
   // Village-level readout per model and topic: who holds what as dominant, who holds it latently.

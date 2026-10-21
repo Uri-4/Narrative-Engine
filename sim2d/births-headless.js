@@ -189,6 +189,9 @@ for (let i = 0; i < days * 1440; i++) {
       // what became of your stories, at the day's end (at the last turn, ~18:00, it missed the alehouse evening: the grain-theft
       // story showed held by 3, and 8 held it by midnight, spread test 20 Oct)
       if (args.play) for (const y of yourStories(sim, cat)) log(`═   your story "${y.story}" (${y.versions} versions, engaged ${y.engaged}×): held by ${y.held_by.length}${y.nudged.length ? `, nudging ${y.nudged.join(', ')}` : ''}${y.goals.length ? `, goals: ${y.goals.join('; ')}` : ''}`);
+      // (sanity.js) whose mind is going, and what did it
+      { const low = Object.entries(sim.sanity || {}).filter(([, x]) => x.v < 0.7).sort((a, b) => a[1].v - b[1].v);
+        if (low.length) log(`═   sanity: ${low.map(([i, x]) => `${name(+i)} ${x.v.toFixed(2)} (${x.causes[0]?.text || ''})`).join('; ')}`); }
       if (sim.food) { const hs = Object.values(sim.food.houses); log(`═   food: ${villageMeter(sim)} · stores ${hs.map(h => `${h.family} ${h.store.toFixed(0)}`).join(', ')} · rent in ${sim.food.rentIn.toFixed(0)} of ${sim.food.rentDue.toFixed(0)}`); }
       log(`═   goals ${Object.values(sim.mind || {}).filter(m => m.goal).length}${MIND.viable ? ` (${sim.coasted || 0} plans skipped as coasting)` : ''} · ended ${(sim.goalsDone || []).length} (${(sim.goalsDone || []).filter(g => g.met).length} met) · ` +
         `ledger ${(sim.ledger || []).length} · secrets ${Object.values(sim.secrets || {}).reduce((n, x) => n + Object.keys(x).length, 0)} · ` +

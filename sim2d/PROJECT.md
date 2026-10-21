@@ -360,6 +360,15 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
 - **v2 (Uri, 21 Oct, confirmed):** chunking; spending voiced talk where the player is (near them, or on what they've
   engaged with). With the other v2 items (seasons, the market, FARMING.md).
 
+- **Sanity (Uri, 21 Oct, from t6: Wulfric killed Aelfwynn; "a perfect time for him to become deranged"). BUILT**
+  (src/sanity.js, tests/minds/sanity.mjs), PLACEHOLDER numbers and words: shocks from the ledger (killing 0.5, seeing a
+  killing 0.2, a death 0.1, kin killed 0.35, kin dead 0.25, kin driven out 0.15, attacked 0.15, starving 0.03 a day),
+  weighed by nerves (neuroticism) and, for a killing, by how much they care for others (alignment good); mends 0.02 a
+  day, 0.04 with kin or a friend. Below 0.7, 0.5, 0.3 their prompts say so, with what did it ("Since you killed Aelfwynn,
+  you can barely sleep"; "your mind has come loose"), and their mood darkens. No aim or act is set: what they do is the
+  model's. Headless logs `═   sanity:` at each day's end. Open for Uri: the numbers, the words, whether derangement
+  should also change behaviour in code (wandering at night, refusing company, a confession).
+
 ## 7. Open: Claude's queue
 
 - Knob sweep plus bug hunt across the project (cheap replays), written into the lab report doc.

@@ -32,6 +32,7 @@ export function record(sim, { kind, level = 'step', text, who = [], claim = null
   const e = { id: `L${sim.ledger.length + 1}`, t: sim.t, kind, level, text, who, claim, goal, cause, after, known: {}, ...(harm ? { harm } : {}) };
   for (const [id, how] of Object.entries(known)) e.known[id] = { how, t: sim.t };
   sim.ledger.push(e);
+  sim.onRecord?.(e);   // (sanity.js: the shocks)
   sim.pushLog?.({ t: sim.t, kind: 'ledger', entry: e.id, text });
   return e;
 }
