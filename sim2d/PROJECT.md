@@ -448,7 +448,16 @@ for opposed factions around one person and story after the turning point.
   how a player talk's origin is set before trusting that column.
 - *Merged:* `authority` into `world` (mechanical tests all pass, a short live run clean).
 
-**Next:** a longer suite (4-5 days) to see whether fewer aims means fewer plots; planner split, generating ahead, learning track
+- *4-day suite, A4 (old code) vs D4 (world now, quote and authority on; `runs/suite-A4D4.score`), totals:* plots 32 / 15
+  (of 2+: 16 / 7), joined a plot 102 / 10, goals met 23 / 12, deeds 22 / 5, deaths 11 / 1, nudges 129 / 54, claims 1765 / 1194.
+  Every seed points the same way: **a real drop.** It runs through nudges (A's biggest plots grew from nudges: s17's "pay Lord
+  Wulfhere's taxes", 22 members, and 42 "clear X's name" nudges from accusation claims), thefts (9 / 2: D's hungry ask
+  another household for grain far more, 35 / 28 ask_grain) and drive-outs (13 / 1; Uri wanted these harder, but not gone).
+  No planner chose threaten or command. Running: E4 = world now with `--quote=false --auth=false` (→ `runs/suite-ADE4.score`), to
+  tell the aim changes from quote and authority. The question for Uri if quote is the cause: some of A's drama grew from claims
+  nobody quite said.
+
+**Next:** settle the drop above; a longer suite (4-5 days) to see whether fewer aims means fewer plots; planner split, generating ahead, learning track
 (not started, §6).
 
 **Known weak spots:** few goals met in short runs; selection pressure only shows with a selective player over days; the 7B lord
