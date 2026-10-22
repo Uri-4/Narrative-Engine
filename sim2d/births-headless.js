@@ -40,7 +40,9 @@ if ('quote' in args) BIRTH.quote = args.quote !== 'false';   // the extractor qu
 // --noteworthy: the most noteworthy events a villager knows go in their prompt, not the newest (ledger.js); --ab: each talk voiced
 // again the other way, beside it (births.js BIRTH.ab; tests/talk/ab.py reads them)
 if ('noteworthy' in args) LEDGER.noteworthy = args.noteworthy !== 'false';
-if ('ab' in args) BIRTH.ab = args.ab !== 'false';   // (--ab-from=N: only from sim day N, when there's something in the ledger to tell)
+if ('ab' in args) BIRTH.ab = args.ab === 'retell' ? 'retell' : args.ab !== 'false';
+// --retell: what a speaker passes on is what they hold, told their way, never against what they know (retell.js)
+if ('retell' in args) BIRTH.retell = args.retell !== 'false';   // (--ab-from=N: only from sim day N, when there's something in the ledger to tell)
 if ('director' in args) BIRTH.director = true;
 if (args.lines) BIRTH.lines = Number(args.lines);
 if (args.side === 'false') BIRTH.side = false;
@@ -189,7 +191,7 @@ for (let i = 0; i < days * 1440; i++) {
     for (const x of r.said || []) log(`   ☞ you → ${r.to}: ${x.you}\n   ☞ ${r.to?.split(' ')[0]}: ${x.them}${x.left ? ' [walks off]' : ''}${x.claims.length ? '\n' + x.claims.map(c => '     ⇒ ' + c).join('\n') : ''}`);
   }
   if (sim.t % 1440 === 0) {
-    if ('ab-from' in args) BIRTH.ab = sim.t / 1440 >= +args['ab-from'];
+    if ('ab-from' in args) BIRTH.ab = sim.t / 1440 >= +args['ab-from'] ? (args.ab === 'retell' ? 'retell' : true) : false;
     record(sim.t / 1440);
     // the day's story, in one block (for long runs: do storylines last, change, or start anew?)
     if (MIND.on) {

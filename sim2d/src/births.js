@@ -23,6 +23,7 @@ import { DRINK } from './drink.js';
 import { MEME, childOf, chargeLook, chargeOf, pull, noteAttention, noteMet, attentionOf, moodPull } from './memes.js';
 import { MIND, mindText, hearMinds, mindOf, stepNow, stepMeeting, standingOf, voiceWeight, slips } from './minds.js';
 import { commonText, LEDGER, knownText } from './ledger.js';
+import { retellText, knownContradiction } from './retell.js';
 
 // What's going round: on a question, its answers by how many hold them; in open talk, the village's most-held new stories
 // (born full strength). From the last hourly snapshot, under the watched rule.
@@ -88,6 +89,7 @@ export const BIRTH = {
   side: false,            // the separate side-story extraction call
   director: false,        // story director: voice clashes between holders of different answers on hot questions
   directorBoost: 6, directorHeat: 0.15,
+  retell: false,          // (retell.js) what a speaker passes on is what they hold, told their way; a claim against what they know isn't born. Headless --retell
   ab: false,             // a test (headless --ab): each talk voiced again with LEDGER.noteworthy the other way, kept as rec.ab
   hearSaid: false,        // the listener in a voiced talk takes in each claim the other made (heardStrength)
   heardStrength: 1,
@@ -153,7 +155,8 @@ export const PROMPTS = {
     { role: 'system', content: `${world(sim)}\n\nYou are ${who_(me.id)}\n\n` +
       (BIRTH.thoughts ? `On your mind, privately: ${thoughts(sim, me)} Never say this outright; let it shape what you say, what you notice and whom you blame. ` +
         `Talk about particular people and things: what you saw, heard or suspect of someone, not general sayings about life.\n\n` : '') +
-      (BIRTH.hearsay && hearsay(sim, topic) ? `${hearsay(sim, topic)} You may take this up, add to it, twist it, or push back on it, as suits you.\n\n` : '') +
+      (BIRTH.retell ? (retellText(sim, me) ? `${retellText(sim, me)}\n\n` : '')   // (retell.js: what they hold, told their way)
+        : BIRTH.hearsay && hearsay(sim, topic) ? `${hearsay(sim, topic)} You may take this up, add to it, twist it, or push back on it, as suits you.\n\n` : '') +
       (nameLine(sim, me.id) ? `${nameLine(sim, me.id)}\n\n` : '') +
       ([mindText(sim, me), stepNow(sim, me, other)].filter(Boolean).join(' ') ? [mindText(sim, me), stepNow(sim, me, other)].filter(Boolean).join(' ') + '\n\n' : '') +
       `You are talking with ${other.name}${other.age != null ? `, ${other.age}` : ''}, ${other.role === 'child' ? 'a child' : other.role === 'farmer' ? 'a farmer' : `the village ${other.role}`}, ${PLACE[kind] || 'in the village'}, about ${topicWords(topic)}. ` +
@@ -481,10 +484,11 @@ export async function voice(sim, cat, enc) {
     // (BIRTH.ab, a test: the same two, the same moment, voiced again with LEDGER.noteworthy the other way; kept beside the talk,
     // claims read from it with the quote extractor, nothing of it reaching the sim)
     if (BIRTH.ab) {
-      const was = LEDGER.noteworthy; LEDGER.noteworthy = !was;
+      // (which switch is flipped: BIRTH.ab 'noteworthy' (true, the first) or 'retell')
+      const flip = BIRTH.ab === 'retell' ? [BIRTH, 'retell'] : [LEDGER, 'noteworthy'], was = flip[0][flip[1]]; flip[0][flip[1]] = !was;
       const alt = [], knownAlt = [A, B].map(x => x.id === 'you' ? '' : knownText(sim, x.id));
-      try { await turns(alt); } finally { LEDGER.noteworthy = was; }
-      rec.ab = { noteworthy: !was, dialogue: alt.join('\n'), knownAlt, known: [A, B].map(x => x.id === 'you' ? '' : knownText(sim, x.id)) };
+      try { await turns(alt); } finally { flip[0][flip[1]] = was; }
+      rec.ab = { flipped: flip[1], [flip[1]]: !was, noteworthy: flip[1] === 'noteworthy' ? !was : LEDGER.noteworthy, dialogue: alt.join('\n'), knownAlt, known: [A, B].map(x => x.id === 'you' ? '' : knownText(sim, x.id)) };
       const xt2 = alt.length ? await ask('extract claims (quoted, A/B)', PROMPTS.extractQuote(rec.ab.dialogue), { ...opts, temperature: 0.1, max: 90 * alt.length }) : null;
       const un2 = [], x2 = xt2 ? await quoted(sim, { ...rec, dialogue: rec.ab.dialogue }, xt2, un2) : { lines: [] };
       rec.ab.claims = x2.lines.map(l => ({ claim: l.claim, quote: l.quote })); rec.ab.unsaid = un2.map(u => ({ claim: u.label, why: u.why }));
@@ -516,6 +520,9 @@ export async function voice(sim, cat, enc) {
   // each line's claim belongs to that line's speaker; the side story names its own speaker
   const lineOf = s => rec.dialogue.split('\n')[s - 1] || '';
   const speakerOf = line => [A, B].find(p => line.toLowerCase().startsWith(first(p).toLowerCase() + ':'));
+  // (retell.js) a retelling may invent, but not against what the teller knows
+  if (BIRTH.retell) x.lines = x.lines.filter(l => { const p = speakerOf(lineOf(l.line)), why = p && p.id !== 'you' ? knownContradiction(sim, l.claim, p.id, cat) : '';
+    if (why) unsaid.push({ outcome: 'unsaid', line: l.line, label: l.claim, why: `against what they know: ${why}` }); return !why; });
   const seen = new Set();
   const raw = [
     // one claim per real line: a runaway list once gave 16 fragments for a 6-line conversation

@@ -16,13 +16,15 @@ I = mean([v for v, m in zip(mv, marks) if m['mark'] == 'interesting']); D = mean
 dirn = [a-b for a, b in zip(I, D)]; dot = lambda a, b: sum(x*y for x, y in zip(a, b))
 ms = sorted(dot(v, dirn) for v in mv); bar = ms[len(ms)//2]   # the marks' median: above it leans "interesting"
 talks = [t for t in d['talks'] if t.get('ab') and t.get('dialogue')]
-on = lambda t: t['ab']['noteworthy']   # the A/B version had noteworthy on (the real one off), or the other way
-sides = {'newest': [], 'noteworthy': []}; uns = {'newest': 0, 'noteworthy': 0}; pairs = []
+FLIP = next((t['ab'].get('flipped', 'noteworthy') for t in d['talks'] if t.get('ab')), 'noteworthy')
+on = lambda t: t['ab'][FLIP]   # the A/B version had the switch on (the real one off), or the other way
+OFF, ON = ('newest', 'noteworthy') if FLIP == 'noteworthy' else ('as now', 'retell')
+sides = {OFF: [], ON: []}; uns = {OFF: 0, ON: 0}; pairs = []
 for t in talks:
     real = [c['label'] for c in t.get('candidates', []) if c.get('label') and c.get('outcome') in ('born', 'duplicate', 'restated', 'pending')]
     realu = sum(1 for c in t.get('candidates', []) if c.get('outcome') == 'unsaid')
     alt = [c['claim'] for c in t['ab']['claims']]; altu = len(t['ab']['unsaid'])
-    a, b = ('noteworthy', 'newest') if on(t) else ('newest', 'noteworthy')
+    a, b = (ON, OFF) if on(t) else (OFF, ON)
     sides[b] += real; sides[a] += alt; uns[b] += realu; uns[a] += altu
     pairs.append((t, real, alt, b, a))
 print(f'{len(talks)} talks voiced both ways')
