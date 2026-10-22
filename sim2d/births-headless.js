@@ -15,6 +15,7 @@ import { FOOD, setupFood, registerFoodDeeds, villageMeter } from './src/food.js'
 import { commonText } from './src/ledger.js';
 import { WORLD, createWorld } from './src/world/world.js';
 import { AUTH, registerAuthority, powersText } from './src/authority.js';
+import { FACTION, factionsShown } from './src/factions.js';
 import { describeDisposition } from './src/dispositions.js';
 import { makeRng, hashSeed } from './src/rng.js';
 import { LLM } from './src/llm.js';
@@ -77,6 +78,8 @@ if (args['kin-hear'] !== undefined) MIND.kinHear = args['kin-hear'] !== 'false';
 if ('world' in args) { WORLD.on = true; sim.world = createWorld(sim); }
 // --auth=false: no bladepoint and no powers (authority.js; on with the world)
 if ('auth' in args) AUTH.on = args.auth !== 'false';
+// --factions=false: no factions (factions.js; on with the minds)
+if ('factions' in args) FACTION.on = args.factions !== 'false';
 // --food: grain stores, eating, the food-rent, hunger (src/food.js; --martinmas=N to bring the rent day near, for testing)
 if ('food' in args) { FOOD.on = true; if (args.martinmas) FOOD.martinmas = Number(args.martinmas); if (args['food-scale']) FOOD.scale = Number(args['food-scale']); setupFood(sim); registerFoodDeeds(); }
 if (WORLD.on) registerAuthority(sim);
@@ -214,6 +217,9 @@ for (let i = 0; i < days * 1440; i++) {
     const lookT0 = Date.now(), traceAt = (LLM.trace || []).length;
     sim._told ||= new Set();
     for (const x of await updateMinds(sim, { seed, cat })) {
+      if (x.faction) {   // (factions.js)
+        log(`   ⚑ ${cat.when(sim.t)} ` + (x.formed ? `a faction forms (${x.faction}): ${x.formed}, ${x.n}` : x.faded ? `faction ${x.faction} fades` : `${name(x.who)} ` + (x.joined ? `joins faction ${x.faction}` : x.left ? `leaves faction ${x.faction}` : `now leads faction ${x.faction}`)));
+        continue; }
       const key = x.who + (x.nudged || x.aim || x.joined || x.against || x.left || x.split || x.follows);
       if (sim._told.has(key)) continue; sim._told.add(key);
       log(`   ✦ ${cat.when(sim.t)} ${name(x.who)} ` + (x.nudged ? `is nudged: ${x.nudged}` : x.joined ? `came to be for plotline ${x.joined}, joins` : x.against ? `came to be against plotline ${x.against}` :
@@ -237,6 +243,9 @@ for (let i = 0; i < days * 1440; i++) {
           (p.status === 'over' ? `ended: ${p.ended?.met ? 'met' : p.ended?.how || 'came to nothing'}` : p.vs ? `against ${p.vs}` : p.splitFrom ? `split from ${p.splitFrom}` : 'open');
       }).join('; '));
     }
+    // ═ factions day D HH:MM · f1 "Wulfric's people" (core) lead NAME · 5: A, B… · creed: …; f2 …
+    { const fs = factionsShown(sim); if (fs.length) log(`═ factions ${cat.when(sim.t)} · ` + fs.map(f => `${f.id} "${f.name}" (${f.core}) lead ${f.leader || '-'} · ${f.members.length}: ${f.members.join(', ')}` +
+      (f.forced ? ` (${f.forced} at bladepoint)` : '') + (f.creed.length ? ` · creed: ${f.creed.join('; ')}` : '') + (f.plot ? ` · from ${f.plot}` : '')).join('; ')); }
     { const tr = (LLM.trace || []).slice(traceAt), sw = tr.filter((m, i) => i && m !== tr[i - 1]).length;
       timing.lookCalls = (timing.lookCalls || 0) + tr.length; timing.lookSwitches = (timing.lookSwitches || 0) + sw;
       if ('timing' in args && tr.length) log(`   ⏱ look ${cat.when(sim.t)}: ${tr.length} calls, ${sw} model switches (${tr.filter((m, i) => !i || m !== tr[i - 1]).map(m => m.split(/[:-]/)[0]).join('→')})`); }
@@ -293,7 +302,7 @@ const H = cat.holders();
 writeFileSync(out, JSON.stringify({
   seed, days, args, BIRTH, secs: (Date.now() - t0) / 1000, topics: sim.topics,
   communal: sim.communal, catalogue: cat.list(), goneEntries: cat.goneEntries || [], rejected: cat.rejected, talks: cat.talks, holders: H, daily,
-  minds: sim.mind || null, plots: sim.plots || [], threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], coastLog: sim.coastLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [], ledger: sim.ledger || [], secrets: sim.secrets || {}, fond: sim.fond || {}, influence: sim.influence || {},
+  minds: sim.mind || null, plots: sim.plots || [], factions: sim.factions || [], threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], coastLog: sim.coastLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [], ledger: sim.ledger || [], secrets: sim.secrets || {}, fond: sim.fond || {}, influence: sim.influence || {},
   dispositions: sim.dispositions, agents: sim.agents.map(a => ({ id: a.id, name: a.name, role: a.role, family: a.family, gone: a.gone || null, goneAt: a.goneAt ?? null, hp: a.hp })),
   creatures: (sim.creatures || []).map(({ foe, ...c }) => ({ ...c, foe: foe ? foe.id : null })), population: sim.population ? { ...sim.population, sick: Object.keys(sim.population.sick) } : null,
 }, null, 1));

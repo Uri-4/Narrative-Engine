@@ -24,6 +24,7 @@ import { sanityText } from './sanity.js';
 import { drinkText } from './drink.js';
 import { heftOf, isLord } from './lord.js';
 import { MEME, planCharge, pull, chargeLook, progressPull, moodPull } from './memes.js';
+import { FACTION, factionLook, factionText, fellows } from './factions.js';
 
 export const MIND = {
   on: false,
@@ -167,6 +168,8 @@ export function mindText(sim, a) {
   if (m.memory.length) out.push(`Lately: ${m.memory.map(x => x.text).join(' ')}`);
   const known = knownText(sim, a.id);
   if (known) out.push(`What you know has happened: ${known}.`);
+  const fac = factionText(sim, a);
+  if (fac) out.push(fac);   // (factions.js: theirs, taken as true among them, and others they know of)
   const kept = secretsText(sim, a.id);
   if (kept) out.push(`You keep this to yourself and very much do not want it known: ${kept}.`);   // (no hint that it may slip: the model takes such hints as leave to; the user, 19 Oct)
   return out.join(' ');
@@ -505,6 +508,7 @@ export async function updateMinds(sim, opts = {}) {
   if (MEME.on) await chargeLook(sim, opts.cat || sim.cat);   // (plans' and memes' charge: memes.js)
   if (MIND.news) granted.push(...(await reactToNews(sim)));
   granted.push(...(await planLook(sim, opts)));
+  granted.push(...factionLook(sim, opts));   // (factions.js: after the plots, which can make them)
   return granted;
 }
 
@@ -1318,7 +1322,8 @@ export async function react(sim, id, g, how) {
   const aimed = named(a, plot.target ?? g.target);
   // the lord's plan (a decree, or heard of): their loyalty to those above them leans them for it or against it (lord.js)
   // (memetics: a plan pulls its hearers as hard as it is charged; a dull one barely recruits: memes.js)
-  const ph = MIND.planHeard * (MEME.on ? pull(planCharge(sim, plot, h)) * progressPull(sim, plot) * moodPull(sim, g.by) : 1);   // (and the further it has got, and the teller's mood)
+  const ph = MIND.planHeard * (MEME.on ? pull(planCharge(sim, plot, h)) * progressPull(sim, plot) * moodPull(sim, g.by) : 1)   // (and the further it has got, and the teller's mood)
+    * (FACTION.on && fellows(sim, id, g.by) ? 1 + FACTION.fellow : 1);   // (one of their own puts it: factions.js)
   if (isLord(sim.agents[g.by]) && !aimed) { const l = sim.dispositions[id]?.loyalty ?? 0.5;
     sim.whisper(id, plot.q.for, 2 * ph * l, how); sim.whisper(id, plot.q.against, 2 * ph * (1 - l), how); }
   else sim.whisper(id, aimed ? plot.q.against : plot.q.for, ph, how);
@@ -1425,3 +1430,6 @@ async function reactToNews(sim) {
   }
   return out;
 }
+
+// (factions.js) an event told as news, as a step's is
+export const spreadEvent = (sim, cat, e, by, question, from) => spread(sim, cat, e, by, question, from);

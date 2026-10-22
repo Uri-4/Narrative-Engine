@@ -12,6 +12,7 @@
 //    refused to pay"); who may rightly command stays belief. The same for villagers and the player: after the lord is driven
 //    out, anyone may start giving orders, and the village decides whether to obey.
 // Every number here is a PLACEHOLDER (Uri owns them).
+import { coerce, factionName } from './factions.js';
 import { DEEDS, MIND, mindOf, deedDone, remember, nudge } from './minds.js';
 import { record } from './ledger.js';
 import { makeRng, hashSeed } from './rng.js';
@@ -84,7 +85,7 @@ function nerve(sim, id) {
 }
 export const complyChance = (sim, by, to) => logistic(AUTH.threat.k * (force(sim, by) - nerve(sim, to) - AUTH.threat.mid));
 // (checked in this order: "keep quiet about the grain" is silence, "obey my word on the food-rent" is obeying)
-const DEMAND = { quiet: /quiet|silent|silence|tell no one|say nothing|tongue|secret|never speak/i,
+const DEMAND = { join: /\bjoin\b|side with|stand with|one of us|follow me/i, quiet: /quiet|silent|silence|tell no one|say nothing|tongue|secret|never speak/i,
   obey: /obey|order|word|serve|answer to|command|collect|price|rent|tally|judg/i, grain: /grain|bushel|food|store|harvest/i };
 const demandOf = text => Object.keys(DEMAND).find(k => DEMAND[k].test(text || '')) || 'other';
 
@@ -98,6 +99,7 @@ export function threaten(sim, by, to, demand) {
     const from = houseOf(sim, to), into = by === 'you' ? null : houseOf(sim, by);
     if (from && from !== into) { const n = from.store * AUTH.grainShare; from.store -= n; if (into) into.store += n; text = `${X} made ${Y} hand over ${n.toFixed(0)} bushels of grain at bladepoint`; }
   }
+  if (yes && kind === 'join' && by !== 'you') { const f = coerce(sim, to, by); if (f) text = `${X} made ${Y}, at bladepoint, side with ${factionName(sim, f)}`; }
   if (yes && kind === 'obey') {
     // a gatekeeper made to take the threatener's word on a power: the power changes hands, by force
     const pw = powerIn(demand) || (AUTH.powers[Object.keys(AUTH.powers).find(k => AUTH.powers[k].gate === sim.agents[to]?.role)] ? Object.keys(AUTH.powers).find(k => AUTH.powers[k].gate === sim.agents[to]?.role) : null);
