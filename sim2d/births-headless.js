@@ -30,6 +30,9 @@ if (args.strength) BIRTH.inventorStrength = Number(args.strength);
 if (args.self) BIRTH.selfStrength = Number(args.self);
 if (args.dup) BIRTH.dupOverlap = Number(args.dup);
 if (args.nudge) BIRTH.nudge = args.nudge !== 'false';
+if (args['nudge-share'] != null) MIND.nudgeShare = Number(args['nudge-share']);   // (minds.js)
+if (args['nudge-drive'] != null) MIND.nudgeDrive = Number(args['nudge-drive']);
+if (args['nudge-conviction'] != null) MIND.nudgeConviction = Number(args['nudge-conviction']);
 if (args.blind) BIRTH.blind = args.blind !== 'false';
 if (args.judge) BIRTH.judge = args.judge !== 'false';
 if (args['gist-style']) BIRTH.gistStyle = args['gist-style'];   // faithful | plain | edgy
@@ -279,6 +282,7 @@ for (let i = 0; i < days * 1440; i++) {
       if ('timing' in args && tr.length) log(`   ⏱ look ${cat.when(sim.t)}: ${tr.length} calls, ${sw} model switches (${tr.filter((m, i) => !i || m !== tr[i - 1]).map(m => m.split(/[:-]/)[0]).join('→')})`); }
     timing.lookParts = (timing.lookParts || [0, 0, 0]).map((v, i) => v + [lookT1 - lookT0, lookT2 - lookT1, Date.now() - lookT2][i]);
     timing.looks = (timing.looks || 0) + Date.now() - lookT0; timing.lookN = (timing.lookN || 0) + 1;
+    if ('timing' in args && sim.nudgeGates) { log(`   ⏱ nudge gates ${cat.when(sim.t)}: ${Object.entries(sim.nudgeGates).map(([k, n]) => `${k} ${n}`).join(' · ')}`); sim.nudgeGates = {}; }
   }
 }
 

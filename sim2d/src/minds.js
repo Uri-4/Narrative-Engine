@@ -39,6 +39,7 @@ export const MIND = {
   wantGain: 0.5,       // a want read from what they said (the mind read's wants_done) adds this
   resolveFade: 0.5,    // resolve kept per look with no nudge
   minConviction: 0.5,  // ...and only its believers at least this sure take up the goal
+  nudgeConviction: 0.5, // a believer this sure can be nudged (was minConviction; 22 Oct: it let 5 of 41 believers through, runs/gates-s13)
   goalFloor: 0.25,     // a goal fading below this is dropped
   goalFade: 0.85,      // goal strength kept per day (unless something feeds it)
   moodFade: 0.5,       // mood strength kept per day
@@ -473,36 +474,42 @@ export async function updateMinds(sim, opts = {}) {
   sim.threadGoals ||= {};
   const granted = [];
   sim.nudges = {};   // (looked at afresh: a belief no longer held nudges no one)
+  // (22 Oct: where believers drop out on the way to a nudge, counted per look for --timing: sim.nudgeGates)
+  const gate = k => { (sim.nudgeGates ||= {})[k] = (sim.nudgeGates[k] || 0) + 1; };
   // (memetics, 19 Oct: a meme family's believers on a question count together, under its root meme; p3's steward story was
   // spread over versions none of which reached the bar)
   const famOf = id => (opts.cat || sim.cat)?.entries?.get(id)?.family ?? id;
   for (const t of sim.topics.filter(t => !t.open)) for (const [cid, share] of Object.entries(Object.entries(snap[t.id]?.dom || {})
       .reduce((m, [id, x]) => { const f = sim.baseClaims.get(famOf(id)) ? famOf(id) : id; m[f] = (m[f] || 0) + x; return m; }, {}))) {
     const c = sim.baseClaims.get(cid);
-    if (share < hotShareOf(sim, cid) * MIND.nudgeShare / MIND.hotShare || !c || c.doubt || c.dull || c.gone || c.plan) continue;
+    if (!c || c.doubt || c.dull || c.gone || c.plan) continue;
+    if (share < hotShareOf(sim, cid) * MIND.nudgeShare / MIND.hotShare) { gate('belief: too few hold it'); continue; }
+    gate('belief: held widely enough');
     // one aim per thread, asked once: what someone who believes this would want done
     if (!(cid in sim.threadGoals)) {
       const g0 = await threadAim(c.label, { ...opts, names: sim.agents.map(first) });
       // (the same grounding as a plan said aloud: "prove himself superior" names no one and became p3's only plotline)
-      const g = g0 && grounded(sim, g0.aim, { topic: t.id }) ? g0 : null;
+      const g = g0 && grounded(sim, g0.aim, { topic: t.id, claim: c.label }) ? g0 : null;
       if (g0 && !g) (sim.unactionable ||= []).push({ t: sim.t, from: cid, aim: g0.aim, reason: 'not about anyone or the matter' });
       const ok = g && await actionable(g.aim, { ...opts, sim });
       if (g && !ok.ok) (sim.unactionable ||= []).push({ t: sim.t, from: cid, aim: g.aim, reason: ok.reason });
       sim.threadGoals[cid] = g && ok.ok ? g : null;
     }
     const g = sim.threadGoals[cid];
-    if (!g) continue;
+    if (!g) { gate('belief: no actionable aim'); continue; }
     // (the user, 19 Oct: goals are not handed out) a sure, driven believer is only nudged: what someone who thinks so might
     // want done goes into their prompt (mindText); a goal forms if they say they mean to (hearMinds)
     for (const a of sim.agents) {
       if (a.role === 'child' || mindOf(sim, a.id).goal) continue;
       const v = lens.inst.view(a.id, t.id), d = sim.dispositions[a.id], mood = mindOf(sim, a.id).mood;
-      if (!v.dominant || famOf(v.dominant) !== cid && v.dominant !== cid || v.conviction < MIND.minConviction) continue;
+      if (!v.dominant || famOf(v.dominant) !== cid && v.dominant !== cid) continue;
+      if (v.conviction < MIND.nudgeConviction) { gate('believer: not sure enough'); continue; }
       if (g.target && new RegExp(`\\b${first(a)}\\b`, 'i').test(g.target)) continue;   // (not a goal against themselves)
       if (aboutSelf(a, g.aim)) continue;
       if (sim.goalOver?.[cid]?.[a.id] != null) continue;   // they've been through it already
       const drive = driveOf(v.conviction, d, mood);
-      if (drive < MIND.nudgeDrive) continue;
+      if (drive < MIND.nudgeDrive) { gate('believer: not driven enough'); continue; }
+      gate('believer: nudged');
       const n = (sim.nudges ||= {})[a.id];
       if (!n || n.drive < drive) { sim.nudges[a.id] = { aim: g.aim, why: c.label, from: cid, topic: t.id, group: g.group, drive, t: sim.t }; granted.push({ who: a.id, nudged: g.aim }); }
     }
@@ -1088,7 +1095,9 @@ export function grounded(sim, aim, rec) {
   if (MOVE_ONLY.test(aim.trim()) && !/\b(ask|tell|find|confront|bring|drive|make|stop|clear|prove)\b/i.test(aim)) return false;
   if (deadWrong(sim, aim)) return false;
   if (namesIn(sim, aim).length) return true;
-  const q = new Set(words(sim.topics.find(t => t.id === rec.topic)?.label || ''));
+  // (or the belief it came from: "bandits stopped" from "Bandits hold up salt cart", "improve the harvest" from "The harvest was
+  // poor" shared no word with their topic's question and were dropped, 22 Oct, runs/gates-s13)
+  const q = new Set([...words(sim.topics.find(t => t.id === rec.topic)?.label || ''), ...words(rec.claim || '')]);
   return words(aim).some(w => q.has(w));
 }
 // a step toward taking an aim as one's own: adds gain (more for anger or grief) to their resolve toward it; a different aim
