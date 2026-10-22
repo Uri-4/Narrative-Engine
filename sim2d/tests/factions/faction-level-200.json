@@ -1,0 +1,705 @@
+{
+ "labelled_by": "Uri, 22 Oct",
+ "items": [
+  {
+   "n": 101,
+   "text": "Aldred mutters miller raises toll",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 102,
+   "text": "Godwin of the marsh has been asking Hild the alewife about if she knows of grain to lend or sell",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 103,
+   "text": "find out who poisoned the well",
+   "kind": "aim",
+   "uri": "maybe",
+   "kind_of_faction": "(find who poisoned the well)"
+  },
+  {
+   "n": 104,
+   "text": "Beorhtnoth Wigmund's son died of the sickness",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 105,
+   "text": "Lord Edgar would send more aid if he knew what was going on.",
+   "kind": "belief",
+   "uri": "maybe",
+   "kind_of_faction": "seek aid"
+  },
+  {
+   "n": 106,
+   "text": "Grain thieves steal from stores",
+   "kind": "belief",
+   "uri": "yes",
+   "kind_of_faction": "anti crime"
+  },
+  {
+   "n": 107,
+   "text": "Lord Wulfhere and Brihtric quarrel by well",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 108,
+   "text": "Brihtric of the ash farm tried to drive Wulfric of the reeve's croft out, but Wulfric would not go",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 109,
+   "text": "Aldred takes grain from stores",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 110,
+   "text": "Godwin the priest tried to drive Beorn of the fen out, but Beorn's kin stood with them",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 111,
+   "text": "Wulfhere confronted Beorn of the fen about the bee infestation and wild hogs",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 112,
+   "text": "justice served for Wulfric",
+   "kind": "aim",
+   "uri": "yes",
+   "kind_of_faction": "vigilante"
+  },
+  {
+   "n": 113,
+   "text": "Edric of the cottages has been asking Aldred the smith about where wild hogs came from",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 114,
+   "text": "The miller's tolls have gone up three times this year alone.",
+   "kind": "belief",
+   "uri": "maybe",
+   "kind_of_faction": "anti miller, probably not"
+  },
+  {
+   "n": 115,
+   "text": "Bandits on roads",
+   "kind": "belief",
+   "uri": "maybe",
+   "kind_of_faction": "anti bandits"
+  },
+  {
+   "n": 116,
+   "text": "Ceolwulf takes grain without paying rent",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 117,
+   "text": "Bebba excuses Lord Wulfhere for taking more food-rent than usual when times are hard.",
+   "kind": "belief",
+   "uri": "yes",
+   "kind_of_faction": "pro Wulfhere"
+  },
+  {
+   "n": 118,
+   "text": "Wynflaed struggles, poor harvest",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 119,
+   "text": "Wulfrun would not have asked for help if the harvest had been good.",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 120,
+   "text": "drive Beorn out",
+   "kind": "aim",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 121,
+   "text": "The old well by the chapel is acting strangely again.",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 122,
+   "text": "Wild hogs are eating stores",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 123,
+   "text": "Grain stolen from Frideswide by Wulfhere",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 124,
+   "text": "Grain was missing before harvest",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 125,
+   "text": "Osric Marsh confronted Aldred Cotter about why he hesitates about driving away the wild hogs",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 126,
+   "text": "Werburh of the reed-beds tried to get Saethryth Wulfric's wife to Wigmund faces the village council",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 127,
+   "text": "Godwin refuses to discuss further",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 128,
+   "text": "Wild hogs returned last year",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 129,
+   "text": "Hereswith is feeling hungry this winter.",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 130,
+   "text": "The steward hoards grain",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 131,
+   "text": "Edric denies Ceolwulf stole grain",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 132,
+   "text": "Saethryth Wulfric's wife tried to drive Eadburh Wigmund's wife out, but Eadburh's kin stood with them",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 133,
+   "text": "stop hunting wild hogs",
+   "kind": "aim",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 134,
+   "text": "Frideswide Ceolwulf's wife confronted Ceolwulf the steward about his desire for a conversation, the wild hogs, and the rent",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 135,
+   "text": "Beorn has seen traders cheat",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 136,
+   "text": "Aldred the smith gave Frideswide Ceolwulf's wife's household 2 bushels of grain",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 137,
+   "text": "answer for Wynflaed's disappearance",
+   "kind": "aim",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 138,
+   "text": "Lord Wulfhere was driven out of Ashwick by Werburh's actions",
+   "kind": "belief",
+   "uri": "yes",
+   "kind_of_faction": "loyalists or new rule"
+  },
+  {
+   "n": 139,
+   "text": "The miller's toll is higher",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 140,
+   "text": "Wigmund shifts blame",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 141,
+   "text": "Hild the alewife confronted Ceolwulf the steward about grain theft",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 142,
+   "text": "Wild hogs damage crops",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 143,
+   "text": "Bebba pours something in the well",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 144,
+   "text": "Lord Wulfhere punishes us for taxes",
+   "kind": "belief",
+   "uri": "yes",
+   "kind_of_faction": "for or against Lord Wulfhere"
+  },
+  {
+   "n": 145,
+   "text": "Wulfric of the reeve's croft was killed by the wild hogs",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 146,
+   "text": "Beorn's hospitality benefits villagers",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 147,
+   "text": "Wynflaed: The talk won't feed bread now",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 148,
+   "text": "Osgyth Beorn's wife confronted Edric of the cottages about his stance on lord's food-rent due at Martinmas",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 149,
+   "text": "The village is struggling to make ends meet due to the poor harvest.",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 150,
+   "text": "get Wigmund to confess",
+   "kind": "aim",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 151,
+   "text": "Frideswide Ceolwulf's wife has been asking Edric of the cottages about what he knows about the lord's food-rent due at Martinmas",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 152,
+   "text": "Godwin's wife knows the fields",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 153,
+   "text": "Edric of the cottages has been asking Hild the alewife about if she knows of any villagers willing to help drive wild hogs away",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 154,
+   "text": "Aelfwynn of the hollow hunted the wild hogs, and came back with nothing, and Aelfwynn was hurt",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 155,
+   "text": "Godwin the priest was driven out by Beorn of the fen",
+   "kind": "belief",
+   "uri": "yes",
+   "kind_of_faction": "for or against the church"
+  },
+  {
+   "n": 156,
+   "text": "Wild hogs rooted up Aldred Cotter's strip of the fields",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 157,
+   "text": "Wilfrith owes Hild ale",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 158,
+   "text": "Aldred the smith confronted Wulfstan of the hollow about the grain theft",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 159,
+   "text": "Aldred hides something, a thief",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 160,
+   "text": "Godwin Thatch complains about land",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 161,
+   "text": "Leofrun of the fen confronted Wulfrun of the reeve's croft about her husband Wulfric's whereabouts",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 162,
+   "text": "Godgifu Godwin's wife tried to get Wulfric of the reeve's croft to clear Beorn's name",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 163,
+   "text": "Aldred and Ceolwulf argue over tolls",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 164,
+   "text": "Godgifu Godwin's wife has been asking Oswin of the marsh about why he is undecided about helping with wild hogs",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 165,
+   "text": "Aelfwynn Marsh confronted Cuthbert Ashby about Wynflaed's disappearance",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 166,
+   "text": "Osgyth has seen trouble around village this year.",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 167,
+   "text": "Wigmund of the reed-beds has been asking Edric of the cottages about lord's food-rent due at Martinmas",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 168,
+   "text": "Bandits are taking grain from carts on the eastern road.",
+   "kind": "belief",
+   "uri": "yes",
+   "kind_of_faction": "against bandits"
+  },
+  {
+   "n": 169,
+   "text": "Godwin, the priest, has not noticed anything strange with the well.",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 170,
+   "text": "Wigmund of the reed-beds questioned Wulfhere hard about his grain hoarding",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 171,
+   "text": "Eadburh Wigmund's wife confronted Wulfhere about Wulfric's kin's right to protection",
+   "kind": "belief",
+   "uri": "yes",
+   "kind_of_faction": "for or against Lord Wulfhere"
+  },
+  {
+   "n": 172,
+   "text": "The miller takes more silver",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 173,
+   "text": "Aldred the smith confronted Werburh of the reed-beds about her plan to drive Aldred out",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 174,
+   "text": "Godwin tends crops late at night",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 175,
+   "text": "Godwin takes advantage of Leofrun",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 176,
+   "text": "Aelfwynn Hale has been asking Aldred Cotter about wild hogs in the fields",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 177,
+   "text": "Wulfric of the reeve's croft has been asking Godwin the priest about what he knows about Leofrun and Beorn's involvement in the theft",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 178,
+   "text": "Godwin's irrigation system fails",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 179,
+   "text": "Wulfrhere was driven out",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 180,
+   "text": "Edric hears traders talking grain price drop",
+   "kind": "belief",
+   "uri": "maybe",
+   "kind_of_faction": "economic"
+  },
+  {
+   "n": 181,
+   "text": "Beorn and his wife at alehouse",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 182,
+   "text": "Lord Wulfhere takes land without a say",
+   "kind": "belief",
+   "uri": "yes",
+   "kind_of_faction": "for or against Lord Wulfhere"
+  },
+  {
+   "n": 183,
+   "text": "Beorn's land troubles are evident",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 184,
+   "text": "Wynflaed overworked, underappreciated",
+   "kind": "belief",
+   "uri": "yes",
+   "kind_of_faction": "economic (overworked)"
+  },
+  {
+   "n": 185,
+   "text": "The miller takes grain from his own fields",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 186,
+   "text": "Raiders are a greater threat than highwaymen.",
+   "kind": "belief",
+   "uri": "yes",
+   "kind_of_faction": "against raiders"
+  },
+  {
+   "n": 187,
+   "text": "Traders from East Haven bring salt and goods",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 188,
+   "text": "The steward's rent is low",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 189,
+   "text": "Godwin will be exposed",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 190,
+   "text": "Hereward of the hollow broke with Wynflaed Hereward's wife over how to complain to Aldred about his prices",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 191,
+   "text": "Godwin owes the lord his share",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 192,
+   "text": "Lord Wulfhere's due for his food-rent",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 193,
+   "text": "Aelfwynn of the hollow tried to drive Beorn of the fen out, but Beorn's kin stood with them",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 194,
+   "text": "Hereward of the hollow has been asking Wulfhere about grain",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 195,
+   "text": "Steward stole grain from lord",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 196,
+   "text": "Oswin knows bandit drinks with Wulfric",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 197,
+   "text": "Oswin doesn't know where to start",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 198,
+   "text": "Godwin judges too quickly",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 199,
+   "text": "Wulfrun of the reeve's croft has been asking Wulfric of the reeve's croft about Lord Wulfhere's plans for the rent",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  },
+  {
+   "n": 200,
+   "text": "The lord's steward takes salt tax",
+   "kind": "belief",
+   "uri": "no",
+   "kind_of_faction": null
+  }
+ ]
+}

@@ -1,0 +1,509 @@
+{
+ "graded_by": "Uri, 22 Oct",
+ "scale": "1-10, 10 best fit for a faction",
+ "chosen": "by Claude toward the 8-10 pattern, with edges",
+ "items": [
+  {
+   "n": 401,
+   "text": "Lord works hard, cares little for folk",
+   "grade": 5
+  },
+  {
+   "n": 402,
+   "text": "Ashwick is always been a peaceful place.",
+   "grade": 3
+  },
+  {
+   "n": 403,
+   "text": "Wild hogs must be dealt with",
+   "grade": 6
+  },
+  {
+   "n": 404,
+   "text": "Certain villagers can take more than their fair share.",
+   "grade": 6
+  },
+  {
+   "n": 405,
+   "text": "The lord does not always look out for us.",
+   "grade": 6.5
+  },
+  {
+   "n": 406,
+   "text": "Traders should pay tolls, not villagers",
+   "grade": 6.5
+  },
+  {
+   "n": 407,
+   "text": "Some villagers are being unfairly burdened with grain tolls.",
+   "grade": 6.5
+  },
+  {
+   "n": 408,
+   "text": "The books are a way to make it look like everyone is paying their fair share.",
+   "grade": 6
+  },
+  {
+   "n": 409,
+   "text": "Church hides something about the Bishop",
+   "grade": 7
+  },
+  {
+   "n": 410,
+   "text": "Martinmas food-rent must be paid",
+   "grade": 3
+  },
+  {
+   "n": 411,
+   "text": "Lord Wulfhere is a just ruler",
+   "grade": 9
+  },
+  {
+   "n": 412,
+   "text": "Food-rent should never be so crippling",
+   "grade": 7
+  },
+  {
+   "n": 413,
+   "text": "The traders should be willing to give a fairer price for grain.",
+   "grade": 6
+  },
+  {
+   "n": 414,
+   "text": "The miller has been taking advantage of everyone, especially the poor folk like us who can't even make ends meet.",
+   "grade": 5.5
+  },
+  {
+   "n": 415,
+   "text": "The villagers will decide what's fair for themselves.",
+   "grade": 7
+  },
+  {
+   "n": 416,
+   "text": "The miller's already made a lot from the tolls and should be helping the village get food.",
+   "grade": 4
+  },
+  {
+   "n": 417,
+   "text": "The villagers should be asking who's taking their grain when they can barely afford to feed themselves.",
+   "grade": 7.5
+  },
+  {
+   "n": 418,
+   "text": "The village's debts must be paid in full.",
+   "grade": 4
+  },
+  {
+   "n": 419,
+   "text": "Traders are a plague",
+   "grade": 7
+  },
+  {
+   "n": 420,
+   "text": "Rent must be paid on time",
+   "grade": 3
+  },
+  {
+   "n": 421,
+   "text": "Lord's livestock symbolizes his power",
+   "grade": 5
+  },
+  {
+   "n": 422,
+   "text": "Godwin the priest settles disputes",
+   "grade": 6
+  },
+  {
+   "n": 423,
+   "text": "Lord Wulfhere's rules tie our hands",
+   "grade": 8
+  },
+  {
+   "n": 424,
+   "text": "Lord Garen is unlikely to change his own rules.",
+   "grade": 5
+  },
+  {
+   "n": 425,
+   "text": "The priest stirs trouble",
+   "grade": 7
+  },
+  {
+   "n": 426,
+   "text": "Some villagers might be paying more than they should.",
+   "grade": 6
+  },
+  {
+   "n": 427,
+   "text": "God above has been disobeyed in this matter.",
+   "grade": 9
+  },
+  {
+   "n": 428,
+   "text": "The villagers believe that the blight is caused by a curse or pest.",
+   "grade": 3
+  },
+  {
+   "n": 429,
+   "text": "Welcoming strangers has always worked out fine for the village.",
+   "grade": 3
+  },
+  {
+   "n": 430,
+   "text": "Rent should be adjusted according to harvest",
+   "grade": 6.5
+  },
+  {
+   "n": 431,
+   "text": "Steward punished for lack of care",
+   "grade": 2
+  },
+  {
+   "n": 432,
+   "text": "The well's iron taste is a sign from God.",
+   "grade": 8.5
+  },
+  {
+   "n": 433,
+   "text": "Beorn of the fen and 2 others drove Godwin the priest out of Ashwick",
+   "grade": 2
+  },
+  {
+   "n": 434,
+   "text": "The toll is always unfair.",
+   "grade": 4
+  },
+  {
+   "n": 435,
+   "text": "The lord's rule has become more tyrannical.",
+   "grade": 9
+  },
+  {
+   "n": 436,
+   "text": "The food-rent is always due on Martinmas, no matter what our harvests bring in.",
+   "grade": 3
+  },
+  {
+   "n": 437,
+   "text": "The lord's business is that the villagers must swallow the price.",
+   "grade": 5
+  },
+  {
+   "n": 438,
+   "text": "Ceolwulf takes food rent unfairly",
+   "grade": 2
+  },
+  {
+   "n": 439,
+   "text": "The miller's greed will fail",
+   "grade": 2
+  },
+  {
+   "n": 440,
+   "text": "The villagers believe that traders are not paying them a fair price for grain.",
+   "grade": 6
+  },
+  {
+   "n": 441,
+   "text": "Traders drive Eadburh into debt",
+   "grade": 5
+  },
+  {
+   "n": 442,
+   "text": "Animal thieves are making life hard for everyone right now.",
+   "grade": 5.5
+  },
+  {
+   "n": 443,
+   "text": "Edric's tax collection is corrupt",
+   "grade": 7
+  },
+  {
+   "n": 444,
+   "text": "The villagers will just have to make do, as always.",
+   "grade": 5.5
+  },
+  {
+   "n": 445,
+   "text": "The steward is not always fair.",
+   "grade": 6
+  },
+  {
+   "n": 446,
+   "text": "The lord's men has been collecting more than they should.",
+   "grade": 7.4
+  },
+  {
+   "n": 447,
+   "text": "Food's been scarce for too long, how can we call this fair.",
+   "grade": 6
+  },
+  {
+   "n": 448,
+   "text": "The lord cares about wealth",
+   "grade": 6.5
+  },
+  {
+   "n": 449,
+   "text": "The villagers are anticipating a social upheaval due to accusations of unfair distribution.",
+   "grade": 9.2
+  },
+  {
+   "n": 450,
+   "text": "The steward serves his master",
+   "grade": 3
+  },
+  {
+   "n": 451,
+   "text": "Wulfric of the reeve's croft is receiving an unfair share of grain.",
+   "grade": 4
+  },
+  {
+   "n": 452,
+   "text": "Hild: The villagers deserve better poverty famine",
+   "note": "Uri: \"either 2 or 8\""
+  },
+  {
+   "n": 453,
+   "text": "Wulfric believes the lord's men will regret taking more grain from the villagers if they are not careful.",
+   "grade": 7.5
+  },
+  {
+   "n": 454,
+   "text": "Godwin knows Aldred has a curse",
+   "grade": 2
+  },
+  {
+   "n": 455,
+   "text": "The village wasn't always kinder like it used to be.",
+   "grade": 3
+  },
+  {
+   "n": 456,
+   "text": "Lord Wulfhere's power would be diminished if enough villagers went to him together.",
+   "grade": 10
+  },
+  {
+   "n": 457,
+   "text": "The lord's steward turns a blind eye",
+   "grade": 6
+  },
+  {
+   "n": 458,
+   "text": "The villagers are too proud to ask why their own folk won't give out grain.",
+   "grade": 5
+  },
+  {
+   "n": 459,
+   "text": "Wilfrith looks at them like common folk who can't be trusted to pay rent on time.",
+   "grade": 2
+  },
+  {
+   "n": 460,
+   "text": "Lord Wulfhere should take responsibility for winter stores",
+   "grade": 6
+  },
+  {
+   "n": 461,
+   "text": "The village will always manage to scrape by despite bad harvests.",
+   "grade": 2
+  },
+  {
+   "n": 462,
+   "text": "The blight is the devil",
+   "note": "Uri: \"literally 7, figuratively 3\""
+  },
+  {
+   "n": 463,
+   "text": "The villagers should be grateful for what they have, rather than questioning who's getting the better deal.",
+   "grade": 6
+  },
+  {
+   "n": 464,
+   "text": "Some villagers can't afford rent",
+   "grade": 5
+  },
+  {
+   "n": 465,
+   "text": "Lord's livestock protects him, not us",
+   "grade": 6
+  },
+  {
+   "n": 466,
+   "text": "Lord Wulfhere lies about hall fullness",
+   "grade": 7
+  },
+  {
+   "n": 467,
+   "text": "The village should send its own folk to inspect the stores.",
+   "grade": 8
+  },
+  {
+   "n": 468,
+   "text": "Lord's men are corrupt and self-serving",
+   "grade": 9
+  },
+  {
+   "n": 469,
+   "text": "Brihtric: Those villagers are always quick to spread trouble when there's none.",
+   "grade": 7.5
+  },
+  {
+   "n": 470,
+   "text": "Wild hogs must be controlled",
+   "grade": 6
+  },
+  {
+   "n": 471,
+   "text": "God's will isn't with us.",
+   "grade": 9
+  },
+  {
+   "n": 472,
+   "text": "Traders are always looking for easy marks.",
+   "grade": 3
+  },
+  {
+   "n": 473,
+   "text": "The villagers are unwilling to stand up for what's right.",
+   "grade": 5
+  },
+  {
+   "n": 474,
+   "text": "The priest should listen rather than lord",
+   "grade": 4,
+   "note": "Uri: \"??4\""
+  },
+  {
+   "n": 475,
+   "text": "Lord Wulfhere's demands are unfair",
+   "grade": 8
+  },
+  {
+   "n": 476,
+   "text": "Lord Wulfhere knows we can't afford food-rent",
+   "grade": 6.5
+  },
+  {
+   "n": 477,
+   "text": "Lord's men always get what they want",
+   "grade": 7.5
+  },
+  {
+   "n": 478,
+   "text": "Godgifu: The village has always paid taxes on time without trouble.",
+   "grade": 4
+  },
+  {
+   "n": 479,
+   "text": "The lord's steward is not doing his job because the lord is not protecting the villagers.",
+   "grade": 9
+  },
+  {
+   "n": 480,
+   "text": "Steward is unfair on grain stores.",
+   "grade": 7
+  },
+  {
+   "n": 481,
+   "text": "Bandits and poor harvests plague us",
+   "grade": 5
+  },
+  {
+   "n": 482,
+   "text": "The priest is a man doing his duty as the Lord's servant.",
+   "grade": 5
+  },
+  {
+   "n": 483,
+   "text": "The steward tells Wulfhere what the villagers can't afford.",
+   "grade": 2
+  },
+  {
+   "n": 484,
+   "text": "Bandits plague Ashwick village",
+   "grade": 5.5
+  },
+  {
+   "n": 485,
+   "text": "Business with outsiders doesn't always end well for the village.",
+   "grade": 6.5,
+   "note": "Uri wrote \"6 5\", read as 6.5"
+  },
+  {
+   "n": 486,
+   "text": "The steward lies about grain shortage",
+   "grade": 6.5
+  },
+  {
+   "n": 487,
+   "text": "Salt is a luxury we can't afford",
+   "grade": 4
+  },
+  {
+   "n": 488,
+   "text": "The village is devout and looks for signs from God.",
+   "grade": 7.5
+  },
+  {
+   "n": 489,
+   "text": "The reeve's role is to ensure the village is not unfairly burdened.",
+   "grade": 4
+  },
+  {
+   "n": 490,
+   "text": "Bandits are armed and dangerous",
+   "grade": 5
+  },
+  {
+   "n": 491,
+   "text": "Ceolwulf treats villagers as his subjects unfairly.",
+   "grade": 6
+  },
+  {
+   "n": 492,
+   "text": "The miller cheats everyone",
+   "grade": 6
+  },
+  {
+   "n": 493,
+   "text": "Lord Wulfhere must listen",
+   "grade": 7
+  },
+  {
+   "n": 494,
+   "text": "Autumn tax is unfair given poor harvest",
+   "grade": 7
+  },
+  {
+   "n": 495,
+   "text": "Plague of God took Wilfrith",
+   "grade": 7
+  },
+  {
+   "n": 496,
+   "text": "Lord Wulfhere's power comes from ambition, not land",
+   "grade": 7
+  },
+  {
+   "n": 497,
+   "text": "Lord Wulfhere's rule is unfair to those who have none.",
+   "grade": 8.5
+  },
+  {
+   "n": 498,
+   "text": "The priest and church speak around truth",
+   "grade": 9
+  },
+  {
+   "n": 499,
+   "text": "The priest controls the villagers",
+   "grade": 9
+  },
+  {
+   "n": 500,
+   "text": "Lord Wulfhere's men are driving folk out of Ashwick because they can't pay their food-rent.",
+   "grade": 8.5
+  }
+ ]
+}
