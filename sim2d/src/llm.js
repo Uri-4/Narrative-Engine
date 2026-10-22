@@ -12,7 +12,11 @@ export const LLM = {
   // background jobs can use another model: voice = villagers' lines in overheard talks; judge = extracting, shortening,
   // sorting and checking claims (null: LLM.model). Overnight test: a 7B for judging, the 3B for voices.
   voiceModel: null, judgeModel: null,
+  // a model call gives up after this long and counts as failed (22 Oct sweep: one that never came back held its place in the
+  // queue for good, and the run waited on it). Far above any real call, model reloads and a busy card included
+  timeoutS: 600,
 };
+const limit = s => typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(s * 1000) : undefined;
 
 // One Claude call. In the browser it goes through serve.py (/claude/messages), which adds the key; under node (tests)
 // it goes straight to the API with the key from ANTHROPIC_API_KEY or ~/.config/anthropic/key. Returns the text or null.
@@ -20,14 +24,14 @@ async function claude(system, messages, { max_tokens = 160, temperature = 0.8 } 
   const body = { system, messages, max_tokens, temperature };
   let res;
   if (typeof location !== 'undefined' && location.protocol.startsWith('http')) {
-    res = await fetch('/claude/messages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    res = await fetch('/claude/messages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: limit(90) });
   } else {
     const { readFileSync } = await import('node:fs'), { homedir } = await import('node:os');
     let key = process.env.ANTHROPIC_API_KEY;
     try { key ||= readFileSync(homedir() + '/.config/anthropic/key', 'utf8').trim(); } catch {}
     if (!key) return null;
     res = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
+      headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' }, signal: limit(90),
       body: JSON.stringify({ model: 'claude-haiku-5-5', ...body }) });
   }
   if (!res.ok) return null;
@@ -76,7 +80,7 @@ function pump() {
     if (!job) return;
     running++; inflight[job.model] = (inflight[job.model] || 0) + 1; note(job.model);   // (noted as sent, the order the card sees)
     LLM.calls = (LLM.calls || 0) + 1;   // load, for the world version's population governor (world/world.js)
-    fetch(LLM.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(job.body) })
+    fetch(LLM.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(job.body), signal: limit(LLM.timeoutS) })
       .then(res => res.json()).then(job.resolve, job.reject)
       .finally(() => { running--; inflight[job.model]--; pump(); });
   }
@@ -192,7 +196,7 @@ export async function embed(texts, model = 'mxbai-embed-large') {
     if (!onCpu()) note(model);
     LLM.busy++;
     const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model, input: model.startsWith('nomic') ? texts.map(t => 'clustering: ' + t) : texts, ...(onCpu() ? { options: { num_gpu: 0 } } : {}) }) }).then(r => r.json()).finally(() => { LLM.busy--; });
+      body: JSON.stringify({ model, input: model.startsWith('nomic') ? texts.map(t => 'clustering: ' + t) : texts, ...(onCpu() ? { options: { num_gpu: 0 } } : {}) }), signal: limit(LLM.timeoutS) }).then(r => r.json()).finally(() => { LLM.busy--; });
     count(`embed ${who}`, Date.now() - t0, r);
     return r.embeddings;
   } catch (e) {
