@@ -175,7 +175,7 @@ function told(enc, r, t1) {
   log();
 }
 const PARALLEL = Math.max(1, Number(args.parallel) || 2), flying = new Set();
-const play = { n: 0, chats: new Map(), last: null };
+const play = { n: 0, chats: new Map(), last: null, job: null };
 const t0 = Date.now(), callsBefore = 0;
 for (let i = 0; i < days * 1440; i++) {
   sim.step();
@@ -193,18 +193,28 @@ for (let i = 0; i < days * 1440; i++) {
     if (flying.size >= PARALLEL) await Promise.race(flying);
   }
   if (flying.size && (sim.t % MIND.every === 0 || sim.t % 1440 === 0 || i === days * 1440 - 1)) await Promise.all(flying);
-  // --play=DIR: a player turn every --play-every sim minutes by day (7:00-20:00); the clock holds while you talk (src/play.js)
-  if (args.play && !replay && sim.t % (Number(args['play-every']) || 180) === 0 && Math.floor(sim.t / 60) % 24 >= 7 && Math.floor(sim.t / 60) % 24 < 20) {
-    await Promise.all(flying);
-    const r = await playTurn(sim, cat, args.play, play.n++, play.chats, play.last, Number(args['play-wait']) || 180);   // (--play-wait: seconds before a turn passes)
-    if (r.timedOut) log(`   ☞ (turn ${play.n - 1}: no move in time, passed)`);
-    if (r.quit) break;
-    play.last = r;
-    // what you overheard (the turn file has it, and your stories so far: src/play.js; the stories are logged at the day's end)
-    { const st = JSON.parse(readFileSync(`${args.play}/turn-${play.n - 1}.json`, 'utf8'));
-      for (const o of st.overheard || []) log(`   ☞ overheard: ${o}`); }
-    for (const x of r.said || []) log(`   ☞ you → ${r.to}: ${x.you}\n   ☞ ${r.to?.split(' ')[0]}: ${x.them}${x.left ? ' [walks off]' : ''}${x.claims.length ? '\n' + x.claims.map(c => '     ⇒ ' + c).join('\n') : ''}`);
+  // --play=DIR: a player turn every --play-every sim minutes by day (7:00-20:00) (src/play.js). The clock runs on while you talk
+  // (Uri, 22 Oct: about 8-10 sim minutes pass in a chat), the villager held until it ends; one chat at a time. --play-pause: the old
+  // way, the clock holding for each turn
+  if (args.play && !replay && !play.job && sim.t % (Number(args['play-every']) || 180) === 0 && Math.floor(sim.t / 60) % 24 >= 7 && Math.floor(sim.t / 60) % 24 < 20) {
+    const pause = 'play-pause' in args;
+    if (pause) await Promise.all(flying);
+    const n = play.n++, tp = Date.now(), simAt = sim.t;
+    const job = playTurn(sim, cat, args.play, n, play.chats, play.last, Number(args['play-wait']) || 180, { hold: !pause }).then(r => {
+      play.ms = (play.ms || 0) + Date.now() - tp; play.turns = (play.turns || 0) + 1; play.simMin = (play.simMin || 0) + sim.t - simAt;
+      if (r.timedOut) log(`   ☞ (turn ${n}: no move in time, passed)`);
+      if (r.quit) play.quit = true;
+      play.last = r;
+      // what you overheard (the turn file has it, and your stories so far: src/play.js; the stories are logged at the day's end)
+      { const st = JSON.parse(readFileSync(`${args.play}/turn-${n}.json`, 'utf8'));
+        for (const o of st.overheard || []) log(`   ☞ overheard: ${o}`); }
+      for (const x of r.said || []) log(`   ☞ you → ${r.to}: ${x.you}\n   ☞ ${r.to?.split(' ')[0]}: ${x.them}${x.left ? ' [walks off]' : ''}${x.claims.length ? '\n' + x.claims.map(c => '     ⇒ ' + c).join('\n') : ''}`);
+      if ('timing' in args) log(`   ⏱ player turn ${n}: ${((Date.now() - tp) / 1000).toFixed(1)} s, ${sim.t - simAt} sim minutes passed`);
+    }).finally(() => { flying.delete(job); play.job = null; });
+    play.job = job; flying.add(job);
+    if (pause) await job;
   }
+  if (play.quit) break;
   if (sim.t % 1440 === 0) {
     if ('ab-from' in args) BIRTH.ab = sim.t / 1440 >= +args['ab-from'] ? (args.ab === 'retell' ? 'retell' : true) : false;
     record(sim.t / 1440);
@@ -314,7 +324,7 @@ savePlans(outPath());
 const out = outPath();
 const H = cat.holders();
 writeFileSync(out, JSON.stringify({
-  seed, days, args, BIRTH, secs: (Date.now() - t0) / 1000, topics: sim.topics,
+  seed, days, args, BIRTH, secs: (Date.now() - t0) / 1000, playTiming: { turns: play.turns || 0, secs: (play.ms || 0) / 1000, simMinutes: play.simMin || 0 }, topics: sim.topics,
   communal: sim.communal, catalogue: cat.list(), goneEntries: cat.goneEntries || [], rejected: cat.rejected, talks: cat.talks, holders: H, daily,
   minds: sim.mind || null, plots: sim.plots || [], threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], coastLog: sim.coastLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [], ledger: sim.ledger || [], secrets: sim.secrets || {}, fond: sim.fond || {}, influence: sim.influence || {},
   dispositions: sim.dispositions, agents: sim.agents.map(a => ({ id: a.id, name: a.name, role: a.role, family: a.family, gone: a.gone || null, goneAt: a.goneAt ?? null, hp: a.hp })),

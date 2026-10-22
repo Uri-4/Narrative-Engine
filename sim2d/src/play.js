@@ -47,7 +47,8 @@ export function playState(sim, cat, n, last) {
     setting: commonText(sim), saying: top, plots: live.map(p => `${p.aim} (${Object.keys(p.members).length})`), attention: sim.attention || {},
     overheard: overheard(sim, cat), yours: yourStories(sim, cat), last };
 }
-export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180) {
+// opts.hold (Uri, 22 Oct: the sim doesn't pause for the player): the villager stays where they are, in no other talk, until the chat ends
+export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180, opts = {}) {
   mkdirSync(dir, { recursive: true });
   writeFileSync(`${dir}/turn-${n}.json`, JSON.stringify(playState(sim, cat, n, last), null, 1));
   const file = `${dir}/move-${n}.json`;
@@ -70,6 +71,8 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180) {
   }
   const hist = chats.get(a.id) || []; chats.set(a.id, hist);
   const said = [];
+  if (opts.hold) { a.busy = 1e9; a.talkingWith = 'you'; }
+  try {
   for (const text of [].concat(mv.say || [])) {
     const off = await takeOffence(sim, a, text, hist), tone = toneNote(text, towardYou(sim, a.id));
     if (off.note) { tone.note = `${tone.note || ''} (${off.note})`.trim(); tone.maxTokens = off.maxTokens; }
@@ -80,5 +83,6 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180) {
     said.push({ you: text, them: reply, left: !!left, claims: (rec?.candidates || []).map(c => `${c.outcome}: ${c.label}${c.outcome === 'unsaid' ? ` [${c.why}]` : c.quote ? `  ← "${c.quote}"` : ''}`) });
     if (left) { leftYou(sim, a); break; }
   }
+  } finally { if (opts.hold && a.talkingWith === 'you') { a.busy = 0; a.talkingWith = -1; } }
   return { to: a.name, said, familiarity: +familiarity(sim, a.id).toFixed(2) };
 }
