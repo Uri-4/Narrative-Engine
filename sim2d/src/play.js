@@ -50,12 +50,13 @@ export function playState(sim, cat, n, last) {
 // opts.hold (Uri, 22 Oct: the sim doesn't pause for the player): the villager stays where they are, in no other talk, until the chat ends
 export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180, opts = {}) {
   mkdirSync(dir, { recursive: true });
+  const T = { start: Date.now() }, lap = k => { T[k] = (T[k] || 0) + Date.now() - (T.at || T.start); T.at = Date.now(); };   // (the speed audit: where a turn's seconds go)
   writeFileSync(`${dir}/turn-${n}.json`, JSON.stringify(playState(sim, cat, n, last), null, 1));
   const file = `${dir}/move-${n}.json`;
   // (never stuck: no move within waitS seconds is a pass, and the run goes on)
   for (let s = 0; !existsSync(file); s++) { if (s >= waitS * 10) return { said: [], timedOut: true }; await new Promise(r => setTimeout(r, 100)); }   // (checked every 0.1 s: it was every 1 s, up to 2.5 s idle a turn)
   await new Promise(r => setTimeout(r, 50));   // (the file written whole)
-  const mv = JSON.parse(readFileSync(file, 'utf8'));
+  const mv = JSON.parse(readFileSync(file, 'utf8')); lap('waitMove');
   if (mv.quit) return { quit: true };
   if (mv.pass || !mv.to) return { said: [] };
   const a = sim.agents.find(x => !x.gone && (x.name === mv.to || x.name.split(' ')[0] === mv.to || x.role === mv.to));   // (or by role: the same move on any seed)
@@ -74,15 +75,15 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180, opts 
   if (opts.hold) { a.busy = 1e9; a.talkingWith = 'you'; }
   try {
   for (const text of [].concat(mv.say || [])) {
-    const off = await takeOffence(sim, a, text, hist), tone = toneNote(text, towardYou(sim, a.id));
+    T.at = Date.now(); const off = await takeOffence(sim, a, text, hist), tone = toneNote(text, towardYou(sim, a.id)); lap('offence');
     if (off.note) { tone.note = `${tone.note || ''} (${off.note})`.trim(); tone.maxTokens = off.maxTokens; }
-    const reply = await villagerReply(a, chatSystem(sim, cat, a, { where: whereOf(a), turns: hist.length / 2 }), hist, text, tone);
+    const reply = await villagerReply(a, chatSystem(sim, cat, a, { where: whereOf(a), turns: hist.length / 2 }), hist, text, tone); lap('reply');
     const left = LLM.left;
     noteChat(sim, a.id, (off.feels && off.feels !== 'fine' && off.feels !== 'pleased') || left);   // (familiar.js)
-    const rec = await hearChat(sim, cat, a, [text, reply]);   // (walking off, they still heard it)
+    const rec = await hearChat(sim, cat, a, [text, reply]); lap('hear');   // (walking off, they still heard it)
     said.push({ you: text, them: reply, left: !!left, claims: (rec?.candidates || []).map(c => `${c.outcome}: ${c.label}${c.outcome === 'unsaid' ? ` [${c.why}]` : c.quote ? `  ← "${c.quote}"` : ''}`) });
     if (left) { leftYou(sim, a); break; }
   }
   } finally { if (opts.hold && a.talkingWith === 'you') { a.busy = 0; a.talkingWith = -1; } }
-  return { to: a.name, said, familiarity: +familiarity(sim, a.id).toFixed(2) };
+  return { to: a.name, said, familiarity: +familiarity(sim, a.id).toFixed(2), timing: Object.fromEntries(['waitMove', 'offence', 'reply', 'hear'].map(k => [k, +((T[k] || 0) / 1000).toFixed(1)])) };
 }

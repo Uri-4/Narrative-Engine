@@ -210,7 +210,7 @@ for (let i = 0; i < days * 1440; i++) {
       { const st = JSON.parse(readFileSync(`${args.play}/turn-${n}.json`, 'utf8'));
         for (const o of st.overheard || []) log(`   ☞ overheard: ${o}`); }
       for (const x of r.said || []) log(`   ☞ you → ${r.to}: ${x.you}\n   ☞ ${r.to?.split(' ')[0]}: ${x.them}${x.left ? ' [walks off]' : ''}${x.claims.length ? '\n' + x.claims.map(c => '     ⇒ ' + c).join('\n') : ''}`);
-      if ('timing' in args) log(`   ⏱ player turn ${n}: ${((Date.now() - tp) / 1000).toFixed(1)} s, ${sim.t - simAt} sim minutes passed`);
+      if ('timing' in args) log(`   ⏱ player turn ${n}: ${((Date.now() - tp) / 1000).toFixed(1)} s, ${sim.t - simAt} sim minutes passed${r.timing ? ` (${Object.entries(r.timing).map(([k, v]) => `${k} ${v} s`).join(', ')})` : ''}`);
     }).finally(() => { flying.delete(job); play.job = null; });
     play.job = job; flying.add(job);
     if (pause) await job;
