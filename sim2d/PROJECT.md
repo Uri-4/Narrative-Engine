@@ -432,18 +432,17 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
   made harder (t2 drove the lord out on day 1, f5 had 7 in 4 days); overlays from existing data (bubbles, intent / belief popups,
   status badges); the lab UI for authority and bladepoint (headless only so far).
 
-- *Factions (Uri, 22 Oct; src/factions.js, `FACTION`, all numbers PLACEHOLDER; headless `--factions=false`):* the larger movements,
-  a meme tier close to the setting (which factions there are is in the setting, so the player and everyone know). No model calls.
-  A belief faction forms when a charged belief is held firmly by a fifth of the adults (short of what everyone says) for 2 days
-  running, or a plot grows that big for as long (it outlives the plot while its members hold what started it). Standing factions
-  from the scenario: "the lord's men" (the lord, his household, the steward, the loyal; PLACEHOLDER lore, Uri's). Members are told
-  what is taken as true among them (the core and what most of them share, charged) and the leader's word (the leader's own charged
-  belief, sticking by the leader's sway × the member's credulity and loyalty). Joining only if the core suits one's temperament, or
-  at bladepoint (held by fear alone, recomputed at every look). Two at once allowed. Splitting as plots split ("Is L right to lead
-  them?": plots that came to nothing lend "astray"; whoever holds it firmly breaks away, others follow). Leaving quietly: no longer
-  holding the core. The leader is nudged toward the core's aim; a fellow's plan pulls harder. tests/factions/factions.mjs (no model).
-  **To review (Uri): the leadership rules** — the leader is who talks its memes up most (fading over 2 days) plus leading its plots
-  (2 tellings each); from 5 members a leader scoring 2+ is needed or the faction can't grow or raise plots; kept until overtaken.
+- *Factions (Uri, 22 Oct; src/factions.js, `--factions=false`), emergent:* a faction is what an ideological belief (how things
+  should be, who should hold power, for or against a power or institution: asked inside threadAim, no call of its own) becomes
+  once a strong thread's share of the village (MIND.hotShare) holds it for as long as a belief takes to become communal. An
+  entity with its own members (whoever holds it), beliefs (the core and the other ideological beliefs most members share), leader
+  (the most involved with its beliefs: tellings in talk, leading its plots; deposed when most members come to hold that they
+  lead astray, steps down when convinced of it; a few break away), steering (the leader's beliefs and goal press on each member by
+  the leader's sway × the member's loyalty, credulity and lack of a view of their own) and secrecy (each member's own, by
+  wariness and nerves). Knowledge of it is permeable (facts.js). Nothing written in: no standing or paired factions. Bladepoint
+  can force someone in, held by fear alone. tests/factions/factions.mjs (no model), tests/factions/ideal.mjs (calls only: which
+  beliefs and plot aims the model calls ideological, for Uri to judge). Open: a belief already in a faction's creed can form its
+  own faction too (two near-identical factions); Uri's call.
 
 - *The setting as knowledge (Uri, 22 Oct: "ledger is for events, setting is for knowledge; both permeable"; src/facts.js):* a fact
   is how things stand (who leads a faction, who collects the rent at whose word), with versions; the latest is the truth (the sim

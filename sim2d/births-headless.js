@@ -218,7 +218,7 @@ for (let i = 0; i < days * 1440; i++) {
     sim._told ||= new Set();
     for (const x of await updateMinds(sim, { seed, cat })) {
       if (x.faction) {   // (factions.js)
-        log(`   ⚑ ${cat.when(sim.t)} ` + (x.formed ? `a faction forms (${x.faction}): ${x.formed}, ${x.n}` : x.faded ? `faction ${x.faction} fades` : `${name(x.who)} ` + (x.joined ? `joins faction ${x.faction}` : x.left ? `leaves faction ${x.faction}` : x.split ? `⚡ breaks from faction ${x.split}, leading ${x.faction}` : x.follows != null ? `⚡ follows ${name(x.follows)} into faction ${x.faction}` : `now leads faction ${x.faction}`)));
+        log(`   ⚑ ${cat.when(sim.t)} ` + (x.formed ? `a faction forms (${x.faction}): ${x.formed}, ${x.n}` : x.faded ? `faction ${x.faction} fades` : `${name(x.who)} ` + (x.joined ? `joins faction ${x.faction}` : x.left ? `leaves faction ${x.faction}` : x.deposed ? `is deposed as leader of faction ${x.faction}` : x.steppedDown ? `steps down as leader of faction ${x.faction}` : x.split ? `⚡ breaks from faction ${x.split}, leading ${x.faction}` : x.follows != null ? `⚡ follows ${name(x.follows)} into faction ${x.faction}` : `now leads faction ${x.faction}`)));
         continue; }
       const key = x.who + (x.nudged || x.aim || x.joined || x.against || x.left || x.split || x.follows);
       if (sim._told.has(key)) continue; sim._told.add(key);
@@ -244,8 +244,8 @@ for (let i = 0; i < days * 1440; i++) {
       }).join('; '));
     }
     // ═ factions day D HH:MM · f1 "Wulfric's people" (core) lead NAME · 5: A, B… · creed: …; f2 …
-    { const fs = factionsShown(sim); if (fs.length) log(`═ factions ${cat.when(sim.t)} · ` + fs.map(f => `${f.id}${f.secret ? ' (secret)' : ''} "${f.name}" (${f.core}) lead ${f.leader || '-'} · ${f.members.length}: ${f.members.join(', ')}` +
-      (f.forced ? ` (${f.forced} at bladepoint)` : '') + (f.creed.length ? ` · creed: ${f.creed.join('; ')}` : '') + (f.word.length ? ` · the leader's word: ${f.word.join('; ')}` : '') + (f.plot ? ` · from ${f.plot}` : '')).join('; ')); }
+    { const fs = factionsShown(sim); if (fs.length) log(`═ factions ${cat.when(sim.t)} · ` + fs.map(f => `${f.id} "${f.name}" (${f.core}) lead ${f.leader || '-'} · ${f.members.length}: ${f.members.join(', ')}` +
+      (f.quiet ? ` (${f.quiet} keep it quiet)` : '') + (f.forced ? ` (${f.forced} at bladepoint)` : '') + (f.creed.length ? ` · creed: ${f.creed.join('; ')}` : '') + (f.word.length ? ` · the leader's word: ${f.word.join('; ')}` : '') + (f.plot ? ` · from ${f.plot}` : '')).join('; ')); }
     { const tr = (LLM.trace || []).slice(traceAt), sw = tr.filter((m, i) => i && m !== tr[i - 1]).length;
       timing.lookCalls = (timing.lookCalls || 0) + tr.length; timing.lookSwitches = (timing.lookSwitches || 0) + sw;
       if ('timing' in args && tr.length) log(`   ⏱ look ${cat.when(sim.t)}: ${tr.length} calls, ${sw} model switches (${tr.filter((m, i) => !i || m !== tr[i - 1]).map(m => m.split(/[:-]/)[0]).join('→')})`); }

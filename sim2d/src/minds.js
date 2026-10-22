@@ -426,7 +426,9 @@ export async function threadAim(label, opts = {}) {
     `4 to 10 words, starting with a verb and naming who it is about (no "them" or "their": name them). It might be finding out the truth, ` +
     `someone made to answer for it, someone stopped or driven out, a wrong put right, a name cleared, the village warned, or a danger ` +
     `or a pest got rid of, or two people wed or kept apart. Only finding out the truth if the truth is really in doubt.\n` +
-    `needs_others: does it need several villagers together?` }], { format: GOAL, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined });   // once per thread: the bigger model
+    `needs_others: does it need several villagers together?\n` +
+    `how_things_should_be: is the belief about how things should be in the village, or who should hold power, or for or against a power or institution? (Not a happening or a matter of fact.)` }], { format: GOAL, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined });   // once per thread: the bigger model
+  if (opts.out) opts.out.ideal = r?.how_things_should_be === true;   // (factions.js: an ideological belief can gather a faction; asked here, no call of its own)
   if (!r?.outcome?.trim()) return null;
   let aim = r.outcome.trim().replace(/\.$/, '').replace(/^to\s+/i, ''), who = r.who?.trim();
   if (!who || /^(none|no one|nobody)$/i.test(who)) who = null;
@@ -457,7 +459,7 @@ export async function threadAim(label, opts = {}) {
   if (!(opts.names || []).some(n => aim.startsWith(n))) aim = aim.charAt(0).toLowerCase() + aim.slice(1);
   return { aim, target: who, group: !!r.needs_others };
 }
-const GOAL = { type: 'object', properties: { who: { type: 'string' }, outcome: { type: 'string' }, needs_others: { type: 'boolean' } }, required: ['who', 'outcome', 'needs_others'] };
+const GOAL = { type: 'object', properties: { who: { type: 'string' }, outcome: { type: 'string' }, needs_others: { type: 'boolean' }, how_things_should_be: { type: 'boolean' } }, required: ['who', 'outcome', 'needs_others', 'how_things_should_be'] };
 export async function updateMinds(sim, opts = {}) {
   if (!MIND.on) return [];
   const k = MIND.every / 1440;
@@ -482,7 +484,8 @@ export async function updateMinds(sim, opts = {}) {
     if (share < hotShareOf(sim, cid) * MIND.nudgeShare / MIND.hotShare || !c || c.doubt || c.dull || c.gone || c.plan) continue;
     // one aim per thread, asked once: what someone who believes this would want done
     if (!(cid in sim.threadGoals)) {
-      const g0 = await threadAim(c.label, { ...opts, names: sim.agents.map(first) });
+      const o = {}, g0 = await threadAim(c.label, { ...opts, names: sim.agents.map(first), out: o });
+      (sim.ideal ||= {})[cid] = !!o.ideal;
       // (the same grounding as a plan said aloud: "prove himself superior" names no one and became p3's only plotline)
       const g = g0 && grounded(sim, g0.aim, { topic: t.id }) ? g0 : null;
       if (g0 && !g) (sim.unactionable ||= []).push({ t: sim.t, from: cid, aim: g0.aim, reason: 'not about anyone or the matter' });
