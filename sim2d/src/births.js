@@ -450,9 +450,14 @@ export function chatLines(said, reply, name) {
   const silent = !reply || reply === '...', all = sentences(said), mine = all.filter(x => !x.endsWith('?')).slice(0, 3), theirs = silent ? [] : sentences(reply).slice(0, 3);
   return [...(mine.length ? mine : all.length || /\?\s*$/.test(said) ? [] : [said]).map(x => `Stranger: ${x}`), ...(silent ? [] : theirs.length ? theirs : /\?\s*$/.test(reply) ? [] : [reply]).map(x => `${name}: ${x}`)];   // (t8: "Witchcraft?" → "Hild practices witchcraft")
 }
-export function hearChat(sim, cat, agent, [said, reply], trace) {
-  return voice(sim, cat, { t: sim.t, speaker: 'you', listener: agent.id, topic: sim.topics[0].id, kind: 'street', trace,
-    dialogue: chatLines(said, reply, first(agent)).join('\n') });
+// one exchange [said, reply], or several [[said, reply], …] read in one go (22 Oct speed audit: a player turn's two exchanges each
+// went through extraction and the claim-check line; now once). rec.pairLines: how many lines each exchange gave, in order
+export async function hearChat(sim, cat, agent, pairs, trace) {
+  const list = Array.isArray(pairs[0]) ? pairs : [pairs], parts = list.map(([said, reply]) => chatLines(said, reply, first(agent)));
+  const rec = await voice(sim, cat, { t: sim.t, speaker: 'you', listener: agent.id, topic: sim.topics[0].id, kind: 'street', trace,
+    dialogue: parts.flat().join('\n') });
+  if (rec) rec.pairLines = parts.map(p => p.length);
+  return rec;
 }
 
 export async function voice(sim, cat, enc) {

@@ -80,10 +80,15 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180, opts 
     const reply = await villagerReply(a, chatSystem(sim, cat, a, { where: whereOf(a), turns: hist.length / 2 }), hist, text, tone); lap('reply');
     const left = LLM.left;
     noteChat(sim, a.id, (off.feels && off.feels !== 'fine' && off.feels !== 'pleased') || left);   // (familiar.js)
-    const rec = await hearChat(sim, cat, a, [text, reply]); lap('hear');   // (walking off, they still heard it)
-    said.push({ you: text, them: reply, left: !!left, claims: (rec?.candidates || []).map(c => `${c.outcome}: ${c.label}${c.outcome === 'unsaid' ? ` [${c.why}]` : c.quote ? `  ← "${c.quote}"` : ''}`) });
+    said.push({ you: text, them: reply, left: !!left, claims: [] });
     if (left) { leftYou(sim, a); break; }
   }
+  // what was said, all exchanges read in one go (walking off, they still heard it); each claim told under the exchange it came from
+  T.at = Date.now();
+  const rec = said.length ? await hearChat(sim, cat, a, said.map(x => [x.you, x.them])) : null; lap('hear');
+  const ends = (rec?.pairLines || []).reduce((acc, n) => [...acc, (acc.at(-1) || 0) + n], []);
+  for (const c of rec?.candidates || []) { const k = Math.max(0, ends.findIndex(e => (c.line || 1) <= e));
+    said[Math.min(k, said.length - 1)]?.claims.push(`${c.outcome}: ${c.label}${c.outcome === 'unsaid' ? ` [${c.why}]` : c.quote ? `  ← "${c.quote}"` : ''}`); }
   } finally { if (opts.hold && a.talkingWith === 'you') { a.busy = 0; a.talkingWith = -1; } }
   return { to: a.name, said, familiarity: +familiarity(sim, a.id).toFixed(2), timing: Object.fromEntries(['waitMove', 'offence', 'reply', 'hear'].map(k => [k, +((T[k] || 0) / 1000).toFixed(1)])) };
 }
