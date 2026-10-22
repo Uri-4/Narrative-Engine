@@ -61,6 +61,9 @@ export const RICH = { name: 'Ashwick, a richer setting (placeholder)',
     `This year: the wheat blighted in the low fields and the harvest was poor, so a hungry winter is coming. Bandits have been raiding the eastern road; ` +
     `a cart of salt never arrived. Traders from the east passed through before harvest. The miller raised his toll. ` +
     `The old well by the chapel has started to taste of iron. Widow Thorne's cow died in the night.`,
+  // the groups and places the setting names, by the name villagers and the model call them (minds.js entitiesOf; Uri, 22 Oct:
+  // entities named in code, the list variable: a setting declares its own)
+  entities: ['the miller', 'the bandits', 'the traders from the east', "the lord's men", 'the church', 'the mill', 'the well by the chapel', 'the village stores', 'the eastern road'],
 };
 
 // No topics either: only the village, its people and the world line in llm.js. Villagers talk about whatever is on

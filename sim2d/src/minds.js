@@ -443,7 +443,16 @@ export async function threadAim(label, opts = {}) {
   // MIND.aimWording 'change' (22 Oct): the old wording's first option, finding out the truth, came back for nearly every belief
   // ("The miller takes advantage of villagers", "The lord's men took grain") and was dropped as vague; this one asks what
   // they'd want changed and puts the truth last (tests/minds/aimwording.mjs)
-  const r = MIND.aimWording === 'change' ? await generate([{ role: 'user', content: `In a medieval village, many people now believe: "${label}"\n\n` +
+  // MIND.aimWording 'entities' (Uri, 22 Oct: give entities a name in code and have the model use it; the examples list nerfs
+  // the answer): no examples; who is one of the entities code knows (opts.entities), so the aim's target is known in code
+  const ents = MIND.aimWording === 'entities' && opts.entities?.length ? opts.entities : null;
+  const r = ents ? await generate([{ role: 'user', content: `In a medieval village, many people now believe: "${label}"\n\n` +
+    `Some of them are sure enough to want something to come of it. What would they want to come of it?\n` +
+    `who: whom or what it is about, by the name in this list: ${ents.join(', ')}; or "none". ` +
+    `outcome: what the believers want, as they would put it, 4 to 10 words, starting with a verb and calling who it is about by that name.\n` +
+    `needs_others: does it need several villagers together?` }],
+    { format: { ...GOAL, properties: { ...GOAL.properties, who: { type: 'string', enum: [...ents, 'none'] } } }, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined })
+  : MIND.aimWording === 'change' ? await generate([{ role: 'user', content: `In a medieval village, many people now believe: "${label}"\n\n` +
     `Some of them are sure enough to want something to come of it. What would they want changed?\n` +
     `who: the person or group it is about, by name, or "none". outcome: the change the believers want, as they would put it, 4 to 10 ` +
     `words, starting with a verb and naming who it is about (no "them" or "their": name them): someone made to answer for it, ` +
@@ -465,7 +474,7 @@ export async function threadAim(label, opts = {}) {
   // "see them punished" with who = Piers → "see Piers punished"
   // ...and "clear his name" → "clear Giles Ashby's name"; an aim that still doesn't say who gets "about <who>" ("find out the truth")
   // (who is sometimes the whole belief: used only when it's a name or two; named means any of its words is in the aim)
-  if (who && who.split(/\s+/).length > 3) who = null;
+  if (who && who.split(/\s+/).length > 3 && !ents) who = null;   // (an entity's name from the list is kept whatever its length)
   const names = who ? who.toLowerCase().split(/\s+/).filter(w => w.length > 2 && !['the', 'and'].includes(w)) : [];
   if (who && !names.some(w => aim.toLowerCase().includes(w.replace(/s$/, '')))) {
     const was = aim;
@@ -516,7 +525,9 @@ export async function updateMinds(sim, opts = {}) {
     gate('belief: held widely enough');
     // one aim per thread, asked once: what someone who believes this would want done
     if (!(cid in sim.threadGoals)) {
-      const g0 = await threadAim(c.label, { ...opts, names: sim.agents.map(first) });
+      const ents = entitiesOf(sim);
+      const g0 = await threadAim(c.label, { ...opts, names: sim.agents.map(first), entities: ents.map(e => e.name) });
+      if (g0?.target) g0.targetId = ents.find(e => e.name === g0.target)?.id ?? null;   // (the entity in code, with aimWording 'entities')
       // (the same grounding as a plan said aloud: "prove himself superior" names no one and became p3's only plotline)
       const g = g0 && grounded(sim, g0.aim, { topic: t.id, claim: c.label }) ? g0 : null;
       if (g0 && !g) (sim.unactionable ||= []).push({ t: sim.t, from: cid, aim: g0.aim, reason: 'not about anyone or the matter' });
@@ -559,6 +570,19 @@ export async function updateMinds(sim, opts = {}) {
 //     code judges the answer: someone real, and a change in words of its own. The moves listed are the sim's real ones.
 // Scored on real aims from w20-w22: tests/minds/actionable.mjs. Asked once per aim (cached)
 const plainMove = t => t.replace(/\{person\}/g, 'someone').replace(/\{kind\}/g, 'a kind of beast').replace(/\{about\}/g, 'a matter').replace(/\{place\}/g, 'a place');
+// everything a belief or an aim can be about, each with one name in code, as it stands now (Uri, 22 Oct): the living adults,
+// their households, the offices someone holds, the creatures about, the factions standing (MIND.factionName, set by
+// factions.js when it's loaded: a faction's name follows its leader, its id stays) and the setting's own groups and places
+// (scenario.entities). [{ id, name }]; the model is asked to use the name, and code reads the id back
+export function entitiesOf(sim) {
+  const live = sim.agents.filter(a => !a.gone && a.role !== 'child' && a.role !== 'stranger');
+  return [...live.map(a => ({ id: `a${a.id}`, name: a.name })),
+    ...[...new Set(live.map(a => a.family).filter(Boolean))].map(h => ({ id: `h:${h}`, name: `the ${h} household` })),
+    ...live.filter(a => ['lord', 'steward', 'priest', 'smith', 'tavernkeeper', 'reeve'].includes(a.role)).map(a => ({ id: `a${a.id}`, name: `the ${a.role}` })),
+    ...(MIND.targets?.(sim) || []).map(t => ({ id: `c:${t}`, name: t })),
+    ...(MIND.factionName ? (sim.factions || []).filter(f => f.status !== 'faded').map(f => ({ id: f.id, name: MIND.factionName(sim, f) })) : []),
+    ...(sim.scenario?.entities || []).map(e => ({ id: `s:${e}`, name: e }))];
+}
 // what an aim may name: villagers' first names, households, the kinds of creature about (MIND.targets: "the wild hogs" → hog/hogs)
 export function namesIn(sim, aim) {
   const people = sim.agents.filter(a => !a.gone).map(a => a.name.split(' ')[0]), houses = [...new Set(sim.agents.map(a => a.family).filter(Boolean))];
