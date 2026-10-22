@@ -313,7 +313,7 @@ if (cat.rejected.length) {
 }
 // --out=name (into runs/), --out=runs/x.json, or an absolute path
 function outPath() { const o = String(args.out || `births-seed${seed}-${days}d`).replace(/\.json$/, ""); return o.startsWith("/") ? `${o}.json` : `runs/${o.replace(/^runs\//, "")}.json`; }   // (a declaration: the daily checkpoint saves before this line runs)
-save();
+// (saved once, above: the printout changes nothing, and a second save wrote the whole run again, 22 Oct sweep)
 // --plan-log: each planner call as one JSONL line (runs/<out>-plans.jsonl), with what came of it: the goal's later objectives
 // got, met or given up, and how often the player engaged with its meme family
 function savePlans(out) {

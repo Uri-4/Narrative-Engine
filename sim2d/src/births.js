@@ -335,9 +335,10 @@ function settingNow(sim, text) {
   for (const fix of sim.settingFix || []) text = fix(text);
   return text;
 }
-export const world = sim => settingNow(sim, sim.scenario.world || WORLD) + (sim.scenario.lore ? `\nPeople: ${peopleText(sim.agents)}.` : '') + (sim.communal.length ? `\nWhat everyone in Ashwick says: ${sim.communal.map(f => f.label).join('; ')}.` : '') +
+export const world = sim => { const common = commonText(sim);   // (worked out once: it reads the whole ledger)
+  return settingNow(sim, sim.scenario.world || WORLD) + (sim.scenario.lore ? `\nPeople: ${peopleText(sim.agents)}.` : '') + (sim.communal.length ? `\nWhat everyone in Ashwick says: ${sim.communal.map(f => f.label).join('; ')}.` : '') +
   // what has happened that nearly everyone knows (the ledger, ledger.js); the rest only those who know it are told
-  (commonText(sim) ? `\nWhat everyone knows has happened: ${commonText(sim)}.` : '');
+  (common ? `\nWhat everyone knows has happened: ${common}.` : ''); };
 const PLACE = { sought: 'where the first of them sought the other out', street: 'in the lane', family: 'at home', tavern: 'in the alehouse', manor: 'at the hall', smithy: 'at the smithy', sermon: 'after the sermon' };
 
 // Freeze both people's temperament + beliefs at the moment they meet, so the sim can keep running
@@ -842,8 +843,9 @@ async function assess(sim, cat, rec, x, A, B, who_, opts) {
     if (why) return reinvent(sim, cat, cand, near.entry, `judge: ${why}`);
   }
   // the same claim in other words ("The miller's tolls have increased recently" / "…raising his tolls unfairly"): close
-  // in meaning though few words are shared. The LLM still decides.
-  if (BIRTH.sorting === 'meaning') {
+  // in meaning though few words are shared. The LLM still decides. (Only asked with the same-claim judge on: off, the whole
+  // catalogue was embedded and compared for each claim and the answer thrown away, 22 Oct sweep)
+  if (BIRTH.sorting === 'meaning' && BIRTH.sameJudge) {
     const m = await (cat.meaning ||= new Meaning(sim)).nearestClaim(cat, cand.label);
     if (m && m.score >= BIRTH.meaningSame && m.entry !== near.entry) {
       cand.nearMeaning = { id: m.entry.id, label: m.entry.label, score: +m.score.toFixed(2) };
