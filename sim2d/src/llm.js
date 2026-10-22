@@ -153,12 +153,26 @@ export async function villagerReply(agent, system, history, playerText, tone = {
 // the chat calls. Returns null on failure.
 // model: another embedding model (mxbai-embed-large for telling a meme from a different one: births.js dupEmbed); nomic takes a task prefix
 // (Uri, 21 Oct: mxbai only; nomic dropped, its bars retuned on real cases: tests/memes/retune.mjs)
+// (22 Oct, the speed audit) every model call counted by the code that made it: calls, seconds, model loads, tokens out
+LLM.stats = {};
+function caller() {
+  const fr = (new Error().stack || '').split('\n').slice(3).find(l => !/llm\.js|node:internal/.test(l)) || '';
+  const m = fr.match(/at (?:async )?([\w.$<>]+) \(.*\/([\w-]+\.m?js):\d+/) || fr.match(/\/([\w-]+\.m?js):(\d+)/);
+  return m ? (m[2] && isNaN(m[2]) ? `${m[2]}:${m[1]}` : `${m[1]}`) : '?';
+}
+function count(key, ms, r) {
+  const x = (LLM.stats[key] ||= { calls: 0, secs: 0, loads: 0, loadSecs: 0, outTok: 0 });
+  x.calls++; x.secs += ms / 1000; x.outTok += r?.eval_count || 0;
+  if ((r?.load_duration || 0) > 5e8) { x.loads++; x.loadSecs += r.load_duration / 1e9; }   // (over half a second: a model was (re)loaded)
+}
 export async function embed(texts, model = 'mxbai-embed-large') {
+  const t0 = Date.now(), who = caller();
   try {
     const url = LLM.url.replace(/api\/chat$/, 'api/embed');
     note(model); LLM.busy++;
     const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ model, input: model.startsWith('nomic') ? texts.map(t => 'clustering: ' + t) : texts }) }).then(r => r.json()).finally(() => { LLM.busy--; });
+    count(`embed ${who}`, Date.now() - t0, r);
     return r.embeddings;
   } catch (e) {
     return null;
@@ -167,10 +181,12 @@ export async function embed(texts, model = 'mxbai-embed-large') {
 
 // meta: an object to fill with what Ollama reports (tokens in and out, milliseconds reading the prompt and writing), for --timing
 export async function generate(messages, { format, temperature = 0.7, seed, model, max, meta } = {}) {
+  const t0 = Date.now(), who = caller();
   try {
     // (a thinking model, qwen3: thinking off, or every answer writes its reasoning first, slow and outside the format)
     const m = model || LLM.model;
     const r = await post({ model: m, stream: false, messages, format, ...(/^qwen3|deepseek-r1/.test(m) ? { think: false } : {}), options: { temperature, seed, ...(max ? { num_predict: max } : {}) } });
+    count(`${(model || LLM.model).split(':')[0]} ${who}`, Date.now() - t0, r);
     if (meta) Object.assign(meta, { inTok: r.prompt_eval_count || 0, outTok: r.eval_count || 0, readMs: (r.prompt_eval_duration || 0) / 1e6, writeMs: (r.eval_duration || 0) / 1e6, loadMs: (r.load_duration || 0) / 1e6 });
     const text = r.message.content.trim();
     return format ? JSON.parse(text) : text;

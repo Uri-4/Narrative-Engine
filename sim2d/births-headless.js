@@ -281,6 +281,9 @@ for (let i = 0; i < days * 1440; i++) {
 
 if (timing.talks) {
   console.log(`\ntiming: ${timing.talks} talks, ${(timing.total / timing.talks / 1000).toFixed(1)} s each`);
+  // (the speed audit) every model call by the code that made it, the costliest first
+  console.log('\nmodel calls by caller (calls · seconds · model loads · tokens out):');
+  for (const [k, x] of Object.entries(LLM.stats).sort((a, b) => b[1].secs - a[1].secs)) console.log(`  ${k.padEnd(44)} ${String(x.calls).padStart(5)} · ${x.secs.toFixed(0).padStart(5)} s · ${x.loads} loads (${x.loadSecs.toFixed(0)} s) · ${x.outTok} tok`);
   if (timing.lookN) console.log(`minds looks (moods, nudges, family settling, planning): ${timing.lookN}, ${(timing.looks / 1000).toFixed(0)} s in all, ${(timing.looks / timing.lookN / 1000).toFixed(1)} s each (minds ${(timing.lookParts[0] / 1000).toFixed(0)} s, family settling ${(timing.lookParts[1] / 1000).toFixed(0)} s, planning ${(timing.lookParts[2] / 1000).toFixed(0)} s) · wall ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   const llm = Object.values(timing.steps).reduce((s, [ms]) => s + ms, 0);
   for (const [k, [ms, n, inT, outT, rd, wr]] of Object.entries(timing.steps).sort((a, b) => b[1][0] - a[1][0]))
@@ -325,7 +328,7 @@ savePlans(outPath());
 const out = outPath();
 const H = cat.holders();
 writeFileSync(out, JSON.stringify({
-  seed, days, args, BIRTH, secs: (Date.now() - t0) / 1000, playTiming: { turns: play.turns || 0, secs: (play.ms || 0) / 1000, simMinutes: play.simMin || 0 }, topics: sim.topics,
+  seed, days, args, BIRTH, secs: (Date.now() - t0) / 1000, llmStats: LLM.stats, playTiming: { turns: play.turns || 0, secs: (play.ms || 0) / 1000, simMinutes: play.simMin || 0 }, topics: sim.topics,
   communal: sim.communal, catalogue: cat.list(), goneEntries: cat.goneEntries || [], rejected: cat.rejected, talks: cat.talks, holders: H, daily,
   minds: sim.mind || null, plots: sim.plots || [], threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], coastLog: sim.coastLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [], ledger: sim.ledger || [], secrets: sim.secrets || {}, fond: sim.fond || {}, influence: sim.influence || {},
   dispositions: sim.dispositions, agents: sim.agents.map(a => ({ id: a.id, name: a.name, role: a.role, family: a.family, gone: a.gone || null, goneAt: a.goneAt ?? null, hp: a.hp })),
