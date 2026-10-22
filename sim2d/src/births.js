@@ -125,8 +125,11 @@ export const BIRTH = {
                           // seed of doubt, not an error; the memory keeper decides if it grows. Off also skips the two side calls.
   clashLimit: 0.62,
   clashLean: 0.4,         // a clash needs both claims at least this far from the middle of the topic's scale, on opposite sides       // neuroticism above this lets someone hold a belief that clashes with one they have
-  turns: 'turn-by-turn',  // each line is its own call, as that villager ('one-shot': one call writes both sides; it leaked
-                          // each one's private beliefs to the other, added stage directions and bent people out of character)
+  turns: 'one-shot',      // one call writes both sides ('turn-by-turn': each line its own call, as that villager). One call was
+                          // dropped once: it leaked each one's private beliefs to the other, added stage directions and bent
+                          // people out of character. Back 22 Oct for speed (Uri: that problem is gone), PROMPTS.dialogue
+                          // rewritten with each speaker's whole part: a sim day 580 → 503 s; the A/B on 44 talks (runs/ab-turns,
+                          // tests/talk/ab.py) 92 claims kept against 99, 53% leaning interesting against 51%, none softened
   blind: true,            // extractor sees topics but not known claims (shown them, it copied them verbatim)
   judge: false,           // ask the LLM whether the claim fits the person. Off: it said yes to 61 of 63 claims overnight, often
                           // with a reason arguing the opposite; in-character tests were near chance (10/15 in, 8/15 out passed).
@@ -137,17 +140,23 @@ export const BIRTH = {
 // Every prompt the pipeline sends is built here, so the bench can show the exact text before anything runs.
 export const showPrompt = messages => messages.map(m => `[${m.role}]\n${m.content}`).join('\n\n');
 export const PROMPTS = {
-  dialogue: (sim, A, B, topic, kind, who_) => [
-    { role: 'system', content: 'You write short, plain dialogue for a medieval village simulation. Output only the spoken lines, each as "Name: words". No narration, no stage directions.' },
-    { role: 'user', content:
-      `${world(sim)}\n\n${who_(A.id)}\n${who_(B.id)}\n\n` +
-      `They meet ${PLACE[kind] || 'about the village'} and talk about ${topicWords(topic)}. ` +
-      `Write 4 to 6 short lines, alternating, starting with ${first(A)}. Each speaks from their own temperament and what they hold, ` +
-      `and reacts to what the other says. They may put two things together, guess at a cause, or blame someone, ` +
-      `but only in ways that suit who they are.` +
-      (BIRTH.nudge ? ` They should not just repeat what they already hold: at some point one of them voices a thought of their own ` +
-        `that goes beyond it (a suspicion, a connection, a guess about who is to blame or what comes next), in words that fit who they are.` : '') },
-  ],
+  // one call writes the whole talk (BIRTH.turns 'one-shot'; rewritten 22 Oct, the speed audit, to carry everything the
+  // turn-by-turn prompt gives each speaker): each one's own part, in their own "you", then the talk
+  dialogue: (sim, A, B, topic, kind, who_) => {
+    const part = (me, other) => [`── ${first(me)}'s own mind ("you" here is ${first(me)}) ──`, `You are ${who_(me.id)}`,
+      BIRTH.thoughts ? `On your mind, privately: ${thoughts(sim, me)} Never say this outright; let it shape what you say, what you notice and whom you blame.` : '',
+      BIRTH.retell ? retellText(sim, me) : '', nameLine(sim, me.id), [mindText(sim, me), stepNow(sim, me, other)].filter(Boolean).join(' '), ageVoice(me.age)].filter(Boolean).join('\n');
+    const told = !BIRTH.retell && BIRTH.hearsay ? hearsay(sim, topic) : '';
+    return [
+      { role: 'system', content: `${world(sim)}\n\nYou write what two villagers say to each other, each from their own mind only. Output only the spoken lines, each as "Name: words". No narration, no stage directions.` },
+      { role: 'user', content: `${part(A, B)}\n\n${part(B, A)}\n\n` + (told ? `${told} Either may take this up, add to it, twist it, or push back on it, as suits them.\n\n` : '') +
+        `${A.name} and ${B.name} meet ${PLACE[kind] || 'in the village'} and talk about ${topicWords(topic)}. ` +
+        `Write exactly ${BIRTH.lines} lines, alternating, starting with ${first(A)}. Each speaks to the other as "you", never about them in the third person, ` +
+        `and knows only their own mind above, not the other's. Each line is one or two short sentences of plain speech, as someone of their age and temperament, ` +
+        `from what they hold, reacting to what the other just said. Talk about particular people and things: what they saw, heard or suspect of someone, not general sayings about life. ` +
+        `They may guess at a cause or blame someone, if it suits them.` + (BIRTH.nudge ? ` Neither just repeats what they already hold; if a thought of their own comes to them, they say it.` : '') },
+    ];
+  },
   // turn by turn: the model is ONE villager, sees only their own temperament and beliefs, the other's name
   // and job, and the conversation so far
   turn: (sim, me, other, topic, kind, who_, sofar) => [
@@ -471,6 +480,15 @@ export async function voice(sim, cat, enc) {
 
   // the turn-by-turn voicing, line by line, into lines
   async function turns(lines) {
+    if (BIRTH.turns === 'one-shot') {   // (one call for the whole talk: their lines, by name, alternating as written)
+      const out = await ask('write the conversation', PROMPTS.dialogue(sim, A, B, topic, enc.kind, who_), { ...opts, temperature: 0.9, max: 80 * BIRTH.lines });
+      for (const l of (out || '').split('\n')) {
+        const m = l.replace(/^\*+|\*+(?=:)/g, '').trim().match(/^([^:]{1,40}):\s*(.+)$/), me = m && [A, B].find(p => m[1].trim().toLowerCase().startsWith(first(p).toLowerCase()));
+        const words = me && m[2].replace(/\([^)]*\)|\*[^*]*\*/g, ' ').replace(/^["“]|["”]$/g, '').replace(/\s+/g, ' ').trim();
+        if (words && lines.length < BIRTH.lines) lines.push(`${first(me)}: ${words}`);
+      }
+      return;
+    }
     for (let i = 0; i < BIRTH.lines; i++) {
       const me = i % 2 ? B : A, other = i % 2 ? A : B;
       const said = await ask(`line ${i + 1}: ${first(me)}`, PROMPTS.turn(sim, me, other, topic, enc.kind, who_, lines), { ...opts, temperature: 0.9 });
@@ -482,7 +500,7 @@ export async function voice(sim, cat, enc) {
   }
   // 1. voice (enc.dialogue, if given, is used as-is: for testing the later steps on a known exchange)
   if (enc.dialogue) rec.dialogue = enc.dialogue;
-  else if (BIRTH.turns === 'turn-by-turn') {
+  else {
     const lines = rec.partial = [];   // (shown as they come: the lab's villager card)
     await turns(lines);
     rec.dialogue = lines.join('\n'); delete rec.partial;
@@ -492,15 +510,17 @@ export async function voice(sim, cat, enc) {
       // (which switch is flipped: BIRTH.ab 'noteworthy' (true, the first) or 'retell')
       // ('voice:<model>': the same talk voiced by another model, LLM.voiceModel; extraction stays as it is)
       const vm = typeof BIRTH.ab === 'string' && BIRTH.ab.startsWith('voice:') ? BIRTH.ab.slice(6) : null;
-      const flip = vm ? [LLM, 'voiceModel'] : BIRTH.ab === 'retell' ? [BIRTH, 'retell'] : [LEDGER, 'noteworthy'], was = flip[0][flip[1]]; flip[0][flip[1]] = vm || !was;
+      // ('turns': the same talk written the other way, one call or line by line)
+      const flip = vm ? [LLM, 'voiceModel'] : BIRTH.ab === 'retell' ? [BIRTH, 'retell'] : BIRTH.ab === 'turns' ? [BIRTH, 'turns'] : [LEDGER, 'noteworthy'], was = flip[0][flip[1]];
+      const now = flip[0][flip[1]] = vm || (flip[1] === 'turns' ? (was === 'one-shot' ? 'turn-by-turn' : 'one-shot') : !was);
       const alt = [], knownAlt = [A, B].map(x => x.id === 'you' ? '' : knownText(sim, x.id));
       try { await turns(alt); } finally { flip[0][flip[1]] = was; }
-      rec.ab = { flipped: flip[1], [flip[1]]: vm || !was, noteworthy: flip[1] === 'noteworthy' ? !was : LEDGER.noteworthy, dialogue: alt.join('\n'), knownAlt, known: [A, B].map(x => x.id === 'you' ? '' : knownText(sim, x.id)) };
+      rec.ab = { flipped: flip[1], [flip[1]]: now, noteworthy: flip[1] === 'noteworthy' ? !was : LEDGER.noteworthy, dialogue: alt.join('\n'), knownAlt, known: [A, B].map(x => x.id === 'you' ? '' : knownText(sim, x.id)) };
       const xt2 = alt.length ? await ask('extract claims (quoted, A/B)', PROMPTS.extractQuote(rec.ab.dialogue), { ...opts, temperature: 0.1, max: 90 * alt.length }) : null;
       const un2 = [], x2 = xt2 ? await quoted(sim, { ...rec, dialogue: rec.ab.dialogue }, xt2, un2) : { lines: [] };
       rec.ab.claims = x2.lines.map(l => ({ claim: l.claim, quote: l.quote })); rec.ab.unsaid = un2.map(u => ({ claim: u.label, why: u.why }));
     }
-  } else rec.dialogue = await ask('write the conversation', PROMPTS.dialogue(sim, A, B, topic, enc.kind, who_), { ...opts, temperature: 0.9 });
+  }
   if (!rec.dialogue) { rec.outcome = 'failed'; return rec; }
   Object.defineProperty(rec, 'voicedAt', { value: Date.now(), enumerable: false });   // (the lab shows a talk as live for a while after; not saved)
   // Small models run long; keep the first six spoken lines by these two people.

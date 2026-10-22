@@ -40,8 +40,9 @@ if ('quote' in args) BIRTH.quote = args.quote !== 'false';   // the extractor qu
 // --noteworthy: the most noteworthy events a villager knows go in their prompt, not the newest (ledger.js); --ab: each talk voiced
 // again the other way, beside it (births.js BIRTH.ab; tests/talk/ab.py reads them)
 if ('noteworthy' in args) LEDGER.noteworthy = args.noteworthy !== 'false';
-const abMode = () => args.ab === 'retell' || String(args.ab).startsWith('voice:') ? args.ab : args.ab !== 'false';   // (--ab=voice:<model>: voiced again by that model)
+const abMode = () => args.ab === 'retell' || args.ab === 'turns' || String(args.ab).startsWith('voice:') ? args.ab : args.ab !== 'false';   // (--ab=voice:<model>: voiced again by that model)
 if ('ab' in args) BIRTH.ab = abMode();
+if (args.turns) BIRTH.turns = args.turns === 'one' ? 'one-shot' : args.turns;   // --turns=one-shot: one call writes the whole talk (births.js PROMPTS.dialogue)
 // --retell: what a speaker passes on is what they hold, told their way, never against what they know (retell.js)
 if ('retell' in args) BIRTH.retell = args.retell !== 'false';   // (--ab-from=N: only from sim day N, when there's something in the ledger to tell)
 if ('director' in args) BIRTH.director = true;

@@ -17,8 +17,8 @@ dirn = [a-b for a, b in zip(I, D)]; dot = lambda a, b: sum(x*y for x, y in zip(a
 ms = sorted(dot(v, dirn) for v in mv); bar = ms[len(ms)//2]   # the marks' median: above it leans "interesting"
 talks = [t for t in d['talks'] if t.get('ab') and t.get('dialogue')]
 FLIP = next((t['ab'].get('flipped', 'noteworthy') for t in d['talks'] if t.get('ab')), 'noteworthy')
-on = lambda t: t['ab'][FLIP]   # the A/B version had the switch on (the real one off), or the other way
-OFF, ON = ('newest', 'noteworthy') if FLIP == 'noteworthy' else ('as now', 'retell') if FLIP == 'retell' else ('llama3.2:3b', next(t['ab']['voiceModel'] for t in d['talks'] if t.get('ab')))
+on = lambda t: t['ab'][FLIP] not in (False, None, 'turn-by-turn')   # the A/B version had the switch on (the real one off), or the other way
+OFF, ON = ('newest', 'noteworthy') if FLIP == 'noteworthy' else ('as now', 'retell') if FLIP == 'retell' else ('line by line', 'one call') if FLIP == 'turns' else ('llama3.2:3b', next(t['ab']['voiceModel'] for t in d['talks'] if t.get('ab')))
 sides = {OFF: [], ON: []}; uns = {OFF: 0, ON: 0}; pairs = []
 for t in talks:
     real = [c['label'] for c in t.get('candidates', []) if c.get('label') and c.get('outcome') in ('born', 'duplicate', 'restated', 'pending')]
