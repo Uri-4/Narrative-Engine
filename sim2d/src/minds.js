@@ -355,11 +355,10 @@ export async function readMind(name, lines, opts = {}) {
 
 // a villager takes up a goal: kept if stronger than the one they have; a group goal joins (or starts) a plotline
 const TRIVIAL_OBJ = /\b(aware|knows?|told|informed|heard|learns?|understands?)\b.*\b(desire|wish|want|intention|request|plan|concern|feeling|need|hope)s?\b/i;
-// (Uri, 21 Oct: "speak with X" is not a goal: goals need to be actionable) an aim that is only a word with someone is a step
+// (Uri, 22 Oct: "speaking to may be an aim": no longer refused; kept for tests and logs) an aim that is only a word with someone
 export const TALK_ONLY = /^(go and |go to )?(speak|talk|have a word|chat|ask|tell|complain|mention it)\b(?!.*\b(into|to give|to stop|to pay|to leave|to return)\b)/i;   // ("talk Wulfric into giving grain" is a goal)
 export async function setGoal(sim, id, g) {
   const m = mindOf(sim, id);
-  if (!g.vs && !g.match && TALK_ONLY.test(g.aim || '')) return false;
   // (m3: "Beorn is right to Godwin's land measured", "Osgyth is right to Beorn fed") an aim with no verb, a state wanted, is to see it so
   if (/^[A-Z]/.test(g.aim || '')) g = { ...g, aim: `see ${g.aim}` };
   // no courting someone of one's own sex (the user, 19 Oct: no same-sex relationships in this setting)

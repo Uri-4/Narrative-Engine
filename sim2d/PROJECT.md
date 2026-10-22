@@ -478,6 +478,13 @@ for opposed factions around one person and story after the turning point.
   tell the aim changes from quote and authority. The question for Uri if quote is the cause: some of A's drama grew from claims
   nobody quite said.
 
+- *E4 (world with `--quote=false --auth=false`; `runs/suite-ADE4.score`), totals A4 / D4 / E4:* plots 32 / 15 / 32 (of 2+: 16 / 7 / 15),
+  joined 102 / 10 / 29, goals met 23 / 12 / 26, deeds 22 / 5 / 10, deaths 11 / 1 / 2, nudges 129 / 54 / 106, claims 1765 / 1194 / 1527.
+  **Quote and authority together account for the drop in plots and nudges** (Uri's guess: the extractor). Quote drops claims
+  nobody quite said, some of them made-up accusations that had been fuel (21-22 Oct: mutation lost at extraction; to come back
+  on purpose, in retelling). This suite doesn't split quote from authority (its "another household" wording moved the hungry from
+  stealing to asking). The rest (joins, deeds, deaths) is partly the aim work, partly A's mass joins to one plot (42, 44).
+
 **Next:** settle the drop above; a longer suite (4-5 days) to see whether fewer aims means fewer plots; planner split, generating ahead, learning track
 (not started, §6).
 
