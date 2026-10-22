@@ -485,10 +485,12 @@ export async function voice(sim, cat, enc) {
     // claims read from it with the quote extractor, nothing of it reaching the sim)
     if (BIRTH.ab) {
       // (which switch is flipped: BIRTH.ab 'noteworthy' (true, the first) or 'retell')
-      const flip = BIRTH.ab === 'retell' ? [BIRTH, 'retell'] : [LEDGER, 'noteworthy'], was = flip[0][flip[1]]; flip[0][flip[1]] = !was;
+      // ('voice:<model>': the same talk voiced by another model, LLM.voiceModel; extraction stays as it is)
+      const vm = typeof BIRTH.ab === 'string' && BIRTH.ab.startsWith('voice:') ? BIRTH.ab.slice(6) : null;
+      const flip = vm ? [LLM, 'voiceModel'] : BIRTH.ab === 'retell' ? [BIRTH, 'retell'] : [LEDGER, 'noteworthy'], was = flip[0][flip[1]]; flip[0][flip[1]] = vm || !was;
       const alt = [], knownAlt = [A, B].map(x => x.id === 'you' ? '' : knownText(sim, x.id));
       try { await turns(alt); } finally { flip[0][flip[1]] = was; }
-      rec.ab = { flipped: flip[1], [flip[1]]: !was, noteworthy: flip[1] === 'noteworthy' ? !was : LEDGER.noteworthy, dialogue: alt.join('\n'), knownAlt, known: [A, B].map(x => x.id === 'you' ? '' : knownText(sim, x.id)) };
+      rec.ab = { flipped: flip[1], [flip[1]]: vm || !was, noteworthy: flip[1] === 'noteworthy' ? !was : LEDGER.noteworthy, dialogue: alt.join('\n'), knownAlt, known: [A, B].map(x => x.id === 'you' ? '' : knownText(sim, x.id)) };
       const xt2 = alt.length ? await ask('extract claims (quoted, A/B)', PROMPTS.extractQuote(rec.ab.dialogue), { ...opts, temperature: 0.1, max: 90 * alt.length }) : null;
       const un2 = [], x2 = xt2 ? await quoted(sim, { ...rec, dialogue: rec.ab.dialogue }, xt2, un2) : { lines: [] };
       rec.ab.claims = x2.lines.map(l => ({ claim: l.claim, quote: l.quote })); rec.ab.unsaid = un2.map(u => ({ claim: u.label, why: u.why }));

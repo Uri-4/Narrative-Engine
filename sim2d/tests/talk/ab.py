@@ -18,7 +18,7 @@ ms = sorted(dot(v, dirn) for v in mv); bar = ms[len(ms)//2]   # the marks' media
 talks = [t for t in d['talks'] if t.get('ab') and t.get('dialogue')]
 FLIP = next((t['ab'].get('flipped', 'noteworthy') for t in d['talks'] if t.get('ab')), 'noteworthy')
 on = lambda t: t['ab'][FLIP]   # the A/B version had the switch on (the real one off), or the other way
-OFF, ON = ('newest', 'noteworthy') if FLIP == 'noteworthy' else ('as now', 'retell')
+OFF, ON = ('newest', 'noteworthy') if FLIP == 'noteworthy' else ('as now', 'retell') if FLIP == 'retell' else ('llama3.2:3b', next(t['ab']['voiceModel'] for t in d['talks'] if t.get('ab')))
 sides = {OFF: [], ON: []}; uns = {OFF: 0, ON: 0}; pairs = []
 for t in talks:
     real = [c['label'] for c in t.get('candidates', []) if c.get('label') and c.get('outcome') in ('born', 'duplicate', 'restated', 'pending')]
