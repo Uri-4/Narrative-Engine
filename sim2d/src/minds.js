@@ -25,6 +25,7 @@ import { drinkText } from './drink.js';
 import { heftOf, isLord } from './lord.js';
 import { MEME, planCharge, pull, chargeLook, progressPull, moodPull } from './memes.js';
 import { FACTION, factionLook, factionText, fellows } from './factions.js';
+import { factsText } from './facts.js';
 
 export const MIND = {
   on: false,
@@ -168,6 +169,8 @@ export function mindText(sim, a) {
   if (m.memory.length) out.push(`Lately: ${m.memory.map(x => x.text).join(' ')}`);
   const known = knownText(sim, a.id);
   if (known) out.push(`What you know has happened: ${known}.`);
+  const facts = factsText(sim, a.id);
+  if (facts) out.push(facts);   // (facts.js: how things stand, as they know it, beyond what everyone knows)
   const fac = factionText(sim, a);
   if (fac) out.push(fac);   // (factions.js: theirs, taken as true among them, and others they know of)
   const kept = secretsText(sim, a.id);
@@ -1156,7 +1159,7 @@ export function slips(sim, rec) {
     if (!hit) continue;
     const [topic, sec] = hit, x = y === rec.a ? rec.b : rec.a, e = sim.ledger?.find(l => l.id === sec.entry);
     delete sim.secrets[y][topic];
-    if (e && sim.agents[x]) { know(e, x, 'was told', sim.t); sim.whisper(x, sec.claim, MIND.newsWitness, 'was told'); }
+    if (e && sim.agents[x]) { know(e, x, 'was told', sim.t, sim); sim.whisper(x, sec.claim, MIND.newsWitness, 'was told'); }
     remember(sim, y, `On ${when(sim.t)} you let slip to ${sim.agents[x]?.name || 'the stranger'}: ${sec.text}.`);
     if (sim.agents[x]) remember(sim, x, `On ${when(sim.t)} ${sim.agents[y].name} let slip: ${sec.text}.`);
     out.push({ who: y, to: x, secret: sec.text });

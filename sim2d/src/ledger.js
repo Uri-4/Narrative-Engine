@@ -10,6 +10,7 @@
 // Only goal-level entries that nearly everyone knows go into the setting (LEDGER.common): what the village as a whole
 // knows has happened, not who asked whom what.
 // PLACEHOLDER thresholds, the designer's call.
+import { learn } from './facts.js';
 export const LEDGER = {
   common: 0.9,     // share of adults who must know an entry for it to be in the setting, as common knowledge...
   commonIntense: 0.5,   // ...falling to this for the most intense (intensityOf): the user, 17 Oct, "lower the bar for setting in
@@ -37,7 +38,8 @@ export function record(sim, { kind, level = 'step', text, who = [], claim = null
   sim.pushLog?.({ t: sim.t, kind: 'ledger', entry: e.id, text });
   return e;
 }
-export function know(e, id, how, t) { if (!e.known[id]) { e.known[id] = { how, t }; return true; } return false; }
+// (facts.js: knowing an event teaches the facts it carries)
+export function know(e, id, how, t, sim = null) { if (!e.known[id]) { e.known[id] = { how, t }; if (sim && e.facts) for (const k of e.facts) learn(sim, k, id, how); return true; } return false; }
 const adults = sim => sim.agents.filter(a => !a.gone && a.role !== 'child');
 
 // who has come to hold an entry's news since the last look: they know it now, by hearing. Returns [[id, entry]] newly known.
@@ -50,7 +52,7 @@ export function hearLedger(sim, view, share) {
     for (const a of adults(sim)) {
       if (e.known[a.id]) continue;
       const h = view(a.id, c.topic).held.find(x => x.root === e.claim);
-      if (h && h.w >= share && know(e, a.id, 'heard', sim.t)) out.push([a.id, e]);
+      if (h && h.w >= share && know(e, a.id, 'heard', sim.t, sim)) out.push([a.id, e]);
     }
   }
   return out;

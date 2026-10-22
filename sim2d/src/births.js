@@ -24,6 +24,7 @@ import { MEME, childOf, chargeLook, chargeOf, pull, noteAttention, noteMet, atte
 import { MIND, mindText, hearMinds, mindOf, stepNow, stepMeeting, standingOf, voiceWeight, slips } from './minds.js';
 import { commonText } from './ledger.js';
 import { noteSaid } from './factions.js';
+import { commonFactsText } from './facts.js';
 
 // What's going round: on a question, its answers by how many hold them; in open talk, the village's most-held new stories
 // (born full strength). From the last hourly snapshot, under the watched rule.
@@ -325,7 +326,8 @@ function settingNow(sim, text) {
 }
 export const world = sim => settingNow(sim, sim.scenario.world || WORLD) + (sim.scenario.lore ? `\nPeople: ${peopleText(sim.agents)}.` : '') + (sim.communal.length ? `\nWhat everyone in Ashwick says: ${sim.communal.map(f => f.label).join('; ')}.` : '') +
   // what has happened that nearly everyone knows (the ledger, ledger.js); the rest only those who know it are told
-  (commonText(sim) ? `\nWhat everyone knows has happened: ${commonText(sim)}.` : '');   // (factions are there by their events, once widely known: factions.js)
+  (commonText(sim) ? `\nWhat everyone knows has happened: ${commonText(sim)}.` : '') +
+  (commonFactsText(sim) ? `\nHow things stand, as everyone knows: ${commonFactsText(sim)}.` : '');   // (facts.js: the rest only to those who know it)
 const PLACE = { sought: 'where the first of them sought the other out', street: 'in the lane', family: 'at home', tavern: 'in the alehouse', manor: 'at the hall', smithy: 'at the smithy', sermon: 'after the sermon' };
 
 // Freeze both people's temperament + beliefs at the moment they meet, so the sim can keep running

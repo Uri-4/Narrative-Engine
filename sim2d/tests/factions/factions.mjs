@@ -39,7 +39,7 @@ check('it is an event in the ledger', (s.ledger || []).some(e => e.kind === 'fac
 const txt = factionText(s, s.agents[ids[0]]);
 check('a member\'s prompt carries what is taken as true among them', /taken as true that: the miller cheats the village; the lord takes too much/.test(txt), txt);
 { const { world } = await import(R + 'births.js'), { factionsKnown } = await import(R + 'factions.js');
-  check('the lord\'s men are setting lore, known to all from the start', /the lord's men stand together/.test(world(s)));
+  check('the lord\'s men are setting lore, known to all from the start', /How things stand, as everyone knows: .*leads the lord's men/.test(world(s)), world(s).split('How things stand')[1]);
   check('a new faction is not in the setting until widely known', !/miller cheats/.test(world(s).split('What everyone knows')[1] || ''));
   check('its members know of it; one outside who hasn\'t heard does not', factionsKnown(s, ids[0]).includes(f) && !factionsKnown(s, rest[8].id).includes(f));
   check('nor does the player, until they hear of it', !factionsKnown(s, 'you').includes(f)); }

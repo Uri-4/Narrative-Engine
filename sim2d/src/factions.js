@@ -34,7 +34,7 @@ import { record } from './ledger.js';
 import { chargeOf, familyOf } from './memes.js';
 import { appealFor } from './appeal.js';
 import { complyChance, AUTH, holderOf } from './authority.js';
-import { isCommon } from './ledger.js';
+import { setFact, carry, knowsFact } from './facts.js';
 
 export const FACTION = {
   on: true,
@@ -124,17 +124,28 @@ function found(sim, core, ids, extra = {}) {
   f.secret = extra.secret ?? secretOf(sim, f);
   return f;
 }
-function event(sim, cat, f, kind, text, by, known = null, lore = false) {
+// how the faction stands, as a fact (facts.js): who leads them, or that they've drifted apart. Its members know it at once (as
+// a secret, for a secret faction); others learn it by coming to know an event that carries it. A standing faction's is lore
+const cap = t => t[0].toUpperCase() + t.slice(1);
+function stand(sim, f) {
+  const key = `faction:${f.id}`, L = f.leader != null ? sim.agents[f.leader] : null;
+  const text = f.status === 'faded' ? `${cap(them(sim, f))} have drifted apart` : L ? `${L.name} leads ${them(sim, f)}` : `${cap(them(sim, f))} have come together`;
+  setFact(sim, key, text, { known: Object.fromEntries(ids_(f).map(k => [k, 'with them'])), secret: !!f.secret, lore: !!f.standing, ended: f.status === 'faded' });
+  return key;
+}
+function event(sim, cat, f, kind, text, by) {
+  const key = stand(sim, f);
   const e = record(sim, { kind: 'faction', level: 'goal', text, who: ids_(f),
-    known: known || Object.fromEntries(ids_(f).map(k => [k, 'with them'])), cause: { faction: f.id, what: kind } });
-  if (!lore) spreadEvent(sim, cat, e, by, `What are ${factionName(sim, f)} after?`, f.core);   // (lore is known, not a belief to argue)
+    known: Object.fromEntries(ids_(f).map(k => [k, 'with them'])), cause: { faction: f.id, what: kind } });
+  carry(sim, e, [key]);   // (whoever comes to know of it learns how they stand)
+  spreadEvent(sim, cat, e, by, `What are ${factionName(sim, f)} after?`, f.core);
   // a secret faction's members keep it to themselves (minds.js: never passed on, unless it slips)
   const topic = e.claim && sim.baseClaims.get(e.claim)?.topic;
   if (f.secret && topic) for (const k of ids_(f)) { ((sim.secrets ||= {})[k] ||= {})[topic] = { entry: e.id, claim: e.claim, text: e.text, t: sim.t }; e.known[k].secret = true; }
   return e;
 }
 // the factions a villager (or the player, 'you') knows of: from what they know of its events, or the setting
-export const factionsKnown = (sim, id) => live(sim).filter(f => f.status === 'live' && (f.members[id] || (sim.ledger || []).some(e => e.kind === 'faction' && e.cause?.faction === f.id && (e.known[id] || isCommon(sim, e)))));
+export const factionsKnown = (sim, id) => live(sim).filter(f => f.status === 'live' && (f.members[id] || knowsFact(sim, `faction:${f.id}`, id)));
 // splitting, as a plot splits (minds.js planQuestions, breakAway)
 function leadQuestion(sim, cat, f) {
   if (!cat || f.leader == null || f.q?.leader === f.leader) return f.q;
@@ -175,8 +186,7 @@ export function factionLook(sim, opts = {}) {
     const f = found(sim, null, [], { standing: s, name: s.name });
     for (const a of people) if (belongs(sim, cat, f, a.id, true)) f.members[a.id] = { t: sim.t, how: 'sworn to it' };
     f.leader = headOf(sim, f) ?? null; f.status = ids_(f).length >= 2 ? 'live' : 'faded';
-    if (f.status === 'live') event(sim, cat, f, 'formed', `${f.leader != null ? sim.agents[f.leader].name + ' and ' : ''}${s.name} stand together`, f.leader ?? ids_(f)[0],
-      Object.fromEntries(people.map(a => [a.id, f.members[a.id] ? 'with them' : 'heard'])), true);   // (lore: known to all from the start)
+    if (f.status === 'live') stand(sim, f);   // (lore: known to all from the start, a fact, not a belief to argue)
   }
   // from plots: a plot grown as big as a faction, for as long
   for (const p of (sim.plots || []).filter(p => !p.vs)) {
@@ -215,7 +225,7 @@ export function factionLook(sim, opts = {}) {
     }
     // a leader: a standing faction's head while here; else the best scorer clearing the bar, kept until overtaken
     const head = headOf(sim, f);
-    if (head != null && f.members[head]) { if (f.leader !== head) { f.leader = head; out.push({ faction: f.id, who: head, leads: true }); } }
+    if (head != null && f.members[head]) { if (f.leader !== head) { f.leader = head; stand(sim, f); out.push({ faction: f.id, who: head, leads: true }); } }
     else {
       const best = ids.map(k => [k, leadScore(sim, f, k)]).sort((x, y) => y[1] - x[1])[0];
       const cur = f.leader != null && f.members[f.leader] ? leadScore(sim, f, f.leader) : -1;
@@ -265,6 +275,7 @@ export function factionLook(sim, opts = {}) {
     }
     // said back among their own
     for (const k of ids) for (const c of f.creed) sim.whisper(k, c, FACTION.hold, 'among their own');
+    if (f.status === 'live') stand(sim, f);   // (how they stand, kept current for its members: a new leader, the old one gone)
     // formed: an event
     if (was === 'forming' && n >= need) {
       f.status = 'live';

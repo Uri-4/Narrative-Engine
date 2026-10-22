@@ -445,6 +445,15 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
   **To review (Uri): the leadership rules** — the leader is who talks its memes up most (fading over 2 days) plus leading its plots
   (2 tellings each); from 5 members a leader scoring 2+ is needed or the faction can't grow or raise plots; kept until overtaken.
 
+- *The setting as knowledge (Uri, 22 Oct: "ledger is for events, setting is for knowledge; both permeable"; src/facts.js):* a fact
+  is how things stand (who leads a faction, who collects the rent at whose word), with versions; the latest is the truth (the sim
+  acts on it), and each villager knows the version they heard: one who hasn't heard of a change still thinks the old way. Those
+  in it know at once; others learn it by coming to know an event that carries it (ledger.js know: hearing the news, a slip).
+  Common knowledge (known, not kept secret, by FACTS.bar = 0.6 of adults; lore always) goes into everyone's setting; the rest only
+  into the prompts of those who know it. **The setting-level filter (`isCommonFact`) is to be reworked (Uri).** Factions' and
+  powers' standings are facts now (a power change was known to everyone at once; now to the two in it, then by the news).
+  The ledger stays ground truth: only who knows what is permeable. tests/facts/facts.mjs (no model).
+
 **For Uri (decisions):** the labels in tests/minds/plans.json, tests/extractor/said.json and the hand
 judgements behind the quote numbers; relayed flags not built: defeat persistence (latent factions, NARRATIVE_LAYER_BRIEF §2),
 a broad shared grievance for factions to gather around (t6's 19-member faction gathered around a junk aim that 8148d82 removed),
