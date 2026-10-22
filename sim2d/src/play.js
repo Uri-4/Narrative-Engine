@@ -10,7 +10,7 @@ import { chatSystem, toneNote, takeOffence, leftYou } from './chat.js';
 import { hearChat } from './births.js';
 import { commonText, record } from './ledger.js';
 import { remember } from './minds.js';
-import { threaten, command } from './authority.js';
+import { threaten, command, silence } from './authority.js';
 const when = t => `day ${Math.floor(t / 1440)}`;
 import { towardYou, noteChat, familiarity } from './familiar.js';
 
@@ -65,8 +65,9 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180, opts 
   if (mv.threaten || mv.command) {
     const r = mv.threaten ? threaten(sim, 'you', a.id, mv.threaten) : await command(sim, 'you', a.id, mv.command);
     const seen = sim.agents.filter(o => !o.gone && o.id !== a.id && Math.hypot(o.x - a.x, o.y - a.y) < 6).map(o => o.id);
-    record(sim, { kind: mv.threaten ? 'threaten' : 'command', level: 'goal', harm: !!mv.threaten, text: r.text, who: [a.id],
+    const e = record(sim, { kind: mv.threaten ? 'threaten' : 'command', level: 'goal', harm: !!mv.threaten, text: r.text, who: [a.id],
       known: { ...Object.fromEntries(seen.map(k => [k, 'saw it'])), [a.id]: 'was there' } });
+    if (mv.threaten && r.yes && r.kind === 'quiet') silence(sim, a.id, 'you', e, mv.threaten);   // (PROPOSED: authority.js)
     remember(sim, a.id, `On ${when(sim.t)} ${r.text}.`);
     return { to: a.name, did: mv.threaten ? 'threaten' : 'command', result: r.yes ? 'yes' : 'no', text: r.text };
   }

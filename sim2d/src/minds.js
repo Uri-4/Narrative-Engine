@@ -164,6 +164,7 @@ export function mindText(sim, a) {
   if (n && !(n.from && sim.baseClaims.get(n.from)?.gone)) out.push(n.event ? `${n.why}. Some in your place would want to ${n.aim}.` : `You are sure that ${n.why.replace(/\.$/, '')}. Some who think so want to ${n.aim}.`);   // (no "say so": the wording alone steers the model, the user, 19 Oct)
   if (m.side?.length) out.push(`You also mean to ${m.side.map(x => x.aim).join(', and to ')}, when you can.`);   // (side aims)
   if (sim.foodText) out.push(sim.foodText(a));   // their household's grain, the food-rent, their hunger, the village's (food.js)
+  if (sim.authText?.(a)) out.push(sim.authText(a));   // a grudge they bear for a threat (authority.js)
   if (m.memory.length) out.push(`Lately: ${m.memory.map(x => x.text).join(' ')}`);
   const known = knownText(sim, a.id);
   if (known) out.push(`What you know has happened: ${known}.`);
@@ -205,6 +206,9 @@ export function departed(sim, id, how) {
   sim.planQueue?.delete(id);
   // (a step that names them can't be done now: planned again at the next look, not left to go stale for a day)
   for (const [k, o] of Object.entries(sim.mind || {})) if (o.goal?.step?.status === 'open' && o.goal.step.person === id) needPlan(sim, +k, `${first(sim.agents[id])} is gone`);
+  // (PROPOSED, authority.js silence) quiet kept under their threat is theirs to break now
+  for (const [k, S] of Object.entries(sim.secrets || {})) for (const [t, s] of Object.entries(S)) if (s.by === id) {
+    delete S[t]; remember(sim, +k, `On ${when(sim.t)} ${sim.agents[id].name} ${GONE_SAID[how] || `was gone (${how})`}, and with them the threat that kept you quiet.`); }
   if (!g) return;
   if (g.plot) leavePlot(sim, id, g.plot, how, GONE_SAID[how] || `is gone (${how})`);
   (sim.goalsDone ||= []).push({ t: sim.t, who: id, aim: g.aim, how, met: false, plot: g.plot, objectives: g.objectives });
@@ -640,6 +644,7 @@ export function planPrompt(sim, id) {
     ((m.moves || []).slice(-2).length === 2 && m.moves.at(-1) === m.moves.at(-2) ? `Your last two steps were both "${m.moves.at(-1)}": unless it is plainly working, try another way.\n` : '') +
     (knownText(sim, id) ? `What else you know has happened: ${knownText(sim, id)}.\n` : '') +
     (sim.foodText ? `${sim.foodText(a, true)}\n` : '') + (hungry(sim, id) && sim.foodPublic ? `${sim.foodPublic()}\n` : '') +   // (f1: the planner never saw the house's grain, and no food deed was ever chosen)
+    (sim.authText?.(a) ? `${sim.authText(a)}\n` : '') +   // (a grudge for a threat: authority.js)
     `Villagers: ${people}.\n` + (goneText(sim) ? `No longer in Ashwick: ${goneText(sim)}.\n` : '') + '\n' +
     // (alone only: with the push at fewer than 3, the planner chose "convince" every time, even with a deed to hand)
     (g.group && withMe.length < 1 ? `This needs others, and you have no one with you: ` +

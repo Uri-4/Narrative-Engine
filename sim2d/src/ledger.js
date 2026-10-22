@@ -33,7 +33,7 @@ export const LEDGER = {
   noteHalf: 1.5,   // days for an entry to count half
   noteKind: { death: 1, kill: 1, attack: 1, steal_grain: 1, drive_out: 1, threaten: 1, raid: 1, raided: 1, 'refused order': 0.9, sickness: 0.7,
     split: 0.8, faction: 0.8, power: 0.8, 'came to nothing': 0.6, outcome: 0.6, 'gave up': 0.5, confront: 0.6, convince: 0.5, question: 0.5, command: 0.7,
-    wedding: 0.6, birth: 0.4, spoil: 0.2 },
+    wedding: 0.6, birth: 0.4, spoil: 0.2, judge: 0.9 },   // (judge: a judgment before the village, authority.js, PROPOSED)
   noteDefault: 0.3,
   noteNear: { kin: 1, grudge: 1, fond: 0.5, plot: 0.5 },
   noteHeard: 0.6,
