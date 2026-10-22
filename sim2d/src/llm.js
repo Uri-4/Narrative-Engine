@@ -2,7 +2,7 @@ import { BYPLACE } from './village.js';
 // Dialogue: the villager speaks from their role, household, and current belief state
 // (as rendered by whichever belief model is selected). Ported from ../llm.js with filter fixes.
 // In the browser, go through the lab's own server (serve.py passes it on to Ollama), so the page also works
-// from a phone on the same Wi-Fi. Headless node runs talk to Ollama directly.
+// from your phone over Tailscale. Headless node runs talk to Ollama directly.
 export const LLM = {
   url: typeof location !== 'undefined' && location.protocol.startsWith('http') ? '/ollama/api/chat' : 'http://localhost:11434/api/chat',
   model: 'llama3.2:3b', busy: 0, parallel: 2,   // (Ollama runs OLLAMA_NUM_PARALLEL=2 here since 19 Oct; with one slot the second lane only waits)

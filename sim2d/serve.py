@@ -1,10 +1,12 @@
 # Static server that disables caching, so edits show up on a plain reload.
-#   python3 serve.py [port]   → http://localhost:8765  (and http://<this machine's LAN address>:8765 from a phone)
+#   python3 serve.py [port]   → http://localhost:8765  (and http://<this machine's Tailscale address>:8765 from your phone)
 #
-# It also passes the lab's LLM requests through to Ollama, so a phone on the same Wi-Fi can run the village
-# while this machine does the LLM work. Ollama itself stays reachable only from this machine; only its chat
-# and embedding endpoints are passed through, nothing else.
-import http.server, json, os, socket, subprocess, sys, urllib.request
+# It also passes the lab's LLM requests through to Ollama, so your phone can run the village while this machine does
+# the LLM work. Ollama itself stays reachable only from this machine; only its chat and embedding endpoints are passed
+# through, nothing else.
+# It listens on this machine and on Tailscale only, not the local network (Uri, 22 Oct: anyone on the same Wi-Fi could
+# use the Claude key and the card through it); your phone reaches it over Tailscale from any network.
+import http.server, json, os, subprocess, sys, threading, urllib.request
 
 OLLAMA = 'http://127.0.0.1:11434/api/'
 PASSED = {'/ollama/api/chat', '/ollama/api/embed'}   # only these two Ollama endpoints are passed through
@@ -90,28 +92,20 @@ class Lab(http.server.SimpleHTTPRequestHandler):
             self.send_error(502, f'Claude request failed: {type(e).__name__}')
 
     def log_message(self, fmt, *args):   # quiet, except errors and requests from other devices (e.g. a phone)
-        if (args and str(args[1]).startswith(('4', '5'))) or self.client_address[0] not in ('127.0.0.1', '::1', LAN, TS):
+        if (args and str(args[1]).startswith(('4', '5'))) or self.client_address[0] not in ('127.0.0.1', '::1'):
             super().log_message(fmt, *args)
 
-def lan_address():
-    try:
-        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-        s.connect(('10.255.255.255', 1))
-        return s.getsockname()[0]
-    except OSError:
-        return None
-
-LAN = lan_address()
-TS = None
 port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
 print(f'Ashwick Belief Lab → http://localhost:{port}', flush=True)
-if lan_address():
-    print(f'          from a phone on the same Wi-Fi → http://{lan_address()}:{port}', flush=True)
+addresses = ['127.0.0.1']
 try:   # Tailscale: reachable from your own devices on any network
-    ts = subprocess.run(['tailscale', 'ip', '-4'], capture_output=True, text=True, timeout=3).stdout.strip()
+    ts = (subprocess.run(['tailscale', 'ip', '-4'], capture_output=True, text=True, timeout=3).stdout.split() or [''])[0]
     if ts:
-        TS = ts
+        addresses.append(ts)
         print(f'          from your devices anywhere (Tailscale) → http://{ts}:{port}', flush=True)
 except (OSError, subprocess.TimeoutExpired):
     pass
-http.server.ThreadingHTTPServer(('', port), Lab).serve_forever()
+servers = [http.server.ThreadingHTTPServer((a, port), Lab) for a in addresses]
+for s in servers[1:]:
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+servers[0].serve_forever()
