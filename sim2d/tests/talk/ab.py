@@ -6,7 +6,7 @@ d = json.load(open(sys.argv[1])); show = int(sys.argv[sys.argv.index('--show') +
 def embed(texts):
     out = []
     for i in range(0, len(texts), 64):
-        r = urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:11434/api/embed', json.dumps({'model': 'mxbai-embed-large', 'input': texts[i:i+64]}).encode(), {'Content-Type': 'application/json'}))
+        r = urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:11434/api/embed', json.dumps({'model': 'mxbai-embed-large', 'input': texts[i:i+64], 'options': {'num_gpu': 0}}).encode(), {'Content-Type': 'application/json'}))
         for e in json.load(r)['embeddings']: m = math.sqrt(sum(x*x for x in e)); out.append([x/m for x in e])
     return out
 marks = [m for m in json.load(open('tests/interest/marks700.json')) if m['mark'] in ('interesting', 'dull')]

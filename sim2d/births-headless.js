@@ -48,6 +48,8 @@ if ('director' in args) BIRTH.director = true;
 if (args.lines) BIRTH.lines = Number(args.lines);
 if (args.side === 'false') BIRTH.side = false;
 if (args['judge-model']) LLM.judgeModel = args['judge-model'];   // e.g. qwen2.5:7b for extraction and checks
+if (args['embed-gpu']) LLM.embedCpu = false;   // embeddings on the card, the old way (llm.js)
+if (args.affinity != null) LLM.affinityS = Number(args.affinity);   // 0: calls in arrival order whatever the model, the old way (llm.js)
 if (args['voice-model']) LLM.voiceModel = args['voice-model'];
 if (args['llm-parallel']) LLM.parallel = Number(args['llm-parallel']);
 // (to compare against the old checks: --gossip-check=true --same-judge=true --dup-embed=none)
@@ -166,7 +168,7 @@ function told(enc, r, t1) {
   }
   log(`── ${cat.when(r.t)} · ${name(r.a)} & ${name(r.b)} · ${r.topic} · ${r.outcome.toUpperCase()}`);
   if (r.dialogue) log(r.dialogue.split('\n').filter(Boolean).map(l => '   ' + l).join('\n'));
-  if (r.ab?.dialogue) log(`   ⇄ voiced again (noteworthy ${r.ab.noteworthy ? 'on' : 'off'}): ` + r.ab.dialogue.split('\n').join(' | ') + ` ⇒ ${r.ab.claims.length} claims, ${r.ab.unsaid.length} unsaid`);
+  if (r.ab?.dialogue) log(`   ⇄ voiced again (${r.ab.flipped === 'noteworthy' || !r.ab.flipped ? `noteworthy ${r.ab.noteworthy ? 'on' : 'off'}` : `${r.ab.flipped} ${r.ab[r.ab.flipped]}`}): ` + r.ab.dialogue.split('\n').join(' | ') + ` ⇒ ${r.ab.claims.length} claims, ${r.ab.unsaid.length} unsaid`);
   for (const x of r.news || []) log(`   ✶ news: "${x.label}" (seen by ${x.witnesses.length ? x.witnesses.map(name).join(', ') : 'no one else'})`);
   for (const x of r.minds || []) log(`   ✦ ${name(x.who)} ${x.reacted ? `${x.how}: hears of the plan (${x.heard})` : x.mood ? 'is ' + x.mood : x.said ? `said they mean to ${x.said}${x.ungrounded ? ' (not about the matter: not taken as a plan)' : ''}` : x.step ? `did their step (${x.move} ${name(x.with)})${x.result ? ': ' + x.result : ''}` : x.wanted ? `came to want: ${x.goal}` : x.side ? `also means to ${x.side} (a side aim)` : `means to ${x.goal}${x.group ? ' (with others)' : ''}`}`);
   for (const x of r.warmth || []) log(`   ♥ ${name(x.who)} came away ${x.how} toward ${name(x.to)}`);

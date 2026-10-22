@@ -8,11 +8,11 @@ cd "$(dirname "$0")/../.." || exit 1
 label=${1:?label}; days=${2:-2}; more=("${@:3}"); names=()
 for seed in 13 7 17; do
   out=suite-$label-s$seed; dir=runs/play-$out; rm -rf "$dir"; mkdir -p "$dir"
-  node "tests/play/${PLAYER:-naive}.mjs" "$dir" "$seed" > "runs/$out-bot.log" 2>&1 &   # (PLAYER=thread: the thread-following bot)
+  node "tests/play/${PLAYER:-thread}.mjs" "$dir" "$seed" > "runs/$out-bot.log" 2>&1 &   # (the thread-following bot; PLAYER=naive: the old one)
   bot=$!
   timeout $((days * 2400)) nice -n 10 ionice -c3 node births-headless.js --days=$days --seed=$seed --adults=3 --lore --hearsay \
     --thoughts --hear-said --director --salience --minds --world --food --timing --plan-log --cool=750 \
-    --play=$dir --play-every=30 --play-wait=120 --out=$out "${more[@]}" > "runs/$out.txt" 2>&1
+    --play=$dir --play-every=60 --play-wait=120 --out=$out "${more[@]}" > "runs/$out.txt" 2>&1
   echo "seed $seed: exit $?"
   kill $bot 2>/dev/null
   names+=("$out")

@@ -45,27 +45,41 @@ let running = 0;
 // every call's model in order (births-headless --timing: how often a look switches model, each switch a reload on a small card)
 const note = model => { (LLM.trace ||= []).push(model); if (LLM.trace.length > 20000) LLM.trace.splice(0, 10000); };
 function post(body, urgent = false) {
-  note(body.model || LLM.model);
   LLM.busy++;
   return new Promise((resolve, reject) => {
-    const job = { body, resolve, reject };
+    const job = { body, resolve, reject, model: body.model || LLM.model, urgent, t: Date.now() };
     if (urgent) waiting.unshift(job); else waiting.push(job);   // your chats jump ahead of background births
     pump();
   }).finally(() => { LLM.busy--; });
 }
-async function pump() {
-  if (running >= (LLM.parallel || 1)) return;
-  running++;
-  if (waiting.length && running < (LLM.parallel || 1)) pump();   // (another lane, while there's more waiting)
-  while (waiting.length) {
-    const job = waiting.shift();
+// (22 Oct, the speed audit: a 6 GB card holds one of the 7B and the 3B, so each change of model is a reload, 8-10 s for the
+// 7B; a look's planning calls and the talks' calls took turns and reloaded 10 times a look, about 180 s of a 624 s day.
+// Grouped: 56-91 s of reloads, but no shorter a day: the card is busy all day either way, runs/time-queue*.txt. Holding the
+// 7B through a look as well made your chats wait 40-60 s behind it, so a look isn't held.)
+// The next call is one for the model already loaded, when one waits; another model waits until the loaded one's calls in
+// flight are done, then the oldest waiting call goes. Your chats go first whatever their model; a call waiting longer
+// than LLM.affinityS goes whatever the model too (0: first come, first served, the old way).
+LLM.affinityS = 30;
+let loaded = null;
+const inflight = {};
+function next() {
+  if (!waiting.length) return null;
+  const old = waiting[0], same = waiting.findIndex(j => j.model === loaded);
+  const take = i => { const j = waiting.splice(i, 1)[0]; loaded = j.model; return j; };
+  if (!LLM.affinityS || old.urgent || old.model === loaded || Date.now() - old.t > LLM.affinityS * 1000) return take(0);
+  if (same >= 0) return take(same);
+  return inflight[loaded] ? null : take(0);   // (another model: once the loaded one has nothing running)
+}
+function pump() {
+  while (running < (LLM.parallel || 1)) {
+    const job = next();
+    if (!job) return;
+    running++; inflight[job.model] = (inflight[job.model] || 0) + 1; note(job.model);   // (noted as sent, the order the card sees)
     LLM.calls = (LLM.calls || 0) + 1;   // load, for the world version's population governor (world/world.js)
-    try {
-      const res = await fetch(LLM.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(job.body) });
-      job.resolve(await res.json());
-    } catch (e) { job.reject(e); }
+    fetch(LLM.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(job.body) })
+      .then(res => res.json()).then(job.resolve, job.reject)
+      .finally(() => { running--; inflight[job.model]--; pump(); });
   }
-  running--;
 }
 
 export const WORLD = `Village: Ashwick. Lord: Lord Garen. Season: late autumn. The harvest was poor this year. Bandits have been raiding the eastern road.`;
@@ -155,6 +169,11 @@ export async function villagerReply(agent, system, history, playerText, tone = {
 // (Uri, 21 Oct: mxbai only; nomic dropped, its bars retuned on real cases: tests/memes/retune.mjs)
 // (22 Oct, the speed audit) every model call counted by the code that made it: calls, seconds, model loads, tokens out
 LLM.stats = {};
+// embeddings on the CPU while a bigger model has the card (22 Oct, the speed audit: mxbai on the CPU gives the same vectors,
+// 45 ms a text against 16 ms; beside the 7B it took the card and the 7B reloaded, beside the 3B both fit. All on the CPU
+// made talks slower than the reloads it saved: 3.6 to 6.4 s of embedding a talk). 'auto': on the CPU only then; true:
+// always; false (headless --embed-gpu): the card, the old way
+LLM.embedCpu = 'auto';
 function caller() {
   const fr = (new Error().stack || '').split('\n').slice(3).find(l => !/llm\.js|node:internal/.test(l)) || '';
   const m = fr.match(/at (?:async )?([\w.$<>]+) \(.*\/([\w-]+\.m?js):\d+/) || fr.match(/\/([\w-]+\.m?js):(\d+)/);
@@ -165,13 +184,15 @@ function count(key, ms, r) {
   x.calls++; x.secs += ms / 1000; x.outTok += r?.eval_count || 0;
   if ((r?.load_duration || 0) > 5e8) { x.loads++; x.loadSecs += r.load_duration / 1e9; }   // (over half a second: a model was (re)loaded)
 }
+const onCpu = () => LLM.embedCpu === true || (LLM.embedCpu === 'auto' && !!loaded && loaded !== LLM.model);
 export async function embed(texts, model = 'mxbai-embed-large') {
   const t0 = Date.now(), who = caller();
   try {
     const url = LLM.url.replace(/api\/chat$/, 'api/embed');
-    note(model); LLM.busy++;
+    if (!onCpu()) note(model);
+    LLM.busy++;
     const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model, input: model.startsWith('nomic') ? texts.map(t => 'clustering: ' + t) : texts }) }).then(r => r.json()).finally(() => { LLM.busy--; });
+      body: JSON.stringify({ model, input: model.startsWith('nomic') ? texts.map(t => 'clustering: ' + t) : texts, ...(onCpu() ? { options: { num_gpu: 0 } } : {}) }) }).then(r => r.json()).finally(() => { LLM.busy--; });
     count(`embed ${who}`, Date.now() - t0, r);
     return r.embeddings;
   } catch (e) {
