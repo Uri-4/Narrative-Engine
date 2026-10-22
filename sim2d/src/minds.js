@@ -39,6 +39,7 @@ export const MIND = {
   wantGain: 0.5,       // a want read from what they said (the mind read's wants_done) adds this
   resolveFade: 0.5,    // resolve kept per look with no nudge
   minConviction: 0.5,  // ...and only its believers at least this sure take up the goal
+  aimWho: 'about',     // with aimWording 'entities': who is whom it's 'about', or whom they 'blame' or want changed
   aimWording: 'truth-first',   // threadAim's question: 'change' puts finding out the truth last (threadAim). Tried 22 Oct on 107
                                // beliefs: 65 aims kept against 54, but it copied its own examples ("Hild works long hours" → "Hild
                                // made to answer for it"); not taken (tests/minds/aimwording.mjs, runs/aimwording.txt)
@@ -439,6 +440,24 @@ export function patienceOf(sim, id) {
 // (the examples of outcomes were dropped: run v24-ledger-a turned a belief about the stream into "find out who fouled the well",
 // word for word from them)
 const VAGUE_AIM = /^(clear up|clear|resolve|settle|address|handle|deal with|sort out|ease|calm|end|smooth over|put to rest|fix|mend)( the| their| our| this| that| any| all| some)? (\w+ )?(misunderstandings?|mix-ups?|muddle|quarrels?|arguments?|disagreements?|tensions?|issues?|matters?|problems?|things|disputes?|conflicts?|differences?|concerns?|troubles?|rumou?rs?|situation|air|confusion|bad blood)( (about|over|between|with|among|in) \S+( \S+)?)?( (publicly|openly|quietly|peacefully|for good|at last))?$/i;   // a tail of a name or two is still vague; "over the mill boundary" isn't
+// the entity named in a text, by its name in code: the one named first (the "who" before the outcome, the object before the rest:
+// "drive out the wild hogs from Aldred's fields"), the longer name where two start at once ("the lord's men" over "the lord");
+// a villager also by their first name when only one villager has it ("Aldred" for "Aldred the smith")
+export function namedIn(ents, text) {
+  const firsts = ents.filter(n => /^[A-Z]/.test(n)).map(n => n.split(' ')[0]);
+  const at = n => { const i = text.toLowerCase().indexOf(n.toLowerCase()); if (i >= 0) return i;
+    const f = n.split(' ')[0]; if (!/^[A-Z]/.test(n) || firsts.filter(x => x === f).length > 1) return -1;
+    const m = text.match(new RegExp(`\\b${f}\\b`)); return m ? m.index : -1; };
+  return ents.map(n => [n, at(n)]).filter(([, i]) => i >= 0).sort((x, y) => x[1] - y[1] || y[0].length - x[0].length)[0]?.[0] ?? null;
+}
+// short keys for entities, one each and unique, from the words of the name that tell it apart (Uri, 22 Oct: key-value pairs,
+// so no confusion): "Aldred the smith" → aldred_smith, "Aldred of the ash farm" → aldred_ash_farm, "the wild hogs" → wild_hogs,
+// "the lord's men" → lord_men, "the traders from the east" → traders_east
+export function entityKeys(ents) {
+  const seen = {};
+  return ents.map(n => { const k = n.toLowerCase().replace(/'s\b/g, '').replace(/[^a-z ]/g, ' ').split(/\s+/).filter(w => w && !['the', 'of', 'from', 'a', 'an', 'by'].includes(w)).join('_');
+    seen[k] = (seen[k] || 0) + 1; return [seen[k] > 1 ? `${k}_${seen[k]}` : k, n]; });
+}
 export async function threadAim(label, opts = {}) {
   // MIND.aimWording 'change' (22 Oct): the old wording's first option, finding out the truth, came back for nearly every belief
   // ("The miller takes advantage of villagers", "The lord's men took grain") and was dropped as vague; this one asks what
@@ -448,10 +467,17 @@ export async function threadAim(label, opts = {}) {
   const ents = MIND.aimWording === 'entities' && opts.entities?.length ? opts.entities : null;
   const r = ents ? await generate([{ role: 'user', content: `In a medieval village, many people now believe: "${label}"\n\n` +
     `Some of them are sure enough to want something to come of it. What would they want to come of it?\n` +
-    `who: whom or what it is about, by the name in this list: ${ents.join(', ')}; or "none". ` +
-    `outcome: what the believers want, as they would put it, 4 to 10 words, starting with a verb and calling who it is about by that name.\n` +
+    (MIND.aimWho === 'keys' ? `People and things here, as key = name:\n${entityKeys(ents).map(([k, n]) => `${k} = ${n}`).join('\n')}\n` +
+        `Write anyone or anything from this list as its key in square brackets, e.g. [${entityKeys(ents)[0][0]}]. who: the key of whom or what it is about, or "none". `
+      : MIND.aimWho === 'named' ? `Call anyone or anything by its name in this list, if it is in the list: ${ents.join(', ')}. who: whom or what it is about, or "none". `
+      : MIND.aimWho === 'blame' ? `who: whom or what the believers blame, or want changed, by the name in this list: ${ents.join(', ')}; "none" if it is no one in the list. `
+      : `who: whom or what it is about, by the name in this list: ${ents.join(', ')}; or "none". `) +
+    (MIND.aimWho === 'keys' ? `outcome: what the believers want, as they would put it, 4 to 10 words, starting with a verb.\n`
+      : `outcome: what the believers want, as they would put it, 4 to 10 words, starting with a verb and calling who it is about by that name.\n`) +
     `needs_others: does it need several villagers together?` }],
-    { format: { ...GOAL, properties: { ...GOAL.properties, who: { type: 'string', enum: [...ents, 'none'] } } }, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined })
+    // (MIND.aimWho 'named': who isn't forced from the list, the model only uses the names; code reads them back out (namedIn).
+    // A forced pick never said "none": the harvest, the drought and a murdered cow went to "the village stores" or "the lord")
+    { format: MIND.aimWho === 'named' ? GOAL : { ...GOAL, properties: { ...GOAL.properties, who: { type: 'string', enum: [...ents, 'none'] } } }, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined })
   : MIND.aimWording === 'change' ? await generate([{ role: 'user', content: `In a medieval village, many people now believe: "${label}"\n\n` +
     `Some of them are sure enough to want something to come of it. What would they want changed?\n` +
     `who: the person or group it is about, by name, or "none". outcome: the change the believers want, as they would put it, 4 to 10 ` +
@@ -467,6 +493,13 @@ export async function threadAim(label, opts = {}) {
     `or a pest got rid of, or two people wed or kept apart. Only finding out the truth if the truth is really in doubt.\n` +
     `needs_others: does it need several villagers together?` }], { format: GOAL, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined });   // once per thread: the bigger model
   if (!r?.outcome?.trim()) return null;
+  if (ents && MIND.aimWho === 'named') r.who = namedIn(ents, `${r.who || ''} ${r.outcome}`) ?? 'none';
+  if (ents && MIND.aimWho === 'keys') {   // keys back to names; who is the key given, else the first key in the outcome
+    const map = Object.fromEntries(entityKeys(ents)), key = x => map[String(x).replace(/[\[\]\s]/g, '').toLowerCase()];
+    const first = (r.outcome.match(/\[([^\]]+)\]/) || [])[1];
+    r.who = key(r.who) ?? (first && key(first)) ?? 'none';
+    r.outcome = r.outcome.replace(/\[([^\]]+)\]/g, (m, k) => key(k) ?? k);
+  }
   let aim = r.outcome.trim().replace(/\.$/, '').replace(/^to\s+/i, ''), who = r.who?.trim();
   if (!who || /^(none|no one|nobody)$/i.test(who)) who = null;
   // the model drops the subject ("driven out of the village", "be made to answer"): see who it's about made so
