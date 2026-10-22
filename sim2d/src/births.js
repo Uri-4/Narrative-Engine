@@ -23,6 +23,7 @@ import { DRINK } from './drink.js';
 import { MEME, childOf, chargeLook, chargeOf, pull, noteAttention, noteMet, attentionOf, moodPull } from './memes.js';
 import { MIND, mindText, hearMinds, mindOf, stepNow, stepMeeting, standingOf, voiceWeight, slips } from './minds.js';
 import { commonText } from './ledger.js';
+import { noteSaid } from './factions.js';
 
 // What's going round: on a question, its answers by how many hold them; in open talk, the village's most-held new stories
 // (born full strength). From the last hourly snapshot, under the watched rule.
@@ -601,6 +602,7 @@ async function checkClaims(sim, cat, rec, raw, A, B, who_, opts) {
       rec.candidates.push(cand); opts.trace?.push({ kind: 'claim', cand });
       // the listener heard it said: what was actually said passes to them (BIRTH.hearSaid), not only to the one who said it
       const heard = cand.with ?? (cand.by === A.id ? B.id : A.id);
+      if (cand.claim && ['born', 'duplicate', 'restated'].includes(cand.outcome) && typeof cand.by === 'number') noteSaid(sim, cat, cand.by, cand.claim);   // (who talks a meme up: factions.js)
       if (BIRTH.hearSaid && cand.claim && ['born', 'duplicate', 'restated'].includes(cand.outcome) && cand.by !== 'you' && typeof heard === 'number' && sim.baseClaims.get(cand.claim))
         sim.whisper(heard, cand.claim, BIRTH.heardStrength * (cand.gossip === false ? 0.5 : 1) * (isLord(sim.agents[cand.by]) ? 1 + LORD.heft : 1)   // (the lord's word lands harder: lord.js)
           * (MEME.on ? pull(chargeOf(sim, cand.claim)) * (1 + MEME.attention * Math.log1p(attentionOf(sim, cat, cand.claim))) * moodPull(sim, cand.by) : 1), 'heard said');   // (charge, attention, the teller's mood: memes.js)
@@ -813,6 +815,7 @@ export async function settleFamilies(sim, cat) {
       else { cand.child = { parent: p.parent.id, family: p.parent.family ?? p.parent.id, topic: p.parent.topic, rel: r === 'higher' ? 'sharper' : 'softer', score: p.score };
         await finish(sim, cat, p.rec, cand, p.x, p.near, p.who, p.A, p.B, p.who_, { seed: BIRTH.seed + i }); }
       const heard = cand.with ?? (cand.by === p.A.id ? p.B.id : p.A.id);   // (the listener heard it said, as at the talk: checkClaims)
+      if (cand.claim && ['born', 'duplicate', 'restated'].includes(cand.outcome) && typeof cand.by === 'number') noteSaid(sim, cat, cand.by, cand.claim);
       if (BIRTH.hearSaid && cand.claim && ['born', 'duplicate', 'restated'].includes(cand.outcome) && cand.by !== 'you' && typeof heard === 'number' && sim.baseClaims.get(cand.claim))
         sim.whisper(heard, cand.claim, BIRTH.heardStrength * (isLord(sim.agents[cand.by]) ? 1 + LORD.heft : 1) * pull(chargeOf(sim, cand.claim)), 'heard said');
       out.push(cand);

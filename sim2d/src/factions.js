@@ -6,12 +6,13 @@
 //  - forming: a charged belief held firmly by at least FACTION.min, short of what everyone says; or a plot of FACTION.plotAt
 //    or more (its members and lead), which lives on after the plot ends while they still hold what started it
 //  - joining: holding the core firmly, and only if it suits one's temperament (appeal.js: Uri, "only in factions that agree
-//    with his character"), or made to at bladepoint (authority.js threaten, a demand to join): those stay a while regardless
+//    with his character"), or made to at bladepoint (authority.js threaten, a demand to join): those stay only while fear holds
+//    them (the threat's own sum, force against nerve, at every look: no timer), or until they come to hold it themselves
 //  - in two at once: allowed (cross loyalties); opposed cores on one question can't both be someone's main view, so no one is
 //    in two opposed factions unless forced
-//  - a leader: the member scoring highest (conviction, standing, steadiness, wit); from FACTION.leadSize members a faction
-//    needs one scoring FACTION.leadAt, and without one it neither grows nor raises plots (Uri: "factions need leaders above a
-//    certain threshold")
+//  - a leader (Uri): the member who talks its memes up the most (each time they voice one of the creed's meme families in a
+//    talk, fading by FACTION.saidHalf days) and who leads plots toward its aims; from FACTION.leadSize members a faction needs
+//    one scoring FACTION.leadAt, and without one it neither grows nor raises plots ("factions need leaders above a threshold")
 //  - plots: a faction's leader is nudged toward what its core would have done (a faction raises plots), and a plan put by a
 //    fellow member pulls harder (minds.js react); a plot of enough members becomes a faction (both ways, Uri)
 //  - events: forming, a new leader and fading go in the ledger, so the village hears of them (and the setting, at kindBar)
@@ -20,6 +21,7 @@ import { mindOf, standingOf, remember, nudge, spreadEvent } from './minds.js';
 import { record } from './ledger.js';
 import { chargeOf, familyOf } from './memes.js';
 import { appealFor } from './appeal.js';
+import { complyChance } from './authority.js';
 
 export const FACTION = {
   on: true,
@@ -33,12 +35,14 @@ export const FACTION = {
   creedCharge: 0.5,  // ...and only what is this charged (a shared "the well water is cold" is no faction's creed)
   plotAt: 3,         // a plot with this many members is a faction too
   leadSize: 5,       // from this many members a faction needs a leader...
-  leadAt: 0.45,      // ...scoring this or more; without one it doesn't grow or raise plots
-  leadKeep: 0.1,     // a challenger must beat the leader by this much to take over
+  leadAt: 2,         // ...scoring this or more (about two recent tellings of its memes, or leading one of its plots); without one it doesn't grow or raise plots
+  leadPlot: 2,       // leading a live plot toward its aims counts as this many tellings
+  leadKeep: 1,       // a challenger must beat the leader by this much to take over
+  saidHalf: 2,       // days for a telling to count half
   hold: 0.3,         // each look, members hear the creed from their own at this strength (whisper): what the group says, said back
   raise: 0.2,        // the leader's nudge toward the core's aim is this much stronger
   fellow: 0.5,       // a plan put by a fellow member pulls × (1 + fellow)
-  coercedDays: 3,    // one made to join at bladepoint stays this long whatever they hold
+  fear: 0.5,         // one made to join at bladepoint stays while the threat's sum (authority.js complyChance) is at least this
   max: 8,            // live factions at once (the most held cores first)
 };
 
@@ -61,11 +65,17 @@ function holds(sim, cat, id, claim) {
   return v.dominant != null && (v.dominant === claim || familyOf(cat, v.dominant) === claim) ? v.conviction || 0 : 0;
 }
 const suits = (sim, id, claim) => appealFor(sim.baseClaims.get(claim)?.appeal, sim.dispositions[id] || {}) >= FACTION.fit;
-function leadScore(sim, cat, f, id) {
-  const d = sim.dispositions[id] || {};
-  return 0.4 * holds(sim, cat, id, f.core) + 0.3 * standingOf(sim, id) + 0.15 * (1 - (d.neuroticism ?? 0.5)) + 0.15 * (d.intelligence ?? 0.5);
+// who talks a meme up: each telling of a meme family, fading (births.js, at every claim said in a talk)
+export function noteSaid(sim, cat, by, claim) {
+  const fam = familyOf(cat, claim), m = ((sim.said ||= {})[by] ||= {}), x = m[fam];
+  m[fam] = { n: (x ? x.n * 0.5 ** ((sim.t - x.t) / (FACTION.saidHalf * 1440)) : 0) + 1, t: sim.t };
 }
-
+const saidOf = (sim, id, fam) => { const x = sim.said?.[id]?.[fam]; return x ? x.n * 0.5 ** ((sim.t - x.t) / (FACTION.saidHalf * 1440)) : 0; };
+// the plots a member leads toward the faction's aims: its own plot, or one born of a creed meme
+const plotsLed = (sim, f, id) => (sim.plots || []).filter(p => p.status !== 'over' && !p.vs && p.members[id]?.part === 'started it' && (p.id === f.plot || f.creed.includes(p.from))).length;
+function leadScore(sim, cat, f, id) {
+  return f.creed.reduce((s, c) => s + saidOf(sim, id, c), 0) + FACTION.leadPlot * plotsLed(sim, f, id);
+}
 function found(sim, cat, core, ids, extra = {}) {
   const f = { id: `f${(sim.factions ||= []).length + 1}`, core, creed: [core], members: {}, leader: null, t: sim.t, status: 'forming', ...extra };
   for (const id of ids) f.members[id] = { t: sim.t, how: extra.plot ? 'from the plot' : 'holds it' };
@@ -90,7 +100,7 @@ export function factionLook(sim, opts = {}) {
     const core = (p.from && sim.baseClaims.get(p.from) && !sim.baseClaims.get(p.from).gone) ? p.from : p.q?.for;
     if (!core || live(sim).some(f => f.core === core)) continue;
     const lead = Number(Object.keys(p.members).find(k => p.members[k].part === 'started it') ?? Object.keys(p.members)[0]);
-    const f = found(sim, cat, core, Object.keys(p.members).map(Number), { plot: p.id }); f.leader = lead;
+    const f = found(sim, cat, core, Object.keys(p.members).map(Number), { plot: p.id }); f.leader = lead;   // (leading its plot: leadPlot)
     out.push({ faction: f.id, formed: factionName(sim, f), n: Object.keys(f.members).length });
   }
   // from beliefs: a charged belief held firmly by min or more, short of everyone
@@ -114,7 +124,8 @@ export function factionLook(sim, opts = {}) {
     for (const k of Object.keys(f.members).map(Number)) {
       const m = f.members[k], a = sim.agents[k];
       const held = holds(sim, cat, k, f.core) >= FACTION.conviction;
-      const forced = m.how === 'made to' && sim.t - m.t < FACTION.coercedDays * 1440;
+      if (m.how === 'made to' && held) m.how = 'came to hold it';   // (forced in, and came round)
+      const forced = m.how === 'made to' && !sim.agents[m.by]?.gone && complyChance(sim, m.by, k) >= FACTION.fear;   // (held by fear alone, no timer)
       const inPlot = f.plot && sim.plots?.find(p => p.id === f.plot && p.status !== 'over')?.members[k];
       if (a.gone || (!held && !forced && !inPlot)) { delete f.members[k]; out.push({ faction: f.id, who: k, left: true }); if (f.leader === k) f.leader = null; }
     }
@@ -127,13 +138,12 @@ export function factionLook(sim, opts = {}) {
     // a leader: the best scorer if they clear the bar (a plot's lead keeps it while the plot runs)
     const best = ids.map(k => [k, leadScore(sim, cat, f, k)]).sort((x, y) => y[1] - x[1])[0];
     const cur = f.leader != null && f.members[f.leader] ? leadScore(sim, cat, f, f.leader) : -1;
-    const plotLead = f.plot && sim.plots?.find(p => p.id === f.plot && p.status !== 'over' && p.members[f.leader]?.part === 'started it');
-    if (!plotLead && best[0] !== f.leader && best[1] >= FACTION.leadAt && best[1] > cur + FACTION.leadKeep) {
+    if (best[0] !== f.leader && best[1] >= FACTION.leadAt && best[1] > cur + FACTION.leadKeep) {
       const old = f.leader; f.leader = best[0];
       remember(sim, best[0], `Lately the others who hold that ${labelOf(sim, f.core)} look to you to lead them.`);
       if (was !== 'forming') event(sim, cat, f, 'leader', `${sim.agents[best[0]].name} now leads those who hold that ${labelOf(sim, f.core)}` + (old != null ? `, in ${first(sim.agents[old])}'s place` : ''), best[0]);
       out.push({ faction: f.id, who: best[0], leads: true });
-    } else if (f.leader != null && cur < FACTION.leadAt && !plotLead) f.leader = null;
+    }   // (a leader keeps the lead until overtaken or gone: the bar is for taking it)
     const open = ids.length < FACTION.leadSize || f.leader != null;   // too big to go on without a leader: no growing, no plots
     // join: firm holders whose temperament it suits
     if (open) for (const a of people) {

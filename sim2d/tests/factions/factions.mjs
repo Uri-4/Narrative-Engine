@@ -3,7 +3,7 @@
 const R = '../../src/';
 const { Sim } = await import(R + 'sim.js'); const { LORE_RICH } = await import(R + 'scenario.js');
 const { MIND, mindOf } = await import(R + 'minds.js'); const { Catalogue } = await import(R + 'catalogue.js');
-const { FACTION, factionLook, factionText, factionsOf, fellows, coerce, factionName } = await import(R + 'factions.js');
+const { FACTION, factionLook, factionText, factionsOf, fellows, coerce, factionName, noteSaid } = await import(R + 'factions.js');
 MIND.on = true; MIND.news = false;
 let bad = 0; const check = (name, ok, more = '') => { if (!ok) bad++; console.log(ok ? 'ok' : 'XX', name, more); };
 const fresh = () => { const s = new Sim({ seed: 5, scenario: LORE_RICH }); while (s.t < 600) s.step(); s.cat = new Catalogue(s); s.lens = 'evidence'; s.memeCharge = new Map(); return s; };
@@ -30,13 +30,19 @@ factionLook(s, { cat: s.cat });
 check('a content villager does not join a faction of the wronged', !f.members[x.id]);
 s.baseClaims.get(C.id).appeal = null;
 
-// a leader: from leadSize members one is needed; with no one good enough it neither grows nor raises plots
-FACTION.leadAt = 0.99; f.leader = null; const y = ad[7]; hold(s, [y.id], C); factionLook(s, { cat: s.cat });
-check('too big to go on leaderless: a new believer can\'t join', !f.members[y.id] && f.leader == null);
-FACTION.leadAt = 0.3; factionLook(s, { cat: s.cat });
-check('with a leader, it grows', f.leader != null && !!f.members[y.id], `led by ${s.agents[f.leader]?.name}`);
+// a leader (Uri): who talks its memes up most, and leads plots toward its aims; from leadSize members one is needed
+const y = ad[7]; hold(s, [y.id], C); factionLook(s, { cat: s.cat });
+check('no one has talked it up: too big to go on leaderless, a new believer can\'t join', f.leader == null && !f.members[y.id]);
+for (const c of [C, D, C]) noteSaid(s, s.cat, ids[2], c.id);
+factionLook(s, { cat: s.cat });
+check('the one who talks its memes up most leads, and it grows', f.leader === ids[2] && !!f.members[y.id], `led by ${s.agents[f.leader]?.name}`);
 check('and is named after them', factionName(s, f).startsWith(s.agents[f.leader].name.split(' ')[0]), factionName(s, f));
-FACTION.leadAt = 0.45;
+s.t += 4 * 1440;   // (tellings fade)
+s.plots = [{ id: 'p9', aim: 'make the miller pay back', from: C.id, members: { [ids[4]]: { part: 'started it', t: s.t } }, t: s.t, status: 'gathering' }];
+mindOf(s, ids[4]).goal = { aim: 'make the miller pay back', strength: 0.8, plot: 'p9', t: s.t, group: true };
+noteSaid(s, s.cat, ids[4], C.id); factionLook(s, { cat: s.cat });
+check('one leading a plot toward its aims, and talking it up, takes over as the first fades', f.leader === ids[4], `led by ${s.agents[f.leader]?.name}`);
+s.plots = [];
 
 // cross loyalties: two factions at once
 const E = claim(s, 'Hild brews with bad water', ids[1], 0.85); hold(s, [ids[1], ids[2], ad[8].id, ad[9].id], E);
@@ -48,12 +54,15 @@ hold(s, [ids[3]], { id: s.topics.find(t => t.id === C.topic).doubt }, 30);
 factionLook(s, { cat: s.cat });
 check('one who no longer holds it leaves', !f.members[ids[3]]);
 
-// at bladepoint: made to join, stays a while whatever they hold
-const z = ad[11]; coerce(s, z.id, f.leader); factionLook(s, { cat: s.cat });
-check('one made to join at bladepoint stays', f.members[z.id]?.how === 'made to', factionText(s, z));
+// at bladepoint: made to join; held by fear alone (no timer)
+const z = ad[11], L = s.agents[f.leader]; L.hp = 10; z.hp = 3; s.dispositions[z.id].neuroticism = 0.9; s.dispositions[z.id].grievance = 0.1;
+coerce(s, z.id, L.id); factionLook(s, { cat: s.cat });
+check('one made to join at bladepoint stays while afraid', f.members[z.id]?.how === 'made to', factionText(s, z));
 check('and their prompt says so', /made to side with/.test(factionText(s, z)));
-s.t += (FACTION.coercedDays + 1) * 1440; factionLook(s, { cat: s.cat });
-check('after a while, not holding it, they leave', !f.members[z.id]);
+L.hp = 2; z.hp = 10; s.dispositions[z.id].neuroticism = 0.1; s.dispositions[z.id].grievance = 0.9; factionLook(s, { cat: s.cat });
+check('when the fear no longer holds them (the threatener weak, they steady), they leave', !f.members[z.id]);
+const z2 = ad[12]; L.hp = 10; z2.hp = 3; s.dispositions[z2.id].neuroticism = 0.9; coerce(s, z2.id, L.id); hold(s, [z2.id], C); factionLook(s, { cat: s.cat });
+check('one forced in who comes to hold it is a member like any other', f.members[z2.id]?.how === 'came to hold it');
 
 // a plot of enough members becomes a faction, its lead leading it
 s = fresh(); { const ad = s.agents.filter(a => a.role !== 'child'); const P = claim(s, 'Godwin hoards the tithe', ad[0].id, 0.9);
