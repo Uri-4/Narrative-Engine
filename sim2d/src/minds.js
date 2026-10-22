@@ -29,7 +29,7 @@ export const MIND = {
   on: false,
   hotShare: 0.3,       // a belief is a strong thread once this share of the village holds it as their main view
   nudgeShare: 0.1,     // (the user, 19 Oct: goals from one person or a small group) a belief held by this share is enough to nudge its sure, driven believers (PLACEHOLDER)
-  nudgeDrive: 0.45,    // ...those driven at least this much (driveOf)
+  nudgeDrive: 0.3,     // ...those driven at least this much (driveOf; 0.45 until 22 Oct: about conviction 0.6 for an even temper)
   nudgeDays: 3,        // days a nudge from an event stays in their prompt
   // (the user, 19 Oct: goal formation much more likely, at the belief and mood levels and in talk) a nudge is taken up the way a
   // belief is: each look it stays, it adds its drive to their resolve; strong feeling adds more; a want they voice in talk adds
@@ -39,7 +39,12 @@ export const MIND = {
   wantGain: 0.5,       // a want read from what they said (the mind read's wants_done) adds this
   resolveFade: 0.5,    // resolve kept per look with no nudge
   minConviction: 0.5,  // ...and only its believers at least this sure take up the goal
-  nudgeConviction: 0.5, // a believer this sure can be nudged (was minConviction; 22 Oct: it let 5 of 41 believers through, runs/gates-s13)
+  aimWording: 'truth-first',   // threadAim's question: 'change' puts finding out the truth last (threadAim). Tried 22 Oct on 107
+                               // beliefs: 65 aims kept against 54, but it copied its own examples ("Hild works long hours" → "Hild
+                               // made to answer for it"); not taken (tests/minds/aimwording.mjs, runs/aimwording.txt)
+  nudgeConviction: 0.4, // a believer this sure can be nudged (was minConviction 0.5; 22 Oct: it let 5 of 41 believers through,
+                        // runs/gates-s13. With 0.4 and nudgeDrive 0.3, seeds 13/7/17 one day: nudges 3/0/1 → 13/7/5, goals 3/3/3 →
+                        // 6/6/4, plotlines 0/0/0 → 1/2/0, joins still 0: runs/nudge-*)
   goalFloor: 0.25,     // a goal fading below this is dropped
   goalFade: 0.85,      // goal strength kept per day (unless something feeds it)
   moodFade: 0.5,       // mood strength kept per day
@@ -421,7 +426,17 @@ export function patienceOf(sim, id) {
 // word for word from them)
 const VAGUE_AIM = /^(clear up|clear|resolve|settle|address|handle|deal with|sort out|ease|calm|end|smooth over|put to rest|fix|mend)( the| their| our| this| that| any| all| some)? (\w+ )?(misunderstandings?|mix-ups?|muddle|quarrels?|arguments?|disagreements?|tensions?|issues?|matters?|problems?|things|disputes?|conflicts?|differences?|concerns?|troubles?|rumou?rs?|situation|air|confusion|bad blood)( (about|over|between|with|among|in) \S+( \S+)?)?( (publicly|openly|quietly|peacefully|for good|at last))?$/i;   // a tail of a name or two is still vague; "over the mill boundary" isn't
 export async function threadAim(label, opts = {}) {
-  const r = await generate([{ role: 'user', content: `In a medieval village, many people now believe: "${label}"\n\n` +
+  // MIND.aimWording 'change' (22 Oct): the old wording's first option, finding out the truth, came back for nearly every belief
+  // ("The miller takes advantage of villagers", "The lord's men took grain") and was dropped as vague; this one asks what
+  // they'd want changed and puts the truth last (tests/minds/aimwording.mjs)
+  const r = MIND.aimWording === 'change' ? await generate([{ role: 'user', content: `In a medieval village, many people now believe: "${label}"\n\n` +
+    `Some of them are sure enough to want something to come of it. What would they want changed?\n` +
+    `who: the person or group it is about, by name, or "none". outcome: the change the believers want, as they would put it, 4 to 10 ` +
+    `words, starting with a verb and naming who it is about (no "them" or "their": name them): someone made to answer for it, ` +
+    `stopped or driven out, a wrong put right, a name cleared, the village warned, a danger or a pest got rid of, two people wed or ` +
+    `kept apart. Finding out the truth only if nobody can say who is behind it.\n` +
+    `needs_others: does it need several villagers together?` }], { format: GOAL, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined })
+  : await generate([{ role: 'user', content: `In a medieval village, many people now believe: "${label}"\n\n` +
     `Some of them are sure enough to want something to come of it. What outcome would they want?\n` +
     `who: the person or group it is about, by name, or "none". outcome: what the believers want to bring about, as they would put it, ` +
     `4 to 10 words, starting with a verb and naming who it is about (no "them" or "their": name them). It might be finding out the truth, ` +
