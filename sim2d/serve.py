@@ -28,7 +28,19 @@ class Lab(http.server.SimpleHTTPRequestHandler):
         self.send_header('Cache-Control', 'no-store')
         super().end_headers()
 
+    # A post another site's page sent through this browser (22 Oct sweep): any page open in it could otherwise reach this server
+    # and spend the Claude key or the card. The lab's own page sends JSON from its own address; a JSON post from another site
+    # must first ask leave (a CORS preflight), which this server never gives.
+    def foreign(self):
+        origin = self.headers.get('Origin')
+        if origin and origin.split('://', 1)[-1] != self.headers.get('Host', ''):
+            return True
+        return not (self.headers.get('Content-Type') or '').startswith('application/json')
+
     def do_POST(self):
+        if self.foreign():
+            self.send_error(403, 'Only the lab page itself may post here')
+            return
         if self.path == '/claude/messages':
             return self.claude()
         if self.path not in PASSED:
