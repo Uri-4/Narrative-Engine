@@ -9,7 +9,8 @@ import { villagerReply, LLM } from './llm.js';
 import { chatSystem, toneNote, takeOffence, leftYou } from './chat.js';
 import { hearChat } from './births.js';
 import { commonText, record } from './ledger.js';
-import { remember } from './minds.js';
+import { remember, stepWithYou } from './minds.js';
+import { whoComes, comeNote, noteCame } from './curiosity.js';
 import { threaten, command, silence } from './authority.js';
 const when = t => `day ${Math.floor(t / 1440)}`;
 import { towardYou, noteChat, familiarity } from './familiar.js';
@@ -51,15 +52,36 @@ export function playState(sim, cat, n, last) {
 export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180, opts = {}) {
   mkdirSync(dir, { recursive: true });
   const T = { start: Date.now() }, lap = k => { T[k] = (T[k] || 0) + Date.now() - (T.at || T.start); T.at = Date.now(); };   // (the speed audit: where a turn's seconds go)
-  writeFileSync(`${dir}/turn-${n}.json`, JSON.stringify(playState(sim, cat, n, last), null, 1));
+  // (curiosity.js, PROPOSED) someone drawn to you comes up and speaks first: in the turn as "came" ({ by, says, why }). Answer
+  // them with a move to them (or with "say" and no "to"); a pass, or a move to someone else, leaves them unanswered
+  let came = null;
+  const c = whoComes(sim, cat, x => x.busy > 0 && x.talkingWith >= 0 || !!x.steer || !!x.fight || !!x.leaving);
+  if (c) {
+    const a = sim.agents[c.id], hist = chats.get(a.id) || []; chats.set(a.id, hist);
+    if (opts.hold) { a.busy = 1e9; a.talkingWith = 'you'; }
+    const says = await villagerReply(a, chatSystem(sim, cat, a, { where: whereOf(a), turns: hist.length / 2 }), hist, comeNote(sim, c)); lap('came');
+    noteCame(sim, a.id);
+    if (says && says !== '...') came = { id: a.id, by: a.name, says, why: c.why, step: !!c.step };
+    else if (opts.hold) { a.busy = 0; a.talkingWith = -1; }
+  }
+  const state = playState(sim, cat, n, last);
+  if (came) state.came = { by: came.by, says: came.says, why: came.why };
+  writeFileSync(`${dir}/turn-${n}.json`, JSON.stringify(state, null, 1));
   const file = `${dir}/move-${n}.json`;
   // (never stuck: no move within waitS seconds is a pass, and the run goes on)
   for (let s = 0; !existsSync(file); s++) { if (s >= waitS * 10) return { said: [], timedOut: true }; await new Promise(r => setTimeout(r, 100)); }   // (checked every 0.1 s: it was every 1 s, up to 2.5 s idle a turn)
   await new Promise(r => setTimeout(r, 50));   // (the file written whole)
   const mv = JSON.parse(readFileSync(file, 'utf8')); lap('waitMove');
+  if (came && !mv.to && mv.say) mv.to = came.by;   // (said with no one named: to the one who came up)
+  const a0 = !mv.quit && !mv.pass && mv.to && sim.agents.find(x => !x.gone && (x.name === mv.to || x.name.split(' ')[0] === mv.to || x.role === mv.to));   // (or by role: the same move on any seed)
+  if (came && a0?.id !== came.id) {   // you left them unanswered
+    const x = sim.agents[came.id]; if (opts.hold && x.talkingWith === 'you') { x.busy = 0; x.talkingWith = -1; }
+    remember(sim, came.id, `On ${when(sim.t)} you went up to the stranger in the blue cloak, who ${a0 ? `turned to ${a0.name} instead` : 'gave you no answer'}.`);
+  }
+  const cameSaid = came && a0?.id === came.id ? [{ you: '', them: came.says, left: false, claims: [], came: true }] : [];
   if (mv.quit) return { quit: true };
-  if (mv.pass || !mv.to) return { said: [] };
-  const a = sim.agents.find(x => !x.gone && (x.name === mv.to || x.name.split(' ')[0] === mv.to || x.role === mv.to));   // (or by role: the same move on any seed)
+  if (mv.pass || !mv.to) return { said: [], came };
+  const a = a0;
   if (!a) return { said: [], error: `no one called ${mv.to}` };
   // (authority.js, Uri 22 Oct) the player at bladepoint, or giving an order: the same as a villager's deed
   if (mv.threaten || mv.command) {
@@ -72,7 +94,7 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180, opts 
     return { to: a.name, did: mv.threaten ? 'threaten' : 'command', result: r.yes ? 'yes' : 'no', text: r.text };
   }
   const hist = chats.get(a.id) || []; chats.set(a.id, hist);
-  const said = [];
+  const said = [...cameSaid];
   if (opts.hold) { a.busy = 1e9; a.talkingWith = 'you'; }
   try {
   for (const text of [].concat(mv.say || [])) {
@@ -90,6 +112,7 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180, opts 
   const ends = (rec?.pairLines || []).reduce((acc, n) => [...acc, (acc.at(-1) || 0) + n], []);
   for (const c of rec?.candidates || []) { const k = Math.max(0, ends.findIndex(e => (c.line || 1) <= e));
     said[Math.min(k, said.length - 1)]?.claims.push(`${c.outcome}: ${c.label}${c.outcome === 'unsaid' ? ` [${c.why}]` : c.quote ? `  ← "${c.quote}"` : ''}`); }
+  if (cameSaid.length && came.step) stepWithYou(sim, a.id, said.filter(x => x.you).map(x => x.you).join(' '));   // (their step was to come to you)
   } finally { if (opts.hold && a.talkingWith === 'you') { a.busy = 0; a.talkingWith = -1; } }
-  return { to: a.name, said, familiarity: +familiarity(sim, a.id).toFixed(2), timing: Object.fromEntries(['waitMove', 'offence', 'reply', 'hear'].map(k => [k, +((T[k] || 0) / 1000).toFixed(1)])) };
+  return { to: a.name, said, ...(cameSaid.length ? { came: true } : {}), familiarity: +familiarity(sim, a.id).toFixed(2), timing: Object.fromEntries(['came', 'waitMove', 'offence', 'reply', 'hear'].map(k => [k, +((T[k] || 0) / 1000).toFixed(1)])) };
 }
