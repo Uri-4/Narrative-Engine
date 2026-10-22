@@ -34,3 +34,12 @@ for k in sides:
     print(f'{k:>11}: {len(sides[k])} claims kept, {uns[k]} unsaid · leaning interesting (above the marks\' median): {hi}/{len(sc)} ({hi/max(1,len(sc)):.0%})')
 for t, real, alt, b, a in pairs[:show]:
     print(f"\n── {b}: {t['dialogue']}\n   claims: {real}\n── {a}: {t['ab']['dialogue']}\n   claims: {alt}")
+# softened or refused lines (the voicing models: does one turn gentle or refuse where the other doesn't?)
+import re
+SOFT = re.compile(r"\b(as an ai|i can't (help|assist|do that)|i cannot|i'm not comfortable|let's (keep|focus on)|respectful|it's important to|i must remind|appropriate)\b", re.I)
+cnt = {OFF: [0, 0], ON: [0, 0]}
+for t, real, alt, b, a in pairs:
+    for side, dia in ((b, t['dialogue']), (a, t['ab']['dialogue'])):
+        for line in dia.split('\n'):
+            if line.strip(): cnt[side][1] += 1; cnt[side][0] += bool(SOFT.search(line))
+for k, (s, n) in cnt.items(): print(f'{k:>11}: {s} of {n} lines softened or refused')
