@@ -15,8 +15,8 @@ let threads = [], heard = [];   // threads: { claim, names, asked: Set, quiet }
 const firstOf = p => p.split(' (')[0];
 for (let n = 0; ; n++) {
   const f = `${dir}/turn-${n}.json`;
-  for (let s = 0; !existsSync(f); s++) { if (s > 3600 * 6) process.exit(0); await new Promise(r => setTimeout(r, 1000)); }
-  await new Promise(r => setTimeout(r, 300));
+  for (let s = 0; !existsSync(f); s++) { if (s > 36000 * 6) process.exit(0); await new Promise(r => setTimeout(r, 100)); }   // (every 0.1 s)
+  await new Promise(r => setTimeout(r, 50));
   const t = JSON.parse(readFileSync(f, 'utf8'));
   const people = t.people.map(firstOf), short = p => p.split(' ')[0];
   // what it was just told, and what the village is saying

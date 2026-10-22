@@ -757,7 +757,7 @@ async function assess(sim, cat, rec, x, A, B, who_, opts) {
   }
 
   // 2b. gist: the claim as a villager would pass it on, kept only if it still means the same (BIRTH.gist)
-  if (BIRTH.gist) {
+  if (BIRTH.gist && cand.label.trim().split(/\s+/).length > 6) {   // (already gist-length: no call, 22 Oct speed)
     const g = (await ask('gist', PROMPTS.gist(cand.label), { ...opts, format: GIST, temperature: 0 }))?.gist?.trim().replace(/^["']|["'.]+$/g, '');
     const n = g ? g.split(/\s+/).length : 0;
     if (g && n >= 2 && n <= 8 && g.toLowerCase() !== cand.label.toLowerCase().replace(/\.$/, '')) {

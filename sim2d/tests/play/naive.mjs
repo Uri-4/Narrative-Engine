@@ -8,8 +8,8 @@ const pick = xs => xs[Math.floor(rnd() * xs.length)];
 let heard = [];
 for (let n = 0; ; n++) {
   const f = `${dir}/turn-${n}.json`;
-  for (let s = 0; !existsSync(f); s++) { if (s > 3600 * 6) process.exit(0); await new Promise(r => setTimeout(r, 1000)); }
-  await new Promise(r => setTimeout(r, 300));
+  for (let s = 0; !existsSync(f); s++) { if (s > 36000 * 6) process.exit(0); await new Promise(r => setTimeout(r, 100)); }   // (every 0.1 s)
+  await new Promise(r => setTimeout(r, 50));
   const t = JSON.parse(readFileSync(f, 'utf8'));
   // what it was just told: the claims of the last talk, newest first
   for (const s of t.last?.said || []) for (const c of s.claims || []) { const l = c.replace(/^\w+: /, ''); if (l && !/^(vague|rejected)/.test(c)) heard.unshift(l); }

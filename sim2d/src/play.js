@@ -53,8 +53,8 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180, opts 
   writeFileSync(`${dir}/turn-${n}.json`, JSON.stringify(playState(sim, cat, n, last), null, 1));
   const file = `${dir}/move-${n}.json`;
   // (never stuck: no move within waitS seconds is a pass, and the run goes on)
-  for (let s = 0; !existsSync(file); s++) { if (s >= waitS) return { said: [], timedOut: true }; await new Promise(r => setTimeout(r, 1000)); }
-  await new Promise(r => setTimeout(r, 200));   // (the file written whole)
+  for (let s = 0; !existsSync(file); s++) { if (s >= waitS * 10) return { said: [], timedOut: true }; await new Promise(r => setTimeout(r, 100)); }   // (checked every 0.1 s: it was every 1 s, up to 2.5 s idle a turn)
+  await new Promise(r => setTimeout(r, 50));   // (the file written whole)
   const mv = JSON.parse(readFileSync(file, 'utf8'));
   if (mv.quit) return { quit: true };
   if (mv.pass || !mv.to) return { said: [] };
