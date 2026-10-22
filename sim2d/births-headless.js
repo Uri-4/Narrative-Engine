@@ -139,7 +139,11 @@ function replayAt(t) {
 
 // daily reach of every claim per model: dominant and latent holder counts
 const daily = [];
-const record = d => daily.push({ day: d, holders: cat.holders() });
+// (and who holds what as their main view, per villager: { id: [[claim, conviction], …] }, for faction analysis: household spread, shared holders)
+const heldBy = () => { const L = sim.models.find(m => m.def.id === sim.lens) || sim.models[0], out = {};
+  for (const a of sim.agents.filter(a => !a.gone)) out[a.id] = sim.topics.filter(t => !t.open).map(t => L.inst.view(a.id, t.id)).filter(v => v.dominant).map(v => [v.dominant, +(v.conviction || 0).toFixed(2)]);
+  return out; };
+const record = d => daily.push({ day: d, holders: cat.holders(), heldBy: heldBy() });
 
 log(`seed ${seed}, ${sim.agents.length} villagers, ${replay ? `replaying ${args.replay}` : `voicing ${BIRTH.chance * 100}% of adult talks`}, lens "${BIRTH.lens}"\n`);
 // a voiced conversation, logged as it comes back
