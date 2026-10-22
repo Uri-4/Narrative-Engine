@@ -24,6 +24,9 @@ import { sanityText } from './sanity.js';
 import { drinkText } from './drink.js';
 import { heftOf, isLord } from './lord.js';
 import { MEME, planCharge, pull, chargeLook, progressPull, moodPull } from './memes.js';
+// (a setting from the environment when run under node; none in the browser, where `process` doesn't exist: the lab didn't load from
+// 21 Oct, ba02f10, to the 22 Oct sweep)
+const env = k => typeof process !== 'undefined' ? process.env[k] : undefined;
 
 export const MIND = {
   on: false,
@@ -53,7 +56,7 @@ export const MIND = {
   gate: true,          // read a speaker's mood and plans only if their lines carry a plan phrase, or they matter (a sure
                        // believer of a strong thread, or holding a goal); most conversations are on hot questions, so
                        // gating on the question saved nothing
-  planModel: process.env.PLANNER || 'qwen2.5:7b',   // the planner's model (null: the default; PLANNER=... to try another: tests/minds/planners.sh)
+  planModel: env('PLANNER') || 'qwen2.5:7b',   // the planner's model (null: the default; PLANNER=... to try another: tests/minds/planners.sh)
   planSmall: true,     // ...only for leaders of standing (MIND.deliberate) and the lord; the rest plan with the small model
   outcomeBar: 'A clue or a suspicion is not enough.',   // the planner's bar for a goal come about (Uri's call: tests/minds/evidence.mjs measures it)
   prefetch: true,      // the objective checks of everyone queued asked at once at the look (runPlans), before the steps in turn
@@ -70,7 +73,7 @@ export const MIND = {
   newsSelf: 4,         // firmly as a belief about yourself (BIRTH.selfStrength), the user's rule, 16 Oct (was 1.2 / 1.5)
   witnessRadius: 5,    // tiles, in the open; indoors, everyone in the same building
   standingDays: 3,     // days a plan must run for its leader's standing to count in full (standingOf)
-  think: process.env.THINK !== '0',   // leaders and the lord write their reasoning before the step (THINK=0 to test without: about 2 s a leader step)
+  think: env('THINK') !== '0',   // leaders and the lord write their reasoning before the step (THINK=0 to test without: about 2 s a leader step)
   deliberate: 0.5,     // standing from which a leader's planner thinks it through first (more tokens, a better plan)
   chooser: null,       // (tests: a stand-in for the model in choose())
   secretBase: 0.1,     // chance someone with a stake keeps a step to themselves, before character and its nature (keepSecret). PLACEHOLDER

@@ -15,13 +15,16 @@
 //    an attended meme family is raised more and lands harder
 // PLACEHOLDER numbers and anchor words throughout, the designer's call.
 import { mindOf } from './minds.js';
+// (a setting from the environment when run under node; none in the browser, where `process` doesn't exist: the lab didn't load from
+// 21 Oct, ba02f10, to the 22 Oct sweep)
+const env = k => typeof process !== 'undefined' ? process.env[k] : undefined;
 
 export const MEME = {
   on: true,
   childAt: 0.78,       // this close (mxbai, about the same one): in the meme family; same or a child is asked of familyJudge. (0.65 put
                        // other stories in: "Beorn trades with a merchant" under "The trader cheats", m1. On the 60 labelled pairs, with the stakes
                        // question: 0.65 → 46/60, 8 wrongly joined; 0.78 → 53/60, none wrongly joined)
-  familyJudge: process.env.PLANNER || 'qwen2.5:7b',   // null: no question; by closeness alone (dupAt merges, below it a child: weaker, tests/memes/children.mjs)
+  familyJudge: env('PLANNER') || 'qwen2.5:7b',   // null: no question; by closeness alone (dupAt merges, below it a child: weaker, tests/memes/children.mjs)
   anchors: ['a cruel, wicked, ruinous wrong', 'a deadly danger, people in terror', 'love and longing, a broken heart'],
   mild: 'a small, harmless, ordinary matter',
   sharpEps: 0.01,      // severity gap that makes a child sharper or softer (else a variant)
