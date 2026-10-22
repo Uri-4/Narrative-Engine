@@ -80,7 +80,8 @@ export async function warmth(sim, rec, opts = {}) {
   const ask = (x, y) => generate([{ role: 'user', content: `A conversation between ${na} and ${nb}, two villagers:\n${rec.dialogue}\n\n` +
     `kind: is ${y} kind, warm or thoughtful toward ${x}?\nhurtful: is ${y} unkind, cold or hurtful toward ${x}?` }],
     { format: KIND, temperature: 0, seed: opts.seed }).then(q => !q ? null : q.kind && !q.hurtful ? 'warmer' : q.hurtful && !q.kind ? 'cooler' : 'same');
-  const [ra, rb] = await Promise.all([ask(na, nb), ask(nb, na)]);
+  // (22 Oct speed audit) each speaker's warmth was read with their mind (minds.js readMind, toward): ask only where it wasn't
+  const [ra, rb] = await Promise.all([rec.toward?.[B.id] ?? ask(na, nb), rec.toward?.[A.id] ?? ask(nb, na)]);
   const r = (ra || rb) && { a: ra, b: rb };
   if (!r) return;
   const f = (sim.fond ||= {});

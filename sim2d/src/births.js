@@ -505,7 +505,7 @@ export async function voice(sim, cat, enc) {
   if (!rec.dialogue) { rec.outcome = 'failed'; return rec; }
   // what each speaker said about how they feel and what they mean to do (minds.js; off unless MIND.on)
   // (read alongside the extraction below, which doesn't depend on it: two model calls at once take about the time of one)
-  const minds = Promise.all([hearMinds(sim, rec, opts, cat), warmth(sim, rec, opts)]);   // (and whether they warmed to each other: fondness.js)
+  const minds = hearMinds(sim, rec, opts, cat).then(() => warmth(sim, rec, opts));   // (warmth after: it uses what the mind read found, fondness.js)   // (and whether they warmed to each other: fondness.js)
 
   // 2. extract: up to three separate claims. One per conversation threw away the rest: Maud's
   // restated grain story hid her dead father's "false prophecies" in the same exchange.

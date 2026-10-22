@@ -227,12 +227,14 @@ export async function hearMinds(sim, rec, opts = {}, cat = null) {
     if (!lines.length) return null;
     const m = mindOf(sim, who.id);
     if (MIND.gate && !DECLARE.test(lines.join(' ')) && !m.goal && !nudgeOf(sim, who.id) && !sureBeliever(sim, who.id)) { rec.mindsSkipped = (rec.mindsSkipped || 0) + 1; return null; }
-    return { who, m, read: readMind(first(who), lines, { ...opts, names: sim.agents.map(first) }) };
+    const other = sim.agents[who.id === rec.a ? rec.b : rec.a];
+    return { who, m, read: readMind(first(who), lines, { ...opts, names: sim.agents.map(first), toward: other ? first(other) : null }) };
   }).filter(Boolean);
   for (const { who, m, read } of reads) {
     const r = await read;
     rec.mindsRead = (rec.mindsRead || 0) + 1;
     if (!r) continue;
+    if (r.toward) (rec.toward ||= {})[who.id] = r.toward;   // (fondness.js warmth uses it: no call of its own)
     if (r.feeling) {
       m.mood = { kind: r.feeling, strength: Math.min(1, (m.mood?.kind === r.feeling ? m.mood.strength : 0) + 0.6), t: sim.t };
       rec.minds.push({ who: who.id, mood: r.feeling });
@@ -304,8 +306,13 @@ export const readPrompt = (name, lines) => [{ role: 'user', content: `What ${nam
   `wants_done: what ${name} wants to see done about what they speak of, in at most 8 words starting with a verb, naming who it is about; "" if their words show no such want.\n` +
   `plainly_angry / plainly_afraid / plainly_grieving: does ${name} show that feeling openly, in their own words (cursing, "I'm sick of", ` +
   `"I'm frightened", weeping)? Most people in most lines show none of these: answer false unless it is plain. "I fear that..." meaning "I think that..." is false.` }];
+// opts.toward (22 Oct speed audit: the warmth check rides on this read instead of two calls of its own, fondness.js): also
+// whether they were kind or hurtful to the one they spoke with
+const READ_TOWARD = { ...READ, properties: { ...READ.properties, kind: { type: 'boolean' }, hurtful: { type: 'boolean' } }, required: [...READ.required, 'kind', 'hurtful'] };
 export async function readMind(name, lines, opts = {}) {
-  const r = await generate(readPrompt(name, lines), { format: READ, temperature: 0, seed: opts.seed });
+  const msgs = readPrompt(name, lines);
+  if (opts.toward) msgs[0].content += `\nkind: is ${name} kind, warm or thoughtful toward ${opts.toward}?\nhurtful: is ${name} unkind, cold or hurtful toward ${opts.toward}?`;
+  const r = await generate(msgs, { format: opts.toward ? READ_TOWARD : READ, temperature: 0, seed: opts.seed });
   if (!r) return null;
   const feeling = r.plainly_angry ? 'angry' : r.plainly_grieving ? 'sad' : r.plainly_afraid ? 'afraid' : null;
   // a plan only counts if the speaker said one in plain words: the quote is really in their lines and carries a plan phrase
@@ -344,7 +351,7 @@ export async function readMind(name, lines, opts = {}) {
   // It must name someone (then a verb and the name is enough: "punish Aldred")
   const w = (r.wants_done || '').trim().replace(/\.$/, ''), wNamed = named(w);
   const want = w.split(/\s+/).length >= 2 && w.split(/\s+/).length <= 10 && wNamed && !/^(yes|no|none|nothing|tell you|say|admit|ask you)\b/i.test(w) ? w.charAt(0).toLowerCase() + w.slice(1) : null;
-  return { feeling, aim, want, group: !!(aim && r.needs_others), quote: r.plan_quote?.trim() || '' };
+  return { feeling, aim, want, group: !!(aim && r.needs_others), quote: r.plan_quote?.trim() || '', ...(opts.toward ? { toward: r.kind && !r.hurtful ? 'warmer' : r.hurtful && !r.kind ? 'cooler' : 'same' } : {}) };
 }
 
 // a villager takes up a goal: kept if stronger than the one they have; a group goal joins (or starts) a plotline
