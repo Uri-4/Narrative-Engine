@@ -42,8 +42,11 @@ export const MIND = {
   wantGain: 0.5,       // a want read from what they said (the mind read's wants_done) adds this
   resolveFade: 0.5,    // resolve kept per look with no nudge
   minConviction: 0.5,  // ...and only its believers at least this sure take up the goal
-  aimWho: 'about',     // with aimWording 'entities': who is whom it's 'about', or whom they 'blame' or want changed
-  aimWording: 'truth-first',   // threadAim's question: 'change' puts finding out the truth last (threadAim). Tried 22 Oct on 107
+  aimWho: 'resolve',   // with aimWording 'entities': 'resolve' (Uri, 22 Oct: no list in the prompt; the model answers in its own words,
+                       // code finds the entity: resolveEntity; on 107 beliefs ~81 right, ~14 wrong, against 54 aims kept and no
+                       // target known before: tests/minds/aimresolve.mjs). Tried: 'about' / 'blame' (a forced pick from the list,
+                       // never "none"), 'named' (the list in the prompt), 'keys' (key = name pairs: the list pulled answers to it)
+  aimWording: 'entities',     // threadAim's question ('truth-first' until 22 Oct): 'change' puts finding out the truth last (threadAim). Tried 22 Oct on 107
                                // beliefs: 65 aims kept against 54, but it copied its own examples ("Hild works long hours" → "Hild
                                // made to answer for it"); not taken (tests/minds/aimwording.mjs, runs/aimwording.txt)
   nudgeConviction: 0.4, // a believer this sure can be nudged (was minConviction 0.5; 22 Oct: it let 5 of 41 believers through,
@@ -470,17 +473,19 @@ export async function threadAim(label, opts = {}) {
   const ents = MIND.aimWording === 'entities' && opts.entities?.length ? opts.entities : null;
   const r = ents ? await generate([{ role: 'user', content: `In a medieval village, many people now believe: "${label}"\n\n` +
     `Some of them are sure enough to want something to come of it. What would they want to come of it?\n` +
-    (MIND.aimWho === 'keys' ? `People and things here, as key = name:\n${entityKeys(ents).map(([k, n]) => `${k} = ${n}`).join('\n')}\n` +
+    (MIND.aimWho === 'resolve' ? `who: whom or what it is about, by name, or "none". `
+      : MIND.aimWho === 'keys' ? `People and things here, as key = name:\n${entityKeys(ents).map(([k, n]) => `${k} = ${n}`).join('\n')}\n` +
         `Write anyone or anything from this list as its key in square brackets, e.g. [${entityKeys(ents)[0][0]}]. who: the key of whom or what it is about, or "none". `
       : MIND.aimWho === 'named' ? `Call anyone or anything by its name in this list, if it is in the list: ${ents.join(', ')}. who: whom or what it is about, or "none". `
       : MIND.aimWho === 'blame' ? `who: whom or what the believers blame, or want changed, by the name in this list: ${ents.join(', ')}; "none" if it is no one in the list. `
       : `who: whom or what it is about, by the name in this list: ${ents.join(', ')}; or "none". `) +
     (MIND.aimWho === 'keys' ? `outcome: what the believers want, as they would put it, 4 to 10 words, starting with a verb.\n`
+      : MIND.aimWho === 'resolve' ? `outcome: what the believers want, as they would put it, 4 to 10 words, starting with a verb and naming who it is about.\n`
       : `outcome: what the believers want, as they would put it, 4 to 10 words, starting with a verb and calling who it is about by that name.\n`) +
     `needs_others: does it need several villagers together?` }],
     // (MIND.aimWho 'named': who isn't forced from the list, the model only uses the names; code reads them back out (namedIn).
     // A forced pick never said "none": the harvest, the drought and a murdered cow went to "the village stores" or "the lord")
-    { format: MIND.aimWho === 'named' || MIND.aimWho === 'keys' ? GOAL : { ...GOAL, properties: { ...GOAL.properties, who: { type: 'string', enum: [...ents, 'none'] } } }, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined })
+    { format: ['named', 'keys', 'resolve'].includes(MIND.aimWho) ? GOAL : { ...GOAL, properties: { ...GOAL.properties, who: { type: 'string', enum: [...ents, 'none'] } } }, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined })
   : MIND.aimWording === 'change' ? await generate([{ role: 'user', content: `In a medieval village, many people now believe: "${label}"\n\n` +
     `Some of them are sure enough to want something to come of it. What would they want changed?\n` +
     `who: the person or group it is about, by name, or "none". outcome: the change the believers want, as they would put it, 4 to 10 ` +
@@ -496,6 +501,15 @@ export async function threadAim(label, opts = {}) {
     `or a pest got rid of, or two people wed or kept apart. Only finding out the truth if the truth is really in doubt.\n` +
     `needs_others: does it need several villagers together?` }], { format: GOAL, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined });   // once per thread: the bigger model
   if (!r?.outcome?.trim()) return null;
+  // ('resolve': the entity found in code, from the model's own words: its who, then its outcome, then the belief itself)
+  if (ents && MIND.aimWho === 'resolve') {   // (and the aim stays in the model's words: the who-rewriting below is skipped)
+    const e = resolveEntity(opts.entityObjs || ents.map(n => ({ name: n, also: [] })), /^(none|no one|nobody)$/i.test(r.who?.trim() || '') ? '' : r.who, r.outcome, label);
+    const aim = r.outcome.trim().replace(/\.$/, '').replace(/^to\s+/i, '');
+    if (/^find out the truth$/i.test(aim) || VAGUE_AIM.test(aim)) return null;
+    // (the aim in the model's words; its target added where the words don't name it: "lower his prices (the miller)")
+    const said = aim.charAt(0).toLowerCase() + aim.slice(1), named = e && resolveEntity([e], said);
+    return { aim: e && !named ? `${said} (${e.name})` : said, target: e?.name ?? null, targetId: e?.id ?? null, group: !!r.needs_others };
+  }
   if (ents && MIND.aimWho === 'named') r.who = namedIn(ents, `${r.who || ''} ${r.outcome}`) ?? 'none';
   if (ents && MIND.aimWho === 'keys') {   // keys back to names; who is the key given, else the first key in the outcome
     const map = Object.fromEntries(entityKeys(ents)), key = x => map[String(x).replace(/[\[\]\s]/g, '').toLowerCase()];
@@ -562,7 +576,7 @@ export async function updateMinds(sim, opts = {}) {
     // one aim per thread, asked once: what someone who believes this would want done
     if (!(cid in sim.threadGoals)) {
       const ents = entitiesOf(sim);
-      const g0 = await threadAim(c.label, { ...opts, names: sim.agents.map(first), entities: ents.map(e => e.name) });
+      const g0 = await threadAim(c.label, { ...opts, names: sim.agents.map(first), entities: ents.map(e => e.name), entityObjs: ents });
       if (g0?.target) g0.targetId = ents.find(e => e.name === g0.target)?.id ?? null;   // (the entity in code, with aimWording 'entities')
       // (the same grounding as a plan said aloud: "prove himself superior" names no one and became p3's only plotline)
       const g = g0 && grounded(sim, g0.aim, { topic: t.id, claim: c.label }) ? g0 : null;
@@ -611,19 +625,43 @@ const plainMove = t => t.replace(/\{person\}/g, 'someone').replace(/\{kind\}/g, 
 // factions.js when it's loaded: a faction's name follows its leader, its id stays) and the setting's own groups and places
 // (scenario.entities). [{ id, name }]; the model is asked to use the name, and code reads the id back
 export function entitiesOf(sim) {
-  const live = sim.agents.filter(a => !a.gone && a.role !== 'child' && a.role !== 'stranger');
-  return [...live.map(a => ({ id: `a${a.id}`, name: a.name })),
-    ...[...new Set(live.map(a => a.family).filter(Boolean))].map(h => ({ id: `h:${h}`, name: `the ${h} household` })),
-    ...live.filter(a => ['lord', 'steward', 'priest', 'smith', 'tavernkeeper', 'reeve'].includes(a.role)).map(a => ({ id: `a${a.id}`, name: `the ${a.role}` })),
-    ...(MIND.targets?.(sim) || []).map(t => ({ id: `c:${t}`, name: t })),
-    ...(MIND.factionName ? (sim.factions || []).filter(f => f.status !== 'faded').map(f => ({ id: f.id, name: MIND.factionName(sim, f) })) : []),
-    ...(sim.scenario?.entities || []).map(e => ({ id: `s:${e}`, name: e }))];
+  const live = sim.agents.filter(a => !a.gone && a.id !== 'you');   // (children too; Wilfrith the stranger is a villager here)
+  const firsts = live.map(a => a.name.split(' ')[0]), unique = f => firsts.filter(x => x === f).length === 1;
+  const OFFICE = ['lord', 'steward', 'priest', 'smith', 'tavernkeeper', 'reeve'];
+  return [...live.map(a => { const f = a.name.split(' ')[0];
+      return { id: `a${a.id}`, name: a.name, also: [...(unique(f) ? [f] : []), ...(OFFICE.includes(a.role) && live.filter(b => b.role === a.role).length === 1 ? [`the ${a.role}`, a.role === 'smith' ? 'blacksmith' : a.role === 'tavernkeeper' ? 'alewife' : a.role] : [])] }; }),
+    ...[...new Set(live.map(a => a.family).filter(Boolean))].map(h => ({ id: `h:${h}`, name: `the ${h} household`, also: [`${h} household`, `the ${h}s`] })),
+    ...(MIND.targets?.(sim) || []).map(t => ({ id: `c:${t}`, name: t, also: MIND.targetAlso?.(t) || [] })),
+    ...(MIND.factionName ? (sim.factions || []).filter(f => f.status !== 'faded').map(f => ({ id: f.id, name: MIND.factionName(sim, f), also: [] })) : []),
+    ...(sim.scenario?.entities || []).map(e => typeof e === 'string' ? { id: `s:${e}`, name: e, also: [] } : { id: `s:${e.name}`, name: e.name, also: e.also || [] })];
+}
+// a claim's target, as it's born: the entity its words are about, by id (a faction's beliefs are grouped by it, Uri's plan of
+// 22 Oct); kept on the claim and its catalogue entry, null if it names none
+export function tagTarget(sim, e) {
+  const t = resolveEntity(entitiesOf(sim), e.label), c = sim.baseClaims.get(e.id);
+  e.target = t?.id ?? null; if (c) c.target = e.target;
+  return t;
+}
+// the entity a text is about, by its names in code (entitiesOf): whole names only, the one named first, the longer name where two
+// start at once ("the lord's men" over "the lord"), an owner only if nothing else is named. texts: tried in order (the model's
+// "who", its outcome, then the belief itself); null if none
+export function resolveEntity(ents, ...texts) {
+  const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  for (const text of texts.filter(Boolean)) {
+    const hits = ents.flatMap(e => [e.name, ...(e.also || [])].map(n => { const m = text.match(new RegExp(`(^|[^A-Za-z'])${esc(n)}(?![A-Za-z])`, /^[A-Z]/.test(n) ? '' : 'i'));
+      return m ? { e, at: m.index + m[1].length, len: n.length, owner: text.slice(m.index + m[0].length).startsWith("'s") } : null; })).filter(Boolean);
+    // (an owner, "Wulfhere's steward", "Aldred's cart", only when nothing else is named)
+    const best = hits.sort((x, y) => x.owner - y.owner || x.at - y.at || y.len - x.len)[0];
+    if (best) return best.e;
+  }
+  return null;
 }
 // what an aim may name: villagers' first names, households, the kinds of creature about (MIND.targets: "the wild hogs" → hog/hogs)
 export function namesIn(sim, aim) {
   const people = sim.agents.filter(a => !a.gone).map(a => a.name.split(' ')[0]), houses = [...new Set(sim.agents.map(a => a.family).filter(Boolean))];
   const kinds = (MIND.targets?.(sim) || []).map(t => t.replace(/^the /, '').split(' ').at(-1).replace(/s$/, ''));
-  return [...people.filter(n => new RegExp(`\\b${n}\\b`).test(aim)), ...houses.filter(f => new RegExp(`\\b${f}s?\\b`).test(aim)),
+  const ent = resolveEntity(entitiesOf(sim), aim);   // (and anything else named in code: the bandits, the miller, a faction)
+  return [...(ent ? [ent.name] : []), ...people.filter(n => new RegExp(`\\b${n}\\b`).test(aim)), ...houses.filter(f => new RegExp(`\\b${f}s?\\b`).test(aim)),
     ...kinds.filter(k => new RegExp(`\\b${k}s?\\b`, 'i').test(aim))];
 }
 export const actPrompt = (sim, aim) => {

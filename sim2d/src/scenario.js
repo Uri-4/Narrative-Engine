@@ -63,7 +63,12 @@ export const RICH = { name: 'Ashwick, a richer setting (placeholder)',
     `The old well by the chapel has started to taste of iron. Widow Thorne's cow died in the night.`,
   // the groups and places the setting names, by the name villagers and the model call them (minds.js entitiesOf; Uri, 22 Oct:
   // entities named in code, the list variable: a setting declares its own)
-  entities: ['the miller', 'the bandits', 'the traders from the east', "the lord's men", 'the church', 'the mill', 'the well by the chapel', 'the village stores', 'the eastern road'],
+  // (also: the other words villagers use for each, matched whole)
+  entities: [{ name: 'the miller', also: ['miller', "miller's"] }, { name: 'the bandits', also: ['bandit', 'bandits', 'raiders', 'robbers', 'outlaws'] },
+    { name: 'the traders from the east', also: ['trader', 'traders', 'eastern trader', 'eastern traders', 'merchants', 'merchant'] },
+    { name: "the lord's men", also: ["lord's men", "Wulfhere's men"] }, { name: 'the church', also: ['church'] }, { name: 'the mill', also: ['mill'] },
+    { name: 'the well by the chapel', also: ['well', 'the well'] }, { name: 'the village stores', also: ['stores', 'village stores', 'the store', 'grain store'] }, { name: "the lord's hall", also: ['the hall', 'the manor', 'manor'] },
+    { name: 'the eastern road', also: ['eastern road', 'the road'] }],
 };
 
 // No topics either: only the village, its people and the world line in llm.js. Villagers talk about whatever is on

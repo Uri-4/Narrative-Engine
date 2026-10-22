@@ -21,7 +21,7 @@ import { warmth } from './fondness.js';
 import { LORD, isLord } from './lord.js';
 import { DRINK } from './drink.js';
 import { MEME, childOf, chargeLook, chargeOf, pull, noteAttention, noteMet, attentionOf, moodPull } from './memes.js';
-import { MIND, mindText, hearMinds, mindOf, stepNow, stepMeeting, standingOf, voiceWeight, slips } from './minds.js';
+import { MIND, tagTarget, mindText, hearMinds, mindOf, stepNow, stepMeeting, standingOf, voiceWeight, slips } from './minds.js';
 import { commonText, LEDGER, knownText } from './ledger.js';
 import { retellText, knownContradiction } from './retell.js';
 
@@ -966,6 +966,7 @@ async function finish(sim, cat, rec, cand, x, near, who, A, B, who_, opts) {
     const e = cat.birth({ label: cand.label, topic: cand.topic, newTopic: cand.newTopic, value: cand.value, from: cand.from,
       origin: { kind: 'player', t: rec.t, by: 'you', with: partner.id, excerpt: theirLines } });
     if (cand.child) { e.family = cand.child.family; e.parent = cand.child.parent; e.rel = cand.child.rel; }
+    tagTarget(sim, e);
     sim.whisper(partner.id, e.id, tellStrength(sim, partner.id) * (strength ? BIRTH.dullStrength : 1), 'told by you');
     cand.outcome = 'born'; cand.claim = e.id;
     return cand;
@@ -974,6 +975,7 @@ async function finish(sim, cat, rec, cand, x, near, who, A, B, who_, opts) {
   const e = cat.birth({ label: cand.label, topic: cand.topic, newTopic: cand.newTopic, value: cand.value, from: cand.from, about: cand.aboutSelf ? who.id : undefined, origin: {
     kind: 'conversation', t: rec.t, by: who.id, with: partner.id, excerpt: theirLines, why: j?.reason } });
   if (cand.child) { e.family = cand.child.family; e.parent = cand.child.parent; e.rel = cand.child.rel; }
+  tagTarget(sim, e);
   sim.whisper(who.id, e.id, cand.aboutSelf ? BIRTH.selfStrength : strength ?? BIRTH.inventorStrength, 'born');
   if (strength) sim.baseClaims.get(e.id).dull = true;   // born weak by the gossip check: left out of the village's hot talk
   cand.outcome = 'born'; cand.claim = e.id;

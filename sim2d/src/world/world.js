@@ -24,7 +24,8 @@ export const WORLD = {
                    // (surrounded, cornered), how long they stay angry, how soon they break off; above 1 they may charge
                    // unprovoked, at 0 only a blow sets them off. PLACEHOLDER
   kinds: {
-    boar: { one: 'wild hog', many: 'wild hogs', hp: 12, speed: 0.2, damage: [1, 4], reach: 1.3,   // (hp 8: four hunters killed 2 in minutes, w2)
+    boar: { one: 'wild hog', many: 'wild hogs', also: ['hog', 'hogs', 'boar', 'boars', 'pig', 'pigs', 'swine', 'pests'], hp: 12,   // (also: what villagers call them, for minds.js entitiesOf)
+      speed: 0.2, damage: [1, 4], reach: 1.3,   // (hp 8: four hunters killed 2 in minutes, w2)
       temper: { surrounded: 3, cornered: true },   // also always: attacked
       rouse: 8,            // tiles: attacking (or angering) one brings the others this near
       calm: 90,            // minutes an angry one stays angry without being struck
@@ -114,6 +115,7 @@ export function createWorld(sim, opts = {}) {
 
   // ── the deeds the planner may choose (minds.js), carried out here
   for (const [name, d] of Object.entries(WORLD.deeds)) DEEDS[name] = { ...d, begin: (s, id, st) => begin(name, id, st) };
+  MIND.targetAlso = t => Object.values(WORLD.kinds).find(k => `the ${k.many}` === t)?.also || [];   // (the names they go by: minds.js entitiesOf)
   MIND.targets = s => Object.keys(WORLD.kinds).filter(k => s.creatures.some(c => c.kind === k && !c.dead)).map(k => `the ${WORLD.kinds[k].many}`);
 
   // the party for a deed: the doer, and those of their plotline who are about (awake, not busy with a deed of their own)
