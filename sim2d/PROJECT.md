@@ -432,6 +432,19 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
   made harder (t2 drove the lord out on day 1, f5 had 7 in 4 days); overlays from existing data (bubbles, intent / belief popups,
   status badges); the lab UI for authority and bladepoint (headless only so far).
 
+- *Factions (Uri, 22 Oct; src/factions.js, `FACTION`, all numbers PLACEHOLDER; headless `--factions=false`):* the larger movements,
+  a meme tier close to the setting (which factions there are is in the setting, so the player and everyone know). No model calls.
+  A belief faction forms when a charged belief is held firmly by a fifth of the adults (short of what everyone says) for 2 days
+  running, or a plot grows that big for as long (it outlives the plot while its members hold what started it). Standing factions
+  from the scenario: "the lord's men" (the lord, his household, the steward, the loyal; PLACEHOLDER lore, Uri's). Members are told
+  what is taken as true among them (the core and what most of them share, charged) and the leader's word (the leader's own charged
+  belief, sticking by the leader's sway × the member's credulity and loyalty). Joining only if the core suits one's temperament, or
+  at bladepoint (held by fear alone, recomputed at every look). Two at once allowed. Splitting as plots split ("Is L right to lead
+  them?": plots that came to nothing lend "astray"; whoever holds it firmly breaks away, others follow). Leaving quietly: no longer
+  holding the core. The leader is nudged toward the core's aim; a fellow's plan pulls harder. tests/factions/factions.mjs (no model).
+  **To review (Uri): the leadership rules** — the leader is who talks its memes up most (fading over 2 days) plus leading its plots
+  (2 tellings each); from 5 members a leader scoring 2+ is needed or the faction can't grow or raise plots; kept until overtaken.
+
 **For Uri (decisions):** the labels in tests/minds/plans.json, tests/extractor/said.json and the hand
 judgements behind the quote numbers; relayed flags not built: defeat persistence (latent factions, NARRATIVE_LAYER_BRIEF §2),
 a broad shared grievance for factions to gather around (t6's 19-member faction gathered around a junk aim that 8148d82 removed),

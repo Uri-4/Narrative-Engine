@@ -508,7 +508,7 @@ export async function updateMinds(sim, opts = {}) {
   if (MEME.on) await chargeLook(sim, opts.cat || sim.cat);   // (plans' and memes' charge: memes.js)
   if (MIND.news) granted.push(...(await reactToNews(sim)));
   granted.push(...(await planLook(sim, opts)));
-  granted.push(...factionLook(sim, opts));   // (factions.js: after the plots, which can make them)
+  granted.push(...(await factionLook(sim, opts)));   // (factions.js: after the plots, which can make them)
   return granted;
 }
 
