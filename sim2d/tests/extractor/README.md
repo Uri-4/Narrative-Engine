@@ -21,3 +21,11 @@ put on someone else, a question made a fact, made up). No check after extraction
 - main words + embeddings, tuned and scored leave-one-out (`said-tune.py [--w=1] models…`): at best 3-4/14 for 4-6/41 on
   claims it wasn't tuned on. The made-up claims use the speaker's own words, rearranged (who, whose, not), which neither
   word sets nor embeddings see.
+
+## A shorter answer for the quote extractor (`locator.mjs`, 22 Oct, the speed audit)
+
+The model copies only the first three words of the clause, code takes the clause from there. On methods.json, 25 talks × 2
+seeds: 48 tokens out against 130 and 0.76 s against 2.05 s a talk, but 57 statements against 164, 22 of them failing the
+"not what the words say" check against 8, and 11 whose first words were in no line. The 3B copied the line's opening words, not
+the clause's, and the statements went vague ("Oswin wants something", cut off mid-sentence). Not taken: the full quote stays.
+(`runs/locator-bench.txt`)
