@@ -478,10 +478,14 @@ export async function voice(sim, cat, enc) {
   cat.talks.push(rec);
   const opts = { seed: BIRTH.seed + cat.talks.length, trace: enc.trace };
 
+  // flip ([object, key, value], BIRTH.ab): set only while a prompt is written and its call sent, both synchronous, then put back, so
+  // a talk voiced beside this one, or a look at minds, never sees it (22 Oct sweep: set across the whole wait for the model, it
+  // reached the other talk in flight and could be left set by it: ab2's switch was off, yet 44 of 97 re-voicings ran with it off)
+  const under = (flip, f) => { if (!flip) return f(); const [o, k, v] = flip, was = o[k]; o[k] = v; try { return f(); } finally { o[k] = was; } };
   // the turn-by-turn voicing, line by line, into lines
-  async function turns(lines) {
-    if (BIRTH.turns === 'one-shot') {   // (one call for the whole talk: their lines, by name, alternating as written)
-      const out = await ask('write the conversation', PROMPTS.dialogue(sim, A, B, topic, enc.kind, who_), { ...opts, temperature: 0.9, max: 80 * BIRTH.lines });
+  async function turns(lines, flip = null) {
+    if (under(flip, () => BIRTH.turns) === 'one-shot') {   // (one call for the whole talk: their lines, by name, alternating as written)
+      const out = await under(flip, () => ask('write the conversation', PROMPTS.dialogue(sim, A, B, topic, enc.kind, who_), { ...opts, temperature: 0.9, max: 80 * BIRTH.lines }));
       for (const l of (out || '').split('\n')) {
         const m = l.replace(/^\*+|\*+(?=:)/g, '').trim().match(/^([^:]{1,40}):\s*(.+)$/), me = m && [A, B].find(p => m[1].trim().toLowerCase().startsWith(first(p).toLowerCase()));
         const words = me && m[2].replace(/\([^)]*\)|\*[^*]*\*/g, ' ').replace(/^["“]|["”]$/g, '').replace(/\s+/g, ' ').trim();
@@ -491,7 +495,7 @@ export async function voice(sim, cat, enc) {
     }
     for (let i = 0; i < BIRTH.lines; i++) {
       const me = i % 2 ? B : A, other = i % 2 ? A : B;
-      const said = await ask(`line ${i + 1}: ${first(me)}`, PROMPTS.turn(sim, me, other, topic, enc.kind, who_, lines), { ...opts, temperature: 0.9 });
+      const said = await under(flip, () => ask(`line ${i + 1}: ${first(me)}`, PROMPTS.turn(sim, me, other, topic, enc.kind, who_, lines), { ...opts, temperature: 0.9 }));
       if (!said) break;
       // keep their first spoken line, without a name prefix or quotes the model added anyway
       const words = said.split('\n').map(l => l.trim()).filter(Boolean)[0]?.replace(new RegExp(`^${first(me)}\\s*:\\s*`, 'i'), '').replace(/^["“]|["”]$/g, '').trim();
@@ -511,11 +515,11 @@ export async function voice(sim, cat, enc) {
       // ('voice:<model>': the same talk voiced by another model, LLM.voiceModel; extraction stays as it is)
       const vm = typeof BIRTH.ab === 'string' && BIRTH.ab.startsWith('voice:') ? BIRTH.ab.slice(6) : null;
       // ('turns': the same talk written the other way, one call or line by line)
-      const flip = vm ? [LLM, 'voiceModel'] : BIRTH.ab === 'retell' ? [BIRTH, 'retell'] : BIRTH.ab === 'turns' ? [BIRTH, 'turns'] : [LEDGER, 'noteworthy'], was = flip[0][flip[1]];
-      const now = flip[0][flip[1]] = vm || (flip[1] === 'turns' ? (was === 'one-shot' ? 'turn-by-turn' : 'one-shot') : !was);
-      const alt = [], knownAlt = [A, B].map(x => x.id === 'you' ? '' : knownText(sim, x.id));
-      try { await turns(alt); } finally { flip[0][flip[1]] = was; }
-      rec.ab = { flipped: flip[1], [flip[1]]: now, noteworthy: flip[1] === 'noteworthy' ? !was : LEDGER.noteworthy, dialogue: alt.join('\n'), knownAlt, known: [A, B].map(x => x.id === 'you' ? '' : knownText(sim, x.id)) };
+      const [o, k] = vm ? [LLM, 'voiceModel'] : BIRTH.ab === 'retell' ? [BIRTH, 'retell'] : BIRTH.ab === 'turns' ? [BIRTH, 'turns'] : [LEDGER, 'noteworthy'], was = o[k];
+      const now = vm || (k === 'turns' ? (was === 'one-shot' ? 'turn-by-turn' : 'one-shot') : !was), flip = [o, k, now];
+      const alt = [], knownAlt = under(flip, () => [A, B].map(x => x.id === 'you' ? '' : knownText(sim, x.id)));
+      await turns(alt, flip);
+      rec.ab = { flipped: k, [k]: now, noteworthy: k === 'noteworthy' ? now : LEDGER.noteworthy, dialogue: alt.join('\n'), knownAlt, known: [A, B].map(x => x.id === 'you' ? '' : knownText(sim, x.id)) };
       const xt2 = alt.length ? await ask('extract claims (quoted, A/B)', PROMPTS.extractQuote(rec.ab.dialogue), { ...opts, temperature: 0.1, max: 90 * alt.length }) : null;
       const un2 = [], x2 = xt2 ? await quoted(sim, { ...rec, dialogue: rec.ab.dialogue }, xt2, un2) : { lines: [] };
       rec.ab.claims = x2.lines.map(l => ({ claim: l.claim, quote: l.quote })); rec.ab.unsaid = un2.map(u => ({ claim: u.label, why: u.why }));
