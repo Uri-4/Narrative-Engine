@@ -175,7 +175,7 @@ const starterOf = plot => Number(Object.keys(plot.members).find(k => plot.member
 // leaving a plotline (another goal took over, or a member gave up): off the list; the lead passes to the one most set on
 // it; with no one left it is over, and came to nothing (long-a, day 25: of 13 "open" plotlines 10 had no one still on them,
 // their member lists only grew, and none had ever ended)
-function leavePlot(sim, id, plotId, why) {
+function leavePlot(sim, id, plotId, why, said = 'left off') {
   const plot = sim.plots?.find(p => p.id === plotId && p.status !== 'over');
   if (!plot || !plot.members[id]) return;
   const led = plot.members[id].part === 'started it';
@@ -192,9 +192,23 @@ function leavePlot(sim, id, plotId, why) {
   if (led) {
     const next = rest.sort((x, y) => mindOf(sim, y).goal.strength - mindOf(sim, x).goal.strength)[0];
     plot.members[next].part = 'started it';
-    remember(sim, next, `On ${when(sim.t)} ${sim.agents[id].name} left off, and you took the lead in the plan to ${plot.aim}.`);
+    remember(sim, next, `On ${when(sim.t)} ${sim.agents[id].name} ${said}, and you took the lead in the plan to ${plot.aim}.`);
     needPlan(sim, next, 'took the lead');
   }
+}
+// someone gone for good (sim.removeAgent: dead, driven out, moved on): their goal goes with them and they leave any plotline, its
+// lead passing at once to the one most set on it (Uri, 22 Oct: a plot's dead or driven-out lead stayed its lead until their goal
+// faded, about a week, and its members were still told "The plan:" with the gone one's step). Not a giving up: nothing in the ledger
+const GONE_SAID = { dead: 'died', 'driven out': 'was driven out of Ashwick', 'moved on': 'left Ashwick' };
+export function departed(sim, id, how) {
+  const m = sim.mind?.[id], g = m?.goal;
+  sim.planQueue?.delete(id);
+  // (a step that names them can't be done now: planned again at the next look, not left to go stale for a day)
+  for (const [k, o] of Object.entries(sim.mind || {})) if (o.goal?.step?.status === 'open' && o.goal.step.person === id) needPlan(sim, +k, `${first(sim.agents[id])} is gone`);
+  if (!g) return;
+  if (g.plot) leavePlot(sim, id, g.plot, how, GONE_SAID[how] || `is gone (${how})`);
+  (sim.goalsDone ||= []).push({ t: sim.t, who: id, aim: g.aim, how, met: false, plot: g.plot, objectives: g.objectives });
+  m.goal = null; m.side = [];
 }
 // what to tell a speaker who is meeting the very person their step names
 export function stepNow(sim, a, other) {
