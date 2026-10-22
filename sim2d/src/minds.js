@@ -656,12 +656,13 @@ const hungry = (sim, id) => !!sim.foodUrgent?.(id);
 const bigPlanner = (sim, id) => !MIND.planSmall || standingOf(sim, id) >= MIND.deliberate || isLord(sim.agents[id]) || hungry(sim, id);
 export async function planObjective(sim, id, opts = {}) {
   const a = sim.agents[id], m = mindOf(sim, id), g = m.goal, known = knownText(sim, id);
+  const mem = m.memory.map(x => x.text.replace(/\byou\b/g, first(a)).replace(/\byour\b/g, `${first(a)}'s`)).join(' '), knew = known.replace(/\(you (saw it|heard)\)/g, ''), gone = goneText(sim);
   const prompt = `In the medieval village of Ashwick, ${a.name} wants to ${g.aim}.` +
     (g.why && g.why !== 'said it' ? ` People are saying: "${g.why}".` : '') + '\n' +
     (g.objective ? `What ${first(a)} has been working toward: ${g.objective}.\n` : '') +
-    (m.memory.length ? `What has happened to ${first(a)}: ${m.memory.map(x => x.text.replace(/\byou\b/g, first(a)).replace(/\byour\b/g, `${first(a)}'s`)).join(' ')}\n` : '') +
-    (known ? `What else ${first(a)} knows has happened: ${known.replace(/\(you (saw it|heard)\)/g, '')}.\n` : '') +
-    (goneText(sim) ? `No longer in Ashwick: ${goneText(sim)}. They are gone for good and can do nothing more in Ashwick: whatever needed them gone, stopped or silenced has come about; whatever needed them here can't.\n` : '') + '\n' +
+    (mem ? `What has happened to ${first(a)}: ${mem}\n` : '') +
+    (knew ? `What else ${first(a)} knows has happened: ${knew}.\n` : '') +
+    (gone ? `No longer in Ashwick: ${gone}. They are gone for good and can do nothing more in Ashwick: whatever needed them gone, stopped or silenced has come about; whatever needed them here can't.\n` : '') + '\n' +
     (g.objective ? `evidence: copy the words above that show "${g.objective}" has come true or can't, or "" if none do.\n` : `evidence: "".\n`) +
     (g.objective ? `objective_now: going only by the evidence, has "${g.objective}" come true (got it), become impossible or been ` +
       `refused for good (lost it), or neither yet (still open)?\n` : `objective_now: "still open".\n`) +
@@ -679,10 +680,13 @@ export async function planObjective(sim, id, opts = {}) {
   if (!r) return null;
   // (met needs the evidence quoted: asked bare, Beatrix "found out who took the salt cart" from one sighting, tests/minds plan)
   // (20 Oct, p9: Wulfrun "cleared Osgyth's name" at her first look, before any step: the evidence was made up) the evidence
-  // must be words from what they know (the prompt with the aim and objective cut out: quoting the aim back passed), most of
-  // its words there, checked in code. PLACEHOLDER: 3 words, 80%
+  // must be words from what they know (with the aim and objective cut out: quoting the aim back passed), most of its words
+  // there, checked in code. PLACEHOLDER: 3 words, 80%
+  // (22 Oct sweep: "what they know" was the whole prompt, its instructions too, so evidence made of them passed: with only a
+  // sighting near the mill known, "Wynflaed has been made to answer" met "see Wynflaed made to answer". Now only what they
+  // know: their memory, what else they know has happened, who is gone, and their own name)
   const n = x => (x || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
-  const facts = new Set([g.aim, g.objective].filter(Boolean).reduce((t, x) => t.split(n(x)).join(' '), n(prompt)).split(' '));
+  const facts = new Set([g.aim, g.objective].filter(Boolean).reduce((t, x) => t.split(n(x)).join(' '), n([a.name, mem, knew, gone].join(' '))).split(' '));
   const quoted = ev => { const w = n(ev).split(' ').filter(x => x.length >= 4); return w.length >= 3 && w.filter(x => facts.has(x)).length >= 0.8 * w.length; };
   const status = g.objective ? ({ 'got it': 'got', 'lost it': 'lost' }[r.objective_now] || 'open') : 'none';
   return { status: status !== 'open' && status !== 'none' && !quoted(r.evidence) ? 'open' : status, met: !!r.outcome_come_about && quoted(r.outcome_evidence), said: { come: !!r.outcome_come_about, evidence: r.outcome_evidence },
