@@ -244,7 +244,7 @@ for (let i = 0; i < days * 1440; i++) {
       }).join('; '));
     }
     // ═ factions day D HH:MM · f1 "Wulfric's people" (core) lead NAME · 5: A, B… · creed: …; f2 …
-    { const fs = factionsShown(sim); if (fs.length) log(`═ factions ${cat.when(sim.t)} · ` + fs.map(f => `${f.id} "${f.name}" (${f.core}) lead ${f.leader || '-'} · ${f.members.length}: ${f.members.join(', ')}` +
+    { const fs = factionsShown(sim); if (fs.length) log(`═ factions ${cat.when(sim.t)} · ` + fs.map(f => `${f.id}${f.secret ? ' (secret)' : ''} "${f.name}" (${f.core}) lead ${f.leader || '-'} · ${f.members.length}: ${f.members.join(', ')}` +
       (f.forced ? ` (${f.forced} at bladepoint)` : '') + (f.creed.length ? ` · creed: ${f.creed.join('; ')}` : '') + (f.word.length ? ` · the leader's word: ${f.word.join('; ')}` : '') + (f.plot ? ` · from ${f.plot}` : '')).join('; ')); }
     { const tr = (LLM.trace || []).slice(traceAt), sw = tr.filter((m, i) => i && m !== tr[i - 1]).length;
       timing.lookCalls = (timing.lookCalls || 0) + tr.length; timing.lookSwitches = (timing.lookSwitches || 0) + sw;

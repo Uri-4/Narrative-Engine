@@ -22,12 +22,19 @@
 //    lend "astray"; one who holds it firmly breaks away under themselves, and others who come to follow them
 //  - plots: the leader is nudged toward what its core would have done (a faction raises plots); a fellow's plan pulls harder
 //  - events: forming, a new leader, a split and fading go in the ledger
+//  - permeable (Uri: "make setting lore permeable too, e.g. a secret faction"): what anyone knows of a faction is what they know
+//    of its events, as for any event (ledger.js): its members at once, others by hearing it told, and the setting only once enough
+//    of the village knows (LEDGER.kindBar.faction). A secret faction's members keep it a secret (minds.js slips: let out in talk,
+//    the listener knows). Which are secret is worked out, not set: a faction whose core turns on someone in power (the lord, a
+//    power's holder, the steward, the priest) or against loyalty to those above; its members would fear it known. A standing
+//    faction is known to all from the start
 // PLACEHOLDER: every number, the standing factions, and the prompt wordings.
 import { MIND, mindOf, remember, nudge, spreadEvent } from './minds.js';
 import { record } from './ledger.js';
 import { chargeOf, familyOf } from './memes.js';
 import { appealFor } from './appeal.js';
-import { complyChance } from './authority.js';
+import { complyChance, AUTH, holderOf } from './authority.js';
+import { isCommon } from './ledger.js';
 
 export const FACTION = {
   on: true,
@@ -53,6 +60,8 @@ export const FACTION = {
   fellow: 0.5,       // a plan put by a fellow member pulls × (1 + fellow)
   fear: 0.5,         // one made to join at bladepoint stays while the threat's sum (authority.js complyChance) is at least this
   max: 8,            // live factions at once
+  secretLoyalty: -0.3,   // a core this much against loyalty to those above (appeal.js) makes a faction secret, as one naming someone in power does
+  powerRoles: ['lord', 'steward', 'priest'],   // ...those in power, besides whoever holds a power (authority.js)
   // standing factions, there from the start (scenario lore, Uri's: PLACEHOLDER): an allegiance to a head, by household, role
   // and loyalty (dispositions.js)
   standing: [{ name: "the lord's men", head: 'lord', household: true, roles: ['steward'], loyalty: 0.75 }],
@@ -101,18 +110,31 @@ const leadScore = (sim, f, id) => f.creed.reduce((s, c) => s + saidOf(sim, id, c
 // a standing faction's head leads it while they are here
 const headOf = (sim, f) => f.standing && sim.agents.find(x => x.role === f.standing.head && !x.gone)?.id;
 
+// secret: its core turns on someone in power, or against loyalty to those above (PLACEHOLDER rule)
+function secretOf(sim, f) {
+  if (f.standing || !f.core) return false;
+  const label = sim.baseClaims.get(f.core)?.label || '';
+  const powerful = new Set([...sim.agents.filter(a => !a.gone && FACTION.powerRoles.includes(a.role)).map(a => a.id), ...Object.keys(AUTH.powers || {}).map(p => holderOf(sim, p)).filter(h => typeof h === 'number')]);
+  return [...powerful].some(i => new RegExp(`\\b${first(sim.agents[i])}\\b|\\bthe ${sim.agents[i].role}\\b`, 'i').test(label)) || (sim.baseClaims.get(f.core)?.appeal?.loyalty ?? 0) <= FACTION.secretLoyalty;
+}
 function found(sim, core, ids, extra = {}) {
   const f = { id: `f${(sim.factions ||= []).length + 1}`, core, creed: core ? [core] : [], word: [], members: {}, leader: null, t: sim.t, status: 'forming', ...extra };
   for (const id of ids) f.members[id] = { t: sim.t, how: extra.plot ? 'from the plot' : extra.standing ? 'sworn to it' : 'holds it' };
   sim.factions.push(f);
+  f.secret = extra.secret ?? secretOf(sim, f);
   return f;
 }
-function event(sim, cat, f, kind, text, by) {
+function event(sim, cat, f, kind, text, by, known = null, lore = false) {
   const e = record(sim, { kind: 'faction', level: 'goal', text, who: ids_(f),
-    known: Object.fromEntries(ids_(f).map(k => [k, 'with them'])), cause: { faction: f.id, what: kind } });
-  spreadEvent(sim, cat, e, by, `What are ${factionName(sim, f)} after?`, f.core);
+    known: known || Object.fromEntries(ids_(f).map(k => [k, 'with them'])), cause: { faction: f.id, what: kind } });
+  if (!lore) spreadEvent(sim, cat, e, by, `What are ${factionName(sim, f)} after?`, f.core);   // (lore is known, not a belief to argue)
+  // a secret faction's members keep it to themselves (minds.js: never passed on, unless it slips)
+  const topic = e.claim && sim.baseClaims.get(e.claim)?.topic;
+  if (f.secret && topic) for (const k of ids_(f)) { ((sim.secrets ||= {})[k] ||= {})[topic] = { entry: e.id, claim: e.claim, text: e.text, t: sim.t }; e.known[k].secret = true; }
   return e;
 }
+// the factions a villager (or the player, 'you') knows of: from what they know of its events, or the setting
+export const factionsKnown = (sim, id) => live(sim).filter(f => f.status === 'live' && (f.members[id] || (sim.ledger || []).some(e => e.kind === 'faction' && e.cause?.faction === f.id && (e.known[id] || isCommon(sim, e)))));
 // splitting, as a plot splits (minds.js planQuestions, breakAway)
 function leadQuestion(sim, cat, f) {
   if (!cat || f.leader == null || f.q?.leader === f.leader) return f.q;
@@ -133,7 +155,7 @@ function breakAway(sim, cat, f, k, out) {
   }
   if (sim.t - (f.lastSplit ?? -1e9) < MIND.fractureGap * 1440) return;
   delete f.members[k];
-  const g = found(sim, f.core, [k], { splitFrom: f.id, ...(f.standing ? { name: `those who broke from ${f.name}` } : {}) }); g.leader = k; g.status = 'live'; f.lastSplit = g.lastSplit = sim.t;
+  const g = found(sim, f.core, [k], { splitFrom: f.id, secret: f.secret, ...(f.standing ? { name: `those who broke from ${f.name}` } : {}) }); g.leader = k; g.status = 'live'; f.lastSplit = g.lastSplit = sim.t;
   if (!g.core) g.creed = [...f.creed];
   remember(sim, k, `On ${day} you broke with ${L?.name}: you mean to lead ${them(sim, f)} your own way.`);
   if (L) remember(sim, L.id, `On ${day} ${sim.agents[k].name} broke with you and took their own way.`);
@@ -153,6 +175,8 @@ export function factionLook(sim, opts = {}) {
     const f = found(sim, null, [], { standing: s, name: s.name });
     for (const a of people) if (belongs(sim, cat, f, a.id, true)) f.members[a.id] = { t: sim.t, how: 'sworn to it' };
     f.leader = headOf(sim, f) ?? null; f.status = ids_(f).length >= 2 ? 'live' : 'faded';
+    if (f.status === 'live') event(sim, cat, f, 'formed', `${f.leader != null ? sim.agents[f.leader].name + ' and ' : ''}${s.name} stand together`, f.leader ?? ids_(f)[0],
+      Object.fromEntries(people.map(a => [a.id, f.members[a.id] ? 'with them' : 'heard'])), true);   // (lore: known to all from the start)
   }
   // from plots: a plot grown as big as a faction, for as long
   for (const p of (sim.plots || []).filter(p => !p.vs)) {
@@ -278,7 +302,7 @@ export function factionText(sim, a) {
   return out.join(' ');
 }
 
-// the setting's line (births.js world): which factions there are, for everyone and the player (Uri: close to setting tier)
+// (not in the setting as a line of its own any more: what is known of factions is what's known of their events, permeable)
 export function factionsSetting(sim) {
   if (!FACTION.on) return '';
   const fs = live(sim).filter(f => f.status === 'live');
@@ -286,6 +310,6 @@ export function factionsSetting(sim) {
 }
 
 // for the player and the log: each live faction
-export const factionsShown = sim => live(sim).filter(f => f.status === 'live').map(f => ({ id: f.id, name: factionName(sim, f), core: f.core ? labelOf(sim, f.core) : f.name,
+export const factionsShown = (sim, id = null) => (id == null ? live(sim).filter(f => f.status === 'live') : factionsKnown(sim, id)).map(f => ({ id: f.id, secret: !!f.secret, name: factionName(sim, f), core: f.core ? labelOf(sim, f.core) : f.name,
   creed: f.creed.filter(c => c !== f.core).map(c => labelOf(sim, c)), word: (f.word || []).map(c => labelOf(sim, c)), leader: f.leader != null ? sim.agents[f.leader].name : null,
   members: ids_(f).map(k => sim.agents[k].name), forced: Object.values(f.members).filter(m => m.how === 'made to').length, plot: f.plot || null, splitFrom: f.splitFrom || null }));

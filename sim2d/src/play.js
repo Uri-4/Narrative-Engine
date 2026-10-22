@@ -46,7 +46,7 @@ export function playState(sim, cat, n, last) {
   return { turn: n, time: `day ${Math.floor(sim.t / 1440)} ${String(Math.floor(sim.t / 60) % 24).padStart(2, '0')}:${String(sim.t % 60).padStart(2, '0')}`,
     people: sim.agents.filter(a => !a.gone && a.role !== 'child').map(a => `${a.name} (${a.role}), ${whereOf(a)}`),
     setting: commonText(sim), saying: top, plots: live.map(p => `${p.aim} (${Object.keys(p.members).length})`),
-    factions: factionsShown(sim).map(f => `${f.name}${f.leader ? '' : ' (no leader)'}: ${[f.core, ...f.creed].join('; ')} (${f.members.length})`), attention: sim.attention || {},
+    factions: factionsShown(sim, 'you').map(f => `${f.name}${f.leader ? '' : ' (no leader)'}: ${[f.core, ...f.creed].join('; ')} (${f.members.length})`), attention: sim.attention || {},
     overheard: overheard(sim, cat), yours: yourStories(sim, cat), last };
 }
 export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180) {

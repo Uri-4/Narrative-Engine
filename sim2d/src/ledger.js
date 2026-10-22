@@ -16,7 +16,7 @@ export const LEDGER = {
                         // relation to the intensity of a plot" (w14: Hild driven out by a plot of 8, known by 13 of 17, not in)
   // (Uri, 21 Oct, "per kind": t2, the lord driven out, known by 9 of ~30, never reached the setting) some things are public by
   // nature: each kind of entry its own bar, the lower of it and the intensity bar above. PLACEHOLDER numbers, Uri's to set
-  kindBar: { death: 0.2, drive_out: 0.25, sickness: 0.3, outcome: 0.4, power: 0.15, 'refused order': 0.4, faction: 0.4 },   // (authority.js: who carries out whose word is setting at 15%, PLACEHOLDER)
+  kindBar: { death: 0.2, drive_out: 0.25, sickness: 0.3, outcome: 0.4, power: 0.15, 'refused order': 0.4, faction: 0.6 },   // (authority.js: who carries out whose word is setting at 15%, PLACEHOLDER)
   doerSeen: 0.5,   // a killing's or an attack's doer is named in the setting only if this share of adults saw it (Uri: the intrigue). PLACEHOLDER
   tier2Bar: 0.15,  // ...and anything that befalls a tier 2 character (Uri, 21 Oct: "not the lord only: tier 2 characters, the
                    // player too"): one of tier2Roles, or the player ('you'), is in it
@@ -78,7 +78,8 @@ export function intensityOf(sim, e) {
 }
 export const barOf = (sim, e) => Math.min(LEDGER.common - (LEDGER.common - LEDGER.commonIntense) * intensityOf(sim, e), LEDGER.kindBar[e.kind] ?? 1,
   e.who.some(i => i === 'you' || LEDGER.tier2Roles.includes(sim.agents[i]?.role)) ? LEDGER.tier2Bar : 1);
-export const isCommon = (sim, e) => Object.keys(e.known).filter(i => sim.agents[+i]?.role !== 'child').length >= barOf(sim, e) * adults(sim).length;
+// (Uri, 22 Oct: the setting is permeable) a secret kept by those who know it doesn't make it common knowledge
+export const isCommon = (sim, e) => Object.keys(e.known).filter(i => sim.agents[+i]?.role !== 'child' && !e.known[i].secret).length >= barOf(sim, e) * adults(sim).length;
 // the setting's line: what everyone knows has happened
 // (Uri, 21 Oct: the last 6 only meant the lord's expulsion was gone after 6 more; "shorten older events or combine them";
 // "if its beliefs are renewed, its full text") the latest LEDGER.shownFull in full, and any older one whose news is still

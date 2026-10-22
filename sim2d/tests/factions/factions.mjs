@@ -16,12 +16,13 @@ const doubt = (s, c) => ({ id: s.topics.find(t => t.id === c.topic).doubt });
 
 let s = fresh(); const ad = s.agents.filter(a => a.role !== 'child'), need = Math.max(FACTION.min, Math.ceil(FACTION.minShare * ad.length));
 console.log(`(${ad.length} adults: a faction needs ${need})`);
-const ids = ad.slice(0, 7).map(a => a.id);   // (7 hold the core; S below is held by one fewer than needed)
+const ids = ad.filter(a => !['lord', 'steward', 'priest'].includes(a.role)).slice(0, 7).map(a => a.id);   // (not those in power: an event with the lord in it is setting-level, tier 2)
+const rest = ad.filter(a => !ids.includes(a.id) && a.role !== 'lord');   // (7 hold the core; S below is held by one fewer than needed)
 
 const C = claim(s, 'The miller cheats the village', ids[0], 0.9), D = claim(s, 'The lord takes too much', ids[0], 0.6), M = claim(s, 'The well water is cold', ids[0], 0.2);
 const T = claim(s, 'Hild watered the ale last night', ids[0], 0.9);   // (a passing matter: held, then dropped within the days)
 const S = claim(s, 'The smith is hiding something', ids[0], 0.9);
-hold(s, ids, C); hold(s, ids.slice(0, 6), D); hold(s, ids, M); hold(s, ids, T); hold(s, ad.slice(9, 9 + need - 1).map(a => a.id), S);
+hold(s, ids, C); hold(s, ids.slice(0, 6), D); hold(s, ids, M); hold(s, ids, T); hold(s, rest.slice(6, 6 + need - 1).map(a => a.id), S);
 await look(s);
 check('not on the first day: a faction is a lasting matter', !belief(s).length);
 const L0 = s.agents.find(a => a.role === 'lord'), lm = s.factions.find(f => f.standing);
@@ -35,19 +36,23 @@ check('nor a mild belief', !s.factions.some(x => x.core === M.id));
 check('nor one held by one fewer than a fifth', !s.factions.some(x => x.core === S.id));
 check('the creed: the core and what most of them also hold (charged)', f.creed[0] === C.id && f.creed.includes(D.id) && !f.creed.includes(M.id), f.creed.map(c => s.baseClaims.get(c).label).join('; '));
 check('it is an event in the ledger', (s.ledger || []).some(e => e.kind === 'faction' && e.cause?.faction === f.id));
-const txt = factionText(s, ad[0]);
+const txt = factionText(s, s.agents[ids[0]]);
 check('a member\'s prompt carries what is taken as true among them', /taken as true that: the miller cheats the village; the lord takes too much/.test(txt), txt);
-check('which factions there are is in the setting', /Factions in Ashwick: .*the lord's men .*who hold that the miller cheats the village/.test((await import(R + 'births.js')).world(s)), (await import(R + 'factions.js')).factionsSetting(s));
-check('fellow members are fellows', fellows(s, ids[0], ids[1]) && !fellows(s, ids[0], ad[15].id));
+{ const { world } = await import(R + 'births.js'), { factionsKnown } = await import(R + 'factions.js');
+  check('the lord\'s men are setting lore, known to all from the start', /the lord's men stand together/.test(world(s)));
+  check('a new faction is not in the setting until widely known', !/miller cheats/.test(world(s).split('What everyone knows')[1] || ''));
+  check('its members know of it; one outside who hasn\'t heard does not', factionsKnown(s, ids[0]).includes(f) && !factionsKnown(s, rest[8].id).includes(f));
+  check('nor does the player, until they hear of it', !factionsKnown(s, 'you').includes(f)); }
+check('fellow members are fellows', fellows(s, ids[0], ids[1]) && !fellows(s, ids[0], rest[8].id));
 
 // temperament: one whom the belief goes against doesn't join of their own accord
-const x = ad[7]; s.baseClaims.get(C.id).appeal = { grievance: 1 }; s.dispositions[x.id].grievance = 0.05; hold(s, [x.id], C);
+const x = rest[0]; s.baseClaims.get(C.id).appeal = { grievance: 1 }; s.dispositions[x.id].grievance = 0.05; hold(s, [x.id], C);
 await look(s);
 check('a content villager does not join a faction of the wronged', !f.members[x.id]);
 s.baseClaims.get(C.id).appeal = null;
 
 // a leader (Uri): who talks its memes up most, and leads plots toward its aims; from leadSize members one is needed
-const y = ad[8]; hold(s, [y.id], C); await look(s);
+const y = rest[1]; hold(s, [y.id], C); await look(s);
 check('no one has talked it up: too big to go on leaderless, a new believer can\'t join', f.leader == null && !f.members[y.id]);
 for (const c of [C, D, C]) noteSaid(s, s.cat, ids[2], c.id);
 await look(s);
@@ -82,9 +87,9 @@ check('the splinter, more than one, lives', sp?.status !== 'faded');
 s.plots = [];
 
 // cross loyalties: two factions at once
-const E = claim(s, 'The priest serves the lord, not God', ids[5], 0.85); hold(s, [ids[5], ids[6], ad[9].id, ad[10].id], E);
+const E = claim(s, 'The priest serves the lord, not God', ids[5], 0.85); hold(s, [ids[5], ids[6], rest[2].id, rest[3].id], E);
 await look(s);
-s.t += FACTION.days * 1440; hold(s, [ids[5], ids[6], ad[9].id, ad[10].id], E, 2); await look(s);
+s.t += FACTION.days * 1440; hold(s, [ids[5], ids[6], rest[2].id, rest[3].id], E, 2); await look(s);
 check('one person can be in two factions', factionsOf(s, ids[5]).filter(x => !x.standing).length === 2, factionsOf(s, ids[5]).map(x => x.id).join(','));
 
 // leaving: no longer holding the core
@@ -92,14 +97,30 @@ hold(s, [ids[0]], doubt(s, C), 30); await look(s);
 check('one who no longer holds it leaves', !f.members[ids[0]]);
 
 // at bladepoint: made to join; held by fear alone (no timer)
-const z = ad[11], L = s.agents[f.leader]; L.hp = 10; z.hp = 3; s.dispositions[z.id].neuroticism = 0.9; s.dispositions[z.id].grievance = 0.1;
+const z = rest[4], L = s.agents[f.leader]; L.hp = 10; z.hp = 3; s.dispositions[z.id].neuroticism = 0.9; s.dispositions[z.id].grievance = 0.1;
 coerce(s, z.id, L.id); await look(s);
 check('one made to join at bladepoint stays while afraid', f.members[z.id]?.how === 'made to', factionText(s, z));
 check('and their prompt says so', /made to side with/.test(factionText(s, z)));
 L.hp = 2; z.hp = 10; s.dispositions[z.id].neuroticism = 0.1; s.dispositions[z.id].grievance = 0.9; await look(s);
 check('when the fear no longer holds them (the threatener weak, they steady), they leave', !f.members[z.id]);
-const z2 = ad[12]; L.hp = 10; z2.hp = 3; s.dispositions[z2.id].neuroticism = 0.9; coerce(s, z2.id, L.id); hold(s, [z2.id], C); await look(s);
+const z2 = rest[5]; L.hp = 10; z2.hp = 3; s.dispositions[z2.id].neuroticism = 0.9; coerce(s, z2.id, L.id); hold(s, [z2.id], C); await look(s);
 check('one forced in who comes to hold it is a member like any other', f.members[z2.id]?.how === 'came to hold it');
+
+// permeable: a faction turned on someone in power is secret; its members keep it, and it can slip
+s = fresh(); { const ad = s.agents.filter(a => a.role !== 'child'), L = s.agents.find(a => a.role === 'lord'); MIND.news = true;
+  const ins = ad.filter(a => a.role !== 'lord' && a.role !== 'steward').slice(0, 6).map(a => a.id);
+  const K = claim(s, `${L.name.split(' ')[0]} must be brought down`, ins[0], 0.95);
+  hold(s, ins, K); await look(s); s.t += FACTION.days * 1440; hold(s, ins, K, 2); await look(s);
+  const g = s.factions.find(x => x.core === K.id);
+  check('a faction turned against the lord is secret', !!g && g.secret, g && factionName(s, g));
+  const e = s.ledger.find(x => x.kind === 'faction' && x.cause?.faction === g?.id);
+  check('only its members know of it', !!e && Object.keys(e.known).every(k => g.members[k]));
+  check('each keeps it as a secret', ins.every(k => Object.values(s.secrets?.[k] || {}).some(x => x.entry === e.id)));
+  const { factionsKnown } = await import(R + 'factions.js'), { slips } = await import(R + 'minds.js'), out = ad.find(a => !g.members[a.id] && a.role !== 'lord');
+  check('an outsider doesn\'t know of it', !factionsKnown(s, out.id).includes(g));
+  slips(s, { a: ins[1], b: out.id, candidates: [{ by: ins[1], claim: e.claim }] });
+  check('let slip in talk, the listener knows of it', factionsKnown(s, out.id).includes(g));
+  MIND.news = false; }
 
 // a plot grown as big as a faction becomes one, its lead leading it; a small plot doesn't
 s = fresh(); { const ad = s.agents.filter(a => a.role !== 'child'); const P = claim(s, 'Godwin hoards the tithe', ad[0].id, 0.9);
