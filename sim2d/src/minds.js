@@ -480,7 +480,7 @@ export async function threadAim(label, opts = {}) {
     `needs_others: does it need several villagers together?` }],
     // (MIND.aimWho 'named': who isn't forced from the list, the model only uses the names; code reads them back out (namedIn).
     // A forced pick never said "none": the harvest, the drought and a murdered cow went to "the village stores" or "the lord")
-    { format: MIND.aimWho === 'named' ? GOAL : { ...GOAL, properties: { ...GOAL.properties, who: { type: 'string', enum: [...ents, 'none'] } } }, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined })
+    { format: MIND.aimWho === 'named' || MIND.aimWho === 'keys' ? GOAL : { ...GOAL, properties: { ...GOAL.properties, who: { type: 'string', enum: [...ents, 'none'] } } }, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined })
   : MIND.aimWording === 'change' ? await generate([{ role: 'user', content: `In a medieval village, many people now believe: "${label}"\n\n` +
     `Some of them are sure enough to want something to come of it. What would they want changed?\n` +
     `who: the person or group it is about, by name, or "none". outcome: the change the believers want, as they would put it, 4 to 10 ` +
