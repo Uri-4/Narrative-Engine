@@ -43,6 +43,7 @@ const labelOf = (sim, id) => (sim.baseClaims.get(id)?.label || '').replace(/\.$/
 const them = (sim, f) => `those who hold that ${labelOf(sim, f.core)}`;
 // its name follows its leader: "Wulfric's people"
 export const factionName = (sim, f) => f.leader != null ? `${first(sim.agents[f.leader])}'s people` : them(sim, f);
+MIND.factionName = factionName;   // (minds.js entitiesOf: a standing faction is one of the entities a belief or an aim can be about)
 
 // how firmly a villager holds a claim's meme family as their main view (0 if it isn't their main view)
 function holds(sim, cat, id, claim) {
