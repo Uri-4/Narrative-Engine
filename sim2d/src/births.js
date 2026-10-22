@@ -537,7 +537,7 @@ export async function voice(sim, cat, enc) {
   if (!raw.length) return withUnsaid(rec);
   // (talks are voiced two at a time, births-headless.js: each checks its claims against the catalogue in turn, so a duplicate
   // is still caught as it's made; only the writing and the reading run side by side)
-  const release = await checkTurn(cat);
+  const release = await checkTurn(cat, A.id === 'you' || B.id === 'you');
   try { return withUnsaid(await checkClaims(sim, cat, rec, raw, A, B, who_, opts)); } finally { release(); }
 }
 
@@ -612,8 +612,16 @@ async function quoted(sim, rec, out, unsaid) {
   });
   return { lines: lines_ };
 }
-// one talk at a time through the claim checks: resolves to the function that lets the next one in
-const checkTurn = cat => { let free; const mine = new Promise(r => { free = r; }), prev = cat._checks || Promise.resolve(); cat._checks = prev.then(() => mine); return prev.then(() => free); };
+// one talk at a time through the claim checks: resolves to the function that lets the next one in. urgent (the player's chat,
+// 22 Oct speed audit: it waited 78-141 s behind every queued talk and the 7B's family settling) goes to the front of the line;
+// it still waits for the check in progress, so nothing is checked side by side
+function checkTurn(cat, urgent = false) {
+  const q = (cat._checkQ ||= { busy: false, waiting: [] });
+  return new Promise(resolve => {
+    const grant = () => { q.busy = true; resolve(() => { const w = q.waiting.shift(); if (w) w(); else q.busy = false; }); };
+    if (!q.busy) grant(); else if (urgent) q.waiting.unshift(grant); else q.waiting.push(grant);
+  });
+}
 async function checkClaims(sim, cat, rec, raw, A, B, who_, opts) {
   // most novel first (least like any known claim), so the check budget goes to what's new
   raw.sort((p, q) => (p.side ? -1 : 0) - (q.side ? -1 : 0) || cat.nearest(p.claim).score - cat.nearest(q.claim).score);
