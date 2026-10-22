@@ -86,8 +86,8 @@ export const MIND = {
                        // you join it or set yourself against it: one rule however you learned it (the user's rule, 16 Oct)
   reactDrive: 0.45,    // drive needed to act on it (as for a strong thread)
   heldShare: 0.3,      // you know of a step once its news is at least this share of what you hold on its question
-  targetStrength: 0.7, // the one a goal is aimed at sets against it at this strength
-  kinConviction: 0.6,
+  // (targetStrength 0.7 and kinConviction 0.6, read by nothing since joining and standing against became beliefs, 19 Oct:
+  // planQuestions, MIND.planHeard; taken out in the 22 Oct sweep)
   sideAims: { base: 1, more: 2, witAt: 0.6 },   // (Uri, 20 Oct) aims held beside the goal, never planned: 1, 2 for the quick-witted and leaders of standing
   sideDays: 5,         // a side aim not renewed for this long fades
   viable: false,       // TENTATIVE (Uri, 20 Oct: "only viable goals planned"): a goal with little support that two plans in a row
@@ -97,7 +97,7 @@ export const MIND = {
   viableCharge: 0.8,   // ...and a goal this charged (its rank among the memes, memes.js) always plans: the lone revenge or betrayal
                        // keeps going (PLACEHOLDER)
   impossibleAfter: 2,  // looks in a row with no step the planner can name: the aim is dropped (PLACEHOLDER)
-  patience: 3,         // setbacks taken before giving up, for a middling villager holding a goal at 0.5; see patienceOf  // kin of the target lean against it, of the goal's holder for it, as if this sure
+  patience: 3,         // setbacks taken before giving up, for a middling villager holding a goal at 0.5; see patienceOf
 };
 
 const DECLARE = /\b(i'm going to|i am going to|i'll|i will|i mean to|i want to|i intend|i've a mind to|let's|let us|meet me|come with me|join me|we're going to|we will|we'll|i've been meaning to|i've been thinking we should|i aim to|i mean to find)\b/i;

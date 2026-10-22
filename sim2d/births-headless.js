@@ -52,12 +52,12 @@ if (args['judge-model']) LLM.judgeModel = args['judge-model'];   // e.g. qwen2.5
 if (args['embed-gpu']) LLM.embedCpu = false;   // embeddings on the card, the old way (llm.js)
 if (args.affinity != null) LLM.affinityS = Number(args.affinity);   // 0: calls in arrival order whatever the model, the old way (llm.js)
 if (args['voice-model']) LLM.voiceModel = args['voice-model'];
-if (args['llm-parallel']) LLM.parallel = Number(args['llm-parallel']);
+if (args['llm-parallel']) LLM.parallel = Number(args['llm-parallel']);   // calls in flight at once (for an Ollama with OLLAMA_NUM_PARALLEL > 1)
 // (to compare against the old checks: --gossip-check=true --same-judge=true --dup-embed=none)
 if (args['gossip-check'] !== undefined) BIRTH.gossipCheck = args['gossip-check'] !== 'false';
 if (args['same-judge'] !== undefined) BIRTH.sameJudge = args['same-judge'] !== 'false';
 if (args['met-pin'] !== undefined) MEME.metPin = Number(args['met-pin']);   // days the stranger's talk stays in a listener's forefront (0: off)
-if (args['dup-embed'] !== undefined) BIRTH.dupEmbed = args['dup-embed'] === 'none' ? null : args['dup-embed'];   // calls in flight at once (for an Ollama with OLLAMA_NUM_PARALLEL > 1)
+if (args['dup-embed'] !== undefined) BIRTH.dupEmbed = args['dup-embed'] === 'none' ? null : args['dup-embed'];   // the embedding model for same-meme checks (none: off)
 if (args.gist === 'false') BIRTH.gist = false;
 if ('refined' in args) BIRTH.nudge = BIRTH.blind = true;
 const params = defaultParams();
@@ -70,8 +70,8 @@ for (const [k, v] of Object.entries(args)) {
 // --blank: no starting claims, everything has to come out of conversation
 const sim = new Sim({ seed, scenario: 'lore-small' in args ? LORE_SMALL : 'lore' in args ? LORE_RICH : 'rich' in args ? EMPTY_RICH : 'empty' in args ? EMPTY : 'blank' in args ? BLANK : SCENARIO, params, rngSalt: args.salt || '',
   pop: { households: Number(args.households) || 0, adults: Number(args.adults) || 0 } });   // --households=N --adults=N
-if (args.exitDays !== undefined) sim.exitDays = Number(args.exitDays);
-if ('plan-log' in args) sim.planCalls = [];   // (--plan-log: every planner call, saved with what came of it: savePlans)   // 0 = beliefs never leave
+if (args.exitDays !== undefined) sim.exitDays = Number(args.exitDays);   // 0 = beliefs never leave
+if ('plan-log' in args) sim.planCalls = [];   // (--plan-log: every planner call, saved with what came of it: savePlans)
 if (args.communal !== undefined) sim.communalShare = Number(args.communal);   // share of villagers that makes a belief communal
 const cat = new Catalogue(sim);
 sim.lens = BIRTH.lens;   // communal beliefs are judged under the rule the villagers are voiced from

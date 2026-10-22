@@ -161,8 +161,8 @@ export class Sim {
       this.onEncounter?.(e);
     }
     noteTalk(this, events);   // (when each question was last talked about: memes.js recency)
-    noteFondness(this, events); noteMeetings(this, events);
-    tickDrink(this);   // (the tavern of an evening: drink.js)   // unmarried villagers who keep meeting may grow fond (fondness.js)
+    noteFondness(this, events); noteMeetings(this, events);   // unmarried villagers who keep meeting may grow fond (fondness.js)
+    tickDrink(this);   // (the tavern of an evening: drink.js)
     this.world?.tick(this.t);   // bodies, creatures, deeds, births and deaths (world version; off unless WORLD.on)
     for (const m of this.models) m.inst.tick();
     this.fireEvents();

@@ -61,8 +61,8 @@ export const BIRTH = {
                           // At 1.5, Isolde's "Beatrix is spreading lies about me" started below the rumour about her and died.
   dupOverlap: 0.6,        // share of content words in common that counts as "already known"
   askOverlap: 0.25,       // below dupOverlap but at least this: ask the LLM whether it's the same claim
-  dupEmbed: 'mxbai-embed-large',   // a claim this close in meaning (and about the same one) to a known meme is that meme (catalogue.js Dups);
-  dupAt: 0.8,             // null: off. dupAt from the labelled pairs (0.78-0.82 best). PLACEHOLDER
+  dupEmbed: 'mxbai-embed-large',   // a claim close in meaning (and about the same one) to a known meme is that meme (catalogue.js Dups); null: off
+  dupAt: 0.8,             // ...this close: from the labelled pairs (0.78-0.82 best). PLACEHOLDER
   sameJudge: false,       // ...if on. OFF (19 Oct): the 3B said "same" 6 times in ~1150 asks on w21 (5/9 on a labelled test, "not the
                           // same" to everything) for 1.9 s a talk; word overlap still merges. To come: mxbai embeddings + a name check
                           // (55/60 on tests/memes, none wrongly joined, no call)
@@ -73,7 +73,7 @@ export const BIRTH = {
   meaningMatch: 0.19,     // how alike (centred embeddings) a claim must be to the claim that raised a question to join it
                           // (mxbai, 21 Oct: 0.25 on nomic; 0.19 makes the same call on 93% of 1479 real cases, tests/memes/retune.mjs)
   settingRepeat: 0.6,     // a claim with this share of its words in one sentence of the setting is just repeating it
-  strangerStrength: 1,
+  strangerStrength: 1,    // how firmly a villager takes what you (the player) tell them, before credulity and wariness (placeholder)
   // Gossip check (15 Oct): one LLM call asks whether a new claim blames someone or claims a secret. One that doesn't is
   // still born, but weakly (dullStrength instead of inventorStrength), so it rarely spreads. On 48 claims marked by hand
   // (tests/interest/marks.json): 34 right, keeping 20 of 26 gossip claims and letting 8 of 22 dull ones through at full
@@ -115,7 +115,7 @@ export const BIRTH = {
   // in whole runs. ON since 22 Oct (Uri; fresh runs q2/q0: ~13% of kept claims bad against ~40%); headless --quote=false for the old way.
   quote: true,
   quoteSame: 0.6,         // claim and quoted words at least this close in meaning (mxbai); tuned on 75 claims (PLACEHOLDER)
-  dullStrength: 0.5,    // how firmly a villager takes what you (the player) tell them, before credulity and wariness (placeholder)
+  dullStrength: 0.5,      // how firmly a claim the gossip check found dull is held at its birth (and what you tell, then, by this share)
   reinventStrength: 2,    // someone who reaches a known claim on their own holds it this firmly (a hearing is 1)
   examples: true,         // the extractor prompt lists example kinds of claim (they may steer a small model)
   checkBudget: 6,         // per conversation, at most this many new-looking claims get the full checks (most novel first)
@@ -123,8 +123,8 @@ export const BIRTH = {
   clash: false,           // reject a claim that clashes with what its speaker already believes. Off since 15 Oct: the speaker
                           // just said it, in character (each line is written as them), so a loyal villager voicing a doubt is a
                           // seed of doubt, not an error; the memory keeper decides if it grows. Off also skips the two side calls.
-  clashLimit: 0.62,
-  clashLean: 0.4,         // a clash needs both claims at least this far from the middle of the topic's scale, on opposite sides       // neuroticism above this lets someone hold a belief that clashes with one they have
+  clashLimit: 0.62,       // neuroticism above this lets someone hold a belief that clashes with one they have
+  clashLean: 0.4,         // a clash needs both claims at least this far from the middle of the topic's scale, on opposite sides
   turns: 'one-shot',      // one call writes both sides ('turn-by-turn': each line its own call, as that villager). One call was
                           // dropped once: it leaked each one's private beliefs to the other, added stage directions and bent
                           // people out of character. Back 22 Oct for speed (Uri: that problem is gone), PROMPTS.dialogue
