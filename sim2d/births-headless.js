@@ -94,19 +94,25 @@ const log = (...a) => { if (!quiet) console.log(...a); };
 const queue = [];
 
 // replay: births and reinventions from a recorded run, keyed by sim minute
-const replay = args.replay && JSON.parse(readFileSync(args.replay, 'utf8'));
+// --replay-until=N (a fertile start): replay only to sim day N, then go live (talk voiced, minds and plots on) from there, so a
+// test skips the days every run spends growing a village. Record day 0 once per seed with the code it should start from
+let replay = args.replay && JSON.parse(readFileSync(args.replay, 'utf8'));
+const replayUntil = args['replay-until'] != null ? Number(args['replay-until']) * 1440 : Infinity;
 const due = new Map();
 if (replay) {
   // --nodup replays births only; --restated-fix skips reinventions by someone who already held the claim
   // a talk holds several candidates now (older runs: one, as r.candidate)
   for (const r of replay.talks) for (const c of r.candidates || (r.candidate ? [{ ...r.candidate, outcome: r.outcome, claim: r.claim }] : []))
     if (c.outcome === 'born' || (c.outcome === 'duplicate' && !('nodup' in args))) {
+      if (r.t >= replayUntil) continue;
       const list = due.get(r.t) || []; list.push(c); due.set(r.t, list);
     }
-} else sim.onEncounter = e => { if (wantsVoice(sim, e, rng)) { if ('timing' in args) e.trace = []; queue.push(e); } };
+}
+if (!replay || replayUntil < Infinity) sim.onEncounter = e => { if (!replay && wantsVoice(sim, e, rng)) { if ('timing' in args) e.trace = []; queue.push(e); } };
 // --timing: where a voiced conversation's seconds go, by LLM step (the rest is embeddings and bookkeeping)
 const timing = { talks: 0, total: 0, steps: {} };
 
+const idMap = new Map();
 function replayAt(t) {
   for (const r of due.get(t) || []) {
     // a belief that died out during the run isn't in the saved catalogue (older runs); its conversation record has enough
@@ -116,23 +122,27 @@ function replayAt(t) {
       const topicDef = replay.topics?.find(x => x.id === src.topic);
       // a claim joins its recorded topic if that exists already (a scenario topic, or one an earlier replayed birth opened);
       // before, every claim on a born topic opened a fresh one, so each sat alone and took the whole village
-      const known = sim.topics.some(x => x.id === src.topic);
-      const self = aboutSelf(sim.agents[r.by], src.label);
-      const e = cat.birth({ label: src.label, topic: known ? src.topic : null, newTopic: topicDef?.label,
+      // (ids map recorded → replayed: the recorded run's minds also made claims (news, plot questions) the replay doesn't,
+      // so a strict id match drifts; a full replay still checks it)
+      const tid = idMap.get(src.topic) ?? src.topic, known = sim.topics.some(x => x.id === tid);
+      const self = typeof r.by === 'number' && aboutSelf(sim.agents[r.by], src.label);   // (the player's claims: by 'you')
+      const e = cat.birth({ label: src.label, topic: known ? tid : null, newTopic: topicDef?.label,
         value: src.value, from: src.from, about: self ? r.by : undefined, origin: { ...src.origin } });
-      if (e.id !== src.id || (src.topic && e.topic !== src.topic)) throw new Error(`replay drift: ${e.id}/${e.topic} vs ${src.id}/${src.topic}`);
+      if (replayUntil === Infinity && (e.id !== src.id || (src.topic && e.topic !== src.topic))) throw new Error(`replay drift: ${e.id}/${e.topic} vs ${src.id}/${src.topic}`);
+      idMap.set(src.id, e.id); if (src.topic) idMap.set(src.topic, e.topic);
       // (a claim the gossip check found dull was born weak; the player's claims went to the villager who heard them)
       const strength = self ? BIRTH.selfStrength : r.gossip === false ? BIRTH.dullStrength : BIRTH.inventorStrength;
       if (r.by === 'you') sim.whisper(r.with ?? src.origin.with, e.id, strength, 'told by you'); else sim.whisper(r.by, e.id, strength, 'born');
       if (r.gossip === false) sim.baseClaims.get(e.id).dull = true;
     } else {
-      if (!cat.entries.has(r.claim)) continue;
+      const cid = idMap.get(r.claim) ?? r.claim;
+      if (!cat.entries.has(cid)) continue;
       if ('restated-fix' in args) {
-        const v = sim.models.find(m => m.def.id === BIRTH.lens).inst.view(r.by, cat.entries.get(r.claim).topic);
-        if (v.held.some(h => h.root === r.claim && h.w >= 0.1)) continue;
+        const v = r.by === 'you' ? { held: [] } : sim.models.find(m => m.def.id === BIRTH.lens).inst.view(r.by, cat.entries.get(cid).topic);
+        if (v.held.some(h => h.root === cid && h.w >= 0.1)) continue;
       }
-      cat.entries.get(r.claim).reinventions++;
-      sim.whisper(r.by, r.claim, 1, 'reinvented');
+      cat.entries.get(cid).reinventions++;
+      if (r.by === 'you') { if (typeof r.with === 'number') sim.whisper(r.with, cid, 1, 'told by you'); } else sim.whisper(r.by, cid, 1, 'reinvented');
     }
   }
 }
@@ -170,6 +180,7 @@ const t0 = Date.now(), callsBefore = 0;
 for (let i = 0; i < days * 1440; i++) {
   sim.step();
   if (replay) replayAt(sim.t);
+  if (replay && sim.t >= replayUntil) { replay = null; log(`\n— live from ${cat.when(sim.t)} (replayed until here) —\n`); }
   // what happened in the world, as it happens (talk steps are logged with their conversation)
   for (; ledgerSeen < (sim.ledger?.length || 0); ledgerSeen++) { const e = sim.ledger[ledgerSeen]; if (!TALKS.has(e.kind)) log(`   ${e.level === 'goal' ? '◆' : '◇'} ${cat.when(e.t)} ${e.text}  [${e.kind}; ${Object.keys(e.known).length} know]`); }
   // --parallel=N (default 2): up to N conversations voiced at once while the clock runs on (as in the browser lab); their
@@ -183,7 +194,7 @@ for (let i = 0; i < days * 1440; i++) {
   }
   if (flying.size && (sim.t % MIND.every === 0 || sim.t % 1440 === 0 || i === days * 1440 - 1)) await Promise.all(flying);
   // --play=DIR: a player turn every --play-every sim minutes by day (7:00-20:00); the clock holds while you talk (src/play.js)
-  if (args.play && sim.t % (Number(args['play-every']) || 180) === 0 && Math.floor(sim.t / 60) % 24 >= 7 && Math.floor(sim.t / 60) % 24 < 20) {
+  if (args.play && !replay && sim.t % (Number(args['play-every']) || 180) === 0 && Math.floor(sim.t / 60) % 24 >= 7 && Math.floor(sim.t / 60) % 24 < 20) {
     await Promise.all(flying);
     const r = await playTurn(sim, cat, args.play, play.n++, play.chats, play.last, Number(args['play-wait']) || 180);   // (--play-wait: seconds before a turn passes)
     if (r.timedOut) log(`   ☞ (turn ${play.n - 1}: no move in time, passed)`);
