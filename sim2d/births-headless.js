@@ -12,7 +12,7 @@ import { BIRTH, aboutSelf, voice, wantsVoice, settleFamilies } from './src/birth
 import { MIND, updateMinds, goalPull, runPlans } from './src/minds.js';
 import { MEME } from './src/memes.js';
 import { FOOD, setupFood, registerFoodDeeds, villageMeter } from './src/food.js';
-import { commonText } from './src/ledger.js';
+import { commonText, LEDGER } from './src/ledger.js';
 import { WORLD, createWorld } from './src/world/world.js';
 import { AUTH, registerAuthority, powersText } from './src/authority.js';
 import { describeDisposition } from './src/dispositions.js';
@@ -36,7 +36,11 @@ if (args['gist-style']) BIRTH.gistStyle = args['gist-style'];   // faithful | pl
 if ('hearsay' in args) BIRTH.hearsay = true;
 if ('thoughts' in args) BIRTH.thoughts = true;
 if ('hear-said' in args) BIRTH.hearSaid = true;
-if ('quote' in args) BIRTH.quote = args.quote !== 'false';   // the extractor quotes the words, code checks the claim against them
+if ('quote' in args) BIRTH.quote = args.quote !== 'false';
+// --noteworthy: the most noteworthy events a villager knows go in their prompt, not the newest (ledger.js); --ab: each talk voiced
+// again the other way, beside it (births.js BIRTH.ab; tests/talk/ab.py reads them)
+if ('noteworthy' in args) LEDGER.noteworthy = args.noteworthy !== 'false';
+if ('ab' in args) BIRTH.ab = args.ab !== 'false';   // the extractor quotes the words, code checks the claim against them
 if ('director' in args) BIRTH.director = true;
 if (args.lines) BIRTH.lines = Number(args.lines);
 if (args.side === 'false') BIRTH.side = false;
@@ -145,6 +149,7 @@ function told(enc, r, t1) {
   }
   log(`── ${cat.when(r.t)} · ${name(r.a)} & ${name(r.b)} · ${r.topic} · ${r.outcome.toUpperCase()}`);
   if (r.dialogue) log(r.dialogue.split('\n').filter(Boolean).map(l => '   ' + l).join('\n'));
+  if (r.ab?.dialogue) log(`   ⇄ voiced again (noteworthy ${r.ab.noteworthy ? 'on' : 'off'}): ` + r.ab.dialogue.split('\n').join(' | ') + ` ⇒ ${r.ab.claims.length} claims, ${r.ab.unsaid.length} unsaid`);
   for (const x of r.news || []) log(`   ✶ news: "${x.label}" (seen by ${x.witnesses.length ? x.witnesses.map(name).join(', ') : 'no one else'})`);
   for (const x of r.minds || []) log(`   ✦ ${name(x.who)} ${x.reacted ? `${x.how}: hears of the plan (${x.heard})` : x.mood ? 'is ' + x.mood : x.said ? `said they mean to ${x.said}${x.ungrounded ? ' (not about the matter: not taken as a plan)' : ''}` : x.step ? `did their step (${x.move} ${name(x.with)})${x.result ? ': ' + x.result : ''}` : x.wanted ? `came to want: ${x.goal}` : x.side ? `also means to ${x.side} (a side aim)` : `means to ${x.goal}${x.group ? ' (with others)' : ''}`}`);
   for (const x of r.warmth || []) log(`   ♥ ${name(x.who)} came away ${x.how} toward ${name(x.to)}`);

@@ -432,6 +432,14 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
   made harder (t2 drove the lord out on day 1, f5 had 7 in 4 days); overlays from existing data (bubbles, intent / belief popups,
   status badges); the lab UI for authority and bladepoint (headless only so far).
 
+- *Noteworthy events in the prompt (Uri, 22 Oct; the fix for talk too tame to feed the story; `--noteworthy`, LEDGER.noteworthy,
+  off until tested):* "what you know has happened" shows the most noteworthy entries a villager knows of the last 7 days, not
+  the newest 5: kind and intensity × nearness (kin, grudge, fondness, their plot) × saw or heard × fading. tests/talk/noteworthy.mjs.
+  The A/B harness (`--ab`, BIRTH.ab): each talk voiced again from the same moment the other way, claims read with the quote
+  extractor, nothing reaching the sim; tests/talk/ab.py scores both against Uri's 700 marks. Mutation in retelling comes after.
+- **Test queue (in order, Uri: keep new builds' testing in order):** (1) the ideology probe (tests/factions/ideal.mjs, calls
+  only); (2) the noteworthy A/B, one sim day; (3) a live run of factions and facts (branch `factions`) with noteworthy on.
+
 **For Uri (decisions):** the labels in tests/minds/plans.json, tests/extractor/said.json and the hand
 judgements behind the quote numbers; relayed flags not built: defeat persistence (latent factions, NARRATIVE_LAYER_BRIEF §2),
 a broad shared grievance for factions to gather around (t6's 19-member faction gathered around a junk aim that 8148d82 removed),

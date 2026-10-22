@@ -22,7 +22,7 @@ import { LORD, isLord } from './lord.js';
 import { DRINK } from './drink.js';
 import { MEME, childOf, chargeLook, chargeOf, pull, noteAttention, noteMet, attentionOf, moodPull } from './memes.js';
 import { MIND, mindText, hearMinds, mindOf, stepNow, stepMeeting, standingOf, voiceWeight, slips } from './minds.js';
-import { commonText } from './ledger.js';
+import { commonText, LEDGER, knownText } from './ledger.js';
 
 // What's going round: on a question, its answers by how many hold them; in open talk, the village's most-held new stories
 // (born full strength). From the last hourly snapshot, under the watched rule.
@@ -88,6 +88,7 @@ export const BIRTH = {
   side: false,            // the separate side-story extraction call
   director: false,        // story director: voice clashes between holders of different answers on hot questions
   directorBoost: 6, directorHeat: 0.15,
+  ab: false,             // a test (headless --ab): each talk voiced again with LEDGER.noteworthy the other way, kept as rec.ab
   hearSaid: false,        // the listener in a voiced talk takes in each claim the other made (heardStrength)
   heardStrength: 1,
   thoughts: false,
@@ -460,10 +461,8 @@ export async function voice(sim, cat, enc) {
   cat.talks.push(rec);
   const opts = { seed: BIRTH.seed + cat.talks.length, trace: enc.trace };
 
-  // 1. voice (enc.dialogue, if given, is used as-is: for testing the later steps on a known exchange)
-  if (enc.dialogue) rec.dialogue = enc.dialogue;
-  else if (BIRTH.turns === 'turn-by-turn') {
-    const lines = rec.partial = [];   // (shown as they come: the lab's villager card)
+  // the turn-by-turn voicing, line by line, into lines
+  async function turns(lines) {
     for (let i = 0; i < BIRTH.lines; i++) {
       const me = i % 2 ? B : A, other = i % 2 ? A : B;
       const said = await ask(`line ${i + 1}: ${first(me)}`, PROMPTS.turn(sim, me, other, topic, enc.kind, who_, lines), { ...opts, temperature: 0.9 });
@@ -472,7 +471,24 @@ export async function voice(sim, cat, enc) {
       const words = said.split('\n').map(l => l.trim()).filter(Boolean)[0]?.replace(new RegExp(`^${first(me)}\\s*:\\s*`, 'i'), '').replace(/^["“]|["”]$/g, '').trim();
       if (words) lines.push(`${first(me)}: ${words}`);
     }
+  }
+  // 1. voice (enc.dialogue, if given, is used as-is: for testing the later steps on a known exchange)
+  if (enc.dialogue) rec.dialogue = enc.dialogue;
+  else if (BIRTH.turns === 'turn-by-turn') {
+    const lines = rec.partial = [];   // (shown as they come: the lab's villager card)
+    await turns(lines);
     rec.dialogue = lines.join('\n'); delete rec.partial;
+    // (BIRTH.ab, a test: the same two, the same moment, voiced again with LEDGER.noteworthy the other way; kept beside the talk,
+    // claims read from it with the quote extractor, nothing of it reaching the sim)
+    if (BIRTH.ab) {
+      const was = LEDGER.noteworthy; LEDGER.noteworthy = !was;
+      const alt = [], knownAlt = [A, B].map(x => x.id === 'you' ? '' : knownText(sim, x.id));
+      try { await turns(alt); } finally { LEDGER.noteworthy = was; }
+      rec.ab = { noteworthy: !was, dialogue: alt.join('\n'), knownAlt, known: [A, B].map(x => x.id === 'you' ? '' : knownText(sim, x.id)) };
+      const xt2 = alt.length ? await ask('extract claims (quoted, A/B)', PROMPTS.extractQuote(rec.ab.dialogue), { ...opts, temperature: 0.1, max: 90 * alt.length }) : null;
+      const un2 = [], x2 = xt2 ? await quoted(sim, { ...rec, dialogue: rec.ab.dialogue }, xt2, un2) : { lines: [] };
+      rec.ab.claims = x2.lines.map(l => ({ claim: l.claim, quote: l.quote })); rec.ab.unsaid = un2.map(u => ({ claim: u.label, why: u.why }));
+    }
   } else rec.dialogue = await ask('write the conversation', PROMPTS.dialogue(sim, A, B, topic, enc.kind, who_), { ...opts, temperature: 0.9 });
   if (!rec.dialogue) { rec.outcome = 'failed'; return rec; }
   Object.defineProperty(rec, 'voicedAt', { value: Date.now(), enumerable: false });   // (the lab shows a talk as live for a while after; not saved)

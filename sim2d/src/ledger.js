@@ -24,6 +24,19 @@ export const LEDGER = {
   intensity: { harm: 0.5, size: 0.3, days: 0.2, fullSize: 0.33, fullDays: 5 },   // what makes an entry intense, and when each counts in full
   recent: 3,       // days an entry stays in a villager's "what you know has happened"
   shown: 5,        // most entries shown to a villager at once
+  // (Uri, 22 Oct: noteworthy events in the prompt, the fix for talk too tame to feed the story) on: the entries shown are the
+  // most noteworthy a villager knows of the last noteRecent days, not the newest. Noteworthy = how much it matters (its kind,
+  // and intensityOf) × how near it comes to them (kin, a grudge, fondness, their own plot) × saw or heard × fading by the day.
+  // PLACEHOLDER weights
+  noteworthy: false,
+  noteRecent: 7,
+  noteHalf: 1.5,   // days for an entry to count half
+  noteKind: { death: 1, kill: 1, attack: 1, steal_grain: 1, drive_out: 1, threaten: 1, raid: 1, raided: 1, 'refused order': 0.9, sickness: 0.7,
+    split: 0.8, faction: 0.8, power: 0.8, 'came to nothing': 0.6, outcome: 0.6, 'gave up': 0.5, confront: 0.6, convince: 0.5, question: 0.5, command: 0.7,
+    wedding: 0.6, birth: 0.4, spoil: 0.2 },
+  noteDefault: 0.3,
+  noteNear: { kin: 1, grudge: 1, fond: 0.5, plot: 0.5 },
+  noteHeard: 0.6,
   shownFull: 6,    // the setting's latest events in full; older ones shortened unless renewed (commonText)
   renewDays: 2,    // ...an older one whose news was passed on this lately is in full again
 };
@@ -64,10 +77,21 @@ export const asKnown = (sim, e, id) => (e.known[id]?.how === 'at the burial' ? p
 // what a villager knows has happened lately, leaving out what they took part in (their own memory has that, in their words)
 export function knownText(sim, id) {
   // (those in the setting are left out, unless the setting hides what they know: who did it, for a witness or one who heard it)
-  const es = (sim.ledger || []).filter(e => e.known[id] && !e.who.includes(id) && sim.t - e.t < LEDGER.recent * 1440 &&
+  const es = (sim.ledger || []).filter(e => e.known[id] && !e.who.includes(id) && sim.t - e.t < (LEDGER.noteworthy ? LEDGER.noteRecent : LEDGER.recent) * 1440 &&
     !(e.level === 'goal' && isCommon(sim, e) && (publicText(sim, e) === e.text || e.known[id].how === 'at the burial')));
   const how = { 'saw it': 'you saw it', 'with them': 'you were with them', 'was there': 'you were there' };
-  return es.slice(-LEDGER.shown).map(e => `${asKnown(sim, e, id)} (${how[e.known[id].how] || 'you heard'})`).join('; ');
+  const shown = LEDGER.noteworthy ? es.map(e => [e, noteworthyOf(sim, e, id)]).sort((a, b) => b[1] - a[1]).slice(0, LEDGER.shown).map(([e]) => e).sort((a, b) => a.t - b.t) : es.slice(-LEDGER.shown);
+  return shown.map(e => `${asKnown(sim, e, id)} (${how[e.known[id].how] || 'you heard'})`).join('; ');
+}
+// how noteworthy an entry is to one who knows it (LEDGER.noteworthy)
+export function noteworthyOf(sim, e, id) {
+  const N = LEDGER.noteNear, a = sim.agents[id], others = e.who.filter(w => typeof w === 'number' && w !== id);
+  const near = (others.some(w => sim.agents[w]?.family === a?.family) ? N.kin : 0)
+    + (others.some(w => sim.grudges?.[id]?.[w] || sim.grudges?.[w]?.[id]) ? N.grudge : 0)
+    + (others.some(w => (sim.fond?.[id]?.[w] || 0) > 0.3) ? N.fond : 0)
+    + (e.cause?.plot && sim.plots?.find(p => p.id === e.cause.plot)?.members[id] ? N.plot : 0);
+  const saw = ['saw it', 'with them', 'was there', 'did it'].includes(e.known[id]?.how);
+  return ((LEDGER.noteKind[e.kind] ?? LEDGER.noteDefault) + intensityOf(sim, e)) * (1 + near) * (saw ? 1 : LEDGER.noteHeard) * 0.5 ** ((sim.t - e.t) / (LEDGER.noteHalf * 1440));
 }
 // how intense an entry is, 0 to 1: someone harmed (a death, a harmful deed), and how big and how long-running the plotline
 // behind it (its members, and those who left it, against the village's adults; days since it began). PLACEHOLDER weights
