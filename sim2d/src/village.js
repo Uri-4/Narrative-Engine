@@ -29,7 +29,12 @@ const GIVEN = ['Aldous', 'Mary', 'Edric', 'Agnes', 'Wat', 'Joan', 'Hugh', 'Alice
 export const NAMES = { style: 'oe' };
 const OE = ['Aldred', 'Hild', 'Edric', 'Eadgyth', 'Wulfstan', 'Wynflaed', 'Hereward', 'Aelfwynn', 'Osric', 'Mildrith', 'Godwin', 'Godgifu',
   'Oswin', 'Cyneburh', 'Eadmund', 'Eadburh', 'Wigmund', 'Werburh', 'Sigeric', 'Saethryth', 'Wulfric', 'Wulfrun', 'Tostig', 'Osgyth',
-  'Beorn', 'Leofrun', 'Cuthbert', 'Hereswith', 'Dunstan', 'Bebba', 'Ordgar', 'Tova', 'Ceolwulf', 'Frideswide', 'Brihtric', 'Ealhswith'];
+  'Beorn', 'Leofrun', 'Cuthbert', 'Hereswith', 'Dunstan', 'Bebba', 'Ordgar', 'Tova', 'Ceolwulf', 'Frideswide', 'Brihtric', 'Ealhswith',
+  // (22 Oct sweep: a village of more than 36, --adults=3, began the list again: two Aldreds and two Hilds on seed 7, and every
+  // "Aldred" claim went to the first. These go on past 36, man, woman as above, from the newborns' names, world.js BOY and GIRL,
+  // without Wulfhere, the lord's. Villages of 36 or fewer are named as before)
+  'Aelfric', 'Aethelburh', 'Beorhtnoth', 'Cwenhild', 'Cynric', 'Eadwynn', 'Eadwig', 'Leofgifu', 'Leofstan', 'Wilburh', 'Oswy', 'Osthryth',
+  'Sigebert', 'Hrothwyn'];
 const RENAME = { ...Object.fromEntries(GIVEN.map((n, i) => [n, OE[i]])), Garen: 'Wulfhere' };
 const RENAME_RE = new RegExp(`\\b(${Object.keys(RENAME).join('|')})\\b`, 'g');
 // a villager's sex, from their given name (GIVEN and OE alternate man, woman); null for a name in neither
@@ -110,7 +115,7 @@ export function createVillage(map, seed, pop = {}) {
       const x = house.door % map.W, y = (house.door / map.W) | 0;
       agents.push({
         id: agents.length,
-        name: `${(NAMES.style === 'oe' ? OE : GIVEN)[agents.length % GIVEN.length]} ${family}`,
+        name: `${(l => l[agents.length % l.length])(NAMES.style === 'oe' ? OE : GIVEN)} ${family}`,
         family, role, home: house,
         workTile: rng.pick(map.fieldTiles),
         shirt, hair: rng.pick(HAIR), skin: rng.pick(SKIN),
