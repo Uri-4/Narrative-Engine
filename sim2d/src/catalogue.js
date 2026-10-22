@@ -82,8 +82,12 @@ export const BIRTH_SUBJECT = { on: true };   // switch for comparison (tests/top
 // Is a new claim a meme already known, in other words? (19 Oct) mxbai embeddings, uncentred, and the two must be about
 // the same one (the first villager each names): on 60 hand-labelled pairs (tests/memes) 55 right, none wrongly joined, no
 // model call; on 150 real w21 pairs 136 right. nomic + the same check: 48. Returns { entry, score } or null.
+// unit vectors by model and text, one store for Dups and Meaning (22 Oct sweep: each kept its own, so a new claim was embedded
+// by both, the same model giving the same vector)
+const UNIT = new Map();
+const unitStore = model => UNIT.get(model) || UNIT.set(model, new Map()).get(model);
 export class Dups {
-  constructor(sim, model) { this.sim = sim; this.model = model; this.v = new Map(); this.who = new Map(); }
+  constructor(sim, model) { this.sim = sim; this.model = model; this.v = unitStore(model); this.who = new Map(); }
   async vectors(texts) {
     const need = [...new Set(texts.filter(t => !this.v.has(t)))];
     for (let i = 0; i < need.length; i += 64) {
@@ -115,11 +119,11 @@ export class Dups {
 }
 
 export class Meaning {
-  constructor(sim) { this.sim = sim; this.raw = new Map(); this.sum = null; this.n = 0; this.ready = false; }
+  constructor(sim) { this.sim = sim; this.model = 'mxbai-embed-large'; this.raw = unitStore(this.model); this.sum = null; this.n = 0; this.ready = false; }
   async vectors(texts) {
     const need = [...new Set(texts.filter(t => !this.raw.has(t)))];
     if (need.length) {
-      const got = await embed(need);
+      const got = await embed(need, this.model);
       if (!got) return null;
       need.forEach((t, i) => { const v = got[i], m = Math.hypot(...v); this.raw.set(t, v.map(x => x / m)); });
     }
@@ -160,6 +164,11 @@ export class Meaning {
     // between Wulfhere and Beorn") a claim about someone doesn't join a question that names others and not them
     const names = this.sim.agents.map(a => a.name.split(' ')[0]), named = t => names.filter(n => new RegExp(`\\b${n}\\b`).test(t));
     const mine = named(text);
+    // each question's founding claim (below), their vectors asked for in one call: one at a time, a claim waited on a call per
+    // question not yet held (22 Oct sweep)
+    const founders = new Map();
+    for (const e of cat.list()) if (e.topic != null && (!founders.has(e.topic) || (e.bornAt ?? 0) < (founders.get(e.topic).bornAt ?? 0))) founders.set(e.topic, e);
+    if (founders.size && !(await this.vectors([...founders.values()].map(f => f.label)))) return null;
     let best = null, score = -1;
     for (const t of this.sim.topics) {
       if (t.open) continue;
@@ -168,7 +177,7 @@ export class Meaning {
       // with many claims always had one close enough, so after day 4 of a 12-day run (v11) no new question formed and
       // the big ones became catch-alls ("Emma's farm" took all harvest talk). Founding claim at 0.25, replayed on v11's
       // 237 claims: new questions kept forming all run (20/4/5/4 per quarter, was 17/4/1/0), biggest 15 claims (was 29).
-      const founder = cat.list().filter(e => e.topic === t.id).sort((a, b) => (a.bornAt ?? 0) - (b.bornAt ?? 0))[0];
+      const founder = founders.get(t.id);
       if (!founder) continue;
       const vs = await this.vectors([founder.label]);
       if (!vs) return null;

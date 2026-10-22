@@ -61,8 +61,8 @@ export const BIRTH = {
                           // At 1.5, Isolde's "Beatrix is spreading lies about me" started below the rumour about her and died.
   dupOverlap: 0.6,        // share of content words in common that counts as "already known"
   askOverlap: 0.25,       // below dupOverlap but at least this: ask the LLM whether it's the same claim
-  dupEmbed: 'mxbai-embed-large',   // a claim this close in meaning (and about the same one) to a known meme is that meme (catalogue.js Dups);
-  dupAt: 0.8,             // null: off. dupAt from the labelled pairs (0.78-0.82 best). PLACEHOLDER
+  dupEmbed: 'mxbai-embed-large',   // a claim close in meaning (and about the same one) to a known meme is that meme (catalogue.js Dups); null: off
+  dupAt: 0.8,             // ...this close: from the labelled pairs (0.78-0.82 best). PLACEHOLDER
   sameJudge: false,       // ...if on. OFF (19 Oct): the 3B said "same" 6 times in ~1150 asks on w21 (5/9 on a labelled test, "not the
                           // same" to everything) for 1.9 s a talk; word overlap still merges. To come: mxbai embeddings + a name check
                           // (55/60 on tests/memes, none wrongly joined, no call)
@@ -73,7 +73,7 @@ export const BIRTH = {
   meaningMatch: 0.19,     // how alike (centred embeddings) a claim must be to the claim that raised a question to join it
                           // (mxbai, 21 Oct: 0.25 on nomic; 0.19 makes the same call on 93% of 1479 real cases, tests/memes/retune.mjs)
   settingRepeat: 0.6,     // a claim with this share of its words in one sentence of the setting is just repeating it
-  strangerStrength: 1,
+  strangerStrength: 1,    // how firmly a villager takes what you (the player) tell them, before credulity and wariness (placeholder)
   // Gossip check (15 Oct): one LLM call asks whether a new claim blames someone or claims a secret. One that doesn't is
   // still born, but weakly (dullStrength instead of inventorStrength), so it rarely spreads. On 48 claims marked by hand
   // (tests/interest/marks.json): 34 right, keeping 20 of 26 gossip claims and letting 8 of 22 dull ones through at full
@@ -115,7 +115,7 @@ export const BIRTH = {
   // in whole runs. ON since 22 Oct (Uri; fresh runs q2/q0: ~13% of kept claims bad against ~40%); headless --quote=false for the old way.
   quote: true,
   quoteSame: 0.6,         // claim and quoted words at least this close in meaning (mxbai); tuned on 75 claims (PLACEHOLDER)
-  dullStrength: 0.5,    // how firmly a villager takes what you (the player) tell them, before credulity and wariness (placeholder)
+  dullStrength: 0.5,      // how firmly a claim the gossip check found dull is held at its birth (and what you tell, then, by this share)
   reinventStrength: 2,    // someone who reaches a known claim on their own holds it this firmly (a hearing is 1)
   examples: true,         // the extractor prompt lists example kinds of claim (they may steer a small model)
   checkBudget: 6,         // per conversation, at most this many new-looking claims get the full checks (most novel first)
@@ -123,8 +123,8 @@ export const BIRTH = {
   clash: false,           // reject a claim that clashes with what its speaker already believes. Off since 15 Oct: the speaker
                           // just said it, in character (each line is written as them), so a loyal villager voicing a doubt is a
                           // seed of doubt, not an error; the memory keeper decides if it grows. Off also skips the two side calls.
-  clashLimit: 0.62,
-  clashLean: 0.4,         // a clash needs both claims at least this far from the middle of the topic's scale, on opposite sides       // neuroticism above this lets someone hold a belief that clashes with one they have
+  clashLimit: 0.62,       // neuroticism above this lets someone hold a belief that clashes with one they have
+  clashLean: 0.4,         // a clash needs both claims at least this far from the middle of the topic's scale, on opposite sides
   turns: 'one-shot',      // one call writes both sides ('turn-by-turn': each line its own call, as that villager). One call was
                           // dropped once: it leaked each one's private beliefs to the other, added stage directions and bent
                           // people out of character. Back 22 Oct for speed (Uri: that problem is gone), PROMPTS.dialogue
@@ -335,9 +335,10 @@ function settingNow(sim, text) {
   for (const fix of sim.settingFix || []) text = fix(text);
   return text;
 }
-export const world = sim => settingNow(sim, sim.scenario.world || WORLD) + (sim.scenario.lore ? `\nPeople: ${peopleText(sim.agents)}.` : '') + (sim.communal.length ? `\nWhat everyone in Ashwick says: ${sim.communal.map(f => f.label).join('; ')}.` : '') +
+export const world = sim => { const common = commonText(sim);   // (worked out once: it reads the whole ledger)
+  return settingNow(sim, sim.scenario.world || WORLD) + (sim.scenario.lore ? `\nPeople: ${peopleText(sim.agents)}.` : '') + (sim.communal.length ? `\nWhat everyone in Ashwick says: ${sim.communal.map(f => f.label).join('; ')}.` : '') +
   // what has happened that nearly everyone knows (the ledger, ledger.js); the rest only those who know it are told
-  (commonText(sim) ? `\nWhat everyone knows has happened: ${commonText(sim)}.` : '');
+  (common ? `\nWhat everyone knows has happened: ${common}.` : ''); };
 const PLACE = { sought: 'where the first of them sought the other out', street: 'in the lane', family: 'at home', tavern: 'in the alehouse', manor: 'at the hall', smithy: 'at the smithy', sermon: 'after the sermon' };
 
 // Freeze both people's temperament + beliefs at the moment they meet, so the sim can keep running
@@ -478,10 +479,14 @@ export async function voice(sim, cat, enc) {
   cat.talks.push(rec);
   const opts = { seed: BIRTH.seed + cat.talks.length, trace: enc.trace };
 
+  // flip ([object, key, value], BIRTH.ab): set only while a prompt is written and its call sent, both synchronous, then put back, so
+  // a talk voiced beside this one, or a look at minds, never sees it (22 Oct sweep: set across the whole wait for the model, it
+  // reached the other talk in flight and could be left set by it: ab2's switch was off, yet 44 of 97 re-voicings ran with it off)
+  const under = (flip, f) => { if (!flip) return f(); const [o, k, v] = flip, was = o[k]; o[k] = v; try { return f(); } finally { o[k] = was; } };
   // the turn-by-turn voicing, line by line, into lines
-  async function turns(lines) {
-    if (BIRTH.turns === 'one-shot') {   // (one call for the whole talk: their lines, by name, alternating as written)
-      const out = await ask('write the conversation', PROMPTS.dialogue(sim, A, B, topic, enc.kind, who_), { ...opts, temperature: 0.9, max: 80 * BIRTH.lines });
+  async function turns(lines, flip = null) {
+    if (under(flip, () => BIRTH.turns) === 'one-shot') {   // (one call for the whole talk: their lines, by name, alternating as written)
+      const out = await under(flip, () => ask('write the conversation', PROMPTS.dialogue(sim, A, B, topic, enc.kind, who_), { ...opts, temperature: 0.9, max: 80 * BIRTH.lines }));
       for (const l of (out || '').split('\n')) {
         const m = l.replace(/^\*+|\*+(?=:)/g, '').trim().match(/^([^:]{1,40}):\s*(.+)$/), me = m && [A, B].find(p => m[1].trim().toLowerCase().startsWith(first(p).toLowerCase()));
         const words = me && m[2].replace(/\([^)]*\)|\*[^*]*\*/g, ' ').replace(/^["“]|["”]$/g, '').replace(/\s+/g, ' ').trim();
@@ -491,7 +496,7 @@ export async function voice(sim, cat, enc) {
     }
     for (let i = 0; i < BIRTH.lines; i++) {
       const me = i % 2 ? B : A, other = i % 2 ? A : B;
-      const said = await ask(`line ${i + 1}: ${first(me)}`, PROMPTS.turn(sim, me, other, topic, enc.kind, who_, lines), { ...opts, temperature: 0.9 });
+      const said = await under(flip, () => ask(`line ${i + 1}: ${first(me)}`, PROMPTS.turn(sim, me, other, topic, enc.kind, who_, lines), { ...opts, temperature: 0.9 }));
       if (!said) break;
       // keep their first spoken line, without a name prefix or quotes the model added anyway
       const words = said.split('\n').map(l => l.trim()).filter(Boolean)[0]?.replace(new RegExp(`^${first(me)}\\s*:\\s*`, 'i'), '').replace(/^["“]|["”]$/g, '').trim();
@@ -511,11 +516,11 @@ export async function voice(sim, cat, enc) {
       // ('voice:<model>': the same talk voiced by another model, LLM.voiceModel; extraction stays as it is)
       const vm = typeof BIRTH.ab === 'string' && BIRTH.ab.startsWith('voice:') ? BIRTH.ab.slice(6) : null;
       // ('turns': the same talk written the other way, one call or line by line)
-      const flip = vm ? [LLM, 'voiceModel'] : BIRTH.ab === 'retell' ? [BIRTH, 'retell'] : BIRTH.ab === 'turns' ? [BIRTH, 'turns'] : [LEDGER, 'noteworthy'], was = flip[0][flip[1]];
-      const now = flip[0][flip[1]] = vm || (flip[1] === 'turns' ? (was === 'one-shot' ? 'turn-by-turn' : 'one-shot') : !was);
-      const alt = [], knownAlt = [A, B].map(x => x.id === 'you' ? '' : knownText(sim, x.id));
-      try { await turns(alt); } finally { flip[0][flip[1]] = was; }
-      rec.ab = { flipped: flip[1], [flip[1]]: now, noteworthy: flip[1] === 'noteworthy' ? !was : LEDGER.noteworthy, dialogue: alt.join('\n'), knownAlt, known: [A, B].map(x => x.id === 'you' ? '' : knownText(sim, x.id)) };
+      const [o, k] = vm ? [LLM, 'voiceModel'] : BIRTH.ab === 'retell' ? [BIRTH, 'retell'] : BIRTH.ab === 'turns' ? [BIRTH, 'turns'] : [LEDGER, 'noteworthy'], was = o[k];
+      const now = vm || (k === 'turns' ? (was === 'one-shot' ? 'turn-by-turn' : 'one-shot') : !was), flip = [o, k, now];
+      const alt = [], knownAlt = under(flip, () => [A, B].map(x => x.id === 'you' ? '' : knownText(sim, x.id)));
+      await turns(alt, flip);
+      rec.ab = { flipped: k, [k]: now, noteworthy: k === 'noteworthy' ? now : LEDGER.noteworthy, dialogue: alt.join('\n'), knownAlt, known: [A, B].map(x => x.id === 'you' ? '' : knownText(sim, x.id)) };
       const xt2 = alt.length ? await ask('extract claims (quoted, A/B)', PROMPTS.extractQuote(rec.ab.dialogue), { ...opts, temperature: 0.1, max: 90 * alt.length }) : null;
       const un2 = [], x2 = xt2 ? await quoted(sim, { ...rec, dialogue: rec.ab.dialogue }, xt2, un2) : { lines: [] };
       rec.ab.claims = x2.lines.map(l => ({ claim: l.claim, quote: l.quote })); rec.ab.unsaid = un2.map(u => ({ claim: u.label, why: u.why }));
@@ -838,8 +843,9 @@ async function assess(sim, cat, rec, x, A, B, who_, opts) {
     if (why) return reinvent(sim, cat, cand, near.entry, `judge: ${why}`);
   }
   // the same claim in other words ("The miller's tolls have increased recently" / "…raising his tolls unfairly"): close
-  // in meaning though few words are shared. The LLM still decides.
-  if (BIRTH.sorting === 'meaning') {
+  // in meaning though few words are shared. The LLM still decides. (Only asked with the same-claim judge on: off, the whole
+  // catalogue was embedded and compared for each claim and the answer thrown away, 22 Oct sweep)
+  if (BIRTH.sorting === 'meaning' && BIRTH.sameJudge) {
     const m = await (cat.meaning ||= new Meaning(sim)).nearestClaim(cat, cand.label);
     if (m && m.score >= BIRTH.meaningSame && m.entry !== near.entry) {
       cand.nearMeaning = { id: m.entry.id, label: m.entry.label, score: +m.score.toFixed(2) };

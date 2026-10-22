@@ -13,6 +13,7 @@ import { onRecord, sanityDay } from './sanity.js';
 import { noteFondness, fadeFondness, seekFondly } from './fondness.js';
 import { MODELS } from './models/index.js';
 import { makeDispositions } from './dispositions.js';
+import { departed } from './minds.js';
 
 const AWARE = 0.1;   // a claim with ≥10% of someone's belief mass counts as "held"
 
@@ -104,6 +105,7 @@ export class Sim {
     if (!a || a.gone) return;
     a.gone = how; a.goneAt = this.t; a.busy = 0; a.talkingWith = -1; a.seek = null; a.steer = null;
     for (const o of this.agents) if (o.seek?.target === id) o.seek = null;
+    departed(this, id, how);   // (their goal and plotline: minds.js)
   }
   resolve(who, salt) {
     const rng = makeRng(hashSeed(this.seed, 'who', salt));
@@ -161,8 +163,8 @@ export class Sim {
       this.onEncounter?.(e);
     }
     noteTalk(this, events);   // (when each question was last talked about: memes.js recency)
-    noteFondness(this, events); noteMeetings(this, events);
-    tickDrink(this);   // (the tavern of an evening: drink.js)   // unmarried villagers who keep meeting may grow fond (fondness.js)
+    noteFondness(this, events); noteMeetings(this, events);   // unmarried villagers who keep meeting may grow fond (fondness.js)
+    tickDrink(this);   // (the tavern of an evening: drink.js)
     this.world?.tick(this.t);   // bodies, creatures, deeds, births and deaths (world version; off unless WORLD.on)
     for (const m of this.models) m.inst.tick();
     this.fireEvents();

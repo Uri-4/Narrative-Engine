@@ -92,8 +92,8 @@ export const MIND = {
                        // you join it or set yourself against it: one rule however you learned it (the user's rule, 16 Oct)
   reactDrive: 0.45,    // drive needed to act on it (as for a strong thread)
   heldShare: 0.3,      // you know of a step once its news is at least this share of what you hold on its question
-  targetStrength: 0.7, // the one a goal is aimed at sets against it at this strength
-  kinConviction: 0.6,
+  // (targetStrength 0.7 and kinConviction 0.6, read by nothing since joining and standing against became beliefs, 19 Oct:
+  // planQuestions, MIND.planHeard; taken out in the 22 Oct sweep)
   sideAims: { base: 1, more: 2, witAt: 0.6 },   // (Uri, 20 Oct) aims held beside the goal, never planned: 1, 2 for the quick-witted and leaders of standing
   sideDays: 5,         // a side aim not renewed for this long fades
   viable: false,       // TENTATIVE (Uri, 20 Oct: "only viable goals planned"): a goal with little support that two plans in a row
@@ -103,7 +103,7 @@ export const MIND = {
   viableCharge: 0.8,   // ...and a goal this charged (its rank among the memes, memes.js) always plans: the lone revenge or betrayal
                        // keeps going (PLACEHOLDER)
   impossibleAfter: 2,  // looks in a row with no step the planner can name: the aim is dropped (PLACEHOLDER)
-  patience: 3,         // setbacks taken before giving up, for a middling villager holding a goal at 0.5; see patienceOf  // kin of the target lean against it, of the goal's holder for it, as if this sure
+  patience: 3,         // setbacks taken before giving up, for a middling villager holding a goal at 0.5; see patienceOf
 };
 
 const DECLARE = /\b(i'm going to|i am going to|i'll|i will|i mean to|i want to|i intend|i've a mind to|let's|let us|meet me|come with me|join me|we're going to|we will|we'll|i've been meaning to|i've been thinking we should|i aim to|i mean to find)\b/i;
@@ -181,7 +181,7 @@ const starterOf = plot => Number(Object.keys(plot.members).find(k => plot.member
 // leaving a plotline (another goal took over, or a member gave up): off the list; the lead passes to the one most set on
 // it; with no one left it is over, and came to nothing (long-a, day 25: of 13 "open" plotlines 10 had no one still on them,
 // their member lists only grew, and none had ever ended)
-function leavePlot(sim, id, plotId, why) {
+function leavePlot(sim, id, plotId, why, said = 'left off') {
   const plot = sim.plots?.find(p => p.id === plotId && p.status !== 'over');
   if (!plot || !plot.members[id]) return;
   const led = plot.members[id].part === 'started it';
@@ -198,9 +198,23 @@ function leavePlot(sim, id, plotId, why) {
   if (led) {
     const next = rest.sort((x, y) => mindOf(sim, y).goal.strength - mindOf(sim, x).goal.strength)[0];
     plot.members[next].part = 'started it';
-    remember(sim, next, `On ${when(sim.t)} ${sim.agents[id].name} left off, and you took the lead in the plan to ${plot.aim}.`);
+    remember(sim, next, `On ${when(sim.t)} ${sim.agents[id].name} ${said}, and you took the lead in the plan to ${plot.aim}.`);
     needPlan(sim, next, 'took the lead');
   }
+}
+// someone gone for good (sim.removeAgent: dead, driven out, moved on): their goal goes with them and they leave any plotline, its
+// lead passing at once to the one most set on it (Uri, 22 Oct: a plot's dead or driven-out lead stayed its lead until their goal
+// faded, about a week, and its members were still told "The plan:" with the gone one's step). Not a giving up: nothing in the ledger
+const GONE_SAID = { dead: 'died', 'driven out': 'was driven out of Ashwick', 'moved on': 'left Ashwick' };
+export function departed(sim, id, how) {
+  const m = sim.mind?.[id], g = m?.goal;
+  sim.planQueue?.delete(id);
+  // (a step that names them can't be done now: planned again at the next look, not left to go stale for a day)
+  for (const [k, o] of Object.entries(sim.mind || {})) if (o.goal?.step?.status === 'open' && o.goal.step.person === id) needPlan(sim, +k, `${first(sim.agents[id])} is gone`);
+  if (!g) return;
+  if (g.plot) leavePlot(sim, id, g.plot, how, GONE_SAID[how] || `is gone (${how})`);
+  (sim.goalsDone ||= []).push({ t: sim.t, who: id, aim: g.aim, how, met: false, plot: g.plot, objectives: g.objectives });
+  m.goal = null; m.side = [];
 }
 // what to tell a speaker who is meeting the very person their step names
 export function stepNow(sim, a, other) {
@@ -678,12 +692,13 @@ const hungry = (sim, id) => !!sim.foodUrgent?.(id);
 const bigPlanner = (sim, id) => !MIND.planSmall || standingOf(sim, id) >= MIND.deliberate || isLord(sim.agents[id]) || hungry(sim, id);
 export async function planObjective(sim, id, opts = {}) {
   const a = sim.agents[id], m = mindOf(sim, id), g = m.goal, known = knownText(sim, id);
+  const mem = m.memory.map(x => x.text.replace(/\byou\b/g, first(a)).replace(/\byour\b/g, `${first(a)}'s`)).join(' '), knew = known.replace(/\(you (saw it|heard)\)/g, ''), gone = goneText(sim);
   const prompt = `In the medieval village of Ashwick, ${a.name} wants to ${g.aim}.` +
     (g.why && g.why !== 'said it' ? ` People are saying: "${g.why}".` : '') + '\n' +
     (g.objective ? `What ${first(a)} has been working toward: ${g.objective}.\n` : '') +
-    (m.memory.length ? `What has happened to ${first(a)}: ${m.memory.map(x => x.text.replace(/\byou\b/g, first(a)).replace(/\byour\b/g, `${first(a)}'s`)).join(' ')}\n` : '') +
-    (known ? `What else ${first(a)} knows has happened: ${known.replace(/\(you (saw it|heard)\)/g, '')}.\n` : '') +
-    (goneText(sim) ? `No longer in Ashwick: ${goneText(sim)}. They are gone for good and can do nothing more in Ashwick: whatever needed them gone, stopped or silenced has come about; whatever needed them here can't.\n` : '') + '\n' +
+    (mem ? `What has happened to ${first(a)}: ${mem}\n` : '') +
+    (knew ? `What else ${first(a)} knows has happened: ${knew}.\n` : '') +
+    (gone ? `No longer in Ashwick: ${gone}. They are gone for good and can do nothing more in Ashwick: whatever needed them gone, stopped or silenced has come about; whatever needed them here can't.\n` : '') + '\n' +
     (g.objective ? `evidence: copy the words above that show "${g.objective}" has come true or can't, or "" if none do.\n` : `evidence: "".\n`) +
     (g.objective ? `objective_now: going only by the evidence, has "${g.objective}" come true (got it), become impossible or been ` +
       `refused for good (lost it), or neither yet (still open)?\n` : `objective_now: "still open".\n`) +
@@ -701,10 +716,13 @@ export async function planObjective(sim, id, opts = {}) {
   if (!r) return null;
   // (met needs the evidence quoted: asked bare, Beatrix "found out who took the salt cart" from one sighting, tests/minds plan)
   // (20 Oct, p9: Wulfrun "cleared Osgyth's name" at her first look, before any step: the evidence was made up) the evidence
-  // must be words from what they know (the prompt with the aim and objective cut out: quoting the aim back passed), most of
-  // its words there, checked in code. PLACEHOLDER: 3 words, 80%
+  // must be words from what they know (with the aim and objective cut out: quoting the aim back passed), most of its words
+  // there, checked in code. PLACEHOLDER: 3 words, 80%
+  // (22 Oct sweep: "what they know" was the whole prompt, its instructions too, so evidence made of them passed: with only a
+  // sighting near the mill known, "Wynflaed has been made to answer" met "see Wynflaed made to answer". Now only what they
+  // know: their memory, what else they know has happened, who is gone, and their own name)
   const n = x => (x || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
-  const facts = new Set([g.aim, g.objective].filter(Boolean).reduce((t, x) => t.split(n(x)).join(' '), n(prompt)).split(' '));
+  const facts = new Set([g.aim, g.objective].filter(Boolean).reduce((t, x) => t.split(n(x)).join(' '), n([a.name, mem, knew, gone].join(' '))).split(' '));
   const quoted = ev => { const w = n(ev).split(' ').filter(x => x.length >= 4); return w.length >= 3 && w.filter(x => facts.has(x)).length >= 0.8 * w.length; };
   const status = g.objective ? ({ 'got it': 'got', 'lost it': 'lost' }[r.objective_now] || 'open') : 'none';
   return { status: status !== 'open' && status !== 'none' && !quoted(r.evidence) ? 'open' : status, met: !!r.outcome_come_about && quoted(r.outcome_evidence), said: { come: !!r.outcome_come_about, evidence: r.outcome_evidence },

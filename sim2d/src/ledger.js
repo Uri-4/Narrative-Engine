@@ -102,7 +102,9 @@ export function intensityOf(sim, e) {
 }
 export const barOf = (sim, e) => Math.min(LEDGER.common - (LEDGER.common - LEDGER.commonIntense) * intensityOf(sim, e), LEDGER.kindBar[e.kind] ?? 1,
   e.who.some(i => i === 'you' || LEDGER.tier2Roles.includes(sim.agents[i]?.role)) ? LEDGER.tier2Bar : 1);
-export const isCommon = (sim, e) => Object.keys(e.known).filter(i => sim.agents[+i]?.role !== 'child').length >= barOf(sim, e) * adults(sim).length;
+// (22 Oct sweep: the dead and the driven out were counted among those who know it, against a bar of the living, so in a run with
+// deaths an event reached the setting with fewer of the living knowing it than the bar asks)
+export const isCommon = (sim, e) => Object.keys(e.known).filter(i => { const a = sim.agents[+i]; return a && !a.gone && a.role !== 'child'; }).length >= barOf(sim, e) * adults(sim).length;
 // the setting's line: what everyone knows has happened
 // (Uri, 21 Oct: the last 6 only meant the lord's expulsion was gone after 6 more; "shorten older events or combine them";
 // "if its beliefs are renewed, its full text") the latest LEDGER.shownFull in full, and any older one whose news is still
