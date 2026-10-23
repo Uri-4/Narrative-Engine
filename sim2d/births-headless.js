@@ -31,7 +31,7 @@ import { basename, resolve } from 'path';
 const args = Object.fromEntries(process.argv.slice(2).map(a => { const [k, v = 'true'] = a.replace(/^--/, '').split('='); return [k, v]; }));
 // a number from a flag: a bare --salience is 1 (it was Number('true'): NaN, and with every question's weight NaN rng.weighted
 // gave the last question every time: every meeting of every run with a bare --salience talked of the newest question only)
-const N = v => { const x = v === 'true' ? 1 : Number(v); if (Number.isNaN(x)) throw new Error(`not a number: ${v}`); return x; };
+const N = v => { if (v == null) return NaN; const x = v === 'true' ? 1 : Number(v); if (Number.isNaN(x)) throw new Error(`not a number: ${v}`); return x; };   // (not given: NaN, as before, for `|| default`)
 const days = N(args.days || 10), seed = N(args.seed || 1), quiet = 'quiet' in args;
 if (args.chance) BIRTH.chance = N(args.chance);
 if (args.strength) BIRTH.inventorStrength = N(args.strength);
