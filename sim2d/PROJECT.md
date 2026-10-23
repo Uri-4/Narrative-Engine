@@ -67,6 +67,8 @@ everyone in Ashwick says"; **individual beliefs**. Belief never becomes setting.
   from the stopped long-b run (can be removed).
 - **Labs:** `python3 serve.py 8765` in `engine/sim2d` (main) and `python3 serve.py 8766` in
   `engine-world/sim2d`. Open `http://localhost:8765`. The World switch is in Settings.
+- **Live map of test runs:** `python3 livemap.py` in `engine-world/sim2d` → `http://localhost:8791` (Tailscale too). Every
+  headless run from any checkout shows there as it goes (they write to `~/.cache/ashwick-live`; `--live=false` for none).
 - **Headless:** `node births-headless.js --days=2 --seed=13 [flags]`. Useful flags: `--food`, `--martinmas=N`, `--plan-log`
   (each planner call to runs/<out>-plans.jsonl), `--play=DIR`, `--viable` (off), `--world`,
   `--minds`, `--lore`, `--lore-small`, `--kin-hear=false`, `--pc-weight=`, `--aggression=`,
