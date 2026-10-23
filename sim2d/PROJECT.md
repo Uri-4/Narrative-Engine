@@ -300,6 +300,13 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
     (3c7eca8): the belief's kind asked first as one of four (`MIND.idealAsk`), and event-born claims are never ideological;
     tests/minds/ideal.mjs 10/11 oughts, 0/28 others. The player (a wandering monk) kept one want all 7 days: its view was
     flooded with faction news and the grain asking at 100%. ~6.4 GPU s a move, ~11 moves and 40-110 GPU s a sim day.
+  - *L2, tuned + acting stage, the faction fix* (L2ta-s13, 24 Oct, 3.2 h): 4 of 258 beliefs judged oughts ("Hild owes
+    rent, Hild should pay"), none held widely enough: 0 factions. The politics went into plots: "reduce the toll" against
+    Aldred formed, split (Hild broke with Oswin), drew a counter-plot (Aldred), re-formed under Werburh and grew to 21; Wulfhere
+    had the steward judged guilty over the food-rent; the sickness took Eadburh, Wynflaed, Eadmund. 88 families with children,
+    4 came back, turnover 0.21, 10 communal, 9 plots; **0 goals met** (L1: 9; most ended set back 4 times). The player's wants
+    moved: getting to know the villagers → the Hale grain → the river → the toll, and it joined Oswin's toll plot. 5.1 GPU s a
+    turn, ~60 a sim day.
 
 ## 6. Open: waiting on Uri
 
