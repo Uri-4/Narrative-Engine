@@ -20,8 +20,10 @@ export const DREAM = {
   drive: 0.5,        // from this strength, with no goal, it nudges them toward it
 };
 const first = a => a.name.split(' ')[0];
-const SCHEMA = { type: 'object', properties: { because: { type: 'string' }, dream: { type: 'string', enum: ['the same', 'changed', 'something else'] },
-  ambition: { type: 'string' } }, required: ['because', 'dream', 'ambition'] };
+// (because last: first, the 7B wrote the field's own instruction into it, "first copy the words above…", or "changed", and every
+// dream of every real run was not taken: plan-s13 21/21, fac-fert-s13 35/35)
+const SCHEMA = { type: 'object', properties: { ambition: { type: 'string' }, dream: { type: 'string', enum: ['the same', 'changed', 'something else'] },
+  because: { type: 'string' } }, required: ['ambition', 'dream', 'because'] };
 export function dreamPrompt(sim, a, fresh) {
   const m = mindOf(sim, a.id), known = knownText(sim, a.id).replace(/\(you (saw it|heard)\)/g, '');
   return `You are ${a.name}, ${a.role === 'farmer' ? 'a farmer' : `the ${a.role}`} of Ashwick, a medieval village, asleep at night.\n` +
@@ -29,8 +31,9 @@ export function dreamPrompt(sim, a, fresh) {
     `Before tonight, what you wanted from life: ${m.ambition ? m.ambition.text : 'nothing in particular'}.\n` +
     `What is new today: ${fresh.map(x => x.text).join(' ')}\n\n` +
     `In your sleep it comes to you what you want from life. It may be the same as before, changed by what happened, or something else.\n` +
-    `because: first copy the words above that it comes from.\ndream: "the same", "changed" or "something else".\n` +
-    `ambition: what you want from life, in your own words, at most 12 words, starting with a verb.`;
+    `Say what you want from life now, whether it is the same as before, changed or something else, and the words from what has ` +
+    `happened to you (above) that it comes from, copied exactly.\n` +
+    `ambition: at most 12 words, in your own words, starting with a verb.\ndream: "the same", "changed" or "something else".\nbecause: the words copied from above.`;
 }
 // the words of what they've lived (their memory, what they know, the ambition before): what a dream must quote from
 const n = x => (x || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();

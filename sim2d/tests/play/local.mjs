@@ -49,17 +49,23 @@ for (let n = 0; ; n++) {
   if (!who || day !== wantsDay) {
     const r = await ask(`You are ${ME}, a stranger who has just come to the village of Ashwick, in England, in the year 1000.`,
       `${view}\n\n${who ? `You are: ${who}\nWhat you have wanted here: ${wants.join('; ')}\nYour last moves: ${moves.map(m => `to ${m.to}: ${m.lines.join(' ')}`).join(' / ') || 'none'}\n\nA new day. Keep what you want, or change it if it is done or hopeless.` : 'Decide who you are and why you came, and what you want here, from what you see.'}\n` +
-      `Answer in JSON: {"who": "<who you are, one sentence>", "wants": ["<one thing you want in this village, naming who it is about>", "<optionally a second>"], "why": "<a few words>"}`, n * 2 + 1);
+      `Answer in JSON: {"who": "<what kind of man you are and why you came, one sentence; not a name: you are ${ME}>", "wants": ["<something you want to come about in Ashwick, a short sentence starting with a verb, naming the villager it is about>", "<optionally a second>"], "why": "<a few words>"}`, n * 2 + 1);
     gpu += r.gpu;
     if (r.out?.wants?.length) { who = String(r.out.who || who || 'a wanderer'); const before = wants.join('; '); wants = r.out.wants.slice(0, 2).map(String); wantsDay = day;
       log({ n, time: t.time, wants, who, why: r.out.why, changed: before !== wants.join('; '), gpu: r.gpu }); console.log(`  ★ ${t.time} ${who} · wants: ${wants.join('; ')}`); }
   }
   const names = t.people.filter(p => !p.startsWith(ME)).map(first);
-  const r = await ask(`You are ${ME}, a stranger in the village of Ashwick, year 1000. ${who}\nWhat you want here: ${wants.join('; ')}.\nEach turn you go up to one villager and say one or two short lines, plainly, as a person would. Do what serves what you want: ask, tell, press, persuade, warn. Follow up on what people told you.`,
-    `${view}\n\nYour last moves:\n${moves.map(m => `- to ${m.to}: "${m.lines.join(' ')}"${m.them ? ` → they said: "${cut(m.them, 120)}"` : ''}`).join('\n') || '- none yet'}\n\n` +
+  const sys = `You are ${ME}, a stranger in the village of Ashwick, year 1000. ${who}\nWhat you want here: ${wants.join('; ')}.\nEach turn you go up to one villager and say one or two short lines, plainly, as a person would. Do what serves what you want: ask, tell, press, persuade, warn. Follow up on what people told you; don't say the same thing twice.`;
+  const user = `${view}\n\nYour last moves:\n${moves.map(m => `- to ${m.to}: "${m.lines.join(' ')}"${m.them ? ` → they said: "${cut(m.them, 120)}"` : ''}`).join('\n') || '- none yet'}\n\n` +
     `Answer in JSON: {"to": "<the first name of one of the people about>", "lines": ["<what you say>", "<optionally one more>"], "why": "<a few words: how it serves what you want>"}` +
-    (t.came ? `\n(${first(t.came.by)} came to you: you may answer them.)` : ''), n * 2 + 2);
+    (t.came ? `\n(${first(t.came.by)} came to you: you may answer them.)` : '');
+  const r = await ask(sys, user, n * 2 + 2);
   gpu += r.gpu;
+  // (trial p3b: the 3B said the same lines again, word for word, two turns apart) once more, told so
+  const said = new Set(moves.flatMap(m => m.lines).map(x => x.toLowerCase().replace(/[^a-z ]/g, '').trim()));
+  if ((r.out?.lines || []).some?.(l => said.has(String(l).toLowerCase().replace(/[^a-z ]/g, '').trim()))) {
+    const r2 = await ask(sys, user + `\n\nYou said that before, word for word. Say something new that moves it on.`, n * 2 + 1000); gpu += r2.gpu; if (r2.out) r.out = r2.out;
+  }
   let to = r.out?.to && names.find(x => x.toLowerCase() === String(r.out.to).split(' ')[0].toLowerCase());
   const lines = (Array.isArray(r.out?.lines) ? r.out.lines : [r.out?.lines]).filter(x => typeof x === 'string' && x.trim()).slice(0, 2);
   if (!to) to = names.find(nm => lines.some(l => new RegExp(`\\b${nm}\\b`).test(l)));   // (named in what it says)
