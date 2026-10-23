@@ -23,7 +23,7 @@ import { FOND } from './src/fondness.js';
 import { playTurn, yourStories } from './src/play.js';
 import { CURIOUS } from './src/curiosity.js';
 import { DREAM } from './src/dreams.js';
-import { readFileSync, writeFileSync, mkdirSync, appendFileSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync, appendFileSync, renameSync } from 'fs';
 
 const args = Object.fromEntries(process.argv.slice(2).map(a => { const [k, v = 'true'] = a.replace(/^--/, '').split('='); return [k, v]; }));
 const days = Number(args.days || 10), seed = Number(args.seed || 1), quiet = 'quiet' in args;
@@ -112,7 +112,8 @@ sim.cat = cat;   // (deeds and deaths are news: minds.js deedDone, world.js)
 let ledgerSeen = 0;
 const TALKS = new Set(['convince', 'ask', 'confront', 'tell', 'question']);
 const name = i => i === 'you' ? 'you (the player)' : sim.agents[i]?.name ?? String(i);   // (the player's claims, settled later, are by 'you')
-const log = (...a) => { if (!quiet) console.log(...a); };
+const feed = [];   // the newest lines of the log, for the live map (live.html)
+const log = (...a) => { const l = a.join(' '); if (l.trim()) { feed.push(l); if (feed.length > 60) feed.shift(); } if (!quiet) console.log(...a); };
 const queue = [];
 
 // replay: births and reinventions from a recorded run, keyed by sim minute
@@ -199,10 +200,25 @@ function told(enc, r, t1) {
 const PARALLEL = Math.max(1, Number(args.parallel) || 2), flying = new Set();
 const play = { n: 0, chats: new Map(), last: null, job: null };
 const t0 = Date.now(), callsBefore = 0;
+// the live map (Uri, 23 Oct: a picture of the test sims): where everyone is, written at most every 0.4 s to runs/live.json
+// (the newest run wins), drawn by live.html in the lab
+let liveAt = 0;
+function writeLive() {
+  liveAt = Date.now();
+  const b = x => x ? sim.map.buildings.indexOf(x) : -1, { hour, minute } = sim.clock;
+  const snap = { run: String(args.out || `seed${seed}`), seed, day: Math.floor(sim.t / 1440), hour, minute, live: !replay, at: liveAt,
+    agents: sim.agents.filter(a => !a.gone).map(a => ({ id: a.id, name: a.name, role: a.role, family: a.family, x: a.x, y: a.y, inside: b(a.inside), home: b(a.home),
+      shirt: a.shirt, skin: a.skin, hair: a.hair, busy: a.busy ? 1 : 0, talkingWith: a.talkingWith, fight: a.fight ? 1 : 0, walkPhase: a.walkPhase })),
+    creatures: (sim.creatures || []).filter(c => !c.dead).map(c => ({ x: c.x, y: c.y, state: c.state, kind: c.kind })),
+    plots: (sim.plots || []).filter(p => p.status !== 'over').map(p => ({ aim: p.aim, n: Object.keys(p.members || {}).length })),
+    feed };
+  try { writeFileSync('runs/live.json.tmp', JSON.stringify(snap)); renameSync('runs/live.json.tmp', 'runs/live.json'); } catch {}
+}
 for (let i = 0; i < days * 1440; i++) {
   sim.step();
   if (replay) replayAt(sim.t);
   if (replay && sim.t >= replayUntil) { replay = null; log(`\n— live from ${cat.when(sim.t)} (replayed until here) —\n`); }
+  if (args.live !== 'false' && Date.now() - liveAt >= 400) writeLive();   // --live=false: no picture (live.html)
   // what happened in the world, as it happens (talk steps are logged with their conversation)
   for (; ledgerSeen < (sim.ledger?.length || 0); ledgerSeen++) { const e = sim.ledger[ledgerSeen]; if (!TALKS.has(e.kind)) log(`   ${e.level === 'goal' ? '◆' : '◇'} ${cat.when(e.t)} ${e.text}  [${e.kind}; ${Object.keys(e.known).length} know]`); }
   // --parallel=N (default 2): up to N conversations voiced at once while the clock runs on (as in the browser lab); their
