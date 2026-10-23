@@ -47,6 +47,11 @@ export const EVIDENCE = {
     const S = (i, topic) => grow(i)[topic] ??= new Map();
     let now = 0;   // sim minutes, counted by tick()
     const weight = e => e.fast + p.visibility.value * e.slow;
+    // (Uri, 23 Oct: latent persistence, "losing ≠ gone") a belief that died stays in its holders' piles, latent: its weight
+    // × its lift (0 when its meme family is dead; sim.js liftLatent sets it from the family's strength), so it is neither
+    // voiced nor held until its family lifts it; revive() makes it an ordinary belief again
+    const lift = new Map();
+    const W = (id, e) => { const r = claims.get(id).root; return lift.has(r) ? weight(e) * lift.get(r) : weight(e); };
 
     function hear(pile, claim, amount, teller) {
       let slowRoot = 0;
@@ -65,7 +70,8 @@ export const EVIDENCE = {
       const byRoot = new Map();
       let total = 0, lean = 0;
       for (const [id, e] of pile) {
-        const c = claims.get(id), w = weight(e);
+        const c = claims.get(id), w = W(id, e);
+        if (!w) continue;
         byRoot.set(c.root, (byRoot.get(c.root) || 0) + w);
         total += w; lean += w * c.value;
       }
@@ -90,8 +96,8 @@ export const EVIDENCE = {
       seed(i, claim, strength) { hear(S(i, claim.topic), claim, strength); },
       exchange(from, to, topic) {
         const pile = S(from, topic);
-        if (!pile.size) return;
-        const ids = [...pile.keys()];
+        const ids = [...pile.keys()].filter(id => W(id, pile.get(id)) > 0);
+        if (!ids.length) return;
         // With chance `news`, lead with a story first heard within the news window (newest-heard most likely).
         // A multiplier on the usual choice did nothing: weight² of an old story (~900) swamps a new one (~2).
         // news = 0 skips this branch entirely, so the old behaviour (and its dice) is unchanged.
@@ -100,7 +106,7 @@ export const EVIDENCE = {
           const fresh = ids.filter(id => now - (pile.get(id).first ?? -Infinity) < p.newsDays.value * 1440);
           if (fresh.length) pick = fresh[rng.weighted(fresh.map(id => 1 / (1 + (now - pile.get(id).first) / 60)))];
         }
-        let c = claims.get(pick ?? ids[rng.weighted(ids.map(id => weight(pile.get(id)) ** p.sharpness.value))]);
+        let c = claims.get(pick ?? ids[rng.weighted(ids.map(id => W(id, pile.get(id)) ** p.sharpness.value))]);
         told.set(c.root, now);   // (memes.js quietDeath: when each story was last passed on)
         if (rng.chance(p.mutate.value))
           c = claims.variant(c, Math.max(-1, Math.min(1, c.value + rng.normal() * 0.25)));
@@ -117,7 +123,7 @@ export const EVIDENCE = {
         // village locked in harder. Tested on a replay: 27 → 17 new beliefs kept alive, at chorus 0.3.
         if (p.chorus.value) {
           const byRoot = new Map();
-          for (const [id, e] of heard) { const r = claims.get(id).root; byRoot.set(r, (byRoot.get(r) || 0) + weight(e)); }
+          for (const [id, e] of heard) { const r = claims.get(id).root; byRoot.set(r, (byRoot.get(r) || 0) + W(id, e)); }
           const main = [...byRoot].sort((x, y) => y[1] - x[1])[0]?.[0];
           if (main !== undefined && c.root !== main) {
             const tellers = new Set([from]);
@@ -142,7 +148,14 @@ export const EVIDENCE = {
         }
       },
       sinceTold: root => told.has(root) ? now - told.get(root) : null,
+      suppress(rootId) { lift.set(rootId, 0); },
+      setLift(rootId, x) { if (lift.has(rootId)) lift.set(rootId, x); },
+      revive(rootId) { lift.delete(rootId); },
+      isLatent: rootId => lift.has(rootId),
+      // who still carries it (any slow trace left), latent or not
+      carriers(rootId, topic) { const out = []; st.forEach((agent, i) => { for (const [id, e] of agent[topic] || []) if (claims.get(id).root === rootId && e.slow > 0) { out.push(i); break; } }); return out; },
       forget(rootId) {
+        lift.delete(rootId);
         for (const agent of st) for (const pile of Object.values(agent))
           for (const id of [...pile.keys()]) if (claims.get(id).root === rootId) pile.delete(id);
       },

@@ -197,6 +197,7 @@ export class Catalogue {
     this.talks = [];        // every LLM-voiced conversation, birth or not
     this.nextClaim = 1; this.nextTopic = 1;
     sim.onRetire = id => this.retire(id);
+    sim.onRevive = id => this.revive(id);
     for (const c of sim.scenario.claims) {
       const first = sim.pendingEvents.filter(e => e.claim === c.id && e.day === 0).flatMap(e => e.targets);
       sim.baseClaims.get(c.id).appeal = appealFromPeople(first.map(i => sim.dispositions[i]));
@@ -206,7 +207,15 @@ export class Catalogue {
 
   list() { return [...this.entries.values()]; }
   // the sim retired a claim: it leaves the catalogue (kept in .gone for the record)
-  retire(id) { const e = this.entries.get(id); if (e) { this.entries.delete(id); (this.goneEntries ||= []).push({ ...e, goneAt: this.sim.t }); } }
+  retire(id) { const e = this.entries.get(id); if (e) { this.entries.delete(id); (this.goneEntries ||= []).push({ ...e, goneAt: this.sim.t, latent: !!this.sim.baseClaims.get(id)?.latent }); } }
+  // a latent belief come back (sim.revive): its entry as it was, the time it went and came back noted
+  revive(id) {
+    const k = (this.goneEntries || []).findLastIndex(e => e.id === id);
+    if (k < 0) return;
+    const { goneAt, latent, ...e } = this.goneEntries[k];
+    this.goneEntries.splice(k, 1);
+    this.entries.set(id, { ...e, back: [...(e.back || []), { gone: goneAt, t: this.sim.t }] });
+  }
   topicLabel(id) { return this.sim.topics.find(t => t.id === id)?.label || id; }
 
   // Closest existing claim by shared content words (cheap first-pass dedupe).

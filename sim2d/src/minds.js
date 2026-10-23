@@ -550,8 +550,12 @@ export async function threadAim(label, opts = {}) {
     const aim = r.outcome.trim().replace(/\.$/, '').replace(/^to\s+/i, '');
     if (/^find out the truth$/i.test(aim) || VAGUE_AIM.test(aim)) return null;
     // (the aim in the model's words; its target added where the words don't name it: "lower his prices (the miller)")
+    // (the outcome naming someone or something else is what it acts on: "punish the wild hogs" is at the hogs, not at Aldred whose
+    // strip they rooted up; with "(Aldred the smith)" after it the planner sent Edric to confront Aldred four times, plan-s13)
     const said = aim.charAt(0).toLowerCase() + aim.slice(1), named = e && resolveEntity([e], said);
-    return { aim: e && !named ? `${said} (${e.name})` : said, target: e?.name ?? null, targetId: e?.id ?? null, group: !!r.needs_others };
+    // (not one it is done for: "increase support for Aldred", "justice for Edric")
+    const other = !named && resolveEntity(opts.entityObjs || ents.map(n => ({ name: n, also: [] })), said.replace(/\bfor\s+[A-Z][\w']*(\s+(of|the)?\s*[\w']+)*/, '')), t = other || e;
+    return { aim: t && !named && !other ? `${said} (${t.name})` : said, target: t?.name ?? null, targetId: t?.id ?? null, group: !!r.needs_others };
   }
   if (ents && MIND.aimWho === 'named') r.who = namedIn(ents, `${r.who || ''} ${r.outcome}`) ?? 'none';
   if (ents && MIND.aimWho === 'keys') {   // keys back to names; who is the key given, else the first key in the outcome
