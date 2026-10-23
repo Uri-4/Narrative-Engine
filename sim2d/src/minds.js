@@ -54,6 +54,7 @@ export const MIND = {
                        // code finds the entity: resolveEntity; on 107 beliefs ~81 right, ~14 wrong, against 54 aims kept and no
                        // target known before: tests/minds/aimresolve.mjs). Tried: 'about' / 'blame' (a forced pick from the list,
                        // never "none"), 'named' (the list in the prompt), 'keys' (key = name pairs: the list pulled answers to it)
+  idealAsk: 'kind',   // threadAim: how the faction question is asked: 'kind' (23 Oct) or 'flag', the yes/no asked last (goalFormat)
   aimWording: 'entities',     // threadAim's question ('truth-first' until 22 Oct): 'change' puts finding out the truth last (threadAim). Tried 22 Oct on 107
                                // beliefs: 65 aims kept against 54, but it copied its own examples ("Hild works long hours" → "Hild
                                // made to answer for it"); not taken (tests/minds/aimwording.mjs, runs/aimwording.txt)
@@ -511,7 +512,7 @@ export async function threadAim(label, opts = {}) {
   // MIND.aimWording 'entities' (Uri, 22 Oct: give entities a name in code and have the model use it; the examples list nerfs
   // the answer): no examples; who is one of the entities code knows (opts.entities), so the aim's target is known in code
   const ents = MIND.aimWording === 'entities' && opts.entities?.length ? opts.entities : null;
-  const r = ents ? await generate([{ role: 'user', content: `In a medieval village, many people now believe: "${label}"\n\n` +
+  const r = ents ? await generate([{ role: 'user', content: `In a medieval village, many people now believe: "${label}"\n\n` + kindFirst() +
     `Some of them are sure enough to want something to come of it. What would they want to come of it?\n` +
     (MIND.aimWho === 'resolve' ? `who: whom or what it is about, by name, or "none". `
       : MIND.aimWho === 'keys' ? `People and things here, as key = name:\n${entityKeys(ents).map(([k, n]) => `${k} = ${n}`).join('\n')}\n` +
@@ -523,27 +524,27 @@ export async function threadAim(label, opts = {}) {
       : MIND.aimWho === 'resolve' ? `outcome: what the believers want, as they would put it, 4 to 10 words, starting with a verb and naming who it is about.\n`
       : `outcome: what the believers want, as they would put it, 4 to 10 words, starting with a verb and calling who it is about by that name.\n`) +
     `needs_others: does it need several villagers together?\n` +
-    `how_things_should_be: is the belief about how things should be in the village, or who should hold power, or for or against a power or institution? (Not a happening or a matter of fact.)` }],   // (factions.js: asked in every wording)
+    flagLast() }],   // (factions.js: asked in every wording)
     // (MIND.aimWho 'named': who isn't forced from the list, the model only uses the names; code reads them back out (namedIn).
     // A forced pick never said "none": the harvest, the drought and a murdered cow went to "the village stores" or "the lord")
-    { format: ['named', 'keys', 'resolve'].includes(MIND.aimWho) ? GOAL : { ...GOAL, properties: { ...GOAL.properties, who: { type: 'string', enum: [...ents, 'none'] } } }, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined })
-  : MIND.aimWording === 'change' ? await generate([{ role: 'user', content: `In a medieval village, many people now believe: "${label}"\n\n` +
+    { format: ['named', 'keys', 'resolve'].includes(MIND.aimWho) ? goalFormat() : { ...goalFormat(), properties: { ...goalFormat().properties, who: { type: 'string', enum: [...ents, 'none'] } } }, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined })
+  : MIND.aimWording === 'change' ? await generate([{ role: 'user', content: `In a medieval village, many people now believe: "${label}"\n\n` + kindFirst() +
     `Some of them are sure enough to want something to come of it. What would they want changed?\n` +
     `who: the person or group it is about, by name, or "none". outcome: the change the believers want, as they would put it, 4 to 10 ` +
     `words, starting with a verb and naming who it is about (no "them" or "their": name them): someone made to answer for it, ` +
     `stopped or driven out, a wrong put right, a name cleared, the village warned, a danger or a pest got rid of, two people wed or ` +
     `kept apart. Finding out the truth only if nobody can say who is behind it.\n` +
     `needs_others: does it need several villagers together?\n` +
-    `how_things_should_be: is the belief about how things should be in the village, or who should hold power, or for or against a power or institution? (Not a happening or a matter of fact.)` }], { format: GOAL, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined })
-  : await generate([{ role: 'user', content: `In a medieval village, many people now believe: "${label}"\n\n` +
+    flagLast() }], { format: goalFormat(), temperature: 0, seed: opts.seed, model: MIND.planModel || undefined })
+  : await generate([{ role: 'user', content: `In a medieval village, many people now believe: "${label}"\n\n` + kindFirst() +
     `Some of them are sure enough to want something to come of it. What outcome would they want?\n` +
     `who: the person or group it is about, by name, or "none". outcome: what the believers want to bring about, as they would put it, ` +
     `4 to 10 words, starting with a verb and naming who it is about (no "them" or "their": name them). It might be finding out the truth, ` +
     `someone made to answer for it, someone stopped or driven out, a wrong put right, a name cleared, the village warned, or a danger ` +
     `or a pest got rid of, or two people wed or kept apart. Only finding out the truth if the truth is really in doubt.\n` +
     `needs_others: does it need several villagers together?\n` +
-    `how_things_should_be: is the belief about how things should be in the village, or who should hold power, or for or against a power or institution? (Not a happening or a matter of fact.)` }], { format: GOAL, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined });   // once per thread: the bigger model
-  if (opts.out) opts.out.ideal = r?.how_things_should_be === true;   // (factions.js: an ideological belief can gather a faction; asked here, no call of its own)
+    flagLast() }], { format: goalFormat(), temperature: 0, seed: opts.seed, model: MIND.planModel || undefined });   // once per thread: the bigger model
+  if (opts.out) opts.out.ideal = MIND.idealAsk === 'kind' ? r?.kind === KINDS.at(-1) : r?.how_things_should_be === true;   // (factions.js: an ideological belief can gather a faction; asked here, no call of its own)
   if (!r?.outcome?.trim()) return null;
   // ('resolve': the entity found in code, from the model's own words: its who, then its outcome, then the belief itself)
   if (ents && MIND.aimWho === 'resolve') {   // (and the aim stays in the model's words: the who-rewriting below is skipped)
@@ -591,6 +592,18 @@ export async function threadAim(label, opts = {}) {
   return { aim, target: who, group: !!r.needs_others };
 }
 const GOAL = { type: 'object', properties: { who: { type: 'string' }, outcome: { type: 'string' }, needs_others: { type: 'boolean' }, how_things_should_be: { type: 'boolean' } }, required: ['who', 'outcome', 'needs_others', 'how_things_should_be'] };
+// MIND.idealAsk 'kind' (23 Oct): the belief's kind, picked from four and answered first, before the want; the yes/no asked last
+// (after the model had worked out what the believers want) said yes to 220 of L1's 277 beliefs, wild hogs and "Hereward will know"
+// among them, and 107 factions formed. On its own (scratchpad kindprobe2, 34 beliefs): 10/11 oughts, 0/23 others (tests/minds/ideal.mjs)
+export const KINDS = ['a happening', 'a person', 'a fact', 'an ought'];   // (long option texts never matched: the model wrote its own)
+const goalFormat = () => MIND.idealAsk === 'kind'
+  ? { type: 'object', properties: { kind: { type: 'string', enum: KINDS }, who: GOAL.properties.who, outcome: GOAL.properties.outcome, needs_others: GOAL.properties.needs_others }, required: ['kind', 'who', 'outcome', 'needs_others'] }
+  : GOAL;
+// (asked before the want: inside it, after "some of them want something to come of it", every belief came back an ought)
+const kindFirst = () => MIND.idealAsk === 'kind'
+  ? `First, kind: what kind of belief it is, as it is said (a happening: something someone did or that happened, or is doing; a person: what someone is like or feels; a fact: how things are; an ought: what the village should do or have, who should or should not hold power, or that a custom, toll or rule is right or wrong). Most beliefs are not oughts.\n\nThen: `
+  : '';
+const flagLast = () => MIND.idealAsk === 'kind' ? '' : `how_things_should_be: is the belief about how things should be in the village, or who should hold power, or for or against a power or institution? (Not a happening or a matter of fact.)`;
 export async function updateMinds(sim, opts = {}) {
   if (!MIND.on) return [];
   const k = MIND.every / 1440;
@@ -624,7 +637,9 @@ export async function updateMinds(sim, opts = {}) {
       const ents = entitiesOf(sim), o = {};
       const g0 = await threadAim(c.label, { ...opts, names: sim.agents.map(first), entities: ents.map(e => e.name), entityObjs: ents, out: o });
       if (g0?.target) g0.targetId = ents.find(e => e.name === g0.target)?.id ?? null;   // (the entity in code, with aimWording 'entities')
-      (sim.ideal ||= {})[cid] = !!o.ideal;
+      // (a claim born of an event is the news of a happening, never how things should be: L1's "X has gathered those who hold
+      // that Y has gathered those who hold that..." was a faction's own news forming the next faction)
+      (sim.ideal ||= {})[cid] = !!o.ideal && (opts.cat || sim.cat)?.entries?.get(cid)?.origin?.kind !== 'event';
       // (the same grounding as a plan said aloud: "prove himself superior" names no one and became p3's only plotline)
       const sev = (opts.cat || sim.cat)?.entries?.get(cid)?.severity, mild = sev != null && sev < MIND.aimSeverity;
       if (g0 && mild) (sim.unactionable ||= []).push({ t: sim.t, from: cid, aim: g0.aim, reason: `too mild (${sev.toFixed(2)})` });
