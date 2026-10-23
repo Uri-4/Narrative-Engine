@@ -530,12 +530,8 @@ export async function threadAim(label, opts = {}) {
     const aim = r.outcome.trim().replace(/\.$/, '').replace(/^to\s+/i, '');
     if (/^find out the truth$/i.test(aim) || VAGUE_AIM.test(aim)) return null;
     // (the aim in the model's words; its target added where the words don't name it: "lower his prices (the miller)")
-    // (the outcome naming someone or something else is what it acts on: "punish the wild hogs" is at the hogs, not at Aldred whose
-    // strip they rooted up; with "(Aldred the smith)" after it the planner sent Edric to confront Aldred four times, plan-s13)
-    const said = aim.charAt(0).toLowerCase() + aim.slice(1), named = e && resolveEntity([e], said);
-    // (not one it is done for: "increase support for Aldred", "justice for Edric")
-    const other = !named && resolveEntity(opts.entityObjs || ents.map(n => ({ name: n, also: [] })), said.replace(/\bfor\s+[A-Z][\w']*(\s+(of|the)?\s*[\w']+)*/, '')), t = other || e;
-    return { aim: t && !named && !other ? `${said} (${t.name})` : said, target: t?.name ?? null, targetId: t?.id ?? null, group: !!r.needs_others };
+    const { aim: said2, t } = aimWords(aim, e, opts.entityObjs || ents.map(n => ({ name: n, also: [] })));
+    return { aim: said2, target: t?.name ?? null, targetId: t?.id ?? null, group: !!r.needs_others };
   }
   if (ents && MIND.aimWho === 'named') r.who = namedIn(ents, `${r.who || ''} ${r.outcome}`) ?? 'none';
   if (ents && MIND.aimWho === 'keys') {   // keys back to names; who is the key given, else the first key in the outcome
@@ -679,6 +675,32 @@ export function tagTarget(sim, e) {
 // the entity a text is about, by its names in code (entitiesOf): whole names only, the one named first, the longer name where two
 // start at once ("the lord's men" over "the lord"), an owner only if nothing else is named. texts: tried in order (the model's
 // "who", its outcome, then the belief itself); null if none
+// threadAim's aim in words the planner reads right: the model's outcome, with its target (e, found from its who) when the words
+// don't name it, or what the words do name instead (tests/minds/aimwords.mjs)
+export function aimWords(aim, e, objs) {
+  // (the outcome naming someone or something else is what it acts on: "punish the wild hogs" is at the hogs, not at Aldred whose
+  // strip they rooted up; with "(Aldred the smith)" after it the planner sent Edric to confront Aldred four times, plan-s13)
+  // (a name the model wrote in lower case, "wilfrith should be punished", is still a name: the bracket after it doubled it)
+  const firstNames = new Set(objs.map(o => o.name.split(' ')[0]));
+  let said = aim.charAt(0).toLowerCase() + aim.slice(1);
+  said = said.replace(/^([a-z][\w']*)/, w => firstNames.has(w[0].toUpperCase() + w.slice(1)) ? w[0].toUpperCase() + w.slice(1) : w);
+  const named = e && resolveEntity([e], said);
+  // (not one it is done for: "increase support for Aldred", "justice for Edric")
+  const other = !named && resolveEntity(objs, said.replace(/\bfor\s+[A-Z][\w']*(\s+(of|the)?\s*[\w']+)*/, '')), t = other || e;
+  // (an aim with no one in it, "should be dismissed (Ceolwulf the steward)", read as "Wulfhere's plan to should be dismissed":
+  // with its one named, as a want) "see Ceolwulf the steward dismissed", "get Godwin the priest to regulate salt"
+  // (and one that is a sentence about them, "Beorn should confess", "Dunstan faces consequences", as a want too)
+  const want = (who, m) => m[3] && !m[2] ? `see ${who} ${m[4]}` : `get ${who}${m[2] ? ' not' : ''} to ${m[3] ? 'be ' : ''}${m[4]}`;
+  const bare = t && !named && !other && said.match(/^(should|must|ought to)( not)?( be)? (.+)$/);
+  const lead = said.match(/^([A-Z][\w']*) (should|must|ought to)( not)?( be)? (.+)$/), be = said.match(/^([A-Z][\w']*) be (.+)$/);
+  const does = said.match(/^([A-Z][\w']*) (\w+?)(ies|es|s) (.+)$/), IRR = { has: 'have', does: 'do', goes: 'go', is: 'be' };
+  const base = (v, end) => end === 'ies' ? v + 'y' : end === 'es' && /(ss|sh|ch|x|o)$/.test(v) ? v : v + (end === 'es' ? 'e' : '');
+  const firstNamed = m => m && firstNames.has(m[1]);
+  const wanted = bare ? want(t.name, bare) : firstNamed(lead) ? want(lead[1], [null, null, lead[3], lead[4], lead[5]])
+    : firstNamed(be) ? `see ${be[1]} ${be[2]}` : firstNamed(does) && !/^(is|was|has)$/.test(does[2] + does[3]) ? `see ${does[1]} ${IRR[does[2] + does[3]] || base(does[2], does[3])} ${does[4]}` : null;
+  return { aim: wanted || (t && !named && !other ? `${said} (${t.name})` : said), t };
+}
+
 export function resolveEntity(ents, ...texts) {
   const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   for (const text of texts.filter(Boolean)) {
