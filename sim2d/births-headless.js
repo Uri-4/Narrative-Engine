@@ -379,7 +379,7 @@ const H = cat.holders();
 writeFileSync(out, JSON.stringify({
   seed, days, args, BIRTH, secs: (Date.now() - t0) / 1000, llmStats: LLM.stats, playTiming: { turns: play.turns || 0, secs: (play.ms || 0) / 1000, simMinutes: play.simMin || 0 }, topics: sim.topics,
   communal: sim.communal, catalogue: cat.list(), goneEntries: cat.goneEntries || [], rejected: cat.rejected, talks: cat.talks, holders: H, daily,
-  minds: sim.mind || null, plots: sim.plots || [], factions: sim.factions || [], threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], coastLog: sim.coastLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [], ledger: sim.ledger || [], secrets: sim.secrets || {}, fond: sim.fond || {}, influence: sim.influence || {},
+  minds: sim.mind || null, plots: sim.plots || [], factions: sim.factions || [], ideal: sim.ideal || {}, threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], coastLog: sim.coastLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [], ledger: sim.ledger || [], secrets: sim.secrets || {}, fond: sim.fond || {}, influence: sim.influence || {},
   dispositions: sim.dispositions, agents: sim.agents.map(a => ({ id: a.id, name: a.name, role: a.role, family: a.family, gone: a.gone || null, goneAt: a.goneAt ?? null, hp: a.hp })),
   creatures: (sim.creatures || []).map(({ foe, ...c }) => ({ ...c, foe: foe ? foe.id : null })), population: sim.population ? { ...sim.population, sick: Object.keys(sim.population.sick) } : null,
 }, null, 1));

@@ -279,6 +279,12 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
   - *The live map* (`livemap.py`, port 8791): any headless run from any checkout, drawn as it goes.
   - *Suite F* (seed 13 only, 2 days, defaults on, old menu planner): 3 plots (2 of 2+, biggest 6), 1 counter-plot, 5 joins,
     4 goals of their own. The "before" for the free-text planner (branch `plan-free`, the other session).
+  - *Communal 30 → 1 was the replay, not the code* (23 Oct): a replay runs no minds (0 goals, 0 plots against long-a's 149
+    and 28), and plots, deeds and news are most of what the village comes to agree on. long-a replayed on its own code
+    (c0da5ad, drift tolerated): 0 communal; on today's: 3, memes on or off (`--meme.on=false`). Compare live runs only.
+  - *Factions, first live test* (fac-fert-s13, fertile seed 13, 3 days): no faction; 9 plots (biggest 13), 20 joins, 6 goals
+    met, a death (Dunstan, rallying to his wife in Aldred's attack, killed Edric; Aldred and Hild then plotted against him).
+    The run file now keeps `ideal` (which beliefs were asked as ideological); a 5-day rerun follows.
 
 ## 6. Open: waiting on Uri
 
