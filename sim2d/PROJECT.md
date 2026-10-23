@@ -285,6 +285,14 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
   - *Factions, first live test* (fac-fert-s13, fertile seed 13, 3 days): no faction; 9 plots (biggest 13), 20 joins, 6 goals
     met, a death (Dunstan, rallying to his wife in Aldred's attack, killed Edric; Aldred and Hild then plotted against him).
     The run file now keeps `ideal` (which beliefs were asked as ideological); a 5-day rerun follows.
+  - *The salience bug* (23 Oct, found while tuning the memetic loop): a bare `--salience` was `Number('true')` = NaN, every
+    question then weighed NaN, and `rng.weighted` gave the last one every time: in every run with a bare `--salience` (t8 and
+    all of 22-23 Oct's) every meeting talked of the newest question only. Organic spread was near nothing; the knobs did nothing.
+    Fixed (bare = 1; numeric flags through `N()`; rng.weighted says once when weights aren't numbers). Earlier runs' spread
+    numbers are not comparable with later ones.
+  - *Memetic loop tuning* (`tests/story/memeloop.py`, t8 replays, 23 Oct): peak share of the village holding one meme as
+    their main view, defaults 30% → 75% with recency half-life 4, salience 2, news 0.1, sharpness 3, death after 1 quiet day
+    (3 came back, top-10 turnover 0.15 a day). Long runs (plan-free, 3B player, 7 live days) compare it with the defaults.
 
 ## 6. Open: waiting on Uri
 
