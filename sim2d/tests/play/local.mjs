@@ -55,19 +55,23 @@ for (let n = 0; ; n++) {
       log({ n, time: t.time, wants, who, why: r.out.why, changed: before !== wants.join('; '), gpu: r.gpu }); console.log(`  ★ ${t.time} ${who} · wants: ${wants.join('; ')}`); }
   }
   const names = t.people.filter(p => !p.startsWith(ME)).map(first);
-  const sys = `You are ${ME}, a stranger in the village of Ashwick, year 1000. ${who}\nWhat you want here: ${wants.join('; ')}.\nEach turn you go up to one villager and say one or two short lines, plainly, as a person would. Do what serves what you want: ask, tell, press, persuade, warn. Follow up on what people told you; don't say the same thing twice.`;
-  const user = `${view}\n\nYour last moves:\n${moves.map(m => `- to ${m.to}: "${m.lines.join(' ')}"${m.them ? ` → they said: "${cut(m.them, 120)}"` : ''}`).join('\n') || '- none yet'}\n\n` +
+  const sys = `You are ${ME}, a stranger in the village of Ashwick, year 1000. ${who}\nWhat you want here: ${wants.join('; ')}.\nEach turn you go up to one villager and say one or two short lines (a sentence each), plainly, as a man of the year 1000 would. Do what serves what you want: ask, tell, press, persuade, warn. Follow up on what people told you; don't say the same thing twice.`;
+  const user = `${view}\n\nYour last moves:\n${moves.map(m => `- to ${m.to}: "${cut(m.lines.join(' '), 90)}"${m.them ? ` → they said: "${cut(m.them, 120)}"` : ''}`).join('\n') || '- none yet'}\n\n` +
     `Answer in JSON: {"to": "<the first name of one of the people about>", "lines": ["<what you say>", "<optionally one more>"], "why": "<a few words: how it serves what you want>"}` +
     (t.came ? `\n(${first(t.came.by)} came to you: you may answer them.)` : '');
   const r = await ask(sys, user, n * 2 + 2);
   gpu += r.gpu;
   // (trial p3b: the 3B said the same lines again, word for word, two turns apart) once more, told so
-  const said = new Set(moves.flatMap(m => m.lines).map(x => x.toLowerCase().replace(/[^a-z ]/g, '').trim()));
-  if ((r.out?.lines || []).some?.(l => said.has(String(l).toLowerCase().replace(/[^a-z ]/g, '').trim()))) {
+  // (p3b-trial2: or copied the last line and added to it) a line mostly made of one said before is said again
+  const wordsOf = x => new Set(String(x).toLowerCase().match(/[a-z']+/g) || []), before = moves.flatMap(m => m.lines).map(wordsOf);
+  const again = l => { const w = wordsOf(l); return before.some(b => b.size && [...b].filter(x => w.has(x)).length >= 0.6 * b.size); };
+  if ((Array.isArray(r.out?.lines) ? r.out.lines : []).some(again)) {
     const r2 = await ask(sys, user + `\n\nYou said that before, word for word. Say something new that moves it on.`, n * 2 + 1000); gpu += r2.gpu; if (r2.out) r.out = r2.out;
   }
   let to = r.out?.to && names.find(x => x.toLowerCase() === String(r.out.to).split(' ')[0].toLowerCase());
-  const lines = (Array.isArray(r.out?.lines) ? r.out.lines : [r.out?.lines]).filter(x => typeof x === 'string' && x.trim()).slice(0, 2);
+  // (a line is a line: p3b-trial2's grew to 80 words, speeches) at most ~25 words, cut at a sentence end where there is one
+  const short = x => { const w = x.trim().split(/\s+/); if (w.length <= 25) return x.trim(); const c = w.slice(0, 25).join(' '), e = Math.max(c.lastIndexOf('. '), c.lastIndexOf('? '), c.lastIndexOf('! ')); return e > 20 ? c.slice(0, e + 1) : c + '…'; };
+  const lines = (Array.isArray(r.out?.lines) ? r.out.lines : [r.out?.lines]).filter(x => typeof x === 'string' && x.trim()).slice(0, 2).map(short);
   if (!to) to = names.find(nm => lines.some(l => new RegExp(`\\b${nm}\\b`).test(l)));   // (named in what it says)
   const full = to && t.people.find(p => first(p) === to)?.split(' (')[0];
   const move = full && lines.length ? { to: full, say: lines } : { pass: true, why: r.out ? `no one about fit (${cut(JSON.stringify(r.out), 80)})` : `no answer (${r.err || 'bad JSON'})` };
