@@ -22,6 +22,7 @@ import { attentionOf } from './src/memes.js';
 import { FOND } from './src/fondness.js';
 import { playTurn, yourStories } from './src/play.js';
 import { CURIOUS } from './src/curiosity.js';
+import { DREAM } from './src/dreams.js';
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 
 const args = Object.fromEntries(process.argv.slice(2).map(a => { const [k, v = 'true'] = a.replace(/^--/, '').split('='); return [k, v]; }));
@@ -91,6 +92,7 @@ if (args['kin-hear'] !== undefined) MIND.kinHear = args['kin-hear'] !== 'false';
 if ('world' in args) { WORLD.on = true; sim.world = createWorld(sim); }
 if (args.play) sim.hasPlayer = true;   // (curiosity.js: villagers may come up to you, and plan to)
 if (args.curious === 'false') CURIOUS.on = false;   // --curious=false: no one comes up to you (the old way)
+if (args.dreams === 'false') DREAM.on = false;   // --dreams=false: no ambitions dreamed (dreams.js)
 // --auth=false: no bladepoint and no powers (authority.js; on with the world)
 if ('auth' in args) AUTH.on = args.auth !== 'false';
 // --food: grain stores, eating, the food-rent, hunger (src/food.js; --martinmas=N to bring the rent day near, for testing)
@@ -259,9 +261,11 @@ for (let i = 0; i < days * 1440; i++) {
     const lookT0 = Date.now(), traceAt = (LLM.trace || []).length;
     sim._told ||= new Set();
     for (const x of await updateMinds(sim, { seed, cat })) {
-      const key = x.who + (x.nudged || x.aim || x.joined || x.against || x.left || x.split || x.follows);
+      const key = x.who + (x.nudged || x.aim || x.joined || x.against || x.left || x.split || x.follows || (x.dream ? `☾${sim.t}` : ''));
       if (sim._told.has(key)) continue; sim._told.add(key);
-      log(`   ✦ ${cat.when(sim.t)} ${name(x.who)} ` + (x.nudged ? `is nudged: ${x.nudged}` : x.joined ? `came to be for plotline ${x.joined}, joins` : x.against ? `came to be against plotline ${x.against}` :
+      // (dreams.js) ☾ what came to them in the night: new, changed, kept, faded, or not taken (it quoted nothing they'd lived)
+    if (x.dream) { const d = x.dream; log(`   ☾ ${cat.when(sim.t)} ${name(x.who)} ${d.how === 'faded' ? `no longer dreams of: ${d.ambition}` : d.how === 'not taken' ? `dreamed, but of nothing they had lived (${d.ambition || '-'})` : `dreamed${d.how === 'kept' ? ' again' : ''}: wants to ${d.ambition}${d.how === 'changed' ? ` (was: ${d.from})` : ''}`}${d.because && d.how !== 'faded' ? `  ← "${d.because}"` : ''}`); continue; }
+    log(`   ✦ ${cat.when(sim.t)} ${name(x.who)} ` + (x.nudged ? `is nudged: ${x.nudged}` : x.joined ? `came to be for plotline ${x.joined}, joins` : x.against ? `came to be against plotline ${x.against}` :
         x.left ? `no longer for plotline ${x.left}, leaves` : x.split ? `⚡ broke away from ${name(x.from)}'s plotline` : x.follows != null ? `⚡ follows ${name(x.follows)}` : x.heard ? `${x.how}: hears of the plan (${x.heard})` : `resolves to ${x.aim}`));
     }
     // claims waiting in a meme family, settled while the bigger model is loaded for planning (memes.js)

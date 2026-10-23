@@ -28,6 +28,7 @@ import { CURIOUS } from './curiosity.js';
 // (curiosity.js, PROPOSED) the planner may name you, the player, as the one a talk step goes to: they come to you at a player turn
 const YOU_NAME = 'the stranger in the blue cloak', YOU = { id: 'you', name: YOU_NAME };
 const youHere = sim => CURIOUS.on && !!sim.hasPlayer;
+import { dreamNight, ambitionText } from './dreams.js';
 // (a setting from the environment when run under node; none in the browser, where `process` doesn't exist: the lab didn't load from
 // 21 Oct, ba02f10, to the 22 Oct sweep)
 const env = k => typeof process !== 'undefined' ? process.env[k] : undefined;
@@ -178,8 +179,9 @@ export function mindText(sim, a) {
     if (step) out.push(m.goal.step ? `Your next step: ${step.text}.` : `The plan: ${step.text}.`);
   }
   const n = !m.goal && nudgeOf(sim, a.id);
-  if (n && !(n.from && sim.baseClaims.get(n.from)?.gone)) out.push(n.event ? `${n.why}. Some in your place would want to ${n.aim}.` : `You are sure that ${n.why.replace(/\.$/, '')}. Some who think so want to ${n.aim}.`);   // (no "say so": the wording alone steers the model, the user, 19 Oct)
+  if (n && !n.dream && !(n.from && sim.baseClaims.get(n.from)?.gone)) out.push(n.event ? `${n.why}. Some in your place would want to ${n.aim}.` : `You are sure that ${n.why.replace(/\.$/, '')}. Some who think so want to ${n.aim}.`);   // (no "say so": the wording alone steers the model, the user, 19 Oct)
   if (m.side?.length) out.push(`You also mean to ${m.side.map(x => x.aim).join(', and to ')}, when you can.`);   // (side aims)
+  if (ambitionText(sim, a)) out.push(ambitionText(sim, a));   // what they want from life, as their dreams have put it (dreams.js)
   if (sim.foodText) out.push(sim.foodText(a));   // their household's grain, the food-rent, their hunger, the village's (food.js)
   if (sim.authText?.(a)) out.push(sim.authText(a));   // a grudge they bear for a threat (authority.js)
   if (m.memory.length) out.push(`Lately: ${m.memory.map(x => x.text).join(' ')}`);
@@ -566,6 +568,8 @@ export async function updateMinds(sim, opts = {}) {
     const pursued = m.goal?.step?.t != null && sim.t - m.goal.step.t < MIND.staleDays * 1440;
     if (m.goal && !pursued && (m.goal.strength *= MIND.goalFade ** k) < MIND.goalFloor) endGoal(sim, +id, 'it faded', false, opts.cat, { passOn: true });
   }
+  // (dreams.js) at midnight, those whose day left new memories dream what they want from life
+  const dreams = sim.t % 1440 === 0 ? await dreamNight(sim, opts) : [];
   const lens = lensOf(sim), snap = sim.history.at(-1)?.snap?.[lens.def.id] || {};
   sim.threadGoals ||= {};
   const granted = [];
@@ -612,6 +616,7 @@ export async function updateMinds(sim, opts = {}) {
       if (!n || n.drive < drive) { sim.nudges[a.id] = { aim: g.aim, why: c.label, from: cid, topic: t.id, group: g.group, drive, t: sim.t }; granted.push({ who: a.id, nudged: g.aim }); }
     }
   }
+  granted.push(...dreams.map(d => ({ who: d.who, dream: d })));
   await resolveLook(sim, granted);
   if (MEME.on) await chargeLook(sim, opts.cat || sim.cat);   // (plans' and memes' charge: memes.js)
   if (MIND.news) granted.push(...(await reactToNews(sim)));
@@ -764,6 +769,7 @@ export function planPrompt(sim, id) {
     (plot && Object.keys(plot.doubts || {}).length ? `With you but doubting how you go about it: ${Object.keys(plot.doubts).map(i => names(+i)).join(', ')}.\n` : '') +
     (asked.length ? `Asked lately, no answer yet (leave them a while): ${asked.join(', ')}.\n` : '') +
     (other.length ? `Think otherwise: ${other.join(', ')}.\n` : '') +
+    (ambitionText(sim, a) ? `${ambitionText(sim, a)}\n` : '') +   // (dreams.js)
     (m.memory.length ? `What has happened so far: ${m.memory.map(x => x.text).join(' ')}\n` : '') +
     ((m.moves || []).slice(-2).length === 2 && m.moves.at(-1) === m.moves.at(-2) ? `Your last two steps were both "${m.moves.at(-1)}": unless it is plainly working, try another way.\n` : '') +
     (knownText(sim, id) ? `What else you know has happened: ${knownText(sim, id)}.\n` : '') +
