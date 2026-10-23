@@ -22,6 +22,8 @@ export function makeRng(seed) {
     weighted(weights) {
       let total = 0;
       for (const w of weights) total += w;
+      // (NaN weights gave the last item every time, silently: a bare --salience, 23 Oct) said once, so it can't hide again
+      if (!Number.isFinite(total) && !globalThis.__weightedWarned) { globalThis.__weightedWarned = true; console.error(`rng.weighted: weights sum to ${total} (first: ${weights.slice(0, 5).join(', ')})`); }
       let r = next() * total;
       for (let i = 0; i < weights.length; i++) { r -= weights[i]; if (r <= 0) return i; }
       return weights.length - 1;
