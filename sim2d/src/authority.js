@@ -12,7 +12,9 @@
 //    refused to pay"); who may rightly command stays belief. The same for villagers and the player: after the lord is driven
 //    out, anyone may start giving orders, and the village decides whether to obey.
 // Every number here is a PLACEHOLDER (Uri owns them).
-import { DEEDS, MIND, mindOf, deedDone, remember, nudge } from './minds.js';
+import { coerce, factionName } from './factions.js';
+import { DEEDS, MIND, mindOf, deedDone, remember, nudge, spreadEvent } from './minds.js';
+import { setFact, carry } from './facts.js';
 import { record, know } from './ledger.js';
 import { makeRng, hashSeed } from './rng.js';
 import { generate } from './llm.js';
@@ -59,11 +61,18 @@ export function holderOf(sim, p) {
 const powerIn = text => Object.keys(AUTH.powers).find(k => ({ prices: /price|sell|buy|grain from the hall/i, rent: /rent|collect|due|levy|feorm/i,
   judge: /judg|dispute|justice|verdict|punish/i, tally: /tally|count|reckon/i })[k].test(text || ''));
 const lordGone = sim => !sim.agents.some(a => a.role === 'lord' && !a.gone);
-// a fact, for the setting: kind 'power', low bar (LEDGER.kindBar)
+// who carries out whose word is a fact (facts.js: how things stand, permeable): the two in it know at once; the change is an
+// event, told as news, and whoever comes to know of it learns the fact. Until then the rest go on as they thought (the
+// scenario's lore: the lord's steward, for the lord)
 function powerFact(sim, p, holder, gk, how) {
   const text = holder === gk ? `${name(sim, gk)} ${AUTH.powers[p].carry} at no one's word but their own` : `${name(sim, gk)} ${AUTH.powers[p].carry} at ${name(sim, holder)}'s word${how ? ` (${how})` : ''}`;
-  return record(sim, { kind: 'power', level: 'goal', text, who: [holder, gk].filter(x => x !== 'you'),
-    known: Object.fromEntries(sim.agents.filter(a => !a.gone && a.role !== 'child').map(a => [a.id, 'heard'])) });
+  const there = Object.fromEntries([holder, gk].filter(x => x !== 'you').map(x => [x, 'was there']));
+  const key = `power:${p}`; setFact(sim, key, text, { known: there });
+  const e = record(sim, { kind: 'power', level: 'goal', text: holder === gk ? `${name(sim, gk)} took ${AUTH.powers[p].text} into their own hands` : `${name(sim, gk)} took ${name(sim, holder)}'s word on ${AUTH.powers[p].text}${how ? ` (${how})` : ''}`,
+    who: [holder, gk].filter(x => x !== 'you'), known: there });
+  carry(sim, e, [key]);
+  spreadEvent(sim, sim.cat, e, typeof holder === 'number' ? holder : gk, `Who ${AUTH.powers[p].carry} now?`, null);
+  return e;
 }
 
 // ── grudges: who bears whom a grudge for being threatened; each threat adds to it and nudges them (minds.js nudge: whether
@@ -120,7 +129,7 @@ function nerve(sim, id) {
 }
 export const complyChance = (sim, by, to) => logistic(AUTH.threat.k * (force(sim, by) - nerve(sim, to) - AUTH.threat.mid));
 // (checked in this order: "keep quiet about the grain" is silence, "obey my word on the food-rent" is obeying)
-const DEMAND = { quiet: /quiet|silent|silence|tell no one|say nothing|tongue|secret|never speak/i,
+const DEMAND = { join: /\bjoin\b|side with|stand with|one of us|follow me/i, quiet: /quiet|silent|silence|tell no one|say nothing|tongue|secret|never speak/i,
   obey: /obey|order|word|serve|answer to|command|collect|price|rent|tally|judg/i, grain: /grain|bushel|food|store|harvest/i };
 const demandOf = text => Object.keys(DEMAND).find(k => DEMAND[k].test(text || '')) || 'other';
 
@@ -134,6 +143,7 @@ export function threaten(sim, by, to, demand) {
     const from = houseOf(sim, to), into = by === 'you' ? null : houseOf(sim, by);
     if (from && from !== into) { const n = from.store * AUTH.grainShare; from.store -= n; if (into) into.store += n; text = `${X} made ${Y} hand over ${n.toFixed(0)} bushels of grain at bladepoint`; }
   }
+  if (yes && kind === 'join' && by !== 'you') { const f = coerce(sim, to, by); if (f) text = `${X} made ${Y}, at bladepoint, side with ${factionName(sim, f)}`; }
   if (yes && kind === 'obey') {
     // a gatekeeper made to take the threatener's word on a power: the power changes hands, by force
     const pw = powerIn(demand) || (AUTH.powers[Object.keys(AUTH.powers).find(k => AUTH.powers[k].gate === sim.agents[to]?.role)] ? Object.keys(AUTH.powers).find(k => AUTH.powers[k].gate === sim.agents[to]?.role) : null);

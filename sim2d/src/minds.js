@@ -32,6 +32,8 @@ import { dreamNight, ambitionText } from './dreams.js';
 // (a setting from the environment when run under node; none in the browser, where `process` doesn't exist: the lab didn't load from
 // 21 Oct, ba02f10, to the 22 Oct sweep)
 const env = k => typeof process !== 'undefined' ? process.env[k] : undefined;
+import { FACTION, factionLook, factionText, fellows, factionName } from './factions.js';
+import { factsText } from './facts.js';
 
 export const MIND = {
   on: false,
@@ -187,6 +189,10 @@ export function mindText(sim, a) {
   if (m.memory.length) out.push(`Lately: ${m.memory.map(x => x.text).join(' ')}`);
   const known = knownText(sim, a.id);
   if (known) out.push(`What you know has happened: ${known}.`);
+  const facts = factsText(sim, a.id);
+  if (facts) out.push(facts);   // (facts.js: how things stand, as they know it, beyond what everyone knows)
+  const fac = factionText(sim, a);
+  if (fac) out.push(fac);   // (factions.js: theirs, taken as true among them, and others they know of)
   const kept = secretsText(sim, a.id);
   if (kept) out.push(`You keep this to yourself and very much do not want it known: ${kept}.`);   // (no hint that it may slip: the model takes such hints as leave to; the user, 19 Oct)
   return out.join(' ');
@@ -492,7 +498,8 @@ export async function threadAim(label, opts = {}) {
     (MIND.aimWho === 'keys' ? `outcome: what the believers want, as they would put it, 4 to 10 words, starting with a verb.\n`
       : MIND.aimWho === 'resolve' ? `outcome: what the believers want, as they would put it, 4 to 10 words, starting with a verb and naming who it is about.\n`
       : `outcome: what the believers want, as they would put it, 4 to 10 words, starting with a verb and calling who it is about by that name.\n`) +
-    `needs_others: does it need several villagers together?` }],
+    `needs_others: does it need several villagers together?\n` +
+    `how_things_should_be: is the belief about how things should be in the village, or who should hold power, or for or against a power or institution? (Not a happening or a matter of fact.)` }],   // (factions.js: asked in every wording)
     // (MIND.aimWho 'named': who isn't forced from the list, the model only uses the names; code reads them back out (namedIn).
     // A forced pick never said "none": the harvest, the drought and a murdered cow went to "the village stores" or "the lord")
     { format: ['named', 'keys', 'resolve'].includes(MIND.aimWho) ? GOAL : { ...GOAL, properties: { ...GOAL.properties, who: { type: 'string', enum: [...ents, 'none'] } } }, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined })
@@ -502,14 +509,17 @@ export async function threadAim(label, opts = {}) {
     `words, starting with a verb and naming who it is about (no "them" or "their": name them): someone made to answer for it, ` +
     `stopped or driven out, a wrong put right, a name cleared, the village warned, a danger or a pest got rid of, two people wed or ` +
     `kept apart. Finding out the truth only if nobody can say who is behind it.\n` +
-    `needs_others: does it need several villagers together?` }], { format: GOAL, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined })
+    `needs_others: does it need several villagers together?\n` +
+    `how_things_should_be: is the belief about how things should be in the village, or who should hold power, or for or against a power or institution? (Not a happening or a matter of fact.)` }], { format: GOAL, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined })
   : await generate([{ role: 'user', content: `In a medieval village, many people now believe: "${label}"\n\n` +
     `Some of them are sure enough to want something to come of it. What outcome would they want?\n` +
     `who: the person or group it is about, by name, or "none". outcome: what the believers want to bring about, as they would put it, ` +
     `4 to 10 words, starting with a verb and naming who it is about (no "them" or "their": name them). It might be finding out the truth, ` +
     `someone made to answer for it, someone stopped or driven out, a wrong put right, a name cleared, the village warned, or a danger ` +
     `or a pest got rid of, or two people wed or kept apart. Only finding out the truth if the truth is really in doubt.\n` +
-    `needs_others: does it need several villagers together?` }], { format: GOAL, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined });   // once per thread: the bigger model
+    `needs_others: does it need several villagers together?\n` +
+    `how_things_should_be: is the belief about how things should be in the village, or who should hold power, or for or against a power or institution? (Not a happening or a matter of fact.)` }], { format: GOAL, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined });   // once per thread: the bigger model
+  if (opts.out) opts.out.ideal = r?.how_things_should_be === true;   // (factions.js: an ideological belief can gather a faction; asked here, no call of its own)
   if (!r?.outcome?.trim()) return null;
   // ('resolve': the entity found in code, from the model's own words: its who, then its outcome, then the belief itself)
   if (ents && MIND.aimWho === 'resolve') {   // (and the aim stays in the model's words: the who-rewriting below is skipped)
@@ -556,7 +566,7 @@ export async function threadAim(label, opts = {}) {
   if (!(opts.names || []).some(n => aim.startsWith(n))) aim = aim.charAt(0).toLowerCase() + aim.slice(1);
   return { aim, target: who, group: !!r.needs_others };
 }
-const GOAL = { type: 'object', properties: { who: { type: 'string' }, outcome: { type: 'string' }, needs_others: { type: 'boolean' } }, required: ['who', 'outcome', 'needs_others'] };
+const GOAL = { type: 'object', properties: { who: { type: 'string' }, outcome: { type: 'string' }, needs_others: { type: 'boolean' }, how_things_should_be: { type: 'boolean' } }, required: ['who', 'outcome', 'needs_others', 'how_things_should_be'] };
 export async function updateMinds(sim, opts = {}) {
   if (!MIND.on) return [];
   const k = MIND.every / 1440;
@@ -587,9 +597,10 @@ export async function updateMinds(sim, opts = {}) {
     gate('belief: held widely enough');
     // one aim per thread, asked once: what someone who believes this would want done
     if (!(cid in sim.threadGoals)) {
-      const ents = entitiesOf(sim);
-      const g0 = await threadAim(c.label, { ...opts, names: sim.agents.map(first), entities: ents.map(e => e.name), entityObjs: ents });
+      const ents = entitiesOf(sim), o = {};
+      const g0 = await threadAim(c.label, { ...opts, names: sim.agents.map(first), entities: ents.map(e => e.name), entityObjs: ents, out: o });
       if (g0?.target) g0.targetId = ents.find(e => e.name === g0.target)?.id ?? null;   // (the entity in code, with aimWording 'entities')
+      (sim.ideal ||= {})[cid] = !!o.ideal;
       // (the same grounding as a plan said aloud: "prove himself superior" names no one and became p3's only plotline)
       const g = g0 && grounded(sim, g0.aim, { topic: t.id, claim: c.label }) ? g0 : null;
       if (g0 && !g) (sim.unactionable ||= []).push({ t: sim.t, from: cid, aim: g0.aim, reason: 'not about anyone or the matter' });
@@ -621,6 +632,7 @@ export async function updateMinds(sim, opts = {}) {
   if (MEME.on) await chargeLook(sim, opts.cat || sim.cat);   // (plans' and memes' charge: memes.js)
   if (MIND.news) granted.push(...(await reactToNews(sim)));
   granted.push(...(await planLook(sim, opts)));
+  granted.push(...(await factionLook(sim, opts)));   // (factions.js: after the plots, which can make them)
   return granted;
 }
 
@@ -634,8 +646,8 @@ export async function updateMinds(sim, opts = {}) {
 // Scored on real aims from w20-w22: tests/minds/actionable.mjs. Asked once per aim (cached)
 const plainMove = t => t.replace(/\{person\}/g, 'someone').replace(/\{kind\}/g, 'a kind of beast').replace(/\{about\}/g, 'a matter').replace(/\{place\}/g, 'a place');
 // everything a belief or an aim can be about, each with one name in code, as it stands now (Uri, 22 Oct): the living adults,
-// their households, the offices someone holds, the creatures about, the factions standing (MIND.factionName, set by
-// factions.js when it's loaded: a faction's name follows its leader, its id stays) and the setting's own groups and places
+// their households, the offices someone holds, the creatures about, the factions standing (factions.js
+// factionName: a faction's name follows its leader, its id stays) and the setting's own groups and places
 // (scenario.entities). [{ id, name }]; the model is asked to use the name, and code reads the id back
 export function entitiesOf(sim) {
   const live = sim.agents.filter(a => !a.gone && a.id !== 'you');   // (children too; Wilfrith the stranger is a villager here)
@@ -645,7 +657,7 @@ export function entitiesOf(sim) {
       return { id: `a${a.id}`, name: a.name, also: [...(unique(f) ? [f] : []), ...(OFFICE.includes(a.role) && live.filter(b => b.role === a.role).length === 1 ? [`the ${a.role}`, a.role === 'smith' ? 'blacksmith' : a.role === 'tavernkeeper' ? 'alewife' : a.role] : [])] }; }),
     ...[...new Set(live.map(a => a.family).filter(Boolean))].map(h => ({ id: `h:${h}`, name: `the ${h} household`, also: [`${h} household`, `the ${h}s`] })),
     ...(MIND.targets?.(sim) || []).map(t => ({ id: `c:${t}`, name: t, also: MIND.targetAlso?.(t) || [] })),
-    ...(MIND.factionName ? (sim.factions || []).filter(f => f.status !== 'faded').map(f => ({ id: f.id, name: MIND.factionName(sim, f), also: [] })) : []),
+    ...(sim.factions || []).filter(f => f.status !== 'faded').map(f => ({ id: f.id, name: factionName(sim, f), also: [] })),
     ...(sim.scenario?.entities || []).map(e => typeof e === 'string' ? { id: `s:${e}`, name: e, also: [] } : { id: `s:${e.name}`, name: e.name, also: e.also || [] })];
 }
 // a claim's target, as it's born: the entity its words are about, by id (a faction's beliefs are grouped by it, Uri's plan of
@@ -1324,7 +1336,7 @@ export function slips(sim, rec) {
     if (!hit) continue;
     const [topic, sec] = hit, x = y === rec.a ? rec.b : rec.a, e = sim.ledger?.find(l => l.id === sec.entry);
     delete sim.secrets[y][topic];
-    if (e && sim.agents[x]) { know(e, x, 'was told', sim.t); sim.whisper(x, sec.claim, MIND.newsWitness, 'was told'); }
+    if (e && sim.agents[x]) { know(e, x, 'was told', sim.t, sim); sim.whisper(x, sec.claim, MIND.newsWitness, 'was told'); }
     remember(sim, y, `On ${when(sim.t)} you let slip to ${sim.agents[x]?.name || 'the stranger'}: ${sec.text}.`);
     if (sim.agents[x]) remember(sim, x, `On ${when(sim.t)} ${sim.agents[y].name} let slip: ${sec.text}.`);
     out.push({ who: y, to: x, secret: sec.text });
@@ -1490,7 +1502,8 @@ export async function react(sim, id, g, how) {
   const aimed = named(a, plot.target ?? g.target);
   // the lord's plan (a decree, or heard of): their loyalty to those above them leans them for it or against it (lord.js)
   // (memetics: a plan pulls its hearers as hard as it is charged; a dull one barely recruits: memes.js)
-  const ph = MIND.planHeard * (MEME.on ? pull(planCharge(sim, plot, h)) * progressPull(sim, plot) * moodPull(sim, g.by) : 1);   // (and the further it has got, and the teller's mood)
+  const ph = MIND.planHeard * (MEME.on ? pull(planCharge(sim, plot, h)) * progressPull(sim, plot) * moodPull(sim, g.by) : 1)   // (and the further it has got, and the teller's mood)
+    * (FACTION.on && fellows(sim, id, g.by) ? 1 + FACTION.fellow : 1);   // (one of their own puts it: factions.js)
   if (isLord(sim.agents[g.by]) && !aimed) { const l = sim.dispositions[id]?.loyalty ?? 0.5;
     sim.whisper(id, plot.q.for, 2 * ph * l, how); sim.whisper(id, plot.q.against, 2 * ph * (1 - l), how); }
   else sim.whisper(id, aimed ? plot.q.against : plot.q.for, ph, how);
@@ -1597,3 +1610,6 @@ async function reactToNews(sim) {
   }
   return out;
 }
+
+// (factions.js) an event told as news, as a step's is
+export const spreadEvent = (sim, cat, e, by, question, from) => spread(sim, cat, e, by, question, from);
