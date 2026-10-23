@@ -1,4 +1,4 @@
-# Ashwick: project notes (state at 22 Oct 2026, night)
+# Ashwick: project notes (state at 23 Oct 2026, afternoon)
 
 A handover document. If the laptop dies or a new session starts cold, start here. `README.md`
 covers how to run the belief lab; this file covers what the project is for, what exists now,
@@ -255,6 +255,30 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
   theft → Aelfwynn attacks Wulfric and is killed → days of suspicion, shifting stories, a confession to the priest);
   sanity (with baselines and a floor); only the player's own lines count as engagement; the doer of a killing kept out
   of the setting unless half saw it.
+- 22 Oct: the sweep (sweep-fixes merged); factions rebuilt emergent and the setting as knowledge (facts.js), on branch
+  `factions`; noteworthy events and the A/B harness (`--ab`); the thread-following bot as the standard test player.
+- 22–23 Oct (speed and the story chain, Claude):
+  - *Speed:* a model-affine queue (llm.js `LLM.affinityS`: the loaded model's calls go first, another model waits until its
+    in-flight calls end, unless urgent or 30 s old) and embeddings on the CPU while another model holds the card
+    (`LLM.embedCpu: 'auto'`). Reloads 179 → 56-91 s a day, but the card is busy all day, so the wall day is talk-bound.
+    A sim day went 15.6 → 8.4 min (11 min with dreams on); a player turn 80 → 26 s with the sim running.
+  - *Talks in one call* (`BIRTH.turns: 'one-shot'`, default; `--turns=turn-by-turn` the old way): both speakers' parts in one
+    prompt, "Name: words" lines. A/B over 63 talks: 142 claims, 58% leaning interesting, against 163 and 34% line by line.
+  - *Nudge gates* (`--timing` logs where each widely held belief stops): 22 of 24 believers were "not sure enough" and half
+    the beliefs had no actionable aim. MIND.nudgeConviction 0.4 (apart from minConviction), nudgeDrive 0.3: goals 3 → 6.
+  - *Entities in code* (Uri: "give entities a name in code"; "no entity list in the prompt"): `entitiesOf(sim)` (villagers,
+    households, offices, creatures with their other names, standing factions, the setting's groups and places; rebuilt
+    each time), `resolveEntity` finds one in the model's words (its who, then its outcome, then the belief), `tagTarget`
+    gives every claim its target at birth (80% with no model call). threadAim asks in plain words with no examples and no
+    list (`aimWording 'entities'`, `aimWho 'resolve'`). On 107 real beliefs ~81 targets right, ~14 wrong. In the sim:
+    aims kept 18/28 → 33/38 (s13) and 7/18 → 17/20 (s17), nudges 13 → 27, and the first joins since the quote extractor (5).
+  - *Noteworthy A/B, rerun on the merged code* (23 Oct, 73 talks): 188 claims vs 153, interesting 55% vs 56%. Three runs:
+    a wash. Stays off (Uri).
+  - *Merges into world:* curiosity (with authority-wiring) and dreams (the other session, 23 Oct); factions (2d7df53, 23 Oct:
+    the ideology question now asked in every aim wording; factionName imported, not hooked, through the import cycle).
+  - *The live map* (`livemap.py`, port 8791): any headless run from any checkout, drawn as it goes.
+  - *Suite F* (seed 13 only, 2 days, defaults on, old menu planner): 3 plots (2 of 2+, biggest 6), 1 counter-plot, 5 joins,
+    4 goals of their own. The "before" for the free-text planner (branch `plan-free`, the other session).
 
 ## 6. Open: waiting on Uri
 
