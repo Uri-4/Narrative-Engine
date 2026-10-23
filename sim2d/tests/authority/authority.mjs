@@ -6,7 +6,7 @@ const { Sim } = await import(R + 'sim.js'); const { LORE_RICH } = await import(R
 const { FOOD, setupFood, foodDay, houseOf, registerFoodDeeds } = await import(R + 'food.js');
 const { MIND, DEEDS } = await import(R + 'minds.js'); const { WORLD, createWorld } = await import(R + 'world/world.js');
 const { AUTH, registerAuthority, threaten, command, holderOf, complyChance, obeyChance, powersText } = await import(R + 'authority.js');
-const { LEDGER } = await import(R + 'ledger.js');
+const { LEDGER, know } = await import(R + 'ledger.js');
 MIND.on = true; MIND.news = false; FOOD.on = true; WORLD.on = true;
 let bad = 0; const check = (name, ok, more = '') => { if (!ok) bad++; console.log(ok ? 'ok' : 'XX', name, more); };
 const fresh = () => { const s = new Sim({ seed: 13, scenario: LORE_RICH }); s.world = createWorld(s); setupFood(s); registerFoodDeeds(); registerAuthority(s); return s; };
@@ -41,9 +41,9 @@ check('silence is kept on record', !!s.silenced?.[y.id]?.[x.id]);
 // a power taken at bladepoint, and the setting records the fact
 const r2 = threaten(s, x.id, steward.id, "obey my word on the food-rent");
 check('the steward made to take a farmer\'s word on the rent: the power changes hands', r2.yes && holderOf(s, 'rent') === x.id, powersText(s));
-const fact = s.ledger.find(e => e.kind === 'power');
-check('a fact for the setting: who carries out whose word', fact && /collects the food-rent at .*'s word/.test(fact.text) && Object.keys(fact.known).length > 10, fact?.text);
-check('power facts reach the setting at a low bar', LEDGER.kindBar.power <= 0.2);
+const fact = s.facts?.['power:rent'], ev = s.ledger.find(e => e.kind === 'power');
+check('a fact (facts.js): who carries out whose word, known at once to the two in it', fact && /collects the food-rent at .*'s word/.test(fact.versions.at(-1).text) && fact.known[x.id] && fact.known[steward.id], fact?.versions.at(-1).text);
+check('the rest learn it as they come to know the event (permeable)', !fact.known[y.id] && ev?.facts?.includes('power:rent') && (know(ev, y.id, 'heard', s.t, s), fact.known[y.id]?.v === fact.versions.length - 1));
 AUTH.threat.mid = 0.1;
 
 // obeying someone who isn't the lord

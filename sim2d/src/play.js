@@ -9,6 +9,7 @@ import { villagerReply, LLM } from './llm.js';
 import { chatSystem, toneNote, takeOffence, leftYou } from './chat.js';
 import { hearChat } from './births.js';
 import { commonText, record } from './ledger.js';
+import { factionsShown } from './factions.js';
 import { remember, stepWithYou } from './minds.js';
 import { whoComes, comeNote, noteCame } from './curiosity.js';
 import { threaten, command, silence } from './authority.js';
@@ -45,7 +46,8 @@ export function playState(sim, cat, n, last) {
     .sort((a, b) => b[1] - a[1]).slice(0, 8).map(([e, sh]) => `${e.label} (${Math.round(sh * 100)}% hold it)`);
   return { turn: n, time: `day ${Math.floor(sim.t / 1440)} ${String(Math.floor(sim.t / 60) % 24).padStart(2, '0')}:${String(sim.t % 60).padStart(2, '0')}`,
     people: sim.agents.filter(a => !a.gone && a.role !== 'child').map(a => `${a.name} (${a.role}), ${whereOf(a)}`),
-    setting: commonText(sim), saying: top, plots: live.map(p => `${p.aim} (${Object.keys(p.members).length})`), attention: sim.attention || {},
+    setting: commonText(sim), saying: top, plots: live.map(p => `${p.aim} (${Object.keys(p.members).length})`),
+    factions: factionsShown(sim, 'you').map(f => `${f.name}${f.leader ? '' : ' (no leader)'}: ${[f.core, ...f.creed].join('; ')} (${f.members.length})`), attention: sim.attention || {},
     overheard: overheard(sim, cat), yours: yourStories(sim, cat), last };
 }
 // opts.hold (Uri, 22 Oct: the sim doesn't pause for the player): the villager stays where they are, in no other talk, until the chat ends

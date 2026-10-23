@@ -440,7 +440,28 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
   The A/B harness (`--ab`, BIRTH.ab): each talk voiced again from the same moment the other way, claims read with the quote
   extractor, nothing reaching the sim; tests/talk/ab.py scores both against Uri's 700 marks. Mutation in retelling comes after.
 - **Test queue (in order, Uri: keep new builds' testing in order):** (1) the ideology probe (tests/factions/ideal.mjs, calls
-  only); (2) the noteworthy A/B, one sim day; (3) a live run of factions and facts (branch `factions`) with noteworthy on.
+  only); (2) the noteworthy A/B, one sim day (done 23 Oct, three runs: a wash; Uri: stays off); (3) a live run of factions
+  and facts (merged into world 23 Oct) with noteworthy off.
+- *Factions (Uri, 22 Oct; src/factions.js, `--factions=false`), emergent:* a faction is what an ideological belief (how things
+  should be, who should hold power, for or against a power or institution: asked inside threadAim, no call of its own) becomes
+  once a strong thread's share of the village (MIND.hotShare) holds it for as long as a belief takes to become communal. An
+  entity with its own members (whoever holds it), beliefs (the core and the other ideological beliefs most members share), leader
+  (the most involved with its beliefs: tellings in talk, leading its plots; deposed when most members come to hold that they
+  lead astray, steps down when convinced of it; a few break away), steering (the leader's beliefs and goal press on each member by
+  the leader's sway × the member's loyalty, credulity and lack of a view of their own) and secrecy (each member's own, by
+  wariness and nerves). Knowledge of it is permeable (facts.js). Nothing written in: no standing or paired factions. Bladepoint
+  can force someone in, held by fear alone. tests/factions/factions.mjs (no model), tests/factions/ideal.mjs (calls only: which
+  beliefs and plot aims the model calls ideological, for Uri to judge). Open: a belief already in a faction's creed can form its
+  own faction too (two near-identical factions); Uri's call.
+
+- *The setting as knowledge (Uri, 22 Oct: "ledger is for events, setting is for knowledge; both permeable"; src/facts.js):* a fact
+  is how things stand (who leads a faction, who collects the rent at whose word), with versions; the latest is the truth (the sim
+  acts on it), and each villager knows the version they heard: one who hasn't heard of a change still thinks the old way. Those
+  in it know at once; others learn it by coming to know an event that carries it (ledger.js know: hearing the news, a slip).
+  Common knowledge (known, not kept secret, by FACTS.bar = 0.6 of adults; lore always) goes into everyone's setting; the rest only
+  into the prompts of those who know it. **The setting-level filter (`isCommonFact`) is to be reworked (Uri).** Factions' and
+  powers' standings are facts now (a power change was known to everyone at once; now to the two in it, then by the news).
+  The ledger stays ground truth: only who knows what is permeable. tests/facts/facts.mjs (no model).
 
 **For Uri (decisions):** the labels in tests/minds/plans.json, tests/extractor/said.json and the hand
 judgements behind the quote numbers; relayed flags not built: defeat persistence (latent factions, NARRATIVE_LAYER_BRIEF §2),
