@@ -57,6 +57,9 @@ export const MIND = {
   aimWording: 'entities',     // threadAim's question ('truth-first' until 22 Oct): 'change' puts finding out the truth last (threadAim). Tried 22 Oct on 107
                                // beliefs: 65 aims kept against 54, but it copied its own examples ("Hild works long hours" → "Hild
                                // made to answer for it"); not taken (tests/minds/aimwording.mjs, runs/aimwording.txt)
+  aimSeverity: 0.03,     // (23 Oct) a belief milder than this (its severity, memes.js measure) gets no aim: below it nearly every aim
+                         // was trivia ("Leofrun seems joyful" → "seems more joyful", "Cuthbert eats thin food" → "lose weight"); above
+                         // it, grain refused, hogs, bandits, tolls. Asked anyway (factions read the ideology question); unmeasured passes
   nudgeConviction: 0.4, // a believer this sure can be nudged (was minConviction 0.5; 22 Oct: it let 5 of 41 believers through,
                         // runs/gates-s13. With 0.4 and nudgeDrive 0.3, seeds 13/7/17 one day: nudges 3/0/1 → 13/7/5, goals 3/3/3 →
                         // 6/6/4, plotlines 0/0/0 → 1/2/0, joins still 0: runs/nudge-*)
@@ -622,8 +625,10 @@ export async function updateMinds(sim, opts = {}) {
       if (g0?.target) g0.targetId = ents.find(e => e.name === g0.target)?.id ?? null;   // (the entity in code, with aimWording 'entities')
       (sim.ideal ||= {})[cid] = !!o.ideal;
       // (the same grounding as a plan said aloud: "prove himself superior" names no one and became p3's only plotline)
-      const g = g0 && grounded(sim, g0.aim, { topic: t.id, claim: c.label }) ? g0 : null;
-      if (g0 && !g) (sim.unactionable ||= []).push({ t: sim.t, from: cid, aim: g0.aim, reason: 'not about anyone or the matter' });
+      const sev = (opts.cat || sim.cat)?.entries?.get(cid)?.severity, mild = sev != null && sev < MIND.aimSeverity;
+      if (g0 && mild) (sim.unactionable ||= []).push({ t: sim.t, from: cid, aim: g0.aim, reason: `too mild (${sev.toFixed(2)})` });
+      const g = g0 && !mild && grounded(sim, g0.aim, { topic: t.id, claim: c.label }) ? g0 : null;
+      if (g0 && !mild && !g) (sim.unactionable ||= []).push({ t: sim.t, from: cid, aim: g0.aim, reason: 'not about anyone or the matter' });
       const ok = g && await actionable(g.aim, { ...opts, sim });
       if (g && !ok.ok) (sim.unactionable ||= []).push({ t: sim.t, from: cid, aim: g.aim, reason: ok.reason });
       sim.threadGoals[cid] = g && ok.ok ? g : null;
