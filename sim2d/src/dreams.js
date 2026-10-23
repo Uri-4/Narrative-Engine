@@ -6,6 +6,7 @@
 // can't invent a life they didn't live. An ambition that survives the nights grows stronger; one that isn't dreamed fades.
 // It is in their prompt; when they have no goal, it nudges them like any aim (minds.js nudge: whether they take it up is theirs).
 // What they want is theirs to say aloud, and so to spread like any belief. PLACEHOLDER: every number here, Uri's to set.
+import { timed } from './calendar.js';
 import { generate } from './llm.js';
 import { mindOf, remember, nudge, MIND, memText, when } from './minds.js';
 import { knownText } from './ledger.js';
@@ -29,7 +30,7 @@ export function dreamPrompt(sim, a, fresh) {
   return `You are ${a.name}, ${a.role === 'farmer' ? 'a farmer' : `the ${a.role}`} of Ashwick, a medieval village, asleep at night.\n` +
     `What has happened to you lately: ${memText(sim, m)}\n` + (known ? `What else you know has happened: ${known}.\n` : '') +
     `Before tonight, what you wanted from life: ${m.ambition ? m.ambition.text : 'nothing in particular'}.\n` +
-    `What is new today: ${fresh.map(x => x.text).join(' ')}\n\n` +
+    `What is new today: ${fresh.map(x => timed(x.text, sim.t)).join(' ')}\n\n` +
     `In your sleep it comes to you what you want from life. It may be the same as before, changed by what happened, or something else.\n` +
     `Say what you want from life now, whether it is the same as before, changed or something else, and the words from what has ` +
     `happened to you (above) that it comes from, copied exactly.\n` +
