@@ -663,7 +663,10 @@ function feedLine(e) {
     li.className = 'belief-ev ' + e.ev;
     body = e.ev === 'communal' ? `★ <b>“${esc(claimLabel(e.claim))}”</b> is now what the village says <i class="tech-inline">nearly everyone held it for ${sim.communalDays} days; communal belief, very hard to shift</i>`
       : e.ev === 'uncommunal' ? `☆ <b>“${esc(claimLabel(e.claim))}”</b> is no longer what the village says <i class="tech-inline">fewer than half held it for ${sim.communalDays} days</i>`
-      : e.ev === 'gone' ? `✝ <b>“${esc(claimLabel(e.claim))}”</b> left the sim <i class="tech-inline">held by at most one villager for ${sim.exitDays} days; forgotten by everyone</i>`
+      : e.ev === 'gone' ? (sim.baseClaims.get(e.claim)?.latent || sim.baseClaims.get(e.claim)?.returned
+        ? `✝ <b>“${esc(claimLabel(e.claim))}”</b> fell silent <i class="tech-inline">no one passing it on; latent in those who held it, until its meme family lifts it</i>`
+        : `✝ <b>“${esc(claimLabel(e.claim))}”</b> left the sim <i class="tech-inline">held by at most one villager for ${sim.exitDays} days; forgotten by everyone</i>`)
+      : e.ev === 'returned' ? `⟲ <b>“${esc(claimLabel(e.claim))}”</b> came back <i class="tech-inline">latent, lifted by its meme family until someone held it as their main view again</i>`
       : e.ev === 'died' ? `† <b>“${esc(claimLabel(e.claim))}”</b> went dormant <i class="tech-inline">${e.byYou ? 'hidden by you' : `held by ${e.held} after a day`}</i>`
       : `↺ <b>“${esc(claimLabel(e.claim))}”</b> is back <i class="tech-inline">${e.byYou ? 'kept visible by you' : `held by ${e.held}`}</i>`;
   } else if (e.kind === 'told by you') {

@@ -151,6 +151,7 @@ function replayAt(t) {
         value: src.value, from: src.from, about: self ? r.by : undefined, origin: { ...src.origin } });
       if (replayUntil === Infinity && (e.id !== src.id || (src.topic && e.topic !== src.topic))) throw new Error(`replay drift: ${e.id}/${e.topic} vs ${src.id}/${src.topic}`);
       idMap.set(src.id, e.id); if (src.topic) idMap.set(src.topic, e.topic);
+      if (src.family) Object.assign(cat.entries.get(e.id), { family: idMap.get(src.family) ?? src.family, rel: src.rel });   // (its recorded meme family: memes.js, latent lift)
       // (a claim the gossip check found dull was born weak; the player's claims went to the villager who heard them)
       const strength = self ? BIRTH.selfStrength : r.gossip === false ? BIRTH.dullStrength : BIRTH.inventorStrength;
       if (r.by === 'you') sim.whisper(r.with ?? src.origin.with, e.id, strength, 'told by you'); else sim.whisper(r.by, e.id, strength, 'born');
@@ -280,6 +281,8 @@ for (let i = 0; i < days * 1440; i++) {
       if (sim.memeCharge) { const fams = {}; for (const e of cat.list()) if (e.family) (fams[e.family] ||= []).push(e.rel);
         const top = Object.entries(fams).sort((a, b) => b[1].length - a[1].length).slice(0, 3).map(([f, r]) => `"${cat.entries.get(f)?.label ?? `${cat.goneEntries?.find(e => e.id === f)?.label} (died)`}" +${r.length} (${r.filter(x => x === 'sharper').length} sharper)`);
         log(`═   meme families with children ${Object.keys(fams).length}: ${top.join('; ') || 'none'}` + (sim.attention ? ` · attention ${Object.values(sim.attention).reduce((a, b) => a + b, 0)}` : '')); }
+      { const lat = [...sim.baseClaims.byId.values()].filter(c => c.latent), back = [...sim.baseClaims.byId.values()].filter(c => c.returned);   // (latent persistence)
+        if (lat.length || back.length) log(`═   latent ${lat.length} (${lat.filter(c => c.lift > 0).length} lifted)` + (back.length ? ` · came back ${back.length}: ${back.slice(0, 4).map(c => `"${c.label}"`).join('; ')}` : '')); }
       const common = commonText(sim); if (common) log(`═   setting: ${common}`);
     }
     if ('checkpoint' in args) save();   // a long run loses at most a day if it stops
@@ -379,7 +382,7 @@ const H = cat.holders();
 writeFileSync(out, JSON.stringify({
   seed, days, args, BIRTH, secs: (Date.now() - t0) / 1000, llmStats: LLM.stats, playTiming: { turns: play.turns || 0, secs: (play.ms || 0) / 1000, simMinutes: play.simMin || 0 }, topics: sim.topics,
   communal: sim.communal, catalogue: cat.list(), goneEntries: cat.goneEntries || [], rejected: cat.rejected, talks: cat.talks, holders: H, daily,
-  minds: sim.mind || null, plots: sim.plots || [], factions: sim.factions || [], ideal: sim.ideal || {}, threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], coastLog: sim.coastLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [], ledger: sim.ledger || [], secrets: sim.secrets || {}, fond: sim.fond || {}, influence: sim.influence || {},
+  minds: sim.mind || null, plots: sim.plots || [], factions: sim.factions || [], ideal: sim.ideal || {}, latent: [...sim.baseClaims.byId.values()].filter(c => c.latent || c.returned).map(c => ({ id: c.id, label: c.label, topic: c.topic, latent: !!c.latent, latentAt: c.latentAt, lift: c.lift || 0, returned: c.returned || 0 })), threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], coastLog: sim.coastLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [], ledger: sim.ledger || [], secrets: sim.secrets || {}, fond: sim.fond || {}, influence: sim.influence || {},
   dispositions: sim.dispositions, agents: sim.agents.map(a => ({ id: a.id, name: a.name, role: a.role, family: a.family, gone: a.gone || null, goneAt: a.goneAt ?? null, hp: a.hp })),
   creatures: (sim.creatures || []).map(({ foe, ...c }) => ({ ...c, foe: foe ? foe.id : null })), population: sim.population ? { ...sim.population, sick: Object.keys(sim.population.sick) } : null,
 }, null, 1));

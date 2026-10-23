@@ -8,7 +8,7 @@ import { Claims } from './claims.js';
 import { applyLore } from './lore.js';
 import { createLord } from './lord.js';
 import { drinkLore, tickDrink } from './drink.js';
-import { reshape, noteTalk, quietDeath } from './memes.js';
+import { reshape, noteTalk, quietDeath, MEME, chargeOf, pull, attentionOf } from './memes.js';
 import { onRecord, sanityDay } from './sanity.js';
 import { noteFondness, fadeFondness, seekFondly } from './fondness.js';
 import { MODELS } from './models/index.js';
@@ -206,8 +206,45 @@ export class Sim {
       const held = Math.max(...this.models.map(m => { const r = snap[m.def.id][c.topic]; return Math.round(((r?.dom[c.id] || 0) + (r?.lat[c.id] || 0)) * n); }));
       const low = held <= 1 ? (this.lowDays.get(c.id) || 0) + 1 : 0;
       this.lowDays.set(c.id, low);
-      if (low >= this.exitDays || quietDeath(this, c, held)) { this.retire(c.id); this.died = (this.died || 0) + 1; }
+      if (low >= this.exitDays || quietDeath(this, c, held)) { this.retire(c.id, { latent: MEME.on && MEME.latent }); this.died = (this.died || 0) + 1; }
     }
+    this.liftLatent();
+  }
+
+  // (Uri, 23 Oct: latent persistence, option A "relational": "if its meme family is strong it gets boosted along with it")
+  // A latent belief's lift is MEME.lift × its meme family's strength: the strongest living relative's share of the village
+  // holding it as their main view, × its charge's pull and the player's attention to the family (memes.js reshape's pulls).
+  // A dead family lifts nothing. Lifted, it weighs in its old holders' minds again and competes as any belief does; once it
+  // is someone's main view on its question it is back, as itself (Uri: "as itself"), same id, in talk and the catalogue.
+  liftLatent() {
+    const cat = this.cat, snap = this.snapshot(), lens = this.models.find(m => !this.lens || m.def.id === this.lens) || this.models[0];
+    for (const c of this.baseClaims.byId.values()) {
+      if (!c.latent) continue;
+      const fam = [...(cat?.goneEntries || [])].reverse().find(e => e.id === c.id)?.family ?? c.id;
+      let strength = 0;
+      for (const e of cat?.entries?.values() || []) {
+        const r = this.baseClaims.get(e.id);
+        if (!r || r.gone || r.gen !== 0 || r.id === c.id || (e.family ?? e.id) !== fam) continue;
+        const share = snap[lens.def.id][r.topic]?.dom[r.id] || 0;   // (under the rule being watched, as promoteCommunal)
+        strength = Math.max(strength, share * pull(chargeOf(this, r.id)) * (1 + MEME.attention * Math.log1p(attentionOf(this, cat, r.id))));
+      }
+      for (const m of this.models) m.inst.setLift?.(c.id, MEME.lift * strength);
+      c.lift = MEME.lift * strength;
+      if (!strength) continue;
+      if (!this.topics.some(t => t.id === c.topic) && this.latentTopics?.[c.topic]) this.topics.push(this.latentTopics[c.topic]);
+      const back = this.agents.some(a => !a.gone && lens.inst.view(a.id, c.topic).dominant === c.id);
+      if (back) this.revive(c.id); else if (this.latentTopics?.[c.topic] && !this.baseClaims.roots(c.topic).length) this.topics.splice(this.topics.indexOf(this.latentTopics[c.topic]), 1);
+    }
+  }
+  revive(id) {
+    const c = this.baseClaims.get(id);
+    c.gone = false; c.latent = false; c.returned = (c.returned || 0) + 1;
+    for (const m of this.models) m.inst.revive?.(id);
+    const t = this.latentTopics?.[c.topic];
+    if (t && !this.topics.includes(t)) this.topics.push(t);
+    this.lowDays.set(id, 0);
+    this.pushLog({ t: this.t, kind: 'belief', ev: 'returned', claim: id });
+    this.onRevive?.(id);
   }
 
   // A communal belief is very hard to shift (the rules weaken rival stories on its question: evidence `communalHold`),
@@ -242,16 +279,19 @@ export class Sim {
   }
 
   // Remove a claim from every villager's memory; a topic born in conversation goes too once it has no claims left.
-  retire(id) {
+  // latent: kept in its holders' minds at no weight (sim.liftLatent), with its question, until its family lifts it back
+  retire(id, { latent = false } = {}) {
     const c = this.baseClaims.get(id);
     c.gone = true;
+    if (latent) { c.latent = true; c.latentAt = this.t; }
     this.communal = this.communal.filter(f => f.id !== id);
-    for (const m of this.models) m.inst.forget?.(id);
+    for (const m of this.models) latent && m.inst.suppress ? m.inst.suppress(id) : m.inst.forget?.(id);
     const topic = this.topics.find(t => t.id === c.topic);
     // (its built-in "nothing to it" answer doesn't keep a question alive on its own)
     if (topic?.born && !this.baseClaims.roots(topic.id).some(r => !r.doubt)) {
       if (topic.doubt && !this.baseClaims.get(topic.doubt)?.gone) { this.baseClaims.get(topic.doubt).gone = true; for (const m of this.models) m.inst.forget?.(topic.doubt); }
       this.topics.splice(this.topics.indexOf(topic), 1);
+      if (latent) (this.latentTopics ||= {})[topic.id] = topic;
     }
     this.gone.push({ id, t: this.t });
     this.pushLog({ t: this.t, kind: 'belief', ev: 'gone', claim: id });

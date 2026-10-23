@@ -46,6 +46,11 @@ export const MEME = {
   die: true,
   dieDays: 2,
   dieHeld: 3,
+  // (Uri, 23 Oct: "losing ≠ gone", option A "relational") a meme that dies stays latent in its holders (sim.js retire, liftLatent),
+  // lifted by its family's strength × lift; back as itself once it is someone's main view again. lift: PLACEHOLDER (Uri: "try
+  // different values")
+  latent: true,
+  lift: 1,             // (23 Oct, t8 replays: of ~273 that died ~72 had a live family; came back 0 / 1 / 2 / 2 / 3 at 0.2 / 0.5 / 1 / 2 / 3)
   moodTell: 0.5,
   // (Uri, 21 Oct: "a strong living, updating selector based on player engagement") the taste: a meme's charge is how near it
   // lies to what is wanted over what isn't. It starts from Uri's 700 marks (interesting over dull, tests/interest/marks700.json)
