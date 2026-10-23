@@ -29,16 +29,19 @@ import { homedir } from 'os';
 import { basename, resolve } from 'path';
 
 const args = Object.fromEntries(process.argv.slice(2).map(a => { const [k, v = 'true'] = a.replace(/^--/, '').split('='); return [k, v]; }));
-const days = Number(args.days || 10), seed = Number(args.seed || 1), quiet = 'quiet' in args;
-if (args.chance) BIRTH.chance = Number(args.chance);
-if (args.strength) BIRTH.inventorStrength = Number(args.strength);
-if (args.self) BIRTH.selfStrength = Number(args.self);
-if (args.dup) BIRTH.dupOverlap = Number(args.dup);
+// a number from a flag: a bare --salience is 1 (it was Number('true'): NaN, and with every question's weight NaN rng.weighted
+// gave the last question every time: every meeting of every run with a bare --salience talked of the newest question only)
+const N = v => { const x = v === 'true' ? 1 : Number(v); if (Number.isNaN(x)) throw new Error(`not a number: ${v}`); return x; };
+const days = N(args.days || 10), seed = N(args.seed || 1), quiet = 'quiet' in args;
+if (args.chance) BIRTH.chance = N(args.chance);
+if (args.strength) BIRTH.inventorStrength = N(args.strength);
+if (args.self) BIRTH.selfStrength = N(args.self);
+if (args.dup) BIRTH.dupOverlap = N(args.dup);
 if (args.nudge) BIRTH.nudge = args.nudge !== 'false';
-if (args['nudge-share'] != null) MIND.nudgeShare = Number(args['nudge-share']);   // (minds.js)
-if (args['nudge-drive'] != null) MIND.nudgeDrive = Number(args['nudge-drive']);
-if (args['aim-severity'] != null) MIND.aimSeverity = Number(args['aim-severity']);   // --aim-severity=-1: every belief may get an aim (the old way)
-if (args['nudge-conviction'] != null) MIND.nudgeConviction = Number(args['nudge-conviction']);
+if (args['nudge-share'] != null) MIND.nudgeShare = N(args['nudge-share']);   // (minds.js)
+if (args['nudge-drive'] != null) MIND.nudgeDrive = N(args['nudge-drive']);
+if (args['aim-severity'] != null) MIND.aimSeverity = N(args['aim-severity']);   // --aim-severity=-1: every belief may get an aim (the old way)
+if (args['nudge-conviction'] != null) MIND.nudgeConviction = N(args['nudge-conviction']);
 if (args.blind) BIRTH.blind = args.blind !== 'false';
 if (args.judge) BIRTH.judge = args.judge !== 'false';
 if (args['gist-style']) BIRTH.gistStyle = args['gist-style'];   // faithful | plain | edgy
@@ -55,11 +58,11 @@ if (args.turns) BIRTH.turns = args.turns === 'one' ? 'one-shot' : args.turns;   
 // --retell: what a speaker passes on is what they hold, told their way, never against what they know (retell.js)
 if ('retell' in args) BIRTH.retell = args.retell !== 'false';   // (--ab-from=N: only from sim day N, when there's something in the ledger to tell)
 if ('director' in args) BIRTH.director = true;
-if (args.lines) BIRTH.lines = Number(args.lines);
+if (args.lines) BIRTH.lines = N(args.lines);
 if (args.side === 'false') BIRTH.side = false;
 if (args['judge-model']) LLM.judgeModel = args['judge-model'];   // e.g. qwen2.5:7b for extraction and checks
 if (args['embed-gpu']) LLM.embedCpu = false;   // embeddings on the card, the old way (llm.js)
-if (args.affinity != null) LLM.affinityS = Number(args.affinity);   // 0: calls in arrival order whatever the model, the old way (llm.js)
+if (args.affinity != null) LLM.affinityS = N(args.affinity);   // 0: calls in arrival order whatever the model, the old way (llm.js)
 if (args['voice-model']) LLM.voiceModel = args['voice-model'];
 // --cache=FILE: model answers kept on disk across runs (llm.js LLM.cache): a rerun of the same seed, or an A/B arm, answers what
 // it asks again from it; --cache=false: none kept, not even within the run. Embeddings as float32 (what the model gives)
@@ -70,12 +73,12 @@ else if (args.cache) {
   LLM.cacheMax = Infinity;
   LLM.onKeep = (k, v) => appendFileSync(f, JSON.stringify({ k, ...enc(v) }) + '\n');
 }
-if (args['llm-parallel']) LLM.parallel = Number(args['llm-parallel']);   // calls in flight at once (for an Ollama with OLLAMA_NUM_PARALLEL > 1)
+if (args['llm-parallel']) LLM.parallel = N(args['llm-parallel']);   // calls in flight at once (for an Ollama with OLLAMA_NUM_PARALLEL > 1)
 if (args['llm-url']) LLM.url = args['llm-url'];   // another model server (tests: a stand-in)
 // (to compare against the old checks: --gossip-check=true --same-judge=true --dup-embed=none)
 if (args['gossip-check'] !== undefined) BIRTH.gossipCheck = args['gossip-check'] !== 'false';
 if (args['same-judge'] !== undefined) BIRTH.sameJudge = args['same-judge'] !== 'false';
-if (args['met-pin'] !== undefined) MEME.metPin = Number(args['met-pin']);   // days the stranger's talk stays in a listener's forefront (0: off)
+if (args['met-pin'] !== undefined) MEME.metPin = N(args['met-pin']);   // days the stranger's talk stays in a listener's forefront (0: off)
 for (const [k, v] of Object.entries(args)) if (k.startsWith('meme.')) {   // --meme.<knob>=value, --meme.front.base=1 (memes.js MEME)
   const path = k.split('.').slice(1), last = path.pop(), at = path.reduce((o, p) => o?.[p], MEME);
   if (at && last in at) at[last] = v === 'true' ? true : v === 'false' ? false : isNaN(+v) ? v : +v;
@@ -93,19 +96,19 @@ for (const [k, v] of Object.entries(args)) {
 
 // --blank: no starting claims, everything has to come out of conversation
 const sim = new Sim({ seed, scenario: 'lore-small' in args ? LORE_SMALL : 'lore' in args ? LORE_RICH : 'rich' in args ? EMPTY_RICH : 'empty' in args ? EMPTY : 'blank' in args ? BLANK : SCENARIO, params, rngSalt: args.salt || '',
-  pop: { households: Number(args.households) || 0, adults: Number(args.adults) || 0 } });   // --households=N --adults=N
-if (args.exitDays !== undefined) sim.exitDays = Number(args.exitDays);   // 0 = beliefs never leave
+  pop: { households: N(args.households) || 0, adults: N(args.adults) || 0 } });   // --households=N --adults=N
+if (args.exitDays !== undefined) sim.exitDays = N(args.exitDays);   // 0 = beliefs never leave
 if ('plan-log' in args) sim.planCalls = [];   // (--plan-log: every planner call, saved with what came of it: savePlans)
-if (args.communal !== undefined) sim.communalShare = Number(args.communal);   // share of villagers that makes a belief communal
+if (args.communal !== undefined) sim.communalShare = N(args.communal);   // share of villagers that makes a belief communal
 const cat = new Catalogue(sim);
 sim.lens = BIRTH.lens;   // communal beliefs are judged under the rule the villagers are voiced from
-if (args.salience) sim.salience = Number(args.salience);   // talk about what's on your mind (sim.chooseTopic)
+if (args.salience) sim.salience = N(args.salience);   // talk about what's on your mind (sim.chooseTopic)
 const rng = makeRng(hashSeed(seed, 'births'));
 // --minds: moods, goals and plotlines (src/minds.js)
 if ('minds' in args) { MIND.on = true; sim.extraPull = (a, t) => goalPull(sim, a, t); }
 if ('viable' in args) MIND.viable = args.viable !== 'false';   // --viable: goals that got nowhere and have little support coast (MIND.viable)
-if (args.aggression !== undefined) WORLD.aggression = Number(args.aggression);   // creatures' temper (WORLD.aggression)
-if (args['pc-weight'] !== undefined) MIND.pcWeight = Number(args['pc-weight']);   // the player's narrative weight (MIND.pcWeight)
+if (args.aggression !== undefined) WORLD.aggression = N(args.aggression);   // creatures' temper (WORLD.aggression)
+if (args['pc-weight'] !== undefined) MIND.pcWeight = N(args['pc-weight']);   // the player's narrative weight (MIND.pcWeight)
 if (args['kin-hear'] !== undefined) MIND.kinHear = args['kin-hear'] !== 'false';   // --kin-hear=false: kin learn of a death or harm by talk, like anyone
 // --world: bodies, creatures, deeds, births and deaths (src/world/world.js); needs --minds for deeds to be planned
 if ('world' in args) { WORLD.on = true; sim.world = createWorld(sim); }
@@ -117,7 +120,7 @@ if ('auth' in args) AUTH.on = args.auth !== 'false';
 // --factions=false: no factions (factions.js; on with the minds)
 if ('factions' in args) FACTION.on = args.factions !== 'false';
 // --food: grain stores, eating, the food-rent, hunger (src/food.js; --martinmas=N to bring the rent day near, for testing)
-if ('food' in args) { FOOD.on = true; if (args.martinmas) FOOD.martinmas = Number(args.martinmas); if (args['food-scale']) FOOD.scale = Number(args['food-scale']); setupFood(sim); registerFoodDeeds(); }
+if ('food' in args) { FOOD.on = true; if (args.martinmas) FOOD.martinmas = N(args.martinmas); if (args['food-scale']) FOOD.scale = N(args['food-scale']); setupFood(sim); registerFoodDeeds(); }
 if (WORLD.on) registerAuthority(sim);
 sim.cat = cat;   // (deeds and deaths are news: minds.js deedDone, world.js)
 let ledgerSeen = 0;
@@ -131,7 +134,7 @@ const queue = [];
 // --replay-until=N (a fertile start): replay only to sim day N, then go live (talk voiced, minds and plots on) from there, so a
 // test skips the days every run spends growing a village. Record day 0 once per seed with the code it should start from
 let replay = args.replay && JSON.parse(readFileSync(args.replay, 'utf8'));
-const replayUntil = args['replay-until'] != null ? Number(args['replay-until']) * 1440 : Infinity;
+const replayUntil = args['replay-until'] != null ? N(args['replay-until']) * 1440 : Infinity;
 const due = new Map();
 if (replay) {
   // --nodup replays births only; --restated-fix skips reinventions by someone who already held the claim
@@ -209,7 +212,7 @@ function told(enc, r, t1) {
     (c.outcome === 'duplicate' || c.outcome === 'restated' ? `  ≈ ${c.claim} (${c.why})` : c.judge ? `  [judge: ${c.judge.reason}]` : c.why ? `  [${c.why}]` : '') + (c.quote ? `  ← "${c.quote}"` : ''));
   log();
 }
-const PARALLEL = Math.max(1, Number(args.parallel) || 2), flying = new Set();
+const PARALLEL = Math.max(1, N(args.parallel) || 2), flying = new Set();
 const play = { n: 0, chats: new Map(), last: null, job: null };
 const t0 = Date.now(), callsBefore = 0;
 // the live map (Uri, 23 Oct: a picture of the test sims): where everyone is, written at most every 0.4 s to one shared
@@ -241,7 +244,7 @@ for (let i = 0; i < days * 1440; i++) {
   // at minds and each day's summary. --parallel=1: the clock holds while each is voiced (the old way, reproducible by seed)
   while (queue.length) {
     const enc = queue.shift(), t1 = Date.now();
-    const job = voice(sim, cat, enc).then(async r => { told(enc, r, t1); if (args.cool) await new Promise(ok => setTimeout(ok, Number(args.cool))); flying.delete(job); });
+    const job = voice(sim, cat, enc).then(async r => { told(enc, r, t1); if (args.cool) await new Promise(ok => setTimeout(ok, N(args.cool))); flying.delete(job); });
     flying.add(job);
     if (flying.size >= PARALLEL) await Promise.race(flying);
   }
@@ -249,11 +252,11 @@ for (let i = 0; i < days * 1440; i++) {
   // --play=DIR: a player turn every --play-every sim minutes by day (7:00-20:00) (src/play.js). The clock runs on while you talk
   // (Uri, 22 Oct: about 8-10 sim minutes pass in a chat), the villager held until it ends; one chat at a time. --play-pause: the old
   // way, the clock holding for each turn
-  if (args.play && !replay && !play.job && sim.t % (Number(args['play-every']) || 180) === 0 && Math.floor(sim.t / 60) % 24 >= 7 && Math.floor(sim.t / 60) % 24 < 20) {
+  if (args.play && !replay && !play.job && sim.t % (N(args['play-every']) || 180) === 0 && Math.floor(sim.t / 60) % 24 >= 7 && Math.floor(sim.t / 60) % 24 < 20) {
     const pause = 'play-pause' in args;
     if (pause) await Promise.all(flying);
     const n = play.n++, tp = Date.now(), simAt = sim.t;
-    const job = playTurn(sim, cat, args.play, n, play.chats, play.last, Number(args['play-wait']) || 180, { hold: !pause }).then(r => {
+    const job = playTurn(sim, cat, args.play, n, play.chats, play.last, N(args['play-wait']) || 180, { hold: !pause }).then(r => {
       play.ms = (play.ms || 0) + Date.now() - tp; play.turns = (play.turns || 0) + 1; play.simMin = (play.simMin || 0) + sim.t - simAt;
       if (r.timedOut) log(`   ☞ (turn ${n}: no move in time, passed)`);
       if (r.quit) play.quit = true;
