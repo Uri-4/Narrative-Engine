@@ -928,7 +928,7 @@ async function planRead(sim, id, action, big, opts) {
     `\n- none: nothing the village can play out (it needs somewhere or someone not in Ashwick, or no plain thing is done)\n\n` +
     `${A.name} wants: ${mindOf(sim, id).goal?.aim}.\n${A.name} means to: "${action}"\n\n` +   // (the aim: "go to Cuthbert, with Oswin" is read by what they want of him)
     `move: which kind of step it is, by what is meant (talking with someone to help them is not confronting them); person: who or what it is aimed at (one of the people of Ashwick, or "none"); about: what, in a few words; ` +
-    `step: it in at most 12 words, as ${first(A)} would put it; how: how ${first(A)} goes about it, by the words: gently, plainly, firmly or in anger.`;
+    `step: it in at most 12 words, as a plain command to ${first(A)}, starting with the verb, without ${first(A)}'s name; how: how ${first(A)} goes about it, by the words: gently, plainly, firmly or in anger.`;
   const fmt = { type: 'object', properties: { move: { type: 'string', enum: [...Object.keys(menu), 'none'] }, person: { type: 'string', enum: [...people, 'none'] },
     about: { type: 'string' }, step: { type: 'string' }, how: { type: 'string', enum: HOW } }, required: ['move', 'person', 'about', 'step', 'how'] };
   const x = await generate([{ role: 'user', content: prompt }], { format: fmt, temperature: 0, seed: opts.seed, model: big ? MIND.planModel || undefined : undefined });
@@ -1043,6 +1043,9 @@ async function planFreeStep(sim, id, msgs, extras, deep, big, opts) {
   if (!action) return null;
   if (/^stop\b/i.test(action)) return { move: 'done', text: 'stop', t: sim.t };
   const read = await planRead(sim, id, action, big, opts);
+  // (going back with others behind you is a new step, not the same one again: plan-s13, Edric named Eadburh for his third
+  // confronting of Aldred and planTalk's repeat rule made it a setback, so no one walked)
+  if (read && g.step?.status === 'done' && !(g.step.with || []).length && companions(sim, id, action).length) g.repeats = 0;
   const st = read && read.move !== 'none' ? stepFrom(sim, id, read) : null;
   if (!st) { g.unplayable = action.slice(0, 120); return null; }
   delete g.unplayable;
@@ -1050,7 +1053,17 @@ async function planFreeStep(sim, id, msgs, extras, deep, big, opts) {
   return st;
 }
 // an answer (the menu's, or one read from the free planner's words) checked and made a step, or null
+// a step as a plain command: the reader sometimes gives it third-person, with the doer's name ("Edric confronts Aldred at the
+// forge"), which memory made "you edric confronts Aldred" (plan-s13)
+const IRREG = { has: 'have', is: 'be', does: 'do', goes: 'go' };
+export function plainStep(name, step) {
+  const full = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), one = name.split(' ')[0];
+  let s = step.trim().replace(new RegExp(`^(${full}|${one})\\s+`, 'i'), '');
+  if (s === step.trim()) return s;
+  return s.replace(/^(\w+)/, v => IRREG[v.toLowerCase()] || v.replace(/(ss|sh|ch|x|o)es$/i, '$1').replace(/ies$/i, 'y').replace(/([^s])s$/i, '$1'));
+}
 function stepFrom(sim, id, r) {
+  if (r?.step) r.step = plainStep(sim.agents[id].name, r.step);
   if (r?.move === 'done' || r?.move === 'stop') return { move: 'done', text: r.step?.trim() || 'stop', t: sim.t };
   if (!r?.step?.trim()) return null;
   // (the other way round: a talk step that asks someone for grain or food is that deed, f1 / tests/food: "ask" was chosen
