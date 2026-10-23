@@ -44,7 +44,8 @@ console.log('plans as beliefs: joining, standing against, breaking away');
 const setup = () => { const s = fresh(); s.cat = new Catalogue(s); s.lens = 'evidence';   // (the rule runs voice villagers from)
   const A = s.agents.filter(a => a.role !== 'child'), L = A[0], M = A.slice(1, 4), T = A[8];
   const aim = `see ${T.name} pay what is owed`;
-  s.plots = [{ id: 'p1', aim, status: 'gathering', t: s.t, members: { [L.id]: { part: 'started it' } } }];
+  // (stand-in for the model's answer to "does it help or harm the one it names?", asked once per plot since p15: harms)
+  s.plots = [{ id: 'p1', aim, target: T.name, helps: false, status: 'gathering', t: s.t, members: { [L.id]: { part: 'started it' } } }];
   mindOf(s, L.id).goal = { aim, strength: 0.8, plot: 'p1', t: s.t, group: true, objectives: [] };
   for (const m of M) { s.plots[0].members[m.id] = { part: 'joined' }; mindOf(s, m.id).goal = { aim, strength: 0.7, plot: 'p1', t: s.t, group: true }; }
   const q = planQuestions(s, s.plots[0]); return { s, L, M, T, q, others: A.slice(4, 8) }; };
