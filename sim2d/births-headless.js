@@ -66,12 +66,14 @@ if (args['llm-parallel']) LLM.parallel = Number(args['llm-parallel']);   // call
 if (args['gossip-check'] !== undefined) BIRTH.gossipCheck = args['gossip-check'] !== 'false';
 if (args['same-judge'] !== undefined) BIRTH.sameJudge = args['same-judge'] !== 'false';
 if (args['met-pin'] !== undefined) MEME.metPin = Number(args['met-pin']);   // days the stranger's talk stays in a listener's forefront (0: off)
+for (const [k, v] of Object.entries(args)) if (k.startsWith('meme.') && k.slice(5) in MEME) MEME[k.slice(5)] = v === 'true' ? true : v === 'false' ? false : isNaN(+v) ? v : +v;   // --meme.<knob>=value (memes.js MEME)
 if (args['dup-embed'] !== undefined) BIRTH.dupEmbed = args['dup-embed'] === 'none' ? null : args['dup-embed'];   // the embedding model for same-meme checks (none: off)
 if (args.gist === 'false') BIRTH.gist = false;
 if ('refined' in args) BIRTH.nudge = BIRTH.blind = true;
 const params = defaultParams();
 for (const [k, v] of Object.entries(args)) {
   const [m, p] = k.split('.');
+  if (m === 'meme') continue;   // (--meme.<knob>, above)
   if (p && params[m]?.[p]) params[m][p].value = Number(v);
   else if (p) throw new Error(`unknown param ${k}`);
 }
