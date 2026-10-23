@@ -37,6 +37,7 @@ if (args.dup) BIRTH.dupOverlap = Number(args.dup);
 if (args.nudge) BIRTH.nudge = args.nudge !== 'false';
 if (args['nudge-share'] != null) MIND.nudgeShare = Number(args['nudge-share']);   // (minds.js)
 if (args['nudge-drive'] != null) MIND.nudgeDrive = Number(args['nudge-drive']);
+if (args['aim-severity'] != null) MIND.aimSeverity = Number(args['aim-severity']);   // --aim-severity=-1: every belief may get an aim (the old way)
 if (args['nudge-conviction'] != null) MIND.nudgeConviction = Number(args['nudge-conviction']);
 if (args.blind) BIRTH.blind = args.blind !== 'false';
 if (args.judge) BIRTH.judge = args.judge !== 'false';
