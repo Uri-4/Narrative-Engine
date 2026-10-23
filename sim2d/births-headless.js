@@ -24,6 +24,8 @@ import { playTurn, yourStories } from './src/play.js';
 import { CURIOUS } from './src/curiosity.js';
 import { DREAM } from './src/dreams.js';
 import { readFileSync, writeFileSync, mkdirSync, appendFileSync, renameSync } from 'fs';
+import { homedir } from 'os';
+import { basename, resolve } from 'path';
 
 const args = Object.fromEntries(process.argv.slice(2).map(a => { const [k, v = 'true'] = a.replace(/^--/, '').split('='); return [k, v]; }));
 const days = Number(args.days || 10), seed = Number(args.seed || 1), quiet = 'quiet' in args;
@@ -200,19 +202,22 @@ function told(enc, r, t1) {
 const PARALLEL = Math.max(1, Number(args.parallel) || 2), flying = new Set();
 const play = { n: 0, chats: new Map(), last: null, job: null };
 const t0 = Date.now(), callsBefore = 0;
-// the live map (Uri, 23 Oct: a picture of the test sims): where everyone is, written at most every 0.4 s to runs/live.json
-// (the newest run wins), drawn by live.html in the lab
+// the live map (Uri, 23 Oct: a picture of the test sims): where everyone is, written at most every 0.4 s to one shared
+// folder (~/.cache/ashwick-live, or $ASHWICK_LIVE) that every checkout's runs write to, one file per run; live.html in the
+// lab draws any of them (serve.py lists them)
+const LIVE_DIR = process.env.ASHWICK_LIVE || `${homedir()}/.cache/ashwick-live`, where = basename(resolve('..'));
+const liveFile = `${LIVE_DIR}/${where}-${String(args.out || `seed${seed}`).replace(/[^\w.-]/g, '_')}.json`;
 let liveAt = 0;
 function writeLive() {
   liveAt = Date.now();
   const b = x => x ? sim.map.buildings.indexOf(x) : -1, { hour, minute } = sim.clock;
-  const snap = { run: String(args.out || `seed${seed}`), seed, day: Math.floor(sim.t / 1440), hour, minute, live: !replay, at: liveAt,
+  const snap = { run: String(args.out || `seed${seed}`), where, pid: process.pid, seed, day: Math.floor(sim.t / 1440), hour, minute, live: !replay, at: liveAt,
     agents: sim.agents.filter(a => !a.gone).map(a => ({ id: a.id, name: a.name, role: a.role, family: a.family, x: a.x, y: a.y, inside: b(a.inside), home: b(a.home),
       shirt: a.shirt, skin: a.skin, hair: a.hair, busy: a.busy ? 1 : 0, talkingWith: a.talkingWith, fight: a.fight ? 1 : 0, walkPhase: a.walkPhase })),
     creatures: (sim.creatures || []).filter(c => !c.dead).map(c => ({ x: c.x, y: c.y, state: c.state, kind: c.kind })),
     plots: (sim.plots || []).filter(p => p.status !== 'over').map(p => ({ aim: p.aim, n: Object.keys(p.members || {}).length })),
     feed };
-  try { writeFileSync('runs/live.json.tmp', JSON.stringify(snap)); renameSync('runs/live.json.tmp', 'runs/live.json'); } catch {}
+  try { mkdirSync(LIVE_DIR, { recursive: true }); writeFileSync(liveFile + '.tmp', JSON.stringify(snap)); renameSync(liveFile + '.tmp', liveFile); } catch {}
 }
 for (let i = 0; i < days * 1440; i++) {
   sim.step();

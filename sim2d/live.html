@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ashwick live</title>
-<!-- The live map (Uri, 23 Oct: a picture of the test sims): draws the newest headless run from runs/live.json, which
-     births-headless.js writes as it goes. Read-only and no model calls: it only looks. -->
+<!-- The live map (Uri, 23 Oct: a picture of the test sims), served by livemap.py: draws any headless run from any
+     checkout as it goes (births-headless.js writes where everyone is), the newest unless you pick one. Read-only, no model calls. -->
 <style>
   :root { --bg: #15171c; --panel: #1d2027; --text: #e4e1d8; --dim: #9a978e; --accent: #e8c46a; }
   * { box-sizing: border-box; }
@@ -19,6 +19,7 @@
   .dim { color: var(--dim); }
   h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); margin: 14px 0 6px; }
   ul { margin: 0; padding-left: 18px; }
+  select { width: 100%; margin: 0 0 10px; background: #2a2e37; color: var(--text); border: 1px solid #3a3f4a; border-radius: 4px; padding: 6px; font: inherit; }
   #feed div { padding: 3px 0; border-bottom: 1px solid #2a2e37; white-space: pre-wrap; word-break: break-word; font-size: 13px; }
 </style>
 </head>
@@ -26,6 +27,7 @@
 <main>
   <div id="wrap"><canvas id="map"></canvas></div>
   <aside>
+    <select id="pick"></select>
     <h1 id="run">waiting for a run…</h1>
     <div><span class="when" id="when"></span> <span class="dim" id="state"></span></div>
     <h2>Plotlines</h2><ul id="plots"></ul>
@@ -42,7 +44,7 @@ const buf = document.createElement('canvas'); buf.width = bg.width; buf.height =
 const bctx = buf.getContext('2d');
 const nobody = { inst: { view: () => ({ dominant: null, held: [] }) } };   // (no belief colours: the run's beliefs aren't sent)
 const lens = { model: 'x', topic: null, selected: -1, pinned: new Set(), focus: null };
-let sim = null, got = 0, lastAt = 0, scale = 1;
+let sim = null, got = 0, lastAt = 0, scale = 1, list = [], chosen = '';   // chosen: a run's file, or '' for the newest
 const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
 
 function fit() {
@@ -54,9 +56,20 @@ function fit() {
 }
 addEventListener('resize', fit); fit();
 
+const clock = r => `day ${r.day} ${String(r.hour).padStart(2, '0')}:${String(r.minute).padStart(2, '0')}`;
+$('#pick').onchange = e => { chosen = e.target.value; sim = null; lastAt = 0; };
+async function listRuns() {
+  try {
+    list = await (await fetch('runs', { cache: 'no-store' })).json();
+    $('#pick').innerHTML = `<option value="">Newest run${list[0] ? ` (${esc(list[0].run)})` : ''}</option>` + list.map(r =>
+      `<option value="${esc(r.file)}"${r.file === chosen ? ' selected' : ''}>${esc(r.run)} · ${esc(r.where)} · ${clock(r)}${r.going ? '' : ' · ended'}</option>`).join('');
+  } catch {}
+  setTimeout(listRuns, 2000);
+}
 async function poll() {
   try {
-    const r = await fetch('runs/live.json', { cache: 'no-store' });
+    const file = chosen || list[0]?.file;
+    const r = file ? await fetch('run/' + file, { cache: 'no-store' }) : { ok: false };
     if (r.ok) {
       const s = await r.json();
       if (s.at !== lastAt) { lastAt = s.at; take(s); }
@@ -73,10 +86,11 @@ function take(s) {
   const creatures = s.creatures.map((c, k) => { const p = sim?.creatures[k]; return { ...c, px: p ? p.x : c.x, py: p ? p.y : c.y }; });
   sim = { map, agents, creatures, clock: { hour: s.hour, minute: s.minute }, models: { x: nobody } };
   got = performance.now();
-  $('#run').textContent = s.run;
+  $('#run').textContent = `${s.run} (${s.where || ''})`;
   $('#when').textContent = `day ${s.day} ${String(s.hour).padStart(2, '0')}:${String(s.minute).padStart(2, '0')}`;
   const age = (Date.now() - s.at) / 1000;
-  $('#state').textContent = (s.live ? 'live' : 'replaying') + (age > 30 ? ` · no news for ${Math.round(age)} s` : '');
+  const going = list.find(r => r.run === s.run && r.where === s.where)?.going;
+  $('#state').textContent = (going === false ? 'ended' : s.live ? 'live' : 'replaying') + (going !== false && age > 30 ? ` · no news for ${Math.round(age)} s` : '');
   $('#plots').innerHTML = s.plots.length ? s.plots.map(p => `<li>${esc(p.aim)} <span class="dim">(${p.n})</span></li>`).join('') : '<li class="dim">none</li>';
   $('#feed').innerHTML = s.feed.slice().reverse().map(l => `<div>${esc(l.trim())}</div>`).join('');
 }
@@ -90,7 +104,7 @@ function frame() {
   } else ctx.drawImage(bg, 0, 0, canvas.width, canvas.height);
   requestAnimationFrame(frame);
 }
-poll(); frame();
+listRuns(); poll(); frame();
 </script>
 </body>
 </html>
