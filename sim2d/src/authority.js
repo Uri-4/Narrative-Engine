@@ -209,6 +209,7 @@ function orderSubject(sim, by, to, p) {
 
 // ── the deeds, for the planner (and so for any villager); the player reaches the same functions through play.js
 export function registerAuthority(sim) {
+  sim.powersHeld = id => Object.keys(sim.powers || {}).filter(k => holderOf(sim, k) === id).map(k => AUTH.powers[k].text);   // (in plain sight: minds.js, what stands in a plan's way)
   if (!AUTH.on) return;
   setupPowers(sim);
   Object.assign(DEEDS, {

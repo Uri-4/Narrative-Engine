@@ -95,6 +95,12 @@ export const MIND = {
   // told they lead it; to have a member do something they go and tell them (the step 'order'), and what the member does with it is
   // the member's to plan. false: the menu of moves, the old way
   planFree: true,
+  // (Uri, 23 Oct: "give actions emotional intensifiers that can be read off model output via code and applied. if that doesn't work
+  // extend reader") how hot a step is: read in code (mxbai, nearer a furious demand than a gentle request) it ranked 20 hand-rated
+  // actions right (0.92), but not the planner's own: "visits Osric, the priest, to demand grain" read plain, the rest of the
+  // sentence drowning the one word. So the reader gives it: gently / plainly / firmly / in anger
+  // (Uri: "why can't they [act together]?") a leader's step may take those who follow them along: the ones named in it, if about
+  // and not doubting how they go about it, walk with them and are there when it's done
   think: env('THINK') !== '0',   // leaders and the lord write their reasoning before the step (THINK=0 to test without: about 2 s a leader step)
   deliberate: 0.5,     // standing from which a leader's planner thinks it through first (more tokens, a better plan)
   chooser: null,       // (tests: a stand-in for the model in choose())
@@ -248,10 +254,13 @@ export function departed(sim, id, how) {
 export function stepNow(sim, a, other) {
   const st = MIND.on && sim.mind?.[a.id]?.goal?.step;
   if (st && st.person === other.id && st.status === 'open')
-    return `${first(other)} is in front of you now: this is your chance to ${st.text.replace(/^./, c => c.toLowerCase())}. Do it in this conversation. ` +
+    return `${first(other)} is in front of you now: this is your chance to ${st.text.replace(/^./, c => c.toLowerCase())}. Do it in this conversation${TONES[st.heat ?? 1] ? `, ${TONES[st.heat]}` : ''}. ` +
+      ((st.with || []).length ? `${(st.with).map(k => first(sim.agents[k])).join(' and ')} came with you and stand behind you. ` : '') +
       `Say outright what you mean to do ("I mean to...", "I'll..."), and ${st.move === 'convince' ? `ask ${first(other)} plainly to join you.` : 'say why.'}`;
   // the one being asked: what the other wants of them
   const theirs = MIND.on && sim.mind?.[other.id]?.goal;
+  if (theirs?.step?.status === 'open' && theirs.step.person === a.id && !['order', 'convince'].includes(theirs.step.move) && stepManner(sim, theirs.step))
+    return `${first(other)} has come to you${stepManner(sim, theirs.step).replace(/behind them$/, `behind ${first(other)}`)}.`;   // (context only: what they say back is theirs)
   if (theirs?.step?.status === 'open' && theirs.step.move === 'order' && theirs.step.person === a.id)
     return `${first(other)}, who leads you in this (${theirs.aim}), has come to tell you what to do.`;
   if (theirs?.step?.status === 'open' && theirs.step.move === 'convince' && theirs.step.person === a.id)
@@ -729,7 +738,7 @@ export async function actionable(aim, opts = {}) {
 
 // ── steps: planned by the bigger model, only when something changed
 // what happened that a coasting goal is planned again for: someone joined, agreed or broke away, a new lead, a new goal
-const EVENT = /joined|agreed|took the lead|broke away|new goal|told them what to do/;
+const EVENT = /joined|agreed|took the lead|broke away|new goal|told them what to do|went with/;
 // a goal coasts (MIND.viable) when it has little support, got nowhere at its last plans, and nothing has happened since; the
 // player's stories, a large plot and the hungry always plan
 export function coasts(sim, id, why) {
@@ -819,6 +828,37 @@ export function planPrompt(sim, id) {
 // is told plainly that they lead it, who is in it, and that they may give each of them an order, or act against anyone.
 // (Uri, 23 Oct: "optimize the prompt to make sense to 7b") short labelled parts, the village first and the task last, one reason
 // before the action, a leader's orders as a list of {who, action}
+const TONES = ['gently', '', 'firmly', 'in anger'], HOW = ['gently', 'plainly', 'firmly', 'in anger'];
+// those who follow a leader that the leader's words name for this step, about and not doubting the lead
+function companions(sim, id, text) {
+  const g = mindOf(sim, id).goal, plot = g?.plot && sim.plots.find(p => p.id === g.plot);
+  if (!plot || starterOf(plot) !== id) return [];
+  return Object.keys(plot.members).map(Number).filter(k => k !== id && !sim.agents[k].gone && !sim.agents[k].act && !plot.doubts?.[k]
+    && new RegExp(`\\b${first(sim.agents[k])}\\b`).test(text));
+}
+// how a step is done, as said to those it's done to: " in anger, with Oswin and Eadburh behind them" ('' for a plain step alone)
+export function stepManner(sim, st) {
+  const tone = TONES[st?.heat ?? 1], w = (st?.with || []).filter(k => !sim.agents[k]?.gone).map(k => first(sim.agents[k]));
+  return (tone ? ` ${tone}` : '') + (w.length ? `, with ${w.length > 1 ? `${w.slice(0, -1).join(', ')} and ${w.at(-1)}` : w[0]} behind them` : '');
+}
+// what stands in the way of the goal, as far as they know (Uri: "tell it what counterplots or obstacles exist in neutral terms, as
+// long as the character knows this"): the one it's aimed at, their office and the powers they hold, their household (all of it
+// in plain sight), and a group against the plan, if word of it has reached them (they've heard its question talked of)
+function obstaclesText(sim, id) {
+  const g = mindOf(sim, id).goal, out = [];
+  const t = resolveEntity(entitiesOf(sim), g.target, g.aim), x = t?.id?.startsWith('a') && sim.agents[+t.id.slice(1)];
+  if (x && x.id !== id && !x.gone) {
+    const powers = sim.powersHeld?.(x.id) || [];   // (authority.js)
+    const house = sim.agents.filter(o => !o.gone && o.id !== x.id && o.role !== 'child' && o.family && o.family === x.family).map(o => o.name);
+    out.push(`${x.name}${['farmer', 'child'].includes(x.role) || new RegExp(`\\b${x.role}\\b`, 'i').test(x.name) ? '' : `, the ${x.role}`}${powers.length ? `, who holds ${powers.join(' and ')}` : ''}${house.length ? `; of their household: ${house.join(', ')}` : ''}`);
+  }
+  const mine = g.plot, lens = lensOf(sim);
+  for (const p of (sim.plots || []).filter(p => p.status !== 'over' && mine && p.vs === mine)) {
+    const heard = p.members[id] || (p.topic && lens.inst.view(id, p.topic)?.held?.length) || (p.q?.join && lens.inst.view(id, p.q.join)?.held?.length);
+    if (heard) out.push(`a group led by ${sim.agents[starterOf(p)].name} stands against your plan (${Object.keys(p.members).map(k => first(sim.agents[+k])).join(', ')})`);
+  }
+  return out.join('; ');
+}
 function planFreePrompt(sim, id) {
   const a = sim.agents[id], m = mindOf(sim, id), g = m.goal, plot = g.plot && sim.plots.find(p => p.id === g.plot);
   const lens = lensOf(sim), names = i => sim.agents[i].name, lead = plot && starterOf(plot) === id, A = first(a);
@@ -846,19 +886,22 @@ function planFreePrompt(sim, id) {
     (lead ? line('The group, who follow your lead', withMe.map(member).join('; ')) : plot && withMe.length ? line(`In a group led by ${names(starterOf(plot))}, with`, withMe.filter(i => i !== starterOf(plot)).map(names).join(', ') || 'no one else') +
       (plot.doubts?.[id] ? line('You doubt', `how ${names(starterOf(plot))} goes about it`) : '') : '') +
     (g.group && !withMe.length ? line('With you', 'no one yet; this needs others') : '') +
+    line('Who or what could stop it, as far as you know', obstaclesText(sim, id)) +
     line('Think as you do, not with you', same.join(', ')) + line('Refused to join', refused.join(', ')) +
     line('Asked lately, no answer yet', asked.join(', ')) + line('Think otherwise', other.join(', ')) +
     line('What you want from life', ambitionText(sim, a).replace(/^What you want from life: (to )?/, '').replace(/\.$/, '')) +   // (dreams.js)
     line('What has happened', m.memory.map(x => x.text).join(' ')) + line('Also known', knownText(sim, id)) +
-    line('Household', sim.foodText?.(a, true)) + line('Grudge', sim.authText?.(a)) +
+    line('Household', sim.foodText?.(a, hungry(sim, id))) + line('Grudge', sim.authText?.(a)) +   // (the village's hunger only for the hungry: Saethryth, fed, planned on the shortage when she meant to clear a name)
     line('Your last two steps', mine.length === 2 && mine[0] === mine[1] ? `both "${mine[0]}"` : '') +
     line('Last plan, which the village could not play out', g.unplayable) +
     `\nTASK\nDecide what ${A} does next. It must be:\n` +
     `- one plain thing ${A} can do now, in Ashwick, to or with someone or something named above;\n` +
     `- something the simulation can play out: going to someone to talk with them, or doing something to someone or something here.\n` +
-    (lead ? `${A} leads the group. To have a member do something, ${A} goes to them and tells them; what they do then is theirs. ${A} may also act against anyone, members too.\n` : '') +
-    `\nreason: one sentence: what stands in the way, and what would move things.\n` +
-    `action: what ${A} does, in at most 15 words, naming who or what it is aimed at; "stop" if there is nothing more to be done.\n` }];
+    (lead ? `${A} leads the group. To have a member do something, ${A} goes to them and tells them; what they do then is theirs. ` +
+      `Members ${A} names in the action come along (if they are about and don't doubt ${A}). ${A} may also act against anyone, members too.\n` : '') +
+    `How ${A} does it shows in the words (gently, firmly, in anger...), and the simulation plays it out that way.\n` +
+    `\nreason: one sentence: what stands in the way of it coming about, and what would get past it.\n` +
+    `action: what ${A} does there (not only where ${A} goes), in at most 15 words, naming who or what it is aimed at` + (lead ? ` and any members who come along` : '') + `; "stop" if there is nothing more to be done.\n` }];
 }
 const freeSchema = deep => ({ type: 'object', properties: { ...(deep ? { thinking: { type: 'string' } } : { reason: { type: 'string' } }), action: { type: 'string' } },
   required: [deep ? 'thinking' : 'reason', 'action'] });
@@ -873,11 +916,11 @@ async function planRead(sim, id, action, big, opts) {
   const prompt = `In a simulation of the village of Ashwick, what someone does is played out as one of these kinds of step:\n` +
     Object.entries(menu).map(([k, t]) => `- ${k}: ${t}`).join('\n') +
     `\n- none: nothing the village can play out (it needs somewhere or someone not in Ashwick, or no plain thing is done)\n\n` +
-    `${A.name} means to: "${action}"\n\n` +
-    `move: which kind of step it is; person: who or what it is aimed at (one of the people of Ashwick, or "none"); about: what, in a few words; ` +
-    `step: it in at most 12 words, as ${first(A)} would put it.`;
+    `${A.name} wants: ${mindOf(sim, id).goal?.aim}.\n${A.name} means to: "${action}"\n\n` +   // (the aim: "go to Cuthbert, with Oswin" is read by what they want of him)
+    `move: which kind of step it is, by what is meant (talking with someone to help them is not confronting them); person: who or what it is aimed at (one of the people of Ashwick, or "none"); about: what, in a few words; ` +
+    `step: it in at most 12 words, as ${first(A)} would put it; how: how ${first(A)} goes about it, by the words: gently, plainly, firmly or in anger.`;
   const fmt = { type: 'object', properties: { move: { type: 'string', enum: [...Object.keys(menu), 'none'] }, person: { type: 'string', enum: [...people, 'none'] },
-    about: { type: 'string' }, step: { type: 'string' } }, required: ['move', 'person', 'about', 'step'] };
+    about: { type: 'string' }, step: { type: 'string' }, how: { type: 'string', enum: HOW } }, required: ['move', 'person', 'about', 'step', 'how'] };
   const x = await generate([{ role: 'user', content: prompt }], { format: fmt, temperature: 0, seed: opts.seed, model: big ? MIND.planModel || undefined : undefined });
   if (sim.planCalls?.length) sim.planCalls.at(-1).read = { prompt, answer: x || null };
   return x;
@@ -897,7 +940,9 @@ const OBJ = { type: 'object', properties: { evidence: { type: 'string' }, object
 // who plans with the bigger model: everyone, or with MIND.planSmall only leaders of standing and the lord
 // (and the hungry: on food, the small model only asked who might have grain, 4 of 4; the bigger asked for it, 4 of 4)
 const hungry = (sim, id) => !!sim.foodUrgent?.(id);
-const bigPlanner = (sim, id) => !MIND.planSmall || standingOf(sim, id) >= MIND.deliberate || isLord(sim.agents[id]) || hungry(sim, id);
+// (MIND.planFree, 23 Oct probes: written for the 7B, the small model read "what stands in the way" as where Cuthbert lives and planned
+// Saethryth into asking for grain when she meant to clear Oswin's name) the free planner plans with the bigger model for everyone
+const bigPlanner = (sim, id) => !MIND.planSmall || MIND.planFree || standingOf(sim, id) >= MIND.deliberate || isLord(sim.agents[id]) || hungry(sim, id);
 export async function planObjective(sim, id, opts = {}) {
   const a = sim.agents[id], m = mindOf(sim, id), g = m.goal, known = knownText(sim, id);
   const mem = m.memory.map(x => x.text.replace(/\byou\b/g, first(a)).replace(/\byour\b/g, `${first(a)}'s`)).join(' '), knew = known.replace(/\(you (saw it|heard)\)/g, ''), gone = goneText(sim);
@@ -965,7 +1010,7 @@ export async function planStep(sim, id, opts = {}) {
     `what has failed, and which step would move things most. Then choose.`;
   // (surgical compute, 19 Oct: the bigger model plans for leaders of standing and the lord; everyone else plans with the
   // small one. p3's looks took 44 s each, mostly the 7B planning twelve goals)
-  const big = !MIND.planSmall || deep || hungry(sim, id);
+  const big = !MIND.planSmall || MIND.planFree || deep || hungry(sim, id);   // (the free planner: the bigger model for everyone, bigPlanner)
   if (MIND.planFree) return planFreeStep(sim, id, msgs, extras, deep, big, opts);
   const fmt = planSchema(sim, deep, id);
   for (const x of extras) { Object.assign(fmt.properties, x.props); fmt.required.push(...Object.keys(x.props)); }
@@ -991,6 +1036,7 @@ async function planFreeStep(sim, id, msgs, extras, deep, big, opts) {
   const st = read && read.move !== 'none' ? stepFrom(sim, id, read) : null;
   if (!st) { g.unplayable = action.slice(0, 120); return null; }
   delete g.unplayable;
+  if (st.move !== 'done') { st.heat = Math.max(0, HOW.indexOf(read.how)); if (read.how == null) st.heat = 1; const w = companions(sim, id, action).filter(k => k !== st.person); if (w.length) st.with = w; }
   return st;
 }
 // an answer (the menu's, or one read from the free planner's words) checked and made a step, or null
@@ -1229,6 +1275,14 @@ function takeStep(sim, id, st, deeds) {
   (m.moves ||= []).push(st.move); if (m.moves.length > 6) m.moves.shift();   // (34 of 38 steps were "confront" on run w2)
   if (TALK_MOVES.has(st.move) && st.person !== 'you') sim.agents[id].seek = { target: st.person, until: sim.t + 1440 };   // (to you: they come at a turn, curiosity.js)
   else if (st.deed) deeds.push([id, st]);   // (a food deed asks the other first: food.js)
+  for (const k of st.with || []) sim.agents[k].seek = { target: id, until: sim.t + 1440, follow: true };   // (with them: after them, no talk of their own, village.js)
+}
+// a step with company is over: those who came remember it (what was said back, or what came of it) and plan on from there
+function cameAlong(sim, id, st, what) {
+  for (const k of st?.with || []) { const a = sim.agents[k]; if (!a || a.gone) continue;
+    if (a.seek?.follow && a.seek.target === id) a.seek = null;
+    remember(sim, k, `On ${when(sim.t)} you went with ${sim.agents[id].name} to ${st.text.replace(/^./, c => c.toLowerCase())}${what ? `: ${what}` : ''}.`);
+    needPlan(sim, k, `went with ${first(sim.agents[id])}`); }
 }
 // run the queued planner calls (at updateMinds: one model load for the batch); stale steps are planned again
 export async function runPlans(sim, opts = {}) {
@@ -1350,6 +1404,7 @@ export function deedDone(sim, id, { result = '', text, did = [id], to = [], saw 
   if (g) g.last = e.id;
   spread(sim, sim.cat, e, id, question || `What happened when ${text.split(' ').slice(0, 6).join(' ')}?`, g?.from);
   for (const k of to) remember(sim, k, `On ${when(sim.t)} ${text}.`);
+  if (st?.with) cameAlong(sim, id, st, text);
   if (g) needPlan(sim, id, `deed done${result ? ` (${result})` : ''}`);
   return e;
 }
@@ -1489,6 +1544,7 @@ async function stepOutcome(sim, rec, opts, cat) {
       if (mindOf(sim, y).goal?.plot && mindOf(sim, y).goal.plot === m.goal.plot) needPlan(sim, y, `${first(X)} told them what to do`);
     } else if (st.move !== 'convince') remember(sim, y, `On ${when(sim.t)} ${X.name} came to you: ${st.move === 'confront' ? 'confronted you' : st.move === 'ask' ? 'asked what you knew' : st.move === 'question' ? 'questioned you hard' : 'told you'} about ${st.about || m.goal.aim}.`);
     rec.minds.push({ who: x, step: st.text, move: st.move, with: y, result });
+    cameAlong(sim, x, st, `${result ? `${first(Y)} ${result}.` : ''}${words}`.trim());
     if (cat) for (const w of (await news(sim, cat, rec, x, y, st, result, m.goal, opts)) || []) {
       const r = await react(sim, w, goalShot(sim, x, m.goal), w === y ? `${X.name} came to you to ${m.goal.aim}` : `saw ${X.name} ${MOVE_SEEN[st.move]} ${Y.name}`);
       if (r) rec.minds.push({ ...r, reacted: true });

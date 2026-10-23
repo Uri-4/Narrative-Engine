@@ -241,7 +241,7 @@ export function createVillage(map, seed, pop = {}) {
     // a seeker who has reached the one they sought starts the talk (no dice, no cooldown)
     for (const a of live) {
       const b = a.seek && agents[a.seek.target];
-      if (!b || b.gone || a.busy || b.busy || a.leaving || b.leaving) continue;   // (the driven out talk to no one on their way: t2, Wulfhere)
+      if (!b || b.gone || a.busy || b.busy || a.leaving || b.leaving || a.seek.follow) continue;   // (the driven out talk to no one on their way: t2, Wulfhere; one walking with a leader only follows, minds.js)
       const together = a.inside ? a.inside === b.inside : !b.inside && Math.hypot(a.x - b.x, a.y - b.y) <= RATES.talkRadius;
       if (together) { a.seek = null; startTalk(a, b, t, 'sought', topics, events, choose); }
     }

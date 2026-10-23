@@ -7,7 +7,7 @@
 // of land for grain, buy one with grain. The one asked decides in character (one yes/no of the model, with their numbers).
 // Seasons and a market: v2; the player trading land: v2/v3. All numbers PLACEHOLDER (tests/food/sweep.mjs tunes them).
 import { makeRng, hashSeed } from './rng.js';
-import { MIND, DEEDS, mindOf, nudge, deedDone, endGoal, remember, addSide } from './minds.js';
+import { MIND, DEEDS, mindOf, nudge, deedDone, endGoal, remember, addSide, stepManner } from './minds.js';
 import { generate } from './llm.js';
 import { holderOf, obeys, refused } from './authority.js';
 import { describeDisposition, alignmentText } from './dispositions.js';
@@ -270,7 +270,7 @@ export function registerFoodDeeds() {
         if (!mine || !theirs || mine === theirs) return;
         const keep = lordly ? 0 : needOf(housesOf(sim)[theirs.family]) * FOOD.giveKeep;
         const want = Math.max(1, needOf(housesOf(sim)[mine.family]) * 21), can = Math.max(0, theirs.store - keep), give = Math.min(want, can * 0.5);
-        const yes = give >= 1 && await decides(sim, st.person, `${say(sim, id)}'s household is short of grain and asks you to give or lend them about ${give.toFixed(0)} bushels. Do you?`);
+        const yes = give >= 1 && await decides(sim, st.person, `${say(sim, id)}'s household is short of grain, and ${say(sim, id)} comes to you${stepManner(sim, st)} to ask you to give or lend them about ${give.toFixed(0)} bushels. Do you?`);   // (how they ask, and who came with them: minds.js)
         if (yes) move(theirs, mine, give);
         deedDone(sim, id, { text: yes ? `${say(sim, st.person)} gave ${say(sim, id)}'s household ${give.toFixed(0)} bushels of grain` : `${say(sim, st.person)} would not give ${say(sim, id)} grain`,
           did: [id], to: [st.person], result: yes ? 'agreed' : 'refused' });
