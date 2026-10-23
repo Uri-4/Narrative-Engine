@@ -970,7 +970,7 @@ async function planRead(sim, id, action, big, opts) {
     Object.entries(menu).map(([k, t]) => `- ${k}: ${t}`).join('\n') +
     `\n- none: nothing the village can play out (it needs somewhere or someone not in Ashwick, or no plain thing is done)\n\n` +
     `${A.name} wants: ${mindOf(sim, id).goal?.aim}.\n${A.name} means to: "${action}"\n\n` +   // (the aim: "go to Cuthbert, with Oswin" is read by what they want of him)
-    `move: which kind of step it is, by what is meant (talking with someone to help them is not confronting them); person: who or what it is aimed at (one of the people of Ashwick, or "none"); about: what, in a few words; ` +
+    `move: which kind of step it is, by what is meant (talking with someone to help them is not confronting them); person: who or what it is aimed at (one of the people of Ashwick, or "none"); about: what it is about, in a few words that can follow the word "about" (a thing or a matter, not a verb); ` +
     `step: it in at most 12 words, as a plain command to ${first(A)}, starting with the verb, without ${first(A)}'s name; how: how ${first(A)} goes about it, by the words: gently, plainly, firmly or in anger.`;
   const fmt = { type: 'object', properties: { move: { type: 'string', enum: [...Object.keys(menu), 'none'] }, person: { type: 'string', enum: [...people, 'none'] },
     about: { type: 'string' }, step: { type: 'string' }, how: { type: 'string', enum: HOW } }, required: ['move', 'person', 'about', 'step', 'how'] };
