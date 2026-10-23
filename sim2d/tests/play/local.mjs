@@ -48,7 +48,7 @@ for (let n = 0; ; n++) {
   // who it is and what it wants: made up on the first turn, looked at again each new day
   if (!who || day !== wantsDay) {
     const r = await ask(`You are ${ME}, a stranger who has just come to the village of Ashwick, in England, in the year 1000.`,
-      `${view}\n\n${who ? `You are: ${who}\nWhat you have wanted here: ${wants.join('; ')}\nYour last moves: ${moves.map(m => `to ${m.to}: ${m.lines.join(' ')}`).join(' / ') || 'none'}\n\nA new day. Keep what you want, or change it if it is done or hopeless.` : 'Decide who you are and why you came, and what you want here, from what you see.'}\n` +
+      `${view}\n\n${who ? `You are: ${who}\nWhat you have wanted here: ${wants.join('; ')}\nYour last moves: ${moves.map(m => `to ${m.to}: ${m.lines.join(' ')}`).join(' / ') || 'none'}\n\nA new day. Keep what you want, or change it if it is done or hopeless.` : 'Decide who you are and why you came. You came for your own reasons, and what is going on among its people draws you in: decide what you want here, from what you see.'}\n` +
       `Answer in JSON: {"who": "<what kind of man you are and why you came, one sentence; not a name: you are ${ME}>", "wants": ["<something you want to come about in Ashwick, a short sentence starting with a verb, naming the villager it is about>", "<optionally a second>"], "why": "<a few words>"}`, n * 2 + 1);
     gpu += r.gpu;
     if (r.out?.wants?.length) { who = String(r.out.who || who || 'a wanderer'); const before = wants.join('; '); wants = r.out.wants.slice(0, 2).map(String); wantsDay = day;

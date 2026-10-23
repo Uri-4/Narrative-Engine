@@ -76,7 +76,10 @@ if (args['llm-url']) LLM.url = args['llm-url'];   // another model server (tests
 if (args['gossip-check'] !== undefined) BIRTH.gossipCheck = args['gossip-check'] !== 'false';
 if (args['same-judge'] !== undefined) BIRTH.sameJudge = args['same-judge'] !== 'false';
 if (args['met-pin'] !== undefined) MEME.metPin = Number(args['met-pin']);   // days the stranger's talk stays in a listener's forefront (0: off)
-for (const [k, v] of Object.entries(args)) if (k.startsWith('meme.') && k.slice(5) in MEME) MEME[k.slice(5)] = v === 'true' ? true : v === 'false' ? false : isNaN(+v) ? v : +v;   // --meme.<knob>=value (memes.js MEME)
+for (const [k, v] of Object.entries(args)) if (k.startsWith('meme.')) {   // --meme.<knob>=value, --meme.front.base=1 (memes.js MEME)
+  const path = k.split('.').slice(1), last = path.pop(), at = path.reduce((o, p) => o?.[p], MEME);
+  if (at && last in at) at[last] = v === 'true' ? true : v === 'false' ? false : isNaN(+v) ? v : +v;
+}
 if (args['dup-embed'] !== undefined) BIRTH.dupEmbed = args['dup-embed'] === 'none' ? null : args['dup-embed'];   // the embedding model for same-meme checks (none: off)
 if (args.gist === 'false') BIRTH.gist = false;
 if ('refined' in args) BIRTH.nudge = BIRTH.blind = true;
@@ -393,7 +396,7 @@ const H = cat.holders();
 writeFileSync(out, JSON.stringify({
   seed, days, args, BIRTH, secs: (Date.now() - t0) / 1000, llmStats: LLM.stats, cacheHits: LLM.hits, playTiming: { turns: play.turns || 0, secs: (play.ms || 0) / 1000, simMinutes: play.simMin || 0 }, topics: sim.topics,
   communal: sim.communal, catalogue: cat.list(), goneEntries: cat.goneEntries || [], rejected: cat.rejected, talks: cat.talks, holders: H, daily,
-  minds: sim.mind || null, plots: sim.plots || [], factions: sim.factions || [], ideal: sim.ideal || {}, latent: [...sim.baseClaims.byId.values()].filter(c => c.latent || c.returned).map(c => ({ id: c.id, label: c.label, topic: c.topic, latent: !!c.latent, latentAt: c.latentAt, lift: c.lift || 0, returned: c.returned || 0 })), threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], coastLog: sim.coastLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [], ledger: sim.ledger || [], secrets: sim.secrets || {}, fond: sim.fond || {}, influence: sim.influence || {},
+  minds: sim.mind || null, plots: sim.plots || [], factions: sim.factions || [], ideal: sim.ideal || {}, memeCharge: Object.fromEntries(sim.memeCharge || []), attention: sim.attention || {}, tasteLog: sim.tasteLog || [], died: sim.died || 0, latent: [...sim.baseClaims.byId.values()].filter(c => c.latent || c.returned).map(c => ({ id: c.id, label: c.label, topic: c.topic, latent: !!c.latent, latentAt: c.latentAt, lift: c.lift || 0, returned: c.returned || 0 })), threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], coastLog: sim.coastLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [], ledger: sim.ledger || [], secrets: sim.secrets || {}, fond: sim.fond || {}, influence: sim.influence || {},
   dispositions: sim.dispositions, agents: sim.agents.map(a => ({ id: a.id, name: a.name, role: a.role, family: a.family, gone: a.gone || null, goneAt: a.goneAt ?? null, hp: a.hp })),
   creatures: (sim.creatures || []).map(({ foe, ...c }) => ({ ...c, foe: foe ? foe.id : null })), population: sim.population ? { ...sim.population, sick: Object.keys(sim.population.sick) } : null,
 }, null, 1));
