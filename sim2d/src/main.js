@@ -12,6 +12,7 @@ import { nameIn, tellName } from './pcname.js';
 import { chatSystem, toneNote, takeOffence, leftYou, GRUDGE, grudgeOf, walkOffAt } from './chat.js';
 import { Catalogue } from './catalogue.js';
 import { BIRTH, voice, wantsVoice, capture, hearChat, settleFamilies } from './births.js';
+import { timed } from './calendar.js';
 import { MIND, mindOf, goalPull, updateMinds, runPlans, standingOf, stepWithYou } from './minds.js';
 import { whoComes, comeNote, noteCame } from './curiosity.js';
 import { isCommon } from './ledger.js';
@@ -413,7 +414,7 @@ function mindBio(a) {
   const m = mindOf(sim, a.id), known = (sim.ledger || []).filter(e => e.known[a.id]);
   return `<details class="sec" data-k="sec-mind" open><summary><b>Mind</b>${m.mood ? ` <span class="muted">· ${esc(m.mood.kind)}</span>` : ''}${g ? ` <span class="muted">· ${esc(g.aim)}</span>` : ''}</summary>` +
     (m.goal ? `<div class="small" style="margin-left:1em">${goalHtml(a.id, m.goal)}</div>` : '<p class="muted small">No goal.</p>') +
-    (m.memory.length ? `<details class="small"><summary class="muted">Remembers (${m.memory.length})</summary><ul>${m.memory.map(x => `<li>${esc(x.text)}</li>`).join('')}</ul></details>` : '') +
+    (m.memory.length ? `<details class="small"><summary class="muted">Remembers (${m.memory.length})</summary><ul>${m.memory.map(x => `<li>${esc(timed(x.text, sim.t))}</li>`).join('')}</ul></details>` : '') +
     (sim.mind?.[a.id]?.ambition ? `<p class="small"><b>Wants from life:</b> to ${esc(sim.mind[a.id].ambition.text)} <span class="muted">(dreamed ${sim.mind[a.id].ambition.nights}×, ${sim.mind[a.id].ambition.strength.toFixed(2)})</span></p>` : '') +   // (dreams.js)
     (Object.keys(sim.secrets?.[a.id] || {}).length ? `<p class="small"><b>Keeps secret:</b> ${Object.values(sim.secrets[a.id]).map(x => esc(x.text)).join('; ')}</p>` : '') +
     (known.length ? `<details class="small"><summary class="muted">Knows of ${known.length} thing${known.length > 1 ? 's' : ''} that happened</summary><ul>${known.slice(-8).reverse().map(e =>
@@ -564,7 +565,7 @@ function mindNowHtml(a) {
     (g ? `<div class="small">${goalHtml(a.id, g)}</div>` : '<p class="muted small">No goal.</p>') +
     (grudgeOf(sim, a.id) > 0.05 ? `<div class="small" style="color:#ff8a7a">Angry with you: ${pct(grudgeOf(sim, a.id))} <span class="muted">(${sim.pcGrudge?.[a.id]?.left ? 'walked away from you before' : `very angry for them at ${pct(walkOffAt(sim.dispositions[a.id]))}`})</span></div>` : '') +
     (plot ? `<div class="small"><span class="muted">Plotline ${esc(plot.id)} (${esc(plot.status)}${plot.vs ? ', a stand against another' : ''}${plot.splitFrom ? `, split from ${esc(plot.splitFrom)}` : ''}):</span> ${mates || '<span class="muted">alone</span>'}${doubt ? `<div class="muted">Doubting the lead: ${doubt}</div>` : ''}</div>` : '') +
-    (m.memory.length ? `<details class="small" data-k="mem"><summary class="muted">Remembers (${m.memory.length})</summary><ul>${m.memory.slice(-8).reverse().map(x => `<li>${esc(x.text)}</li>`).join('')}</ul></details>` : '') +
+    (m.memory.length ? `<details class="small" data-k="mem"><summary class="muted">Remembers (${m.memory.length})</summary><ul>${m.memory.map(x => ({ ...x, text: timed(x.text, sim.t) })).slice(-8).reverse().map(x => `<li>${esc(x.text)}</li>`).join('')}</ul></details>` : '') +
     (sim.mind?.[a.id]?.ambition ? `<p class="small"><b>Wants from life:</b> to ${esc(sim.mind[a.id].ambition.text)} <span class="muted">(dreamed ${sim.mind[a.id].ambition.nights}×, ${sim.mind[a.id].ambition.strength.toFixed(2)})</span></p>` : '') +   // (dreams.js)
     (Object.keys(sim.secrets?.[a.id] || {}).length ? `<p class="small"><b>Keeps secret:</b> ${Object.values(sim.secrets[a.id]).map(x => esc(x.text)).join('; ')}</p>` : '') + '</details>';
 }

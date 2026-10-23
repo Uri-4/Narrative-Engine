@@ -16,7 +16,7 @@
 //  - secrecy: each member decides for themselves whether to keep it quiet, by their wariness and nerves (as minds.js keepSecret)
 //  - knowledge: how the faction stands is a fact (facts.js), known to members, learnt by others with the news of it
 // PLACEHOLDER: saidHalf, leadPlot, fear, and the prompt wordings.
-import { MIND, mindOf, remember, nudge, spreadEvent, standingOf } from './minds.js';
+import { MIND, mindOf, remember, nudge, spreadEvent, standingOf, when } from './minds.js';
 import { record } from './ledger.js';
 import { familyOf } from './memes.js';
 import { complyChance } from './authority.js';
@@ -118,7 +118,7 @@ function leadQuestion(sim, cat, f) {
 }
 const astrayOf = (sim, f, k) => { const q = f.q; if (!q) return false; const v = lensOf(sim).inst.view(k, q.topic); return v.dominant === q.bad && v.conviction >= MIND.joinConviction; };
 function breakAway(sim, cat, f, k, out) {
-  const own = live(sim).find(x => x.splitFrom === f.id && ids_(x).length), L = sim.agents[f.leader], day = `day ${Math.floor(sim.t / 1440)}`;
+  const own = live(sim).find(x => x.splitFrom === f.id && ids_(x).length), L = sim.agents[f.leader], day = when(sim.t);
   if (own) {
     delete f.members[k]; own.members[k] = { t: sim.t, how: `followed ${sim.agents[own.leader]?.name}` };
     remember(sim, k, `On ${day} you left ${factionName(sim, f)} and went with ${sim.agents[own.leader]?.name}.`);

@@ -16,7 +16,7 @@ import { heldText, world, first } from './births.js';
 import { describeDisposition, alignmentText } from './dispositions.js';
 import { MIN_PER_DAY, kinText, ageVoice, householdWord } from './village.js';
 import { generate } from './llm.js';
-import { remember, mindText, MIND } from './minds.js';
+import { remember, mindText, MIND, when } from './minds.js';
 import { loreOf } from './lore.js';
 import { nameLine } from './pcname.js';
 import { knownText } from './ledger.js';
@@ -182,7 +182,7 @@ export async function takeOffence(sim, a, text, history) {
 export function leftYou(sim, a) {
   const g = (sim.pcGrudge ||= {})[a.id] ||= { v: 0, t: sim.t };
   g.left = true;
-  remember(sim, a.id, `On day ${Math.floor(sim.t / MIN_PER_DAY)} you turned your back on the stranger in the blue cloak and walked away.`);
+  remember(sim, a.id, `On ${when(sim.t)} you turned your back on the stranger in the blue cloak and walked away.`);
 }
 // how their mood shapes the length of their answer (the user, 17 Oct): angry, curt; pleased, fuller and warmer
 function replyShape(feels, anger, at) {

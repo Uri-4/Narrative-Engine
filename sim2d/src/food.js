@@ -7,6 +7,7 @@
 // of land for grain, buy one with grain. The one asked decides in character (one yes/no of the model, with their numbers).
 // Seasons and a market: v2; the player trading land: v2/v3. All numbers PLACEHOLDER (tests/food/sweep.mjs tunes them).
 import { makeRng, hashSeed } from './rng.js';
+import { CAL } from './calendar.js';
 import { MIND, DEEDS, mindOf, nudge, deedDone, endGoal, remember, addSide, stepManner } from './minds.js';
 import { generate } from './llm.js';
 import { holderOf, obeys, refused } from './authority.js';
@@ -59,6 +60,7 @@ export const houseOf = (sim, id) => sim.food?.houses[sim.agents[id]?.family || `
 
 // the households, their fields and stores, from the setting and each one's lore
 export function setupFood(sim) {
+  CAL.martinmas = FOOD.martinmas;   // (the calendar's feast: calendar.js)
   if (!FOOD.on) return null;
   // the setting's one line on the village's hunger (Uri, 21 Oct: "one short line in setting is fine: the village is well fed,
   // the village is hungry"), from the share of households short of grain. PLACEHOLDER wording and steps

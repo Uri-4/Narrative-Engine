@@ -31,7 +31,7 @@ lived('On day 1 the steward took half your grain and laughed at you.');
 dream = { because: 'the steward took half your grain and laughed', dream: 'something else', ambition: 'Make the steward pay back every grain he took' };
 out = await night();
 check('new memories: they dream, and what they want from life comes from them', m.ambition?.text === 'make the steward pay back every grain he took' && out.find(d => d.who === A.id)?.how === 'new', JSON.stringify(m.ambition));
-check('...and it came to them in the night (their memory)', /in the night, it came to you what you want from life: to make the steward pay/.test(m.memory.at(-1).text));
+check('...and it came to them in a dream (their memory)', /it came to you in a dream what you want from life: to make the steward pay/.test(m.memory.at(-1).text));
 check('...in their prompt', mindText(sim, A).includes('What you want from life: to make the steward pay back every grain he took.'));
 lived('On day 2 you drank alone at the alehouse.');
 dream = { because: 'the king gave me a castle by the sea', dream: 'something else', ambition: 'become lord of a castle' };

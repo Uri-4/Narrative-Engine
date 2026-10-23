@@ -18,6 +18,7 @@ import { record, know, hearLedger, knownText } from './ledger.js';
 import { mentionsName, PCNAME } from './pcname.js';
 import { sexOf, kinText } from './village.js';
 import { describeDisposition } from './dispositions.js';
+import { at, timed, ago, nowText } from './calendar.js';
 import { fondText, unwed, canFond, FOND } from './fondness.js';
 import { alignmentText } from './dispositions.js';
 import { sanityText } from './sanity.js';
@@ -157,7 +158,10 @@ export function standingOf(sim, id) {
   const members = plot ? Object.keys(plot.members).length : 1, days = (sim.t - (g.t ?? sim.t)) / 1440;
   return Math.min(1, 0.3 * g.strength + 0.3 * Math.min(1, (members - 1) / 4) + 0.25 * Math.min(1, days / MIND.standingDays) + Math.min(0.3, sim.influence?.[id] || 0));
 }
-const when = t => `day ${Math.floor(t / 1440)}`;
+// a moment in a memory: a mark, worded from whenever it's read (calendar.js: "yesterday evening", "on Tuesday"), never "day N"
+export const when = t => at(t);
+// what they remember, its moments worded from now
+export const memText = (sim, m) => m.memory.map(x => timed(x.text, sim.t)).join(' ');
 // how much of the story director's goal boost a villager's talk gets, 0..1 (the user, 19 Oct: not all ten members of a plot at
 // the full 6x, which gave one plot most of the voiced talk; the leader and the top holders of its belief, on a sliding scale).
 // A goal of one's own, or leading a plot: 1. A member: MIND.voiceSlide ** (their rank among the members, by how hard they hold
@@ -197,7 +201,7 @@ export function mindText(sim, a) {
   if (ambitionText(sim, a)) out.push(ambitionText(sim, a));   // what they want from life, as their dreams have put it (dreams.js)
   if (sim.foodText) out.push(sim.foodText(a));   // their household's grain, the food-rent, their hunger, the village's (food.js)
   if (sim.authText?.(a)) out.push(sim.authText(a));   // a grudge they bear for a threat (authority.js)
-  if (m.memory.length) out.push(`Lately: ${m.memory.map(x => x.text).join(' ')}`);
+  if (m.memory.length) out.push(`Lately: ${memText(sim, m)}`);
   const known = knownText(sim, a.id);
   if (known) out.push(`What you know has happened: ${known}.`);
   const facts = factsText(sim, a.id);
@@ -779,7 +783,7 @@ const movesNow = (sim, id) => { const { done, order, ...rest } = MOVES, kinds = 
 const PLACES = ['the alehouse', 'the chapel', 'the hall', 'the smithy', 'the old well', 'the mill', 'the low fields', 'the eastern road', 'home'];
 // who has left the village for good: run w14, the plotters drove Hild out and went on planning to drive her out, and the
 // outcome check never saw that "stop Hild's interference" had come about
-const goneText = sim => sim.agents.filter(x => x.gone && x.role !== 'child').map(x => `${x.name} (${x.gone}, ${when(x.goneAt)})`).join('; ');
+const goneText = sim => sim.agents.filter(x => x.gone && x.role !== 'child').map(x => `${x.name} (${x.gone}, ${ago(x.goneAt, sim.t)})`).join('; ');
 // why they want it, in words: the reason the goal came with (a nudge's: "Your household has no grain left"), never a code
 // ("came to it", "said it": 22 Oct prompts printed them as what people were saying)
 const CODES = /^(came to it|said it|came to be (for|against) it)$/;
@@ -807,7 +811,7 @@ export function planPrompt(sim, id) {
     (asked.length ? `Asked lately, no answer yet (leave them a while): ${asked.join(', ')}.\n` : '') +
     (other.length ? `Think otherwise: ${other.join(', ')}.\n` : '') +
     (ambitionText(sim, a) ? `${ambitionText(sim, a)}\n` : '') +   // (dreams.js)
-    (m.memory.length ? `What has happened so far: ${m.memory.map(x => x.text).join(' ')}\n` : '') +
+    (m.memory.length ? `What has happened so far: ${memText(sim, m)}\n` : '') +
     ((m.moves || []).slice(-2).length === 2 && m.moves.at(-1) === m.moves.at(-2) ? `Your last two steps were both "${m.moves.at(-1)}": unless it is plainly working, try another way.\n` : '') +
     (knownText(sim, id) ? `What else you know has happened: ${knownText(sim, id)}.\n` : '') +
     (sim.foodText ? `${sim.foodText(a, true)}\n` : '') + (hungry(sim, id) && sim.foodPublic ? `${sim.foodPublic()}\n` : '') +   // (f1: the planner never saw the house's grain, and no food deed was ever chosen)
@@ -875,13 +879,14 @@ function planFreePrompt(sim, id) {
   const line = (k, x) => x ? `- ${k}: ${x}\n` : '';
   return [{ role: 'user', content:
     `You plan for a simulation of a medieval village. This is not a conversation: you decide what one person does, not what they say.\n\n` +
-    `THE VILLAGE\nAshwick. Only what is in Ashwick exists: its people, their households, grain, land and goods, and the animals about it. ` +
+    `THE VILLAGE\nNow: ${nowText(sim.t)}.\nAshwick. Only what is in Ashwick exists: its people, their households, grain, land and goods, and the animals about it. ` +
     `There is no town, market, court or help from outside to go to or send for.\n` +
     `People: ${adults.map(x => `${x.name} (${x.role === 'farmer' ? 'farmer' : x.role})`).join('; ')}.\n` +
     (kinds.length ? `Animals: ${kinds.join(', ')}.\n` : '') + (youHere(sim) ? `Also in Ashwick: ${YOU_NAME}, not of the village.\n` : '') +
     (goneText(sim) ? `Gone from Ashwick for good: ${goneText(sim)}.\n` : '') + (hungry(sim, id) && sim.foodPublic ? `${sim.foodPublic()}\n` : '') +
     `\n${a.name.toUpperCase()}, ${a.role === 'farmer' ? 'a farmer' : `the ${a.role}`} (written to ${A}: "you" means ${A})\n` +
-    line('Nature', nature) +
+    line('Nature', nature) + line('Temperament', describeDisposition(sim.dispositions[id] || {})) +
+    line('Mood', m.mood && m.mood.strength >= 0.3 ? `${m.mood.strength > 0.7 ? 'deeply ' : ''}${m.mood.kind}` : '') +
     line(lead ? 'Leads a group that wants' : 'Wants', g.aim) + line('Why', whyText(g)) + line('Working toward now', g.objective) +
     (lead ? line('The group, who follow your lead', withMe.map(member).join('; ')) : plot && withMe.length ? line(`In a group led by ${names(starterOf(plot))}, with`, withMe.filter(i => i !== starterOf(plot)).map(names).join(', ') || 'no one else') +
       (plot.doubts?.[id] ? line('You doubt', `how ${names(starterOf(plot))} goes about it`) : '') : '') +
@@ -890,7 +895,7 @@ function planFreePrompt(sim, id) {
     line('Think as you do, not with you', same.join(', ')) + line('Refused to join', refused.join(', ')) +
     line('Asked lately, no answer yet', asked.join(', ')) + line('Think otherwise', other.join(', ')) +
     line('What you want from life', ambitionText(sim, a).replace(/^What you want from life: (to )?/, '').replace(/\.$/, '')) +   // (dreams.js)
-    line('What has happened', m.memory.map(x => x.text).join(' ')) + line('Also known', knownText(sim, id)) +
+    line('What has happened', memText(sim, m)) + line('Also known', knownText(sim, id)) +
     line('Household', sim.foodText?.(a, true)) + line('Grudge', sim.authText?.(a)) +
     line('Your last two steps', mine.length === 2 && mine[0] === mine[1] ? `both "${mine[0]}"` : '') +
     line('Last plan, which the village could not play out', g.unplayable) +
@@ -945,7 +950,7 @@ const hungry = (sim, id) => !!sim.foodUrgent?.(id);
 const bigPlanner = (sim, id) => !MIND.planSmall || MIND.planFree || standingOf(sim, id) >= MIND.deliberate || isLord(sim.agents[id]) || hungry(sim, id);
 export async function planObjective(sim, id, opts = {}) {
   const a = sim.agents[id], m = mindOf(sim, id), g = m.goal, known = knownText(sim, id);
-  const mem = m.memory.map(x => x.text.replace(/\byou\b/g, first(a)).replace(/\byour\b/g, `${first(a)}'s`)).join(' '), knew = known.replace(/\(you (saw it|heard)\)/g, ''), gone = goneText(sim);
+  const mem = m.memory.map(x => timed(x.text, sim.t).replace(/\byou\b/g, first(a)).replace(/\byour\b/g, `${first(a)}'s`)).join(' '), knew = known.replace(/\(you (saw it|heard)\)/g, ''), gone = goneText(sim);
   const prompt = `In the medieval village of Ashwick, ${a.name} wants to ${g.aim}.` +
     (whyText(g) ? ` Why: ${whyText(g)}.` : '') + '\n' +
     (g.objective ? `What ${first(a)} has been working toward: ${g.objective}.\n` : '') +
@@ -1137,7 +1142,7 @@ export function matchNudge(sim, a) {
 const YN = { type: 'object', properties: { answer: { type: 'string', enum: ['yes', 'no'] }, why: { type: 'string' } }, required: ['answer', 'why'] };
 // one villager decides, in character: who they are, their temperament, what they remember, how they feel
 async function decide(sim, x, ask, opts) {
-  const mem = mindOf(sim, x.id).memory.map(m => m.text).join(' '), mood = mindOf(sim, x.id).mood;
+  const mem = memText(sim, mindOf(sim, x.id)), mood = mindOf(sim, x.id).mood;
   const r = await generate([{ role: 'user', content: `You are ${x.name}, ${x.age ?? ''} years old, in a medieval Anglo-Saxon village. ${x.lore?.private || ''}\n` +
     `Your temperament: ${describeDisposition(sim.dispositions[x.id] || {})}.\n` + (mem ? `Lately: ${mem}\n` : '') + (mood ? `You feel ${mood.kind}.\n` : '') +
     `${ask}\nAnswer as you truly would. answer: yes or no. why: a few words.` }], { format: YN, temperature: 0, seed: opts.seed });
@@ -1146,7 +1151,7 @@ async function decide(sim, x, ask, opts) {
 // one villager chooses among options, in character (the user, 19 Oct: what people do is theirs; the code only gives the moment)
 export async function choose(sim, x, ask, options, opts = {}) {
   if (MIND.chooser) return MIND.chooser(sim, x, ask, options);   // (tests: a stand-in for the model)
-  const mem = mindOf(sim, x.id).memory.map(m => m.text).join(' '), mood = mindOf(sim, x.id).mood;
+  const mem = memText(sim, mindOf(sim, x.id)), mood = mindOf(sim, x.id).mood;
   const r = await generate([{ role: 'user', content: `You are ${x.name}, ${x.age ?? ''} years old, in a medieval Anglo-Saxon village. ${x.lore?.private || ''}\n` +
     `Your temperament: ${describeDisposition(sim.dispositions[x.id] || {})}.\n` + (mem ? `Lately: ${mem}\n` : '') + (mood ? `You feel ${mood.kind}.\n` : '') +
     `${ask}\nAnswer as you truly would. choice: one of ${options.map(o => `"${o}"`).join(', ')}. why: a few words.` }],

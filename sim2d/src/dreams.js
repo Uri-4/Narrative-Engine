@@ -7,7 +7,7 @@
 // It is in their prompt; when they have no goal, it nudges them like any aim (minds.js nudge: whether they take it up is theirs).
 // What they want is theirs to say aloud, and so to spread like any belief. PLACEHOLDER: every number here, Uri's to set.
 import { generate } from './llm.js';
-import { mindOf, remember, nudge, MIND } from './minds.js';
+import { mindOf, remember, nudge, MIND, memText, when } from './minds.js';
 import { knownText } from './ledger.js';
 
 export const DREAM = {
@@ -25,7 +25,7 @@ const SCHEMA = { type: 'object', properties: { because: { type: 'string' }, drea
 export function dreamPrompt(sim, a, fresh) {
   const m = mindOf(sim, a.id), known = knownText(sim, a.id).replace(/\(you (saw it|heard)\)/g, '');
   return `You are ${a.name}, ${a.role === 'farmer' ? 'a farmer' : `the ${a.role}`} of Ashwick, a medieval village, asleep at night.\n` +
-    `What has happened to you lately: ${m.memory.map(x => x.text).join(' ')}\n` + (known ? `What else you know has happened: ${known}.\n` : '') +
+    `What has happened to you lately: ${memText(sim, m)}\n` + (known ? `What else you know has happened: ${known}.\n` : '') +
     `Before tonight, what you wanted from life: ${m.ambition ? m.ambition.text : 'nothing in particular'}.\n` +
     `What is new today: ${fresh.map(x => x.text).join(' ')}\n\n` +
     `In your sleep it comes to you what you want from life. It may be the same as before, changed by what happened, or something else.\n` +
@@ -35,7 +35,7 @@ export function dreamPrompt(sim, a, fresh) {
 // the words of what they've lived (their memory, what they know, the ambition before): what a dream must quote from
 const n = x => (x || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 function quotes(sim, a, because) {
-  const m = mindOf(sim, a.id), facts = new Set(n([a.name, m.memory.map(x => x.text).join(' '), knownText(sim, a.id), m.ambition?.text || ''].join(' ')).split(' '));
+  const m = mindOf(sim, a.id), facts = new Set(n([a.name, memText(sim, m), knownText(sim, a.id), m.ambition?.text || ''].join(' ')).split(' '));
   const w = n(because).split(' ').filter(x => x.length >= 4);
   return w.length >= 3 && w.filter(x => facts.has(x)).length >= 0.8 * w.length;
 }
@@ -59,7 +59,7 @@ export async function dreamNight(sim, opts = {}) {
     const reshaped = was && r.dream === 'changed';
     m.ambition = { text, strength: reshaped ? Math.min(1, was.strength + DREAM.gain) : DREAM.start, since: reshaped ? was.since : sim.t, nights: reshaped ? was.nights + 1 : 1,
       because: r.because, was: [...(was?.was || []), ...(was ? [{ text: was.text, since: was.since, until: sim.t }] : [])].slice(-5) };
-    remember(sim, a.id, `On ${`day ${Math.floor(sim.t / 1440)}`}, in the night, it came to you what you want from life: to ${text}.`);
+    remember(sim, a.id, `On ${when(sim.t)} it came to you in a dream what you want from life: to ${text}.`);
     out.push({ who: a.id, how: reshaped ? 'changed' : 'new', ambition: text, from: was?.text || null, because: r.because });
   });
   // the rest: not dreamed tonight, it fades; and the ambition nudges those with no goal

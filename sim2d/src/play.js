@@ -10,10 +10,9 @@ import { chatSystem, toneNote, takeOffence, leftYou } from './chat.js';
 import { hearChat } from './births.js';
 import { commonText, record } from './ledger.js';
 import { factionsShown } from './factions.js';
-import { remember, stepWithYou } from './minds.js';
+import { remember, stepWithYou, when } from './minds.js';
 import { whoComes, comeNote, noteCame } from './curiosity.js';
 import { threaten, command, silence } from './authority.js';
-const when = t => `day ${Math.floor(t / 1440)}`;
 import { towardYou, noteChat, familiarity } from './familiar.js';
 
 const PLACES = { tavern: 'in the alehouse', chapel: 'in the chapel', manor: 'at the hall', smithy: 'at the smithy', house: 'at home' };
