@@ -18,6 +18,24 @@ export const LLM = {
 };
 const limit = s => typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(s * 1000) : undefined;
 
+// (Uri, 23 Oct: "build cache") answers kept by what was asked. Only a call with a seed is kept: every sim call has one, and
+// asked again with it the model gives the same answer, so a kept answer is the one it would give. Your chats have none (each
+// reply new) and aren't kept. Embeddings are kept text by text. A run asks the same thing again within itself (an embedding
+// above all); a rerun of the same seed, or an A/B arm, asks everything again up to where it parts from the first, which the
+// headless runner keeps on disk (--cache=file; LLM.onKeep is how it hears of a new answer). LLM.cache = null: none kept
+LLM.cache = new Map();
+LLM.hits = 0;
+export function cacheKey(x) {   // (cyrb53 over the request: a key short enough to keep on disk)
+  const str = JSON.stringify(x); let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h2 >>> 0).toString(36) + (h1 >>> 0).toString(36) + str.length.toString(36);
+}
+LLM.cacheMax = 20000;   // (the oldest go past this: an embedding is 8 KB here)
+const keep = (k, v) => { if (!LLM.cache) return; LLM.cache.set(k, v); LLM.onKeep?.(k, v);
+  if (LLM.cache.size > LLM.cacheMax) LLM.cache.delete(LLM.cache.keys().next().value); };
+
 // One Claude call. In the browser it goes through serve.py (/claude/messages), which adds the key; under node (tests)
 // it goes straight to the API with the key from ANTHROPIC_API_KEY or ~/.config/anthropic/key. Returns the text or null.
 async function claude(system, messages, { max_tokens = 160, temperature = 0.8 } = {}) {
@@ -49,6 +67,12 @@ let running = 0;
 // every call's model in order (births-headless --timing: how often a look switches model, each switch a reload on a small card)
 const note = model => { (LLM.trace ||= []).push(model); if (LLM.trace.length > 20000) LLM.trace.splice(0, 10000); };
 function post(body, urgent = false) {
+  const k = LLM.cache && body.options?.seed != null ? cacheKey(body) : null;
+  if (k && LLM.cache.has(k)) { LLM.hits++; return Promise.resolve({ message: { content: LLM.cache.get(k) }, cached: true }); }
+  const r = send(body, urgent);
+  return k ? r.then(x => { if (typeof x?.message?.content === 'string' && !x.error) keep(k, x.message.content); return x; }) : r;
+}
+function send(body, urgent) {
   LLM.busy++;
   return new Promise((resolve, reject) => {
     const job = { body, resolve, reject, model: body.model || LLM.model, urgent, t: Date.now() };
@@ -190,6 +214,19 @@ function count(key, ms, r) {
 }
 const onCpu = () => LLM.embedCpu === true || (LLM.embedCpu === 'auto' && !!loaded && loaded !== LLM.model);
 export async function embed(texts, model = 'mxbai-embed-large') {
+  if (LLM.cache && texts?.length) {   // (kept text by text: only those not seen before are asked)
+    const ks = texts.map(t => cacheKey(['embed', model, t])), miss = [...new Set(texts.filter((t, i) => !LLM.cache.has(ks[i])))];
+    LLM.hits += texts.length - texts.filter((t, i) => !LLM.cache.has(ks[i])).length;
+    if (miss.length) {
+      const got = await embedAsk(miss, model);
+      if (!got || got.length !== miss.length) return null;
+      miss.forEach((t, i) => keep(cacheKey(['embed', model, t]), got[i]));
+    }
+    return ks.map(k => LLM.cache.get(k));
+  }
+  return embedAsk(texts, model);
+}
+async function embedAsk(texts, model) {
   const t0 = Date.now(), who = caller();
   try {
     const url = LLM.url.replace(/api\/chat$/, 'api/embed');
@@ -211,7 +248,7 @@ export async function generate(messages, { format, temperature = 0.7, seed, mode
     // (a thinking model, qwen3: thinking off, or every answer writes its reasoning first, slow and outside the format)
     const m = model || LLM.model;
     const r = await post({ model: m, stream: false, messages, format, ...(/^qwen3|deepseek-r1/.test(m) ? { think: false } : {}), options: { temperature, seed, ...(max ? { num_predict: max } : {}) } });
-    count(`${(model || LLM.model).split(':')[0]} ${who}`, Date.now() - t0, r);
+    if (!r.cached) count(`${(model || LLM.model).split(':')[0]} ${who}`, Date.now() - t0, r);
     if (meta) Object.assign(meta, { inTok: r.prompt_eval_count || 0, outTok: r.eval_count || 0, readMs: (r.prompt_eval_duration || 0) / 1e6, writeMs: (r.eval_duration || 0) / 1e6, loadMs: (r.load_duration || 0) / 1e6 });
     const text = r.message.content.trim();
     return format ? JSON.parse(text) : text;
