@@ -871,7 +871,7 @@ export function planPrompt(sim, id) {
     (Object.keys(DEEDS).length ? `Talk is not the only way: when talking has done what it can, or the matter is a deed, not a word, choose a deed.\n` : '') +
     `Choose your next step, one of:\n${Object.entries(movesNow(sim, id)).map(([k, t]) => `- ${k}: ${t}`).join('\n')}\n` +
     `person: who or what it is aimed at (a name from the villagers${youHere(sim) ? `, or ${YOU_NAME}` : ''}${(MIND.targets?.(sim) || []).length ? `, or one of: ${MIND.targets(sim).join(', ')}` : ''}, or "none"); the move must be the one the step is: ` +
-    `if the step is a hunt, the move is hunt; place: where, if it matters; about: what, in a few words; ` +
+    `if the step is a hunt, the move is hunt; place: where, if it matters; about: what it is about, in a few words that can follow the word "about" (a thing or a matter, not a verb); ` +
     `step: the step in at most 12 words, as you'd put it to yourself ("get Simon to stand with me at the reeve's door").` }];
 }
 // ── the free planner (MIND.planFree). It is told what it is: the planning step of a simulation, not a villager talking; what
@@ -1656,7 +1656,8 @@ async function news(sim, cat, rec, x, y, st, result, goal, opts = {}) {
     st.move === 'question' ? [`${X} questioned ${Y} hard about ${about}${/^admitted/.test(result) ? `, and ${first(sim.agents[y])} ${result}` : ''}`, `What did ${first(sim.agents[x])} want out of ${first(sim.agents[y])}?`]
     : st.move === 'confront' ? [`${X} confronted ${Y} about ${about}`, `Why did ${first(sim.agents[x])} confront ${first(sim.agents[y])}?`]
     : st.move === 'tell' ? [`${X} went to ${Y} about ${about}`, `What did ${first(sim.agents[x])} tell ${first(sim.agents[y])}?`]
-    : st.move === 'ask' ? [`${X} has been asking ${Y} about ${about}`, `Why is ${first(sim.agents[x])} asking about ${about}?`]
+    // (L1: "asking Hereward about for grain", "asking Aelfwynn about to provide grain": the planner's for and to kept as said)
+    : st.move === 'ask' ? [`${X} has been asking ${Y} ${/^(for|to) /i.test(about) ? about : `about ${about}`}`, `Why is ${first(sim.agents[x])} asking about ${about}?`]
     : result === 'agreed' ? [`${Y} has joined ${X} to ${goal.aim}`, `What are ${first(sim.agents[x])} and ${first(sim.agents[y])} planning?`]
     : result === 'refused' ? [`${Y} refused to join ${X} to ${goal.aim}`, `Why did ${first(sim.agents[y])} turn ${first(sim.agents[x])} down?`]
     : [`${X} tried to get ${Y} to ${goal.aim}`, `What is ${first(sim.agents[x])} after?`];
