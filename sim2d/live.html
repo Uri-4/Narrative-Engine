@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashwick live</title>
+<!-- The live map (Uri, 23 Oct: a picture of the test sims): draws the newest headless run from runs/live.json, which
+     births-headless.js writes as it goes. Read-only and no model calls: it only looks. -->
+<style>
+  :root { --bg: #15171c; --panel: #1d2027; --text: #e4e1d8; --dim: #9a978e; --accent: #e8c46a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, sans-serif; }
+  main { display: flex; gap: 16px; padding: 16px; flex-wrap: wrap; }
+  #wrap { flex: 1 1 560px; min-width: 0; }
+  canvas { display: block; image-rendering: pixelated; max-width: 100%; border-radius: 4px; }
+  aside { flex: 1 1 320px; min-width: 0; background: var(--panel); border-radius: 6px; padding: 12px 14px; max-height: calc(100vh - 32px); overflow: auto; }
+  h1 { font-size: 15px; margin: 0 0 4px; }
+  .when { color: var(--accent); font-weight: 600; }
+  .dim { color: var(--dim); }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); margin: 14px 0 6px; }
+  ul { margin: 0; padding-left: 18px; }
+  #feed div { padding: 3px 0; border-bottom: 1px solid #2a2e37; white-space: pre-wrap; word-break: break-word; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <div id="wrap"><canvas id="map"></canvas></div>
+  <aside>
+    <h1 id="run">waiting for a run…</h1>
+    <div><span class="when" id="when"></span> <span class="dim" id="state"></span></div>
+    <h2>Plotlines</h2><ul id="plots"></ul>
+    <h2>Newest first</h2><div id="feed"></div>
+  </aside>
+</main>
+<script type="module">
+import { parseMap, TILE } from './src/map.js';
+import { buildBackground, drawFrame, drawBuildings, drawNames } from './src/render.js';
+const $ = s => document.querySelector(s);
+const map = parseMap(), bg = buildBackground(map);
+const canvas = $('#map'), ctx = canvas.getContext('2d');
+const buf = document.createElement('canvas'); buf.width = bg.width; buf.height = bg.height;
+const bctx = buf.getContext('2d');
+const nobody = { inst: { view: () => ({ dominant: null, held: [] }) } };   // (no belief colours: the run's beliefs aren't sent)
+const lens = { model: 'x', topic: null, selected: -1, pinned: new Set(), focus: null };
+let sim = null, got = 0, lastAt = 0, scale = 1;
+const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+
+function fit() {
+  const dpr = window.devicePixelRatio || 1, w = $('#wrap').clientWidth;
+  const css = Math.max(1, w / bg.width);
+  canvas.style.width = bg.width * css + 'px'; canvas.style.height = bg.height * css + 'px';
+  canvas.width = Math.round(bg.width * css * dpr); canvas.height = Math.round(bg.height * css * dpr);
+  scale = css * dpr; ctx.imageSmoothingEnabled = false;
+}
+addEventListener('resize', fit); fit();
+
+async function poll() {
+  try {
+    const r = await fetch('runs/live.json', { cache: 'no-store' });
+    if (r.ok) {
+      const s = await r.json();
+      if (s.at !== lastAt) { lastAt = s.at; take(s); }
+    }
+  } catch {}
+  setTimeout(poll, 400);
+}
+function take(s) {
+  const before = new Map((sim?.agents || []).map(a => [a.id, a]));
+  const agents = s.agents.map(a => {
+    const p = before.get(a.id);
+    return { ...a, px: p ? p.x : a.x, py: p ? p.y : a.y, inside: map.buildings[a.inside] || null, home: map.buildings[a.home] || null };
+  });
+  const creatures = s.creatures.map((c, k) => { const p = sim?.creatures[k]; return { ...c, px: p ? p.x : c.x, py: p ? p.y : c.y }; });
+  sim = { map, agents, creatures, clock: { hour: s.hour, minute: s.minute }, models: { x: nobody } };
+  got = performance.now();
+  $('#run').textContent = s.run;
+  $('#when').textContent = `day ${s.day} ${String(s.hour).padStart(2, '0')}:${String(s.minute).padStart(2, '0')}`;
+  const age = (Date.now() - s.at) / 1000;
+  $('#state').textContent = (s.live ? 'live' : 'replaying') + (age > 30 ? ` · no news for ${Math.round(age)} s` : '');
+  $('#plots').innerHTML = s.plots.length ? s.plots.map(p => `<li>${esc(p.aim)} <span class="dim">(${p.n})</span></li>`).join('') : '<li class="dim">none</li>';
+  $('#feed').innerHTML = s.feed.slice().reverse().map(l => `<div>${esc(l.trim())}</div>`).join('');
+}
+function frame() {
+  if (sim) {
+    const alpha = Math.min(1, (performance.now() - got) / 400);
+    drawFrame(bctx, bg, sim, lens, alpha);
+    ctx.drawImage(buf, 0, 0, canvas.width, canvas.height);
+    drawBuildings(ctx, sim, scale);
+    drawNames(ctx, sim, lens, alpha, scale);
+  } else ctx.drawImage(bg, 0, 0, canvas.width, canvas.height);
+  requestAnimationFrame(frame);
+}
+poll(); frame();
+</script>
+</body>
+</html>
