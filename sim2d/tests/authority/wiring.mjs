@@ -72,16 +72,18 @@ await command(sim, priest.id, priest.id, 'judging disputes');
 check('...until the priest takes judging for himself, and then he may', holderOf(sim, 'judge') === priest.id && DEEDS.judge.who(sim, priest.id));
 
 console.log('the planner reaches it (a stand-in model)');
-let asked = '';
+let asked = '', read = '';
 const srv = http.createServer((rq, rs) => { let b = ''; rq.on('data', c => b += c); rq.on('end', () => { const j = JSON.parse(b), p = j.format?.properties || {};
   const fill = s => s.type === 'object' ? Object.fromEntries(Object.entries(s.properties).map(([k, v]) => [k, fill(v)])) : s.enum ? s.enum.at(-1) : s.type === 'boolean' ? false : '';
-  if (p.move) asked = j.messages[0].content;
-  const out = p.move ? { thinking: 'He must answer before all.', move: 'judge', person: Y.name, place: 'none', about: 'threatening Wulfric at bladepoint', step: `have ${Y.name.split(' ')[0]} judged`, verdict: 'guilty' } : fill(j.format || { type: 'object', properties: {} });
+  // (MIND.planFree: the planner says what they do, and is asked the verdict; the reader, with the sim's moves, gives the move)
+  if (p.action) asked = j.messages[0].content; if (p.move) read = j.messages[0].content;
+  const out = p.action ? { thinking: 'He must answer before all.', action: `have ${Y.name.split(' ')[0]} judged before the village`, verdict: 'guilty' }
+    : p.move ? { move: 'judge', person: Y.name, about: 'threatening Wulfric at bladepoint', step: `have ${Y.name.split(' ')[0]} judged` } : fill(j.format || { type: 'object', properties: {} });
   rs.end(JSON.stringify({ message: { content: JSON.stringify(out) } })); }); });
 await new Promise(ok => srv.listen(0, '127.0.0.1', ok)); LLM.url = `http://127.0.0.1:${srv.address().port}/api/chat`;
 mindOf(sim, priest.id).goal = { aim: `see ${Y.name.split(' ')[0]} answer before the village`, strength: 0.9, t: sim.t };
 sim.planQueue = new Map([[priest.id, 'new goal']]);
 const n0 = sim.ledger.length; await runPlans(sim, {}); srv.close();
-check('the holder\'s planner is offered the judge move and asked a verdict', /- judge: have \{person\}|- judge: have/.test(asked) && /verdict:/.test(asked));
+check('the holder\'s planner is asked a verdict, and its words read as the judge move', /- judge: have/.test(read) && /verdict:/.test(asked));
 check('the step it chose is carried out: a judgment', sim.ledger.slice(n0).some(e => e.kind === 'judge' && e.text.includes(`judged ${Y.name} guilty`)), sim.ledger.slice(n0).map(e => e.text).join(' | '));
 console.log(fails ? `${fails} failed` : 'all passed'); process.exit(fails ? 1 : 0);

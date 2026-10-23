@@ -18,7 +18,8 @@ let plan = null;
 const srv = http.createServer((q, r) => { let b = ''; q.on('data', c => b += c); q.on('end', () => { const j = JSON.parse(b), p = j.format?.properties;
   const fill = s => s.type === 'object' ? Object.fromEntries(Object.entries(s.properties).map(([k, v]) => [k, fill(v)])) : s.enum ? s.enum.at(-1) : s.type === 'boolean' ? false : '';
   if (q.url.endsWith('/embed')) return r.end(JSON.stringify({ embeddings: j.input.map(() => [1, 0, 0]) }));
-  const out = p?.move ? plan : p ? fill(j.format) : /first copy the exact words/.test(j.messages.at(-1).content) ? '1. none\n2. none' : 'Stranger, they say you have been asking about the salt cart. Why?';
+  // (MIND.planFree: the planner says it in words, the reader gives the move)
+  const out = p?.action ? { reason: '', thinking: '', action: plan.step } : p?.move ? plan : p ? fill(j.format) : /first copy the exact words/.test(j.messages.at(-1).content) ? '1. none\n2. none' : 'Stranger, they say you have been asking about the salt cart. Why?';
   r.end(JSON.stringify({ message: { content: typeof out === 'string' ? out : JSON.stringify(out) } })); }); });
 await new Promise(ok => srv.listen(0, '127.0.0.1', ok)); LLM.url = `http://127.0.0.1:${srv.address().port}/api/chat`;
 MIND.on = true;

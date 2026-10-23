@@ -43,7 +43,7 @@ const s0 = m.ambition.strength; out = await night();
 check('dreamed again: stronger', m.ambition.strength > s0 && m.ambition.nights === 2 && out.find(d => d.who === A.id)?.how === 'kept', m.ambition.strength);
 check('strong enough, and no goal: it nudges them (theirs to take up)', sim.eventNudges?.[A.id]?.dream && sim.eventNudges[A.id].aim === m.ambition.text);
 check('...said in their prompt as the ambition, not again as a nudge', !/Some in your place would want to make the steward/.test(mindText(sim, A)));
-check('...and in their planning', (m.goal = { aim: 'x', strength: 0.6, t: sim.t }, planPrompt(sim, A.id)[0].content.includes('What you want from life: to make the steward pay back')));
+check('...and in their planning', (m.goal = { aim: 'x', strength: 0.6, t: sim.t }, /What you want from life: (to )?make the steward pay back/.test(planPrompt(sim, A.id)[0].content)));
 m.goal = null;
 lived('On day 4 Hild said the steward answers only to the lord.');
 dream = { because: 'the steward answers only to the lord', dream: 'changed', ambition: 'make the lord himself hear what the steward took' };

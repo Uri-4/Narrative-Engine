@@ -294,7 +294,7 @@ for (let i = 0; i < days * 1440; i++) {
     for (const c of await settleFamilies(sim, cat)) log(`   ⇒ ${c.outcome.padEnd(9)} ${name(c.by)}: "${c.label}"  [settled: ${c.child ? `a ${c.child.rel} child meme of ${c.child.parent}` : c.why}]`);
     const lookT2 = Date.now();
     for (const x of await runPlans(sim, { seed, cat })) log(`   ✎ ${cat.when(sim.t)} ${name(x.who)} ` + (x.split ? `⚡ broke away from ${name(x.from)}'s plotline` : x.follows != null ? `⚡ follows ${name(x.follows)}` : x.doubts != null ? `doubts ${name(x.doubts)}'s way` : x.outcome ? `★ got what they wanted: ${x.outcome}`
-      : x.objective ? `${x.status === 'got' ? '✓ got' : '✗ lost'}: ${x.objective}` : x.newObjective ? `now works toward: ${x.newObjective}` : x.trivialObjective ? `objective not taken (only someone knowing): ${x.trivialObjective}` : `plans (${x.why}): ${x.step.move} · ${x.step.text}`));
+      : x.objective ? `${x.status === 'got' ? '✓ got' : '✗ lost'}: ${x.objective}` : x.newObjective ? `now works toward: ${x.newObjective}` : x.trivialObjective ? `objective not taken (only someone knowing): ${x.trivialObjective}` : x.step ? `plans (${x.why}): ${x.step.move} · ${x.step.text}` : JSON.stringify(x)));
     // every plot at every look, for a log viewer (Uri, 21 Oct, relayed: runwatch.py can't follow plots from the day summary):
     // ═ plots day D HH:MM · p1 "aim" lead NAME · 3 with: A, B, C · 1 against: D · open | split from p2 | ended: met | came to nothing; p2 …
     // (the open ones, and those that ended since the last look; "against" are the members of plots standing against it)
