@@ -15,6 +15,7 @@ for (let s = 0; !existsSync(f); s++) { if (existsSync(`${dir}/ENDED`)) { console
 await new Promise(r => setTimeout(r, 300));
 const t = JSON.parse(readFileSync(f, 'utf8')), cut = (x, k) => x.length > k ? x.slice(0, k) + '…' : x;
 console.log(`TURN ${n} · ${t.time}`);
+if (t.came) console.log(`${t.came.by} comes up to you and says: "${cut(t.came.says, 240)}"  (answer them: N "${t.came.by.split(' ')[0]}" "line")`);
 for (const s of t.last?.said || []) console.log(`last, ${t.last.to?.split(' ')[0]}: "${cut(s.them, 220)}"`);
 if (t.last?.did) console.log(`last: ${t.last.text}`);
 console.log('talk of the village: ' + t.saying.slice(0, 5).map(x => cut(x, 90)).join(' | '));

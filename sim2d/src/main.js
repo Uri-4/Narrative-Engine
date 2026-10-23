@@ -12,7 +12,8 @@ import { nameIn, tellName } from './pcname.js';
 import { chatSystem, toneNote, takeOffence, leftYou, GRUDGE, grudgeOf, walkOffAt } from './chat.js';
 import { Catalogue } from './catalogue.js';
 import { BIRTH, voice, wantsVoice, capture, hearChat, settleFamilies } from './births.js';
-import { MIND, mindOf, goalPull, updateMinds, runPlans, standingOf } from './minds.js';
+import { MIND, mindOf, goalPull, updateMinds, runPlans, standingOf, stepWithYou } from './minds.js';
+import { whoComes, comeNote, noteCame } from './curiosity.js';
 import { isCommon } from './ledger.js';
 import { WORLD, createWorld } from './world/world.js';
 import { describeDisposition } from './dispositions.js';
@@ -48,6 +49,7 @@ const lens = { model: 0, topic: SCENARIO.topics[0].id, selected: -1, pinned: new
 let playing = false, speed = 1, acc = 0, hover = null, chartsDirty = true, showNames = true;
 let buildingCycle = { building: null, index: -1 };
 const chats = new Map();
+let coming = null, lastComeLook = -1e9;   // (curiosity.js: the one walking over to you, and when it was last looked for)
 const queueCap = () => Math.max(1, Math.min(20, Number($('#queue-cap').value) || 3));
 // belief births: voiced conversations queue up here; the clock keeps running while the LLM works
 let cat, voiceRng, talkQueue = [], voicing = false, birthsOn = false, epoch = 0, topicCount = 0, catDirty = true;
@@ -115,6 +117,7 @@ function reset(days = 390 / 1440) {
   mindsDue = false; nextMinds = Math.ceil((sim.t + 1) / MIND.every) * MIND.every; mindsSig = '';
   sim.extraPull = (a, t) => goalPull(sim, a, t);
   sim.cat = cat;   // (deeds and deaths are news)
+  sim.hasPlayer = true; coming = null; lastComeLook = -1e9;   // (curiosity.js: villagers may come up to you)
   if (WORLD.on) { sim.world = createWorld(sim); sim.world.setPlayer(you); you.hp = you.maxHp; you.down = false; } updateHud();   // creatures, the stranger, bodies: placed at the start; you can fight them
   // with nothing to start from, nothing happens unless conversations can make beliefs
   if (!scenario.claims.length && !$('#births-on').checked) { $('#births-on').checked = true; $('#births-on').dispatchEvent(new Event('change')); }
@@ -1084,7 +1087,7 @@ function talkTo(a) {
 // ---------- in-game chat ----------
 function gameChatLines(a) {
   const first = a.name.split(' ')[0];
-  return (chats.get(a.id) || []).slice(-8).map(m => m.role === 'user' ? `<p class="you">You: ${esc(m.content)}</p>` : `<p><b>${esc(first)}:</b> ${esc(m.content)}</p>`).join('');
+  return (chats.get(a.id) || []).filter(m => !(m.role === 'user' && /^\(You have (come up to|sought out) the stranger/.test(m.content))).slice(-8).map(m => m.role === 'user' ? `<p class="you">You: ${esc(m.content)}</p>` : `<p><b>${esc(first)}:</b> ${esc(m.content)}</p>`).join('');
 }
 function openGameChat(a) {
   const box = $('#game-chat');
@@ -1187,6 +1190,31 @@ function uiUpdate() {
   // threw the panel back to the top whenever a conversation, yours included, opened a question.
   if (sim.topics.length !== topicCount) { topicCount = sim.topics.length; buildTopics(); refreshRumourOptions(); }
 }
+// (curiosity.js, PROPOSED) a villager drawn to you: looked for every half sim hour by day while you talk with no one; they walk
+// to you (a.steer, after you as you move), give up after two sim hours, and on reaching you open the talk with their own words
+function comeLook() {
+  if (coming) {
+    const a = sim.agents[coming.id], quit = () => { if (a?.steer?.key === 'you') a.steer = null; coming = null; };
+    if (!a || a.gone || (you.talking >= 0 && you.talking !== a.id) || sim.t - coming.t > 120) return quit();
+    if (Math.hypot(a.x - you.x, a.y - you.y) <= YOU_REACH) { const c = coming; quit(); comesUp(a, c); return; }
+    a.steer = { key: 'you', tile: Math.round(you.y) * sim.map.W + Math.round(you.x) };
+    return;
+  }
+  const h = Math.floor(sim.t / 60) % 24;
+  if (you.talking >= 0 || sim.t - lastComeLook < 30 || h < 7 || h >= 20) return;
+  lastComeLook = sim.t;
+  const c = whoComes(sim, cat, x => (x.busy > 0 && x.talkingWith >= 0) || !!x.steer || !!x.fight || !!x.leaving);
+  if (c) { coming = { ...c, t: sim.t }; noteCame(sim, c.id); }
+}
+async function comesUp(a, c) {
+  talkTo(a);
+  const hist = chats.get(a.id) || [], first = a.name.split(' ')[0]; chats.set(a.id, hist);
+  const says = await villagerReply(a, chatSystem(sim, cat, a, { where: whereText(a), turns: hist.length / 2 }), hist, comeNote(sim, c));
+  if (!says || says === '...') return;
+  if ($('#game-chat').dataset.id == a.id) { $('#game-chat-log').insertAdjacentHTML('beforeend', `<p class="muted"><i>${esc(first)} came up to you.</i></p><p><b>${esc(first)}:</b> ${esc(says)}</p>`); $('#game-chat-log').scrollTop = 1e9; }
+  if (c.step) stepWithYou(sim, a.id);
+  hearChat(sim, cat, a, ['', says]).then(() => { chartsDirty = true; updateCards(); });
+}
 let last = performance.now(), lastUi = 0, lastHistory = 0;
 function frame(now) {
   const dt = Math.min(0.1, (now - last) / 1000);
@@ -1213,7 +1241,8 @@ function frame(now) {
   // whoever you're talking to stays with you, whatever the sim speed (the user, 17 Oct): held every frame, not for a
   // number of sim minutes that ran out in a blink at speed
   if (you.talking >= 0) { const t = sim.agents[you.talking]; if (t && !t.gone) { t.busy = Math.max(t.busy, 1e6); t.talkingWith = -1; } }
-  if (you.talking >= 0 && sim.agents[you.talking].busy > 0 && Math.hypot(sim.agents[you.talking].x - you.x, sim.agents[you.talking].y - you.y) > YOU_REACH + 1) leaveTalk();   // walked off (the window stays)
+  if (you.talking >= 0 && sim.agents[you.talking].busy > 0 && Math.hypot(sim.agents[you.talking].x - you.x, sim.agents[you.talking].y - you.y) > YOU_REACH + 1) leaveTalk();
+  if (playing) comeLook();   // (curiosity.js) someone drawn to you walks over   // walked off (the window stays)
   if (playing || needsDraw || now - lastDraw > 500) {
     needsDraw = false; lastDraw = now;
     drawFrame(bctx, bg, sim, lens, alpha);

@@ -11,6 +11,8 @@ for (let n = 0; ; n++) {
   for (let s = 0; !existsSync(f); s++) { if (s > 36000 * 6) process.exit(0); await new Promise(r => setTimeout(r, 100)); }   // (every 0.1 s)
   await new Promise(r => setTimeout(r, 50));
   const t = JSON.parse(readFileSync(f, 'utf8'));
+  // (curiosity.js) someone came up to you and spoke first: answer them
+  if (t.came) { const say = ['Good day to you. What brings you to me?', 'What else have you heard?']; writeFileSync(`${dir}/move-${n}.json`, JSON.stringify({ to: t.came.by, say })); console.log(`${t.time} ← ${t.came.by} came up: ${t.came.says}`); continue; }
   // what it was just told: the claims of the last talk, newest first
   for (const s of t.last?.said || []) for (const c of s.claims || []) { const l = c.replace(/^\w+: /, ''); if (l && !/^(vague|rejected)/.test(c)) heard.unshift(l); }
   heard = [...new Set(heard)].slice(0, 6);

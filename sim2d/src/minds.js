@@ -24,6 +24,10 @@ import { sanityText } from './sanity.js';
 import { drinkText } from './drink.js';
 import { heftOf, isLord } from './lord.js';
 import { MEME, planCharge, pull, chargeLook, progressPull, moodPull } from './memes.js';
+import { CURIOUS } from './curiosity.js';
+// (curiosity.js, PROPOSED) the planner may name you, the player, as the one a talk step goes to: they come to you at a player turn
+const YOU_NAME = 'the stranger in the blue cloak', YOU = { id: 'you', name: YOU_NAME };
+const youHere = sim => CURIOUS.on && !!sim.hasPlayer;
 // (a setting from the environment when run under node; none in the browser, where `process` doesn't exist: the lab didn't load from
 // 21 Oct, ba02f10, to the 22 Oct sweep)
 const env = k => typeof process !== 'undefined' ? process.env[k] : undefined;
@@ -177,6 +181,7 @@ export function mindText(sim, a) {
   if (n && !(n.from && sim.baseClaims.get(n.from)?.gone)) out.push(n.event ? `${n.why}. Some in your place would want to ${n.aim}.` : `You are sure that ${n.why.replace(/\.$/, '')}. Some who think so want to ${n.aim}.`);   // (no "say so": the wording alone steers the model, the user, 19 Oct)
   if (m.side?.length) out.push(`You also mean to ${m.side.map(x => x.aim).join(', and to ')}, when you can.`);   // (side aims)
   if (sim.foodText) out.push(sim.foodText(a));   // their household's grain, the food-rent, their hunger, the village's (food.js)
+  if (sim.authText?.(a)) out.push(sim.authText(a));   // a grudge they bear for a threat (authority.js)
   if (m.memory.length) out.push(`Lately: ${m.memory.map(x => x.text).join(' ')}`);
   const known = knownText(sim, a.id);
   if (known) out.push(`What you know has happened: ${known}.`);
@@ -218,6 +223,9 @@ export function departed(sim, id, how) {
   sim.planQueue?.delete(id);
   // (a step that names them can't be done now: planned again at the next look, not left to go stale for a day)
   for (const [k, o] of Object.entries(sim.mind || {})) if (o.goal?.step?.status === 'open' && o.goal.step.person === id) needPlan(sim, +k, `${first(sim.agents[id])} is gone`);
+  // (PROPOSED, authority.js silence) quiet kept under their threat is theirs to break now
+  for (const [k, S] of Object.entries(sim.secrets || {})) for (const [t, s] of Object.entries(S)) if (s.by === id) {
+    delete S[t]; remember(sim, +k, `On ${when(sim.t)} ${sim.agents[id].name} ${GONE_SAID[how] || `was gone (${how})`}, and with them the threat that kept you quiet.`); }
   if (!g) return;
   if (g.plot) leavePlot(sim, id, g.plot, how, GONE_SAID[how] || `is gone (${how})`);
   (sim.goalsDone ||= []).push({ t: sim.t, who: id, aim: g.aim, how, met: false, plot: g.plot, objectives: g.objectives });
@@ -760,7 +768,8 @@ export function planPrompt(sim, id) {
     ((m.moves || []).slice(-2).length === 2 && m.moves.at(-1) === m.moves.at(-2) ? `Your last two steps were both "${m.moves.at(-1)}": unless it is plainly working, try another way.\n` : '') +
     (knownText(sim, id) ? `What else you know has happened: ${knownText(sim, id)}.\n` : '') +
     (sim.foodText ? `${sim.foodText(a, true)}\n` : '') + (hungry(sim, id) && sim.foodPublic ? `${sim.foodPublic()}\n` : '') +   // (f1: the planner never saw the house's grain, and no food deed was ever chosen)
-    `Villagers: ${people}.\n` + (goneText(sim) ? `No longer in Ashwick: ${goneText(sim)}.\n` : '') + '\n' +
+    (sim.authText?.(a) ? `${sim.authText(a)}\n` : '') +   // (a grudge for a threat: authority.js)
+    `Villagers: ${people}.\n` + (youHere(sim) ? `Also in Ashwick: ${YOU_NAME}, not of the village.\n` : '') + (goneText(sim) ? `No longer in Ashwick: ${goneText(sim)}.\n` : '') + '\n' +
     // (alone only: with the push at fewer than 3, the planner chose "convince" every time, even with a deed to hand)
     (g.group && withMe.length < 1 ? `This needs others, and you have no one with you: ` +
       `unless something more pressing has happened, your next step is to convince someone to join you` +
@@ -768,13 +777,13 @@ export function planPrompt(sim, id) {
     (withMe.length >= 2 ? `You have ${withMe.length} with you: enough to act now, not just gather more.\n` : '') +
     (Object.keys(DEEDS).length ? `Talk is not the only way: when talking has done what it can, or the matter is a deed, not a word, choose a deed.\n` : '') +
     `Choose your next step, one of:\n${Object.entries(movesNow(sim, id)).map(([k, t]) => `- ${k}: ${t}`).join('\n')}\n` +
-    `person: who or what it is aimed at (a name from the villagers${(MIND.targets?.(sim) || []).length ? `, or one of: ${MIND.targets(sim).join(', ')}` : ''}, or "none"); the move must be the one the step is: ` +
+    `person: who or what it is aimed at (a name from the villagers${youHere(sim) ? `, or ${YOU_NAME}` : ''}${(MIND.targets?.(sim) || []).length ? `, or one of: ${MIND.targets(sim).join(', ')}` : ''}, or "none"); the move must be the one the step is: ` +
     `if the step is a hunt, the move is hunt; place: where, if it matters; about: what, in a few words; ` +
     `step: the step in at most 12 words, as you'd put it to yourself ("get Simon to stand with me at the reeve's door").` }];
 }
 const planSchema = (sim, deep, id) => ({ type: 'object', properties: {
   ...(deep ? { thinking: { type: 'string' } } : {}),
-  move: { type: 'string', enum: Object.keys(movesNow(sim, id)) }, person: { type: 'string', enum: [...new Set([...sim.agents.filter(x => !x.gone && x.role !== 'child').map(x => x.name), ...(MIND.targets?.(sim) || []), 'none'])] },
+  move: { type: 'string', enum: Object.keys(movesNow(sim, id)) }, person: { type: 'string', enum: [...new Set([...sim.agents.filter(x => !x.gone && x.role !== 'child').map(x => x.name), ...(youHere(sim) ? [YOU_NAME] : []), ...(MIND.targets?.(sim) || []), 'none'])] },
   place: { type: 'string', enum: [...PLACES, 'none'] }, about: { type: 'string' }, step: { type: 'string' } },
   required: [...(deep ? ['thinking'] : []), 'move', 'person', 'place', 'about', 'step'] });
 // ── the objective: one thing that must come true next to bring the outcome closer (a state of affairs, not an action).
@@ -888,8 +897,9 @@ const g0 = (sim, id) => mindOf(sim, id).goal;
 const TALK_WORDS = [[/^(convince|persuade|urge|beg|plead with|win over|get \w+( \w+)? to)\b/i, 'convince'], [/^(ask|find out)\b/i, 'ask'],
   [/^confront\b/i, 'confront'], [/^question\b/i, 'question'], [/^(tell|warn|explain|talk|speak|discuss)\b/i, 'tell']];
 function planTalk(sim, id, r) {
-  const person = sim.agents.find(x => x.name === r.person && x.id !== id);
+  const person = r.person === YOU_NAME && youHere(sim) ? YOU : sim.agents.find(x => x.name === r.person && x.id !== id);
   if (TALK_MOVES.has(r.move) && !person) return null;   // a talk step needs someone to talk to (checked first: run v21-seek-i crashed)
+  if (person === YOU && r.move === 'convince') return null;   // (you join no plotline: asked, told, confronted or questioned only)
   // asked within the day with no answer: Emma asked Wat 8 times running on run v21-seek-d
   if (r.move === 'convince' && sim.t - (mindOf(sim, id).asked?.[person.id] ?? -1e9) < 1440) return null;
   // the same step with the same person as the one just done ends the goal (Piers, Tom and Osric asked Alice the same
@@ -906,7 +916,7 @@ function planTalk(sim, id, r) {
   if (r.move === 'convince' && plot && (plot.members[person.id] || plot.refused?.[person.id] != null)) return null;   // already in, or said no
   // never recruit the one the goal is aimed at (Geoffrey "convinced" Lettice to join making Lettice care, run v21-seek-h)
   const tgt = mindOf(sim, id).goal.target;
-  if (r.move === 'convince' && tgt && new RegExp(`\\b${first(person)}\\b`, 'i').test(tgt)) return null;
+  if (r.move === 'convince' && tgt && person !== YOU && new RegExp(`\\b${first(person)}\\b`, 'i').test(tgt)) return null;
   return { move: r.move, person: person?.id ?? null, place: r.place === 'none' ? null : r.place, about: r.about?.trim() || '', text: r.step.trim().replace(/\.$/, ''), t: sim.t, status: 'open' };
 }
 // a goal is over: remembered by its holder (and, for a plot's starter, by every member: the plot ends)
@@ -1155,7 +1165,7 @@ export async function runPlans(sim, opts = {}) {
       m.goal.step = st; out.push({ who: id, why, step: st });
       (m.moves ||= []).push(st.move); if (m.moves.length > 6) m.moves.shift();   // (34 of 38 steps were "confront" on run w2)
       // a talk step: go and find them (village.js), for up to a day
-      if (TALK_MOVES.has(st.move)) sim.agents[id].seek = { target: st.person, until: sim.t + 1440 };
+      if (TALK_MOVES.has(st.move) && st.person !== 'you') sim.agents[id].seek = { target: st.person, until: sim.t + 1440 };   // (to you: they come at a turn, curiosity.js)
       else if (st.deed) deeds.push([id, st]);   // the world carries it out, and calls deedDone (a food deed asks the other first: food.js): below
     }
   }
@@ -1163,6 +1173,16 @@ export async function runPlans(sim, opts = {}) {
   for (const [id, st] of deeds) if (mindOf(sim, id).goal?.step === st && !sim.agents[id].gone) await DEEDS[st.move].begin(sim, id, st);
   for (const id of later) needPlan(sim, id, 'setback');
   return out;
+}
+// (curiosity.js, PROPOSED) a step that was to go to you, done at a player turn or in the lab: remembered with what you said back,
+// and planned on from there
+export function stepWithYou(sim, id, words = '') {
+  const st = sim.mind?.[id]?.goal?.step;
+  if (st?.status !== 'open' || st.person !== 'you') return false;
+  st.status = 'done'; st.done = sim.t; sim.agents[id].seek = null;
+  remember(sim, id, `On ${when(sim.t)} you ${st.text.replace(/^./, c => c.toLowerCase())}${words ? `: the stranger said: "${words.split(/\s+/).slice(0, 30).join(' ')}"` : ''}.`);
+  needPlan(sim, id, 'step done');
+  return true;
 }
 // should this meeting be voiced because one of them has a step naming the other?
 export function stepMeeting(sim, e) {
@@ -1308,7 +1328,7 @@ export function slips(sim, rec) {
 async function stepOutcome(sim, rec, opts, cat) {
   for (const [x, y] of [[rec.a, rec.b], [rec.b, rec.a]]) {
     const m = mindOf(sim, x), st = m.goal?.step;
-    if (st?.status !== 'open' || st.person !== y || !TALK_MOVES.has(st.move)) continue;
+    if (st?.status !== 'open' || st.person !== y || !TALK_MOVES.has(st.move) || !sim.agents[y]) continue;   // (a step to you: stepWithYou, curiosity.js)
     const X = sim.agents[x], Y = sim.agents[y];
     st.status = 'done'; st.done = sim.t; X.seek = null;
     let result = '';

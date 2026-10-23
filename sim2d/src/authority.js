@@ -13,9 +13,10 @@
 //    out, anyone may start giving orders, and the village decides whether to obey.
 // Every number here is a PLACEHOLDER (Uri owns them).
 import { DEEDS, MIND, mindOf, deedDone, remember, nudge } from './minds.js';
-import { record } from './ledger.js';
+import { record, know } from './ledger.js';
 import { makeRng, hashSeed } from './rng.js';
 import { generate } from './llm.js';
+import { closestTopic } from './catalogue.js';
 
 export const AUTH = {
   on: true,
@@ -26,6 +27,11 @@ export const AUTH = {
   grudgeDrive: 0.35,      // how hard one threat pushes the victim toward making the threatener answer; each more adds this (PLACEHOLDER)
   // obeying an order under a power held by someone who isn't the lord: logistic(k · (loyalty·w + law·w + fear − mid)) (PLACEHOLDER)
   obey: { k: 5, loyalty: 0.5, law: 0.5, fear: 0.6, agreed: 0.4, mid: 0.45 },   // (agreed: one who said they'd obey)
+  // (22 Oct, PROPOSED, awaiting Uri's yes: branch authority-wiring) what being silenced, a grudge and the judging power do
+  silence: true,          // one made to keep quiet at bladepoint keeps quiet as a secret is kept (minds.js): silence()
+  silenceMatch: 0.3,      // ...on the question the demand's words fit this well, when the threatener has no goal's question (PLACEHOLDER)
+  grudgeTold: true,       // a grudge is in its bearer's prompt, in talk and in planning, for as long as they bear it (not only its nudge's days)
+  judging: true,          // the holder of judging may have someone judged before the village: the judge deed, judgeBefore()
   powers: {
     prices: { gate: 'steward', text: "the hall's grain price", carry: "sets the hall's grain price" },
     rent: { gate: 'steward', text: 'the food-rent', carry: 'collects the food-rent' },
@@ -70,6 +76,36 @@ function grudge(sim, victim, doer, what) {
     event: true, group: true, target: doer === 'you' ? null : name(sim, doer), drive: Math.min(1, AUTH.grudgeDrive * g.n + 0.2) });
 }
 export const grudgeText = (sim, id) => Object.entries(sim.grudges?.[id] || {}).map(([d, g]) => `You bear ${d === 'you' ? 'the stranger in the blue cloak' : sim.agents[d].name} a grudge: they threatened you${g.n > 1 ? ` ${g.n} times` : ''}.`).join(' ');
+const nearby = (sim, x, ...not) => sim.agents.filter(o => !o.gone && o.id !== x && !not.includes(o.id) && Math.hypot(o.x - sim.agents[x].x, o.y - sim.agents[x].y) < (MIND.witnessRadius || 6)).map(o => o.id);
+
+// ── silence (PROPOSED): one made at bladepoint to keep quiet keeps quiet as a secret is kept (minds.js keepSecret): their view on
+// the matter isn't passed on in talk (sim.js), their prompt says they keep it to themselves, and it may still slip (minds.js
+// slips, the more in drink). The matter is the question the threatener's goal is about, else the one the demand's words fit
+// (AUTH.silenceMatch); the threat itself is kept quiet too. It holds while the threatener is in Ashwick (minds.js departed).
+// Nothing rolled: what they say is theirs. Returns the questions kept quiet
+const quietAbout = demand => (demand || '').replace(/^.*?\b(?:quiet|silent|silence|say nothing|tell no one|never speak|hold (?:your|their) tongue)\b\s*(?:about|of|on|over)?\s*/i, '').replace(/\.$/, '') || 'it';
+export function silence(sim, to, by, e, demand) {
+  if (!AUTH.silence || to === 'you') return [];
+  const S = ((sim.secrets ||= {})[to] ||= {}), lens = (sim.models.find(m => m.def.id === sim.lens) || sim.models[0]).inst, kept = [], about = quietAbout(demand);
+  const own = by !== 'you' && mindOf(sim, by).goal?.topic, fit = !own && sim.cat ? closestTopic(sim, sim.cat, about) : null;
+  const topic = [own, fit && fit.score >= AUTH.silenceMatch ? fit.topic : null].find(t => t && sim.topics.some(x => x.id === t && !x.open));
+  if (topic) { S[topic] = { entry: e?.id ?? null, claim: lens.view(to, topic).dominant || null, text: `${name(sim, by)} made you swear at bladepoint to keep quiet about ${about}`, t: sim.t, by }; kept.push(topic); }
+  const tt = e?.claim && sim.baseClaims.get(e.claim)?.topic;
+  if (tt && !S[tt]) { S[tt] = { entry: e.id, claim: e.claim, text: `${name(sim, by)} threatened you at bladepoint`, t: sim.t, by }; kept.push(tt); }
+  if (e?.known?.[to]) e.known[to].secret = true;
+  return kept;
+}
+
+// ── judging (PROPOSED): the holder of the power has the priest judge someone before the village, the verdict theirs to set. A
+// public act: the whole village knows it was done (the ledger, so the setting), the news is born into those there and spreads,
+// on a question of its own ("Was the judgment of X just?"): whether X did it stays belief. One judged guilty is nudged to clear
+// their name (whether they try is theirs). An aim like "see X answer for it" may then be met, by the planner's own reading
+// of what they know (minds.js planObjective)
+export function judgeBefore(sim, by, who, about, verdict) {
+  const gk = sim.agents.find(a => !a.gone && a.role === AUTH.powers.judge.gate), v = verdict === 'not guilty' ? 'not guilty' : 'guilty';
+  const what = (about || 'the matter').replace(/^(on|about|for|of|over)\s+/i, '').replace(/\.$/, '');
+  return { verdict: v, text: `${name(sim, gk.id)} judged ${name(sim, who)} ${v} of ${what}${by === gk.id ? '' : `, at ${name(sim, by)}'s word`}` };
+}
 
 // ── at bladepoint
 function force(sim, id) {
@@ -170,8 +206,20 @@ export function registerAuthority(sim) {
       begin(sim, id, st) {
         if (st.person == null || sim.agents[st.person]?.gone) return;
         const r = threaten(sim, id, st.person, st.about || st.text || 'do as told');
-        const seen = sim.agents.filter(o => !o.gone && o.id !== id && o.id !== st.person && Math.hypot(o.x - sim.agents[id].x, o.y - sim.agents[id].y) < (MIND.witnessRadius || 6)).map(o => o.id);
-        deedDone(sim, id, { text: r.text, did: [id], to: [st.person], saw: seen, result: r.yes ? 'complied' : 'refused' });
+        const seen = nearby(sim, id, st.person);
+        const e = deedDone(sim, id, { text: r.text, did: [id], to: [st.person], saw: seen, result: r.yes ? 'complied' : 'refused' });
+        if (r.yes && r.kind === 'quiet') silence(sim, st.person, id, e, st.about || st.text);
+      } },
+    // (PROPOSED) the holder of judging has someone judged before the village; the verdict is the planner's answer (below)
+    judge: { text: 'have {person} judged before the village on {about}: the priest gives the verdict you set, at your word', target: 'person',
+      who: (sim, id) => AUTH.judging && holderOf(sim, 'judge') === id && !!gatekeeper(sim, 'judge'),
+      begin(sim, id, st) {
+        if (st.person == null || sim.agents[st.person]?.gone || !gatekeeper(sim, 'judge')) return;
+        const r = judgeBefore(sim, id, st.person, st.about || st.text, sim.verdictOf?.[id]), who = st.person;
+        const e = deedDone(sim, id, { text: r.text, did: [id], to: [who], saw: nearby(sim, id, who), level: 'goal', result: r.verdict,
+          question: `Was the judgment of ${first(sim, who)} just?` });
+        for (const a of sim.agents) if (!a.gone && a.role !== 'child') know(e, a.id, 'heard', sim.t);   // (before the village: all know it was done)
+        if (r.verdict === 'guilty') nudge(sim, who, { aim: `clear ${name(sim, who)}'s name`, why: r.text, event: true, group: true });
       } },
     command: { spoken: true, text: "give {person} an order as one who rules here: to carry out or obey your word on {about} (the hall's grain price, the food-rent, judging); they may obey or refuse", target: 'person',
       // (a holder of a power, or anyone once the lord is gone: after an expulsion someone may start giving orders)
@@ -185,6 +233,12 @@ export function registerAuthority(sim) {
   // who holds what, in the planner of anyone who holds a power or once the lord is gone (no extra answer asked)
   (sim.planExtras ||= []).push({ who: (sim, id) => AUTH.on && (lordGone(sim) || Object.values(sim.powers || {}).some(p => p.holder === id)),
     prompt: sim => `Who gives the orders now: ${powersText(sim)}`, props: {}, apply() {} });
+  // (PROPOSED) the verdict, asked of the judging power's holder with each plan (used only if the step is to judge someone)
+  sim.planExtras.push({ who: (sim, id) => DEEDS.judge.who(sim, id),
+    prompt: () => `verdict: if your step is to have someone judged, the verdict you will have given, "guilty" or "not guilty"; otherwise "none".`,
+    props: { verdict: { type: 'string', enum: ['guilty', 'not guilty', 'none'] } }, apply(sim, id, r) { (sim.verdictOf ||= {})[id] = r.verdict; } });
+  // (PROPOSED) a grudge in its bearer's prompt, talk and planning (minds.js mindText, planPrompt)
+  sim.authText = a => AUTH.grudgeTold ? grudgeText(sim, a.id) : '';
 }
 export const powersText = sim => Object.entries(sim.powers || {}).map(([k, p]) => { const gk = gatekeeper(sim, k), h = holderOf(sim, k);
   return gk ? `${AUTH.powers[k].text}: ${gk.name} carries it out${h != null ? ` at ${name(sim, h)}'s word` : ', at no one\'s word'}` : null; }).filter(Boolean).join('; ') + '.';

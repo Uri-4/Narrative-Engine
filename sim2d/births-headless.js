@@ -21,6 +21,7 @@ import { LLM } from './src/llm.js';
 import { attentionOf } from './src/memes.js';
 import { FOND } from './src/fondness.js';
 import { playTurn, yourStories } from './src/play.js';
+import { CURIOUS } from './src/curiosity.js';
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 
 const args = Object.fromEntries(process.argv.slice(2).map(a => { const [k, v = 'true'] = a.replace(/^--/, '').split('='); return [k, v]; }));
@@ -88,6 +89,8 @@ if (args['pc-weight'] !== undefined) MIND.pcWeight = Number(args['pc-weight']); 
 if (args['kin-hear'] !== undefined) MIND.kinHear = args['kin-hear'] !== 'false';   // --kin-hear=false: kin learn of a death or harm by talk, like anyone
 // --world: bodies, creatures, deeds, births and deaths (src/world/world.js); needs --minds for deeds to be planned
 if ('world' in args) { WORLD.on = true; sim.world = createWorld(sim); }
+if (args.play) sim.hasPlayer = true;   // (curiosity.js: villagers may come up to you, and plan to)
+if (args.curious === 'false') CURIOUS.on = false;   // --curious=false: no one comes up to you (the old way)
 // --auth=false: no bladepoint and no powers (authority.js; on with the world)
 if ('auth' in args) AUTH.on = args.auth !== 'false';
 // --food: grain stores, eating, the food-rent, hunger (src/food.js; --martinmas=N to bring the rent day near, for testing)
@@ -215,7 +218,9 @@ for (let i = 0; i < days * 1440; i++) {
       // what you overheard (the turn file has it, and your stories so far: src/play.js; the stories are logged at the day's end)
       { const st = JSON.parse(readFileSync(`${args.play}/turn-${n}.json`, 'utf8'));
         for (const o of st.overheard || []) log(`   ☞ overheard: ${o}`); }
-      for (const x of r.said || []) log(`   ☞ you → ${r.to}: ${x.you}\n   ☞ ${r.to?.split(' ')[0]}: ${x.them}${x.left ? ' [walks off]' : ''}${x.claims.length ? '\n' + x.claims.map(c => '     ⇒ ' + c).join('\n') : ''}`);
+      // (curiosity.js) one who came up to you and spoke first: answered, or left unanswered
+      if (r.came && typeof r.came === 'object') log(`   ☞ ${r.came.by} comes up to you: ${r.came.says}  (unanswered)`);
+      for (const x of r.said || []) log((x.came ? `   ☞ ${r.to} comes up to you: ${x.them}` : `   ☞ you → ${r.to}: ${x.you}\n   ☞ ${r.to?.split(' ')[0]}: ${x.them}`) + `${x.left ? ' [walks off]' : ''}${x.claims.length ? '\n' + x.claims.map(c => '     ⇒ ' + c).join('\n') : ''}`);
       if ('timing' in args) log(`   ⏱ player turn ${n}: ${((Date.now() - tp) / 1000).toFixed(1)} s, ${sim.t - simAt} sim minutes passed${r.timing ? ` (${Object.entries(r.timing).map(([k, v]) => `${k} ${v} s`).join(', ')})` : ''}`);
     }).finally(() => { flying.delete(job); play.job = null; });
     play.job = job; flying.add(job);

@@ -18,6 +18,8 @@ for (let n = 0; ; n++) {
   for (let s = 0; !existsSync(f); s++) { if (s > 36000 * 6) process.exit(0); await new Promise(r => setTimeout(r, 100)); }   // (every 0.1 s)
   await new Promise(r => setTimeout(r, 50));
   const t = JSON.parse(readFileSync(f, 'utf8'));
+  // (curiosity.js) someone came up to you and spoke first: answer them
+  if (t.came) { const say = ['You sought me out. What do you want of me?', 'Who else is talking about me?']; writeFileSync(`${dir}/move-${n}.json`, JSON.stringify({ to: t.came.by, say })); console.log(`${t.time} ← ${t.came.by} came up: ${t.came.says}`); continue; }
   const people = t.people.map(firstOf), short = p => p.split(' ')[0];
   // what it was just told, and what the village is saying
   const fresh = [];

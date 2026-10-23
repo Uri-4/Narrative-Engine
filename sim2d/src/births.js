@@ -458,7 +458,8 @@ export function chatLines(said, reply, name) {
   // (the whole message stands in only when it can't be split into sentences, never when it is all questions: t8, "Osgyth, did the
   // lord's men take your grain? Has anyone made it right?" was born as the player's claim "The lord's men took Osgyth's grain")
   const silent = !reply || reply === '...', all = sentences(said), mine = all.filter(x => !x.endsWith('?')).slice(0, 3), theirs = silent ? [] : sentences(reply).slice(0, 3);
-  return [...(mine.length ? mine : all.length || /\?\s*$/.test(said) ? [] : [said]).map(x => `Stranger: ${x}`), ...(silent ? [] : theirs.length ? theirs : /\?\s*$/.test(reply) ? [] : [reply]).map(x => `${name}: ${x}`)];   // (t8: "Witchcraft?" → "Hild practices witchcraft")
+  // (said empty: a villager who came up to you spoke first, curiosity.js)
+  return [...(mine.length ? mine : all.length || /\?\s*$/.test(said) || !said.trim() ? [] : [said]).map(x => `Stranger: ${x}`), ...(silent ? [] : theirs.length ? theirs : /\?\s*$/.test(reply) ? [] : [reply]).map(x => `${name}: ${x}`)];   // (t8: "Witchcraft?" → "Hild practices witchcraft")
 }
 // one exchange [said, reply], or several [[said, reply], …] read in one go (22 Oct speed audit: a player turn's two exchanges each
 // went through extraction and the claim-check line; now once). rec.pairLines: how many lines each exchange gave, in order
