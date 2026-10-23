@@ -23,7 +23,7 @@ import { FOND } from './src/fondness.js';
 import { playTurn, yourStories } from './src/play.js';
 import { CURIOUS } from './src/curiosity.js';
 import { DREAM } from './src/dreams.js';
-import { readFileSync, writeFileSync, mkdirSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync, appendFileSync } from 'fs';
 
 const args = Object.fromEntries(process.argv.slice(2).map(a => { const [k, v = 'true'] = a.replace(/^--/, '').split('='); return [k, v]; }));
 const days = Number(args.days || 10), seed = Number(args.seed || 1), quiet = 'quiet' in args;
@@ -57,7 +57,17 @@ if (args['judge-model']) LLM.judgeModel = args['judge-model'];   // e.g. qwen2.5
 if (args['embed-gpu']) LLM.embedCpu = false;   // embeddings on the card, the old way (llm.js)
 if (args.affinity != null) LLM.affinityS = Number(args.affinity);   // 0: calls in arrival order whatever the model, the old way (llm.js)
 if (args['voice-model']) LLM.voiceModel = args['voice-model'];
+// --cache=FILE: model answers kept on disk across runs (llm.js LLM.cache): a rerun of the same seed, or an A/B arm, answers what
+// it asks again from it; --cache=false: none kept, not even within the run. Embeddings as float32 (what the model gives)
+if (args.cache === 'false') LLM.cache = null;
+else if (args.cache) {
+  const f = args.cache, enc = v => typeof v === 'string' ? { v } : { e: Buffer.from(new Float32Array(v).buffer).toString('base64') };
+  try { for (const l of readFileSync(f, 'utf8').split('\n')) if (l) { const x = JSON.parse(l); LLM.cache.set(x.k, x.e != null ? Array.from(new Float32Array(new Uint8Array(Buffer.from(x.e, 'base64')).buffer)) : x.v); } } catch {}
+  LLM.cacheMax = Infinity;
+  LLM.onKeep = (k, v) => appendFileSync(f, JSON.stringify({ k, ...enc(v) }) + '\n');
+}
 if (args['llm-parallel']) LLM.parallel = Number(args['llm-parallel']);   // calls in flight at once (for an Ollama with OLLAMA_NUM_PARALLEL > 1)
+if (args['llm-url']) LLM.url = args['llm-url'];   // another model server (tests: a stand-in)
 // (to compare against the old checks: --gossip-check=true --same-judge=true --dup-embed=none)
 if (args['gossip-check'] !== undefined) BIRTH.gossipCheck = args['gossip-check'] !== 'false';
 if (args['same-judge'] !== undefined) BIRTH.sameJudge = args['same-judge'] !== 'false';
@@ -300,6 +310,7 @@ if (timing.talks) {
   // (the speed audit) every model call by the code that made it, the costliest first
   console.log('\nmodel calls by caller (calls · seconds · model loads · tokens out):');
   for (const [k, x] of Object.entries(LLM.stats).sort((a, b) => b[1].secs - a[1].secs)) console.log(`  ${k.padEnd(44)} ${String(x.calls).padStart(5)} · ${x.secs.toFixed(0).padStart(5)} s · ${x.loads} loads (${x.loadSecs.toFixed(0)} s) · ${x.outTok} tok`);
+  console.log(`answered from the cache (llm.js; embeddings counted text by text): ${LLM.hits}${LLM.cache ? `, ${LLM.cache.size} kept` : ''}`);
   if (timing.lookN) console.log(`minds looks (moods, nudges, family settling, planning): ${timing.lookN}, ${(timing.looks / 1000).toFixed(0)} s in all, ${(timing.looks / timing.lookN / 1000).toFixed(1)} s each (minds ${(timing.lookParts[0] / 1000).toFixed(0)} s, family settling ${(timing.lookParts[1] / 1000).toFixed(0)} s, planning ${(timing.lookParts[2] / 1000).toFixed(0)} s) · wall ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   const llm = Object.values(timing.steps).reduce((s, [ms]) => s + ms, 0);
   for (const [k, [ms, n, inT, outT, rd, wr]] of Object.entries(timing.steps).sort((a, b) => b[1][0] - a[1][0]))
@@ -344,7 +355,7 @@ savePlans(outPath());
 const out = outPath();
 const H = cat.holders();
 writeFileSync(out, JSON.stringify({
-  seed, days, args, BIRTH, secs: (Date.now() - t0) / 1000, llmStats: LLM.stats, playTiming: { turns: play.turns || 0, secs: (play.ms || 0) / 1000, simMinutes: play.simMin || 0 }, topics: sim.topics,
+  seed, days, args, BIRTH, secs: (Date.now() - t0) / 1000, llmStats: LLM.stats, cacheHits: LLM.hits, playTiming: { turns: play.turns || 0, secs: (play.ms || 0) / 1000, simMinutes: play.simMin || 0 }, topics: sim.topics,
   communal: sim.communal, catalogue: cat.list(), goneEntries: cat.goneEntries || [], rejected: cat.rejected, talks: cat.talks, holders: H, daily,
   minds: sim.mind || null, plots: sim.plots || [], threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], coastLog: sim.coastLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [], ledger: sim.ledger || [], secrets: sim.secrets || {}, fond: sim.fond || {}, influence: sim.influence || {},
   dispositions: sim.dispositions, agents: sim.agents.map(a => ({ id: a.id, name: a.name, role: a.role, family: a.family, gone: a.gone || null, goneAt: a.goneAt ?? null, hp: a.hp })),
