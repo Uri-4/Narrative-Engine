@@ -99,6 +99,7 @@ export const MIND = {
   // told they lead it; to have a member do something they go and tell them (the step 'order'), and what the member does with it is
   // the member's to plan. false: the menu of moves, the old way
   planFree: true,
+  acting: true,        // (Uri, 23 Oct) a plot is under way once its leader has done something with members beside them (planActs)
   // (Uri, 23 Oct: "give actions emotional intensifiers that can be read off model output via code and applied. if that doesn't work
   // extend reader") how hot a step is: read in code (mxbai, nearer a furious demand than a gentle request) it ranked 20 hand-rated
   // actions right (0.92), but not the planner's own: "visits Osric, the priest, to demand grain" read plain, the rest of the
@@ -872,7 +873,7 @@ function obstaclesText(sim, id) {
   }
   return out.join('; ');
 }
-function planFreePrompt(sim, id) {
+export function planFreePrompt(sim, id) {
   const a = sim.agents[id], m = mindOf(sim, id), g = m.goal, plot = g.plot && sim.plots.find(p => p.id === g.plot);
   const lens = lensOf(sim), names = i => sim.agents[i].name, lead = plot && starterOf(plot) === id, A = first(a);
   const adults = sim.agents.filter(x => !x.gone && x.role !== 'child' && x.id !== id);
@@ -900,6 +901,7 @@ function planFreePrompt(sim, id) {
     (lead ? line('The group, who follow your lead', withMe.map(member).join('; ')) : plot && withMe.length ? line(`In a group led by ${names(starterOf(plot))}, with`, withMe.filter(i => i !== starterOf(plot)).map(names).join(', ') || 'no one else') +
       (plot.doubts?.[id] ? line('You doubt', `how ${names(starterOf(plot))} goes about it`) : '') : '') +
     (g.group && !withMe.length ? line('With you', 'no one yet; this needs others') : '') +
+    (plot?.status === 'acting' ? line('Under way; done together so far', (plot.did || []).map(d => timed(`On ${when(d.t)} ${d.step.replace(/^./, c => c.toLowerCase())}, with ${d.with.map(k => first(sim.agents[k])).join(' and ')}`, sim.t)).join('; ')) : '') +
     line('Who or what could stop it, as far as you know', obstaclesText(sim, id)) +
     line('Think as you do, not with you', same.join(', ')) + line('Refused to join', refused.join(', ')) +
     line('Asked lately, no answer yet', asked.join(', ')) + line('Think otherwise', other.join(', ')) +
@@ -1310,6 +1312,25 @@ function cameAlong(sim, id, st, what) {
     if (a.seek?.follow && a.seek.target === id) a.seek = null;
     remember(sim, k, `On ${when(sim.t)} you went with ${sim.agents[id].name} to ${st.text.replace(/^./, c => c.toLowerCase())}${what ? `: ${what}` : ''}.`);
     needPlan(sim, k, `went with ${first(sim.agents[id])}`); }
+  planActs(sim, id, st);
+}
+// (Uri, 23 Oct: an acting stage, "if it fits the thesis") a plot is under way once its leader has done something with members
+// beside them: no rule says when, only that they went (the planner named them, they were about and came). The village hears
+// of it (news, a meme like any other: it can be taken up, stood against), and the members' plans see what the group has done.
+// What comes of it is still the objectives' and the deeds'.
+export function planActs(sim, id, st) {
+  if (!MIND.acting) return;
+  const g = mindOf(sim, id).goal, plot = g?.plot && sim.plots?.find(p => p.id === g.plot && p.status !== 'over');
+  if (!plot || starterOf(plot) !== id) return;
+  const came = (st?.with || []).filter(k => plot.members[k] && !sim.agents[k].gone);
+  if (!came.length) return;
+  plot.did = [...(plot.did || []), { t: sim.t, step: st.text, with: came }].slice(-4);
+  if (plot.status === 'acting') return;
+  plot.status = 'acting'; plot.acting = sim.t;
+  const text = `${sim.agents[id].name}, with ${came.map(k => sim.agents[k].name).join(' and ')}, set about the plan to ${plot.aim}`;
+  const e = record(sim, { kind: 'plan under way', level: 'goal', text, who: [id, ...came], goal: goalShot(sim, id, g), cause: causeOf(sim, id), after: g.last || null,
+    known: Object.fromEntries([id, ...came].map(k => [k, 'did it'])) });
+  spread(sim, sim.cat, e, id, `What are ${first(sim.agents[id])} and the others setting out to do?`, g.from);
 }
 // run the queued planner calls (at updateMinds: one model load for the batch); stale steps are planned again
 export async function runPlans(sim, opts = {}) {

@@ -118,6 +118,7 @@ if (args.dreams === 'false') DREAM.on = false;   // --dreams=false: no ambitions
 // --auth=false: no bladepoint and no powers (authority.js; on with the world)
 if ('auth' in args) AUTH.on = args.auth !== 'false';
 // --factions=false: no factions (factions.js; on with the minds)
+if (args.acting === 'false') MIND.acting = false;   // --acting=false: no acting stage for plots (minds.js planActs)
 if ('factions' in args) FACTION.on = args.factions !== 'false';
 // --food: grain stores, eating, the food-rent, hunger (src/food.js; --martinmas=N to bring the rent day near, for testing)
 if ('food' in args) { FOOD.on = true; if (args.martinmas) FOOD.martinmas = N(args.martinmas); if (args['food-scale']) FOOD.scale = N(args['food-scale']); setupFood(sim); registerFoodDeeds(); }
