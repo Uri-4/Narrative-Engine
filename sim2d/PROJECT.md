@@ -293,6 +293,13 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
   - *Memetic loop tuning* (`tests/story/memeloop.py`, t8 replays, 23 Oct): peak share of the village holding one meme as
     their main view, defaults 30% → 75% with recency half-life 4, salience 2, news 0.1, sharpness 3, death after 1 quiet day
     (3 came back, top-10 turnover 0.15 a day). Long runs (plan-free, 3B player, 7 live days) compare it with the defaults.
+  - *L1, tuned, 8 days, plan-free + 3B player* (L1t-s13, 23 Oct, 3.5 h): the loop runs end to end (87 families with
+    children, deepest 11; 570 went latent, 73 lifted, 5 came back; top-10 turnover 0.20 a day; 21 communal; 10 plots, 9 goals
+    met, 3 sickness deaths) but **107 factions**: threadAim's ideology yes/no, asked last after the want, said yes to 220 of 277
+    beliefs, and a faction's own news ("X has gathered those who hold that...") formed the next faction, nesting. Fixed
+    (3c7eca8): the belief's kind asked first as one of four (`MIND.idealAsk`), and event-born claims are never ideological;
+    tests/minds/ideal.mjs 10/11 oughts, 0/28 others. The player (a wandering monk) kept one want all 7 days: its view was
+    flooded with faction news and the grain asking at 100%. ~6.4 GPU s a move, ~11 moves and 40-110 GPU s a sim day.
 
 ## 6. Open: waiting on Uri
 
