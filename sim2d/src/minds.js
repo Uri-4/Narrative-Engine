@@ -891,10 +891,10 @@ function planFreePrompt(sim, id) {
     line('Asked lately, no answer yet', asked.join(', ')) + line('Think otherwise', other.join(', ')) +
     line('What you want from life', ambitionText(sim, a).replace(/^What you want from life: (to )?/, '').replace(/\.$/, '')) +   // (dreams.js)
     line('What has happened', m.memory.map(x => x.text).join(' ')) + line('Also known', knownText(sim, id)) +
-    line('Household', sim.foodText?.(a, hungry(sim, id))) + line('Grudge', sim.authText?.(a)) +   // (the village's hunger only for the hungry: Saethryth, fed, planned on the shortage when she meant to clear a name)
+    line('Household', sim.foodText?.(a, true)) + line('Grudge', sim.authText?.(a)) +
     line('Your last two steps', mine.length === 2 && mine[0] === mine[1] ? `both "${mine[0]}"` : '') +
     line('Last plan, which the village could not play out', g.unplayable) +
-    `\nTASK\nDecide what ${A} does next. It must be:\n` +
+    `\nTASK\nDecide what ${A} does next toward: ${g.aim}. It must be:\n` +   // (the aim again, where the 7B reads it: Saethryth, fed, planned on the village's shortage when she meant to clear a name)
     `- one plain thing ${A} can do now, in Ashwick, to or with someone or something named above;\n` +
     `- something the simulation can play out: going to someone to talk with them, or doing something to someone or something here.\n` +
     (lead ? `${A} leads the group. To have a member do something, ${A} goes to them and tells them; what they do then is theirs. ` +
