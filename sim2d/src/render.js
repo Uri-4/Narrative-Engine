@@ -105,7 +105,7 @@ export function drawFrame(g, bg, sim, lens, alpha) {
 
   // creatures (world version): a body by kind, a red mark when angry
   for (const c of sim.creatures || []) {
-    if (c.dead) continue;
+    if (c.dead || c.state === 'hidden') continue;   // lying low in the thicket, past finding (world.js): not seen either
     const x = (c.px + (c.x - c.px) * alpha) * TILE + TILE / 2, y = (c.py + (c.y - c.py) * alpha) * TILE + TILE / 2;
     px(x - 3, y + 2, 'rgba(0,0,0,0.25)', 7, 1);
     px(x - 3, y - 1, '#4a3424', 6, 3); px(x + 3, y, '#5e4430', 1, 2); px(x - 2, y + 2, '#2e2016', 1, 1); px(x + 1, y + 2, '#2e2016', 1, 1);

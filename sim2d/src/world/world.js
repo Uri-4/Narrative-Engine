@@ -249,7 +249,8 @@ export function createWorld(sim, opts = {}) {
     for (let k = 0; v > 1e-9 && k < 8; k++) {
       const here = tileOf(c); if (here === goal && Math.abs(c.x - Math.round(c.x)) < 0.01 && Math.abs(c.y - Math.round(c.y)) < 0.01) break;
       const t = xy(map.nextStep(here, goal)), dx = t.x - c.x, dy = t.y - c.y, dd = Math.hypot(dx, dy);
-      if (dd <= v) { c.x = t.x; c.y = t.y; v -= dd; if (!dd) break; if (MOVE.pace <= 1) break; }   // (pace 1: one step a tick, exactly as before) else { c.x += dx / dd * v; c.y += dy / dd * v; v = 0; }
+      if (dd <= v) { c.x = t.x; c.y = t.y; v -= dd; if (!dd) break; if (MOVE.pace <= 1) break; }   // (pace 1: one step a tick, exactly as before)
+      else { c.x += dx / dd * v; c.y += dy / dd * v; v = 0; }
     }
   }
   function creatures(t) {
