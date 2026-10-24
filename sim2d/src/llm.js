@@ -90,23 +90,32 @@ function send(body, urgent) {
 LLM.affinityS = 30;
 let loaded = null;
 const inflight = {};
+// (Uri, 24 Oct: "prioritize my chats") while a chat call of yours waits or runs, no new village call starts: both slots are yours
+let urgentRunning = 0;
 function next() {
   if (!waiting.length) return null;
   const old = waiting[0], same = waiting.findIndex(j => j.model === loaded);
   const take = i => { const j = waiting.splice(i, 1)[0]; loaded = j.model; return j; };
+  if (urgentRunning || waiting.some(j => j.urgent)) { const i = waiting.findIndex(j => j.urgent); return i < 0 ? null : take(i); }
   if (!LLM.affinityS || old.urgent || old.model === loaded || Date.now() - old.t > LLM.affinityS * 1000) return take(0);
   if (same >= 0) return take(same);
   return inflight[loaded] ? null : take(0);   // (another model: once the loaded one has nothing running)
 }
+// the GPU's busy time (budget.js): wall time while any call to a model on the card is in flight, two at once counted once
+const meter = { n: 0, since: 0, total: 0 };
+export const gpuBusySecs = () => (meter.total + (meter.n ? Date.now() - meter.since : 0)) / 1000;
+const busyOn = () => { if (!meter.n++) meter.since = Date.now(); };
+const busyOff = () => { if (!--meter.n) meter.total += Date.now() - meter.since; };
 function pump() {
   while (running < (LLM.parallel || 1)) {
     const job = next();
     if (!job) return;
     running++; inflight[job.model] = (inflight[job.model] || 0) + 1; note(job.model);   // (noted as sent, the order the card sees)
+    busyOn(); if (job.urgent) urgentRunning++;
     LLM.calls = (LLM.calls || 0) + 1;   // load, for the world version's population governor (world/world.js)
     fetch(LLM.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(job.body), signal: limit(LLM.timeoutS) })
       .then(res => res.json()).then(job.resolve, job.reject)
-      .finally(() => { running--; inflight[job.model]--; pump(); });
+      .finally(() => { running--; inflight[job.model]--; busyOff(); if (job.urgent) urgentRunning--; pump(); });
   }
 }
 
@@ -227,10 +236,10 @@ export async function embed(texts, model = 'mxbai-embed-large') {
   return embedAsk(texts, model);
 }
 async function embedAsk(texts, model) {
-  const t0 = Date.now(), who = caller();
+  const t0 = Date.now(), who = caller(), gpu = !onCpu();
   try {
     const url = LLM.url.replace(/api\/chat$/, 'api/embed');
-    if (!onCpu()) note(model);
+    if (gpu) { note(model); busyOn(); }
     LLM.busy++;
     const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ model, input: model.startsWith('nomic') ? texts.map(t => 'clustering: ' + t) : texts, ...(onCpu() ? { options: { num_gpu: 0 } } : {}) }), signal: limit(LLM.timeoutS) }).then(r => r.json()).finally(() => { LLM.busy--; });
@@ -238,16 +247,17 @@ async function embedAsk(texts, model) {
     return r.embeddings;
   } catch (e) {
     return null;
-  }
+  } finally { if (gpu) busyOff(); }
 }
 
 // meta: an object to fill with what Ollama reports (tokens in and out, milliseconds reading the prompt and writing), for --timing
-export async function generate(messages, { format, temperature = 0.7, seed, model, max, meta } = {}) {
+// urgent: the player's chat (it goes first, and holds back new village calls while it waits or runs: next)
+export async function generate(messages, { format, temperature = 0.7, seed, model, max, meta, urgent = false } = {}) {
   const t0 = Date.now(), who = caller();
   try {
     // (a thinking model, qwen3: thinking off, or every answer writes its reasoning first, slow and outside the format)
     const m = model || LLM.model;
-    const r = await post({ model: m, stream: false, messages, format, ...(/^qwen3|deepseek-r1/.test(m) ? { think: false } : {}), options: { temperature, seed, ...(max ? { num_predict: max } : {}) } });
+    const r = await post({ model: m, stream: false, messages, format, ...(/^qwen3|deepseek-r1/.test(m) ? { think: false } : {}), options: { temperature, seed, ...(max ? { num_predict: max } : {}) } }, urgent);
     if (!r.cached) count(`${(model || LLM.model).split(':')[0]} ${who}`, Date.now() - t0, r);
     if (meta) Object.assign(meta, { inTok: r.prompt_eval_count || 0, outTok: r.eval_count || 0, readMs: (r.prompt_eval_duration || 0) / 1e6, writeMs: (r.eval_duration || 0) / 1e6, loadMs: (r.load_duration || 0) / 1e6 });
     const text = r.message.content.trim();

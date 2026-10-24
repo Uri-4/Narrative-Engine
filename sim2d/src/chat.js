@@ -169,7 +169,7 @@ export async function takeOffence(sim, a, text, history) {
     (before ? `The talk so far:\n${before}\n` : '') + `The stranger now says: "${text}"\n\nfeels: how does ${first(a)}, being who they are, take this? ` +
     `Ordinary greetings and questions, even blunt or nosy ones ("who are you", "what news"), are "fine", even to a wary person; "pleased" if it is kind or ` +
     `flattering; "annoyed" only if it is rude, mocking or pushy; "angry" only for an insult, a threat or an accusation; "furious" for a grave insult to them or their kin.` }],
-    { format: OFFENCE, temperature: 0 });
+    { format: OFFENCE, temperature: 0, urgent: true });   // (your chat: first in line, llm.js)
   const g = (sim.pcGrudge ||= {})[a.id] ||= { v: 0, t: sim.t };
   const add = (GRUDGE.gain[r?.feels] ?? 0) + (RUDE.test(text) ? GRUDGE.rude : 0);
   g.v = Math.max(0, Math.min(1, grudgeOf(sim, a.id) + (add > 0 ? add * (0.5 + temperOf(d)) : add))); g.t = sim.t;
@@ -191,7 +191,7 @@ export async function readForce(sim, a, text) {
     `\n- none: just talk: a greeting, a question, a request, an offer, an insult or an accusation\n\n` +
     `A stranger says to ${a.name}: "${text}"\n\nmove: which kind of step the stranger is taking with ${first(a)}, by what is meant; about: what ${first(a)} is to do or tell, in a few words.`;
   const fmt = { type: 'object', properties: { move: { type: 'string', enum: [...Object.keys(menu), 'none'] }, about: { type: 'string' } }, required: ['move', 'about'] };
-  const r = await generate([{ role: 'user', content: prompt }], { format: fmt, temperature: 0 });
+  const r = await generate([{ role: 'user', content: prompt }], { format: fmt, temperature: 0, urgent: true });   // (your chat: first in line, llm.js)
   const kind = r?.move === 'threaten' ? 'threaten' : r?.move === 'command' ? 'command' : null;
   return kind ? { kind, demand: (r.about || '').trim() || text, move: r.move } : null;
 }

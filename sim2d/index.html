@@ -17,6 +17,7 @@
         <label title="How fast time passes">Time <input id="hud-sim" type="range" min="0" step="1"> <span id="hud-sim-val"></span></label>
         <b id="hud-hp" title="Your health: hogs can hurt you (F strikes one next to you)" hidden></b>
         <label title="How fast you walk">Walk <input id="hud-walk" type="range" min="1" max="12" step="1"> <span id="hud-walk-val"></span></label>
+        <label title="How fast villagers and creatures walk (how far they get in a game minute)">Their pace <input id="hud-pace" type="range" min="1" max="6" step="0.5"> <span id="hud-pace-val"></span></label>
       </div>
       <div id="game-chat" hidden>
         <div class="gc-head" title="Drag to move"><b id="game-chat-who"></b> <button id="game-chat-close" title="Close">×</button></div>
@@ -141,7 +142,7 @@
         <input id="seed" type="number" value="1" min="1"></label>
       <label class="field"><span>How many villagers <i class="tech-inline">applies on Restart; households (up to the 8 houses on the map) × adults each, plus 1–2 children per house</i></span>
         <span class="inline">Households <input id="pop-households" type="number" min="1" max="8" value="8" style="width:4em">
-          Adults each <input id="pop-adults" type="number" min="1" max="6" value="2" style="width:4em">
+          Adults each <input id="pop-adults" type="number" min="1" max="6" value="3" style="width:4em">
           <b id="pop-estimate" class="muted"></b></span></label>
       <label class="field"><span>How the village starts <i class="tech-inline">applies on Restart; with no starting beliefs, “new beliefs from conversation” is switched on</i></span>
         <select id="start">
@@ -180,8 +181,8 @@
       </fieldset>
       <label class="field"><span>Beliefs leave the sim after this many days held by at most one villager (0 = never)
         <i class="tech-inline">“Keep visible” protects a belief; takes effect immediately</i></span><input id="exit-days" type="number" min="0" max="365" value="7"></label>
-      <label class="field"><span>Most conversations waiting for the LLM; extras are skipped
-        <i class="tech-inline">queue cap; Ollama also runs one request at a time</i></span><input id="queue-cap" type="number" min="1" max="20" value="3"></label>
+      <label class="field"><span>Voicing budget: seconds of model time a game day (PLACEHOLDER)
+        <i class="tech-inline">talks you're near and planned meetings are always voiced; the rest are drawn by lottery while there's time left; the clock never waits</i></span><input id="budget-day" type="number" min="60" max="5000" value="960"></label>
     </section>
   </aside>
 </div>

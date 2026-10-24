@@ -5,7 +5,11 @@
 import { makeRng } from './rng.js';
 
 export const MIN_PER_DAY = 1440;
-const WALK_SPEED = 0.5;      // tiles per tick (1 tick = 1 sim minute)
+// (Uri, 24 Oct: at the lab's 16-minute day villagers walked in slow motion, 0.75 tiles a second against the player's 4-5) every
+// speed in the village and the world is × MOVE.pace (creatures too: world.js), so how far anyone gets in a game minute grows
+// with it. PLACEHOLDER. 1: as all runs before 24 Oct (births-headless --pace=1)
+export const MOVE = { pace: 3 };   // (3: villagers 2.25 tiles a second at the lab's 16-minute day; meetings a day unchanged from 1 to 4, tests/world/pace.mjs)
+const WALK_SPEED = 0.5;      // tiles per tick at pace 1 (1 tick = 1 sim minute)
 const RUN_SPEED = 1;         // fleeing (world version): a hog's charge is 0.16, so a walk at 0.5 stayed in its reach for minutes
 const TALK_TICKS = 8;
 const PAIR_COOLDOWN = 90;
@@ -196,11 +200,17 @@ export function createVillage(map, seed, pop = {}) {
       }
       return;
     }
-    const next = map.nextStep(here, a.goal);
-    const tx = next % map.W, ty = (next / map.W) | 0;
-    const dx = tx - a.x, dy = ty - a.y, dist = Math.hypot(dx, dy), v = a.steer?.key === 'flee' ? RUN_SPEED : WALK_SPEED;   // running for it
-    if (dist <= v) { a.x = tx; a.y = ty; }
-    else { a.x += dx / dist * v; a.y += dy / dist * v; }
+    // (a step over a tile carries on along the path: MOVE.pace)
+    let v = (a.steer?.key === 'flee' ? RUN_SPEED : WALK_SPEED) * MOVE.pace;   // running for it
+    for (let k = 0; v > 1e-9 && k < 8; k++) {
+      const at = Math.round(a.y) * map.W + Math.round(a.x);
+      if (at === a.goal && Math.abs(a.x - Math.round(a.x)) < 0.01 && Math.abs(a.y - Math.round(a.y)) < 0.01) break;
+      const next = map.nextStep(at, a.goal);
+      const tx = next % map.W, ty = (next / map.W) | 0;
+      const dx = tx - a.x, dy = ty - a.y, dist = Math.hypot(dx, dy);
+      if (dist <= v) { a.x = tx; a.y = ty; v -= dist; if (!dist) break; if (MOVE.pace <= 1) break; }   // (pace 1: one step a tick, exactly as before)
+      else { a.x += dx / dist * v; a.y += dy / dist * v; v = 0; }
+    }
     a.walkPhase++;
   }
 

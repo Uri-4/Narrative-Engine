@@ -351,30 +351,31 @@ export function capture(sim, enc) {
   return enc;
 }
 
-// Should this encounter be voiced? Adults only, no sermons (one-way), ~BIRTH.chance of the rest.
+// Should this encounter be voiced? Adults only, no sermons (one-way), ~BIRTH.chance of the rest: the odds, and whether it must be
+// (a step meeting: unvoiced, the step never happens). wantsVoice rolls them once; the voicing budget (budget.js) draws by them
 // Callers either hold the clock while voicing (headless) or capture() it first and keep running (browser).
-export function wantsVoice(sim, e, rng) {
-  if (e.kind === 'sermon' || sim.agents[e.speaker].role === 'child' || sim.agents[e.listener].role === 'child') return false;
+export function voiceOdds(sim, e) {
+  if (e.kind === 'sermon' || sim.agents[e.speaker].role === 'child' || sim.agents[e.listener].role === 'child') return { p: 0 };
   // Story director (BIRTH.director): two people who hold different answers to a question much of the village is talking
   // about are a scene worth voicing. Their talk is far likelier to be voiced, and it's about that question.
   // someone with a goal brings it up: their talk is likelier to be voiced, and it's about their goal's question (minds.js)
   if (MIND.on) {
     // a step that names the other person: this meeting is the chance to do it
     const sm = stepMeeting(sim, e);
-    if (sm && e.kind === 'sought') { if (sm.by !== e.speaker) [e.speaker, e.listener] = [e.listener, e.speaker]; e.topic = mindOf(sim, sm.by).goal.topic || e.topic; e.step = true; return true; }
+    if (sm && e.kind === 'sought') { if (sm.by !== e.speaker) [e.speaker, e.listener] = [e.listener, e.speaker]; e.topic = mindOf(sim, sm.by).goal.topic || e.topic; e.step = true; return { p: 1, must: true }; }
     // (a leader with standing gets more of the LLM's time: their step meetings are always voiced, their talk more often)
-    if (sm) { if (sm.by !== e.speaker) [e.speaker, e.listener] = [e.listener, e.speaker]; e.topic = mindOf(sim, sm.by).goal.topic || e.topic; e.step = true; return rng.chance(Math.max(MIND.stepChance, standingOf(sim, sm.by) >= 0.4 ? 1 : 0)); }
+    if (sm) { if (sm.by !== e.speaker) [e.speaker, e.listener] = [e.listener, e.speaker]; e.topic = mindOf(sim, sm.by).goal.topic || e.topic; e.step = true; return { p: Math.max(MIND.stepChance, standingOf(sim, sm.by) >= 0.4 ? 1 : 0) }; }
     // (the boost slides down a plot: the leader all of it, its hardest believers most of the rest: minds.js voiceWeight)
     const [gi] = [e.speaker, e.listener].filter(i => { const g = mindOf(sim, i).goal; return g && g.strength >= 0.5 && sim.topics.some(t => t.id === g.topic); })
       .sort((x, y) => voiceWeight(sim, y) - voiceWeight(sim, x));
-    if (gi != null) { e.topic = mindOf(sim, gi).goal.topic; e.goal = true; return rng.chance(Math.min(1, BIRTH.chance * (1 + (BIRTH.directorBoost - 1) * voiceWeight(sim, gi)) * (1 + 2 * standingOf(sim, gi)))); }
+    if (gi != null) { e.topic = mindOf(sim, gi).goal.topic; e.goal = true; return { p: Math.min(1, BIRTH.chance * (1 + (BIRTH.directorBoost - 1) * voiceWeight(sim, gi)) * (1 + 2 * standingOf(sim, gi))) }; }
     // someone nudged toward an aim (no goal yet): their talk is likelier voiced, on that question, so they may say it
     const nOf = i => (sim.eventNudges?.[i] && sim.t - sim.eventNudges[i].t < MIND.nudgeDays * 1440 ? sim.eventNudges[i] : sim.nudges?.[i]);
     const ni = [e.speaker, e.listener].find(i => !mindOf(sim, i).goal && nOf(i));
-    if (ni != null) { e.topic = nOf(ni).topic || e.topic; e.nudge = true; return rng.chance(Math.min(1, BIRTH.chance * BIRTH.directorBoost)); }
+    if (ni != null) { e.topic = nOf(ni).topic || e.topic; e.nudge = true; return { p: Math.min(1, BIRTH.chance * BIRTH.directorBoost) }; }
     // someone in drink who keeps a secret: a scene worth voicing, on the secret's question (whether it comes out is theirs: drink.js)
     const di = [e.speaker, e.listener].find(i => (sim.agents[i].drunk || 0) >= DRINK.drunk && Object.keys(sim.secrets?.[i] || {}).length);
-    if (di != null) { const ts = Object.keys(sim.secrets[di]).filter(t => sim.topics.some(x => x.id === t)); if (ts.length) e.topic = ts[0]; e.drunk = true; return rng.chance(Math.min(1, BIRTH.chance * BIRTH.directorBoost)); }
+    if (di != null) { const ts = Object.keys(sim.secrets[di]).filter(t => sim.topics.some(x => x.id === t)); if (ts.length) e.topic = ts[0]; e.drunk = true; return { p: Math.min(1, BIRTH.chance * BIRTH.directorBoost) }; }
   }
   // (19 Oct, Uri: selection by player attention and the director) a talk where someone holds a meme of a meme family the
   // player engaged with, on its question, is likelier voiced, by how much they engaged (up to the full boost at 5)
@@ -384,10 +385,10 @@ export function wantsVoice(sim, e, rng) {
     let bestT = null, bestA = 0;
     for (const t of sim.topics) { if (t.open || !sim.attentionTopic?.[t.id]) continue;
       for (const i of [e.speaker, e.listener]) { const d = lensM.inst.view(i, t.id).dominant, a = d ? sim.attention[fam(d)] || 0 : 0; if (a > bestA) { bestA = a; bestT = t.id; } } }
-    if (bestT) { e.topic = bestT; e.yours = true; return rng.chance(Math.min(1, BIRTH.chance * (1 + (BIRTH.directorBoost - 1) * Math.min(1, bestA / 5)))); }
+    if (bestT) { e.topic = bestT; e.yours = true; return { p: Math.min(1, BIRTH.chance * (1 + (BIRTH.directorBoost - 1) * Math.min(1, bestA / 5))) }; }
   }
   // the lord's talks are voiced more, by his heft (lord.js)
-  if ([e.speaker, e.listener].some(i => isLord(sim.agents[i]))) return rng.chance(Math.min(1, BIRTH.chance * (1 + (BIRTH.directorBoost - 1) * LORD.heft)));
+  if ([e.speaker, e.listener].some(i => isLord(sim.agents[i]))) return { p: Math.min(1, BIRTH.chance * (1 + (BIRTH.directorBoost - 1) * LORD.heft)) };
   if (BIRTH.director) {
     const lensM = sim.models.find(m => m.def.id === BIRTH.lens) || sim.models[0];
     const snap = sim.history.at(-1)?.snap?.[lensM.def.id] || {};
@@ -396,10 +397,11 @@ export function wantsVoice(sim, e, rng) {
       const a = lensM.inst.view(e.speaker, t.id), b = lensM.inst.view(e.listener, t.id);
       return a.dominant && b.dominant && a.dominant !== b.dominant && a.conviction > 0.3 && b.conviction > 0.3 ? { t, heat } : null;
     }).filter(x => x && x.heat >= BIRTH.directorHeat).sort((x, y) => y.heat - x.heat)[0];
-    if (clash) { e.topic = clash.t.id; e.clash = true; return rng.chance(Math.min(1, BIRTH.chance * BIRTH.directorBoost)); }
+    if (clash) { e.topic = clash.t.id; e.clash = true; return { p: Math.min(1, BIRTH.chance * BIRTH.directorBoost) }; }
   }
-  return rng.chance(BIRTH.chance);
+  return { p: BIRTH.chance };
 }
+export function wantsVoice(sim, e, rng) { const v = voiceOdds(sim, e); return v.must ? true : v.p > 0 ? rng.chance(v.p) : false; }
 
 const EXTRACT = {
   type: 'object',

@@ -1,6 +1,6 @@
 import { towardYou, noteChat } from './familiar.js';
 import { Sim, defaultParams } from './sim.js';
-import { MIN_PER_DAY, householdWord } from './village.js';
+import { MIN_PER_DAY, householdWord, MOVE } from './village.js';
 import { SCENARIO, BLANK, EMPTY, EMPTY_RICH, LORE_RICH, LORE_SMALL } from './scenario.js';
 const STARTS = { rich: EMPTY_RICH, empty: EMPTY, blank: BLANK, normal: SCENARIO, lore: LORE_RICH, loreSmall: LORE_SMALL };
 import { MODELS } from './models/index.js';
@@ -11,7 +11,8 @@ import { LLM, villagerReply } from './llm.js';
 import { nameIn, tellName } from './pcname.js';
 import { chatSystem, toneNote, takeOffence, leftYou, GRUDGE, grudgeOf, walkOffAt, readForce } from './chat.js';
 import { Catalogue } from './catalogue.js';
-import { BIRTH, voice, wantsVoice, capture, hearChat, settleFamilies } from './births.js';
+import { BIRTH, voice, voiceOdds, capture, hearChat, settleFamilies } from './births.js';
+import { BUDGET, makeBudget, offer, draw, due as drawDue, estimate } from './budget.js';
 import { timed } from './calendar.js';
 import { MIND, mindOf, goalPull, updateMinds, runPlans, standingOf, stepWithYou } from './minds.js';
 import { whoComes, comeNote, noteCame } from './curiosity.js';
@@ -29,8 +30,9 @@ const css = name => getComputedStyle(document.documentElement).getPropertyValue(
 const CSS = {
   muted: css('--muted'), grid: css('--grid'), text2: css('--text-2'), surface: css('--surface'), undecided: css('--undecided'),
 };
+// (24 Oct, the voicing budget: a 16-minute game day, the clock never waiting for the model: budget.js)
 const SPEEDS = [
-  { label: '2 min per sec', tps: 2 }, { label: '10 min per sec', tps: 10 }, { label: '30 min per sec', tps: 30 }, { label: '2 hours per sec', tps: 120 },
+  { label: '1 day per 16 min', tps: 1.5 }, { label: '2 min per sec', tps: 2 }, { label: '10 min per sec', tps: 10 }, { label: '30 min per sec', tps: 30 }, { label: '2 hours per sec', tps: 120 },
   { label: '8 hours per sec', tps: 480 }, { label: '1 day per sec', tps: 1440 }, { label: '4 days per sec', tps: 5760 },
 ];
 const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -50,12 +52,12 @@ const canvas = $('#map'), ctx = canvas.getContext('2d');
 const buf = document.createElement('canvas'), bctx = buf.getContext('2d');   // native-resolution pixel frame
 let sim, bg, displayScale = 1;
 const lens = { model: 0, topic: SCENARIO.topics[0].id, selected: -1, pinned: new Set(), focus: null };
-let playing = false, speed = 1, acc = 0, hover = null, chartsDirty = true, showNames = true;
+let playing = false, speed = 0, acc = 0, hover = null, chartsDirty = true, showNames = true;
 let buildingCycle = { building: null, index: -1 };
 const chats = new Map();
 let coming = null, lastComeLook = -1e9;   // (curiosity.js: the one walking over to you, and when it was last looked for)
-const queueCap = () => Math.max(1, Math.min(20, Number($('#queue-cap').value) || 3));
 // belief births: voiced conversations queue up here; the clock keeps running while the LLM works
+let budget = null, clockScale = 1;   // (budget.js: the voicing budget; the clock's slowing when must-voice talks outrun it)
 let cat, voiceRng, talkQueue = [], voicing = false, birthsOn = false, epoch = 0, topicCount = 0, catDirty = true;
 // minds (minds.js): every MIND.every sim minutes goals are looked at and planned, in the same queue as voiced talks
 // (Ollama runs one request at a time)
@@ -98,9 +100,10 @@ setInterval(() => { const u = LLM.usage; $('#llm-usage').textContent = u.calls ?
 $('#show-names').addEventListener('change', e => { showNames = e.target.checked; });
 
 // how many villagers (the user, 17 Oct): households × adults each, plus 1-2 children per house; applies on Restart
-const popChoice = () => ({ households: Math.max(1, Math.min(8, Number($('#pop-households').value) || 8)), adults: Math.max(1, Math.min(6, Number($('#pop-adults').value) || 2)) });
+const popChoice = () => ({ households: Math.max(1, Math.min(8, Number($('#pop-households').value) || 8)), adults: Math.max(1, Math.min(6, Number($('#pop-adults').value) || 3)) });
 function popEstimate() { const p = popChoice(); $('#pop-estimate').textContent = `≈ ${p.households * (p.adults + 1)}–${p.households * (p.adults + 2)} villagers (+1, the stranger, with the world on)`; }
-$('#pop-households').value = store.get('popHouseholds') || 8; $('#pop-adults').value = store.get('popAdults') || 2; popEstimate();
+// (adults 3: as the long runs, --adults=3)
+$('#pop-households').value = store.get('popHouseholds') || 8; $('#pop-adults').value = store.get('popAdults') || 3; popEstimate();
 for (const [id, k] of [['#pop-households', 'popHouseholds'], ['#pop-adults', 'popAdults']]) $(id).addEventListener('change', () => { const p = popChoice(); $('#pop-households').value = p.households; $('#pop-adults').value = p.adults; store.set(k, $(id).value); popEstimate(); });
 // starts at 06:30 by default: at midnight everyone is asleep indoors and the map looks dead
 let foodDeeds = false;   // (food.js adds its deeds to the planner's list once)
@@ -119,6 +122,7 @@ function reset(days = 390 / 1440) {
   cat = new Catalogue(sim);
   voiceRng = makeRng(hashSeed(sim.seed, 'births'));
   talkQueue = []; epoch++; catDirty = true;
+  budget = makeBudget(sim, { perDay: Number($('#budget-day').value) || BUDGET.perDay }); clockScale = 1;
   mindsDue = false; nextMinds = Math.ceil((sim.t + 1) / MIND.every) * MIND.every; mindsSig = '';
   sim.extraPull = (a, t) => goalPull(sim, a, t);
   sim.cat = cat;   // (deeds and deaths are news)
@@ -129,9 +133,10 @@ function reset(days = 390 / 1440) {
   if (WORLD.on) registerAuthority(sim);
   // with nothing to start from, nothing happens unless conversations can make beliefs
   if (!scenario.claims.length && !$('#births-on').checked) { $('#births-on').checked = true; $('#births-on').dispatchEvent(new Event('change')); }
-  // at most 3 waiting: at high speed the village talks faster than the LLM can listen, so extras are skipped
-  // queueCap: most conversations waiting for the LLM; past it, new picks are skipped (the village outruns the LLM)
-  sim.onEncounter = e => { if (birthsOn && wantsVoice(sim, e, voiceRng) && talkQueue.length < queueCap()) { e.voiced = true; talkQueue.push(capture(sim, e)); } };
+  // (budget.js) every talk that might be voiced is offered with its odds; a step meeting or a talk within sight of you must be.
+  // The draw every few game minutes picks what is voiced (frame); the rest go silent, their meeting having happened all the same
+  const inSight = e => [e.speaker, e.listener].some(i => Math.hypot(sim.agents[i].x - you.x, sim.agents[i].y - you.y) <= BUDGET.sight);
+  sim.onEncounter = e => { if (!birthsOn) return; const v = voiceOdds(sim, e); if (v.p > 0 || v.must) offer(budget, sim.t, capture(sim, e), { ...v, must: v.must || (v.p > 0 && inSight(e)) }); };
   for (let i = 0, n = days * 1440; i < n; i++) sim.step();
   bg = buildBackground(sim.map);
   buf.width = sim.map.W * TILE; buf.height = sim.map.H * TILE;
@@ -816,9 +821,7 @@ async function voiceQueue() {
       if (mine !== epoch) break;
       continue;
     }
-    // a talk queued more than a sim day ago is stale: the village has moved on, drop it
-    while (talkQueue.length && sim.t - talkQueue[0].t > MIN_PER_DAY) talkQueue.shift();
-    if (!talkQueue.length) break;
+    if (!talkQueue.length) break;   // (only what the budget chose waits here: none goes stale, budget.js)
     const e = talkQueue[0];
     catDirty = true; keepScroll(renderCatalogue);
     const r = await voice(sim, cat, e);
@@ -841,7 +844,7 @@ function birthsStatus() {
   const fails = cat.talks.slice(-3).filter(r => r.outcome === 'failed').length;
   $('#births-status').innerHTML = !birthsOn ? 'off'
     : mindsBusy ? 'minds: looking at goals and planning…'
-    : e ? `listening to ${first(e.speaker)} and ${first(e.listener)}… (${talkQueue.length - 1} of ${queueCap() - 1} more waiting)`
+    : e ? `listening to ${first(e.speaker)} and ${first(e.listener)}… (${talkQueue.length - 1} more waiting)`
     : fails >= 2 ? `the LLM isn't answering. Is Ollama running <b>${esc(LLM.model)}</b>?`
     : `on: ${cat.list().filter(c => c.origin.kind !== 'scenario').length} born so far`;
 }
@@ -1121,6 +1124,11 @@ function leaveTalk() { const a = sim.agents[you.talking]; if (a) a.busy = Math.m
     const x = Math.max(0, Math.min(w.width - box.offsetWidth, e.clientX - w.left - drag.dx)), y = Math.max(0, Math.min(w.height - box.offsetHeight, e.clientY - w.top - drag.dy));
     Object.assign(box.style, { left: x + 'px', top: y + 'px', bottom: 'auto', transform: 'none' }); });
   head.addEventListener('pointerup', () => { drag = null; }); }
+// ...and size it: its bottom-right corner (CSS resize); the size is remembered between visits (24 Oct)
+{ const box = $('#game-chat'); let saved = null; try { saved = JSON.parse(store.get('chatSize') || 'null'); } catch {}
+  if (saved?.w) { Object.assign(box.style, { width: saved.w + 'px', height: saved.h + 'px' }); box.classList.add('sized'); }
+  let user = false; box.addEventListener('pointerdown', e => { const r = box.getBoundingClientRect(); user = e.clientX > r.right - 18 && e.clientY > r.bottom - 18; });
+  new ResizeObserver(() => { if (!user || box.hidden) return; box.classList.add('sized'); store.set('chatSize', JSON.stringify({ w: box.offsetWidth, h: box.offsetHeight })); }).observe(box); }
 // one message to a villager, from the game box or their card: their reply, then what was said goes through the extractor
 async function sayTo(a, text, show) {
   const hist = chats.get(a.id) || []; chats.set(a.id, hist);
@@ -1177,16 +1185,22 @@ addEventListener('blur', () => you.keys.clear());
 // ---------- controls ----------
 function setPlaying(v) { playing = v; $('#play').textContent = v ? 'Pause' : 'Play'; $('#hud-play').textContent = v ? '⏸' : '▶'; }
 $('#play').addEventListener('click', () => setPlaying(!playing));
-function setSpeed(i) { speed = i; $('#speed').value = String(i); $('#hud-sim').value = String(i); $('#hud-sim-val').textContent = SPEEDS[i].label; store.set('speed', i); }
+function setSpeed(i) { speed = i; $('#speed').value = String(i); $('#hud-sim').value = String(i); $('#hud-sim-val').textContent = SPEEDS[i].label; store.set('speed2', i); if ($('#hud-pace-val')) $('#hud-pace-val').textContent = paceLabel(); }
 $('#speed').addEventListener('change', e => setSpeed(Number(e.target.value)));
 // the in-game dials over the map (the user, 17 Oct): play/pause, sim speed, walking speed; there in fullscreen too
 $('#hud-sim').max = String(SPEEDS.length - 1);
 $('#hud-sim').addEventListener('input', e => setSpeed(Number(e.target.value)));
 $('#hud-walk').value = String(youSpeed); $('#hud-walk-val').textContent = `${youSpeed} tiles/s`;
 $('#hud-walk').addEventListener('input', e => { youSpeed = Number(e.target.value); $('#hud-walk-val').textContent = `${youSpeed} tiles/s`; store.set('youSpeed', youSpeed); });
+// (Uri, 24 Oct) how fast villagers and creatures walk: village.js MOVE.pace (tiles a game minute × 0.5); their legs keep pace by
+// themselves (render.js). It changes how far anyone gets in a game minute (meetings a day barely: tests/world/pace.mjs)
+const paceLabel = () => `${(0.5 * MOVE.pace * SPEEDS[speed].tps).toFixed(1)} tiles/s`;
+{ const saved = Number(store.get('pace')); if (saved >= 1 && saved <= 6) MOVE.pace = saved; }
+$('#hud-pace').value = String(MOVE.pace); $('#hud-pace-val').textContent = paceLabel();
+$('#hud-pace').addEventListener('input', e => { MOVE.pace = Number(e.target.value); $('#hud-pace-val').textContent = paceLabel(); store.set('pace', MOVE.pace); });
 $('#hud-play').addEventListener('click', () => setPlaying(!playing));
 for (const el of document.querySelectorAll('#hud input')) { el.addEventListener('keydown', e => e.stopPropagation()); el.addEventListener('change', () => el.blur()); }   // (arrows move the dial; let go and WASD walks again)
-{ const saved = Number(store.get('speed')); setSpeed(Number.isInteger(saved) && SPEEDS[saved] && store.get('speed') !== null ? saved : speed); }
+{ const saved = Number(store.get('speed2')); setSpeed(Number.isInteger(saved) && SPEEDS[saved] && store.get('speed2') !== null ? saved : speed); }   // (speed2: the speeds gained the 16-minute day at the front, 24 Oct)
 $('#reset').addEventListener('click', () => reset());
 document.addEventListener('keydown', e => {
   if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
@@ -1240,10 +1254,13 @@ function frame(now) {
   const dt = Math.min(0.1, (now - last) / 1000);
   last = now;
   if (playing) {
-    acc += dt * SPEEDS[speed].tps;
+    acc += dt * SPEEDS[speed].tps * clockScale;
     let n = 0;
     while (acc >= 1 && n < 3000) { sim.step(); acc -= 1; n++; }
     if (acc >= 1) acc = 0;   // fell behind: drop time rather than spiral
+    // the draw (budget.js): what must be voiced, then the rest by lottery while the bucket has room. If what must be voiced alone
+    // outruns it, the clock slows a little (never below half, never stopping) and comes back up as it catches up
+    if (budget && birthsOn && drawDue(budget, sim.t)) { const r = draw(budget, sim.t, voiceRng); talkQueue.push(...r.talks); clockScale = r.valve ? Math.max(0.5, clockScale * 0.95) : Math.min(1, clockScale * 1.02); }
     if (MIND.on && sim.t >= nextMinds) { mindsDue = true; nextMinds = (Math.floor(sim.t / MIND.every) + 1) * MIND.every; }
     if (talkQueue.length || mindsDue) voiceQueue();   // (also resumed here after a pause)
   }
@@ -1287,7 +1304,7 @@ requestAnimationFrame(frame);
 // URL options for quick iteration: ?seed=4&days=12&select=7&pin=3,9&play&lab=900
 const q = new URLSearchParams(location.search);
 if (q.get('seed')) $('#seed').value = q.get('seed');
-$('#queue-cap').value = store.get('queueCap') || 3;
+$('#budget-day').value = store.get('budgetDay') || BUDGET.perDay;
 $('#turns').value = BIRTH.turns = store.get('turns') || BIRTH.turns;
 // storyline engine switches (remembered in this browser). Defaults = the overnight version (16 Oct): everything on.
 // (24 Oct: minds, world and food on by default, as the long runs that tested the memetic loop: PROJECT.md §5)
@@ -1320,7 +1337,7 @@ const STORY_DEFAULTS = { salience: true, hearsay: true, thoughts: true, hearSaid
 $('#turns').addEventListener('change', e => { BIRTH.turns = e.target.value; store.set('turns', BIRTH.turns); });
 $('#exit-days').value = store.get('exitDays') ?? 7;
 $('#exit-days').addEventListener('change', e => { const v = Math.max(0, Math.min(365, Number(e.target.value) || 0)); e.target.value = v; store.set('exitDays', v); sim.exitDays = v; });
-$('#queue-cap').addEventListener('change', e => { store.set('queueCap', queueCap()); e.target.value = queueCap(); talkQueue.length = Math.min(talkQueue.length, queueCap()); });
+$('#budget-day').addEventListener('change', e => { const v = Math.max(60, Math.min(5000, Number(e.target.value) || BUDGET.perDay)); e.target.value = v; store.set('budgetDay', v); if (budget) { budget.perDay = v; budget.cap = v / 1440 * 60 * budget.bucketHours; } });
 $('#start').value = STARTS[store.get('start')] ? store.get('start') : 'lore';   // the character-lore start (overnight version)
 if (q.has('blank')) $('#start').value = 'blank';
 if (q.get('start') && STARTS[q.get('start')]) $('#start').value = q.get('start');

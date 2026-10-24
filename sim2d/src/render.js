@@ -114,7 +114,12 @@ export function drawFrame(g, bg, sim, lens, alpha) {
   const outdoor = sim.agents.filter(a => !a.inside && !a.gone).sort((a, b) => a.y - b.y);
   for (const a of outdoor) {
     const { cx, cy } = agentScreenPos(a, alpha);
-    const step = a.busy ? 0 : (a.walkPhase >> 1) % 2;
+    // (24 Oct, "scale animations") legs move two steps a tile walked on screen, as the player's (main.js moveYou), so the walk keeps
+    // pace with how fast they go at any clock speed and stops when they stop; a jump of over a tile (fast clock, coming out of a
+    // door) isn't walked. Drawing only: the sim's walkPhase is untouched
+    const moved = a.drawnAt ? Math.hypot(cx - a.drawnAt[0], cy - a.drawnAt[1]) / TILE : 0;
+    a.drawnAt = [cx, cy]; if (moved < 1) a.legs = (a.legs || 0) + moved * 2;
+    const step = a.busy ? 0 : Math.floor(a.legs || 0) % 2;
     px(cx - 3, cy + 4, 'rgba(0,0,0,0.25)', 6, 1);
     px(cx - 2, cy + 1, '#3a2a20', 1, 3 - step);
     px(cx + 1, cy + 1, '#3a2a20', 1, 2 + step);

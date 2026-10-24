@@ -8,7 +8,8 @@
 import { Sim, defaultParams } from './src/sim.js';
 import { SCENARIO, BLANK, EMPTY, EMPTY_RICH, LORE_RICH, LORE_SMALL } from './src/scenario.js';
 import { Catalogue } from './src/catalogue.js';
-import { BIRTH, aboutSelf, voice, wantsVoice, settleFamilies } from './src/births.js';
+import { BIRTH, aboutSelf, voice, wantsVoice, voiceOdds, capture, settleFamilies } from './src/births.js';
+import { makeBudget, offer, draw, due as drawDue, report as budgetReport } from './src/budget.js';
 import { MIND, updateMinds, goalPull, runPlans } from './src/minds.js';
 import { MEME } from './src/memes.js';
 import { FOOD, setupFood, registerFoodDeeds, villageMeter } from './src/food.js';
@@ -18,6 +19,7 @@ import { AUTH, registerAuthority, powersText } from './src/authority.js';
 import { FACTION, factionsShown } from './src/factions.js';
 import { describeDisposition } from './src/dispositions.js';
 import { makeRng, hashSeed } from './src/rng.js';
+import { MOVE } from './src/village.js';
 import { LLM } from './src/llm.js';
 import { attentionOf } from './src/memes.js';
 import { FOND } from './src/fondness.js';
@@ -83,6 +85,7 @@ for (const [k, v] of Object.entries(args)) if (k.startsWith('meme.')) {   // --m
   const path = k.split('.').slice(1), last = path.pop(), at = path.reduce((o, p) => o?.[p], MEME);
   if (at && last in at) at[last] = v === 'true' ? true : v === 'false' ? false : isNaN(+v) ? v : +v;
 }
+if (args.pace !== undefined) MOVE.pace = N(args.pace);   // --pace=1: everyone walks as in all runs before 24 Oct (village.js MOVE)
 if (args['dup-embed'] !== undefined) BIRTH.dupEmbed = args['dup-embed'] === 'none' ? null : args['dup-embed'];   // the embedding model for same-meme checks (none: off)
 if (args.gist === 'false') BIRTH.gist = false;
 if ('refined' in args) BIRTH.nudge = BIRTH.blind = true;
@@ -146,7 +149,18 @@ if (replay) {
       const list = due.get(r.t) || []; list.push(c); due.set(r.t, list);
     }
 }
-if (!replay || replayUntil < Infinity) sim.onEncounter = e => { if (!replay && wantsVoice(sim, e, rng)) { if ('timing' in args) e.trace = []; queue.push(e); } };
+// --budget=auto (BUDGET.perDay: the lab's 16-minute game day) or --budget=SECONDS of GPU time a game day: the voicing budget
+// (src/budget.js), as in the lab: step meetings always voiced, the rest drawn by lottery while the bucket has room; the clock still
+// waits for the model here, but only for what the budget chose. --bucket-hours=, --budget-pick=lottery|top, --draw-every=.
+// No flag: every talk wantsVoice picks is voiced, as before
+const budget = args.budget ? makeBudget(sim, { ...(args.budget !== 'auto' && args.budget !== 'true' ? { perDay: N(args.budget) } : {}),
+  ...(args['bucket-hours'] ? { bucketHours: N(args['bucket-hours']) } : {}), ...(args['budget-pick'] ? { pick: args['budget-pick'] } : {}),
+  ...(args['draw-every'] ? { drawEvery: N(args['draw-every']) } : {}) }) : null;
+const budgetRng = makeRng(hashSeed(seed, 'budget'));
+if (!replay || replayUntil < Infinity) sim.onEncounter = e => {
+  if (replay) return;
+  if (budget) { const v = voiceOdds(sim, e); if (v.p > 0 || v.must) { const c = capture(sim, e); if ('timing' in args) c.trace = []; offer(budget, sim.t, c, v); } return; }
+  if (wantsVoice(sim, e, rng)) { if ('timing' in args) e.trace = []; queue.push(e); } };
 // --timing: where a voiced conversation's seconds go, by LLM step (the rest is embeddings and bookkeeping)
 const timing = { talks: 0, total: 0, steps: {} };
 
@@ -238,6 +252,7 @@ for (let i = 0; i < days * 1440; i++) {
   if (replay) replayAt(sim.t);
   if (replay && sim.t >= replayUntil) { replay = null; log(`\n— live from ${cat.when(sim.t)} (replayed until here) —\n`); }
   if (args.live !== 'false' && Date.now() - liveAt >= 400) writeLive();   // --live=false: no picture (live.html)
+  if (budget && !replay && drawDue(budget, sim.t)) queue.push(...draw(budget, sim.t, budgetRng).talks);   // (src/budget.js)
   // what happened in the world, as it happens (talk steps are logged with their conversation)
   for (; ledgerSeen < (sim.ledger?.length || 0); ledgerSeen++) { const e = sim.ledger[ledgerSeen]; if (!TALKS.has(e.kind)) log(`   ${e.level === 'goal' ? '◆' : '◇'} ${cat.when(e.t)} ${e.text}  [${e.kind}; ${Object.keys(e.known).length} know]`); }
   // --parallel=N (default 2): up to N conversations voiced at once while the clock runs on (as in the browser lab); their
@@ -398,7 +413,7 @@ savePlans(outPath());
 const out = outPath();
 const H = cat.holders();
 writeFileSync(out, JSON.stringify({
-  seed, days, args, BIRTH, secs: (Date.now() - t0) / 1000, llmStats: LLM.stats, cacheHits: LLM.hits, playTiming: { turns: play.turns || 0, secs: (play.ms || 0) / 1000, simMinutes: play.simMin || 0 }, topics: sim.topics,
+  seed, days, args, BIRTH, budget: budget ? budgetReport(budget) : null, secs: (Date.now() - t0) / 1000, llmStats: LLM.stats, cacheHits: LLM.hits, playTiming: { turns: play.turns || 0, secs: (play.ms || 0) / 1000, simMinutes: play.simMin || 0 }, topics: sim.topics,
   communal: sim.communal, catalogue: cat.list(), goneEntries: cat.goneEntries || [], rejected: cat.rejected, talks: cat.talks, holders: H, daily,
   minds: sim.mind || null, plots: sim.plots || [], factions: sim.factions || [], ideal: sim.ideal || {}, memeCharge: Object.fromEntries(sim.memeCharge || []), attention: sim.attention || {}, tasteLog: sim.tasteLog || [], died: sim.died || 0, latent: [...sim.baseClaims.byId.values()].filter(c => c.latent || c.returned).map(c => ({ id: c.id, label: c.label, topic: c.topic, latent: !!c.latent, latentAt: c.latentAt, lift: c.lift || 0, returned: c.returned || 0 })), threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], coastLog: sim.coastLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [], ledger: sim.ledger || [], secrets: sim.secrets || {}, fond: sim.fond || {}, influence: sim.influence || {},
   dispositions: sim.dispositions, agents: sim.agents.map(a => ({ id: a.id, name: a.name, role: a.role, family: a.family, gone: a.gone || null, goneAt: a.goneAt ?? null, hp: a.hp })),

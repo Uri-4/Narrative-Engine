@@ -15,7 +15,7 @@ import { MIND, DEEDS, deedDone, nudge, mindOf, standingOf, setGoal as setGoalFor
 import { record, know } from '../ledger.js';
 import { makeRng, hashSeed } from '../rng.js';
 import { LLM } from '../llm.js';
-import { MIN_PER_DAY, householdWord } from '../village.js';
+import { MIN_PER_DAY, householdWord, MOVE } from '../village.js';
 import { makeDispositions } from '../dispositions.js';
 
 export const WORLD = {
@@ -242,10 +242,15 @@ export function createWorld(sim, opts = {}) {
     rouse(c);
     for (const o of sim.creatures) if (o !== c && o.kind === c.kind && !o.dead && dist(o, c) <= k.rouse) rouse(o);
   }
+  // (× MOVE.pace, village.js: creatures keep pace with the villagers; a step over a tile carries on along the path)
   function stepTo(c, goal, speed) {
-    const here = tileOf(c), next = map.nextStep(here, goal), t = xy(next), dx = t.x - c.x, dy = t.y - c.y, dd = Math.hypot(dx, dy);
     c.px = c.x; c.py = c.y;
-    if (dd <= speed) { c.x = t.x; c.y = t.y; } else if (dd) { c.x += dx / dd * speed; c.y += dy / dd * speed; }
+    let v = speed * MOVE.pace;
+    for (let k = 0; v > 1e-9 && k < 8; k++) {
+      const here = tileOf(c); if (here === goal && Math.abs(c.x - Math.round(c.x)) < 0.01 && Math.abs(c.y - Math.round(c.y)) < 0.01) break;
+      const t = xy(map.nextStep(here, goal)), dx = t.x - c.x, dy = t.y - c.y, dd = Math.hypot(dx, dy);
+      if (dd <= v) { c.x = t.x; c.y = t.y; v -= dd; if (!dd) break; if (MOVE.pace <= 1) break; }   // (pace 1: one step a tick, exactly as before) else { c.x += dx / dd * v; c.y += dy / dd * v; v = 0; }
+    }
   }
   function creatures(t) {
     const hour = Math.floor(t / 60) % 24;

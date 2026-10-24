@@ -34,6 +34,7 @@ console.log('creatures: attacked, surrounded, allies');
 { const s = make(), c = s.creatures[0], vs = adults(s).slice(0, 3);
   isolate(s); c.x = c.px = spot.x + 3; c.y = c.py = spot.y - 2;
   vs.forEach((v, i) => place(v, { x: c.x + Math.cos(i * 2.1), y: c.y + Math.sin(i * 2.1) }));   // on all sides
+  vs.forEach(v => { v.busy = 2; });   // (they stand there: at a faster MOVE.pace they walked off within the minute)
   run(s, 1);
   check('surrounded by three, it turns', c.state === 'angry'); }
 { const s = make(), c = s.creatures[0], [v] = adults(s);
@@ -126,7 +127,7 @@ console.log('a long run without the LLM keeps going');
   try { run(s, 20 * 24 * 60); } catch (e) { crash = e; }
   check('20 days, no crash', !crash, crash?.stack?.split('\n').slice(0, 3).join(' | '));
   const live = s.agents.filter(a => !a.gone).length;
-  console.log(`     after 20 days: ${live} people, ${s.creatures.filter(c => !c.dead).length} hogs, ${s.ledger.length} ledger entries, ${s.population.born} born, ${s.deaths || 0} died, ${s.population.raids || 0} raids`); }
+  console.log(`     after 20 days: ${live} people, ${s.creatures.filter(c => !c.dead).length} hogs, ${(s.ledger || []).length} ledger entries, ${s.population.born} born, ${s.deaths || 0} died, ${s.population.raids || 0} raids`); }
 console.log('driven out (t2: the lord, driven out, went to find Aldred for his talk step and talked with him)');
 { const s = make(), w = s.agents.find(a => a.role === 'lord'), by = s.agents.find(a => a.role === 'farmer');
   w.seek = { target: by.id, until: s.t + 1440 }; s.world.expel(w, by); const t0 = s.t;
