@@ -88,8 +88,10 @@ async function measure(dups, text) {
 let marksDir = null;
 async function marksDirection(dups) {
   if (marksDir) return marksDir;
-  const { readFileSync } = await import('fs');
-  const marks = JSON.parse(readFileSync(new URL(MEME.tasteMarks, import.meta.url))).filter(m => m.mark === 'interesting' || m.mark === 'dull');
+  // (the lab: no fs in a browser, so the marks come over HTTP; serve.py serves tests/)
+  const url = new URL(MEME.tasteMarks, import.meta.url);
+  const text = typeof window !== 'undefined' ? await (await fetch(url)).text() : (await import('fs')).readFileSync(url, 'utf8');
+  const marks = JSON.parse(text).filter(m => m.mark === 'interesting' || m.mark === 'dull');
   const vs = await dups.vectors(marks.map(m => m.label)); if (!vs) return null;
   const mean = want => unit(vs.filter((_, i) => (marks[i].mark === 'interesting') === want).reduce((s, v) => s.map((x, k) => x + v[k]), vs[0].map(() => 0)));
   const hi = mean(true), lo = mean(false);
