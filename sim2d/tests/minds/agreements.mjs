@@ -1,0 +1,30 @@
+// Agreements taking effect (agreements.js; Uri, 24 Oct): coin, grain, a house's deed, the steward writing the book, a marriage (her head
+// asked in character: a stand-in), keeping quiet; what can't be paid isn't. No LLM.  node tests/minds/agreements.mjs
+const R = '../../src/';
+const { Sim } = await import(R + 'sim.js'); const { LORE_RICH } = await import(R + 'scenario.js');
+const { MIND, mindOf, headOf } = await import(R + 'minds.js'); const { WORLD, createWorld } = await import(R + 'world/world.js');
+const { FOOD, setupFood } = await import(R + 'food.js'); const { Catalogue } = await import(R + 'catalogue.js');
+const { setupProperty, ownerOf } = await import(R + 'property.js'); const { applyAgreement } = await import(R + 'agreements.js');
+const { unwed } = await import(R + 'fondness.js'); const { sexOf } = await import(R + 'village.js');
+MIND.on = true; WORLD.on = true; FOOD.on = true; MIND.decider = () => ({ yes: true, why: 'test' });
+let bad = 0; const check = (ok, what) => { console.log(ok ? '  ok ' : '  ✗  ', what); if (!ok) bad++; };
+const s = new Sim({ seed: 5, scenario: LORE_RICH, pop: { adults: 3 } }); s.world = createWorld(s); setupFood(s); s.cat = new Catalogue(s); setupProperty(s); while (s.t < 600) s.step();
+const house = s.map.buildings.find(b => b.kind === 'house' && typeof ownerOf(s, b) === 'number'), seller = ownerOf(s, house);
+const coin0 = s.youInv.coin;
+let done = await applyAgreement(s, {}, { giver: seller, gets: 'you', gives: 'a house', what: 'the house for twenty coin', in_return: 'coin' });
+check(s.youInv.items.some(i => i.kind === 'deed' && i.house === house.id) && s.youInv.coin === coin0 - 20, `a house for 20 coin: ${done.join('; ')}`);
+check(ownerOf(s, house) === seller, 'the book unchanged until the steward writes it');
+const st = s.agents.find(a => a.role === 'steward');
+done = await applyAgreement(s, {}, { giver: st.id, gets: 'you', gives: "writing a house in the steward's book", what: 'write the house to the stranger', in_return: 'nothing' });
+check(ownerOf(s, house) === 'you', `the steward agreed: ${done.join('; ')}`);
+const her = s.agents.find(a => unwed(s, a) && sexOf(a) === 'f' && headOf(s, a));
+done = await applyAgreement(s, {}, { giver: her.id, gets: 'you', gives: 'marriage', what: 'to marry him', in_return: 'marriage' });
+check(her.spouse === 'you' && s.youSpouse === her.id, `a marriage: ${done.join('; ')}`);
+const poor = s.agents.find(a => a.role !== 'child' && !a.gone && a.inv); poor.inv.coin = 0; s.food.houses[poor.family].coin = 0;
+done = await applyAgreement(s, {}, { giver: poor.id, gets: 'you', gives: 'coin', what: 'five coin', in_return: 'nothing' });
+check(/had no coin/.test(done.join(' ')), `what can't be paid isn't: ${done.join('; ')}`);
+const q = s.agents.find(a => a !== her && a.role !== 'child' && !a.gone);
+await applyAgreement(s, {}, { giver: q.id, gets: 'you', gives: 'keeping quiet', what: 'to keep quiet about the well', in_return: 'nothing' });
+check(mindOf(s, q.id).memory.some(m => /agreed: to keep quiet/.test(m.text)), 'a promise is remembered');
+check(s.ledger.filter(e => e.kind === 'agreement').length === 5, 'each agreement is on record');
+console.log(bad ? `${bad} FAILED` : 'all passed'); process.exit(bad ? 1 : 0);

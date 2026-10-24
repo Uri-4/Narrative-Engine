@@ -104,7 +104,7 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180, opts 
     // (a threat or an order read from what was said, as in the lab: main.js sayTo)
     const forced = force?.kind ? await playerForce(sim, a.id, force.kind, force.demand) : null;
     if (force?.name) tellName(sim, cat, a, force.name);   // (a name you gave for yourself: chat.js readForce, as the lab)
-    if (forced) tone.note = `${tone.note || ''} (What just happened: ${forced.text}. Answer as one who ${force.kind === 'propose' ? (forced.yes ? 'has just agreed to wed them' : 'has said no to wedding them') : forced.yes ? 'gave way' : 'did not give way'}.)`.trim();
+    if (forced) tone.note = `${tone.note || ''} (What just happened: ${forced.text}. Answer as one who ${forced.yes ? 'gave way' : 'did not give way'}.)`.trim();
     if (off.note) { tone.note = `${tone.note || ''} (${off.note})`.trim(); tone.maxTokens = off.maxTokens; }
     const reply = await villagerReply(a, chatSystem(sim, cat, a, { where: whereOf(a), turns: hist.length / 2 }), hist, text, tone); lap('reply');
     const left = LLM.left;

@@ -57,6 +57,9 @@ function thoughts(sim, a) {
 
 // Mechanism knobs.
 export const BIRTH = {
+  agreements: true,     // (Uri, 24 Oct) what the two agreed between themselves, read from each voiced talk with fixed choices: readAgreement
+  agreeModel: 'plan',   // the model that reads it: 'plan', the planner's (the 7B: 5/7 and no false ones on 40 recorded talks; the 3B and the
+                        // 4Bs 2-4/7, the 3B 2 false, gemma3 7: tests/extractor/agreements.mjs, 24 Oct); null: the dialogue model
   chance: 0.05,           // share of adult conversations voiced (~87 a day, so ~4)
   lens: 'evidence',       // which model's beliefs are put in the prompt
   inventorStrength: 1.5,  // how firmly the inventor holds a newborn claim (seed strength)
@@ -559,6 +562,12 @@ export async function voice(sim, cat, enc) {
     // extractor sticks to the headline argument and skipped them even when told not to.
     BIRTH.side ? ask('side stories', PROMPTS.side(cat, rec.dialogue), { ...opts, format: SIDE, temperature: 0.1 }) : null]);
   await minds;
+  // an agreement between the two (readAgreement), read when the stranger is in the talk or someone in it said a plan of their own,
+  // and taken up by the world (agreements.js)
+  if (BIRTH.agreements && MIND.on && (rec.a === 'you' || rec.b === 'you' || (rec.minds || []).some(x => x.said || x.goal || x.side))) {
+    const ag = await readAgreement(sim, rec, opts).catch(() => null);
+    if (ag) await (await import('./agreements.js')).applyAgreement(sim, rec, ag, opts).catch(e => { rec.agreementError = e.message; });
+  }
   if (!xt) { rec.outcome = 'failed'; return rec; }
   const unsaid = [];
   const x = BIRTH.quote ? await quoted(sim, rec, xt, unsaid) : { lines: [...xt.matchAll(/^\s*(\d+)[.)]\s*(.+)$/gm)].map(m => ({ line: +m[1], claim: m[2].trim() })).filter(l => l.line >= 1 && l.line <= n) };
@@ -587,6 +596,36 @@ export async function voice(sim, cat, enc) {
 // ── BIRTH.quote: the extractor's answer read as (words, statement) per line, and each statement checked against its words.
 // The answers came in several layouts ("N. "q" => s", "N. q => s", the words on one line and the statement on the next, each
 // number written twice): each numbered part is read as the words, then the statement.
+// ── agreements (Uri, 24 Oct: "once extraction sees that an agreement exists, then it can be picked up and change variables"):
+// what the two in a talk agreed between themselves, as fixed choices (who gives, who gets, what, what in return), the words where
+// it was agreed copied and checked in code. Noted only here (rec.agreement, sim.agreements); the world takes it up elsewhere.
+// (A free-text line in the claims extraction got who gave and who got backwards, and made up promises: tests/extractor/agreements.mjs)
+export const THINGS = ['coin', 'grain', 'a house', "writing a house in the steward's book", 'marriage', 'keeping quiet', 'a task or a favour', 'nothing'];
+export async function readAgreement(sim, rec, opts = {}) {
+  if (!BIRTH.agreements || !rec.dialogue) return null;
+  const nm = i => i === 'you' ? 'Stranger' : sim.agents[i]?.name.split(' ')[0];
+  const A = nm(rec.a), B = nm(rec.b); if (!A || !B) return null;
+  // (an agreement takes two: the words of the one who offers or asks, and of the other who accepts, each in their own lines. Asked
+  // for one quote, the 3B called 16 of 40 recorded talks agreements, all of them one speaker's line)
+  const fmt = { type: 'object', properties: { agreed: { type: 'boolean' }, offered_by: { type: 'string', enum: [A, B] }, offer_words: { type: 'string' },
+    accept_words: { type: 'string' }, giver: { type: 'string', enum: [A, B] }, gives: { type: 'string', enum: THINGS }, what: { type: 'string' },
+    in_return: { type: 'string', enum: THINGS } }, required: ['agreed', 'offered_by', 'offer_words', 'accept_words', 'giver', 'gives', 'what', 'in_return'] };
+  const r = await generate([{ role: 'user', content: `A talk in a medieval village:\n${rec.dialogue}\n\n` +
+    `agreed: did ${A} and ${B} make an agreement between themselves in this talk: one offering or asking to give or do something, and the ` +
+    `other saying yes to it? Agreeing with an opinion, or a plan of one's own, is no.\n` +
+    `offered_by: who offered or asked. offer_words: copy their exact words of the offer. accept_words: copy the other one's exact words saying yes ` +
+    `(or "" if no one said yes).\ngiver: who gives or does the thing. gives: what. what: it in a few words (how much, which house, what task). ` +
+    `in_return: what the other gives back (or nothing).` }], { format: fmt, temperature: 0, seed: opts.seed, model: (BIRTH.agreeModel === 'plan' ? MIND.planModel : BIRTH.agreeModel) || undefined, urgent: rec.a === 'you' || rec.b === 'you' });
+  if (!r?.agreed || r.gives === 'nothing') return null;
+  const norm = x => (x || '').toLowerCase().replace(/[^a-z' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const linesOf = who => norm(rec.dialogue.split('\n').filter(l => l.split(':')[0].trim().split(' ')[0] === who).map(l => l.replace(/^[^:]+:/, '')).join(' / '));
+  const other = r.offered_by === A ? B : A, ow = norm(r.offer_words), aw = norm(r.accept_words);
+  if (ow.split(' ').length < 2 || !linesOf(r.offered_by).includes(ow) || !aw || !linesOf(other).includes(aw)) { rec.agreementUnsaid = r; return null; }
+  const giver = r.giver === A ? rec.a : rec.b, gets = giver === rec.a ? rec.b : rec.a;
+  rec.agreement = { giver, gets, gives: r.gives, what: (r.what || '').trim(), in_return: r.in_return, words: `${r.offer_words.trim()} / ${r.accept_words.trim()}`, t: sim.t };
+  (sim.agreements ||= []).push(rec.agreement);
+  return rec.agreement;
+}
 function quotePairs(out) {
   const parts = [];
   for (const l of (out || '').split('\n').map(l => l.trim()).filter(Boolean)) {
