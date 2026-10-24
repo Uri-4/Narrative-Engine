@@ -1,6 +1,6 @@
 import { towardYou, noteChat } from './familiar.js';
 import { Sim, defaultParams } from './sim.js';
-import { MIN_PER_DAY, householdWord, MOVE } from './village.js';
+import { MIN_PER_DAY, householdWord, MOVE, oe } from './village.js';
 import { SCENARIO, BLANK, EMPTY, EMPTY_RICH, LORE_RICH, LORE_SMALL } from './scenario.js';
 const STARTS = { rich: EMPTY_RICH, empty: EMPTY, blank: BLANK, normal: SCENARIO, lore: LORE_RICH, loreSmall: LORE_SMALL };
 import { MODELS } from './models/index.js';
@@ -1022,7 +1022,7 @@ document.querySelector('[data-pane="minds"]').addEventListener('click', e => { c
 const DEFAULT_WORLD = 'Village: Ashwick. Lord: Lord Garen. Season: late autumn. The harvest was poor this year. Bandits have been raiding the eastern road.';
 const settingKey = () => 'setting:' + $('#start').value;
 function applySetting() {
-  const original = STARTS[$('#start').value]?.world || DEFAULT_WORLD;
+  const original = STARTS[$('#start').value]?.world || oe(DEFAULT_WORLD);   // (the default goes through the rename too: "Lord Garen" in Uri's chats)
   const mine = store.get(settingKey());
   sim.scenario = { ...sim.scenario, world: mine || original };
   $('#setting-text').value = sim.scenario.world;
