@@ -16,6 +16,7 @@ import { BUDGET, makeBudget, offer, draw, due as drawDue, estimate } from './bud
 import { timed } from './calendar.js';
 import { MIND, mindOf, goalPull, updateMinds, runPlans, standingOf, stepWithYou } from './minds.js';
 import { appointmentLook } from './appointments.js';
+import { factionsOf, factionName } from './factions.js';
 import { whoComes, comeNote, noteCame } from './curiosity.js';
 import { isCommon } from './ledger.js';
 import { WORLD, createWorld } from './world/world.js';
@@ -212,6 +213,8 @@ const roots = (topic = lens.topic) => sim.baseClaims.roots(topic);
 const liveRoots = (topic = lens.topic) => roots(topic).filter(c => !isDormant(c.id) || c.id === lens.focus);
 const colorOf = (rootId, topic = lens.topic) => CLAIM_COLORS[roots(topic).findIndex(c => c.id === rootId)] || CSS.undecided;
 const claimLabel = id => sim.baseClaims.get(id)?.label ?? id;
+// a belief as it reads after "holding that": "the miller should…", as factions.js words it
+const thatLabel = id => claimLabel(id).replace(/\.$/, '').replace(/^(The|A|An|There|It|Some|Someone|Everyone|No one)\b/, w => w.toLowerCase());
 const lensModel = () => sim.models[lens.model];
 
 // ---------- steady scrolling ----------
@@ -584,6 +587,7 @@ function mindNowHtml(a) {
     (g ? `<div class="small">${goalHtml(a.id, g)}</div>` : '<p class="muted small">No goal.</p>') +
     (grudgeOf(sim, a.id) > 0.05 ? `<div class="small" style="color:#ff8a7a">Angry with you: ${pct(grudgeOf(sim, a.id))} <span class="muted">(${sim.pcGrudge?.[a.id]?.left ? 'walked away from you before' : `very angry for them at ${pct(walkOffAt(sim.dispositions[a.id]))}`})</span></div>` : '') +
     (plot ? `<div class="small"><span class="muted">Plotline ${esc(plot.id)} (${esc(plot.status)}${plot.vs ? ', a stand against another' : ''}${plot.splitFrom ? `, split from ${esc(plot.splitFrom)}` : ''}):</span> ${mates || '<span class="muted">alone</span>'}${doubt ? `<div class="muted">Doubting the lead: ${doubt}</div>` : ''}</div>` : '') +
+    (factionsOf(sim, a.id).map(f => `<div class="small"><span class="muted">One of</span> ${esc(factionName(sim, f))}${f.leader === a.id ? ' <span class="muted">(leads them)</span>' : ''}<span class="muted">: holding that ${esc(thatLabel(f.core))}</span></div>`).join('')) +   // (factions.js)
     (m.memory.length ? `<details class="small" data-k="mem"><summary class="muted">Remembers (${m.memory.length})</summary><ul>${m.memory.map(x => ({ ...x, text: timed(x.text, sim.t) })).slice(-8).reverse().map(x => `<li>${esc(x.text)}</li>`).join('')}</ul></details>` : '') +
     (sim.mind?.[a.id]?.ambition ? `<p class="small"><b>Wants from life:</b> to ${esc(sim.mind[a.id].ambition.text)} <span class="muted">(dreamed ${sim.mind[a.id].ambition.nights}×, ${sim.mind[a.id].ambition.strength.toFixed(2)})</span></p>` : '') +   // (dreams.js)
     (Object.keys(sim.secrets?.[a.id] || {}).length ? `<p class="small"><b>Keeps secret:</b> ${Object.values(sim.secrets[a.id]).map(x => esc(x.text)).join('; ')}</p>` : '') + '</details>';
@@ -976,13 +980,21 @@ function ledgerHtml(e) {
     <details><summary class="muted small">known by ${n} of ${adults}</summary><div class="small">${Object.entries(by).map(([k, ids]) =>
       `<div><span class="muted">${esc(HOW[k] || k)}:</span> ${ids.map(i => who(i)).join(', ')}</div>`).join('')}</div></details></li>`;
 }
+// the Minds tab says what's going on without opening it: "Minds · 3 goals · 1 plot · 1 faction"
+function mindsTabLabel(g, p, f) {
+  const n = (k, w) => k ? ` · ${k} ${w}${k === 1 ? '' : 's'}` : '';
+  const t = MIND.on ? `Minds${n(g, 'goal')}${n(p, 'plot')}${n(f, 'faction')}` : 'Minds';
+  const b = document.querySelector('[data-tab="minds"]'); if (b && b.textContent !== t) b.textContent = t;
+}
 function renderMinds() {
   $('#minds-off').hidden = MIND.on;
   $('#world-line').textContent = WORLD.on && sim.population ? `${sim.agents.filter(a => !a.gone).length} people (${sim.population.born} born, ${sim.deaths || 0} died, ` +
     `${sim.agents.filter(a => a.gone === 'driven out').length} driven out) · ${Object.keys(WORLD.kinds).map(k => `${sim.creatures.filter(c => c.kind === k && !c.dead).length} ${WORLD.kinds[k].many}`).join(', ')}` +
     `${Object.keys(sim.population.sick).length ? ` · ${Object.keys(sim.population.sick).length} sick` : ''} · LLM load yesterday ${sim.population.load.at(-1) ?? '–'} calls (budget ${WORLD.population.budget})` : '';
   const goals = Object.entries(sim.mind || {}).filter(([, m]) => m.goal);
-  const sig = [sim.ledger?.length, sim.planLog?.length, sim.plots?.length, goals.map(([i, m]) => i + m.goal.aim + m.goal.objective + m.goal.step?.status + Math.round(m.goal.strength * 20)).join()].join('|');
+  const facs = (sim.factions || []).filter(f => f.status !== 'faded');
+  mindsTabLabel(goals.length, (sim.plots || []).filter(p => p.status !== 'over').length, facs.length);
+  const sig = [sim.ledger?.length, sim.planLog?.length, sim.plots?.length, facs.map(f => f.id + f.leader + Object.keys(f.members).length).join(), goals.map(([i, m]) => i + m.goal.aim + m.goal.objective + m.goal.step?.status + Math.round(m.goal.strength * 20)).join()].join('|');
   if (sig === mindsSig) return;
   mindsSig = sig;
   $('#minds-goals').innerHTML = goals.length ? goals.sort((a, b) => b[1].goal.strength - a[1].goal.strength).map(([i, m]) =>
@@ -995,6 +1007,10 @@ function renderMinds() {
       `${p.splitFrom ? ` <span class="muted">· broke away from ${esc(p.splitFrom)}</span>` : ''}` +
       `${Object.keys(p.refused || {}).length ? ` <span class="muted">· refused:</span> ${Object.keys(p.refused).map(i => who(+i)).join(', ')}` : ''}</div></li>`).join('')
     : '<li class="muted">None yet. A goal that needs others becomes a plotline once someone joins.</li>';
+  $('#minds-factions').innerHTML = facs.length ? facs.map(f =>
+    `<li data-k="${esc(f.id)}"><b>${esc(factionName(sim, f))}</b> <span class="muted">· holding that ${esc(thatLabel(f.core))}</span>
+      <div class="small">${f.leader != null ? `led by ${who(f.leader)} · ` : ''}${Object.keys(f.members).map(i => who(+i)).join(', ')}</div></li>`).join('')
+    : '<li class="muted">None yet. A faction forms when a belief about how things should be, or who should hold power, is held by a fair part of the village for a while.</li>';
   $('#ledger').innerHTML = (sim.ledger || []).length ? [...sim.ledger].reverse().map(ledgerHtml).join('') : '<li class="muted">Nothing has happened yet.</li>';
 }
 document.querySelector('[data-pane="minds"]').addEventListener('click', e => { const w = e.target.closest('.who'); if (w) select(Number(w.dataset.id)); });
@@ -1359,6 +1375,7 @@ function frame(now) {
   }
   if (now - lastUi > 200) {
     lastUi = now;
+    mindsTabLabel(Object.values(sim.mind || {}).filter(m => m.goal).length, (sim.plots || []).filter(p => p.status !== 'over').length, (sim.factions || []).filter(f => f.status !== 'faded').length);
     const { day, hour, minute, weekday } = sim.clock;
     $('#clock').textContent = `Day ${day}, ${WEEKDAYS[weekday]}, ${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
     if (sim.history.length !== lastHistory) { lastHistory = sim.history.length; chartsDirty = true; }
