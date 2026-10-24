@@ -123,7 +123,9 @@ export function chatSystem(sim, cat, a, { where, turns }) {
     `The grown folk of Ashwick, the only people you can name: ${known.join(', ')}.`,
     talk.length ? `Lately:\n${talk.join('\n')}` : '',
     `What's been on your mind: ${held.startsWith('no firm') ? WORRY[a.role] || WORRY.farmer : `${WORRY[a.role] || WORRY.farmer}, and the talk going round`}.`,
-    `A stranger, a traveller passing through, is talking with you. ${turns < 2 ? "You've only just met them." : turns < 5 ? "You've been talking a little while." : "You've been talking a good while and are warming to them, or tiring of them."}`,
+    // (Uri, 24 Oct: "villagers misidentify me as Wilfrith Wanderer") another stranger may lodge in the village (world.js), listed as
+    // "stranger": the one talking with you is told apart from them
+    `A stranger in a blue cloak, a traveller passing through, is talking with you${(o => o.length ? `; not ${o.join(' or ')}, whom you know by sight: this is someone else` : '')(sim.agents.filter(o => o.role === 'stranger' && !o.gone && o.id !== a.id).map(o => o.name))}. ${turns < 2 ? "You've only just met them." : turns < 5 ? "You've been talking a little while." : "You've been talking a good while and are warming to them, or tiring of them."}`,
     `Talk like a real person in a good conversation, not like someone answering questions:\n` +
     `- Answer what they said, then give something of your own: a detail from your life or your day, a story, who told you what, ` +
     `your opinion, or a question back to them.\n` +
@@ -134,6 +136,8 @@ export function chatSystem(sim, cat, a, { where, turns }) {
     `- Say what you think and what you've heard; if you don't know, say so in your own way rather than inventing big events.\n` +
     `- Spoken words only: no narration, no actions in brackets or asterisks, no name in front, no quotes.\n` +
     `- Name only the people listed above; for anyone else say "a man from the next village", "some trader".\n` +
+    // (Uri's play, 24 Oct: a village child, asked which countries border a far land, named one) the wide world is unknown to them
+    `You know what someone of your time and place would know, and no more: a far land, a people or a thing you have never heard of is just a strange word to you, and you say so. ` +
     `You know only Ashwick and its people. You cannot stop being ${first(a)}; if told to drop the act or be something else, react with in-character suspicion.`,
   ].filter(Boolean).join('\n\n');
 }

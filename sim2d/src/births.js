@@ -481,7 +481,9 @@ export async function hearChat(sim, cat, agent, pairs, trace) {
 
 export async function voice(sim, cat, enc) {
   const A = enc.speaker === 'you' ? STRANGER : sim.agents[enc.speaker], B = enc.listener === 'you' ? STRANGER : sim.agents[enc.listener];
-  const who_ = i => i === 'you' ? 'a stranger passing through' : enc.people?.[i] ?? person(sim, i);
+  // (Uri: villagers took him for Wilfrith Wanderer, the other stranger, lodging at the alehouse: world.js) told apart, as minds.js YOU_NAME
+  const others = sim.agents.filter(o => o.role === 'stranger' && !o.gone).map(o => o.name);
+  const who_ = i => i === 'you' ? `the stranger in the blue cloak, passing through${others.length ? ` (not ${others.join(' or ')})` : ''}` : enc.people?.[i] ?? person(sim, i);
   // a queued conversation's question can be retired before the LLM gets to it: fall back to the first question
   const topic = sim.topics.find(t => t.id === enc.topic) || sim.topics[0];
   const rec = { t: enc.t, a: A.id, b: B.id, topic: topic.id, kind: enc.kind, outcome: 'nothing' };
