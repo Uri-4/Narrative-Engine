@@ -14,6 +14,7 @@
 // Every number here is a PLACEHOLDER (Uri owns them).
 import { coerce, factionName } from './factions.js';
 import { DEEDS, MIND, mindOf, deedDone, remember, nudge, spreadEvent, when, strangerProposes } from './minds.js';
+import { sellHouse, claimHouse, isEmpty, PROP } from './property.js';
 import { setFact, carry } from './facts.js';
 import { record, know } from './ledger.js';
 import { makeRng, hashSeed } from './rng.js';
@@ -279,6 +280,13 @@ export const powersText = sim => Object.entries(sim.powers || {}).map(([k, p]) =
 // headless player (play.js) and the lab's chat (main.js)
 export async function playerForce(sim, id, kind, text) {
   if (kind === 'propose') return strangerProposes(sim, id);   // (minds.js: the choices are hers and her house's)
+  // (property.js) buying their house; having one written to you by the steward, with coin pressed on them or not
+  if (kind === 'buy_house') return sellHouse(sim, 'you', id);
+  if (kind === 'claim_house' || kind === 'bribe') {
+    if (sim.agents[id]?.role !== 'steward') return { yes: false, text: `${sim.agents[id]?.name} does not keep the steward's book` };
+    const deed = sim.youInv?.items.find(i => i.kind === 'deed'), b = deed ? sim.map.buildings[deed.house] : sim.youHome != null ? sim.map.buildings[sim.youHome] : sim.map.buildings.find(x => isEmpty(sim, x) && x.kind === 'house');
+    return claimHouse(sim, 'you', b, kind === 'bribe' ? PROP.bribe : 0);
+  }
   const a = sim.agents[id];
   const r = kind === 'threaten' ? threaten(sim, 'you', id, text) : await command(sim, 'you', id, text);
   const seen = sim.agents.filter(o => !o.gone && o.id !== id && Math.hypot(o.x - a.x, o.y - a.y) < 6).map(o => o.id);

@@ -14,6 +14,7 @@ import { appointmentLook } from './src/appointments.js';
 import { MIND, updateMinds, goalPull, runPlans } from './src/minds.js';
 import { MEME } from './src/memes.js';
 import { FOOD, setupFood, registerFoodDeeds, villageMeter } from './src/food.js';
+import { setupProperty } from './src/property.js';
 import { commonText, LEDGER } from './src/ledger.js';
 import { WORLD, createWorld } from './src/world/world.js';
 import { AUTH, registerAuthority, powersText } from './src/authority.js';
@@ -126,6 +127,8 @@ if (args.acting === 'false') MIND.acting = false;   // --acting=false: no acting
 if ('factions' in args) FACTION.on = args.factions !== 'false';
 // --food: grain stores, eating, the food-rent, hunger (src/food.js; --martinmas=N to bring the rent day near, for testing)
 if ('food' in args) { FOOD.on = true; if (args.martinmas) FOOD.martinmas = N(args.martinmas); if (args['food-scale']) FOOD.scale = N(args['food-scale']); setupFood(sim); registerFoodDeeds(); }
+// property (src/property.js): the steward's book, coin, purses; with the food (a household's store holds its coin); --property=false: none
+if ('food' in args && args.property !== 'false') setupProperty(sim);
 if (WORLD.on) registerAuthority(sim);
 sim.cat = cat;   // (deeds and deaths are news: minds.js deedDone, world.js)
 let ledgerSeen = 0;

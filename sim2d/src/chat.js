@@ -199,7 +199,11 @@ export async function takeOffence(sim, a, text, history) {
 // Asked plainly instead ("is this a threat?"), the 3B missed most and the 7B called questions orders; the 7B with the words
 // copied got 27/28 but costs a 7B call on every line (Uri: "cannot use the 7b for all talks")
 const STRANGER_MOVES = { command: 'command {person} to do something, as one with the right to give orders: {about}',   // (authority.js command)
-  propose: 'ask {person} to marry you' };   // (minds.js strangerProposes; Uri, 24 Oct)
+  propose: 'ask {person} to marry you',   // (minds.js strangerProposes; Uri, 24 Oct)
+  // (property.js; Uri, 24 Oct)
+  buy_house: "offer {person} coin for their house",
+  claim_house: "ask {person}, the steward, to write a house to you in the steward's book",
+  bribe: "press coin on {person}, the steward, to write a house to you in the book" };
 export async function readForce(sim, a, text) {
   const { done, ...rest } = movesNow(sim, a.id), menu = { ...rest, ...STRANGER_MOVES };
   const prompt = `In a simulation of the village of Ashwick, what someone does is played out as one of these kinds of step:\n` +
@@ -213,6 +217,8 @@ export async function readForce(sim, a, text) {
   // with the rest of the line: in your words, and confirmed by the 7B (a call only when a name is read)
   const name = await nameGiven(sim, a, text, r?.own_name);
   if (r?.move === 'propose') { const ok = await confirmPropose(sim, a, text); return ok ? { kind: 'propose', demand: '', move: r.move, name } : name ? { name } : null; }
+  if (r?.move === 'buy_house') { const ok = await confirmWords(sim, a, text, 'offer to buy their house'); return ok ? { kind: 'buy_house', demand: '', move: r.move, name } : name ? { name } : null; }
+  if (r?.move === 'claim_house' || r?.move === 'bribe') return { kind: r.move, demand: r.about || '', move: r.move, name };   // (the steward decides: property.js)
   const kind = r?.move === 'threaten' ? 'threaten' : r?.move === 'command' ? 'command' : null;
   if (!kind) return name ? { name } : null;
   // (Uri's play, 24 Oct: "my soul, i dont have one. im possesed" read as a threat, and the grain demanded) the rare line the 3B
@@ -238,6 +244,12 @@ const inLine = (q, text) => { q = (q || '').toLowerCase().replace(/[^a-z' ]+/g, 
 // a proposal, confirmed as a threat is: the words asking them to marry copied from the line, by the 7B (rare: only when the 3B
 // read one)
 const PROPOSE = { type: 'object', properties: { marry_words: { type: 'string' } }, required: ['marry_words'] };
+async function confirmWords(sim, a, text, what) {
+  const r = await generate([{ role: 'user', content: `In a medieval village, a stranger says to ${a.name}: "${text}"\n\n` +
+    `words: copy the stranger's exact words where they ${what}; if they don't, "".` }],
+    { format: { type: 'object', properties: { words: { type: 'string' } }, required: ['words'] }, temperature: 0, model: MIND.planModel || undefined, urgent: true });
+  return inLine(r?.words, text);
+}
 async function confirmPropose(sim, a, text) {
   CHAT_STATS.proposals = (CHAT_STATS.proposals || 0) + 1;
   const r = await generate([{ role: 'user', content: `In a medieval village, a stranger says to ${a.name}: "${text}"\n\n` +
