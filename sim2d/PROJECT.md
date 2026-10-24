@@ -335,6 +335,14 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
     then Osric (who breaks with Mildrith); a movement to cut the miller's grain grows to five and splits; Wulfric stops
     Wynflaed's grain; the sickness takes Cyneburh and Wulfric. The player (a cleric) asked about grain customs, then took up
     Aldred's debts. 6.4 GPU s a turn, ~70 a sim day. **chargePull 2 is now the default.**
+  - *L7, chargePull 2 + all fixes, seed 7* (L7p2-s7, 24 Oct, 2.7 h): against L4 (same seed, pull 1) talk-born selection
+    +0.20 / +0.02, so the pull now steers on both seeds; came back 4 / 9, communal 6 / 13, plots 8 / 8 (biggest 23 / 24), goals
+    met 5 / 17 (L4's were mostly vague dreams). Its biggest plot ran on a broken aim, "suffers less (Hild the alewife)" (139
+    nudges): a sentence about Hild with her name left out. Joined by 4-5 at a time, split twice (Wynflaed broke with Tostig, Aldred
+    with Wynflaed), it ended in Wynflaed uncovering the grain shortage and getting food for the Hale household; the sickness took
+    Godwin the priest, Eadburh and Wulfrun. Fixed after (58c9ba5): such an aim reads "see Hild the alewife suffer less". The player
+    (a merchant) went from Edric's grain troubles to the village's finances to Lord Wulfhere and the grain tax. 5.3 GPU s a turn,
+    ~55 a sim day.
 
 ## 6. Open: waiting on Uri
 
