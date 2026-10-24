@@ -109,7 +109,7 @@ export function createWorld(sim, opts = {}) {
   if (WORLD.stranger) {
     const tavern = map.buildings.find(b => b.kind === 'tavern'), s = WORLD.stranger, d = xy(tavern.door);
     const a = sim.addAgent({ name: `${s.name} ${s.family}`, family: s.family, role: 'stranger', home: tavern, workTile: map.well, sex: 'm',
-      x: d.x, y: d.y, inside: tavern, enter: tavern, shirt: '#444', hair: '#222', skin: '#c9a27a', hp: WORLD.people.hp, lore: { public: s.public, private: s.private } });
+      x: d.x, y: d.y, inside: tavern, enter: tavern, shirt: '#444', hair: '#222', skin: '#e2b792', hp: WORLD.people.hp, lore: { public: s.public, private: s.private } });   // (skin: Anglo-Saxon, as the villagers: village.js SKIN)
     sim.strangerId = a.id;
   }
 
