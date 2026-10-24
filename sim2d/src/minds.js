@@ -713,8 +713,13 @@ export function aimWords(aim, e, objs) {
   const does = said.match(/^([A-Z][\w']*) (\w+?)(ies|es|s) (.+)$/), IRR = { has: 'have', does: 'do', goes: 'go', is: 'be' };
   const base = (v, end) => end === 'ies' ? v + 'y' : end === 'es' && /(ss|sh|ch|x|o)$/.test(v) ? v : v + (end === 'es' ? 'e' : '');
   const firstNamed = m => m && firstNames.has(m[1]);
+  // (L7: "suffers less (Hild the alewife)", 139 times, the run's biggest plot; "closes the alehouse", "seeks grain") the sentence
+  // about them with their name left out, as a want: "see Hild the alewife suffer less" (not "address", "discuss": verbs in ss)
+  // (nor a plural noun that is the sentence's subject: "accusations clarified", "fields need protection")
+  const headless = t && !named && !other && !/^\w*(ss|us|is)\b/.test(said) && !/^\w+ (\w+ed|need|are|were|have|remain|go|get)\b/.test(said) && said.match(/^([a-z]+?)(ies|es|s) (.+)$/);
   const wanted = bare ? want(t.name, bare) : firstNamed(lead) ? want(lead[1], [null, null, lead[3], lead[4], lead[5]])
-    : firstNamed(be) ? `see ${be[1]} ${be[2]}` : firstNamed(does) && !/^(is|was|has)$/.test(does[2] + does[3]) ? `see ${does[1]} ${IRR[does[2] + does[3]] || base(does[2], does[3])} ${does[4]}` : null;
+    : firstNamed(be) ? `see ${be[1]} ${be[2]}` : firstNamed(does) && !/^(is|was|has)$/.test(does[2] + does[3]) ? `see ${does[1]} ${IRR[does[2] + does[3]] || base(does[2], does[3])} ${does[4]}`
+    : headless ? `see ${t.name} ${IRR[headless[1] + headless[2]] || base(headless[1], headless[2])} ${headless[3]}` : null;
   return { aim: wanted || (t && !named && !other ? `${said} (${t.name})` : said), t };
 }
 
