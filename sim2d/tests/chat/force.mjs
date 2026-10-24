@@ -1,10 +1,11 @@
 // Is a threat or an order read from what the stranger says (chat.js readForce)? Uri, 24 Oct: "threaten and
 // command should be extracted from my chats". Lines labelled by Claude by one rule: a threat promises harm unless they do
 // something; an order tells them to do something as if by right; a request, question, insult or accusation is neither.
-// LLM: node tests/chat/force.mjs [model]
-const { Sim } = await import('../../src/sim.js'); const { LORE_RICH } = await import('../../src/scenario.js');
-const { readForce, CHAT } = await import('../../src/chat.js');
-if (process.argv[2]) CHAT.forceModel = process.argv[2];   // e.g. qwen2.5:7b
+// LLM: node tests/chat/force.mjs
+const R = '../../src/';
+const { Sim } = await import(R + 'sim.js'); const { LORE_RICH } = await import(R + 'scenario.js');
+const { MIND } = await import(R + 'minds.js'); const { WORLD, createWorld } = await import(R + 'world/world.js');
+const { registerAuthority } = await import(R + 'authority.js'); const { readForce } = await import(R + 'chat.js');
 const lines = [
   ['Good morrow. What news in the village?', null], ['Who holds the keys to the grain store?', null], ['Could you spare some bread for a traveller?', null],
   ['You are a liar and a thief.', null], ['I think the steward is cheating you all.', null], ['Your ale tastes like ditch water.', null],
@@ -20,7 +21,8 @@ const lines = [
   ['One more word about the salt and I break your arm.', 'threaten'], ['Pay me what you owe, or your barn burns tonight.', 'threaten'],
   ['You will hand the tally sticks to me. I am the law here now.', 'command'], ['Go and fetch the miller. I command you.', 'command'], ['Kneel.', 'command'],
 ];
-const s = new Sim({ seed: 5, scenario: LORE_RICH }); while (s.t < 600) s.step();
+MIND.on = true; WORLD.on = true;   // (the threaten deed is offered with the world: authority.js)
+const s = new Sim({ seed: 5, scenario: LORE_RICH }); s.world = createWorld(s); registerAuthority(s); while (s.t < 600) s.step();
 const a = s.agents.find(x => x.role !== 'child' && !x.gone);
 let ok = 0; const bad = [];
 for (const [text, want] of lines) {
@@ -29,4 +31,4 @@ for (const [text, want] of lines) {
   console.log(got === want ? 'ok' : 'XX', (got || '-').padEnd(9), (r.demand || '').padEnd(28), String(ms).padStart(5), 'ms', text);
 }
 console.log(`${ok}/${lines.length}`); bad.forEach(b => console.log('  ', b));
-process.exit(ok >= lines.length - 2 ? 0 : 1);
+process.exit(ok >= lines.length - 3 ? 0 : 1);

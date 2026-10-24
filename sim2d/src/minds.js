@@ -829,7 +829,7 @@ const TALK_MOVES = new Set(['convince', 'ask', 'confront', 'tell', 'question', '
 // creature: "the wild hogs"). The world carries a deed out and reports back with deedDone().
 export const DEEDS = {};
 // (a deed at a kind names what's there: "hunt {person}" read as hunting a villager, and the planner never chose it)
-const movesNow = (sim, id) => { const { done, order, ...rest } = MOVES, kinds = (sim && MIND.targets?.(sim)) || [];   // (id: a deed only some may do, lord.js decree)
+export const movesNow = (sim, id) => { const { done, order, ...rest } = MOVES, kinds = (sim && MIND.targets?.(sim)) || [];   // (id: a deed only some may do, lord.js decree)
   const talk = leads(sim, id) ? { ...rest, order } : rest;   // (order: only one leading a group with someone in it)
   // (deeds first: listed after the talk moves, Qwen took "convince" every time, tests 16 Oct)
   return { ...Object.fromEntries(Object.entries(DEEDS).filter(([, d]) => (d.target !== 'kind' || kinds.length) && (!d.who || (id != null && d.who(sim, id))))
