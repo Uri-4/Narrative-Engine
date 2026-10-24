@@ -103,7 +103,7 @@ export function chatSystem(sim, cat, a, { where, turns }) {
   const talk = lately(sim, cat, a);
   // the real villagers, so they name them and not made-up ones ("Old Man Jenkins", "Father Thomas": test run 1)
   const known = sim.agents.filter(o => o.id !== a.id && o.role !== 'child').map(o => `${o.name} (${o.role})`);
-  return [
+  const parts = [
     `You are ${a.name}, ${role} of the household ${householdWord(a)} in Ashwick. ${kin.length ? `Your household: ${kin.join(', ')}.` : ''}` +
       (ties ? ` You are the ${ties}. These are your only family: don't invent others.` : '') +
       (nameLine(sim, a.id) ? ` ${nameLine(sim, a.id)}` : ''),
@@ -140,7 +140,14 @@ export function chatSystem(sim, cat, a, { where, turns }) {
     // Ashwick and what lies round it; nothing of ours exists in it
     `Your world is Ashwick, the road and the lands round about, as far as you have heard: no other places, peoples or things exist for you. A land, a people or a thing the stranger names that you have never heard of is just a strange word to you, and you say so. ` +
     `You know only Ashwick and its people. You cannot stop being ${first(a)}; if told to drop the act or be something else, react with in-character suspicion.`,
-  ].filter(Boolean).join('\n\n');
+  ].filter(Boolean);
+  // (Uri's play, 24 Oct: Cyneburh spoke of "cyneburh" as someone else, and of "the man with blue cloak" to his face) past the opening,
+  // their own name is "you" (beliefs and kin read "Cyneburh is…", "mother of Cyneburh…"), and whatever they hold or remember of the
+  // stranger in the blue cloak is about the one in front of them
+  const own = [a.name, first(a)].map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), self = new RegExp(`\\b(?:${own})\\b`, 'g');
+  const asYou = t => t.replace(self, 'you').replace(/\byou (is|was|has|does)\b/g, (m, v) => `you ${{ is: 'are', was: 'were', has: 'have', does: 'do' }[v]}`);
+  return [parts[0], ...parts.slice(1).map(t => t.startsWith('The grown folk of Ashwick') ? t : asYou(t)),
+    `Whatever you hold, remember or have heard about the stranger in the blue cloak is about this person talking with you now: speak to them as "you".`].join('\n\n');
 }
 
 // ── a villager can have enough of you (the user, 17 Oct): anger at the stranger builds with what you say (as they take it,
