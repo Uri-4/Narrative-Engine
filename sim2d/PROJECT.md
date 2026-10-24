@@ -313,6 +313,10 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
     back (most yet), 0 factions (2 oughts), 13 communal, 8 plots (biggest 24), 17 goals met, but 9 of those were dreamed
     ambitions naming no one ("seek clarity", "continue investigating") met at once: dreams now drive a goal only if the
     ambition names someone or something (DREAM.named, namesIn as a thread's aim).
+  - *L3, defaults + acting, seed 13* (L3da-s13, 24 Oct): against L2 (tuned, same seed): families with children 78 / 88,
+    latent 313 / 458, came back 3 / 4, communal 4 / 10, plots 6 / 9, turnover the same 0.21. Its story: a plan to warn the
+    traders, the hogs (Wulfric killed by them), the sickness (Hereward, Leofrun, Hild). **The tuned setup is now the default**
+    (a57b4a3: salience 2, MEME.halfLife 4, dieDays 1, evidence news 0.1, sharpness 3).
 
 ## 6. Open: waiting on Uri
 
