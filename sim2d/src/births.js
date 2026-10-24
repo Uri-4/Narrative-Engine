@@ -15,7 +15,7 @@ import { describeDisposition, alignmentText } from './dispositions.js';
 import { overlap, closestTopic, stems, Meaning, Dups } from './catalogue.js';
 import { embed } from './llm.js';
 import { loreOf, peopleText } from './lore.js';
-import { kinText, ageVoice, householdWord } from './village.js';
+import { kinText, ageVoice, householdWord, oe } from './village.js';
 import { nameLine } from './pcname.js';
 import { warmth } from './fondness.js';
 import { LORD, isLord } from './lord.js';
@@ -230,7 +230,8 @@ export const PROMPTS = {
   question: claim => [{ role: 'user', content:
     `A villager says: "${claim}"\n\nThis is one villager's answer in an argument. What is the argument about? Give the question in at most 8 words, ` +
     `naming who or what it is about, without taking a side. Ask about the matter itself, not about what someone said or predicted ` +
-    `("Will Aldous run short this winter?", not "Will Giles' prediction come true?"). Examples: "Is Lord Garen just?", "Why did the harvest fail?", "Is the miller cheating us?"` }],
+    // (the examples in the village's names: they were the old ones, "Lord Garen" among them, and a model copies names from examples)
+    oe(`("Will Aldous run short this winter?", not "Will Giles' prediction come true?"). Examples: "Is Lord Garen just?", "Why did the harvest fail?", "Is the miller cheating us?"`) }],
   // (unused since the code match above; kept for the bench and comparison)
   // Topics are questions the village argues over; claims on one question are rivals (one main view per question).
   // A claim that answers none raises a new question, so later versions of that story can join it and compete.
@@ -339,7 +340,8 @@ function settingNow(sim, text) {
   return text;
 }
 export const world = sim => { const common = commonText(sim);   // (worked out once: it reads the whole ledger)
-  return settingNow(sim, sim.scenario.world || WORLD) + (sim.scenario.lore ? `\nPeople: ${peopleText(sim.agents)}.` : '') + (sim.communal.length ? `\nWhat everyone in Ashwick says: ${sim.communal.map(f => f.label).join('; ')}.` : '') +
+  // (Uri, 24 Oct: "where did Garen come from": the starts with no setting of their own fell back to llm.js WORLD, never renamed)
+  return settingNow(sim, sim.scenario.world || oe(WORLD)) + (sim.scenario.lore ? `\nPeople: ${peopleText(sim.agents)}.` : '') + (sim.communal.length ? `\nWhat everyone in Ashwick says: ${sim.communal.map(f => f.label).join('; ')}.` : '') +
   // what has happened that nearly everyone knows (the ledger, ledger.js); the rest only those who know it are told
   (common ? `\nWhat everyone knows has happened: ${common}.` : '') +
   (commonFactsText(sim) ? `\nHow things stand, as everyone knows: ${commonFactsText(sim)}.` : ''); };   // (facts.js: the rest only to those who know it)

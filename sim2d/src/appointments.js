@@ -20,11 +20,15 @@ export const APPT = {
   decider: null, // (tests: a stand-in for the model's answer, given the villager and the question, giving yes or no and why)
 };
 // the places a meeting can be set at, as said, and the hours a time of day means
-const PLACES = { 'the alehouse': 'tavern', 'the chapel': 'chapel', 'the smithy': 'smithy', 'the hall': 'manor', 'the well': 'well', 'my house': 'mine', 'your house': 'yours' };
-const TIMES = { 'this morning': 9, 'midday': 12, 'this afternoon': 15, 'this evening': 18, 'at dusk': 18, 'tonight': 20,
-  'tomorrow morning': 24 + 9, 'tomorrow at midday': 24 + 12, 'tomorrow afternoon': 24 + 15, 'tomorrow evening': 24 + 18, 'tomorrow night': 24 + 20 };
+// (Uri's play, 24 Oct: "meet ye at the east of town right away" fit none of them) the ends of the road, the fields and "here" too;
+// a time can be from now ("right now", "soon") as well as an hour of the day
+const PLACES = { 'the alehouse': 'tavern', 'the chapel': 'chapel', 'the smithy': 'smithy', 'the hall': 'manor', 'the well': 'well', 'my house': 'mine', 'your house': 'yours',
+  'the east end of the road': 'east', 'the west end of the road': 'west', 'the fields': 'fields', 'here, where they stand': 'here' };
+const TIMES = { 'at dawn': 6, 'this morning': 9, 'midday': 12, 'this afternoon': 15, 'this evening': 18, 'at dusk': 18, 'tonight': 20,
+  'tomorrow at dawn': 24 + 6, 'tomorrow morning': 24 + 9, 'tomorrow at midday': 24 + 12, 'tomorrow afternoon': 24 + 15, 'tomorrow evening': 24 + 18, 'tomorrow night': 24 + 20 };
+const FROM_NOW = { 'right now': 10, 'soon': 45, 'within the hour': 60 };   // game minutes from when they agreed
 const MEET = { type: 'object', properties: { agreed: { type: 'boolean' }, place: { type: 'string', enum: [...Object.keys(PLACES), 'none'] },
-  time: { type: 'string', enum: [...Object.keys(TIMES), 'none'] } }, required: ['agreed', 'place', 'time'] };
+  time: { type: 'string', enum: [...Object.keys(FROM_NOW), ...Object.keys(TIMES), 'none'] } }, required: ['agreed', 'place', 'time'] };
 const first = a => a.name.split(' ')[0];
 const nameOf = (sim, id) => id === 'you' ? 'the stranger in the blue cloak' : sim.agents[id].name;
 
@@ -46,6 +50,12 @@ export async function readMeeting(sim, rec, opts = {}) {
 function placeOf(sim, said, proposer, other) {
   const k = PLACES[said], A = sim.agents;
   if (k === 'well') return { tile: sim.map.well, label: 'the well' };
+  const tileAt = (x, y) => Math.round(y) * sim.map.W + Math.round(x);
+  if (k === 'east' || k === 'west') { const road = [...sim.map.tiles].map((c, i) => c === '=' ? i : -1).filter(i => i >= 0);
+    if (!road.length) return null; const pick = road.reduce((b, i) => (k === 'east' ? i % sim.map.W > b % sim.map.W : i % sim.map.W < b % sim.map.W) ? i : b);
+    return { tile: pick, label: `the ${k} end of the road` }; }
+  if (k === 'fields') { const f = sim.map.fieldTiles; if (!f?.length) return null; return { tile: f[f.length >> 1], label: 'the fields' }; }
+  if (k === 'here') { const at = proposer === 'you' ? sim.youAt?.() : A[proposer]; if (!at) return null; return { tile: tileAt(at.x, at.y), label: 'the spot where they agreed it' }; }
   if (k === 'mine' || k === 'yours') { const who = k === 'mine' ? proposer : other, h = who !== 'you' && A[who]?.home;
     return h ? { building: h, label: `${first(A[who])}'s house` } : null; }
   const b = sim.map.buildings.find(x => x.kind === k);
@@ -55,7 +65,7 @@ export function agree(sim, rec, place, time) {
   // (the one who proposed it: whoever spoke first in the talk, for "my house")
   const p = placeOf(sim, place, rec.a, rec.b); if (!p) return null;
   const day = Math.floor(sim.t / MIN_PER_DAY) * MIN_PER_DAY;
-  let at = day + TIMES[time] * 60; if (at <= sim.t) at += MIN_PER_DAY;   // (a time already past today: tomorrow)
+  let at = time in FROM_NOW ? sim.t + FROM_NOW[time] : day + TIMES[time] * 60; if (at <= sim.t) at += MIN_PER_DAY;   // (an hour already past today: tomorrow)
   const ap = { id: `ap${(sim.appointments ||= []).length + 1}`, who: [rec.a, rec.b], place: p, at, made: sim.t, topic: rec.topic, status: 'agreed', going: {} };
   sim.appointments.push(ap);
   for (const [x, y] of [[rec.a, rec.b], [rec.b, rec.a]]) if (x !== 'you')

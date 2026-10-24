@@ -16,7 +16,7 @@ import { generate, embed } from './llm.js';
 import { makeRng, hashSeed } from './rng.js';
 import { record, know, hearLedger, knownText } from './ledger.js';
 import { mentionsName, PCNAME } from './pcname.js';
-import { sexOf, kinText } from './village.js';
+import { sexOf, kinText, oe } from './village.js';
 import { describeDisposition } from './dispositions.js';
 import { at, timed, ago, nowText } from './calendar.js';
 import { fondText, unwed, canFond, FOND } from './fondness.js';
@@ -772,7 +772,7 @@ export const actPrompt = (sim, aim) => {
   return [{ role: 'user', content: `In a medieval village, a villager wants this to come about: "${aim}".\n\n` +
     `What villagers can do: ${[...Object.values(talk).map(plainMove), ...deeds].join('; ')}.` + (lordOnly.length ? ` The lord alone may also ${lordOnly.join('; ')}.` : '') + `\n\n` +
     `Some aims, and how they'd begin:\n` +
-    `- "make Wat pay back the grain he took": go first to Wat; what would change: Wat returns the grain to the store.\n` +
+    oe(`- "make Wat pay back the grain he took": go first to Wat; what would change: Wat returns the grain to the store.\n`) +   // (examples in the village's names)
     `- "drive the foxes from the hen yard": go first to the foxes; what would change: the hens are safe.\n` +
     `- "sort things out": go first to no one; what would change: nothing clear.\n` +
     `- "keep my head down": go first to no one; what would change: nothing clear.\n\n` +
@@ -882,7 +882,7 @@ export function planPrompt(sim, id) {
     `Choose your next step, one of:\n${Object.entries(movesNow(sim, id)).map(([k, t]) => `- ${k}: ${t}`).join('\n')}\n` +
     `person: who or what it is aimed at (a name from the villagers${youHere(sim) ? `, or ${YOU_NAME}` : ''}${(MIND.targets?.(sim) || []).length ? `, or one of: ${MIND.targets(sim).join(', ')}` : ''}, or "none"); the move must be the one the step is: ` +
     `if the step is a hunt, the move is hunt; place: where, if it matters; about: what it is about, in a few words that can follow the word "about" (a thing or a matter, not a verb); ` +
-    `step: the step in at most 12 words, as you'd put it to yourself ("get Simon to stand with me at the reeve's door").` }];
+    oe(`step: the step in at most 12 words, as you'd put it to yourself ("get Simon to stand with me at the reeve's door").`) }];   // (the example in the village's names: a model copies names)
 }
 // ── the free planner (MIND.planFree). It is told what it is: the planning step of a simulation, not a villager talking; what
 // they do must be a thing Ashwick can play out, as the village is described to it; and nothing else is listed. A plot's starter

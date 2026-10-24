@@ -14,7 +14,7 @@ export const appealCache = new Map();   // label → { piety, loyalty, ... }
 export let lastReasons = {};
 const SIDES = {
   piety:     ['a devout churchgoer', 'a villager who doubts the Church'],
-  loyalty:   ['a villager loyal to Lord Garen', 'a villager who resents Lord Garen'],
+  loyalty:   ['a villager loyal to the lord', 'a villager who resents the lord'],   // (was "Lord Garen", the old name, never renamed)
   wariness:  ['a villager who distrusts outsiders', 'a villager who welcomes strangers'],
   grievance: ['a hungry villager who feels wronged', 'a villager content with their lot'],
 };
