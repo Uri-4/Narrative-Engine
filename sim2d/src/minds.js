@@ -1214,7 +1214,7 @@ const YN = { type: 'object', properties: { answer: { type: 'string', enum: ['yes
 // one villager decides, in character: who they are, their temperament, what they remember, how they feel
 export async function decide(sim, x, ask, opts = {}) {
   const mem = memText(sim, mindOf(sim, x.id)), mood = mindOf(sim, x.id).mood;
-  const r = await generate([{ role: 'user', content: `You are ${x.name}, ${x.age ?? ''} years old, in a medieval Anglo-Saxon village. ${x.lore?.private || ''}\n` +
+  const r = await generate([{ role: 'user', content: `You are ${x.name}, ${x.age ?? ''} years old, in the village of Ashwick. ${x.lore?.private || ''}\n` +
     `Your temperament: ${describeDisposition(sim.dispositions[x.id] || {})}.\n` + (mem ? `Lately: ${mem}\n` : '') + (mood ? `You feel ${mood.kind}.\n` : '') +
     `${ask}\nAnswer as you truly would. answer: yes or no. why: a few words.` }], { format: YN, temperature: 0, seed: opts.seed });
   return { yes: r?.answer === 'yes', why: r?.why?.trim() || '' };
@@ -1223,7 +1223,7 @@ export async function decide(sim, x, ask, opts = {}) {
 export async function choose(sim, x, ask, options, opts = {}) {
   if (MIND.chooser) return MIND.chooser(sim, x, ask, options);   // (tests: a stand-in for the model)
   const mem = memText(sim, mindOf(sim, x.id)), mood = mindOf(sim, x.id).mood;
-  const r = await generate([{ role: 'user', content: `You are ${x.name}, ${x.age ?? ''} years old, in a medieval Anglo-Saxon village. ${x.lore?.private || ''}\n` +
+  const r = await generate([{ role: 'user', content: `You are ${x.name}, ${x.age ?? ''} years old, in the village of Ashwick. ${x.lore?.private || ''}\n` +
     `Your temperament: ${describeDisposition(sim.dispositions[x.id] || {})}.\n` + (mem ? `Lately: ${mem}\n` : '') + (mood ? `You feel ${mood.kind}.\n` : '') +
     `${ask}\nAnswer as you truly would. choice: one of ${options.map(o => `"${o}"`).join(', ')}. why: a few words.` }],
     { format: { type: 'object', properties: { choice: { type: 'string', enum: options }, why: { type: 'string' } }, required: ['choice', 'why'] }, temperature: 0, seed: opts.seed, model: MIND.choiceModel || undefined });

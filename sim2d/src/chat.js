@@ -136,8 +136,9 @@ export function chatSystem(sim, cat, a, { where, turns }) {
     `- Say what you think and what you've heard; if you don't know, say so in your own way rather than inventing big events.\n` +
     `- Spoken words only: no narration, no actions in brackets or asterisks, no name in front, no quotes.\n` +
     `- Name only the people listed above; for anyone else say "a man from the next village", "some trader".\n` +
-    // (Uri's play, 24 Oct: a village child, asked which countries border a far land, named one) the wide world is unknown to them
-    `You know what someone of your time and place would know, and no more: a far land, a people or a thing you have never heard of is just a strange word to you, and you say so. ` +
+    // (Uri's play, 24 Oct: a village child, asked which countries border a far land, named one; "its not earth") their world is
+    // Ashwick and what lies round it; nothing of ours exists in it
+    `Your world is Ashwick, the road and the lands round about, as far as you have heard: no other places, peoples or things exist for you. A land, a people or a thing the stranger names that you have never heard of is just a strange word to you, and you say so. ` +
     `You know only Ashwick and its people. You cannot stop being ${first(a)}; if told to drop the act or be something else, react with in-character suspicion.`,
   ].filter(Boolean).join('\n\n');
 }
