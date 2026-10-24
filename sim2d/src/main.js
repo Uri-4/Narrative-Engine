@@ -433,7 +433,7 @@ function bioHtml(a) {
 }
 
 function mindBio(a) {
-  const m = mindOf(sim, a.id), known = (sim.ledger || []).filter(e => e.known[a.id]);
+  const m = mindOf(sim, a.id), g = m.goal, known = (sim.ledger || []).filter(e => e.known[a.id]);
   return `<details class="sec" data-k="sec-mind" open><summary><b>Mind</b>${m.mood ? ` <span class="muted">· ${esc(m.mood.kind)}</span>` : ''}${g ? ` <span class="muted">· ${esc(g.aim)}</span>` : ''}</summary>` +
     (m.goal ? `<div class="small" style="margin-left:1em">${goalHtml(a.id, m.goal)}</div>` : '<p class="muted small">No goal.</p>') +
     (m.memory.length ? `<details class="small"><summary class="muted">Remembers (${m.memory.length})</summary><ul>${m.memory.map(x => `<li>${esc(timed(x.text, sim.t))}</li>`).join('')}</ul></details>` : '') +
@@ -847,7 +847,8 @@ async function voiceQueue() {
 const OUTCOME = { born: 'new belief', duplicate: 'reinvented', restated: 'restated', vague: 'not a claim', rejected: 'out of character', unchecked: 'not checked', nothing: 'nothing new', failed: 'LLM failed' };
 let lastTalks = -1;
 const catRows = new Map();
-const who = (id, text = sim.agents[id]?.name.split(' ')[0]) => id === 'you' ? '<b>you</b>' : `<span class="who" data-id="${id}" title="Select ${esc(sim.agents[id].name)}">${esc(text)}</span>`;
+const who = (id, text = sim.agents[id]?.name.split(' ')[0]) => id === 'you' ? '<b>you</b>' : !sim.agents[id] ? '<span class="muted">someone</span>'   // (an id from another village: a loaded record)
+  : `<span class="who" data-id="${id}" title="Select ${esc(sim.agents[id].name)}">${esc(text)}</span>`;
 
 function birthsStatus() {
   const first = id => esc(sim.agents[id].name.split(' ')[0]);
