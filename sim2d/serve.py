@@ -11,6 +11,13 @@ import http.server, json, os, subprocess, sys, threading, urllib.request
 OLLAMA = 'http://127.0.0.1:11434/api/'
 PASSED = {'/ollama/api/chat', '/ollama/api/embed'}   # only these two Ollama endpoints are passed through
 MAX_BODY = 1_000_000
+# The lab in use: each model call it passes through stamps this file, and ashwick-gpu holds new GPU jobs while it's fresh
+# (24 Oct, Uri: villagers answered slowly while a test ran beside the lab; the lock only knew about headless runs)
+ALIVE = os.path.expanduser('~/.cache/ashwick-lab.alive')
+def alive(port):
+    try:
+        with open(ALIVE, 'w') as f: f.write(str(port))
+    except OSError: pass
 
 # Talking to villagers through Claude (optional). The API key never reaches the browser: it's read here, from the
 # ANTHROPIC_API_KEY environment variable or the file ~/.config/anthropic/key, and added to the request on its way out.
@@ -53,6 +60,7 @@ class Lab(http.server.SimpleHTTPRequestHandler):
             self.send_error(413)
             return
         body = self.rfile.read(size)
+        alive(port)
         try:
             req = urllib.request.Request(OLLAMA + self.path.rsplit('/', 1)[1], data=body, headers={'Content-Type': 'application/json'})
             with urllib.request.urlopen(req, timeout=300) as r:
@@ -74,6 +82,7 @@ class Lab(http.server.SimpleHTTPRequestHandler):
         if size <= 0 or size > MAX_BODY:
             self.send_error(413)
             return
+        alive(port)
         try:
             req = json.loads(self.rfile.read(size))
             body = {'model': CLAUDE_MODEL, 'max_tokens': min(int(req.get('max_tokens', 200)), CLAUDE_MAX_TOKENS),
