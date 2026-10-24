@@ -11,7 +11,7 @@
 //   governor  the village's size answers to the LLM's load: too many calls a day for too long, and sickness comes;
 //             too few people, and raiders come up the road and some stay
 // PLACEHOLDER numbers and words throughout: the designer's call.
-import { MIND, DEEDS, deedDone, nudge, mindOf, standingOf, setGoal as setGoalFor } from '../minds.js';
+import { MIND, DEEDS, deedDone, nudge, mindOf, standingOf, setGoal as setGoalFor, remember, spreadEvent, when } from '../minds.js';
 import { record, know } from '../ledger.js';
 import { makeRng, hashSeed } from '../rng.js';
 import { LLM } from '../llm.js';
@@ -592,6 +592,27 @@ export function createWorld(sim, opts = {}) {
       const c = this.near(p); if (!c) return null;
       if (rng.chance(0.75)) hurt(c, p, dmg[0] + rng.int(dmg[1] - dmg[0] + 1)); else anger(c, p);
       return c;
+    },
+    // (Uri, 24 Oct: "add player attacking villager") the stranger strikes the villager nearest within reach: they fight back or run,
+    // and their side comes, as for anyone struck (hurt); the first blow is a deed: seen by those near, heard of at once by kin,
+    // news to the village, remembered, and they are furious with you (chat.js pcGrudge). Returns { who, hit, dead } or null
+    nearPerson(p, reach = 1.6) { return present().filter(o => !o.inside && dist(o, p) <= reach).sort((a, b) => dist(a, p) - dist(b, p))[0] || null; },
+    playerStrikesVillager(p, dmg = [2, 5]) {
+      const a = this.nearPerson(p); if (!a) return null;
+      p.name ||= 'the stranger in the blue cloak';
+      const first = a.fight !== p, hit = rng.chance(0.75);
+      if (hit) hurt(a, p, dmg[0] + rng.int(dmg[1] - dmg[0] + 1));
+      else { if (!a.fight) a.fight = bold(a.id) ? p : null; if (!a.fight) flee(a); rally(a, p); }
+      if (first && !a.gone) {
+        const text = `The stranger in the blue cloak attacked ${a.name}`;
+        const known = { ...Object.fromEntries(present().filter(o => o !== a && o.family === a.family && o.role !== 'child').map(o => [o.id, 'heard'])),
+          ...Object.fromEntries(witnessesAt(a, 8).filter(k => k !== a.id).map(k => [k, 'saw it'])), [a.id]: 'was there' };
+        const e = record(sim, { kind: 'attack', level: 'goal', harm: true, text, who: [a.id], known });
+        spreadEvent(sim, sim.cat, e, a.id, `Why did the stranger in the blue cloak attack ${a.name}?`, null);
+        remember(sim, a.id, `On ${when(sim.t)} the stranger in the blue cloak attacked you.`);
+        (sim.pcGrudge ||= {})[a.id] = { v: 1, t: sim.t, left: true };
+      }
+      return { who: a, hit, dead: a.gone === 'dead' };
     },
   };
 }
