@@ -22,6 +22,7 @@ import { isCommon } from './ledger.js';
 import { WORLD, createWorld } from './world/world.js';
 import { playerForce } from './authority.js';
 import { FOOD, setupFood, registerFoodDeeds } from './food.js';
+import { setupProperty, takeHouse, isEmpty, houseLabel } from './property.js';
 import { registerAuthority } from './authority.js';
 import { describeDisposition } from './dispositions.js';
 import { makeRng, hashSeed } from './rng.js';
@@ -133,7 +134,8 @@ function reset(days = 390 / 1440) {
   sim.hasPlayer = true; coming = null; lastComeLook = -1e9;   // (curiosity.js: villagers may come up to you)
   if (WORLD.on) { sim.world = createWorld(sim); sim.world.setPlayer(you); you.hp = you.maxHp; you.down = false; } updateHud();   // creatures, the stranger, bodies: placed at the start; you can fight them
   // (as births-headless: grain stores and the food-rent, then the steward's and lord's powers, with the world; same order)
-  if (FOOD.on) { setupFood(sim); if (!foodDeeds) { registerFoodDeeds(); foodDeeds = true; } }
+  if (FOOD.on) { setupFood(sim); if (!foodDeeds) { registerFoodDeeds(); foodDeeds = true; } setupProperty(sim); }   // (property needs the food stores: coin sits beside the grain)
+  updateHud();
   if (WORLD.on) registerAuthority(sim);
   // with nothing to start from, nothing happens unless conversations can make beliefs
   if (!scenario.claims.length && !$('#births-on').checked) { $('#births-on').checked = true; $('#births-on').dispatchEvent(new Event('change')); }
@@ -1091,7 +1093,10 @@ function drawYou(g) {
     px(hx - 3, hy - 4, '#e0503a', 7, 7);
     g.fillStyle = '#fff'; g.font = 'bold 6px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('F', hx + 0.5, hy);
   }
-  { const d = innDoor(); if (d && Math.hypot(you.x - d.x, you.y - d.y) <= 2.5) {   // "Z" over the alehouse door: a bed for the night
+  { const d = emptyDoor(); if (d) {   // "H" over an empty house's door: no owner in the steward's book
+    const hx = Math.round(d.x * TILE + TILE / 2), hy = Math.round(d.y * TILE) - 6;
+    px(hx - 3, hy - 4, '#b8e07a', 7, 7); g.fillStyle = '#222'; g.font = 'bold 6px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('H', hx + 0.5, hy); } }
+  { const d = bedDoor(); if (nearDoor(d)) {   // "Z" over the alehouse door: a bed for the night
     const zx = Math.round(d.x * TILE + TILE / 2), zy = Math.round(d.y * TILE) - 6;
     px(zx - 3, zy - 4, '#9db4ff', 7, 7); g.fillStyle = '#222'; g.font = 'bold 6px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Z', zx + 0.5, zy); } }
   if (you.hurtFlash > performance.now()) { g.fillStyle = 'rgba(220,40,30,0.45)'; g.fillRect(cx - 4, top - 2, 9, cy - top + 7); }
@@ -1105,18 +1110,31 @@ function drawYou(g) {
 // out of sight and out of reach; the clock runs fast until you wake; you wake mended. Esc wakes you early.
 // PLACEHOLDER: the hours, how fast they pass, mending fully
 const SLEEP = { hours: 6, tps: 60, mend: true };
-const innDoor = () => { const b = sim.map.buildings.find(x => x.kind === 'tavern'); return b && { b, x: b.door % sim.map.W, y: (b.door / sim.map.W) | 0 }; };
+const doorOf = b => b && { b, x: b.door % sim.map.W, y: (b.door / sim.map.W) | 0 };
+const innDoor = () => doorOf(sim.map.buildings.find(x => x.kind === 'tavern'));
+const nearDoor = d => d && Math.hypot(you.x - d.x, you.y - d.y) <= 2.5;
+// a bed: your own house, if you have one and are at its door, else the alehouse
+const bedDoor = () => { const h = sim.youHome != null && doorOf(sim.map.buildings.find(b => b.id === sim.youHome)); return nearDoor(h) ? h : innDoor(); };
+// H: move into the empty house whose door you're at (the user, 24 Oct: "empty means no owner"; property.js takeHouse)
+const emptyDoor = () => sim.book && sim.map.buildings.filter(b => b.kind === 'house' && b.id !== sim.youHome && isEmpty(sim, b)).map(doorOf).find(nearDoor);
+function moveIn() {
+  const d = emptyDoor();
+  if (!d) return flashNote(sim.book ? 'To move into an empty house, walk to its door and press H.' : 'There is no property: switch on food (Settings) and Restart.');
+  const r = takeHouse(sim, 'you', d.b);
+  flashNote(`${r.text[0].toUpperCase()}${r.text.slice(1)}.${r.yes ? ' Z at its door to sleep there.' : ''}`);
+  needsDraw = true; updateHud();
+}
 function sleepAtInn() {
   if (you.asleep) return;
-  const d = innDoor();
-  if (!d || Math.hypot(you.x - d.x, you.y - d.y) > 2.5) return flashNote('To sleep, walk to the alehouse door and press Z.');
+  const d = bedDoor(), own = d?.b.id === sim.youHome;
+  if (!nearDoor(d)) return flashNote(`To sleep, walk to the alehouse door${sim.youHome != null ? ' or your own' : ''} and press Z.`);
   if (you.talking >= 0) closeGameChat();
   you.asleep = { until: sim.t + SLEEP.hours * 60, wasPlaying: playing };
   you.inside = d.b; you.keys.clear();   // (inside: creatures leave you be, world.js)
   for (const c of sim.creatures || []) if (c.foe === you) { c.state = 'roam'; c.foe = null; }
   $('#stage').classList.add('asleep');
   if (!playing) setPlaying(true);
-  flashNote(`You take a bed at the alehouse and sleep. (${SLEEP.hours} hours · Esc wakes you)`);
+  flashNote(`${own ? 'You sleep in your own house' : 'You take a bed at the alehouse and sleep'}. (${SLEEP.hours} hours · Esc wakes you)`);
 }
 function wake(early) {
   const s = you.asleep; if (!s) return;
@@ -1151,7 +1169,8 @@ function strikePerson() {
 }
 function updateHud() {
   const el = $('#hud-hp'); if (!el) return;
-  el.hidden = !sim.world; el.textContent = `♥ ${Math.max(0, you.hp)}/${you.maxHp}`;
+  el.hidden = !sim.world && !sim.youInv;
+  el.textContent = [sim.world && `♥ ${Math.max(0, you.hp)}/${you.maxHp}`, sim.youInv && `${sim.youInv.coin} coin`, sim.youHome != null && `home: ${houseLabel(sim, sim.map.buildings.find(b => b.id === sim.youHome))}`].filter(Boolean).join(' · ');
   el.style.color = you.hp <= you.maxHp * 0.3 ? '#ff6b5b' : '';
 }
 function talkTo(a) {
@@ -1290,6 +1309,7 @@ document.addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   if (you.asleep) { if (k === 'escape') { e.preventDefault(); wake(true); } return; }
   if (k === 'z') { e.preventDefault(); sleepAtInn(); return; }
+  if (k === 'h') { e.preventDefault(); moveIn(); return; }
   if ('wasd'.includes(k) && k.length === 1) { e.preventDefault(); you.keys.add(k); return; }
   if (k === 'f') { e.preventDefault(); strikeHog(); return; }
   if (k === 'e') { if (you.near) { e.preventDefault(); talkTo(you.near); } else flashNote('Walk up to a villager (WASD) to talk to them.'); return; }
@@ -1356,6 +1376,7 @@ function frame(now) {
     if (talkQueue.length || mindsDue) voiceQueue();   // (also resumed here after a pause)
   }
   const alpha = playing ? Math.min(1, acc) : 1;
+  { const c = `${sim.youInv?.coin}|${sim.youHome}`; if (c !== you.seenPurse) { you.seenPurse = c; updateHud(); } }   // (coin changes in talk: a sale, a bribe)
   if (sim.world && you.hurtAt !== you.seenHurt) { you.seenHurt = you.hurtAt; you.hurtFlash = performance.now() + 250; updateHud(); needsDraw = true; }
   if (you.down) {   // gored to nothing: you black out and come to at the tavern
     you.down = false; you.hp = Math.ceil(you.maxHp / 2); closeGameChat();
