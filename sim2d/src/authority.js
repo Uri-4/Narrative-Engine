@@ -24,7 +24,8 @@ export const AUTH = {
   on: true,
   // compliance at bladepoint: logistic(k · (force − nerve − mid)); force from the threatener's health and their plot-fellows
   // close by, nerve from the target's steadiness, grievance and health (PLACEHOLDER)
-  threat: { k: 6, mid: 0.1, ally: 0.25, pcForce: 0.6 },
+  threat: { k: 6, mid: 0.1, ally: 0.25, pcForce: 0.6,
+    care: 0.3 },   // (Uri, 24 Oct) what one threatened is worth to the one who must meet the demand: × their tie (kin 1, else fondness). PLACEHOLDER
   grainShare: 0.5,        // of the target's store, handed over at bladepoint (PLACEHOLDER)
   grudgeDrive: 0.35,      // how hard one threat pushes the victim toward making the threatener answer; each more adds this (PLACEHOLDER)
   // obeying an order under a power held by someone who isn't the lord: logistic(k · (loyalty·w + law·w + fear − mid)) (PLACEHOLDER)
@@ -133,15 +134,35 @@ const DEMAND = { join: /\bjoin\b|side with|stand with|one of us|follow me/i, qui
   obey: /obey|order|word|serve|answer to|command|collect|price|rent|tally|judg/i, grain: /grain|bushel|food|store|harvest/i };
 const demandOf = text => Object.keys(DEMAND).find(k => DEMAND[k].test(text || '')) || 'other';
 
+// (Uri, 24 Oct: "only adults should have access but holding a child hostage would make sense", no hardcoding) a household's
+// grain is in its grown members' hands. One threatened for what they can't give is leverage: the demand falls on whoever can
+// meet it and cares most for them (kin, else fondness), who weighs their own nerve and how much the one threatened means to them
+const canGive = (sim, id) => id !== 'you' && sim.agents[id]?.role !== 'child' && !!houseOf(sim, id);
+export function tieOf(sim, x, y) {
+  const a = sim.agents[x], b = sim.agents[y];
+  if (!a || !b) return 0;
+  if (a.spouse === y || b.spouse === x || a.parents?.includes(y) || b.parents?.includes(x) || (a.parents?.length && a.parents.some(p => b.parents?.includes(p)))) return 1;
+  return sim.fond?.[x]?.[y] || 0;
+}
+// who meets a demand for grain made of to: themselves if they can; else the one of those who can who is most tied to them
+function giverFor(sim, to) {
+  if (canGive(sim, to)) return { id: to, tie: 0 };
+  const best = sim.agents.filter(o => !o.gone && o.id !== to && canGive(sim, o.id)).map(o => ({ id: o.id, tie: tieOf(sim, o.id, to) })).sort((p, q) => q.tie - p.tie)[0];
+  return best?.tie > 0 ? best : null;
+}
 // threaten: by (a villager's id or 'you') makes to comply, or not. Returns { yes, kind, text }
 export function threaten(sim, by, to, demand) {
-  const kind = demandOf(demand), p = complyChance(sim, by, to);
-  const yes = makeRng(hashSeed(sim.seed, `threat ${by} ${to} ${sim.t}`)).chance(p);
+  const kind = demandOf(demand), g = kind === 'grain' ? giverFor(sim, to) : { id: to, tie: 0 };
   const X = name(sim, by), Y = name(sim, to), what = demand.replace(/^(to |that )/i, '').replace(/\.$/, '');
-  let text = yes ? `${X} made ${Y}, at bladepoint, ${what}` : `${Y} would not ${what}, though ${X} threatened them at bladepoint`;
+  if (!g) { grudge(sim, to, by, `threatened you at bladepoint to ${what}`); return { yes: false, kind, text: `${X} threatened ${Y} at bladepoint to ${what}, but it was not ${Y}'s to give` }; }
+  const p = g.id === to ? complyChance(sim, by, to) : logistic(AUTH.threat.k * (force(sim, by) - nerve(sim, g.id) - AUTH.threat.mid + AUTH.threat.care * g.tie));
+  const yes = makeRng(hashSeed(sim.seed, `threat ${by} ${to} ${sim.t}`)).chance(p);
+  const G = name(sim, g.id);
+  let text = g.id !== to ? (yes ? `${X} held ${Y} at bladepoint, and ${G} gave way: ${what}` : `${X} held ${Y} at bladepoint, but ${G} would not ${what}`)
+    : yes ? `${X} made ${Y}, at bladepoint, ${what}` : `${Y} would not ${what}, though ${X} threatened them at bladepoint`;
   if (yes && kind === 'grain') {
-    const from = houseOf(sim, to), into = by === 'you' ? null : houseOf(sim, by);
-    if (from && from !== into) { const n = from.store * AUTH.grainShare; from.store -= n; if (into) into.store += n; text = `${X} made ${Y} hand over ${n.toFixed(0)} bushels of grain at bladepoint`; }
+    const from = houseOf(sim, g.id), into = by === 'you' ? null : houseOf(sim, by);
+    if (from && from !== into) { const n = from.store * AUTH.grainShare; from.store -= n; if (into) into.store += n; text = g.id === to ? `${X} made ${Y} hand over ${n.toFixed(0)} bushels of grain at bladepoint` : `${X} held ${Y} at bladepoint, and ${G} handed over ${n.toFixed(0)} bushels of grain`; }
   }
   if (yes && kind === 'join' && by !== 'you') { const f = coerce(sim, to, by); if (f) text = `${X} made ${Y}, at bladepoint, side with ${factionName(sim, f)}`; }
   if (yes && kind === 'obey') {
@@ -152,7 +173,8 @@ export function threaten(sim, by, to, demand) {
   }
   if (yes && kind === 'quiet') ((sim.silenced ||= {})[to] ||= {})[by] = { about: what, t: sim.t };
   grudge(sim, to, by, yes ? `made you, at bladepoint, ${what}` : `threatened you at bladepoint to ${what}`);
-  return { yes, kind, text };
+  if (g.id !== to) grudge(sim, g.id, by, `held ${Y} at bladepoint${yes ? ' and made you ' + what : ' to make you ' + what}`);
+  return { yes, kind, text, giver: g.id };
 }
 
 // would this villager obey an order under a power held by someone who isn't the lord? (the lord's orders go on as they always did)
