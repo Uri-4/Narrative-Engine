@@ -75,7 +75,7 @@ export function kinText(agents, a) {
   const out = [];
   if (a.spouse != null && by(a.spouse)) out.push(`${w(a, 'husband', 'wife')} of ${tag(by(a.spouse))}`);
   else if (a.spouse === 'you') out.push(`${w(a, 'husband', 'wife')} of the stranger in the blue cloak`);   // (minds.js strangerProposes)
-  if (a.parents?.length) out.push(`${w(a, 'son', 'daughter')} of ${names(a.parents.map(i => tag(by(i))))}`);
+  if (a.parents?.length) out.push(`${w(a, 'son', 'daughter')} of ${names(a.parents.map(i => i === 'you' ? 'the stranger in the blue cloak' : tag(by(i))))}`);   // (the stranger's children: world.js born)
   const kids = agents.filter(o => o.parents?.includes(a.id));
   if (kids.length) out.push(`${w(a, 'father', 'mother')} of ${names(kids.map(tag))}`);
   const sibs = agents.filter(o => o !== a && ((a.parents?.length && o.parents?.length && o.parents.some(p => a.parents.includes(p))) || o.siblingOf === a.id || a.siblingOf === o.id || (a.siblingOf != null && o.siblingOf === a.siblingOf)));

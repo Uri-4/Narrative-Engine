@@ -52,9 +52,17 @@ export const WORLD = {
   stranger: { name: 'Wilfrith', family: 'Wanderer', public: 'a stranger who came up the eastern road a week ago and lodges at the alehouse',
     private: 'You fled the market town owing money to a hard man, and you have told no one here your real name.' },
   population: {
-    birthPerDay: 0.02,     // per household with a married couple in it
+    // (Uri, 24 Oct: "pregnancies 5 days", "make sure the village doesn't fill with babies", "30 game days per year") a couple at home
+    // together conceives, by the wife's age (fertile to 30, none past bearUntil) and her house's food (a hungry house rarely); the
+    // child comes pregnancyDays later; she conceives again birthGap days after. PLACEHOLDERS
+    conceivePerDay: 0.5,   // a day at home together, young and fed
+    hungryFertility: 0.25,
+    pregnancyDays: 5,
+    yearDays: 30,          // game days a year: everyone ages; a child grows up at grownAge
+    grownAge: 16,
+    oldAge: { from: 50, at50: 0.01, doubling: 6 },   // a year's chance of dying of old age: 1% at 50, doubling every 6 years (5% at 64, 21% at 76)
     bearUntil: 45,         // the wife's age (PLACEHOLDER)
-    birthGap: 10,          // days before a mother bears again (run: two babies three days apart) PLACEHOLDER
+    birthGap: 5,           // days after a birth before a mother conceives again PLACEHOLDER
     growDays: 14,          // a child born here is grown after this many days
     budget: 400,           // LLM calls per sim day the machine can bear (~250 on the 4-day runs without the world; 300-800 a day
                            // with it, w8-w11: at 260, sickness came every run and on w11 took 8 of 31)
@@ -62,9 +70,9 @@ export const WORLD = {
     catch: 0.05, sickDays: 3, deathPerDay: 0.12,   // catch: per talk with someone sick (0.12 swept the village, w11)
     maxDeaths: 3,          // a sickness takes at most this many; the rest recover
     sickCooldown: 7,       // days before another can come
-    minAdults: 0.75,       // fewer present than this share of the adults at the start, and raiders come (was 12 flat: a village
+    minAdults: 0.25,       // fewer present than this share of the adults at the start, and raiders come (Uri, 24 Oct: "only occasionally, below 25 percent"; was 0.75; was 12 flat: a village
                            // chosen at 8 adults was raided at once and every 6 days, 4-6 at a time, the user, 17 Oct)
-    raid: [0.25, 0.375], raidDays: 1, raidCooldown: 6,
+    raid: [0.25, 0.375], raidDays: 1, raidCooldown: 20,   // (cooldown was 6)
     raiders: { guard: 2.5, nightCamp: true },   // how a band behaves while it raids (the user, 17 Oct: raider walk logic): by day it
                            // goes house to house taking food, and fights whoever stands within this many tiles of the door it's at, or
                            // strikes at them; by night it camps by the road it came in on. PLACEHOLDER   // raid: the band, as a share of the adults at the start (16 adults: 4-6)
@@ -191,7 +199,7 @@ export function createWorld(sim, opts = {}) {
     for (const o of sim.agents) if (o.fight === b) o.fight = null;
     // a deed whose leader fell is over (seed-24 test hunt: Aldred died leading it and it never ended)
     if (b.act?.lead === b.id) endAct(b.act, 'the leader fell', `${b.name} fell, and the rest gave it up`);
-    const text = by?.kind ? `${b.name} was killed by the ${what}` : by ? `${b.name} was killed by ${by.name}` : cause === 'hunger' ? `${b.name} starved` : `${b.name} died of the sickness`;
+    const text = by?.kind ? `${b.name} was killed by the ${what}` : by ? `${b.name} was killed by ${by.name}` : cause === 'hunger' ? `${b.name} starved` : cause === 'old age' ? `${b.name} died of old age` : `${b.name} died of the sickness`;
     const saw = witnessesAt(b, 8), kin = sim.agents.filter(o => !o.gone && o.family === b.family).map(o => o.id), told = MIND.kinHear ? kin : [];
     const e = record(sim, { kind: 'death', level: 'goal', text, who: [b.id, ...(killer ? [killer.id] : [])],
       known: { ...Object.fromEntries(told.map(k => [k, 'heard'])), ...Object.fromEntries(saw.map(k => [k, 'saw it'])), ...(killer ? { [killer.id]: 'did it' } : {}) } });
@@ -452,8 +460,16 @@ export function createWorld(sim, opts = {}) {
     if (!(t % 60)) for (const house of new Set(present().map(a => a.home))) {
       const here = present().filter(a => a.home === house && a.role !== 'child' && a.role !== 'stranger' && !a.raider);
       // a married couple, the wife young enough (any man and woman under one roof could be father and daughter)
-      const f = here.find(a => sexOf(a) === 'f' && a.spouse != null && (a.age ?? 30) <= P.bearUntil && t - (a.bore ?? -1e9) >= P.birthGap * MIN_PER_DAY && here.includes(sim.agents[a.spouse])), m = f && sim.agents[f.spouse];
-      if (m && f && rng.chance(P.birthPerDay / 24)) born(house, m, f);
+      // (the stranger's wife too: he is home with her at night, minds.js strangerProposes; PLACEHOLDER: strangerHome)
+      const f = here.find(a => sexOf(a) === 'f' && a.spouse != null && !a.pregnant && (a.age ?? 30) <= P.bearUntil && t - (a.bore ?? -1e9) >= P.birthGap * MIN_PER_DAY && (a.spouse === 'you' ? strangerHome(house, t) : here.includes(sim.agents[a.spouse])));
+      const fertile = f && Math.max(0, Math.min(1, (P.bearUntil - (f.age ?? 30)) / (P.bearUntil - 30))) * (sim.food?.houses?.[f.family] && sim.food.houses[f.family].store <= 0 ? P.hungryFertility : 1);
+      if (f && rng.chance(P.conceivePerDay / 24 * fertile)) f.pregnant = { due: t + P.pregnancyDays * MIN_PER_DAY, father: f.spouse };
+    }
+    // a child born when it's due, wherever its mother is (the father as at conceiving: the stranger if it was him)
+    if (!(t % 60)) for (const f of present().filter(a => a.pregnant && t >= a.pregnant.due)) {
+      const m = f.pregnant.father === 'you' ? STRANGER() : sim.agents[f.pregnant.father];
+      delete f.pregnant;
+      if (m) born(f.home || f.inside, m, f);
     }
     if (t % MIN_PER_DAY) return;
     // the day's load: how hard the LLM worked; too hard for too long, and sickness comes
@@ -469,7 +485,13 @@ export function createWorld(sim, opts = {}) {
       if (t >= until) { delete pop.sick[id]; a.immune = true; }
     }
     // growing up
-    for (const a of present()) if (a.role === 'child' && a.grownAt != null && t >= a.grownAt) { a.role = 'farmer'; a.age = 16;   // (sim time runs fast for growing up)
+    // aging (Uri, 24 Oct: "30 game days per year"): everyone a year older every P.yearDays, a child grown at P.grownAge; past
+    // oldAge.from, a rising chance of dying of old age. (P.yearDays 0: the old way, a child grown after growDays, no one aging)
+    if (P.yearDays) for (const a of present()) {
+      if (a.age != null && (a.yearDay = (a.yearDay || 0) + 1) >= P.yearDays) { a.age++; a.yearDay = 0; }   // (whole years: a birthday every P.yearDays)
+      const o = P.oldAge; if (a.role !== 'child' && !a.raider && (a.age ?? 0) >= o.from && rng.chance(o.at50 * 2 ** ((a.age - o.from) / o.doubling) / P.yearDays)) die(a, 'old age');
+    }
+    for (const a of present()) if (a.role === 'child' && (P.yearDays ? (a.age ?? 0) >= P.grownAge : a.grownAt != null && t >= a.grownAt)) { a.role = 'farmer'; if (!P.yearDays) a.age = 16;   // (sim time runs fast for growing up)
       // grown up here: who they are is where they come from (PLACEHOLDER: the designer's call what more a grown child carries)
       const par = (a.parents || []).map(i => sim.agents[i]).filter(Boolean);
       // (facts only: how they feel about it is theirs)
@@ -491,13 +513,20 @@ export function createWorld(sim, opts = {}) {
   // (a baby has no lore of its own yet, lore: null, so none is looked up by name)
   // a name no one living here has (two girls were both Wilburh, run w16); when all are taken, any
   const freeName = list => { const used = new Set(sim.agents.filter(o => !o.gone).map(o => o.name.split(' ')[0])), free = list.filter(n => !used.has(n)); return rng.pick(free.length ? free : list); };
+  // the stranger as a father (Uri, 24 Oct: his wife bears children, who know him as their father). With a body in the lab (sim.youAt)
+  // he is home if he is at her house; the headless player has none, and lives with her. PLACEHOLDER
+  function strangerHome(house, t) {
+    const y = sim.youAt?.(); if (y) return Math.hypot(y.x - house.door % map.W, y.y - ((house.door / map.W) | 0)) <= 4;
+    return true;   // (no body: he lives with her, there whenever she is, as a husband of the village is when both are home)
+  }
+  const STRANGER = () => ({ id: 'you', name: 'the stranger in the blue cloak', given: sim.pcNameOf?.name || 'Stranger', shirt: '#2f5fb3', hair: '#3a2a1a', skin: '#e2b792' });
   function born(house, m, f) {
     const sex = rng.chance(0.5) ? 'm' : 'f', given = freeName(sex === 'm' ? BOY : GIRL), d = xy(house.door);
-    const c = sim.addAgent({ name: `${given} ${(m.given || m.name.split(' ')[0])}'s ${sex === 'f' ? 'daughter' : 'son'}`, given, family: m.family, role: 'child', sex, parents: [m.id, f.id], age: 0, lore: null, home: house, workTile: map.well, x: d.x, y: d.y, inside: house, enter: house,
+    const c = sim.addAgent({ name: `${given} ${(m.given || m.name.split(' ')[0])}'s ${sex === 'f' ? 'daughter' : 'son'}`, given, family: m.family ?? f.family, role: 'child', sex, parents: [m.id, f.id], age: 0, lore: null, home: house, workTile: map.well, x: d.x, y: d.y, inside: house, enter: house,
       shirt: m.shirt, hair: m.hair, skin: m.skin, hp: WORLD.people.hp, grownAt: sim.t + WORLD.population.growDays * MIN_PER_DAY,
-      disposition: Object.fromEntries(Object.keys(sim.dispositions[m.id]).map(k => [k, Math.max(0, Math.min(1, (sim.dispositions[m.id][k] + sim.dispositions[f.id][k]) / 2 + rng.normal() * 0.15))])) });
+      disposition: Object.fromEntries(Object.keys(sim.dispositions[f.id]).map(k => [k, Math.max(0, Math.min(1, ((sim.dispositions[m.id]?.[k] ?? sim.dispositions[f.id][k]) + sim.dispositions[f.id][k]) / 2 + rng.normal() * 0.15))])) });   // (the stranger has no temperament of record: the mother's)
     sim.population.born++; f.bore = sim.t;
-    record(sim, { kind: 'birth', level: 'step', text: `A child, ${given}, was born to ${m.name} and ${f.name}`, who: [m.id, f.id, c.id],
+    record(sim, { kind: 'birth', level: 'step', text: `A child, ${given}, was born to ${m.name} and ${f.name}`, who: [m.id, f.id, c.id].filter(x => x !== 'you'),
       known: Object.fromEntries(present().filter(a => a.home === house).map(a => [a.id, 'was there'])) });
   }
   function plague() {

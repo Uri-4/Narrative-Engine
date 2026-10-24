@@ -99,12 +99,17 @@ console.log('drive someone out');
   check('a goal-level entry', s.ledger.some(x => x.kind === 'drive_out' && x.level === 'goal')); }
 
 console.log('people: births, growing up');
-{ WORLD.population.birthPerDay = 1; const s = make(), n0 = s.agents.length; run(s, 24 * 60);
+{ const P = WORLD.population, was = P.conceivePerDay; P.conceivePerDay = 48; const s = make(), n0 = s.agents.length;
+  run(s, 24 * 60); const expecting = s.agents.filter(a => a.pregnant).length;
+  check('a married couple at home conceives (a wife young enough and fed)', expecting > 0, expecting);
+  check('...and no child yet: a pregnancy runs its days', s.agents.length === n0);
+  run(s, (P.pregnancyDays + 1) * 24 * 60); P.conceivePerDay = was;
   check('households with a man and a woman have children', s.agents.length > n0, s.agents.length - n0);
-  const child = s.agents.at(-1); WORLD.population.birthPerDay = 0.02;
+  const child = s.agents.at(-1);
   check('a child takes after both parents, with its own beliefs empty', child.role === 'child' && s.dispositions[child.id] && s.models[0].inst.view(child.id, s.topics[0].id).dominant == null);
-  child.grownAt = s.t + 1; run(s, 24 * 60);
-  check('and grows up', child.role === 'farmer'); }
+  check('aging: a newborn is 0 and a year older every yearDays', child.age === 0);
+  child.age = P.grownAge - 1; child.yearDay = P.yearDays - 1; run(s, 24 * 60);
+  check('and grows up at grownAge', child.role === 'farmer' && child.age === P.grownAge, child.age); }
 
 console.log('the governor: too much load brings sickness; too few people bring raiders');
 { const s = make({ load: () => 10000 }); run(s, 8 * 24 * 60);
@@ -113,7 +118,7 @@ console.log('the governor: too much load brings sickness; too few people bring r
   const sickDead = s.ledger.filter(x => x.kind === 'death' && /sickness/.test(x.text)).length;
   check('some die of it', sickDead > 0, sickDead);
   check('...but no more than its cap each time, and not again within the week', sickDead <= WORLD.population.maxDeaths * s.population.plagues && s.population.plagues <= 2, `${s.population.plagues} sicknesses`); }
-{ const s = make(); for (const a of adults(s).slice(0, adults(s).length - 8)) s.removeAgent(a.id, 'dead');
+{ const s = make(); for (const a of adults(s).slice(0, adults(s).length - Math.floor(adults(s).length * WORLD.population.minAdults) + 1)) s.removeAgent(a.id, 'dead');   // (below minAdults of the start)
   const before = s.agents.length; run(s, 50 * 60);
   const raiders = s.agents.slice(before).filter(a => a.family === 'Seafarer');
   check('raiders come when the village is too small', raiders.length >= WORLD.population.raid[0], raiders.length);
