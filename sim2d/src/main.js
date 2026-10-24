@@ -1289,7 +1289,7 @@ const STORY_DEFAULTS = { salience: true, hearsay: true, thoughts: true, hearSaid
     if (MIND.on && sim) nextMinds = Math.max(nextMinds, Math.ceil((sim.t + 1) / MIND.every) * MIND.every);
     BIRTH.gist = (o.gistStyle ?? 'plain') !== 'off'; BIRTH.gistStyle = o.gistStyle && o.gistStyle !== 'off' ? o.gistStyle : 'plain';
     LLM.judgeModel = o.judgeModel?.trim() || null;
-    if (sim) sim.salience = o.salience ? 1 : 0;
+    if (sim) sim.salience = o.salience ? 2 : 0;   // (tuned 23-24 Oct: tests/story/memeloop.py, t8 replays then long runs L1-L4; was 1)
   };
   const o = read();
   document.querySelectorAll('#story-opts [data-opt]').forEach(el => {

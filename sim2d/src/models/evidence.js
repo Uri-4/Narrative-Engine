@@ -21,7 +21,7 @@ export const EVIDENCE = {
   blurb: 'Keeps a tally of every telling. Old stories fade but never vanish, and come back strongly when heard again.',
   techBlurb: 'Dirichlet-style pseudo-counts per discrete claim, fast + slow decaying traces, priming on re-exposure, mutation into variant claims.',
   params: {
-    sharpness:  { value: 2, min: 1, max: 6, step: 0.5, label: 'how much people repeat their main story over others', tech: 'retelling sharpness (w^β)' },
+    sharpness:  { value: 3, min: 1, max: 6, step: 0.5, label: 'how much people repeat their main story over others', tech: 'retelling sharpness (w^β)' },   // (tuned 23-24 Oct: tests/story/memeloop.py, t8 replays then long runs L1-L4; was 2)
     fastHalf:   { value: 3, min: 0.5, max: 30, step: 0.5, label: 'days for recent hearings to fade by half', tech: 'fast-trace half-life' },
     slowHalf:   { value: 90, min: 5, max: 1000, step: 5, label: 'days for long-term memory to fade by half', tech: 'slow-trace half-life' },
     slowGain:   { value: 0.3, min: 0, max: 1, step: 0.05, label: 'how much each hearing adds to long-term memory', tech: 'slow gain' },
@@ -34,7 +34,7 @@ export const EVIDENCE = {
     saturation: { value: 1, min: 0, max: 2, step: 0.05, label: 'hearing a story you know well adds less', tech: 'diminishing returns: gain / (1 + s·weight of that story)' },
     novelty:    { value: 0, min: 0, max: 5, step: 0.1, label: 'extra pull of a story never heard before', tech: 'novelty bonus on first hearing' },
     fit:        { value: 0, min: 0, max: 3, step: 0.1, label: 'stories that suit your temperament land harder', tech: 'gain × (1 + fit·appeal), appeal in [-1, 1]' },
-    news:       { value: 0.5, min: 0, max: 1, step: 0.05, label: 'chance someone leads with news they heard recently', tech: 'P(retell a story first heard within newsDays, else the usual choice)' },
+    news:       { value: 0.1, min: 0, max: 1, step: 0.05, label: 'chance someone leads with news they heard recently', tech: 'P(retell a story first heard within newsDays, else the usual choice)' },   // (tuned 23-24 Oct: tests/story/memeloop.py, t8 replays then long runs L1-L4; was 0.5)
     chorus:     { value: 1, min: 0, max: 2, step: 0.05, label: 'a doubt you hear from many different people counts more each time', tech: 'critical mass, doubts only: gain × (1 + chorus·(distinct tellers − 1)) unless it is already your main story' },
     selfEcho:   { value: 1, min: 0, max: 5, step: 0.1, label: 'when a topic comes up, a belief about yourself on it gets stronger', tech: 'on any exchange on the topic, both speakers re-hear their own claim about themselves at this strength' },
     doubtFirst: { value: 0.5, min: 0, max: 3, step: 0.1, label: 'first time you hear about a new question, part of you doubts it (more if hard to convince)', tech: 'on first hearing on a born topic, also hear its "nothing to it" claim at doubtFirst·(1 − credulity)' },
