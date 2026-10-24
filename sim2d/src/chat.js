@@ -168,7 +168,9 @@ export async function takeOffence(sim, a, text, history) {
   const r = await generate([{ role: 'user', content: `${a.name} is a medieval villager. Temperament: ${describeDisposition(d)}.\n` +
     (before ? `The talk so far:\n${before}\n` : '') + `The stranger now says: "${text}"\n\nfeels: how does ${first(a)}, being who they are, take this? ` +
     `Ordinary greetings and questions, even blunt or nosy ones ("who are you", "what news"), are "fine", even to a wary person; "pleased" if it is kind or ` +
-    `flattering; "annoyed" only if it is rude, mocking or pushy; "angry" only for an insult, a threat or an accusation; "furious" for a grave insult to them or their kin.` }],
+    `flattering; "annoyed" only if it is rude, mocking or pushy; "angry" only for an insult, a threat or an accusation; "furious" for a grave insult to them or their kin. ` +
+    // (Uri's play, 24 Oct: a lost, frightened stranger, "i find myself lost", "im possesed", read as annoyed and angry: Hereward turned curt, then away)
+    `Someone lost, frightened, confused, unwell or asking for help is not being rude: that is "fine", or "pleased" if they open up to ${first(a)}.` }],
     { format: OFFENCE, temperature: 0, urgent: true });   // (your chat: first in line, llm.js)
   const g = (sim.pcGrudge ||= {})[a.id] ||= { v: 0, t: sim.t };
   const add = (GRUDGE.gain[r?.feels] ?? 0) + (RUDE.test(text) ? GRUDGE.rude : 0);
