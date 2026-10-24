@@ -192,17 +192,31 @@ export async function readForce(sim, a, text) {
   const prompt = `In a simulation of the village of Ashwick, what someone does is played out as one of these kinds of step:\n` +
     Object.entries(menu).map(([k, t]) => `- ${k}: ${t}`).join('\n') +
     `\n- none: just talk: a greeting, a question, a request or a plea for help, talk about oneself and how one feels, an offer, an insult or an accusation. Most things said are this.\n\n` +
-    `A stranger says to ${a.name}: "${text}"\n\nmove: which kind of step the stranger is taking with ${first(a)}, by what is meant; about: what ${first(a)} is to do or tell, in a few words.`;
-  const fmt = { type: 'object', properties: { move: { type: 'string', enum: [...Object.keys(menu), 'none'] }, about: { type: 'string' } }, required: ['move', 'about'] };
+    `A stranger says to ${a.name}: "${text}"\n\nmove: which kind of step the stranger is taking with ${first(a)}, by what is meant; about: what ${first(a)} is to do or tell, in a few words; ` +
+    `own_name: if the stranger tells ${first(a)} their own name, that name; else "".`;
+  const fmt = { type: 'object', properties: { move: { type: 'string', enum: [...Object.keys(menu), 'none'] }, about: { type: 'string' }, own_name: { type: 'string' } }, required: ['move', 'about', 'own_name'] };
   const r = await generate([{ role: 'user', content: prompt }], { format: fmt, temperature: 0, urgent: true });   // (your chat: first in line, llm.js)
+  // (Uri, 24 Oct: "im MEAN" became the stranger's name, by the capital-letter rule in pcname.js) a name given for yourself, read here
+  // with the rest of the line: in your words, and confirmed by the 7B (a call only when a name is read)
+  const name = await nameGiven(sim, a, text, r?.own_name);
   const kind = r?.move === 'threaten' ? 'threaten' : r?.move === 'command' ? 'command' : null;
-  if (!kind) return null;
+  if (!kind) return name ? { name } : null;
   // (Uri's play, 24 Oct: "my soul, i dont have one. im possesed" read as a threat, and the grain demanded) the rare line the 3B
   // calls forcing is confirmed by the planner's 7B with the words copied (27/28 alone, tests/chat/force.mjs): a 7B call only on
   // lines that already look like a threat or an order, never on every line
   CHAT_STATS.confirms++;
   const c = await confirmForce(sim, a, text);
-  return c ? { kind: c.kind, demand: c.demand, move: r.move } : null;
+  return c ? { kind: c.kind, demand: c.demand, move: r.move, name } : name ? { name } : null;
+}
+const NAMED = { type: 'object', properties: { own_name: { type: 'boolean' } }, required: ['own_name'] };
+async function nameGiven(sim, a, text, n) {
+  n = (n || '').trim().replace(/[^A-Za-z'-]/g, '');
+  if (n.length < 2 || n.length > 16 || !new RegExp(`\\b${n}\\b`, 'i').test(text)) return null;   // (in your own words)
+  CHAT_STATS.names = (CHAT_STATS.names || 0) + 1;
+  const r = await generate([{ role: 'user', content: `In a medieval village, a stranger says to ${a.name}: "${text}"\n\n` +
+    `own_name: is "${n}" the stranger's own name, given as their name (not a word for how they are or feel, like "I'm tired", "I'm mean", "I'm lost")?` }],
+    { format: NAMED, temperature: 0, model: MIND.planModel || undefined, urgent: true });
+  return r?.own_name ? n[0].toUpperCase() + n.slice(1).toLowerCase() : null;
 }
 export const CHAT_STATS = { confirms: 0 };   // (how often the 7B was asked: tests/chat/force.mjs)
 const FORCE = { type: 'object', properties: { harm_words: { type: 'string' }, command_words: { type: 'string' }, demand: { type: 'string' } }, required: ['harm_words', 'command_words', 'demand'] };

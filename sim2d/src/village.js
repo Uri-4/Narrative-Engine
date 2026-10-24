@@ -240,8 +240,11 @@ export function createVillage(map, seed, pop = {}) {
       // into the building they're in, or after them in the open
       const sought = a.seek && t < a.seek.until && hour >= 6 && hour < 21 && !agents[a.seek.target]?.gone ? agents[a.seek.target] : null;
       if (a.seek && !sought && t >= a.seek.until) a.seek = null;
+      // an appointment they chose to keep (appointments.js: a.meet = { building | tile, from, until }): there for its hours, as home at night
+      const meeting = a.meet && t >= a.meet.from && t < a.meet.until ? a.meet : null;
       const plan = sought ? (sought.inside ? { key: `seek${sought.id}@${sought.inside.door}`, building: sought.inside }
-        : { key: `seek${sought.id}`, tile: Math.round(sought.y) * map.W + Math.round(sought.x) }) : a.steer ? { key: `steer${a.steer.key}`, ...a.steer } : scheduleFor(a, hour, weekday);
+        : { key: `seek${sought.id}`, tile: Math.round(sought.y) * map.W + Math.round(sought.x) }) : a.steer ? { key: `steer${a.steer.key}`, ...a.steer }
+        : meeting ? { key: `meet${meeting.ap}`, ...(meeting.building ? { building: meeting.building } : { tile: meeting.tile }) } : scheduleFor(a, hour, weekday);
       if (plan.key !== a.goalKey) setGoal(a, plan);
       else if (sought && !sought.inside && !a.inside) a.goal = a.anchor = Math.round(sought.y) * map.W + Math.round(sought.x);   // follow
       else if (!sought && a.steer?.tile != null && !a.inside) a.goal = a.anchor = a.steer.tile;   // a moving mark (a fight)

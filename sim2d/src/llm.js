@@ -191,6 +191,9 @@ export async function villagerReply(agent, system, history, playerText, tone = {
   const quoted = reply.match(/["“][^"”]+["”]/g);
   if (quoted && /\b(I|she|he)\s+(say|says|said|reply|replies|replied|ask|asks|asked|smile|smiles|smiled|add|adds|added|mutter|mutters|nod|nods|sigh|sighs|shrug|shrugs)\b/i.test(reply.replace(/["“][^"”]+["”]/g, ' ')))
     reply = quoted.map(q => q.slice(1, -1).trim().replace(/,$/, '.')).join(' ').replace(/\s+/g, ' ').trim();
+  // (Uri's play, 24 Oct: '"Wolf. I'm Wulfstan." My eyes meet his, curious about him now.') a reply that opens with a quote is
+  // written as a story, speech inside narration: only the spoken words, the last quote kept even if the length cap cut it open
+  else if (/^\s*["“]/.test(reply)) reply = [...reply.matchAll(/["“]([^"”]+)(?:["”]|$)/g)].map(m => m[1].trim().replace(/,$/, '.')).join(' ').replace(/\s+/g, ' ').trim();
   const cut = reply.match(/^[\s\S]*[.!?…]["'”’]?(?=\s|$)/);
   if (cut && cut[0].length > reply.length * 0.5) reply = cut[0];
   if (!reply) return '...';

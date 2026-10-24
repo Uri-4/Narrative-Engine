@@ -557,7 +557,7 @@ export function createWorld(sim, opts = {}) {
     },
     spawn, plague, raid, expel, die,
     // the player: set who they are; strike the nearest creature within reach (true if one was there)
-    setPlayer(p) { player = p; },
+    setPlayer(p) { player = p; sim.youAt = () => player && { x: player.x, y: player.y }; },   // (where you are: appointments.js)
     near(p, reach = 1.6) { return sim.creatures.filter(c => !c.dead && c.state !== 'hidden' && dist(c, p) <= reach).sort((a, b) => dist(a, p) - dist(b, p))[0] || null; },
     playerStrike(p, dmg = [2, 5]) {
       const c = this.near(p); if (!c) return null;

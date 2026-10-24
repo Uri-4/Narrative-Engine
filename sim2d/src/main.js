@@ -8,7 +8,7 @@ import { TILE } from './map.js';
 import { buildBackground, drawFrame, drawNames, drawBuildings, drawHousehold, pick, CLAIM_COLORS } from './render.js';
 import { drawChart, hoverIndex } from './chart.js';
 import { LLM, villagerReply } from './llm.js';
-import { nameIn, tellName } from './pcname.js';
+import { tellName } from './pcname.js';
 import { chatSystem, toneNote, takeOffence, leftYou, GRUDGE, grudgeOf, walkOffAt, readForce } from './chat.js';
 import { Catalogue } from './catalogue.js';
 import { BIRTH, voice, voiceOdds, capture, hearChat, settleFamilies } from './births.js';
@@ -1193,7 +1193,7 @@ async function sayTo(a, text, show) {
   // (Uri, 24 Oct) a threat or an order, read from what you said, is done first, as the headless player's (authority.js playerForce);
   // their answer is given what came of it
   const [off, force] = await Promise.all([takeOffence(sim, a, text, hist), readForce(sim, a, text).catch(() => null)]), tone = toneNote(text, towardYou(sim, a.id));
-  if (force) {
+  if (force?.kind) {
     const r = await playerForce(sim, a.id, force.kind, force.demand);
     show(`<p class="muted"><i>${esc(r.text)}.</i></p>`, null);
     tone.note = `${tone.note || ''} (What just happened: ${r.text}. Answer as one who ${r.yes ? 'gave way' : 'did not give way'}.)`.trim();
@@ -1206,7 +1206,7 @@ async function sayTo(a, text, show) {
   const left = LLM.left;   // (they chose to end it: [leaves])
   noteChat(sim, a.id, (off.feels && off.feels !== 'fine' && off.feels !== 'pleased') || left);   // they come to know you a little (familiar.js)
   show(null, reply === '...' && left ? `<i class="muted">${esc(first)} says nothing.</i>` : `<b>${esc(first)}:</b> ${esc(reply)}`);
-  const nm = nameIn(text);   // you told them your name
+  const nm = force?.name;   // you told them your name (read with the line: chat.js readForce)
   if (nm) { tellName(sim, cat, a, nm); show(`<p class="muted"><i>${esc(first)} will remember you as ${esc(nm)}.</i></p>`, null); }
   hearChat(sim, cat, a, [text, reply]).then(() => { chartsDirty = true; updateCards(); });
   if (left) {

@@ -3,16 +3,8 @@
 // stranger: they're told so when they talk, to you or to each other, and beliefs about X take hold more strongly in
 // them and give goals sooner (minds.js hotShareOf). PLACEHOLDER strength.
 export const PCNAME = { strength: 1.5 };
-const NOT_NAMES = new Set(['Not', 'Here', 'Sorry', 'From', 'Just', 'Only', 'Fine', 'Well', 'Good', 'Glad', 'Afraid', 'Looking', 'Lost', 'New', 'A', 'An', 'The', 'Your', 'Going', 'Passing', 'Tired', 'Hungry', 'No', 'Yes', 'Ok', 'Okay']);
-// a name the player gives for themselves, or null: "my name is Brand", "I'm Brand", "call me Brand", "Brand's the name"
-export function nameIn(text) {
-  const m = text.match(/\b(?:my name is|my name's|i am|i'm|im|call me|they call me|name's)\s+([a-z]{2,16})\b/i) || text.match(/\b([a-z]{2,16})(?:'s| is) (?:my|the) name\b/i);
-  if (!m) return null;
-  const n = m[1][0].toUpperCase() + m[1].slice(1).toLowerCase();
-  // ("I am tired", "I'm not from here": after "I am" only a capitalised word counts; "call me" and "my name is" take any)
-  if (NOT_NAMES.has(n) || (/\b(i am|i'm|im)\s+$/i.test(text.slice(0, m.index + m[0].length - m[1].length)) && m[1][0] !== m[1][0].toUpperCase())) return null;
-  return n;
-}
+// (a name you give is read with the rest of your line, and confirmed: chat.js readForce, nameGiven. The capital-letter rule
+// that was here made "im MEAN" a name, 24 Oct)
 const lens = sim => sim.models.find(m => m.def.id === sim.lens) || sim.models[0];
 // does this villager know the stranger by name?
 export function knowsName(sim, id) {

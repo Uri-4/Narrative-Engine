@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'fs';
 import { villagerReply, LLM } from './llm.js';
 import { chatSystem, toneNote, takeOffence, leftYou, readForce } from './chat.js';
+import { tellName } from './pcname.js';
 import { hearChat } from './births.js';
 import { commonText } from './ledger.js';
 import { factionsShown } from './factions.js';
@@ -96,7 +97,8 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180, opts 
   for (const text of [].concat(mv.say || [])) {
     T.at = Date.now(); const [off, force] = await Promise.all([takeOffence(sim, a, text, hist), readForce(sim, a, text).catch(() => null)]), tone = toneNote(text, towardYou(sim, a.id)); lap('offence');
     // (a threat or an order read from what was said, as in the lab: main.js sayTo)
-    const forced = force ? await playerForce(sim, a.id, force.kind, force.demand) : null;
+    const forced = force?.kind ? await playerForce(sim, a.id, force.kind, force.demand) : null;
+    if (force?.name) tellName(sim, cat, a, force.name);   // (a name you gave for yourself: chat.js readForce, as the lab)
     if (forced) tone.note = `${tone.note || ''} (What just happened: ${forced.text}. Answer as one who ${forced.yes ? 'gave way' : 'did not give way'}.)`.trim();
     if (off.note) { tone.note = `${tone.note || ''} (${off.note})`.trim(); tone.maxTokens = off.maxTokens; }
     const reply = await villagerReply(a, chatSystem(sim, cat, a, { where: whereOf(a), turns: hist.length / 2 }), hist, text, tone); lap('reply');

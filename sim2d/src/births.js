@@ -26,6 +26,7 @@ import { commonText, LEDGER, knownText } from './ledger.js';
 import { retellText, knownContradiction } from './retell.js';
 import { noteSaid } from './factions.js';
 import { commonFactsText } from './facts.js';
+import { meetingNow } from './appointments.js';
 
 // What's going round: on a question, its answers by how many hold them; in open talk, the village's most-held new stories
 // (born full strength). From the last hourly snapshot, under the watched rule.
@@ -359,6 +360,8 @@ export function voiceOdds(sim, e) {
   // Story director (BIRTH.director): two people who hold different answers to a question much of the village is talking
   // about are a scene worth voicing. Their talk is far likelier to be voiced, and it's about that question.
   // someone with a goal brings it up: their talk is likelier to be voiced, and it's about their goal's question (minds.js)
+  // two who agreed to meet, meeting: always voiced, on what they talked of when they agreed (appointments.js)
+  const ap = MIND.on && meetingNow(sim, e.speaker, e.listener); if (ap) { if (ap.topic && sim.topics.some(t => t.id === ap.topic)) e.topic = ap.topic; e.meeting = ap.id; return { p: 1, must: true }; }
   if (MIND.on) {
     // a step that names the other person: this meeting is the chance to do it
     const sm = stepMeeting(sim, e);

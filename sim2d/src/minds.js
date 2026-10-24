@@ -35,6 +35,7 @@ import { dreamNight, ambitionText } from './dreams.js';
 const env = k => typeof process !== 'undefined' ? process.env[k] : undefined;
 import { FACTION, factionLook, factionText, fellows, factionName } from './factions.js';
 import { factsText } from './facts.js';
+import { readMeeting } from './appointments.js';
 
 export const MIND = {
   on: false,
@@ -342,6 +343,8 @@ export async function hearMinds(sim, rec, opts = {}, cat = null) {
     }
   }
   await stepOutcome(sim, rec, opts, cat);
+  // (appointments.js) a place and a time to meet, if the talk set one
+  await readMeeting(sim, rec, opts).catch(() => null);
 }
 // how widely a belief must be held to be a strong thread: less for one the player started or keeps telling, by their weight
 // (19 Oct, Uri: more outcomes from what the player does; selection by their attention) a story counts as the player's if
@@ -1209,7 +1212,7 @@ export function matchNudge(sim, a) {
 }
 const YN = { type: 'object', properties: { answer: { type: 'string', enum: ['yes', 'no'] }, why: { type: 'string' } }, required: ['answer', 'why'] };
 // one villager decides, in character: who they are, their temperament, what they remember, how they feel
-async function decide(sim, x, ask, opts) {
+export async function decide(sim, x, ask, opts = {}) {
   const mem = memText(sim, mindOf(sim, x.id)), mood = mindOf(sim, x.id).mood;
   const r = await generate([{ role: 'user', content: `You are ${x.name}, ${x.age ?? ''} years old, in a medieval Anglo-Saxon village. ${x.lore?.private || ''}\n` +
     `Your temperament: ${describeDisposition(sim.dispositions[x.id] || {})}.\n` + (mem ? `Lately: ${mem}\n` : '') + (mood ? `You feel ${mood.kind}.\n` : '') +

@@ -10,6 +10,7 @@ import { SCENARIO, BLANK, EMPTY, EMPTY_RICH, LORE_RICH, LORE_SMALL } from './src
 import { Catalogue } from './src/catalogue.js';
 import { BIRTH, aboutSelf, voice, wantsVoice, voiceOdds, capture, settleFamilies } from './src/births.js';
 import { makeBudget, offer, draw, due as drawDue, report as budgetReport } from './src/budget.js';
+import { appointmentLook } from './src/appointments.js';
 import { MIND, updateMinds, goalPull, runPlans } from './src/minds.js';
 import { MEME } from './src/memes.js';
 import { FOOD, setupFood, registerFoodDeeds, villageMeter } from './src/food.js';
@@ -253,6 +254,9 @@ for (let i = 0; i < days * 1440; i++) {
   if (replay && sim.t >= replayUntil) { replay = null; log(`\n— live from ${cat.when(sim.t)} (replayed until here) —\n`); }
   if (args.live !== 'false' && Date.now() - liveAt >= 400) writeLive();   // --live=false: no picture (live.html)
   if (budget && !replay && drawDue(budget, sim.t)) queue.push(...draw(budget, sim.t, budgetRng).talks);   // (src/budget.js)
+  // appointments (src/appointments.js): whose hour nears decides whether to go, every 10 game minutes
+  if (MIND.on && !replay && sim.t % 10 === 0 && sim.appointments?.length) for (const x of await appointmentLook(sim, { seed })) log(`   ⌚ ${cat.when(sim.t)} ` +
+    (x.over ? `appointment ${x.ap} over; came: ${x.came.map(name).join(', ') || 'no one'}` : `${name(x.who)} ${x.goes ? 'goes' : 'does not go'} to appointment ${x.ap}${x.why ? ` (${x.why})` : ''}`));
   // what happened in the world, as it happens (talk steps are logged with their conversation)
   for (; ledgerSeen < (sim.ledger?.length || 0); ledgerSeen++) { const e = sim.ledger[ledgerSeen]; if (!TALKS.has(e.kind)) log(`   ${e.level === 'goal' ? '◆' : '◇'} ${cat.when(e.t)} ${e.text}  [${e.kind}; ${Object.keys(e.known).length} know]`); }
   // --parallel=N (default 2): up to N conversations voiced at once while the clock runs on (as in the browser lab); their
@@ -413,7 +417,7 @@ savePlans(outPath());
 const out = outPath();
 const H = cat.holders();
 writeFileSync(out, JSON.stringify({
-  seed, days, args, BIRTH, budget: budget ? budgetReport(budget) : null, secs: (Date.now() - t0) / 1000, llmStats: LLM.stats, cacheHits: LLM.hits, playTiming: { turns: play.turns || 0, secs: (play.ms || 0) / 1000, simMinutes: play.simMin || 0 }, topics: sim.topics,
+  seed, days, args, BIRTH, budget: budget ? budgetReport(budget) : null, appointments: (sim.appointments || []).map(ap => ({ ...ap, place: ap.place.label })), secs: (Date.now() - t0) / 1000, llmStats: LLM.stats, cacheHits: LLM.hits, playTiming: { turns: play.turns || 0, secs: (play.ms || 0) / 1000, simMinutes: play.simMin || 0 }, topics: sim.topics,
   communal: sim.communal, catalogue: cat.list(), goneEntries: cat.goneEntries || [], rejected: cat.rejected, talks: cat.talks, holders: H, daily,
   minds: sim.mind || null, plots: sim.plots || [], factions: sim.factions || [], ideal: sim.ideal || {}, memeCharge: Object.fromEntries(sim.memeCharge || []), attention: sim.attention || {}, tasteLog: sim.tasteLog || [], died: sim.died || 0, latent: [...sim.baseClaims.byId.values()].filter(c => c.latent || c.returned).map(c => ({ id: c.id, label: c.label, topic: c.topic, latent: !!c.latent, latentAt: c.latentAt, lift: c.lift || 0, returned: c.returned || 0 })), threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], coastLog: sim.coastLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [], ledger: sim.ledger || [], secrets: sim.secrets || {}, fond: sim.fond || {}, influence: sim.influence || {},
   dispositions: sim.dispositions, agents: sim.agents.map(a => ({ id: a.id, name: a.name, role: a.role, family: a.family, gone: a.gone || null, goneAt: a.goneAt ?? null, hp: a.hp })),
