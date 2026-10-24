@@ -15,6 +15,7 @@ import { BIRTH, voice, voiceOdds, capture, hearChat, settleFamilies } from './bi
 import { BUDGET, makeBudget, offer, draw, due as drawDue, estimate } from './budget.js';
 import { timed } from './calendar.js';
 import { MIND, mindOf, goalPull, updateMinds, runPlans, standingOf, stepWithYou } from './minds.js';
+import { appointmentLook } from './appointments.js';
 import { whoComes, comeNote, noteCame } from './curiosity.js';
 import { isCommon } from './ledger.js';
 import { WORLD, createWorld } from './world/world.js';
@@ -59,6 +60,7 @@ let coming = null, lastComeLook = -1e9;   // (curiosity.js: the one walking over
 // belief births: voiced conversations queue up here; the clock keeps running while the LLM works
 let budget = null, clockScale = 1;   // (budget.js: the voicing budget; the clock's slowing when must-voice talks outrun it)
 let cat, voiceRng, talkQueue = [], voicing = false, birthsOn = false, epoch = 0, topicCount = 0, catDirty = true;
+let lastApptLook = -1e9, apptBusy = false;   // appointments: the last look, and one running
 // minds (minds.js): every MIND.every sim minutes goals are looked at and planned, in the same queue as voiced talks
 // (Ollama runs one request at a time)
 let mindsDue = false, nextMinds = 0, mindsBusy = false, mindsSig = '';
@@ -110,6 +112,7 @@ let foodDeeds = false;   // (food.js adds its deeds to the planner's list once)
 function reset(days = 390 / 1440) {
   const scenario = STARTS[$('#start').value] || EMPTY_RICH;
   sim = new Sim({ seed: Number($('#seed').value) || 1, scenario, params, only: [rule], pop: popChoice() });
+  lastApptLook = -1e9;   // (a new sim's clock starts again at 0)
   BIRTH.lens = rule;   // the LLM voices villagers from what they believe under this rule
   sim.lens = rule;     // and communal beliefs are judged under it
   window.storyOpts?.();
@@ -1319,6 +1322,12 @@ function frame(now) {
     // outruns it, the clock slows a little (never below half, never stopping) and comes back up as it catches up
     if (budget && birthsOn && drawDue(budget, sim.t)) { const r = draw(budget, sim.t, voiceRng); talkQueue.push(...r.talks); clockScale = r.valve ? Math.max(0.5, clockScale * 0.95) : Math.min(1, clockScale * 1.02); }
     if (MIND.on && sim.t >= nextMinds) { mindsDue = true; nextMinds = (Math.floor(sim.t / MIND.every) + 1) * MIND.every; }
+    // appointments (appointments.js): every 10 sim minutes, those with a meeting coming up decide whether to go (a 3B call each);
+    // the village sends those who go. Not awaited: one look at a time, the clock runs on
+    if (MIND.on && sim.appointments?.length && sim.t - lastApptLook >= 10 && !apptBusy) {
+      lastApptLook = sim.t; apptBusy = true;
+      appointmentLook(sim, { seed: sim.seed }).catch(err => console.error('appointments', err)).finally(() => { apptBusy = false; });
+    }
     if (talkQueue.length || mindsDue) voiceQueue();   // (also resumed here after a pause)
   }
   const alpha = playing ? Math.min(1, acc) : 1;
