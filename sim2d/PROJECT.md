@@ -325,6 +325,16 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
     "gather more herbs" credited by Beorn's death, and "bet you a penny you can't guess what Aldred found out" got through as
     an aim. The player (a wandering cleric): the brewery and the villagers' trust → the miller and Tova → Leofrun and the
     grain shortage; it joined Tova's herbs plot. 5.0 GPU s a turn, 89 turns, ~55 GPU s a sim day.
+    Fixed after: a gone villager meets an aim only if named for themselves (bf5bc2d); memeloop.py measures selection among
+    talk-born memes too (events reach witnesses by code, so all memes together read negative in every run) and the peak share
+    over all agents.
+  - *L6, chargePull 2, seed 17* (L6p2-s17, 24 Oct, 3.2 h): the taste's pull on talk 0..2 (was 0.5..1.5). Talk-born selection
+    +0.11 (L5 +0.05), plots 23 (9 with 2+), came back 9, communal 10, and the first faction since the fix, on a real ought:
+    "Wynflaed is not entitled to grain according to Lord Wulfhere's rules" (Beorn). The story: the stranger and Bebba hunt
+    Aldred's debts, Bebba breaks with him, Aldred stands firm with Wulfhere's support, the hunt passes to Cyneburh, Mildrith and
+    then Osric (who breaks with Mildrith); a movement to cut the miller's grain grows to five and splits; Wulfric stops
+    Wynflaed's grain; the sickness takes Cyneburh and Wulfric. The player (a cleric) asked about grain customs, then took up
+    Aldred's debts. 6.4 GPU s a turn, ~70 a sim day. **chargePull 2 is now the default.**
 
 ## 6. Open: waiting on Uri
 
