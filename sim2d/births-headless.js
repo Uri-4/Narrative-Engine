@@ -102,7 +102,7 @@ if ('plan-log' in args) sim.planCalls = [];   // (--plan-log: every planner call
 if (args.communal !== undefined) sim.communalShare = N(args.communal);   // share of villagers that makes a belief communal
 const cat = new Catalogue(sim);
 sim.lens = BIRTH.lens;   // communal beliefs are judged under the rule the villagers are voiced from
-if (args.salience) sim.salience = N(args.salience);   // talk about what's on your mind (sim.chooseTopic)
+if (args.salience) sim.salience = args.salience === 'true' ? 2 : N(args.salience);   // (bare: 2, tuned 23-24 Oct: tests/story/memeloop.py, t8 replays then long runs L1-L4; was 1)   // talk about what's on your mind (sim.chooseTopic)
 const rng = makeRng(hashSeed(seed, 'births'));
 // --minds: moods, goals and plotlines (src/minds.js)
 if ('minds' in args) { MIND.on = true; sim.extraPull = (a, t) => goalPull(sim, a, t); }

@@ -307,6 +307,12 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
     4 came back, turnover 0.21, 10 communal, 9 plots; **0 goals met** (L1: 9; most ended set back 4 times). The player's wants
     moved: getting to know the villagers → the Hale grain → the river → the toll, and it joined Oswin's toll plot. 5.1 GPU s a
     turn, ~60 a sim day.
+  - *L4, tuned + acting, seed 7 from day 0* (L4ta-s7, 24 Oct, 3 h): an arc from start to end: Brihtric the steward accused
+    over tolls and grain, a plot to punish him and one against it, an investigation, Aldred breaking with Wulfric over how,
+    the sickness (Brihtric among the first; Eadburh, Hild, Wigmund die), and on day 7 Werburh proves him innocent. 9 came
+    back (most yet), 0 factions (2 oughts), 13 communal, 8 plots (biggest 24), 17 goals met, but 9 of those were dreamed
+    ambitions naming no one ("seek clarity", "continue investigating") met at once: dreams now drive a goal only if the
+    ambition names someone or something (DREAM.named, namesIn as a thread's aim).
 
 ## 6. Open: waiting on Uri
 

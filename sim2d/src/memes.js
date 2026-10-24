@@ -31,7 +31,7 @@ export const MEME = {
   chargePull: 1,       // (back to 1, 21 Oct, with the taste: it is the selector now. Halved 19 Oct when charge ranked the marks only 62% right) a meme's pull on talk, and its strength heard said: × (1 + chargePull × (charge − 0.5))
   front: { base: 2, wit: 3, old: 60, young: 18, leader: 2, member: 1 },   // forefront size: base + wit × intelligence, −1 old / young, + plot heft
   outside: 0.15,
-  halfLife: 2,
+  halfLife: 4,         // (tuned 23-24 Oct: tests/story/memeloop.py, t8 replays then long runs L1-L4; was 2)
   recencyFloor: 0.35,
   novelty: 1,          // a newborn meme's extra pull, halving every halfLife days
   attention: 0.5,      // pull per log(1 + engagements with its meme family)
@@ -44,7 +44,7 @@ export const MEME = {
   // gone (sim.js retireIdle); kept: a live plot's, the player's, a live goal's source. (Fading alone left 77-81% of memes held
   // after 5 days, v2/m2: the slow trace's half-life is months)
   die: true,
-  dieDays: 2,
+  dieDays: 1,          // (tuned 23-24 Oct: tests/story/memeloop.py, t8 replays then long runs L1-L4; was 2)
   dieHeld: 3,
   // (Uri, 23 Oct: "losing ≠ gone", option A "relational") a meme that dies stays latent in its holders (sim.js retire, liftLatent),
   // lifted by its family's strength × lift; back as itself once it is someone's main view again. lift: PLACEHOLDER (Uri: "try
