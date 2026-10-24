@@ -1124,11 +1124,32 @@ function leaveTalk() { const a = sim.agents[you.talking]; if (a) a.busy = Math.m
     const x = Math.max(0, Math.min(w.width - box.offsetWidth, e.clientX - w.left - drag.dx)), y = Math.max(0, Math.min(w.height - box.offsetHeight, e.clientY - w.top - drag.dy));
     Object.assign(box.style, { left: x + 'px', top: y + 'px', bottom: 'auto', transform: 'none' }); });
   head.addEventListener('pointerup', () => { drag = null; }); }
-// ...and size it: its bottom-right corner (CSS resize); the size is remembered between visits (24 Oct)
-{ const box = $('#game-chat'); let saved = null; try { saved = JSON.parse(store.get('chatSize') || 'null'); } catch {}
+// ...and size it as a window (Uri, 24 Oct): drag any edge or corner, the cursor showing which; the size is remembered
+{ const box = $('#game-chat'), EDGE = 6, MIN_W = 260, MIN_H = 110;
+  let saved = null; try { saved = JSON.parse(store.get('chatSize') || 'null'); } catch {}
   if (saved?.w) { Object.assign(box.style, { width: saved.w + 'px', height: saved.h + 'px' }); box.classList.add('sized'); }
-  let user = false; box.addEventListener('pointerdown', e => { const r = box.getBoundingClientRect(); user = e.clientX > r.right - 18 && e.clientY > r.bottom - 18; });
-  new ResizeObserver(() => { if (!user || box.hidden) return; box.classList.add('sized'); store.set('chatSize', JSON.stringify({ w: box.offsetWidth, h: box.offsetHeight })); }).observe(box); }
+  const edgesAt = e => { const r = box.getBoundingClientRect();
+    return { l: e.clientX - r.left < EDGE, r: r.right - e.clientX < EDGE, t: e.clientY - r.top < EDGE, b: r.bottom - e.clientY < EDGE }; };
+  const cursorFor = ed => (ed.t && ed.l) || (ed.b && ed.r) ? 'nwse-resize' : (ed.t && ed.r) || (ed.b && ed.l) ? 'nesw-resize' : ed.l || ed.r ? 'ew-resize' : ed.t || ed.b ? 'ns-resize' : '';
+  let rs = null;
+  box.addEventListener('pointermove', e => { if (rs) return; box.style.cursor = cursorFor(edgesAt(e)); });
+  box.addEventListener('pointerleave', () => { if (!rs) box.style.cursor = ''; });
+  box.addEventListener('pointerdown', e => {
+    const ed = edgesAt(e); if (!(ed.l || ed.r || ed.t || ed.b)) return;
+    const r = box.getBoundingClientRect(), w = $('#map-wrap').getBoundingClientRect();
+    // (pinned to left/top in pixels, so growing one edge leaves the other where it was)
+    Object.assign(box.style, { left: r.left - w.left + 'px', top: r.top - w.top + 'px', bottom: 'auto', transform: 'none', width: r.width + 'px', height: r.height + 'px' });
+    rs = { ed, x: e.clientX, y: e.clientY, L: r.left - w.left, T: r.top - w.top, W: r.width, H: r.height, w };
+    box.setPointerCapture(e.pointerId); e.preventDefault(); e.stopPropagation(); }, true);   // (capture: before the title bar's move, at the top edge)
+  box.addEventListener('pointermove', e => { if (!rs) return;
+    const { ed, w } = rs, dx = e.clientX - rs.x, dy = e.clientY - rs.y;
+    let L = rs.L, T = rs.T, W = rs.W, H = rs.H;
+    if (ed.r) W = Math.max(MIN_W, Math.min(w.width - L, rs.W + dx));
+    if (ed.b) H = Math.max(MIN_H, Math.min(w.height - T, rs.H + dy));
+    if (ed.l) { W = Math.max(MIN_W, Math.min(rs.L + rs.W, rs.W - dx)); L = rs.L + rs.W - W; }
+    if (ed.t) { H = Math.max(MIN_H, Math.min(rs.T + rs.H, rs.H - dy)); T = rs.T + rs.H - H; }
+    Object.assign(box.style, { left: L + 'px', top: T + 'px', width: W + 'px', height: H + 'px' }); box.classList.add('sized'); });
+  box.addEventListener('pointerup', () => { if (!rs) return; rs = null; store.set('chatSize', JSON.stringify({ w: box.offsetWidth, h: box.offsetHeight })); }); }
 // one message to a villager, from the game box or their card: their reply, then what was said goes through the extractor
 async function sayTo(a, text, show) {
   const hist = chats.get(a.id) || []; chats.set(a.id, hist);
