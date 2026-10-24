@@ -13,7 +13,8 @@ import { commonText } from './ledger.js';
 import { factionsShown } from './factions.js';
 import { remember, stepWithYou, when } from './minds.js';
 import { whoComes, comeNote, noteCame } from './curiosity.js';
-import { playerForce } from './authority.js';
+import { playerForce, AUTH, holderOf } from './authority.js';
+import { sexOf } from './village.js';
 import { towardYou, noteChat, familiarity } from './familiar.js';
 
 const PLACES = { tavern: 'in the alehouse', chapel: 'in the chapel', manor: 'at the hall', smithy: 'at the smithy', house: 'at home' };
@@ -48,7 +49,11 @@ export function playState(sim, cat, n, last) {
     people: sim.agents.filter(a => !a.gone && a.role !== 'child').map(a => `${a.name} (${a.role}), ${whereOf(a)}`),
     setting: commonText(sim), saying: top, plots: live.map(p => `${p.aim} (${Object.keys(p.members).length})`),
     factions: factionsShown(sim, 'you').map(f => `${f.name}${f.leader ? '' : ' (no leader)'}: ${[f.core, ...f.creed].join('; ')} (${f.members.length})`), attention: sim.attention || {},
-    overheard: overheard(sim, cat), yours: yourStories(sim, cat), last };
+    overheard: overheard(sim, cat), yours: yourStories(sim, cat), last,
+    // (Uri, 24 Oct: the Haiku run, lord of Ashwick and sons) your household and who holds the lord's powers, as anyone would know it
+    you: { wife: sim.youSpouse != null ? sim.agents[sim.youSpouse]?.name : null, children: sim.agents.filter(a => a.parents?.includes('you') && !a.gone).map(a => `${a.name} (${sexOf(a) === 'm' ? 'son' : 'daughter'})`),
+      expecting: sim.youSpouse != null && !!sim.agents[sim.youSpouse]?.pregnant },
+    powers: Object.fromEntries(Object.keys(AUTH.powers).map(k => [AUTH.powers[k].text, (h => h === 'you' ? 'you' : h == null ? 'no one' : sim.agents[h]?.name)(holderOf(sim, k))])) };
 }
 // opts.hold (Uri, 22 Oct: the sim doesn't pause for the player): the villager stays where they are, in no other talk, until the chat ends
 export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180, opts = {}) {

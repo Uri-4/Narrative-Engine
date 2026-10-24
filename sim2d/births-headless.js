@@ -272,14 +272,15 @@ for (let i = 0; i < days * 1440; i++) {
   // --play=DIR: a player turn every --play-every sim minutes by day (7:00-20:00) (src/play.js). The clock runs on while you talk
   // (Uri, 22 Oct: about 8-10 sim minutes pass in a chat), the villager held until it ends; one chat at a time. --play-pause: the old
   // way, the clock holding for each turn
-  if (args.play && !replay && !play.job && sim.t % (N(args['play-every']) || 180) === 0 && Math.floor(sim.t / 60) % 24 >= 7 && Math.floor(sim.t / 60) % 24 < 20) {
+  if (args.play && !replay && !play.job && !play.off && sim.t % (N(args['play-every']) || 180) === 0 && Math.floor(sim.t / 60) % 24 >= 7 && Math.floor(sim.t / 60) % 24 < 20) {
     const pause = 'play-pause' in args;
     if (pause) await Promise.all(flying);
     const n = play.n++, tp = Date.now(), simAt = sim.t;
     const job = playTurn(sim, cat, args.play, n, play.chats, play.last, N(args['play-wait']) || 180, { hold: !pause }).then(r => {
       play.ms = (play.ms || 0) + Date.now() - tp; play.turns = (play.turns || 0) + 1; play.simMin = (play.simMin || 0) + sim.t - simAt;
       if (r.timedOut) log(`   ☞ (turn ${n}: no move in time, passed)`);
-      if (r.quit) play.quit = true;
+      // (--after-quit=run: the player's turns end, the village goes on to the last day, e.g. for births to come)
+      if (r.quit) { if (args['after-quit'] === 'run') { play.off = true; log(`   ☞ (the player stops playing: the village goes on)`); } else play.quit = true; }
       play.last = r;
       // what you overheard (the turn file has it, and your stories so far: src/play.js; the stories are logged at the day's end)
       { const st = JSON.parse(readFileSync(`${args.play}/turn-${n}.json`, 'utf8'));

@@ -18,6 +18,8 @@ console.log(`TURN ${n} · ${t.time}`);
 if (t.came) console.log(`${t.came.by} comes up to you and says: "${cut(t.came.says, 240)}"  (answer them: N "${t.came.by.split(' ')[0]}" "line")`);
 for (const s of t.last?.said || []) console.log(`last, ${t.last.to?.split(' ')[0]}: "${cut(s.them, 220)}"`);
 if (t.last?.did) console.log(`last: ${t.last.text}`);
+if (t.you) console.log(`your household: ${t.you.wife ? `wife ${t.you.wife}${t.you.expecting ? ' (with child)' : ''}` : 'unwed'}${t.you.children?.length ? `; children: ${t.you.children.join(', ')}` : ''}`);
+if (t.powers) console.log('the lord\'s powers: ' + Object.entries(t.powers).map(([k, v]) => `${k}: ${v}`).join(' · '));
 console.log('talk of the village: ' + t.saying.slice(0, 5).map(x => cut(x, 90)).join(' | '));
 if (t.plots.length) console.log('plans afoot: ' + t.plots.map(x => cut(x, 90)).join(' | '));
 if (t.overheard?.length) console.log('overheard: ' + t.overheard.slice(-3).map(x => cut(x, 120)).join(' | '));
