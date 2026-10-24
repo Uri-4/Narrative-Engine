@@ -5,11 +5,13 @@ const { MIND, mindOf, runPlans, needPlan } = await import(R + 'minds.js');
 MIND.on = true; MIND.news = false;
 const first = a => a.name.split(' ')[0];
 const cases = [['stop {H}\'s interference', 'driven out', true], ['drive {H} out of Ashwick', 'driven out', true], ['clear {H}\'s name', 'driven out', false],
-  ['get {H} to confess to the theft', 'dead', false], ['see {H} punished for the salt', 'driven out', true], ['find out who hurt {H}', 'dead', false], ['protect {H} from the reeve', 'driven out', false]];
+  ['get {H} to confess to the theft', 'dead', false], ['see {H} punished for the salt', 'driven out', true], ['find out who hurt {H}', 'dead', false], ['protect {H} from the reeve', 'driven out', false],
+  // (L5: "gather more herbs (Leofrun Beorn's wife)" met by Beorn's death) the gone one only inside someone else's name: no call
+  ['gather more herbs (Wynflaed {H}\'s wife)', 'dead', false, 2]];
 let ok = 0;
-for (const [aimT, how, want] of cases) {
+for (const [aimT, how, want, hi = 3] of cases) {
   const s = new Sim({ seed: 5, scenario: LORE_RICH }); while (s.t < 600) s.step();
-  const ad = s.agents.filter(a => a.role !== 'child'), L = ad[0], H = ad[3], aim = aimT.replace('{H}', first(H));
+  const ad = s.agents.filter(a => a.role !== 'child'), L = ad[0], H = ad[hi], aim = aimT.replace('{H}', first(H));
   mindOf(s, L.id).goal = { aim, strength: 0.8, t: s.t - 10, objectives: [] };
   s.removeAgent(H.id, how);
   s.planQueue = new Map([[L.id, 'deed done']]);
