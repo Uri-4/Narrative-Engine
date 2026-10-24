@@ -230,12 +230,16 @@ function keepScroll(fn) {
     const r = el.getBoundingClientRect();
     return r.height > 0 && r.top >= top - 1 && r.top < bottom;
   });
+  // an item's key with those of the keyed items around it, outermost first: a card's sections share keys
+  // (every card has a "sec-mind"), so a bare key found the first card's and jumped the pane to the top (24 Oct)
+  const pathOf = el => { const p = []; for (let e = el; e && e !== pane; e = e.parentElement) if (e.matches(ANCHORS)) p.unshift(keyOf(e)); return p; };
+  const find = path => path.reduce((scope, key) => scope && [...scope.querySelectorAll(key)].find(e => !e.closest('#feed') && e.getBoundingClientRect().height > 0), pane);
   const anchors = inView.filter(el => !inView.some(o => o !== el && el.contains(o))).slice(0, 6)
-    .map(el => ({ key: keyOf(el), offset: el.getBoundingClientRect().top - top, home: el.parentElement?.id || '' }));
+    .map(el => ({ key: pathOf(el), offset: el.getBoundingClientRect().top - top, home: el.parentElement?.id || '' }));
   const before = pane.scrollTop;
   fn();
   for (const a of anchors) {
-    const el = a.key && [...pane.querySelectorAll(a.key)].find(e => !e.closest('#feed') && e.getBoundingClientRect().height > 0);
+    const el = a.key.length && find(a.key);
     if (!el || (el.parentElement?.id || '') !== a.home) continue;
     pane.scrollTop += el.getBoundingClientRect().top - top - a.offset;
     return;
