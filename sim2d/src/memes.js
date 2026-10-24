@@ -28,7 +28,7 @@ export const MEME = {
   anchors: ['a cruel, wicked, ruinous wrong', 'a deadly danger, people in terror', 'love and longing, a broken heart'],
   mild: 'a small, harmless, ordinary matter',
   sharpEps: 0.01,      // severity gap that makes a child sharper or softer (else a variant)
-  chargePull: 2,       // (2 since 24 Oct, L5 / L6 seed 17: talk-born memes' charge and reach, rank corr +0.05 / +0.11; 15 / 23 plots. Was 1:
+  chargePull: 2,       // (2 since 24 Oct, L5 / L6 seed 17: talk-born memes' charge and reach, rank corr +0.05 / +0.11; 15 / 23 plots; at 3 days no clear gain: PROJECT.md §5. Was 1:
                        // back to 1, 21 Oct, with the taste: it is the selector now. Halved 19 Oct when charge ranked the marks only 62% right) a meme's pull on talk, and its strength heard said: × (1 + chargePull × (charge − 0.5))
   front: { base: 2, wit: 3, old: 60, young: 18, leader: 2, member: 1 },   // forefront size: base + wit × intelligence, −1 old / young, + plot heft
   outside: 0.15,

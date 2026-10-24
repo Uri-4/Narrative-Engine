@@ -343,6 +343,10 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
     Godwin the priest, Eadburh and Wulfrun. Fixed after (58c9ba5): such an aim reads "see Hild the alewife suffer less". The player
     (a merchant) went from Edric's grain troubles to the village's finances to Lord Wulfhere and the grain tax. 5.3 GPU s a turn,
     ~55 a sim day.
+  - *chargePull 2, how sure* (24 Oct, a 3-day seed-13 replicate L9p2-s13 and every run cut to its first 3 days): talk-born
+    selection pull 1 / pull 2 at 3 days: seed 7 +0.18 / +0.18, seed 17 +0.01 / -0.10, seed 13 -0.09 / +0.02; at 8 days seed 7
+    +0.02 / +0.20, seed 17 +0.05 / +0.11. So the gain shows over the whole run and not early, on one run per arm: **kept, not
+    settled**. Charge here is each meme's at the end of the run, not when it spread. To settle: 3+ eight-day runs per arm.
 
 ## 6. Open: waiting on Uri
 
