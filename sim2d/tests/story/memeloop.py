@@ -46,6 +46,9 @@ def loop(d):
     charge = d.get('memeCharge') or {}
     both = [i for i in memes if i in charge]
     sel = spearman([charge[i] for i in both], [reach.get(i, 0) for i in both])
+    # ...among what spreads by talk only (events reach their witnesses by code: wider, and less charged, in every run L1-L5)
+    talk = [i for i in both if (ents[i].get('origin') or {}).get('kind') == 'conversation']
+    selt = spearman([charge[i] for i in talk], [reach.get(i, 0) for i in talk])
     att = d.get('attention') or {}
     famsize = Counter(fam(i) for i in memes)
     eng = [famsize[f] for f in att if f in famsize]; rest = [n for f, n in famsize.items() if f not in att]
@@ -56,8 +59,10 @@ def loop(d):
         h = day.get('holders') or {}
         tops.append({c for c, _ in sorted(h.items(), key=lambda x: -(x[1].get('evidence') or {}).get('heard', 0))[:10]})
     turn = [1 - len(a & b) / 10 for a, b in zip(tops, tops[1:])]
-    # how near any meme came to being the village's: its best share holding it as their main view (communal: sim.communalShare)
-    peak = max((((by.get('evidence') or {}).get('dom', 0)) / max(1, len(day.get('heldBy') or {}) or sum(1 for a in d.get('agents') or [] if not a.get('gone'))) for day in d.get('daily') or [] for by in (day.get('holders') or {}).values()), default=0)
+    # how near any meme came to being the village's: its best share holding it as their main view (communal: sim.communalShare);
+    # dom is that share × all agents ever (catalogue.js), so divide by them (heldBy counted only some: 105-109% in L1-L5)
+    n = len(d.get('agents') or []) or 1
+    peak = max(((by.get('evidence') or {}).get('dom', 0) / n for day in d.get('daily') or [] for by in (day.get('holders') or {}).values()), default=0)
     plots = d.get('plots') or []
     big = [p for p in plots if len(p.get('members') or {}) >= 2]
     stages = Counter(p.get('status') for p in plots)
@@ -71,6 +76,7 @@ def loop(d):
         'children (sharper/softer/variant)': f"{len(kids)} ({rel.get('sharper', 0)}/{rel.get('softer', 0)}/{rel.get('variant', 0)})",
         'deepest family': max(fams.values()) if fams else 0,
         'taste picks spread (rank corr)': '-' if sel is None else f'{sel:+.2f}',
+        '...of talk-born memes': '-' if selt is None else f'{selt:+.2f}',
         'engaged families size vs rest': f"{st.mean(eng):.1f} vs {st.mean(rest):.1f}" if eng and rest else '-',
         'died': d.get('died') or len(d.get('goneEntries') or []),
         'latent (lifted)': f"{sum(1 for c in lat if c['latent'])} ({sum(1 for c in lat if c['latent'] and c['lift'] > 0)})",
