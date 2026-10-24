@@ -136,7 +136,7 @@ const demandOf = text => Object.keys(DEMAND).find(k => DEMAND[k].test(text || ''
 // (Uri, 24 Oct: "only adults should have access") a household's grain is in its grown members' hands: one who can't give it
 // can't be made to. What a threat to a child means to their kin is theirs to make of it: a threat is a harm, which kin hear of at
 // once (ledger.js), and they believe, plan and act on it as on anything else (no rule routes the demand to them)
-const canGive = (sim, id) => id !== 'you' && sim.agents[id]?.role !== 'child' && !!houseOf(sim, id);
+const canGive = (sim, id) => id !== 'you' && sim.agents[id]?.role !== 'child' && (!sim.food || !!houseOf(sim, id));   // (no food in the run: no stores to check)
 // threaten: by (a villager's id or 'you') makes to comply, or not. Returns { yes, kind, text }
 export function threaten(sim, by, to, demand) {
   const kind = demandOf(demand), X = name(sim, by), Y = name(sim, to), what = demand.replace(/^(to |that )/i, '').replace(/\.$/, '');
