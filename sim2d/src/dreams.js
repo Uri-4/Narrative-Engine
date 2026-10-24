@@ -7,7 +7,7 @@
 // It is in their prompt; when they have no goal, it nudges them like any aim (minds.js nudge: whether they take it up is theirs).
 // What they want is theirs to say aloud, and so to spread like any belief. PLACEHOLDER: every number here, Uri's to set.
 import { generate } from './llm.js';
-import { mindOf, remember, nudge, MIND } from './minds.js';
+import { mindOf, remember, nudge, namesIn, MIND } from './minds.js';
 import { knownText } from './ledger.js';
 
 export const DREAM = {
@@ -18,6 +18,8 @@ export const DREAM = {
   drop: 0.15,        // below this it is gone
   told: 0.3,         // from this strength it is in their prompt
   drive: 0.5,        // from this strength, with no goal, it nudges them toward it
+  named: true,       // ...only if it names someone or something of the village (minds.js namesIn, as a thread's aim must): L4's
+                     // dreamed goals "seek clarity", "continue investigating", "listen to the village's needs" were all met at once
 };
 const first = a => a.name.split(' ')[0];
 // (because last: first, the 7B wrote the field's own instruction into it, "first copy the words above…", or "changed", and every
@@ -69,7 +71,7 @@ export async function dreamNight(sim, opts = {}) {
   for (const a of sleepers) {
     const m = mindOf(sim, a.id), x = m.ambition; if (!x) continue;
     if (!dreamt.has(a.id) && (x.strength *= DREAM.fade) < DREAM.drop) { m.ambition = null; out.push({ who: a.id, how: 'faded', ambition: x.text }); continue; }
-    if (!m.goal && x.strength >= DREAM.drive) nudge(sim, a.id, { aim: x.text, why: 'it is what you want from life', event: true, group: false, drive: x.strength, dream: true });
+    if (!m.goal && x.strength >= DREAM.drive && (!DREAM.named || namesIn(sim, x.text).length)) nudge(sim, a.id, { aim: x.text, why: 'it is what you want from life', event: true, group: false, drive: x.strength, dream: true });
   }
   return out;
 }
