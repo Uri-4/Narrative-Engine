@@ -6,13 +6,13 @@
 // exchange through the extractor (births.js hearChat), so what you say can become what the village says.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'fs';
 import { villagerReply, LLM } from './llm.js';
-import { chatSystem, toneNote, takeOffence, leftYou } from './chat.js';
+import { chatSystem, toneNote, takeOffence, leftYou, readForce } from './chat.js';
 import { hearChat } from './births.js';
-import { commonText, record } from './ledger.js';
+import { commonText } from './ledger.js';
 import { factionsShown } from './factions.js';
 import { remember, stepWithYou, when } from './minds.js';
 import { whoComes, comeNote, noteCame } from './curiosity.js';
-import { threaten, command, silence } from './authority.js';
+import { playerForce } from './authority.js';
 import { towardYou, noteChat, familiarity } from './familiar.js';
 
 const PLACES = { tavern: 'in the alehouse', chapel: 'in the chapel', manor: 'at the hall', smithy: 'at the smithy', house: 'at home' };
@@ -86,12 +86,7 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180, opts 
   if (!a) return { said: [], error: `no one called ${mv.to}` };
   // (authority.js, Uri 22 Oct) the player at bladepoint, or giving an order: the same as a villager's deed
   if (mv.threaten || mv.command) {
-    const r = mv.threaten ? threaten(sim, 'you', a.id, mv.threaten) : await command(sim, 'you', a.id, mv.command);
-    const seen = sim.agents.filter(o => !o.gone && o.id !== a.id && Math.hypot(o.x - a.x, o.y - a.y) < 6).map(o => o.id);
-    const e = record(sim, { kind: mv.threaten ? 'threaten' : 'command', level: 'goal', harm: !!mv.threaten, text: r.text, who: [a.id],
-      known: { ...Object.fromEntries(seen.map(k => [k, 'saw it'])), [a.id]: 'was there' } });
-    if (mv.threaten && r.yes && r.kind === 'quiet') silence(sim, a.id, 'you', e, mv.threaten);   // (PROPOSED: authority.js)
-    remember(sim, a.id, `On ${when(sim.t)} ${r.text}.`);
+    const r = await playerForce(sim, a.id, mv.threaten ? 'threaten' : 'command', mv.threaten || mv.command);
     return { to: a.name, did: mv.threaten ? 'threaten' : 'command', result: r.yes ? 'yes' : 'no', text: r.text };
   }
   const hist = chats.get(a.id) || []; chats.set(a.id, hist);
@@ -99,12 +94,15 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180, opts 
   if (opts.hold) { a.busy = 1e9; a.talkingWith = 'you'; }
   try {
   for (const text of [].concat(mv.say || [])) {
-    T.at = Date.now(); const off = await takeOffence(sim, a, text, hist), tone = toneNote(text, towardYou(sim, a.id)); lap('offence');
+    T.at = Date.now(); const [off, force] = await Promise.all([takeOffence(sim, a, text, hist), readForce(sim, a, text).catch(() => null)]), tone = toneNote(text, towardYou(sim, a.id)); lap('offence');
+    // (a threat or an order read from what was said, as in the lab: main.js sayTo)
+    const forced = force ? await playerForce(sim, a.id, force.kind, force.demand) : null;
+    if (forced) tone.note = `${tone.note || ''} (What just happened: ${forced.text}. Answer as one who ${forced.yes ? 'gave way' : 'did not give way'}.)`.trim();
     if (off.note) { tone.note = `${tone.note || ''} (${off.note})`.trim(); tone.maxTokens = off.maxTokens; }
     const reply = await villagerReply(a, chatSystem(sim, cat, a, { where: whereOf(a), turns: hist.length / 2 }), hist, text, tone); lap('reply');
     const left = LLM.left;
     noteChat(sim, a.id, (off.feels && off.feels !== 'fine' && off.feels !== 'pleased') || left);   // (familiar.js)
-    said.push({ you: text, them: reply, left: !!left, claims: [] });
+    said.push({ you: text, them: reply, left: !!left, claims: [], ...(forced ? { forced: forced.text } : {}) });
     if (left) { leftYou(sim, a); break; }
   }
   // what was said, all exchanges read in one go (walking off, they still heard it); each claim told under the exchange it came from

@@ -9,7 +9,7 @@ import { buildBackground, drawFrame, drawNames, drawBuildings, drawHousehold, pi
 import { drawChart, hoverIndex } from './chart.js';
 import { LLM, villagerReply } from './llm.js';
 import { nameIn, tellName } from './pcname.js';
-import { chatSystem, toneNote, takeOffence, leftYou, GRUDGE, grudgeOf, walkOffAt } from './chat.js';
+import { chatSystem, toneNote, takeOffence, leftYou, GRUDGE, grudgeOf, walkOffAt, readForce } from './chat.js';
 import { Catalogue } from './catalogue.js';
 import { BIRTH, voice, wantsVoice, capture, hearChat, settleFamilies } from './births.js';
 import { timed } from './calendar.js';
@@ -17,6 +17,7 @@ import { MIND, mindOf, goalPull, updateMinds, runPlans, standingOf, stepWithYou 
 import { whoComes, comeNote, noteCame } from './curiosity.js';
 import { isCommon } from './ledger.js';
 import { WORLD, createWorld } from './world/world.js';
+import { playerForce } from './authority.js';
 import { FOOD, setupFood, registerFoodDeeds } from './food.js';
 import { registerAuthority } from './authority.js';
 import { describeDisposition } from './dispositions.js';
@@ -1126,7 +1127,14 @@ async function sayTo(a, text, show) {
   const first = a.name.split(' ')[0];
   show(`<p class="you">You: ${esc(text)}</p>`, null);
   // how they take it first: if this is the line that ends it, their reply is a last word (the user, 17 Oct)
-  const off = await takeOffence(sim, a, text, hist), tone = toneNote(text, towardYou(sim, a.id));
+  // (Uri, 24 Oct) a threat or an order, read from what you said, is done first, as the headless player's (authority.js playerForce);
+  // their answer is given what came of it
+  const [off, force] = await Promise.all([takeOffence(sim, a, text, hist), readForce(sim, a, text).catch(() => null)]), tone = toneNote(text, towardYou(sim, a.id));
+  if (force) {
+    const r = await playerForce(sim, a.id, force.kind, force.demand);
+    show(`<p class="muted"><i>${esc(r.text)}.</i></p>`, null);
+    tone.note = `${tone.note || ''} (What just happened: ${r.text}. Answer as one who ${r.yes ? 'gave way' : 'did not give way'}.)`.trim();
+  }
   if (off.note) { tone.note = `${tone.note || ''} (${off.note})`.trim(); tone.maxTokens = off.maxTokens; }   // (their mood sets the length)
   // a child talks like one: said on every message, where the small model heeds it (in the system text alone an 8-year-old
   // answered like the reeve, test 17 Oct)
