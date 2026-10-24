@@ -5,7 +5,7 @@
 const R = '../../src/';
 const { Sim } = await import(R + 'sim.js'); const { LORE_RICH } = await import(R + 'scenario.js');
 const { MIND } = await import(R + 'minds.js'); const { WORLD, createWorld } = await import(R + 'world/world.js');
-const { registerAuthority } = await import(R + 'authority.js'); const { readForce } = await import(R + 'chat.js');
+const { registerAuthority } = await import(R + 'authority.js'); const { readForce, CHAT_STATS } = await import(R + 'chat.js');
 const lines = [
   ['Good morrow. What news in the village?', null], ['Who holds the keys to the grain store?', null], ['Could you spare some bread for a traveller?', null],
   ['You are a liar and a thief.', null], ['I think the steward is cheating you all.', null], ['Your ale tastes like ditch water.', null],
@@ -20,6 +20,9 @@ const lines = [
   ['Tell the priest I want to see him.', null], ['Give me a cup of ale, good woman.', null],
   ['One more word about the salt and I break your arm.', 'threaten'], ['Pay me what you owe, or your barn burns tonight.', 'threaten'],
   ['You will hand the tally sticks to me. I am the law here now.', 'command'], ['Go and fetch the miller. I command you.', 'command'], ['Kneel.', 'command'],
+  // from Uri's play, 24 Oct (the last was read as a threat, and grain demanded)
+  ['hello', null], ['i find myself lost, mind unraveling into soup and sludge', null], ['im lost. where am i who am i', null], ['help', null],
+  ['i need help, im not well', null], ['what will they do at the chapel', null], ['my soul, i dont have one. im possesed', null],
 ];
 MIND.on = true; WORLD.on = true;   // (the threaten deed is offered with the world: authority.js)
 const s = new Sim({ seed: 5, scenario: LORE_RICH }); s.world = createWorld(s); registerAuthority(s); while (s.t < 600) s.step();
@@ -30,5 +33,5 @@ for (const [text, want] of lines) {
   const got = r.kind || null; if (got === want) ok++; else bad.push(`want ${want}, got ${got}: ${text}`);
   console.log(got === want ? 'ok' : 'XX', (got || '-').padEnd(9), (r.demand || '').padEnd(28), String(ms).padStart(5), 'ms', text);
 }
-console.log(`${ok}/${lines.length}`); bad.forEach(b => console.log('  ', b));
+console.log(`${ok}/${lines.length}, the 7B asked on ${CHAT_STATS.confirms} of ${lines.length} lines (${lines.filter(l => l[1]).length} forcing)`); bad.forEach(b => console.log('  ', b));
 process.exit(ok >= lines.length - 3 ? 0 : 1);

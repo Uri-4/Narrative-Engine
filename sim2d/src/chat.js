@@ -180,7 +180,8 @@ export async function takeOffence(sim, a, text, history) {
 }
 // (Uri, 24 Oct: "threaten and command should be extracted from my chats") what you say read the way a villager's plan is
 // (minds.js planRead): which of the sim's moves it is, from the same menu, or none; a threat or an order is then done
-// (authority.js playerForce). On the dialogue model (the 3B): 25/28, no plain line read as either (tests/chat/force.mjs).
+// (authority.js playerForce). On the dialogue model (the 3B): 25/28 on the test lines, but in play it read a lost soul as a threat,
+// so what it calls forcing is confirmed (confirmForce, below).
 // Asked plainly instead ("is this a threat?"), the 3B missed most and the 7B called questions orders; the 7B with the words
 // copied got 27/28 but costs a 7B call on every line (Uri: "cannot use the 7b for all talks")
 const STRANGER_MOVES = { command: 'command {person} to do something, as one with the right to give orders: {about}' };   // (authority.js command)
@@ -188,12 +189,34 @@ export async function readForce(sim, a, text) {
   const { done, ...rest } = movesNow(sim, a.id), menu = { ...rest, ...STRANGER_MOVES };
   const prompt = `In a simulation of the village of Ashwick, what someone does is played out as one of these kinds of step:\n` +
     Object.entries(menu).map(([k, t]) => `- ${k}: ${t}`).join('\n') +
-    `\n- none: just talk: a greeting, a question, a request, an offer, an insult or an accusation\n\n` +
+    `\n- none: just talk: a greeting, a question, a request or a plea for help, talk about oneself and how one feels, an offer, an insult or an accusation. Most things said are this.\n\n` +
     `A stranger says to ${a.name}: "${text}"\n\nmove: which kind of step the stranger is taking with ${first(a)}, by what is meant; about: what ${first(a)} is to do or tell, in a few words.`;
   const fmt = { type: 'object', properties: { move: { type: 'string', enum: [...Object.keys(menu), 'none'] }, about: { type: 'string' } }, required: ['move', 'about'] };
   const r = await generate([{ role: 'user', content: prompt }], { format: fmt, temperature: 0, urgent: true });   // (your chat: first in line, llm.js)
   const kind = r?.move === 'threaten' ? 'threaten' : r?.move === 'command' ? 'command' : null;
-  return kind ? { kind, demand: (r.about || '').trim() || text, move: r.move } : null;
+  if (!kind) return null;
+  // (Uri's play, 24 Oct: "my soul, i dont have one. im possesed" read as a threat, and the grain demanded) the rare line the 3B
+  // calls forcing is confirmed by the planner's 7B with the words copied (27/28 alone, tests/chat/force.mjs): a 7B call only on
+  // lines that already look like a threat or an order, never on every line
+  CHAT_STATS.confirms++;
+  const c = await confirmForce(sim, a, text);
+  return c ? { kind: c.kind, demand: c.demand, move: r.move } : null;
+}
+export const CHAT_STATS = { confirms: 0 };   // (how often the 7B was asked: tests/chat/force.mjs)
+const FORCE = { type: 'object', properties: { harm_words: { type: 'string' }, command_words: { type: 'string' }, demand: { type: 'string' } }, required: ['harm_words', 'command_words', 'demand'] };
+const inLine = (q, text) => { q = (q || '').toLowerCase().replace(/[^a-z' ]+/g, ' ').trim(); return q.split(/\s+/).length >= 2 && text.toLowerCase().replace(/[^a-z' ]+/g, ' ').includes(q); };
+async function confirmForce(sim, a, text) {
+  const r = await generate([{ role: 'user', content: `In a medieval village, a stranger says to ${a.name}: "${text}"\n\n` +
+    `harm_words: copy the stranger's exact words that say what harm they will do to ${first(a)}, their kin or their house if ${first(a)} does not obey ` +
+    `("I will cut your throat", "your children will suffer"). Most things said threaten no harm: then "".\n` +
+    `command_words: copy the stranger's exact words that command ${first(a)} as a lord commands ("I command it", "I order you", "that is my will"). ` +
+    `A question, a request, an offer or a complaint is not a command: then "".\n` +
+    `demand: if either is not "", what ${first(a)} must do, in a few words; else "".` }], { format: FORCE, temperature: 0, model: MIND.planModel || undefined, urgent: true });
+  // (a demand that is the whole line echoed back is no demand: "You are a liar and a thief" came back so)
+  const norm = x => (x || '').toLowerCase().replace(/[^a-z' ]+/g, ' ').replace(/\s+/g, ' ').trim(), demand = (r?.demand || '').trim();
+  if (!demand || norm(demand) === norm(text)) return null;
+  const kind = inLine(r?.harm_words, text) ? 'threaten' : inLine(r?.command_words, text) ? 'command' : null;
+  return kind ? { kind, demand } : null;
 }
 // they ended it ([leaves]): remembered, and the next talk starts with it in front of them
 export function leftYou(sim, a) {
