@@ -74,6 +74,7 @@ export function kinText(agents, a) {
   const names = list => list.length > 1 ? `${list.slice(0, -1).join(', ')} and ${list.at(-1)}` : list[0];
   const out = [];
   if (a.spouse != null && by(a.spouse)) out.push(`${w(a, 'husband', 'wife')} of ${tag(by(a.spouse))}`);
+  else if (a.spouse === 'you') out.push(`${w(a, 'husband', 'wife')} of the stranger in the blue cloak`);   // (minds.js strangerProposes)
   if (a.parents?.length) out.push(`${w(a, 'son', 'daughter')} of ${names(a.parents.map(i => tag(by(i))))}`);
   const kids = agents.filter(o => o.parents?.includes(a.id));
   if (kids.length) out.push(`${w(a, 'father', 'mother')} of ${names(kids.map(tag))}`);

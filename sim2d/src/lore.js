@@ -44,7 +44,8 @@ const tokenize = text => KIN.reduce((t, [re, to]) => t.replace(re, to), Object.e
 const WORDS = { wife: ['husband', 'wife'], brother: ['brother', 'sister'], sister: ['brother', 'sister'], she: ['he', 'she'], withchild: ['Your wife is with child', 'You are with child'] };
 export const LORE_SETS = {
   // the 16 of the full village (8 households x 2 adults), from LORE above
-  full: { roles: { 'Cotter.0': 'smith', 'Cotter.1': 'tavernkeeper', 'Marsh.0': 'priest', 'Ashby.0': 'steward' },
+  // (Reeve.0: the reeve's lore was given but not the role, so no one carried the tally and its power never changed hands: 24 Oct)
+  full: { roles: { 'Cotter.0': 'smith', 'Cotter.1': 'tavernkeeper', 'Marsh.0': 'priest', 'Ashby.0': 'steward', 'Reeve.0': 'reeve' },
     slots: Object.fromEntries(Object.entries(LORE).map(([name, v]) => [SLOT_OF[name], { public: tokenize(v.public), private: tokenize(v.private) }])) },
   // half the village (4 households x 2 adults): the same threads, among only these 8; the steward is a Thatch
   small: { roles: { 'Cotter.0': 'smith', 'Cotter.1': 'tavernkeeper', 'Marsh.0': 'priest', 'Thatch.0': 'steward' }, slots: {

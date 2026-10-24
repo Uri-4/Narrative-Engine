@@ -13,7 +13,7 @@
 //    out, anyone may start giving orders, and the village decides whether to obey.
 // Every number here is a PLACEHOLDER (Uri owns them).
 import { coerce, factionName } from './factions.js';
-import { DEEDS, MIND, mindOf, deedDone, remember, nudge, spreadEvent, when } from './minds.js';
+import { DEEDS, MIND, mindOf, deedDone, remember, nudge, spreadEvent, when, strangerProposes } from './minds.js';
 import { setFact, carry } from './facts.js';
 import { record, know } from './ledger.js';
 import { makeRng, hashSeed } from './rng.js';
@@ -72,7 +72,22 @@ function powerFact(sim, p, holder, gk, how) {
     who: [holder, gk].filter(x => x !== 'you'), known: there });
   carry(sim, e, [key]);
   spreadEvent(sim, sim.cat, e, typeof holder === 'number' ? holder : gk, `Who ${AUTH.powers[p].carry} now?`, null);
+  ruleNews(sim, holder);
   return e;
+}
+// (Uri, 24 Oct: "become lord of Ashwick") one who comes to hold every one of the lord's powers holds what the lord held: news to
+// all Ashwick, a belief like any other, on its own question; what the village makes of it is theirs. Whether that is being lord is
+// Uri's (PLACEHOLDER: ruler() is the test's measure)
+// (only the powers someone carries out: a village with no reeve has no tally to hold)
+export const ruler = sim => { const hs = Object.keys(AUTH.powers).filter(k => gatekeeper(sim, k)).map(k => holderOf(sim, k)); return hs.length && hs.every(h => h != null && h === hs[0]) ? hs[0] : null; };
+function ruleNews(sim, holder) {
+  if (ruler(sim) !== holder || sim.ruledBy === holder) return;
+  const lord = sim.agents.find(a => a.role === 'lord');
+  if (lord && holder === lord.id) { sim.ruledBy = holder; return; }   // (the lord holding his own is how it began)
+  sim.ruledBy = holder;
+  const e = record(sim, { kind: 'rule', level: 'goal', text: `${name(sim, holder)} now holds all that the lord held in Ashwick: ${Object.values(AUTH.powers).map(p => p.text).join(', ')}`,
+    who: [holder].filter(x => x !== 'you'), known: Object.fromEntries(sim.agents.filter(o => !o.gone && o.role !== 'child').map(o => [o.id, 'heard'])) });
+  spreadEvent(sim, sim.cat, e, typeof holder === 'number' ? holder : (lord?.id ?? 0), 'Who is lord of Ashwick now?', null);
 }
 
 // ── grudges: who bears whom a grudge for being threatened; each threat adds to it and nudges them (minds.js nudge: whether
@@ -183,6 +198,7 @@ export function refused(sim, id, holder, p) {
 const YES = { type: 'object', properties: { answer: { type: 'string', enum: ['yes', 'no'] } }, required: ['answer'] };
 async function gatekeeperTakes(sim, gk, by, p) {
   if (sim.coerced?.[gk]?.[by] != null) return true;
+  if (MIND.decider) return MIND.decider(sim, sim.agents[gk], `take ${by}'s word on ${p}`).yes;   // (tests: a stand-in for the model)
   const a = sim.agents[gk], h = holderOf(sim, p), lordHere = !lordGone(sim);
   const q = `You are ${a.name}, the ${a.role} of Ashwick${a.lore?.public ? `: you ${a.lore.public}` : ''}. You carry out ${AUTH.powers[p].text}. ` +
     `${h != null ? `Until now you have done it at ${name(sim, h)}'s word.` : 'No one has given you orders on it since the lord left.'} ${lordHere ? '' : 'The lord is gone from Ashwick. '}` +
@@ -262,6 +278,7 @@ export const powersText = sim => Object.entries(sim.powers || {}).map(([k, p]) =
 // the player at bladepoint, or giving an order (Uri, 22 Oct): the same as a villager's deed, seen by those near; shared by the
 // headless player (play.js) and the lab's chat (main.js)
 export async function playerForce(sim, id, kind, text) {
+  if (kind === 'propose') return strangerProposes(sim, id);   // (minds.js: the choices are hers and her house's)
   const a = sim.agents[id];
   const r = kind === 'threaten' ? threaten(sim, 'you', id, text) : await command(sim, 'you', id, text);
   const seen = sim.agents.filter(o => !o.gone && o.id !== id && Math.hypot(o.x - a.x, o.y - a.y) < 6).map(o => o.id);

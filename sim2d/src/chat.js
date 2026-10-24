@@ -198,7 +198,8 @@ export async function takeOffence(sim, a, text, history) {
 // so what it calls forcing is confirmed (confirmForce, below).
 // Asked plainly instead ("is this a threat?"), the 3B missed most and the 7B called questions orders; the 7B with the words
 // copied got 27/28 but costs a 7B call on every line (Uri: "cannot use the 7b for all talks")
-const STRANGER_MOVES = { command: 'command {person} to do something, as one with the right to give orders: {about}' };   // (authority.js command)
+const STRANGER_MOVES = { command: 'command {person} to do something, as one with the right to give orders: {about}',   // (authority.js command)
+  propose: 'ask {person} to marry you' };   // (minds.js strangerProposes; Uri, 24 Oct)
 export async function readForce(sim, a, text) {
   const { done, ...rest } = movesNow(sim, a.id), menu = { ...rest, ...STRANGER_MOVES };
   const prompt = `In a simulation of the village of Ashwick, what someone does is played out as one of these kinds of step:\n` +
@@ -211,6 +212,7 @@ export async function readForce(sim, a, text) {
   // (Uri, 24 Oct: "im MEAN" became the stranger's name, by the capital-letter rule in pcname.js) a name given for yourself, read here
   // with the rest of the line: in your words, and confirmed by the 7B (a call only when a name is read)
   const name = await nameGiven(sim, a, text, r?.own_name);
+  if (r?.move === 'propose') { const ok = await confirmPropose(sim, a, text); return ok ? { kind: 'propose', demand: '', move: r.move, name } : name ? { name } : null; }
   const kind = r?.move === 'threaten' ? 'threaten' : r?.move === 'command' ? 'command' : null;
   if (!kind) return name ? { name } : null;
   // (Uri's play, 24 Oct: "my soul, i dont have one. im possesed" read as a threat, and the grain demanded) the rare line the 3B
@@ -233,6 +235,16 @@ async function nameGiven(sim, a, text, n) {
 export const CHAT_STATS = { confirms: 0 };   // (how often the 7B was asked: tests/chat/force.mjs)
 const FORCE = { type: 'object', properties: { harm_words: { type: 'string' }, command_words: { type: 'string' }, demand: { type: 'string' } }, required: ['harm_words', 'command_words', 'demand'] };
 const inLine = (q, text) => { q = (q || '').toLowerCase().replace(/[^a-z' ]+/g, ' ').trim(); return q.split(/\s+/).length >= 2 && text.toLowerCase().replace(/[^a-z' ]+/g, ' ').includes(q); };
+// a proposal, confirmed as a threat is: the words asking them to marry copied from the line, by the 7B (rare: only when the 3B
+// read one)
+const PROPOSE = { type: 'object', properties: { marry_words: { type: 'string' } }, required: ['marry_words'] };
+async function confirmPropose(sim, a, text) {
+  CHAT_STATS.proposals = (CHAT_STATS.proposals || 0) + 1;
+  const r = await generate([{ role: 'user', content: `In a medieval village, a stranger says to ${a.name}: "${text}"\n\n` +
+    `marry_words: copy the stranger's exact words that ask ${first(a)} to marry them (or ask for their hand); if they don't ask that, "".` }],
+    { format: PROPOSE, temperature: 0, model: MIND.planModel || undefined, urgent: true });
+  return inLine(r?.marry_words, text);
+}
 async function confirmForce(sim, a, text) {
   const r = await generate([{ role: 'user', content: `In a medieval village, a stranger says to ${a.name}: "${text}"\n\n` +
     `harm_words: copy the stranger's exact words that say what harm they will do to ${first(a)}, their kin or their house if ${first(a)} does not obey ` +

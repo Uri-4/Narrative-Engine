@@ -1213,6 +1213,7 @@ export function matchNudge(sim, a) {
 const YN = { type: 'object', properties: { answer: { type: 'string', enum: ['yes', 'no'] }, why: { type: 'string' } }, required: ['answer', 'why'] };
 // one villager decides, in character: who they are, their temperament, what they remember, how they feel
 export async function decide(sim, x, ask, opts = {}) {
+  if (MIND.decider) return MIND.decider(sim, x, ask);   // (tests: a stand-in for the model)
   const mem = memText(sim, mindOf(sim, x.id)), mood = mindOf(sim, x.id).mood;
   const r = await generate([{ role: 'user', content: `You are ${x.name}, ${x.age ?? ''} years old, in the village of Ashwick. ${x.lore?.private || ''}\n` +
     `Your temperament: ${describeDisposition(sim.dispositions[x.id] || {})}.\n` + (mem ? `Lately: ${mem}\n` : '') + (mood ? `You feel ${mood.kind}.\n` : '') +
@@ -1283,6 +1284,43 @@ export function wed(sim, x, y, cat = null, defied = null) {
   for (const o of sim.agents) { const g = mindOf(sim, o.id).goal;
     if (o.id !== x && o.id !== y && g && MATCH.test(g.aim) && [a, b].some(p => new RegExp(`\\b${first(p)}\\b`).test(g.aim))) endGoal(sim, o.id, `${first(a)} and ${first(b)} were wed`, false, cat); }
   return e;
+}
+// ── the stranger marries (Uri, 24 Oct: "marry, and become lord of Ashwick"): asked in your own words (chat.js readForce: propose),
+// the same choices as a match between villagers, each in character: hers, and for an unwed woman her head of household's, who may
+// refuse her, and she may wed you anyway. In this setting a man weds a woman (the user, 19 Oct); the stranger is a man (YOU_SEX,
+// PLACEHOLDER: villagers already call him "the man in the blue cloak")
+export const YOU_SEX = 'm';
+export async function strangerProposes(sim, id, opts = {}) {
+  const x = sim.agents[id], note = (o, text) => remember(sim, o.id, `On ${when(sim.t)} ${text}.`), no = text => ({ yes: false, text });
+  if (!x || x.gone) return no('no one is there to ask');
+  if (sim.youSpouse != null && !sim.agents[sim.youSpouse]?.gone) return no(`the stranger in the blue cloak asked ${x.name} to marry him, but he is already wed`);
+  if (!unwed(sim, x)) return no(`the stranger in the blue cloak asked ${x.name} to marry him, but ${first(x)} is already wed`);
+  if (sexOf(x) === YOU_SEX) return no(`the stranger in the blue cloak asked ${x.name} to marry him, but in Ashwick a man weds a woman`);
+  const her = await decide(sim, x, `The stranger in the blue cloak, a traveller passing through, asks you to marry him. Think of your heart, your family and how you would live. Will you?`, opts);
+  note(x, `the stranger in the blue cloak asked you to marry him, and you said ${her.yes ? 'yes' : 'no'}${her.why ? ` (${her.why})` : ''}`);
+  const head = MARRY.familyHead && sexOf(x) === 'f' && !widowedOf(sim, x) ? headOf(sim, x) : null;
+  if (!head) return her.yes ? wedYou(sim, id) : no(`${x.name} would not marry the stranger in the blue cloak${her.why ? `: ${her.why}` : ''}`);
+  const h = await decide(sim, head, `The stranger in the blue cloak, a traveller passing through, asks for ${first(x)}'s hand, of your house. ${first(x)} ${her.yes ? 'is willing' : `is unwilling (${her.why || 'she says no'})`}. ` +
+    `Think of your house's standing and needs, and of ${first(x)}. Do you give her in marriage?`, opts);
+  note(head, `the stranger in the blue cloak asked for ${first(x)}'s hand, and you ${h.yes ? 'gave it' : 'refused'}${h.why ? ` (${h.why})` : ''}`);
+  if (h.yes && her.yes) return wedYou(sim, id);
+  if (!her.yes) return no(`${x.name} would not marry the stranger in the blue cloak${her.why ? `: ${her.why}` : ''}`);
+  const d = await decide(sim, x, `${head.name} has refused to give you to the stranger in the blue cloak (${h.why || 'no reason given'}). Will you marry him anyway, against ${first(head)}'s will?`, opts);
+  note(x, `${head.name} refused the stranger in the blue cloak for you, and you ${d.yes ? 'chose to marry him anyway' : 'gave way'}${d.why ? ` (${d.why})` : ''}`);
+  return d.yes ? wedYou(sim, id, head.id) : no(`${head.name} would not give ${first(x)} to the stranger in the blue cloak${h.why ? `: ${h.why}` : ''}`);
+}
+// the wedding, before the village, as wed(): she stays in her house (the stranger has none)
+function wedYou(sim, id, defied = null) {
+  const x = sim.agents[id];
+  x.spouse = 'you'; sim.youSpouse = id;
+  const text = `the stranger in the blue cloak and ${x.name} were wed${defied != null ? `, though ${sim.agents[defied].name} had refused it` : ''}`;
+  const e = record(sim, { kind: 'wedding', level: 'goal', text: text[0].toUpperCase() + text.slice(1), who: [id],
+    known: Object.fromEntries(sim.agents.filter(o => !o.gone && o.role !== 'child').map(o => [o.id, o.id === id ? 'did it' : 'at the wedding'])) });
+  remember(sim, id, `On ${when(sim.t)} you and the stranger in the blue cloak were wed.`);
+  spread(sim, sim.cat, e, id, 'Whom has the stranger in the blue cloak wed?');
+  for (const o of sim.agents) { const g = mindOf(sim, o.id).goal;
+    if (o.id !== id && g && MATCH.test(g.aim) && new RegExp(`\\b${first(x)}\\b`).test(g.aim)) endGoal(sim, o.id, `${first(x)} wed the stranger in the blue cloak`, false, sim.cat); }
+  return { yes: true, text, wedding: e.id };
 }
 export function endGoal(sim, id, how, met = false, cat = null, opts = {}) {
   const m = mindOf(sim, id), g = m.goal; if (!g) return;
