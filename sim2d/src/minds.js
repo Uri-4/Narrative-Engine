@@ -315,7 +315,9 @@ export async function hearMinds(sim, rec, opts = {}, cat = null) {
     if (r.aim && !grounded(sim, r.aim, rec)) { rec.minds.push({ who: who.id, said: r.aim, ungrounded: true }); r.aim = null; }
     if (r.aim && m.goal) { m.goal.strength = Math.max(m.goal.strength, MIND.declared); m.goal.said = (m.goal.said || 0) + 1; rec.minds.push({ who: who.id, said: r.aim });
       // (an aim of their own beside the goal: kept as a side aim; the readMind aim is often the goal said again, word for word or near)
-      if (r.aim !== m.goal.aim && words(r.aim).filter(w => words(m.goal.aim).includes(w)).length < 2 && addSide(sim, who.id, { aim: r.aim, topic: rec.topic && !sim.topics.find(t => t.id === rec.topic)?.open ? rec.topic : null, group: r.group, strength: MIND.declared, why: 'said it' }))
+      // (L5: "bet you a penny you can't guess what Aldred found out" kept as a side aim, then a goal) a side aim too must be one
+      // they could pursue
+      if (r.aim !== m.goal.aim && words(r.aim).filter(w => words(m.goal.aim).includes(w)).length < 2 && (await actionable(r.aim, { ...opts, sim })).ok && addSide(sim, who.id, { aim: r.aim, topic: rec.topic && !sim.topics.find(t => t.id === rec.topic)?.open ? rec.topic : null, group: r.group, strength: MIND.declared, why: 'said it' }))
         rec.minds.push({ who: who.id, side: r.aim }); }
     else if (r.aim && !(await actionable(r.aim, { ...opts, sim })).ok) { (sim.unactionable ||= []).push({ t: sim.t, who: who.id, aim: r.aim }); rec.minds.push({ who: who.id, said: r.aim, unactionable: true }); }
     else if (r.aim) {
@@ -1327,7 +1329,10 @@ function settle(sim, id, status, news, cat, out, why, how = '') {
 // someone the aim names is gone for good (driven out, dead): asked plainly whether that is the aim come about. Inside the
 // whole planner prompt the 7B model saw it 1 time in 4 (run w14: Hild driven out, "stop Hild's interference" planned on)
 async function goneMeets(sim, id, opts) {
-  const g = mindOf(sim, id).goal, x = sim.agents.find(a => a.gone && a.id !== id && a.goneAt > (g.t ?? 0) && !(g.goneAsked || []).includes(a.id) && new RegExp(`\\b${first(a)}\\b`).test(g.aim));
+  // (L5: "gather more herbs (Leofrun Beorn's wife)" met by Beorn's death) the gone one named for themselves, not inside someone
+  // else's name
+  const g = mindOf(sim, id).goal, named = a => new RegExp(`\\b${first(a)}\\b`).test(sim.agents.filter(b => b !== a).map(b => b.name).sort((p, q) => q.length - p.length).reduce((t, n) => t.split(n).join(' '), g.aim));
+  const x = sim.agents.find(a => a.gone && a.id !== id && a.goneAt > (g.t ?? 0) && !(g.goneAsked || []).includes(a.id) && named(a));
   if (!x) return null;
   (g.goneAsked ||= []).push(x.id);   // once each
   const r = await generate([{ role: 'user', content: `In a medieval village, ${sim.agents[id].name} wanted to ${g.aim}. Now ${x.name} is gone from the village for good (${x.gone}).\n\nanswer: is ${first(x)} being gone itself what ${first(sim.agents[id])} wanted (${first(x)} stopped, removed, or made to pay)? ` +
