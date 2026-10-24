@@ -1085,8 +1085,8 @@ function drawYou(g) {
   px(cx - 2, top, '#e0b48c', 4, 4); px(cx - 3, top - 1, '#2f5fb3', 6, 2);   // face under a hood
   px(cx - 1, top + 2, '#222', 1, 1); px(cx + 1, top + 2, '#222', 1, 1);
   g.strokeStyle = '#ffe066'; g.lineWidth = 1; g.strokeRect(cx - 4.5, top - 2.5, 10, cy - top + 8);
-  const hog = sim.world?.near(you);
-  if (hog) {   // "F" above a creature you can strike
+  const hog = sim.world?.near(you) || sim.world?.nearPerson?.(you);
+  if (hog) {   // "F" above the creature (else the villager) you can strike
     const hx = Math.round(hog.x * TILE + TILE / 2), hy = Math.round(hog.y * TILE + TILE / 2) - 10;
     px(hx - 3, hy - 4, '#e0503a', 7, 7);
     g.fillStyle = '#fff'; g.font = 'bold 6px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('F', hx + 0.5, hy);
@@ -1135,10 +1135,18 @@ function strikeHog() {
   if (performance.now() - lastStrike < 600) return;   // a blow every 0.6 s
   lastStrike = performance.now();
   const c = sim.world.near(you);
-  if (!c) return flashNote('No wild hog within reach.');
+  if (!c) return strikePerson();   // (a creature in reach comes first: a hog hunt never turns into a killing by mistake)
   const hp0 = c.hp; sim.world.playerStrike(you);
   const k = WORLD.kinds[c.kind];
   flashNote(c.dead ? `You killed the ${k.one}.` : c.hp < hp0 ? `You struck the ${k.one} (${c.hp}/${k.hp}).${c.state === 'flee' ? ' It runs.' : ''}` : `You missed. The ${k.one} turns on you.`);
+  needsDraw = true; updateHud();
+}
+// ...no creature: the villager next to you (the user, 24 Oct); they fight back or run, by the world's rules
+function strikePerson() {
+  const r = sim.world.playerStrikesVillager(you);
+  if (!r) return flashNote('No one within reach.');
+  const first = r.who.name.split(' ')[0];
+  flashNote(r.dead ? `You killed ${first}.` : !r.hit ? `You missed ${first}.` : r.who.fight === you ? `You struck ${first}. They fight back.` : r.who.steer?.key === 'flee' ? `You struck ${first}. They run.` : `You struck ${first}.`);
   needsDraw = true; updateHud();
 }
 function updateHud() {
