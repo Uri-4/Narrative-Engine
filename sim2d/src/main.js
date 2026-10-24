@@ -17,6 +17,8 @@ import { MIND, mindOf, goalPull, updateMinds, runPlans, standingOf, stepWithYou 
 import { whoComes, comeNote, noteCame } from './curiosity.js';
 import { isCommon } from './ledger.js';
 import { WORLD, createWorld } from './world/world.js';
+import { FOOD, setupFood, registerFoodDeeds } from './food.js';
+import { registerAuthority } from './authority.js';
 import { describeDisposition } from './dispositions.js';
 import { makeRng, hashSeed } from './rng.js';
 
@@ -100,6 +102,7 @@ function popEstimate() { const p = popChoice(); $('#pop-estimate').textContent =
 $('#pop-households').value = store.get('popHouseholds') || 8; $('#pop-adults').value = store.get('popAdults') || 2; popEstimate();
 for (const [id, k] of [['#pop-households', 'popHouseholds'], ['#pop-adults', 'popAdults']]) $(id).addEventListener('change', () => { const p = popChoice(); $('#pop-households').value = p.households; $('#pop-adults').value = p.adults; store.set(k, $(id).value); popEstimate(); });
 // starts at 06:30 by default: at midnight everyone is asleep indoors and the map looks dead
+let foodDeeds = false;   // (food.js adds its deeds to the planner's list once)
 function reset(days = 390 / 1440) {
   const scenario = STARTS[$('#start').value] || EMPTY_RICH;
   sim = new Sim({ seed: Number($('#seed').value) || 1, scenario, params, only: [rule], pop: popChoice() });
@@ -120,6 +123,9 @@ function reset(days = 390 / 1440) {
   sim.cat = cat;   // (deeds and deaths are news)
   sim.hasPlayer = true; coming = null; lastComeLook = -1e9;   // (curiosity.js: villagers may come up to you)
   if (WORLD.on) { sim.world = createWorld(sim); sim.world.setPlayer(you); you.hp = you.maxHp; you.down = false; } updateHud();   // creatures, the stranger, bodies: placed at the start; you can fight them
+  // (as births-headless: grain stores and the food-rent, then the steward's and lord's powers, with the world; same order)
+  if (FOOD.on) { setupFood(sim); if (!foodDeeds) { registerFoodDeeds(); foodDeeds = true; } }
+  if (WORLD.on) registerAuthority(sim);
   // with nothing to start from, nothing happens unless conversations can make beliefs
   if (!scenario.claims.length && !$('#births-on').checked) { $('#births-on').checked = true; $('#births-on').dispatchEvent(new Event('change')); }
   // at most 3 waiting: at high speed the village talks faster than the LLM can listen, so extras are skipped
@@ -1276,7 +1282,8 @@ if (q.get('seed')) $('#seed').value = q.get('seed');
 $('#queue-cap').value = store.get('queueCap') || 3;
 $('#turns').value = BIRTH.turns = store.get('turns') || BIRTH.turns;
 // storyline engine switches (remembered in this browser). Defaults = the overnight version (16 Oct): everything on.
-const STORY_DEFAULTS = { salience: true, hearsay: true, thoughts: true, hearSaid: true, director: true, gossipCheck: false, gistStyle: 'plain', minds: false, world: false, pcWeight: 1, aggression: 1, burial: true };
+// (24 Oct: minds, world and food on by default, as the long runs that tested the memetic loop: PROJECT.md §5)
+const STORY_DEFAULTS = { salience: true, hearsay: true, thoughts: true, hearSaid: true, director: true, gossipCheck: false, gistStyle: 'plain', minds: true, world: true, food: true, pcWeight: 1, aggression: 1, burial: true };
 { const read = () => { try { return JSON.parse(localStorage.getItem('storyOpts') || '{}'); } catch { return {}; } };
   const apply = o => {
     o = { ...STORY_DEFAULTS, ...o };
@@ -1287,6 +1294,7 @@ const STORY_DEFAULTS = { salience: true, hearsay: true, thoughts: true, hearSaid
     MIND.pcWeight = Number(o.pcWeight ?? 1); $('#pc-weight-val').textContent = `×${MIND.pcWeight}`;
     MIND.on = !!o.minds; mindsSig = '';
     WORLD.on = !!o.world;   // (takes hold on Restart: the world is set up at the start)
+    FOOD.on = !!o.food;     // (on Restart too: grain stores are set up at the start)
     if (MIND.on && sim) nextMinds = Math.max(nextMinds, Math.ceil((sim.t + 1) / MIND.every) * MIND.every);
     BIRTH.gist = (o.gistStyle ?? 'plain') !== 'off'; BIRTH.gistStyle = o.gistStyle && o.gistStyle !== 'off' ? o.gistStyle : 'plain';
     LLM.judgeModel = o.judgeModel?.trim() || null;
