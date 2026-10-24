@@ -317,6 +317,14 @@ play/time/walk dials, settings for every toggle above, choice of village size, d
     latent 313 / 458, came back 3 / 4, communal 4 / 10, plots 6 / 9, turnover the same 0.21. Its story: a plan to warn the
     traders, the hogs (Wulfric killed by them), the sickness (Hereward, Leofrun, Hild). **The tuned setup is now the default**
     (a57b4a3: salience 2, MEME.halfLife 4, dieDays 1, evidence news 0.1, sharpness 3).
+  - *L5, the new defaults + acting, seed 17 from day 0* (L5ta-s17, 24 Oct, 3 h): the Hale household's hunger (Wynflaed
+    barred from the grain store, then fed by Ordgar and Aldred), an investigation of the miller (Ordgar reveals his grain
+    secrets), and a fight over Hild's alehouse: a plot to close it, two stands against it, a split (Mildrith broke with Oswin),
+    and Edric closes it on day 5; the sickness takes Wigmund, Oswin, Beorn. 15 plots (7 with 2+, the most yet), 76 families
+    with children, 5 came back, 8 communal, 0 factions, 7 goals met (the dream gate held: none vague). Two goals met wrongly:
+    "gather more herbs" credited by Beorn's death, and "bet you a penny you can't guess what Aldred found out" got through as
+    an aim. The player (a wandering cleric): the brewery and the villagers' trust → the miller and Tova → Leofrun and the
+    grain shortage; it joined Tova's herbs plot. 5.0 GPU s a turn, 89 turns, ~55 GPU s a sim day.
 
 ## 6. Open: waiting on Uri
 
