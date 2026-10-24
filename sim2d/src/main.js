@@ -1055,6 +1055,7 @@ function nearestToYou() {
   return best;
 }
 function drawYou(g) {
+  if (you.asleep) return;   // in a bed at the alehouse
   const px = (x, y, col, w = 1, h = 1) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
   const cx = Math.round(you.x * TILE + TILE / 2), cy = Math.round(you.y * TILE + TILE / 2), stepUp = (you.step | 0) % 2;
   px(cx - 3, cy + 4, 'rgba(0,0,0,0.3)', 6, 1);
@@ -1070,12 +1071,41 @@ function drawYou(g) {
     px(hx - 3, hy - 4, '#e0503a', 7, 7);
     g.fillStyle = '#fff'; g.font = 'bold 6px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('F', hx + 0.5, hy);
   }
+  { const d = innDoor(); if (d && Math.hypot(you.x - d.x, you.y - d.y) <= 2.5) {   // "Z" over the alehouse door: a bed for the night
+    const zx = Math.round(d.x * TILE + TILE / 2), zy = Math.round(d.y * TILE) - 6;
+    px(zx - 3, zy - 4, '#9db4ff', 7, 7); g.fillStyle = '#222'; g.font = 'bold 6px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Z', zx + 0.5, zy); } }
   if (you.hurtFlash > performance.now()) { g.fillStyle = 'rgba(220,40,30,0.45)'; g.fillRect(cx - 4, top - 2, 9, cy - top + 7); }
   if (you.near) {   // "E" above the villager you can talk to
     const a = you.near, ax = Math.round(a.x * TILE + TILE / 2), ay = Math.round(a.y * TILE + TILE / 2) - 16;
     px(ax - 3, ay - 4, '#ffe066', 7, 7);
     g.fillStyle = '#222'; g.font = 'bold 6px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('E', ax + 0.5, ay);
   }
+}
+// Z at the alehouse door: take a bed and sleep (Uri, 24 Oct: "let me enter the inn and sleep for 6 hours"). You're inside,
+// out of sight and out of reach; the clock runs fast until you wake; you wake mended. Esc wakes you early.
+// PLACEHOLDER: the hours, how fast they pass, mending fully
+const SLEEP = { hours: 6, tps: 60, mend: true };
+const innDoor = () => { const b = sim.map.buildings.find(x => x.kind === 'tavern'); return b && { b, x: b.door % sim.map.W, y: (b.door / sim.map.W) | 0 }; };
+function sleepAtInn() {
+  if (you.asleep) return;
+  const d = innDoor();
+  if (!d || Math.hypot(you.x - d.x, you.y - d.y) > 2.5) return flashNote('To sleep, walk to the alehouse door and press Z.');
+  if (you.talking >= 0) closeGameChat();
+  you.asleep = { until: sim.t + SLEEP.hours * 60, wasPlaying: playing };
+  you.inside = d.b; you.keys.clear();   // (inside: creatures leave you be, world.js)
+  for (const c of sim.creatures || []) if (c.foe === you) { c.state = 'roam'; c.foe = null; }
+  $('#stage').classList.add('asleep');
+  if (!playing) setPlaying(true);
+  flashNote(`You take a bed at the alehouse and sleep. (${SLEEP.hours} hours · Esc wakes you)`);
+}
+function wake(early) {
+  const s = you.asleep; if (!s) return;
+  you.asleep = null; you.inside = null; $('#stage').classList.remove('asleep');
+  const d = innDoor(); if (d) { you.x = d.x; you.y = d.y + 1; }
+  if (!early && SLEEP.mend) { you.hp = you.maxHp; updateHud(); }
+  const { hour, minute } = sim.clock;
+  flashNote(`${early ? 'You wake early' : 'You wake'}, ${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}${!early && SLEEP.mend ? ', rested and mended' : ''}.`);
+  needsDraw = true;
 }
 // F: strike the creature next to you (the user, 17 Oct); it fights back, and its kind may join in
 let lastStrike = 0;
@@ -1230,6 +1260,8 @@ $('#reset').addEventListener('click', () => reset());
 document.addEventListener('keydown', e => {
   if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
   const k = e.key.toLowerCase();
+  if (you.asleep) { if (k === 'escape') { e.preventDefault(); wake(true); } return; }
+  if (k === 'z') { e.preventDefault(); sleepAtInn(); return; }
   if ('wasd'.includes(k) && k.length === 1) { e.preventDefault(); you.keys.add(k); return; }
   if (k === 'f') { e.preventDefault(); strikeHog(); return; }
   if (k === 'e') { if (you.near) { e.preventDefault(); talkTo(you.near); } else flashNote('Walk up to a villager (WASD) to talk to them.'); return; }
@@ -1279,7 +1311,7 @@ function frame(now) {
   const dt = Math.min(0.1, (now - last) / 1000);
   last = now;
   if (playing) {
-    acc += dt * SPEEDS[speed].tps * clockScale;
+    acc += dt * (you.asleep ? SLEEP.tps : SPEEDS[speed].tps * clockScale);
     let n = 0;
     while (acc >= 1 && n < 3000) { sim.step(); acc -= 1; n++; }
     if (acc >= 1) acc = 0;   // fell behind: drop time rather than spiral
@@ -1304,7 +1336,8 @@ function frame(now) {
   // number of sim minutes that ran out in a blink at speed
   if (you.talking >= 0) { const t = sim.agents[you.talking]; if (t && !t.gone) { t.busy = Math.max(t.busy, 1e6); t.talkingWith = -1; } }
   if (you.talking >= 0 && sim.agents[you.talking].busy > 0 && Math.hypot(sim.agents[you.talking].x - you.x, sim.agents[you.talking].y - you.y) > YOU_REACH + 1) leaveTalk();
-  if (playing) comeLook();   // (curiosity.js) someone drawn to you walks over   // walked off (the window stays)
+  if (you.asleep && sim.t >= you.asleep.until) wake(false);
+  if (playing && !you.asleep) comeLook();   // (curiosity.js) someone drawn to you walks over   // walked off (the window stays)
   if (playing || needsDraw || now - lastDraw > 500) {
     needsDraw = false; lastDraw = now;
     drawFrame(bctx, bg, sim, lens, alpha);

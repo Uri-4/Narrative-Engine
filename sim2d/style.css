@@ -239,3 +239,6 @@ input[type=range] { padding: 0; }
 #hud span { display: inline-block; min-width: 6.5em; color: var(--text-2); }
 .vcard details.sec { margin-top: 6px; }
 .vcard details.sec > summary { color: var(--text); }
+
+/* asleep at the alehouse (main.js sleepAtInn): the village goes on under a dark sky */
+#stage.asleep canvas { filter: brightness(0.45) saturate(0.6); transition: filter 0.6s; }
