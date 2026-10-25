@@ -56,9 +56,11 @@ const answer = d => `\n\nAnswer with exactly ${d.split('\n').length} numbered li
 const plain = d => [{ role: 'user', content: `A conversation in a medieval village, line by line:\n${numbered(d)}\n\n` +
   `For every line: what does it say is true? First copy the words of the line that say it, then say it as one sentence in your own words, naming who. ` +
   `If it says nothing is true, write none.` + answer(d) }];
+// (since 25 Oct the sim's prompt is c/d, BIRTH.claimPrompt 'plain'; a and b ask for the old one)
+const capped = d => { const was = BIRTH.claimPrompt; BIRTH.claimPrompt = 'capped'; try { return PROMPTS.extractQuote(d); } finally { BIRTH.claimPrompt = was; } };
 const V = {
-  a: { prompt: d => PROMPTS.extractQuote(d), gist: true, per: 90 },
-  b: { prompt: d => [{ role: 'user', content: PROMPTS.extractQuote(d)[0].content.replace(/ \(an accusation, something seen, something that happened, what someone is like, or what will happen\)/, '') }], gist: true, per: 90 },
+  a: { prompt: d => capped(d), gist: true, per: 90 },
+  b: { prompt: d => [{ role: 'user', content: capped(d)[0].content.replace(/ \(an accusation, something seen, something that happened, what someone is like, or what will happen\)/, '') }], gist: true, per: 90 },
   c: { prompt: plain, gist: true, per: 120 },
   d: { prompt: plain, gist: false, per: 120 },
 };

@@ -110,7 +110,8 @@ export const BIRTH = {
   // in meaning (raw embeddings): on 16 hand-checked gists, 0.73 kept every faithful one and caught 5 of 7 distortions.
   // An accusing example ("…becomes 'The baker's boy is a thief'") made it turn plain news into crimes ("Wat Hale was with a
   // man from the market town" → "Wat Hale is a thief"); with blame-free examples and "never make it harsher" it stays faithful.
-  gist: true,
+  gist: false,           // (Uri, 25 Oct: "D good", tests/extractor/variants.mjs: the gist turned "I wonder if they're in cahoots" into "Edric and Tova conspire";
+                          // the plain claim kept the meaning in about 17 of 20, the gisted ones about 10) off: claims stay whole sentences
   gistFaithful: 0.6,      // (mxbai, 21 Oct: nomic's 0.75 kept 594 of 600 real gists; at 0.6 mxbai drops 10, 9 of them distortions:
                           // "Hereward works for days without a scrap" → "Hereward rises before dawn")
                           // (nomic history:)     // was 0.73: "The troubles with the mill are suspicious" → "The miller rises before dawn" (copied from an example) scored 0.73
@@ -121,6 +122,8 @@ export const BIRTH = {
   // means the same as the words (mxbai, Uri's idea). On 25 hard talks: 9% of kept claims made up against 35%. Off until tested
   // in whole runs. ON since 22 Oct (Uri; fresh runs q2/q0: ~13% of kept claims bad against ~40%); headless --quote=false for the old way.
   quote: true,
+  claimPrompt: 'plain',   // the extractor's request (with quote): 'plain', "what does this line say is true?" with no word caps (Uri, 25 Oct,
+                          // variants.mjs d: 13/21 details kept, about 17/20 faithful); 'capped', the kinds list and the 15-word clause (9/21, about 8/20)
   quoteSame: 0.6,         // claim and quoted words at least this close in meaning (mxbai); tuned on 75 claims (PLACEHOLDER)
   dullStrength: 0.5,      // how firmly a claim the gossip check found dull is held at its birth (and what you tell, then, by this share)
   reinventStrength: 2,    // someone who reaches a known claim on their own holds it this firmly (a hearing is 1)
@@ -202,7 +205,11 @@ export const PROMPTS = {
     `\n\nAnswer with exactly ${dialogue.split('\n').length} numbered lines, one per line of the conversation, and nothing else:\n` +
     dialogue.split('\n').map((_, i) => `${i + 1}. <statement, or none>`).join('\n') }],
   // BIRTH.quote: the same, but each statement after the words of the line that say it
-  extractQuote: dialogue => [{ role: 'user', content:
+  extractQuote: dialogue => BIRTH.claimPrompt === 'plain' ? [{ role: 'user', content:
+    `A conversation in a medieval village, line by line:\n${dialogue.split('\n').map((l, i) => `${i + 1}. ${l}`).join('\n')}\n\n` +
+    `For every line: what does it say is true? First copy the words of the line that say it, then say it as one sentence in your own words, naming who. ` +
+    `If it says nothing is true, write none.\n\nAnswer with exactly ${dialogue.split('\n').length} numbered lines and nothing else:\n` +
+    dialogue.split('\n').map((_, i) => `${i + 1}. "<the line's own words>" => <statement>   (or: ${i + 1}. none)`).join('\n') }] : [{ role: 'user', content:
     `A conversation in a medieval village, line by line:\n${dialogue.split('\n').map((l, i) => `${i + 1}. ${l}`).join('\n')}\n\n` +
     `For EVERY line: first copy the exact words of that line which assert something as true, one whole clause of at most 15 words (an ` +
     `accusation, something seen, something that happened, what someone is like, or what will happen), then give it as one short plain ` +
@@ -544,7 +551,7 @@ export async function voice(sim, cat, enc) {
       const alt = [], knownAlt = under(flip, () => [A, B].map(x => x.id === 'you' ? '' : knownText(sim, x.id)));
       await turns(alt, flip);
       rec.ab = { flipped: k, [k]: now, noteworthy: k === 'noteworthy' ? now : LEDGER.noteworthy, dialogue: alt.join('\n'), knownAlt, known: [A, B].map(x => x.id === 'you' ? '' : knownText(sim, x.id)) };
-      const xt2 = alt.length ? await ask('extract claims (quoted, A/B)', PROMPTS.extractQuote(rec.ab.dialogue), { ...opts, temperature: 0.1, max: 90 * alt.length }) : null;
+      const xt2 = alt.length ? await ask('extract claims (quoted, A/B)', PROMPTS.extractQuote(rec.ab.dialogue), { ...opts, temperature: 0.1, max: (BIRTH.claimPrompt === 'plain' ? 120 : 90) * alt.length }) : null;
       const un2 = [], x2 = xt2 ? await quoted(sim, { ...rec, dialogue: rec.ab.dialogue }, xt2, un2) : { lines: [] };
       rec.ab.claims = x2.lines.map(l => ({ claim: l.claim, quote: l.quote })); rec.ab.unsaid = un2.map(u => ({ claim: u.label, why: u.why }));
     }
@@ -563,7 +570,7 @@ export async function voice(sim, cat, enc) {
   // 2. extract: up to three separate claims. One per conversation threw away the rest: Maud's
   // restated grain story hid her dead father's "false prophecies" in the same exchange.
   const n = rec.dialogue.split('\n').length;
-  const [xt, side] = await Promise.all([BIRTH.quote ? ask('extract claims (quoted)', PROMPTS.extractQuote(rec.dialogue), { ...opts, temperature: 0.1, max: 90 * n })
+  const [xt, side] = await Promise.all([BIRTH.quote ? ask('extract claims (quoted)', PROMPTS.extractQuote(rec.dialogue), { ...opts, temperature: 0.1, max: (BIRTH.claimPrompt === 'plain' ? 120 : 90) * n })
     : ask('extract claims', PROMPTS.extract(sim, cat, A, B, rec.dialogue), { ...opts, temperature: 0.1, max: 60 * n }),
     // A second, narrow question for side stories (a cousin gone missing, a dead father's visions): the main
     // extractor sticks to the headline argument and skipped them even when told not to.
