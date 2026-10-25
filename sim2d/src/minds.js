@@ -117,6 +117,7 @@ export const MIND = {
   planHeard: 1.5,      // strength of hearing of a plan from one in it
   setbackDoubt: 1.5,   // strength a setback lends 'the wrong way' in each member
   fractureGap: 3,      // days after a split before the same plotline (or its splinter) can split again: w12 and long-b split one plot 3-4 times in 2-3 days, leaving one-person splinters. PLACEHOLDER
+  youAskWait: 60,      // game minutes the player has to answer one who came to win them over (youAnswer). PLACEHOLDER
   pcWeight: 1,         // the player's narrative weight (the user's note 7, 17 Oct): how hard what you tell a villager lands, and how few
                        // need hold a story you started or keep telling for it to give goals (hotShare / weight). 0 = you don't count. PLACEHOLDER
   kinHear: true,       // the kin of someone killed, driven out or harmed know of it at once (the user, 17 Oct: a toggle; --kin-hear=false)
@@ -1152,7 +1153,7 @@ const TALK_WORDS = [[/^(convince|persuade|urge|beg|plead with|win over|get \w+( 
 function planTalk(sim, id, r) {
   const person = r.person === YOU_NAME && youHere(sim) ? YOU : sim.agents.find(x => x.name === r.person && x.id !== id);
   if (TALK_MOVES.has(r.move) && !person) return null;   // a talk step needs someone to talk to (checked first: run v21-seek-i crashed)
-  if (person === YOU && r.move === 'convince') return null;   // (you join no plotline: asked, told, confronted or questioned only)
+  // (Uri, 25 Oct: "player may join plots and factions") they may come to win you over too; your answer is in what you say to them (youAnswer)
   // asked within the day with no answer: Emma asked Wat 8 times running on run v21-seek-d
   if (r.move === 'convince' && sim.t - (mindOf(sim, id).asked?.[person.id] ?? -1e9) < 1440) return null;
   // the same step with the same person as the one just done ends the goal (Piers, Tom and Osric asked Alice the same
@@ -1166,7 +1167,7 @@ function planTalk(sim, id, r) {
     if (g.repeats >= 2) { g.repeats = 0; return { move: 'setback', text: `going to ${person.name} again got nowhere`, t: sim.t }; }
   } else g.repeats = 0;
   const plot = mindOf(sim, id).goal.plot && sim.plots.find(p => p.id === mindOf(sim, id).goal.plot);
-  if (r.move === 'convince' && plot && (plot.members[person.id] || plot.refused?.[person.id] != null)) return null;   // already in, or said no
+  if (r.move === 'convince' && plot && (plot.members[person.id] || (person === YOU && plot.you) || plot.refused?.[person.id] != null)) return null;   // already in, or said no
   if (r.move === 'order' && !(plot && starterOf(plot) === id && plot.members[person?.id])) return null;   // (only to one who follows them)
   // never recruit the one the goal is aimed at (Geoffrey "convinced" Lettice to join making Lettice care, run v21-seek-h)
   const tgt = mindOf(sim, id).goal.target;
@@ -1478,10 +1479,38 @@ export async function runPlans(sim, opts = {}) {
 }
 // (curiosity.js, PROPOSED) a step that was to go to you, done at a player turn or in the lab: remembered with what you said back,
 // and planned on from there
+// the plot of x's goal, begun now with x as its starter if they were alone in it
+function plotOf(sim, x) {
+  const m = mindOf(sim, x);
+  if (m.goal.plot) return sim.plots.find(p => p.id === m.goal.plot);
+  sim.plots ||= [];
+  const plot = { id: `p${sim.plots.length + 1}`, aim: m.goal.aim, from: m.goal.from, topic: m.goal.topic, members: { [x]: { part: 'started it', t: sim.t } }, t: sim.t, status: 'forming' };
+  sim.plots.push(plot); m.goal.plot = plot.id; m.goal.group = true;
+  return plot;
+}
+// (Uri, 25 Oct: "player may join plots and factions") one who came to win you over: did you say yes, in what you said to them next
+// (joinVerdict, as for a villager asked)? Yes: you're in their plot (plot.you; the members stay villagers), it counts in their
+// following (standing.js), and its question is one you've engaged with. No: refused, as a villager's no. Neither: still asked, for
+// MIND.youAskWait minutes
+export async function youAnswer(sim, cat, id, words, opts = {}) {
+  const ask = sim.youAsked?.[id], g = sim.mind?.[id]?.goal;
+  if (!ask || !words.trim()) return null;
+  if (!g || g.aim !== ask.aim || sim.t - ask.t > MIND.youAskWait) { delete sim.youAsked[id]; return null; }
+  const X = sim.agents[id], r = await joinVerdict(`Stranger: ${words}`, first(X), 'Stranger', g.aim, opts);
+  if (r === 'undecided') return null;
+  delete sim.youAsked[id];
+  g.strength = Math.min(1, Math.max(0, g.strength + (r === 'agreed' ? MIND.convinceGain : -MIND.convinceLoss)));
+  const plot = r === 'agreed' ? plotOf(sim, id) : g.plot && sim.plots.find(p => p.id === g.plot);
+  if (r === 'agreed') { plot.you = { part: 'joined', t: sim.t }; if (cat && g.from) (await import('./memes.js')).noteAttention(sim, cat, [g.from]); }
+  else if (plot) (plot.refused ||= {}).you = sim.t;
+  remember(sim, id, `On ${when(sim.t)} you asked the stranger in the blue cloak to ${g.aim}, and they ${r === 'agreed' ? 'agreed to join you' : 'refused'}.`);
+  return r;
+}
 export function stepWithYou(sim, id, words = '') {
   const st = sim.mind?.[id]?.goal?.step;
   if (st?.status !== 'open' || st.person !== 'you') return false;
   st.status = 'done'; st.done = sim.t; sim.agents[id].seek = null;
+  if (st.move === 'convince') (sim.youAsked ||= {})[id] = { t: sim.t, aim: sim.mind[id].goal.aim };   // (answered in what you say next: youAnswer)
   remember(sim, id, `On ${when(sim.t)} you ${st.text.replace(/^./, c => c.toLowerCase())}${words ? `: the stranger said: "${words.split(/\s+/).slice(0, 30).join(' ')}"` : ''}.`);
   needPlan(sim, id, 'step done');
   return true;
@@ -1647,11 +1676,7 @@ async function stepOutcome(sim, rec, opts, cat) {
         if (vy.dominant && vy.dominant !== vx.dominant && vy.conviction > 0.5) result = 'said yes, but holds the other view';
       }
       // a yes joins the asker's plot: if the asker was alone in it, the plot starts now, with them as its starter
-      if (result === 'agreed' && !m.goal.plot) {
-        sim.plots ||= [];
-        const plot = { id: `p${sim.plots.length + 1}`, aim: m.goal.aim, from: m.goal.from, topic: m.goal.topic, members: { [x]: { part: 'started it', t: sim.t } }, t: sim.t, status: 'forming' };
-        sim.plots.push(plot); m.goal.plot = plot.id; m.goal.group = true;
-      }
+      if (result === 'agreed') plotOf(sim, x);
       if (result === 'agreed') await setGoal(sim, y, { aim: m.goal.aim, target: m.goal.target, group: true, topic: m.goal.topic, from: m.goal.from, strength: Math.max(0.6, m.goal.strength * 0.9), why: m.goal.why, because: m.goal.because, part: `persuaded by ${X.name}` });
       if (result !== 'agreed' && result !== 'undecided') { const plot = sim.plots?.find(p => p.id === m.goal.plot); if (plot) (plot.refused ||= {})[y] = sim.t; remember(sim, y, `On ${when(sim.t)} ${X.name} asked you to ${m.goal.aim}, and you refused.`); }
     }

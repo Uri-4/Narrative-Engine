@@ -153,7 +153,7 @@ const noThink = m => /(^|\/)qwen3|deepseek-r1/.test(m || '') ? { think: false } 
 async function call(messages, options) {
   try {
     if (LLM.prefix) messages = [{ ...messages[0], content: LLM.prefix + messages[0].content }, ...messages.slice(1)];   // (TEST switches, as generate's)
-    const data = await post({ model: LLM.model, stream: false, messages, options: { ...options, ...(LLM.sample || {}) }, ...noThink(LLM.model) }, true);
+    const data = await post({ model: LLM.model, stream: false, messages, options: { ...options, ...(LLM.sample || {}), ...(LLM.sampleFor?.[LLM.model] || {}) }, ...noThink(LLM.model) }, true);
     const reply = data.message.content.trim();
     const low = reply.toLowerCase();
     if (BREAK_SIGNALS.some(s => low.includes(s))) return null;
@@ -264,7 +264,7 @@ async function embedAsk(texts, model) {
 // urgent: the player's chat (it goes first, and holds back new village calls while it waits or runs: next)
 // TEST switches (tests/fair, Uri 25 Oct; off unless a test sets them): LLM.sample, sampling settings over the call's own (the model
 // maker's recommended); LLM.free, a schema call answered as plain "name: value" lines and read afterwards ("reason free, constrain
-// late"); LLM.prefix, text put before the first message (worked examples)
+// late"); LLM.prefix, text put before the first message (worked examples); LLM.sampleFor, the same per model ({ model: settings })
 function freeLines(format) {
   return `\n\nAnswer with exactly these lines and nothing else:\n` + Object.entries(format.properties).map(([k, v]) =>
     `${k}: ${v.enum ? v.enum.map(e => `"${e}"`).join(' or ') : v.type === 'boolean' ? 'true or false' : '<your answer>'}`).join('\n');
@@ -287,7 +287,7 @@ export async function generate(messages, { format, temperature = 0.7, seed, mode
   try {
     // (a thinking model, qwen3: thinking off, or every answer writes its reasoning first, slow and outside the format)
     const m = model || LLM.model;
-    const r = await post({ model: m, stream: false, messages, format, ...noThink(m), options: { temperature, seed, ...(max ? { num_predict: max } : {}), ...(LLM.sample || {}) } }, urgent);
+    const r = await post({ model: m, stream: false, messages, format, ...noThink(m), options: { temperature, seed, ...(max ? { num_predict: max } : {}), ...(LLM.sample || {}), ...(LLM.sampleFor?.[m] || {}) } }, urgent);
     if (!r.cached) count(`${(model || LLM.model).split(':')[0]} ${who}`, Date.now() - t0, r);
     if (meta) Object.assign(meta, { inTok: r.prompt_eval_count || 0, outTok: r.eval_count || 0, readMs: (r.prompt_eval_duration || 0) / 1e6, writeMs: (r.eval_duration || 0) / 1e6, loadMs: (r.load_duration || 0) / 1e6 });
     const text = r.message.content.trim();

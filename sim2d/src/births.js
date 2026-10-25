@@ -22,6 +22,7 @@ import { LORD, isLord } from './lord.js';
 import { DRINK } from './drink.js';
 import { MEME, childOf, chargeLook, chargeOf, pull, noteAttention, noteMet, attentionOf, moodPull } from './memes.js';
 import { youLands } from './standing.js';
+import { youAnswer } from './minds.js';
 import { MIND, tagTarget, mindText, hearMinds, mindOf, stepNow, stepMeeting, standingOf, voiceWeight, slips } from './minds.js';
 import { commonText, LEDGER, knownText } from './ledger.js';
 import { retellText, knownContradiction } from './retell.js';
@@ -499,6 +500,8 @@ export async function hearChat(sim, cat, agent, pairs, trace) {
   // a lone "Yes." left out, and a yes can answer the turn before) the agreement reader gets the whole of what was said, with the last
   // few exchanges before it; the yes must be in this turn's, so one yes isn't taken twice
   const whole = list.map(([said, reply]) => [said?.trim() && `Stranger: ${said}`, reply && reply !== '...' && `${first(agent)}: ${reply}`].filter(Boolean).map(l => l.replace(/\s*\n\s*/g, ' ')).join('\n')).filter(Boolean);
+  // (Uri, 25 Oct: "player may join plots") one who came to win you over hears your answer in what you say (minds.js youAnswer)
+  if (MIND.on && sim.youAsked?.[agent.id]) await youAnswer(sim, cat, agent.id, list.map(([said]) => said || '').join(' ')).catch(() => null);
   const before = ((sim.youSaid ||= {})[agent.id] ||= []), agreeText = { before: before.slice(-BIRTH.agreeBefore).join('\n'), now: whole.join('\n') };
   before.push(...whole); before.splice(0, Math.max(0, before.length - BIRTH.agreeBefore));
   const rec = await voice(sim, cat, { t: sim.t, speaker: 'you', listener: agent.id, topic: sim.topics[0].id, kind: 'street', trace,
@@ -1066,7 +1069,7 @@ async function finish(sim, cat, rec, cand, x, near, who, A, B, who_, opts) {
       origin: { kind: 'player', t: rec.t, by: 'you', with: partner.id, excerpt: theirLines } });
     if (cand.child) { e.family = cand.child.family; e.parent = cand.child.parent; e.rel = cand.child.rel; }
     tagTarget(sim, e);
-    sim.whisper(partner.id, e.id, tellStrength(sim, partner.id) * (strength ? BIRTH.dullStrength : 1), 'told by you');
+    sim.whisper(partner.id, e.id, tellStrength(sim, partner.id) * (strength ? BIRTH.dullStrength : 1), 'told by you'); (sim.youClaims ||= []).push({ id: e.id, t: sim.t });   // (what you hold, as you've said it: factions.js)
     cand.outcome = 'born'; cand.claim = e.id;
     return cand;
   }
@@ -1105,7 +1108,7 @@ function reinvent(sim, cat, cand, entry, why) {
     // A story you tell more than once is one you're pursuing: it counts as gossip, at full strength (the user's call).
     entry.toldByYou = (entry.toldByYou || (entry.origin.by === 'you' ? 1 : 0)) + 1;
     if (entry.toldByYou >= 2) { entry.pursued = true; cand.pursued = true; }
-    sim.whisper(cand.with, entry.id, tellStrength(sim, cand.with) * (entry.pursued ? 1.5 : 1), 'told by you');
+    sim.whisper(cand.with, entry.id, tellStrength(sim, cand.with) * (entry.pursued ? 1.5 : 1), 'told by you'); (sim.youClaims ||= []).push({ id: entry.id, t: sim.t });
     cand.outcome = 'duplicate';
     return cand;
   }

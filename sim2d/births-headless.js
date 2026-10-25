@@ -5,6 +5,7 @@
 // --replay re-injects a recorded run's births and reinventions at the same sim minutes, with no LLM,
 // so spread settings can be compared on identical births in seconds. Model params, e.g.
 // --evidence.sharpness=1 --mog.floor=0.3. Needs Ollama on :11434 unless replaying.
+const STANDING = await import('./src/standing.js'), MINDS_FOR_LOG = await import('./src/minds.js');
 import { Sim, defaultParams } from './src/sim.js';
 import { SCENARIO, BLANK, EMPTY, EMPTY_RICH, LORE_RICH, LORE_SMALL } from './src/scenario.js';
 import { Catalogue } from './src/catalogue.js';
@@ -68,6 +69,8 @@ if (args['judge-model']) LLM.judgeModel = args['judge-model'];   // e.g. qwen2.5
 if (args['embed-gpu']) LLM.embedCpu = false;   // embeddings on the card, the old way (llm.js)
 if (args.affinity != null) LLM.affinityS = N(args.affinity);   // 0: calls in arrival order whatever the model, the old way (llm.js)
 if (args['voice-model']) LLM.voiceModel = args['voice-model'];
+// --makers-sampling=<model>: that model with its maker's recommended sampling (qwen3.5's for non-thinking use; tests/fair/PLAN.md)
+if (args['makers-sampling']) LLM.sampleFor = { [args['makers-sampling']]: { temperature: 0.7, top_p: 0.8, top_k: 20, presence_penalty: 1.5, repeat_penalty: 1.0 } };
 // --cache=FILE: model answers kept on disk across runs (llm.js LLM.cache): a rerun of the same seed, or an A/B arm, answers what
 // it asks again from it; --cache=false: none kept, not even within the run. Embeddings as float32 (what the model gives)
 if (args.cache === 'false') LLM.cache = null;
@@ -251,8 +254,22 @@ function writeLive() {
     feed };
   try { mkdirSync(LIVE_DIR, { recursive: true }); writeFileSync(liveFile + '.tmp', JSON.stringify(snap)); renameSync(liveFile + '.tmp', liveFile); } catch {}
 }
+// (Uri, 25 Oct: tune the player's influence on two measures) every game hour: your influence across the villagers (median, max),
+// and who has acted on your account unasked: raised your matter in a talk you weren't in, holds a goal about you, is in a plot of yours
+const youLog = [];
+let youTalksSeen = 0;
+function youHour() {
+  const { influenceWith } = STANDING, { fromPC } = MINDS_FOR_LOG;
+  const xs = sim.agents.filter(a => !a.gone && a.role !== 'child').map(a => influenceWith(sim, a.id)).sort((a, b) => a - b);
+  const talks = cat.talks.slice(youTalksSeen); youTalksSeen = cat.talks.length;
+  const raised = talks.filter(r => r.a !== 'you' && r.b !== 'you' && r.dialogue && (r.candidates || []).some(c => c.claim && fromPC(sim, c.claim))).map(r => r.a);
+  const goals = Object.entries(sim.mind || {}).filter(([, m]) => m.goal && /stranger|blue cloak/i.test(`${m.goal.aim} ${m.goal.target || ''}`)).map(([k]) => +k);
+  const inPlot = (sim.plots || []).filter(p => p.status !== 'over' && p.members?.you).map(p => Object.keys(p.members).length - 1);
+  youLog.push({ t: sim.t, median: xs[xs.length >> 1] ?? 0, max: xs.at(-1) ?? 0, raised: raised.length, goalsAboutYou: goals.length, withYouInPlots: inPlot.reduce((a, b) => a + b, 0) });
+}
 for (let i = 0; i < days * 1440; i++) {
   sim.step();
+  if (sim.t % 60 === 0) youHour();
   if (replay) replayAt(sim.t);
   if (replay && sim.t >= replayUntil) { replay = null; log(`\n— live from ${cat.when(sim.t)} (replayed until here) —\n`); }
   if (args.live !== 'false' && Date.now() - liveAt >= 400) writeLive();   // --live=false: no picture (live.html)
@@ -422,7 +439,7 @@ const out = outPath();
 const H = cat.holders();
 writeFileSync(out, JSON.stringify({
   seed, days, args, BIRTH, budget: budget ? budgetReport(budget) : null, appointments: (sim.appointments || []).map(ap => ({ ...ap, place: ap.place.label })), secs: (Date.now() - t0) / 1000, llmStats: LLM.stats, cacheHits: LLM.hits, playTiming: { turns: play.turns || 0, secs: (play.ms || 0) / 1000, simMinutes: play.simMin || 0 }, topics: sim.topics,
-  communal: sim.communal, catalogue: cat.list(), goneEntries: cat.goneEntries || [], rejected: cat.rejected, talks: cat.talks, holders: H, daily,
+  youLog, communal: sim.communal, catalogue: cat.list(), goneEntries: cat.goneEntries || [], rejected: cat.rejected, talks: cat.talks, holders: H, daily,
   minds: sim.mind || null, plots: sim.plots || [], factions: sim.factions || [], ideal: sim.ideal || {}, memeCharge: Object.fromEntries(sim.memeCharge || []), attention: sim.attention || {}, tasteLog: sim.tasteLog || [], died: sim.died || 0, latent: [...sim.baseClaims.byId.values()].filter(c => c.latent || c.returned).map(c => ({ id: c.id, label: c.label, topic: c.topic, latent: !!c.latent, latentAt: c.latentAt, lift: c.lift || 0, returned: c.returned || 0 })), threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], coastLog: sim.coastLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [], ledger: sim.ledger || [], secrets: sim.secrets || {}, fond: sim.fond || {}, influence: sim.influence || {},
   dispositions: sim.dispositions, agents: sim.agents.map(a => ({ id: a.id, name: a.name, role: a.role, family: a.family, gone: a.gone || null, goneAt: a.goneAt ?? null, hp: a.hp })),
   creatures: (sim.creatures || []).map(({ foe, ...c }) => ({ ...c, foe: foe ? foe.id : null })), population: sim.population ? { ...sim.population, sick: Object.keys(sim.population.sick) } : null,

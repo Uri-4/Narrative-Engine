@@ -25,6 +25,7 @@ import { makeRng, hashSeed } from './rng.js';
 
 export const FACTION = {
   on: true,
+  youDays: 3,        // (Uri, 25 Oct: the player may join) you hold what you've said in the last this many days, unless you've said otherwise since. PLACEHOLDER
   saidHalf: 2,       // days for a telling of its beliefs to count half (involvement)
   leadPlot: 2,       // leading a live plot born of its beliefs counts as this many tellings
   fear: 0.5,         // one made to join at bladepoint stays while the threat's sum (authority.js complyChance) is at least this
@@ -36,8 +37,15 @@ const adults = sim => sim.agents.filter(a => !a.gone && a.role !== 'child');
 const live = sim => (sim.factions || []).filter(f => f.status !== 'faded');
 const ids_ = f => Object.keys(f.members).map(Number);
 const cap = t => t[0].toUpperCase() + t.slice(1);
-export const factionsOf = (sim, id) => live(sim).filter(f => f.members[id]);
-export const fellows = (sim, a, b) => live(sim).some(f => f.members[a] && f.members[b]);
+// the player in it (f.you): you hold nothing in your head, so what you hold is what you've said: the last of your words on its
+// question, within FACTION.youDays, is a version of its core
+const youIn = (sim, f, id) => id === 'you' && !!f.you;
+export const factionsOf = (sim, id) => live(sim).filter(f => f.members[id] || youIn(sim, f, id));
+export const fellows = (sim, a, b) => live(sim).some(f => (f.members[a] || youIn(sim, f, a)) && (f.members[b] || youIn(sim, f, b)));
+export function youHold(sim, cat, core) {
+  const c = sim.baseClaims.get(core), last = (sim.youClaims || []).filter(x => sim.t - x.t <= FACTION.youDays * 1440 && sim.baseClaims.get(x.id)?.topic === c?.topic).at(-1);
+  return !!last && familyOf(cat, last.id) === core;
+}
 // a claim as part of a sentence: "that the miller cheats" (a name keeps its capital)
 const labelOf = (sim, id) => (sim.baseClaims.get(id)?.label || '').replace(/\.$/, '').replace(/^(The|A|An|There|It|Some|Someone|Everyone|No one)\b/, w => w.toLowerCase());
 const them = (sim, f) => `those who hold that ${labelOf(sim, f.core)}`;
@@ -170,6 +178,8 @@ export function factionLook(sim, opts = {}) {
       f.members[a.id] = { t: sim.t, how: 'holds it' }; quiet(sim, f, a.id); out.push({ faction: f.id, who: a.id, joined: true });
       remember(sim, a.id, `Lately you have found yourself among ${factionName(sim, f)}.`);
     }
+    const you = youHold(sim, cat, f.core);
+    if (you !== !!f.you) { f.you = you ? { t: sim.t, how: 'holds it' } : undefined; out.push({ faction: f.id, who: 'you', [you ? 'joined' : 'left']: true }); }
     let ids = ids_(f);
     if (!ids.length) { f.status = 'faded'; f.ended = sim.t; event(sim, cat, f, 'faded', `${cap(them(sim, f))} have drifted apart`, f.leader); out.push({ faction: f.id, faded: true }); continue; }
     // the leader: deposed when most members hold that they lead astray, or stepping down when convinced of it themselves

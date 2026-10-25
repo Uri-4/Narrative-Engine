@@ -59,7 +59,8 @@ function following(sim, L, v, live) {
   const mem = ((sim.follow ||= {})[v] ||= {});
   if (live) {
     const { g, plot } = live;
-    const members = plot ? Object.keys(plot.members).length : 1, days = (sim.t - (g.t ?? sim.t)) / 1440;
+    const members = plot ? Object.keys(plot.members).length + (plot.you ? 1 : 0) : 1,   // (the player with them: minds.js youAnswer)
+      days = (sim.t - (g.t ?? sim.t)) / 1440;
     const base = 0.3 * g.strength + 0.3 * Math.min(1, (members - 1) / 4) + 0.25 * Math.min(1, days / live.standingDays);
     const seen = plot?.members[v] ? 1 : live.aware(v) ? STAND.aware : 0;
     if (seen) { mem[L] = { x: base * seen, t: sim.t }; return base * seen; }
