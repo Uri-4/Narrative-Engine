@@ -9,7 +9,7 @@ import { buildBackground, drawFrame, drawNames, drawBuildings, drawHousehold, pi
 import { drawChart, hoverIndex } from './chart.js';
 import { LLM, villagerReply } from './llm.js';
 import { tellName } from './pcname.js';
-import { chatSystem, toneNote, takeOffence, leftYou, GRUDGE, grudgeOf, walkOffAt, readForce } from './chat.js';
+import { chatSystem, toneNote, takeOffence, leftYou, GRUDGE, grudgeOf, walkOffAt, readForce, freshChat } from './chat.js';
 import { Catalogue } from './catalogue.js';
 import { BIRTH, voice, voiceOdds, capture, hearChat, settleFamilies } from './births.js';
 import { BUDGET, makeBudget, offer, draw, due as drawDue, estimate } from './budget.js';
@@ -1253,10 +1253,19 @@ function leaveTalk() { const a = sim.agents[you.talking]; if (a) a.busy = Math.m
     if (ed.t) { H = Math.max(MIN_H, Math.min(rs.T + rs.H, rs.H - dy)); T = rs.T + rs.H - H; }
     Object.assign(box.style, { left: L + 'px', top: T + 'px', width: W + 'px', height: H + 'px' }); box.classList.add('sized'); });
   box.addEventListener('pointerup', () => { if (!rs) return; rs = null; store.set('chatSize', JSON.stringify({ w: box.offsetWidth, h: box.offsetHeight })); }); }
+// a talk more than an hour old becomes a memory of it (chat.js freshChat: Uri, 24 Oct, villagers remember past talks with you);
+// the box starts afresh then
+async function freshen(a, hist) {
+  const had = hist.length;
+  await freshChat(sim, a, hist, { seed: sim.seed });
+  if (had && !hist.length && !$('#game-chat').hidden && $('#game-chat').dataset.id == a.id)
+    $('#game-chat-log').innerHTML = `<p class="muted"><i>${esc(a.name.split(' ')[0])} remembers your last talk.</i></p>`;
+}
 // one message to a villager, from the game box or their card: their reply, then what was said goes through the extractor
 async function sayTo(a, text, show) {
   const hist = chats.get(a.id) || []; chats.set(a.id, hist);
   const first = a.name.split(' ')[0];
+  await freshen(a, hist);
   show(`<p class="you">You: ${esc(text)}</p>`, null);
   // how they take it first: if this is the line that ends it, their reply is a last word (the user, 17 Oct)
   // (Uri, 24 Oct) a threat or an order, read from what you said, is done first, as the headless player's (authority.js playerForce);
@@ -1272,6 +1281,7 @@ async function sayTo(a, text, show) {
   // answered like the reeve, test 17 Oct)
   if (a.age != null && a.age < 13) { tone.note = `${tone.note || ''} (You are ${a.age}: answer as a child that age would, in a few plain words.)`.trim(); tone.maxTokens = Math.min(tone.maxTokens || 999, a.age < 8 ? 30 : 50); }
   const reply = await villagerReply(a, chatSystem(sim, cat, a, { where: whereText(a), turns: hist.length / 2 }), hist, text, tone);
+  hist.at = sim.t;
   const left = LLM.left;   // (they chose to end it: [leaves])
   noteChat(sim, a.id, (off.feels && off.feels !== 'fine' && off.feels !== 'pleased') || left);   // they come to know you a little (familiar.js)
   show(null, reply === '...' && left ? `<i class="muted">${esc(first)} says nothing.</i>` : `<b>${esc(first)}:</b> ${esc(reply)}`);
@@ -1370,7 +1380,9 @@ function comeLook() {
 async function comesUp(a, c) {
   talkTo(a);
   const hist = chats.get(a.id) || [], first = a.name.split(' ')[0]; chats.set(a.id, hist);
+  await freshen(a, hist);
   const says = await villagerReply(a, chatSystem(sim, cat, a, { where: whereText(a), turns: hist.length / 2 }), hist, comeNote(sim, c));
+  hist.at = sim.t;
   if (!says || says === '...') return;
   if ($('#game-chat').dataset.id == a.id) { $('#game-chat-log').insertAdjacentHTML('beforeend', `<p class="muted"><i>${esc(first)} came up to you.</i></p><p><b>${esc(first)}:</b> ${esc(says)}</p>`); $('#game-chat-log').scrollTop = 1e9; }
   if (c.step) stepWithYou(sim, a.id);
