@@ -391,7 +391,10 @@ export async function readMind(name, lines, opts = {}) {
   // a plan only counts if the speaker said one in plain words: the quote is really in their lines and carries a plan phrase
   // (DECLARE). On a 4-day run without these the model wrote aims like "Take", "no", "warns" for lines with no plan in them.
   const said = lines.join(' '), low = said.toLowerCase(), q = (r.plan_quote || '').toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
-  const quoted = q.length >= 2 && q.filter(w => low.includes(w)).length / q.length >= 0.8 && DECLARE.test(r.plan_quote);
+  // (MIND.declareBefore, a TEST, 25 Oct: qwen3.5 copied "drive the wild hogs out of our fields" without the "I mean to" before it,
+  // which the 3B always copies) the plan phrase may also stand just before the copied words in the line
+  const at0 = low.indexOf(q.slice(0, 3).join(' ')), before = at0 > 0 ? low.slice(Math.max(0, at0 - 30), at0) : '';
+  const quoted = q.length >= 2 && q.filter(w => low.includes(w)).length / q.length >= 0.8 && (DECLARE.test(r.plan_quote) || !!MIND.declareBefore && DECLARE.test(before));
   // The model says whether there's a plan; the words are taken from the line itself, from the plan phrase to the end of its
   // clause (21 Oct, tests/minds/planread.mjs: the model's quote was too short, "I mean to find out", or the whole run-on
   // sentence; its own aim was mostly one word, "Monitor", or "yes"). The phrase nearest the quote is the one.

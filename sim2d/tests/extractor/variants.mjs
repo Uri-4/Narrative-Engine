@@ -58,11 +58,14 @@ const plain = d => [{ role: 'user', content: `A conversation in a medieval villa
   `If it says nothing is true, write none.` + answer(d) }];
 // (since 25 Oct the sim's prompt is c/d, BIRTH.claimPrompt 'plain'; a and b ask for the old one)
 const capped = d => { const was = BIRTH.claimPrompt; BIRTH.claimPrompt = 'capped'; try { return PROMPTS.extractQuote(d); } finally { BIRTH.claimPrompt = was; } };
+// e (25 Oct, for qwen3.5, which answered "Wulfric says it is true that…"): c without "true"
+const told = d => [{ role: 'user', content: plain(d)[0].content.replace('what does it say is true?', 'what does it tell?').replace('If it says nothing is true, write none.', 'If it tells nothing, write none.') }];
 const V = {
   a: { prompt: d => capped(d), gist: true, per: 90 },
   b: { prompt: d => [{ role: 'user', content: capped(d)[0].content.replace(/ \(an accusation, something seen, something that happened, what someone is like, or what will happen\)/, '') }], gist: true, per: 90 },
   c: { prompt: plain, gist: true, per: 120 },
   d: { prompt: plain, gist: false, per: 120 },
+  e: { prompt: told, gist: false, per: 120 },
 };
 if (V.b.prompt(T[0].d)[0].content.includes('an accusation')) throw new Error('b: the kinds list is still in');
 const only = process.argv.find(x => x.startsWith('--only='))?.split('=')[1] || 'abcd', talks = process.argv.includes('--few') ? T.slice(0, 3) : T;
