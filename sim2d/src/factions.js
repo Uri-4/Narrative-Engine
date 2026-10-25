@@ -77,7 +77,8 @@ const believes = (sim, cat, id, claim) => holds(sim, cat, id, claim) > 0;
 // (FACTION.rally) holding its call: "for" it, firmly
 const forRally = (sim, f, id) => { const v = lensOf(sim).inst.view(id, f.rally.topic); return v.dominant === f.rally.for && v.conviction >= MIND.joinConviction; };
 const inIt = (sim, cat, f, id) => f.rally ? forRally(sim, f, id) : believes(sim, cat, id, f.core);
-// who might rally whom, and whether they will: asked in character, the firmest holders of a side with no faction first, a few a look
+// who might rally whom, and whether they will: asked in character, the firmest holders of a side with no faction first, a few a look.
+// ASK-AT-THRESHOLD, flagged by Uri: the code picks whom to ask (a side held at joinConviction, with no faction, the firmest first, rallyAsk a look)
 const RALLY = { type: 'object', properties: { answer: { type: 'string', enum: ['yes', 'no'] } }, required: ['answer'] };
 async function rallies(sim, cat, people, out, ask = generate) {
   const asked = (sim.rallyAsked ||= {}), lens = lensOf(sim), cands = [];

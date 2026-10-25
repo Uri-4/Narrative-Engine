@@ -26,7 +26,7 @@ export const STAND = {
   // doer is asked of them, in character (their temperament and moral nature, their ties to those it was done to, as plain facts),
   // once, at the minds look (judgeHarms; 40 a look), not worked out by the formula below; until asked it counts for nothing with them.
   // inCharacter false: the formula (closeness to the harmed × moral nature)
-  inCharacter: true, harmMax: 40,
+  inCharacter: true, harmMax: 40,   // (ASK-AT-THRESHOLD, flagged by Uri: asked on coming to know of a harm, harmMax a look)
   // the player: a little above a newcomer, compounding (gain × (1 + compound × what you hold with them)), fading slower
   player: { start: 0.05, compound: 2.5,   // (more than more until about 0.6)
     saw: 0.15, heard: 0.07, half: 5,

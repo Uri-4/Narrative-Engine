@@ -76,7 +76,7 @@ export const MEME = {
   // story is each holder's own judgement, not the catalogue's: central code merges only the obvious (near the same words, exactAt in
   // meaning); a villager holding two versions on a question is asked once, in their own temperament, at the minds look (ownMax a
   // look), and pools them by their answer (same: near, the same but worse or milder: far, different: none). Off: as built
-  ownJudge: false, exactAt: 0.97, ownMax: 40,
+  ownJudge: false, exactAt: 0.97, ownMax: 40,   // (ASK-AT-THRESHOLD, flagged by Uri: asked on holding two versions on a question, ownMax a look)
   // (Uri, 25 Oct, approved, his own: "family = lineage + stance", the egregore) a meme's family is its whole line of descent (its `from`,
   // up to the root), across questions: the news of a deed is of the story behind it. Each meme born of another is read once for its
   // stance to it (with or against: settleStances, at the minds look), and a branch is the root and the sign along the way (against an

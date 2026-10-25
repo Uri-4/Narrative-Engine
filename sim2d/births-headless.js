@@ -74,7 +74,8 @@ if (args['voice-model']) LLM.voiceModel = args['voice-model'];
 if (args.hunger === 'false') MEME.hunger.on = false;
 if ('own-judge' in args) MEME.ownJudge = args['own-judge'] !== 'false';
 if (args.lineage === 'false') MEME.lineage.on = false;
-if (args.rally === 'false') FACTION.rally = false;   // (factions.js: the share gate, not rallies)   // (memes.js lineage: family = lineage + stance, the egregore)
+if (args.rally === 'false') FACTION.rally = false;
+if (args.personal === 'false') MIND.personal = false;   // (minds.js: the thread way, one aim per widely held belief)   // (factions.js: the share gate, not rallies)   // (memes.js lineage: family = lineage + stance, the egregore)
 // --makers-sampling=<model>: that model with its maker's recommended sampling (qwen3.5's for non-thinking use; tests/fair/PLAN.md)
 if (args['makers-sampling']) LLM.sampleFor = { [args['makers-sampling']]: { temperature: 0.7, top_p: 0.8, top_k: 20, presence_penalty: 1.5, repeat_penalty: 1.0 } };
 // --cache=FILE: model answers kept on disk across runs (llm.js LLM.cache): a rerun of the same seed, or an A/B arm, answers what
@@ -445,7 +446,7 @@ const out = outPath();
 const H = cat.holders();
 writeFileSync(out, JSON.stringify({
   seed, days, args, BIRTH, budget: budget ? budgetReport(budget) : null, appointments: (sim.appointments || []).map(ap => ({ ...ap, place: ap.place.label })), secs: (Date.now() - t0) / 1000, llmStats: LLM.stats, cacheHits: LLM.hits, playTiming: { turns: play.turns || 0, secs: (play.ms || 0) / 1000, simMinutes: play.simMin || 0 }, topics: sim.topics,
-  playerLog, stanceCalls: sim.stanceCalls || 0, stanceFails: sim.stanceFails || 0, ownJudgeCalls: sim.sameCalls || 0, rallyCalls: sim.rallyCalls || 0, harmCalls: sim.harmCalls || 0, harmFails: sim.harmFails || 0, communal: sim.communal, catalogue: cat.list(), goneEntries: cat.goneEntries || [], rejected: cat.rejected, talks: cat.talks, holders: H, daily,
+  playerLog, stanceCalls: sim.stanceCalls || 0, stanceFails: sim.stanceFails || 0, ownJudgeCalls: sim.sameCalls || 0, rallyCalls: sim.rallyCalls || 0, harmCalls: sim.harmCalls || 0, harmFails: sim.harmFails || 0, personalCalls: sim.personalCalls || 0, personalGoals: sim.personalGoals || null, communal: sim.communal, catalogue: cat.list(), goneEntries: cat.goneEntries || [], rejected: cat.rejected, talks: cat.talks, holders: H, daily,
   minds: sim.mind || null, plots: sim.plots || [], factions: sim.factions || [], ideal: sim.ideal || {}, memeCharge: Object.fromEntries(sim.memeCharge || []), attention: sim.attention || {}, tasteLog: sim.tasteLog || [], died: sim.died || 0, latent: [...sim.baseClaims.byId.values()].filter(c => c.latent || c.returned).map(c => ({ id: c.id, label: c.label, topic: c.topic, latent: !!c.latent, latentAt: c.latentAt, lift: c.lift || 0, returned: c.returned || 0 })), threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], coastLog: sim.coastLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [], ledger: sim.ledger || [], secrets: sim.secrets || {}, fond: sim.fond || {}, influence: sim.influence || {},
   dispositions: sim.dispositions, agents: sim.agents.map(a => ({ id: a.id, name: a.name, role: a.role, family: a.family, gone: a.gone || null, goneAt: a.goneAt ?? null, hp: a.hp })),
   creatures: (sim.creatures || []).map(({ foe, ...c }) => ({ ...c, foe: foe ? foe.id : null })), population: sim.population ? { ...sim.population, sick: Object.keys(sim.population.sick) } : null,

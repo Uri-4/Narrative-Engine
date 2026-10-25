@@ -117,7 +117,15 @@ export const MIND = {
   planHeard: 1.5,      // strength of hearing of a plan from one in it
   setbackDoubt: 1.5,   // strength a setback lends 'the wrong way' in each member
   fractureGap: 3,      // days after a split before the same plotline (or its splinter) can split again: w12 and long-b split one plot 3-4 times in 2-3 days, leaving one-person splinters. PLACEHOLDER
+  // (Uri, 25 Oct, approved, his own: personal goals) a villager may take up a goal from any meme they hold firmly, however few share
+  // it: asked in character (temperament, memory, mood), the aim theirs or none, and whether it needs others (a plot: a rally). No share
+  // gate, no one aim per thread (threadAim retired). ASK-AT-THRESHOLD, flagged by Uri ("OK, but flag it. I'm not so sure"): the code
+  // picks whom to ask (no goal, a view held at nudgeConviction, drive at nudgeDrive, the firmest first, personalAsk a look, each view
+  // once), the villager whether. Off: the thread way. PLACEHOLDER numbers
+  personal: true, personalAsk: 6,
   youAskWait: 60,      // game minutes the player has to answer one who came to win them over (youAnswer). PLACEHOLDER
+  // (ASK-AT-THRESHOLD, flagged by Uri, in plots too: holding a plan's 'for' at joinConviction is joining it (planLook); one asked to join answers in the talk
+  // (joinVerdict); whether a plan helps the one it names is asked once a plot (helpsTarget))
   pcWeight: 1,         // the player's narrative weight (the user's note 7, 17 Oct): how hard what you tell a villager lands, and how few
                        // need hold a story you started or keep telling for it to give goals (hotShare / weight). 0 = you don't count. PLACEHOLDER
   kinHear: true,       // the kin of someone killed, driven out or harmed know of it at once (the user, 17 Oct: a toggle; --kin-hear=false)
@@ -444,6 +452,41 @@ export async function readMind(name, lines, opts = {}) {
 const TRIVIAL_OBJ = /\b(aware|knows?|told|informed|heard|learns?|understands?)\b.*\b(desire|wish|want|intention|request|plan|concern|feeling|need|hope)s?\b/i;
 // (Uri, 22 Oct: "speaking to may be an aim": no longer refused; kept for tests and logs) an aim that is only a word with someone
 export const TALK_ONLY = /^(go and |go to )?(speak|talk|have a word|chat|ask|tell|complain|mention it)\b(?!.*\b(into|to give|to stop|to pay|to leave|to return)\b)/i;   // ("talk Wulfric into giving grain" is a goal)
+// (MIND.personal) whom to ask, and what each says they mean to do about what they hold
+const PERSONAL = { type: 'object', properties: { aim: { type: 'string' }, needs_others: { type: 'boolean' } }, required: ['aim', 'needs_others'] };
+export async function personalLook(sim, opts = {}) {
+  const lens = lensOf(sim), asked = (sim.personalAsked ||= {}), cands = [];
+  for (const a of sim.agents) {
+    if (a.gone || a.role === 'child' || mindOf(sim, a.id).goal) continue;
+    const d = sim.dispositions[a.id] || {}, mood = mindOf(sim, a.id).mood;
+    for (const t of sim.topics) { if (t.open) continue;
+      const v = lens.inst.view(a.id, t.id), c = v.dominant && sim.baseClaims.get(v.dominant);
+      if (!c || c.doubt || c.dull || c.gone || c.plan || asked[`${a.id}|${c.id}`] || sim.goalOver?.[c.id]?.[a.id] != null) continue;
+      // ASK-AT-THRESHOLD, flagged by Uri: held firmly and driven enough
+      if (v.conviction < MIND.nudgeConviction) continue;
+      const drive = driveOf(v.conviction, d, mood); if (drive < MIND.nudgeDrive) continue;
+      cands.push({ a, c, t, conviction: v.conviction, drive });
+    } }
+  cands.sort((x, y) => y.drive - x.drive);
+  const out = [], seen = new Set(), todo = [];
+  for (const x of cands) { if (todo.length >= MIND.personalAsk || seen.has(x.a.id)) continue; seen.add(x.a.id); todo.push(x); asked[`${x.a.id}|${x.c.id}`] = sim.t; }
+  const got = await Promise.all(todo.map(({ a, c }) => { const m = mindOf(sim, a.id), dd = sim.dispositions[a.id] || {};
+    return (opts.generate || generate)([{ role: 'user', content: `${a.name}, a villager of Ashwick. Temperament: ${describeDisposition(dd)}.${alignmentText(dd) ? ' ' + alignmentText(dd) : ''}` +
+      (m.mood ? ` Just now ${first(a)} is ${m.mood.kind}.` : '') + (m.memory.length ? `\nWhat has happened to ${first(a)} lately: ${memText(sim, m)}` : '') +
+      `\n${first(a)} holds that ${c.label.replace(/\.$/, '')}.\n\naim: being who ${first(a)} is, what, if anything, does ${first(a)} mean to do about it? 4 to 10 words, starting with a verb, ` +
+      `naming whom it is about; or "none" if ${first(a)} would let it be. needs_others: does it need several villagers together?` }],
+      { format: PERSONAL, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined }); }));
+  sim.personalCalls = (sim.personalCalls || 0) + todo.length;
+  for (const [k, { a, c, t, conviction }] of todo.entries()) {
+    const r = got[k], aim = r?.aim?.trim().replace(/\.$/, '').replace(/^to\s+/i, '');
+    if (!aim || /^none\b/i.test(aim) || VAGUE_AIM.test(aim) || aboutSelf(a, aim) || !grounded(sim, aim, { topic: t.id, claim: c.label })) continue;
+    if (await setGoal(sim, a.id, { aim, group: !!r.needs_others, topic: t.id, from: c.id, strength: conviction, why: c.label, part: 'their own' })) {
+      (sim.personalGoals ||= { solo: 0, group: 0 })[r.needs_others ? 'group' : 'solo']++;
+      out.push({ who: a.id, goal: aim, own: true, group: !!r.needs_others });
+    }
+  }
+  return out;
+}
 export async function setGoal(sim, id, g) {
   const m = mindOf(sim, id);
   // (m3: "Beorn is right to Godwin's land measured", "Osgyth is right to Beorn fed") an aim with no verb, a state wanted, is to see it so
@@ -645,7 +688,8 @@ export async function updateMinds(sim, opts = {}) {
   // spread over versions none of which reached the bar)
   // (Uri, 25 Oct: lineage + stance) one side of one story counts together, under the version most hold on this question
   const famOf = id => branchOf(opts.cat || sim.cat, id);
-  for (const t of sim.topics.filter(t => !t.open)) for (const [cid, share] of Object.values(Object.entries(snap[t.id]?.dom || {})
+  if (MIND.personal) granted.push(...await personalLook(sim, opts));
+  else for (const t of sim.topics.filter(t => !t.open)) for (const [cid, share] of Object.values(Object.entries(snap[t.id]?.dom || {})
       .reduce((m, [id, x]) => { const f = famOf(id), g = (m[f] ||= [id, 0, 0]); g[1] += x; if (x > g[2]) { g[0] = id; g[2] = x; } return m; }, {})).map(([id, s]) => [id, s])) {
     const c = sim.baseClaims.get(cid);
     if (!c || c.doubt || c.dull || c.gone || c.plan) continue;
