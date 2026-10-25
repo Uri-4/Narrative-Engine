@@ -953,7 +953,9 @@ async function assess(sim, cat, rec, x, A, B, who_, opts) {
 // higher, lower or the same stakes?", 25/26 on the labelled family pairs with qwen2.5:7b; the 3B called every pair
 // changed). The same story: it's that meme, said again. Higher or lower: a child meme, sharper or softer, born on its
 // parent's question in its meme family. Called at the minds look, when the planner has the bigger model loaded
-const STAKES = { type: 'object', properties: { stakes: { type: 'string', enum: ['same', 'higher', 'lower'] } }, required: ['stakes'] };
+// (Uri, 25 Oct, meme families: tighter merging) a fourth answer, "different": on 116 labelled pairs it wrongly joined 3 where the
+// three answers joined 6, merging as many retellings (tests/memes/PLAN-merge.md, merge.mjs: 90 against 83); a lower bar didn't pay
+const STAKES = { type: 'object', properties: { stakes: { type: 'string', enum: ['same', 'higher', 'lower', 'different'] } }, required: ['stakes'] };
 export async function settleFamilies(sim, cat) {
   const todo = cat.pendingFamily || [];
   if (!todo.length) return [];
@@ -961,12 +963,13 @@ export async function settleFamilies(sim, cat) {
   const release = await checkTurn(cat);
   try {
     const asks = await Promise.all(todo.map(p => generate([{ role: 'user', content: `A: "${p.parent.label}"\nB: "${p.cand.label}"\n\n` +
-      `B retells A. stakes: "higher" if B makes it more serious than A, "lower" if less serious, "same" if B only rewords A.` }],
+      `Is B the same story as A: the same charge or happening, about the same one? stakes: "same" if B only rewords A, "higher" if B tells A's story but makes it more serious, "lower" if less serious, "different" if B is another story.` }],
       { format: STAKES, temperature: 0, model: MEME.familyJudge })));
     const out = [];
     for (const [i, p] of todo.entries()) {
       const r = asks[i]?.stakes, { cand } = p;
-      if (!r || r === 'same' || !cat.entries.has(p.parent.id) || !sim.topics.some(t => t.id === p.parent.topic)) reinvent(sim, cat, cand, p.parent, `the same story as "${p.parent.label}" (${p.score.toFixed(2)})`);
+      if (r === 'different') await finish(sim, cat, p.rec, cand, p.x, p.near, p.who, p.A, p.B, p.who_, { seed: BIRTH.seed + i });   // (its own story)
+      else if (!r || r === 'same' || !cat.entries.has(p.parent.id) || !sim.topics.some(t => t.id === p.parent.topic)) reinvent(sim, cat, cand, p.parent, `the same story as "${p.parent.label}" (${p.score.toFixed(2)})`);
       else { cand.child = { parent: p.parent.id, family: p.parent.family ?? p.parent.id, topic: p.parent.topic, rel: r === 'higher' ? 'sharper' : 'softer', score: p.score };
         await finish(sim, cat, p.rec, cand, p.x, p.near, p.who, p.A, p.B, p.who_, { seed: BIRTH.seed + i }); }
       const heard = cand.with ?? (cand.by === p.A.id ? p.B.id : p.A.id);   // (the listener heard it said, as at the talk: checkClaims)

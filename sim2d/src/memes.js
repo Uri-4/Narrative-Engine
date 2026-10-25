@@ -67,6 +67,10 @@ export const MEME = {
   tasteFloorAt: 3,
   tasteOnce: 0.05,     // ...and one engaged in a single episode: almost nothing
   tasteMarks: '../tests/interest/marks700.json',
+  // (Uri, 25 Oct, approved: meme families share weight, relational) in a villager's view each version of a story also draws on
+  // its family: a version telling it at the same stakes by near, a sharper or softer one by far × (1 − the holder's grievance:
+  // one who feels wronged keeps the sharp and the soft telling apart). Families still compete on a question. PLACEHOLDER numbers
+  pool: { on: true, near: 0.8, far: 0.3 },
   dieSpare: 0.8,       // a meme charged this high doesn't die quietly (MEME.die)       // what an angry, afraid or grieving villager is heard say lands × (1 + moodTell × the mood's strength)
 };
 
@@ -123,6 +127,14 @@ function tasteDirection(sim, prior, vecs) {
 // the charge of a meme by its id (0.5 until measured)
 export const chargeOf = (sim, id) => sim.memeCharge?.get(id) ?? 0.5;
 export const familyOf = (cat, id) => cat?.entries?.get(id)?.family ?? id;
+// how much version b weighs for version a in villager i's eyes (MEME.pool): 0 for another story
+export function kin(sim, i, a, b) {
+  if (!MEME.on || !MEME.pool.on) return 0;
+  const E = sim.cat?.entries, ea = E?.get(a), eb = E?.get(b);
+  if (!ea || !eb || (ea.family ?? ea.id) !== (eb.family ?? eb.id)) return 0;
+  const stakes = e => e.rel === 'sharper' || e.rel === 'softer' ? e.rel : '';   // (the family's first and its variants: as told first)
+  return stakes(ea) === stakes(eb) ? MEME.pool.near : MEME.pool.far * (1 - (sim.dispositions?.[i]?.grievance ?? 0.5));
+}
 // measure every meme not yet measured, and re-rank all (a charge is the share of known memes less charged); also plan aims
 export async function chargeLook(sim, cat) {
   if (!MEME.on || !cat?.dups) return;

@@ -8,7 +8,7 @@ import { Claims } from './claims.js';
 import { applyLore } from './lore.js';
 import { createLord } from './lord.js';
 import { drinkLore, tickDrink } from './drink.js';
-import { reshape, noteTalk, quietDeath, MEME, chargeOf, pull, attentionOf } from './memes.js';
+import { reshape, noteTalk, quietDeath, MEME, chargeOf, pull, attentionOf, kin, familyOf } from './memes.js';
 import { onRecord, sanityDay } from './sanity.js';
 import { noteFondness, fadeFondness, seekFondly } from './fondness.js';
 import { MODELS } from './models/index.js';
@@ -44,6 +44,7 @@ export class Sim {
         inst: M.create({ n: this.agents.length, topics: this.topics, claims, rng: makeRng(rngSalt ? hashSeed(seed, M.id, rngSalt) : hashSeed(seed, M.id)), p: params[M.id], disp: this.dispositions }),
       };
     });
+    for (const m of this.models) m.inst.setKin?.((i, a, b) => kin(this, i, a, b), id => familyOf(this.cat, id));   // (MEME.pool)
     // Salience (15 Oct, overnight): people talk about what's on their minds. With salience > 0 a conversation's topic is
     // weighted by how strongly the speaker holds a view on it and how much of the village holds a real answer to it
     // (heat), instead of any topic at random; with many questions, random topics scattered talk over dead ones.
@@ -257,9 +258,14 @@ export class Sim {
       // judged under the rule being watched (sim.lens: the lab's chosen rule, 'evidence' in headless runs); with every
       // running rule required to agree, nothing ever became communal in a headless run, which runs all four
       const judged = this.models.filter(m => !this.lens || m.def.id === this.lens);
-      const share = Math.min(...(judged.length ? judged : this.models).map(m => snap[m.def.id][c.topic]?.dom[c.id] || 0));
+      // (Uri, 25 Oct: one story heavy enough to become communal while its versions fight over the telling) the share holding any
+      // version of its story as their main view; the version most hold speaks for it
+      const fam = familyOf(this.cat, c.id), dom = m => Object.entries(snap[m.def.id][c.topic]?.dom || {}).filter(([id]) => (MEME.on && MEME.pool.on ? familyOf(this.cat, id) === fam : id === c.id));
+      const share = Math.min(...(judged.length ? judged : this.models).map(m => dom(m).reduce((s, [, x]) => s + x, 0)));
       const topic = this.topics.find(t => t.id === c.topic);
       const isCommunal = topic?.communal === c.id;
+      const lead = dom(judged[0] || this.models[0]).sort((x, y) => y[1] - x[1])[0]?.[0];
+      if (!isCommunal && lead !== c.id) { this.communalRun.set(c.id, 0); continue; }
       const run = (isCommunal ? share < this.communalLose : share >= this.communalShare) ? (this.communalRun.get(c.id) || 0) + 1 : 0;
       this.communalRun.set(c.id, run);
       if (run < this.communalDays || !topic) continue;

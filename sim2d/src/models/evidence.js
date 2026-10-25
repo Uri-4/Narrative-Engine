@@ -51,6 +51,8 @@ export const EVIDENCE = {
     // × its lift (0 when its meme family is dead; sim.js liftLatent sets it from the family's strength), so it is neither
     // voiced nor held until its family lifts it; revive() makes it an ordinary belief again
     const lift = new Map();
+    // (memes.js kin, MEME.pool) how much one version of a story props up another in a villager's view; and whether two are one story
+    let kin = null, fam = null;
     const W = (id, e) => { const r = claims.get(id).root; return lift.has(r) ? weight(e) * lift.get(r) : weight(e); };
 
     function hear(pile, claim, amount, teller) {
@@ -76,7 +78,11 @@ export const EVIDENCE = {
         total += w; lean += w * c.value;
       }
       if (total < p.minVoice.value) return { lean: 0, conviction: 0, dominant: null, held: [], detail: 'no opinion' };
-      const held = [...byRoot].map(([root, w]) => ({ root, w: w / total })).sort((a, b) => b.w - a.w);
+      // each version with what its family adds to it, in this villager's eyes (versions of one story still rank against each other)
+      let rank = byRoot;
+      if (kin && byRoot.size > 1) { rank = new Map(); for (const [r, w] of byRoot) { let x = w; for (const [s, v] of byRoot) if (s !== r) x += kin(i, r, s) * v; rank.set(r, x); } }
+      const sum = [...rank.values()].reduce((a, b) => a + b, 0);
+      const held = [...rank].map(([root, w]) => ({ root, w: w / sum })).sort((a, b) => b.w - a.w);
       const lineage = new Map();
       for (const [id, e] of pile) {
         const r = claims.get(id).root, l = lineage.get(r) || { fast: 0, slow: 0, n: 0 };
@@ -134,7 +140,7 @@ export const EVIDENCE = {
         }
         // a question with a communal answer: rival stories barely land (hard, not impossible, to overturn)
         const communal = topics.find(t => t.id === topic)?.communal;
-        if (communal && c.root !== communal) gain *= p.communalHold.value;
+        if (communal && c.root !== communal && !(fam && fam(c.root) === fam(communal))) gain *= p.communalHold.value;   // (its own family's versions aren't rivals)
         // first hearing on a question born in the village: some doubt comes with it
         if (p.doubtFirst.value && !heard.size) {
           const t = topics.find(t => t.id === topic), no = t?.doubt && claims.get(t.doubt);
@@ -153,6 +159,7 @@ export const EVIDENCE = {
       setLift(rootId, x) { if (lift.has(rootId)) lift.set(rootId, x); },
       revive(rootId) { lift.delete(rootId); },
       isLatent: rootId => lift.has(rootId),
+      setKin(k, f) { kin = k; fam = f; },
       // who still carries it (any slow trace left), latent or not
       carriers(rootId, topic) { const out = []; st.forEach((agent, i) => { for (const [id, e] of agent[topic] || []) if (claims.get(id).root === rootId && e.slow > 0) { out.push(i); break; } }); return out; },
       forget(rootId) {
