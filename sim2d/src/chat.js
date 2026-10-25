@@ -120,7 +120,9 @@ const pastTalks = (sim, a) => (sim.youTalks?.[a.id] || []).map(x => timed(`On ${
 // (the voicing test, 25 Oct: Uri, "do the 4b fair comparison rewriting the prompt and tuning from the ground up") the prompt
 // written for qwen3.5:4b, from the same facts: 'base' is the 3B's. tests/fair/PLAN.md
 export const CHATSTYLE = { v: 'base' };
-function chatSystemQ(sim, cat, a, { where, turns }) {
+function chatSystemQ(sim, cat, a, { where, turns, recall = null }) {
+  // (lookup.js, LOOKUP.on: what they know comes in by what this moment calls for, `recall`, in place of the blocks of all of it)
+  const look = recall != null;
   const d = towardYou(sim, a.id), me = first(a);
   // the household as they are to this villager ("Wynflaed, your wife, the midwife"), first names: "Hereward Wulfstan's son" read as another's son
   const rel = o => { const w = (m, f) => sexOf(o) === 'f' ? f : m;
@@ -133,7 +135,7 @@ function chatSystemQ(sim, cat, a, { where, turns }) {
   const own = [a.name, me].map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).map(n => `(?:(?:Lord|Lady|Father|Sir|Master|Mistress)\\s+)?${n}`).join('|');
   const self = new RegExp(`\\b(?:${own})\\b(?!'s (?:wife|husband|son|daughter))`, 'g');
   const asYou = t => t.replace(self, 'you').replace(/\byou (is|was|has|does)\b/g, (m, v) => `you ${{ is: 'are', was: 'were', has: 'have', does: 'do' }[v]}`);
-  const held = heldText(sim, a.id), talk = lately(sim, cat, a), mind = mindText(sim, a), past = pastTalks(sim, a);
+  const held = heldText(sim, a.id), talk = look ? [] : lately(sim, cat, a), mind = mindText(sim, a, { memory: !look }), past = look ? '' : pastTalks(sim, a);
   const gone = sim.agents.filter(o => o.gone && o.role !== 'child').map(o => `${o.name} (${o.gone === 'dead' ? 'dead' : o.gone})`);
   const others = sim.agents.filter(o => o.role === 'stranger' && !o.gone && o.id !== a.id).map(o => o.name);
   const you = [
@@ -142,12 +144,13 @@ function chatSystemQ(sim, cat, a, { where, turns }) {
     `Your temper: ${describeDisposition(d)}.${alignmentText(d) ? ' ' + alignmentText(d) : ''}`,
     `How you talk: ${voiceOf(d)}.${ageVoice(a.age) ? ' ' + ageVoice(a.age) : ''}`,
     `How you take how others speak: ${reactionsOf(d)}`,
-    `Your views: ${held}.`,
+    look ? '' : `Your views: ${held}.`,
     loreOf(a)?.private ? `Kept to yourself (it shows only in your manner, you never say it): ${loreOf(a).private}` : '',
     mind ? `Your life now: ${mind}` : '',
     familiarText(sim, a.id),
     past ? `Your past talks with this stranger:\n${past}` : '',
-    knownText(sim, a.id) && !MIND.on ? `What you know has happened lately: ${knownText(sim, a.id)}.` : '',
+    knownText(sim, a.id) && !MIND.on && !look ? `What you know has happened lately: ${knownText(sim, a.id)}.` : '',
+    look && recall ? `What comes to mind just now:\n${recall}` : '',
     talk.length ? `Talk you have heard lately:\n${talk.join('\n')}` : '',
     `On your mind: ${WORRY[a.role] || WORRY.farmer}.`,
   ].filter(Boolean).map((t, i) => i ? asYou(t) : t);
@@ -167,8 +170,8 @@ function chatSystemQ(sim, cat, a, { where, turns }) {
   ].filter(Boolean).join('\n\n').replace(/\n\n(?!#)/g, '\n');
 }
 
-export function chatSystem(sim, cat, a, { where, turns }) {
-  if (CHATSTYLE.v === 'q') return chatSystemQ(sim, cat, a, { where, turns });
+export function chatSystem(sim, cat, a, { where, turns, recall = null }) {
+  if (CHATSTYLE.v === 'q') return chatSystemQ(sim, cat, a, { where, turns, recall });
   const d = towardYou(sim, a.id);   // (as they are toward you: familiar.js)
   const kin = sim.agents.filter(o => o.family === a.family && o.id !== a.id && !o.gone).map(o => `${first(o)} (${o.role})`), ties = kinText(sim.agents, a);
   const role = a.role === 'child' ? 'a child' : a.role === 'farmer' ? 'a farmer' : `the village ${a.role}`;

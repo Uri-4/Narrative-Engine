@@ -190,7 +190,8 @@ export function voiceWeight(sim, id) {
 }
 
 // ── what a villager's goal and mood add to their prompt
-export function mindText(sim, a) {
+// (lookup.js: with memory false, what they remember comes by what the moment calls for, not as a block)
+export function mindText(sim, a, { memory = true } = {}) {
   const fond = [sanityText(sim, a), drinkText(a), fondText(sim, a), matchNudge(sim, a)].filter(Boolean).join(' ');   // (sanity.js first: it colours the rest)   // (drink: a plain fact, drink.js)   // (fondness, what a match could mean: with or without minds)
   if (!MIND.on) return fond;
   const m = mindOf(sim, a.id), out = fond ? [fond] : [];
@@ -214,7 +215,7 @@ export function mindText(sim, a) {
   if (ambitionText(sim, a)) out.push(ambitionText(sim, a));   // what they want from life, as their dreams have put it (dreams.js)
   if (sim.foodText) out.push(sim.foodText(a));   // their household's grain, the food-rent, their hunger, the village's (food.js)
   if (sim.authText?.(a)) out.push(sim.authText(a));   // a grudge they bear for a threat (authority.js)
-  if (m.memory.length) out.push(`Lately: ${memText(sim, m)}`);
+  if (memory && m.memory.length) out.push(`Lately: ${memText(sim, m)}`);
   const known = knownText(sim, a.id);
   if (known) out.push(`What you know has happened: ${known}.`);
   const facts = factsText(sim, a.id);

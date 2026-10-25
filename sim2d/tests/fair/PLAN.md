@@ -87,3 +87,18 @@ stance toward them, how sure, and the statement it makes, or none).
 - **Is the form right?** On the bundled lines: the form's statement against the sim's extractor, line by line (both a claim, both
   none, one only); 30 lines marked by hand, form hidden, then compared.
 - Models: qwen3.5:4b (makers' sampling), qwen2.5:7b. The 3B plain as the baseline for the lines.
+
+## Lookup when relevant (Uri, 26 Oct, approved to TEST). Written before running
+
+`lookup.mjs`, qwen3.5:4b on its own prompt ('q', makers' sampling), the village of seed 11. Each case answered twice: the prompt as
+now (fixed blocks: views, memories, talk heard lately, past talks) and with lookup (lookup.js: the character fixed, what they know
+pulled for the moment: by who, by kind of moment, by meaning; top 6).
+- **Planted** (the right memory brought up unasked; a reply counts if it carries the planted thing, by fixed words written here):
+  a debt the stranger owes, asked "about that bread the other day" (/owe|two coin|coin/); a blow the villager saw, asked what they saw by
+  the mill (/struck|hit|Godwin|blow/); a view that Aldred cheats at the scales, asked if Aldred is honest (/cheat|scale/); the stranger's
+  build and mark, asked "do I look like a soldier to you?" (/tall|broad|shoulder|scar|burn/); a cow lost at the ford, asked about trouble
+  with animals (/cow|ford/). **Controls**, nothing to bring up: the debtor asked the way to the chapel (must not match /owe|coin/), the
+  witness asked about the ale (must not match /struck|Godwin|blow/).
+- **The 24 held-out chat cases**: prompt length, seconds a reply, and the sim's extractor (the 3B) on each reply: claims found, and how
+  many name someone of the village.
+- Small run first (3 cases each), under timeout.
