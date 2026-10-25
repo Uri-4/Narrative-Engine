@@ -77,6 +77,7 @@ export const MOG = {
     };
 
     return {
+      save: () => ({ st }), load: () => {},   // (snapshot.js: what the closure holds, kept and put back)
       seed(i, claim, strength) { observe(S(i, claim.topic), claim.value, p.minVar.value, strength); },
       exchange(from, to, topic) {
         const modes = S(from, topic);

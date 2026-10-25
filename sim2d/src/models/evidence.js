@@ -93,6 +93,7 @@ export const EVIDENCE = {
     };
 
     return {
+      save: () => ({ now, st, lift, told }), load: v => { now = v.now; },   // (snapshot.js: what the closure holds, kept and put back)
       seed(i, claim, strength) { hear(S(i, claim.topic), claim, strength); },
       exchange(from, to, topic) {
         const pile = S(from, topic);

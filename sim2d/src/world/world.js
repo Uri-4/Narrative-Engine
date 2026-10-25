@@ -580,6 +580,7 @@ export function createWorld(sim, opts = {}) {
 
   startAdults();   // (counted now, before anyone dies)
   return {
+    save: () => ({ rng, player }), load: v => { player = v.player; },   // (snapshot.js: what the closure holds, kept and put back)
     tick(t) {
       if (!WORLD.on) return;
       creatures(t); people(t); leavers(); population(t); burials(t);

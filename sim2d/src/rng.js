@@ -10,6 +10,7 @@ export function makeRng(seed) {
   };
   return {
     next,
+    save: () => a, load: v => { a = v >>> 0; },   // (snapshot.js: its place in the sequence, kept and put back)
     range: (lo, hi) => lo + (hi - lo) * next(),
     int: n => Math.floor(next() * n),
     pick: arr => arr[Math.floor(next() * arr.length)],

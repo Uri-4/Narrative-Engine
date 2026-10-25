@@ -300,5 +300,5 @@ export function createVillage(map, seed, pop = {}) {
 
   // world version: a world module can steer someone (a deed, fleeing, leaving) by setting a.steer = { tile } or { building };
   // it overrides their schedule while set
-  return { agents, tick, rng, setGoal };
+  return { agents, tick, rng, setGoal, save: () => ({ pairLast }), load: () => {} };   // (snapshot.js: what the closure holds, kept and put back)
 }

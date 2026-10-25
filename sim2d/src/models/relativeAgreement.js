@@ -39,6 +39,7 @@ export const RA = {
       };
     };
     return {
+      save: () => ({ st }), load: () => {},   // (snapshot.js: what the closure holds, kept and put back)
       seed(i, claim, strength) {
         const s = S(i, claim.topic);
         s.x = claim.value;

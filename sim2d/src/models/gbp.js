@@ -42,6 +42,7 @@ export const GBP = {
       };
     };
     return {
+      save: () => ({ st }), load: () => {},   // (snapshot.js: what the closure holds, kept and put back)
       seed(i, claim, strength) {
         const s = S(i, claim.topic), prec = strength * p.seedPrec.value;
         s.uEta += prec * claim.value; s.uLam += prec; recompute(s);
