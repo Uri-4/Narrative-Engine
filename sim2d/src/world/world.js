@@ -135,13 +135,15 @@ export function createWorld(sim, opts = {}) {
   function begin(name, id, st) {
     const d = WORLD.deeds[name], kind = st.kind ? Object.keys(WORLD.kinds).find(k => `the ${WORLD.kinds[k].many}` === st.kind) : null;
     const act = { deed: name, lead: id, target: st.person, kind, until: sim.t + d.hours * 60, party: party(id, d.party), kills: 0, started: sim.t, fought: new Set() };
-    for (const k of act.party) sim.agents[k].act = act;
+    for (const k of act.party) { sim.agents[k].act = act; sim.agents[k].wasOn = act; }   // (wasOn: who fled from it and died is still told with it)
   }
   function endAct(act, result, text, extra = {}) {
     for (const k of act.party) { const a = sim.agents[k]; if (a.act === act) { a.act = null; if (a.steer?.key !== 'flee') a.steer = null; a.fight = null; } }   // (a hurt leader keeps running: w10, Hild and Sigeric were killed a minute after their hunts ended)
     const saw = witnessesAt(sim.agents[act.lead]).filter(k => !act.party.includes(k) && k !== act.target);
     return deedDone(sim, act.lead, { result, text, did: act.party.filter(k => !sim.agents[k].gone || k === act.lead), to: act.target != null ? [act.target] : [], saw, ...extra });
   }
+  // those of the party killed on it, but the one the text is already about
+  const fallenText = (act, but) => { const f = (act.fallen || []).filter(k => k !== but).map(k => sim.agents[k].name); return f.length ? `; ${f.join(' and ')} ${f.length > 1 ? 'were' : 'was'} killed on it` : ''; };
   const witnessesAt = (a, r = 6) => present().filter(o => a.inside ? o.inside === a.inside : !o.inside && dist(o, a) <= r).map(o => o.id);
 
   // ── bodies
@@ -197,9 +199,15 @@ export function createWorld(sim, opts = {}) {
     }
     sim.removeAgent(b.id, 'dead');
     for (const o of sim.agents) if (o.fight === b) o.fight = null;
+    // (Uri, 25 Oct: hunters dying "should influence future hunt planning") who fell on a deed is told with it: in the deed's news, the
+    // memories of those who went, and the death's own news, where the planner reads what has happened; whether they hunt again is theirs
+    // (the trace: Wynflaed, hurt, fled the hunt and was killed by the hogs; w10: Hild and Sigeric a minute after their hunts ended)
+    const was = b.act || (b.wasOn && sim.t <= b.wasOn.until + 60 ? b.wasOn : null);
+    const on = was?.deed === 'hunt' ? `, on a hunt${was.lead === b.id ? ' they led' : ` led by ${sim.agents[was.lead].name}`}` : '';
+    if (was) (was.fallen ||= []).push(b.id);
     // a deed whose leader fell is over (seed-24 test hunt: Aldred died leading it and it never ended)
-    if (b.act?.lead === b.id) endAct(b.act, 'the leader fell', `${b.name} fell, and the rest gave it up`);
-    const text = by?.kind ? `${b.name} was killed by the ${what}` : by ? `${b.name} was killed by ${by.name}` : cause === 'hunger' ? `${b.name} starved` : cause === 'old age' ? `${b.name} died of old age` : `${b.name} died of the sickness`;
+    if (b.act?.lead === b.id) endAct(b.act, 'the leader fell', `${b.name} fell, and the rest gave it up${fallenText(b.act, b.id)}`);
+    const text = by?.kind ? `${b.name} was killed by the ${what}${on}` : by ? `${b.name} was killed by ${by.name}` : cause === 'hunger' ? `${b.name} starved` : cause === 'old age' ? `${b.name} died of old age` : `${b.name} died of the sickness`;
     const saw = witnessesAt(b, 8), kin = sim.agents.filter(o => !o.gone && o.family === b.family).map(o => o.id), told = MIND.kinHear ? kin : [];
     const e = record(sim, { kind: 'death', level: 'goal', text, who: [b.id, ...(killer ? [killer.id] : [])],
       known: { ...Object.fromEntries(told.map(k => [k, 'heard'])), ...Object.fromEntries(saw.map(k => [k, 'saw it'])), ...(killer ? { [killer.id]: 'did it' } : {}) } });
@@ -401,7 +409,7 @@ export function createWorld(sim, opts = {}) {
       if (!prey || t > act.until || lead.hp <= WORLD.people.flee * WORLD.people.hp) {
         const n = act.kills, others = here.length - 1;
         return endAct(act, n ? `killed ${n}` : 'killed none', `${lead.name}${others ? ` and ${others} other${others > 1 ? 's' : ''}` : ''} hunted the ${k.many}` +
-          (n ? ` and killed ${n}` : prey ? ', and came back with nothing' : '') + (lead.hp <= WORLD.people.flee * WORLD.people.hp ? `, and ${lead.name.split(' ')[0]} was hurt` : ''),
+          (n ? ` and killed ${n}` : prey ? ', and came back with nothing' : '') + (lead.hp <= WORLD.people.flee * WORLD.people.hp ? `, and ${lead.name.split(' ')[0]} was hurt` : '') + fallenText(act),
           { question: `Will the ${k.many} be the end of the crops?` });
       }
       for (const o of here) if (!o.fight || o.fight.dead || o.fight.state === 'hidden') { o.fight = prey; o.inside && (o.steer = { key: 'fight', tile: tileOf(prey) }); }

@@ -57,7 +57,7 @@ console.log('a hunt (a deed, for any goal)');
   check('hogs died, or the hunters were hurt (they fight back)', s.creatures.some(c => c.dead) || [lead, m1, m2].some(x => x.hp < 30)); }
 
 { // many hunts: one rarely takes the whole herd, and most hunters come home (w5/w6: 3 of 4 hogs in one hunt; 3 of 4 hunters dead)
-  const kills = [], dead = [];
+  const kills = [], dead = []; let told1 = true, sample = '';
   for (let seed = 1; seed <= 8; seed++) {
     const s = new Sim({ seed, scenario: LORE_RICH }); s.world = createWorld(s); while (s.t < 12 * 60) s.step();
     const P = adults(s).slice(0, 4), [lead] = P;
@@ -67,9 +67,13 @@ console.log('a hunt (a deed, for any goal)');
     mindOf(s, lead.id).goal.step = st; DEEDS.hunt.begin(s, lead.id, st);
     for (let i = 0; i < 7 * 60 && st.status !== 'done'; i++) s.step();
     kills.push(s.creatures.filter(c => c.dead).length); dead.push(P.filter(x => x.gone).length);
+    const told = s.ledger.filter(e => e.kind === 'hunt' || (e.kind === 'death' && /on a hunt/.test(e.text))).map(e => e.text).join(' | ');
+    for (const x of P.filter(x => x.gone)) { told1 &&= told.includes(x.name); if (!sample && x.gone) sample = told; }
   }
   check('8 hunts: none takes the whole herd', kills.every(n => n < WORLD.start.boar), kills.join(' '));
-  check('...and hunters mostly live (at most 1 dead in 4 hunts)', dead.reduce((a, b) => a + b) <= 2, dead.join(' ')); }
+  // (Uri, 25 Oct: hunters dying "should influence future hunt planning", not be tuned away) who fell is told with the hunt, so the
+  // planners who hear of it weigh it; the deaths are shown, not checked
+  check(`...and who fell on a hunt is told with it (dead per hunt: ${dead.join(' ')})`, told1, sample.slice(0, 300)); }
 
 console.log('attack: a killing, and the kin');
 { const s = make(), A = adults(s), lead = A[0], victim = A.find(a => a.family !== lead.family && A.some(k => k !== a && k.family === a.family));
