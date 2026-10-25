@@ -9,12 +9,13 @@ import { mindOf, when } from './minds.js';
 import { chargeOf } from './memes.js';
 import { Dups } from './catalogue.js';
 import { timed } from './calendar.js';
+import { worldParts } from './births.js';
 
 export const LOOKUP = {
   on: false,
-  keep: 6,          // items kept for one reply
+  keep: 8,          // items kept for one reply (26 Oct: 8, with the village's happenings and people in the store too)
   half: 3,          // days for an item's recency to count half
-  meaningAt: 0.62,  // this close in meaning to the line just said to come in by meaning
+  meaningAt: 0.5,   // this close in meaning to the line just said to come in by meaning (26 Oct, the first test: at 0.62 nothing came in)
   // (Uri, 26 Oct: "emergence comes from decentralized agent nodes, not central code": no table of what a kind of moment calls for;
   // relevance from who is there and what is said)
 };
@@ -35,6 +36,13 @@ export function storeOf(sim, cat, a) {
   for (const x of sim.playerTalks?.[a.id] || []) add('talk with the stranger', timed(`On ${when(x.t)}: ${x.text}`, sim.t), x.t, ['player']);
   for (const r of (cat?.talks || []).filter(r => (r.a === a.id || r.b === a.id) && r.dialogue && r.a !== 'player' && r.b !== 'player').slice(-6))
     add('heard said', r.dialogue.split('\n').filter(l => !l.startsWith(a.name.split(' ')[0] + ':')).join(' ').slice(0, 220), r.t, idsIn(sim, r.dialogue));
+  // (Uri, 26 Oct: "move into store") the village's happenings this year, its people, what all say and know: timeless, brought up by
+  // who or by meaning like the rest
+  const W = worldParts(sim);
+  for (const x of W.year) add('village', x, 0, idsIn(sim, x), 0.5);
+  for (const p of W.people) if (p.id !== a.id) add('person', p.text, 0, [p.id], 0.4);
+  for (const x of W.communal) add('village', `What everyone in Ashwick says: ${x}`, 0, idsIn(sim, x), 0.8);
+  for (const x of [...W.common, ...W.facts]) add('village', x, 0, idsIn(sim, x), 0.6);
   // the stranger's looks and state: only ever by meaning, never because the stranger is there (they always are)
   const L = sim.playerLooks || {};
   if (L.age) add('looks', `The stranger looks ${L.age}.`, 0, []);
@@ -60,7 +68,7 @@ export async function recall(sim, cat, a, line, { turns = 0 } = {}) {
   }
   const score = items.map((x, i) => rel[i] * 0.5 ** (Math.max(0, sim.t - x.t) / 1440 / LOOKUP.half) * (0.5 + x.charge));
   // the looks and state carry no time: as fresh as now
-  items.forEach((x, i) => { if (['looks', 'state'].includes(x.kind)) score[i] = rel[i] * (0.5 + x.charge); });
+  items.forEach((x, i) => { if (['looks', 'state', 'village', 'person'].includes(x.kind)) score[i] = rel[i] * (0.5 + x.charge); });
   const keep = items.map((x, i) => [x, score[i]]).filter(([, s]) => s > 0).sort((p, q) => q[1] - p[1]).slice(0, LOOKUP.keep).map(([x]) => x);
   return { text: [...new Set(keep.map(x => x.text))].map(t => `- ${t}`).join('\n'), kept: keep.map(x => x.kind), store: items.length };
 }

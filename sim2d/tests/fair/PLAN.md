@@ -112,3 +112,17 @@ pulled for the moment: by who, by kind of moment, by meaning; top 6).
 - hunger: goals taken up per event (villagers' goals set ÷ ledger events of level 'goal'), by day; what the quiet hours' talk was about,
   trivia or small real stories, with examples (talks in hours with no 'goal' event in the 6 hours before);
 - own judgement: calls a day, communal beliefs, rivals per question (versions and, per holder, stories as they see them).
+
+(26 Oct, Uri: "move into store". After the first lookup test, which made no difference (the prompt barely shrank; by meaning, nothing
+came in at 0.62), the village's happenings, people, what all say and know go to the store too, the meaning bar 0.5, 8 items kept. Run
+again on the same cases: not held-out any more, reported as such.)
+
+## The 4B's bundled form, tuned (26 Oct, Uri: "keep tuning for 4b bundle, I believe it can be done"). Written before tuning
+
+qwen3.5:4b only. Tuning on the village of seed 5 (24 meetings), at most 6 rounds, each round's form kept in tests/fair/forms/; the
+held-out village is seed 13 (seed 11 has been seen), run once at the end with the chosen form, and the 7B's form as it is beside it.
+- **Score for choosing, fixed here**: lines where the form and the sim's extractor agree (both a claim or both none), less the lines
+  where the extractor finds a claim the form left none, less form "about" tags naming no one the line or its statement mentions
+  (by name or by their role word); ties to the earlier round.
+- **Held-out**: the same counts, plus 30 bundled lines marked by hand with the form hidden (is the statement what the line says; is
+  "about" right), then compared; and words a line against the plain talk.

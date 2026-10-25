@@ -365,6 +365,15 @@ export const world = sim => { const common = commonText(sim);   // (worked out o
   // what has happened that nearly everyone knows (the ledger, ledger.js); the rest only those who know it are told
   (common ? `\nWhat everyone knows has happened: ${common}.` : '') +
   (commonFactsText(sim) ? `\nHow things stand, as everyone knows: ${commonFactsText(sim)}.` : ''); };   // (facts.js: the rest only to those who know it)
+// (lookup.js) the world in parts: the setting's head stays in a prompt; this year's happenings, the people, what all say and know go
+// to the store, to be brought up when they bear on the moment
+export function worldParts(sim) {
+  const set = settingNow(sim, sim.scenario.world || oe(WORLD)), cut = set.search(/\bThis year:/), common = commonText(sim), facts = commonFactsText(sim);
+  const sentences = t => t.split(/(?<=[.;])\s+/).map(x => x.trim()).filter(x => x.length > 3);
+  return { head: cut > 0 ? set.slice(0, cut).trim() : set, year: cut > 0 ? sentences(set.slice(cut).replace(/^This year:\s*/, '')) : [],
+    people: sim.scenario.lore ? sim.agents.filter(a => !a.gone && loreOf(a)).map(a => { const k = kinText(sim.agents, a); return { id: a.id, text: `${a.name}: ${loreOf(a).public}${k ? ` (${k})` : ''}.` }; }) : [],
+    communal: sim.communal.map(f => f.label), common: common ? sentences(common) : [], facts: facts ? sentences(facts) : [] };
+}
 const PLACE = { sought: 'where the first of them sought the other out', street: 'in the lane', family: 'at home', tavern: 'in the alehouse', manor: 'at the hall', smithy: 'at the smithy', sermon: 'after the sermon' };
 
 // Freeze both people's temperament + beliefs at the moment they meet, so the sim can keep running

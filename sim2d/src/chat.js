@@ -12,7 +12,7 @@
 //   a stance toward you  - a stranger; wary or warm by temperament, opening up as the talk goes on
 // Security rules are unchanged (llm.js: INPUT_FLAGS / BREAK_SIGNALS).
 import { towardYou, familiarText } from './familiar.js';
-import { heldText, world, first } from './births.js';
+import { heldText, world, first, worldParts } from './births.js';
 import { describeDisposition, alignmentText } from './dispositions.js';
 import { MIN_PER_DAY, kinText, ageVoice, householdWord, sexOf } from './village.js';
 import { generate } from './llm.js';
@@ -156,7 +156,7 @@ function chatSystemQ(sim, cat, a, { where, turns, recall = null }) {
   ].filter(Boolean).map((t, i) => i ? asYou(t) : t);
   return [
     '# Who you are', ...you,
-    '# Ashwick', world(sim).replace(self, '$& (you)'),
+    '# Ashwick', (look ? worldParts(sim).head : world(sim)).replace(self, '$& (you)'),   // (lookup: the rest is in the store)
     gone.length ? `No longer in Ashwick: ${gone.join('; ')}.` : '',
     `The only grown folk you can name: ${sim.agents.filter(o => o.id !== a.id && o.role !== 'child').map(o => o.name).join(', ')}. Anyone else is "a man from the next village", "some trader". Your world is Ashwick and the lands round about; a far place or thing you never heard of is a strange word to you.`,
     '# Now',
