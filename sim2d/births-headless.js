@@ -264,7 +264,7 @@ function youHour() {
   const talks = cat.talks.slice(youTalksSeen); youTalksSeen = cat.talks.length;
   const raised = talks.filter(r => r.a !== 'you' && r.b !== 'you' && r.dialogue && (r.candidates || []).some(c => c.claim && fromPC(sim, c.claim))).map(r => r.a);
   const goals = Object.entries(sim.mind || {}).filter(([, m]) => m.goal && /stranger|blue cloak/i.test(`${m.goal.aim} ${m.goal.target || ''}`)).map(([k]) => +k);
-  const inPlot = (sim.plots || []).filter(p => p.status !== 'over' && p.members?.you).map(p => Object.keys(p.members).length - 1);
+  const inPlot = (sim.plots || []).filter(p => p.status !== 'over' && p.you).map(p => Object.keys(p.members).length - 1);
   youLog.push({ t: sim.t, median: xs[xs.length >> 1] ?? 0, max: xs.at(-1) ?? 0, raised: raised.length, goalsAboutYou: goals.length, withYouInPlots: inPlot.reduce((a, b) => a + b, 0) });
 }
 for (let i = 0; i < days * 1440; i++) {
