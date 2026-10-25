@@ -152,7 +152,8 @@ const INPUT_FLAGS = [
 const noThink = m => /(^|\/)qwen3|deepseek-r1/.test(m || '') ? { think: false } : {};
 async function call(messages, options) {
   try {
-    const data = await post({ model: LLM.model, stream: false, messages, options, ...noThink(LLM.model) }, true);
+    if (LLM.prefix) messages = [{ ...messages[0], content: LLM.prefix + messages[0].content }, ...messages.slice(1)];   // (TEST switches, as generate's)
+    const data = await post({ model: LLM.model, stream: false, messages, options: { ...options, ...(LLM.sample || {}) }, ...noThink(LLM.model) }, true);
     const reply = data.message.content.trim();
     const low = reply.toLowerCase();
     if (BREAK_SIGNALS.some(s => low.includes(s))) return null;

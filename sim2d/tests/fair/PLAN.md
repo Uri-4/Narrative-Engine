@@ -38,3 +38,12 @@ score fixed here:
 
 The chosen variant per model then runs once on the held-out half, and that is the reported result. Faithfulness of the held-out
 rumour claims is marked by hand with model and variant hidden.
+
+## Voicing (added 25 Oct, before running: Uri, "it voiced worse bc the test was tuned for 3b")
+
+`voices.mjs`: 30 villager chats (small talk, questions, grief, fear, a lie to keep, a bribe, a threat, an order, a killing, a child,
+"you're not real", a long talk), through the sim's own reply. Models: llama3.2:3b, qwen3.5:4b, huihui_ai/qwen3.5-abliterated:4b.
+Variants A (as now), B (makers' sampling; repeat penalty off, as both makers advise), D (two worked exchanges about people elsewhere).
+Choice on the even cases by a fixed rule: replies that don't break character ('...'), moralise, narrate, or run past three
+sentences. The odd cases once with the chosen variant, shuffled with the model hidden, marked by hand: in character, keeps the
+stance given, answers what was said. The key is read only after marking.
