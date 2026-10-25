@@ -24,6 +24,7 @@ import { alignmentText } from './dispositions.js';
 import { sanityText } from './sanity.js';
 import { drinkText } from './drink.js';
 import { heftOf, isLord } from './lord.js';
+import { STAND, standingIn } from './standing.js';
 import { MEME, planCharge, pull, chargeLook, progressPull, moodPull } from './memes.js';
 import { CURIOUS } from './curiosity.js';
 // (curiosity.js, PROPOSED) the planner may name you, the player, as the one a talk step goes to: they come to you at a player turn
@@ -156,13 +157,18 @@ export const remember = (sim, id, text) => { const m = mindOf(sim, id); m.memory
 // their meetings are voiced, their planner thinks it through (MIND.deliberate) and remembers more; those they ask are
 // told they have a following, hearers join more readily, an undecided answer may tip to yes; they take more setbacks.
 // PLACEHOLDER weights
-export function standingOf(sim, id) {
+export function standingOf(sim, id, viewer) {
   const g = sim.mind?.[id]?.goal;
-  if (!g || g.strength < 0.5) return 0;
-  const plot = g.plot && sim.plots?.find(p => p.id === g.plot);
-  if (plot && plot.members[id]?.part !== 'started it') return 0;
-  const members = plot ? Object.keys(plot.members).length : 1, days = (sim.t - (g.t ?? sim.t)) / 1440;
-  return Math.min(1, 0.3 * g.strength + 0.3 * Math.min(1, (members - 1) / 4) + 0.25 * Math.min(1, days / MIND.standingDays) + Math.min(0.3, sim.influence?.[id] || 0));
+  const plot = g?.plot && sim.plots?.find(p => p.id === g.plot);
+  const leads = g && g.strength >= 0.5 && (!plot || plot.members[id]?.part === 'started it');
+  if (!STAND.on) {
+    if (!leads) return 0;
+    const members = plot ? Object.keys(plot.members).length : 1, days = (sim.t - (g.t ?? sim.t)) / 1440;
+    return Math.min(1, 0.3 * g.strength + 0.3 * Math.min(1, (members - 1) / 4) + 0.25 * Math.min(1, days / MIND.standingDays) + Math.min(0.3, sim.influence?.[id] || 0));
+  }
+  // (Uri, 25 Oct: relational) in a viewer's eyes, from the deeds of theirs they know and the following they know of (standing.js);
+  // no viewer: the village's
+  return standingIn(sim, id, viewer, leads ? { g, plot, standingDays: MIND.standingDays, aware: v => !!plot?.topic && !!lensOf(sim).inst.view(v, plot.topic).dominant } : null);
 }
 // a moment in a memory: a mark, worded from whenever it's read (calendar.js: "yesterday evening", "on Tuesday"), never "day N"
 export const when = t => at(t);
@@ -276,7 +282,7 @@ export function stepNow(sim, a, other) {
   if (theirs?.step?.status === 'open' && theirs.step.move === 'convince' && theirs.step.person === a.id)
     // context only: they answer by the usual rules (an instruction to answer plainly yes or no was the user's call against, 16 Oct)
     return `${first(other)} has come to convince you to join them: ${theirs.aim}.` + (theirs.target ? ` Joining would set you against ${theirs.target}.` : '') +
-      (standingOf(sim, other.id) >= 0.4 ? ` ${first(other)} has a following now; people have been listening to them.` : '');
+      (standingOf(sim, other.id, a.id) >= 0.4 ? ` ${first(other)} has a following now; people have been listening to them.` : '');
   return '';
 }
 // the extra pull a goal gives its question when choosing what to talk about (sim.chooseTopic)

@@ -65,9 +65,10 @@ const mostInvolved = (sim, f, ids) => ids.map(k => [k, involvement(sim, f, k), h
 
 // the leader's sway, 0..1: their share of the members' involvement with its beliefs (one who does all the talking: 1), and their
 // standing (minds.js: leading a strong plot, a following, the village taking up their beliefs), whichever is more
-function swayOf(sim, f, L, ids) {
+// (Uri, 25 Oct: relational) the standing is as member k sees the leader
+function swayOf(sim, f, L, ids, k) {
   const all = ids.reduce((s, k) => s + involvement(sim, f, k), 0);
-  return Math.max(all > 0 ? involvement(sim, f, L) / all * Math.min(ids.length, 4) / 4 : 0, standingOf(sim, L));   // (a share among few means less: ×n/4 up to 4)
+  return Math.max(all > 0 ? involvement(sim, f, L) / all * Math.min(ids.length, 4) / 4 : 0, standingOf(sim, L, k));   // (a share among few means less: ×n/4 up to 4)
 }
 // a member's give to the leader's word on a belief, 0..1: loyalty to those above them and credulity, less how firmly they hold a
 // view of their own on that question that isn't the leader's
@@ -200,14 +201,14 @@ export function factionLook(sim, opts = {}) {
     // steering: the leader's own ideological beliefs press on each member, and their goal pulls them, by sway × give
     f.word = [];
     if (f.leader != null) {
-      const L = f.leader, sway = swayOf(sim, f, L, ids);
+      const L = f.leader, sway = k => swayOf(sim, f, L, ids, k);
       f.word = sim.topics.filter(t => !t.open).map(t => lensOf(sim).inst.view(L, t.id)).filter(v => v.dominant).map(v => familyOf(cat, v.dominant))
         .filter(r => sim.ideal?.[r] && !f.creed.includes(r) && !sim.baseClaims.get(r)?.gone);
       const g = mindOf(sim, L).goal;
       for (const k of ids) if (k !== L) {
-        for (const r of f.word) sim.whisper(k, r, sway * giveOf(sim, k, r) * MIND.newsWitness, 'the leader said so');
+        for (const r of f.word) sim.whisper(k, r, sway(k) * giveOf(sim, k, r) * MIND.newsWitness, 'the leader said so');
         if (g && g.strength >= MIND.goalFloor && !mindOf(sim, k).goal)
-          nudge(sim, k, { aim: g.aim, why: `${sim.agents[L].name}, who leads you, means to ${g.aim}`, event: true, from: g.from, topic: g.topic, group: true, drive: sway * giveOf(sim, k, g.from) * g.strength });
+          nudge(sim, k, { aim: g.aim, why: `${sim.agents[L].name}, who leads you, means to ${g.aim}`, event: true, from: g.from, topic: g.topic, group: true, drive: sway(k) * giveOf(sim, k, g.from) * g.strength });
       }
     }
     stand(sim, f);
