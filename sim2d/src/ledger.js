@@ -20,7 +20,7 @@ export const LEDGER = {
   kindBar: { death: 0.2, drive_out: 0.25, sickness: 0.3, outcome: 0.4, power: 0.15, 'refused order': 0.4, faction: 0.6 },   // (authority.js: who carries out whose word is setting at 15%, PLACEHOLDER)
   doerSeen: 0.5,   // a killing's or an attack's doer is named in the setting only if this share of adults saw it (Uri: the intrigue). PLACEHOLDER
   tier2Bar: 0.15,  // ...and anything that befalls a tier 2 character (Uri, 21 Oct: "not the lord only: tier 2 characters, the
-                   // player too"): one of tier2Roles, or the player ('you'), is in it
+                   // player too"): one of tier2Roles, or the player ('player'), is in it
   tier2Roles: ['lord', 'priest'],   // (Uri, 21 Oct: "tier 2 is lord, priest, player")
   intensity: { harm: 0.5, size: 0.3, days: 0.2, fullSize: 0.33, fullDays: 5 },   // what makes an entry intense, and when each counts in full
   recent: 3,       // days an entry stays in a villager's "what you know has happened"
@@ -42,7 +42,7 @@ export const LEDGER = {
   renewDays: 2,    // ...an older one whose news was passed on this lately is in full again
 };
 
-// by: who did it, the player ('you') among them, where `who` leaves the player out (standing.js: a deed counts for its doers)
+// by: who did it, the player ('player') among them, where `who` leaves the player out (standing.js: a deed counts for its doers)
 export function record(sim, { kind, level = 'step', text, who = [], claim = null, goal = null, cause = null, after = null, known = {}, harm = false, by = null }) {
   sim.ledger ||= [];
   const e = { id: `L${sim.ledger.length + 1}`, t: sim.t, kind, level, text, who, claim, goal, cause, after, known: {}, ...(harm ? { harm } : {}), ...(by ? { by } : {}) };
@@ -104,7 +104,7 @@ export function intensityOf(sim, e) {
   return Math.min(1, I.harm * !!(e.harm || e.kind === 'death') + I.size * Math.min(1, size / I.fullSize) + I.days * Math.min(1, days / I.fullDays));
 }
 export const barOf = (sim, e) => Math.min(LEDGER.common - (LEDGER.common - LEDGER.commonIntense) * intensityOf(sim, e), LEDGER.kindBar[e.kind] ?? 1,
-  e.who.some(i => i === 'you' || LEDGER.tier2Roles.includes(sim.agents[i]?.role)) ? LEDGER.tier2Bar : 1);
+  e.who.some(i => i === 'player' || LEDGER.tier2Roles.includes(sim.agents[i]?.role)) ? LEDGER.tier2Bar : 1);
 // (22 Oct sweep: the dead and the driven out were counted among those who know it, against a bar of the living, so in a run with
 // deaths an event reached the setting with fewer of the living knowing it than the bar asks)
 // (Uri, 22 Oct: the setting is permeable) a secret kept by those who know it doesn't make it common knowledge

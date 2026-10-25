@@ -11,9 +11,9 @@ await freshChat(s, a, hist);
 hist.push({ role: 'user', content: `${A}, I ask you plainly: will you marry me?` }, { role: 'assistant', content: 'I hardly know you, stranger. Ask me again when you have a roof over your head.' },
   { role: 'user', content: 'Then I will buy the empty house by the brook.' }, { role: 'assistant', content: "Do that, and we'll talk." });
 while (s.t < 620) s.step(); await freshChat(s, a, hist);
-check(hist.length === 4 && !s.youTalks?.[a.id], 'twenty minutes later: the same talk');
+check(hist.length === 4 && !s.playerTalks?.[a.id], 'twenty minutes later: the same talk');
 while (s.t < 700) s.step(); await freshChat(s, a, hist);
-const kept = s.youTalks?.[a.id]?.[0]?.text || '';
+const kept = s.playerTalks?.[a.id]?.[0]?.text || '';
 check(hist.length === 0 && /marr|wed/i.test(kept) && /house|roof/i.test(kept), `over an hour later: kept as "${kept}"`);
 const line = chatSystem(s, cat, a, { where: 'by the well', turns: 0 }).split('\n\n').find(p => p.startsWith('Your past talks')) || '';
 check(/marr|wed/i.test(line) && !new RegExp(`\\b${A}\\b`).test(line), `in their next chat prompt, their name as "you": ${line.split('\n')[1]}`);

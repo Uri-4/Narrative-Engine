@@ -24,8 +24,8 @@ const whereOf = a => a.inside ? PLACES[a.inside.kind] || `in the ${a.inside.kind
 function overheard(sim, cat) {
   const since = sim.playSeen ?? -1, att = sim.attention || {}, fam = id => cat.entries.get(id)?.family ?? id;
   sim.playSeen = sim.t;
-  return cat.talks.filter(r => r.t > since && r.a !== 'you' && r.b !== 'you').flatMap(r => (r.candidates || [])
-    .filter(c => c.claim && att[fam(c.claim)] && c.by !== 'you' && sim.agents[c.by])
+  return cat.talks.filter(r => r.t > since && r.a !== 'player' && r.b !== 'player').flatMap(r => (r.candidates || [])
+    .filter(c => c.claim && att[fam(c.claim)] && c.by !== 'player' && sim.agents[c.by])
     .map(c => `${sim.agents[c.by].name} to ${sim.agents[c.by === r.a ? r.b : r.a]?.name}: "${c.label}"`)).slice(-5);
 }
 // what became of the stories you touched: each meme family you engaged with, how many hold it, who it nudges, the goals and
@@ -48,12 +48,12 @@ export function playState(sim, cat, n, last) {
   return { turn: n, time: `day ${Math.floor(sim.t / 1440)} ${String(Math.floor(sim.t / 60) % 24).padStart(2, '0')}:${String(sim.t % 60).padStart(2, '0')}`,
     people: sim.agents.filter(a => !a.gone && a.role !== 'child').map(a => `${a.name} (${a.role}), ${whereOf(a)}`),
     setting: commonText(sim), saying: top, plots: live.map(p => `${p.aim} (${Object.keys(p.members).length})`),
-    factions: factionsShown(sim, 'you').map(f => `${f.name}${f.leader ? '' : ' (no leader)'}: ${[f.core, ...f.creed].join('; ')} (${f.members.length})`), attention: sim.attention || {},
+    factions: factionsShown(sim, 'player').map(f => `${f.name}${f.leader ? '' : ' (no leader)'}: ${[f.core, ...f.creed].join('; ')} (${f.members.length})`), attention: sim.attention || {},
     overheard: overheard(sim, cat), yours: yourStories(sim, cat), last,
     // (Uri, 24 Oct: the Haiku run, lord of Ashwick and sons) your household and who holds the lord's powers, as anyone would know it
-    you: { wife: sim.youSpouse != null ? sim.agents[sim.youSpouse]?.name : null, children: sim.agents.filter(a => a.parents?.includes('you') && !a.gone).map(a => `${a.name} (${sexOf(a) === 'm' ? 'son' : 'daughter'})`),
-      expecting: sim.youSpouse != null && !!sim.agents[sim.youSpouse]?.pregnant },
-    powers: Object.fromEntries(Object.keys(AUTH.powers).map(k => [AUTH.powers[k].text, (h => h === 'you' ? 'you' : h == null ? 'no one' : sim.agents[h]?.name)(holderOf(sim, k))])) };
+    you: { wife: sim.playerSpouse != null ? sim.agents[sim.playerSpouse]?.name : null, children: sim.agents.filter(a => a.parents?.includes('player') && !a.gone).map(a => `${a.name} (${sexOf(a) === 'm' ? 'son' : 'daughter'})`),
+      expecting: sim.playerSpouse != null && !!sim.agents[sim.playerSpouse]?.pregnant },
+    powers: Object.fromEntries(Object.keys(AUTH.powers).map(k => [AUTH.powers[k].text, (h => h === 'player' ? 'player' : h == null ? 'no one' : sim.agents[h]?.name)(holderOf(sim, k))])) };
 }
 // opts.hold (Uri, 22 Oct: the sim doesn't pause for the player): the villager stays where they are, in no other talk, until the chat ends
 export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180, opts = {}) {
@@ -65,7 +65,7 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180, opts 
   const c = whoComes(sim, cat, x => x.busy > 0 && x.talkingWith >= 0 || !!x.steer || !!x.fight || !!x.leaving);
   if (c) {
     const a = sim.agents[c.id], hist = chats.get(a.id) || []; chats.set(a.id, hist); await freshChat(sim, a, hist);
-    if (opts.hold) { a.busy = 1e9; a.talkingWith = 'you'; }
+    if (opts.hold) { a.busy = 1e9; a.talkingWith = 'player'; }
     const says = await villagerReply(a, chatSystem(sim, cat, a, { where: whereOf(a), turns: hist.length / 2 }), hist, comeNote(sim, c)); lap('came');
     noteCame(sim, a.id);
     if (says && says !== '...') came = { id: a.id, by: a.name, says, why: c.why, step: !!c.step };
@@ -82,7 +82,7 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180, opts 
   if (came && !mv.to && mv.say) mv.to = came.by;   // (said with no one named: to the one who came up)
   const a0 = !mv.quit && !mv.pass && mv.to && sim.agents.find(x => !x.gone && (x.name === mv.to || x.name.split(' ')[0] === mv.to || x.role === mv.to));   // (or by role: the same move on any seed)
   if (came && a0?.id !== came.id) {   // you left them unanswered
-    const x = sim.agents[came.id]; if (opts.hold && x.talkingWith === 'you') { x.busy = 0; x.talkingWith = -1; }
+    const x = sim.agents[came.id]; if (opts.hold && x.talkingWith === 'player') { x.busy = 0; x.talkingWith = -1; }
     remember(sim, came.id, `On ${when(sim.t)} you went up to the stranger in the blue cloak, who ${a0 ? `turned to ${a0.name} instead` : 'gave you no answer'}.`);
   }
   const cameSaid = came && a0?.id === came.id ? [{ you: '', them: came.says, left: false, claims: [], came: true }] : [];
@@ -97,7 +97,7 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180, opts 
   }
   const hist = chats.get(a.id) || []; chats.set(a.id, hist); await freshChat(sim, a, hist);   // (a talk long over: kept as their memory of it)
   const said = [...cameSaid];
-  if (opts.hold) { a.busy = 1e9; a.talkingWith = 'you'; }
+  if (opts.hold) { a.busy = 1e9; a.talkingWith = 'player'; }
   try {
   for (const text of [].concat(mv.say || [])) {
     T.at = Date.now(); const [off, force] = await Promise.all([takeOffence(sim, a, text, hist), readForce(sim, a, text).catch(() => null)]), tone = toneNote(text, towardYou(sim, a.id)); lap('offence');
@@ -120,6 +120,6 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180, opts 
   for (const c of rec?.candidates || []) { const k = Math.max(0, ends.findIndex(e => (c.line || 1) <= e));
     said[Math.min(k, said.length - 1)]?.claims.push(`${c.outcome}: ${c.label}${c.outcome === 'unsaid' ? ` [${c.why}]` : c.quote ? `  ← "${c.quote}"` : ''}`); }
   if (cameSaid.length && came.step) stepWithYou(sim, a.id, said.filter(x => x.you).map(x => x.you).join(' '));   // (their step was to come to you)
-  } finally { if (opts.hold && a.talkingWith === 'you') { a.busy = 0; a.talkingWith = -1; } }
+  } finally { if (opts.hold && a.talkingWith === 'player') { a.busy = 0; a.talkingWith = -1; } }
   return { to: a.name, said, ...(cameSaid.length ? { came: true } : {}), familiarity: +familiarity(sim, a.id).toFixed(2), timing: Object.fromEntries(['came', 'waitMove', 'offence', 'reply', 'hear'].map(k => [k, +((T[k] || 0) / 1000).toFixed(1)])) };
 }

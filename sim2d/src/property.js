@@ -7,7 +7,7 @@
 //    be stale (an owner dead) or wrong (a bribe). A house whose owner, as written, is dead or gone, or none, is empty: anyone may
 //    move in, and anyone may ask the steward to write it to them.
 //  - coin: a household's store holds coin beside its grain (food.js houses[family].coin); each person carries their own
-//    (a.inv: coin, grain, items; the stranger's: sim.youInv). A sale gives the buyer a deed (an item).
+//    (a.inv: coin, grain, items; the stranger's: sim.playerInv). A sale gives the buyer a deed (an item).
 //  - selling: the owner decides in character whether to sell at the price; the deed goes to the buyer. The book changes only when the
 //    steward writes it: the buyer goes to the steward with what they have (the deed, who saw the sale, what the book says, coin if
 //    they offer it), and the steward, a careful keeper who wants proof, decides in character. A bribe taken is a secret of the
@@ -21,13 +21,13 @@ import { sexOf } from './village.js';
 
 export const PROP = {
   on: true,
-  coin: { household: 22, steward: 40, lord: 150, person: 3, you: 30 },   // to start with (a household's savings just buy a house)
+  coin: { household: 22, steward: 40, lord: 150, person: 3, player: 30 },   // to start with (a household's savings just buy a house)
   housePrice: 24,     // coin a house sells for
   bribe: 10,          // coin offered the steward with a claim, when one is offered
 };
 const first = a => a.name.split(' ')[0];
-const nameOf = (sim, id) => id === 'you' ? 'the stranger in the blue cloak' : sim.agents[id]?.name ?? 'no one';
-const houseName = (sim, b) => { const r = (sim.book?.[b.id]?.owner); return b.kind === 'house' ? `the house ${r != null && r !== 'you' && sim.agents[r] ? `of ${nameOf(sim, r)}` : 'by the ' + (b.door % sim.map.W < sim.map.W / 2 ? 'west' : 'east') + ' road'}` : `the ${b.kind === 'manor' ? 'hall' : b.kind === 'tavern' ? 'alehouse' : b.kind}`; };
+const nameOf = (sim, id) => id === 'player' ? 'the stranger in the blue cloak' : sim.agents[id]?.name ?? 'no one';
+const houseName = (sim, b) => { const r = (sim.book?.[b.id]?.owner); return b.kind === 'house' ? `the house ${r != null && r !== 'player' && sim.agents[r] ? `of ${nameOf(sim, r)}` : 'by the ' + (b.door % sim.map.W < sim.map.W / 2 ? 'west' : 'east') + ' road'}` : `the ${b.kind === 'manor' ? 'hall' : b.kind === 'tavern' ? 'alehouse' : b.kind}`; };
 export const houseLabel = houseName;
 // the head of a household: its eldest grown man, else its eldest grown one (PLACEHOLDER)
 const headAmong = list => [...list].sort((a, b) => ((sexOf(b) === 'm') - (sexOf(a) === 'm')) || ((b.age ?? 0) - (a.age ?? 0)))[0] || null;
@@ -44,24 +44,24 @@ export function setupProperty(sim) {
   for (const [fam, h] of Object.entries(sim.food?.houses || {})) h.coin ??= PROP.coin.household + (sim.agents.some(a => a.family === fam && a.role === 'steward') ? PROP.coin.steward : 0);
   if (sim.food?.hall) sim.food.hall.coin ??= PROP.coin.lord;
   for (const a of sim.agents) a.inv ??= { coin: PROP.coin.person, grain: 0, items: [] };
-  sim.youInv ??= { coin: PROP.coin.you, grain: 0, items: [] };
+  sim.playerInv ??= { coin: PROP.coin.player, grain: 0, items: [] };
   registerPropertyDeeds();
 }
-export const ownerOf = (sim, b) => { const o = sim.book?.[b.id]?.owner; return o == null || (o !== 'you' && sim.agents[o]?.gone) ? null : o; };   // (null: empty)
+export const ownerOf = (sim, b) => { const o = sim.book?.[b.id]?.owner; return o == null || (o !== 'player' && sim.agents[o]?.gone) ? null : o; };   // (null: empty)
 export const isEmpty = (sim, b) => b.kind !== 'chapel' && !!sim.book?.[b.id] && ownerOf(sim, b) == null;
 const steward = sim => sim.agents.find(a => !a.gone && a.role === 'steward');
-const purse = (sim, id) => id === 'you' ? sim.youInv : sim.agents[id]?.inv;
+const purse = (sim, id) => id === 'player' ? sim.playerInv : sim.agents[id]?.inv;
 // what one can pay with: their own purse and, for a villager, their household's coin
-const canPay = (sim, id, n) => (purse(sim, id)?.coin || 0) + (id !== 'you' ? sim.food?.houses?.[sim.agents[id].family]?.coin || 0 : 0) >= n;
+const canPay = (sim, id, n) => (purse(sim, id)?.coin || 0) + (id !== 'player' ? sim.food?.houses?.[sim.agents[id].family]?.coin || 0 : 0) >= n;
 function pay(sim, from, to, n) {
-  let left = n; const p = purse(sim, from), h = from !== 'you' ? sim.food?.houses?.[sim.agents[from]?.family] : null;
+  let left = n; const p = purse(sim, from), h = from !== 'player' ? sim.food?.houses?.[sim.agents[from]?.family] : null;
   const take = s => { const k = Math.min(s?.coin || 0, left); if (s) s.coin -= k; left -= k; };
   take(p); take(h);
-  const into = to === 'you' ? sim.youInv : sim.food?.houses?.[sim.agents[to]?.family] || sim.agents[to]?.inv; if (into) into.coin = (into.coin || 0) + n - left;
+  const into = to === 'player' ? sim.playerInv : sim.food?.houses?.[sim.agents[to]?.family] || sim.agents[to]?.inv; if (into) into.coin = (into.coin || 0) + n - left;
   return left === 0;
 }
 // those who'd care that the book took this house from them: the owner as written, and their kin
-const careOf = (sim, owner) => owner == null || owner === 'you' ? [] : [owner, ...sim.agents.filter(o => !o.gone && o.role !== 'child' && o.id !== owner && o.family === sim.agents[owner]?.family).map(o => o.id)].filter(k => !sim.agents[k]?.gone);
+const careOf = (sim, owner) => owner == null || owner === 'player' ? [] : [owner, ...sim.agents.filter(o => !o.gone && o.role !== 'child' && o.id !== owner && o.family === sim.agents[owner]?.family).map(o => o.id)].filter(k => !sim.agents[k]?.gone);
 function theyCare(sim, b, from, to, how) {   // (the owner as written, or the kin of one dead or gone)
   for (const k of careOf(sim, from)) {
     remember(sim, k, `On ${when(sim.t)} ${houseName(sim, b)} was ${how} ${nameOf(sim, to)}.`);
@@ -81,8 +81,8 @@ export async function sellHouse(sim, buyer, seller, opts = {}) {
   pay(sim, buyer, seller, PROP.housePrice);
   const near = sim.agents.filter(o => !o.gone && o.id !== seller && Math.hypot(o.x - s.x, o.y - s.y) < 6).map(o => o.id);
   const text = `${nameOf(sim, seller)} sold ${houseName(sim, b)} to ${nameOf(sim, buyer)} for ${PROP.housePrice} coin`;
-  const e = record(sim, { kind: 'sale', level: 'goal', text: text[0].toUpperCase() + text.slice(1), who: [seller, buyer].filter(x => x !== 'you'), by: [seller, buyer],
-    known: { ...Object.fromEntries(near.map(k => [k, 'saw it'])), [seller]: 'was there', ...(buyer !== 'you' ? { [buyer]: 'did it' } : {}) } });
+  const e = record(sim, { kind: 'sale', level: 'goal', text: text[0].toUpperCase() + text.slice(1), who: [seller, buyer].filter(x => x !== 'player'), by: [seller, buyer],
+    known: { ...Object.fromEntries(near.map(k => [k, 'saw it'])), [seller]: 'was there', ...(buyer !== 'player' ? { [buyer]: 'did it' } : {}) } });
   purse(sim, buyer)?.items.push({ kind: 'deed', house: b.id, from: seller, to: buyer, t: sim.t, entry: e.id });
   spreadEvent(sim, sim.cat, e, seller, `Who owns ${houseName(sim, b)} now?`, null);
   return { yes: true, text, house: b.id };
@@ -95,7 +95,7 @@ export async function claimHouse(sim, claimant, b, coin = 0, opts = {}) {
   if (!b || !entry) return no('there is no such house in the book');
   if (!st) return no('there is no steward to keep the book');
   if (entry.owner === claimant) return no(`${houseName(sim, b)} is already written to ${nameOf(sim, claimant)}`);
-  const was = entry.owner, wasName = nameOf(sim, was), wasGone = was != null && was !== 'you' && sim.agents[was]?.gone;
+  const was = entry.owner, wasName = nameOf(sim, was), wasGone = was != null && was !== 'player' && sim.agents[was]?.gone;
   const deeds = (purse(sim, claimant)?.items || []).filter(i => i.kind === 'deed' && i.house === b.id);
   const sale = deeds.map(d => sim.ledger.find(e => e.id === d.entry)).find(Boolean);
   const saw = sale ? Object.entries(sale.known || {}).filter(([k, v]) => (v.how ?? v) === 'saw it' && !sim.agents[k]?.gone).map(([k]) => nameOf(sim, +k)) : [];
@@ -114,16 +114,16 @@ export async function claimHouse(sim, claimant, b, coin = 0, opts = {}) {
   if (!d.yes) return no(`${st.name} would not write ${houseName(sim, b)} to ${nameOf(sim, claimant)}${d.why ? `: ${d.why}` : ''}`);
   const label = houseName(sim, b);
   sim.book[b.id] = { owner: claimant, since: sim.t, how: deeds.length ? 'bought' : tookBribe ? 'written for coin' : 'claimed' };
-  const e = record(sim, { kind: 'book', level: 'goal', text: `${st.name} wrote ${label} to ${nameOf(sim, claimant)} in the steward's book`, who: [st.id, claimant].filter(x => x !== 'you'), by: [st.id, claimant],
-    known: Object.fromEntries([[st.id, 'did it'], ...(claimant !== 'you' ? [[claimant, 'was there']] : []), ...careOf(sim, was).map(k => [k, 'heard'])]) });
+  const e = record(sim, { kind: 'book', level: 'goal', text: `${st.name} wrote ${label} to ${nameOf(sim, claimant)} in the steward's book`, who: [st.id, claimant].filter(x => x !== 'player'), by: [st.id, claimant],
+    known: Object.fromEntries([[st.id, 'did it'], ...(claimant !== 'player' ? [[claimant, 'was there']] : []), ...careOf(sim, was).map(k => [k, 'heard'])]) });
   spreadEvent(sim, sim.cat, e, st.id, `Who owns ${label} now?`, null);
   // (a sale the owner made, written on its deed: they are told; anything else, a house taken from them: they care, moved to get it back)
   if (deeds.some(d => d.from === was)) for (const k of careOf(sim, was)) remember(sim, k, `On ${when(sim.t)} the steward wrote ${label} to ${nameOf(sim, claimant)}, who bought it.`);
   else theyCare(sim, b, was, claimant, 'written in the steward\'s book to');
   if (tookBribe) {   // a secret of the steward's (and the giver's): it can slip in drink, like any (minds.js secrets, births.js voiceOdds)
-    const bx = record(sim, { kind: 'bribe', level: 'step', text: `${st.name} took ${coin} coin from ${nameOf(sim, claimant)} to write ${label} to them`, who: [st.id], by: [st.id, claimant], known: { [st.id]: 'did it', ...(claimant !== 'you' ? { [claimant]: 'was there' } : {}) } });
+    const bx = record(sim, { kind: 'bribe', level: 'step', text: `${st.name} took ${coin} coin from ${nameOf(sim, claimant)} to write ${label} to them`, who: [st.id], by: [st.id, claimant], known: { [st.id]: 'did it', ...(claimant !== 'player' ? { [claimant]: 'was there' } : {}) } });
     spreadEvent(sim, sim.cat, bx, st.id, `Did ${st.name} take coin to write ${label}?`, null);
-    for (const k of [st.id, claimant].filter(x => x !== 'you')) { const c = sim.cat?.entries?.get(bx.claim); if (c) ((sim.secrets ||= {})[k] ||= {})[c.topic] = { entry: bx.id, claim: bx.claim, text: bx.text, t: sim.t }; }
+    for (const k of [st.id, claimant].filter(x => x !== 'player')) { const c = sim.cat?.entries?.get(bx.claim); if (c) ((sim.secrets ||= {})[k] ||= {})[c.topic] = { entry: bx.id, claim: bx.claim, text: bx.text, t: sim.t }; }
   }
   return { yes: true, text: `${st.name} wrote ${label} to ${nameOf(sim, claimant)} in the steward's book${tookBribe ? ` (for ${coin} coin)` : ''}`, bribe: !!tookBribe };
 }
@@ -132,10 +132,10 @@ export async function claimHouse(sim, claimant, b, coin = 0, opts = {}) {
 export function takeHouse(sim, who, b) {
   if (!isEmpty(sim, b)) return { yes: false, text: `${houseName(sim, b)} is not empty: the book has it ${nameOf(sim, sim.book[b.id].owner)}'s` };
   const label = houseName(sim, b), was = sim.book[b.id].owner;
-  if (who === 'you') sim.youHome = b.id; else sim.agents[who].home = b;
+  if (who === 'player') sim.playerHome = b.id; else sim.agents[who].home = b;
   const near = sim.agents.filter(o => !o.gone && o.home === b && o.id !== who).map(o => o.id);
-  const e = record(sim, { kind: 'move in', level: 'goal', text: `${nameOf(sim, who)} moved into ${label}`, who: [who].filter(x => x !== 'you'), by: [who],
-    known: Object.fromEntries([...near.map(k => [k, 'saw it']), ...careOf(sim, was).map(k => [k, 'heard']), ...(who !== 'you' ? [[who, 'did it']] : [])]) });
+  const e = record(sim, { kind: 'move in', level: 'goal', text: `${nameOf(sim, who)} moved into ${label}`, who: [who].filter(x => x !== 'player'), by: [who],
+    known: Object.fromEntries([...near.map(k => [k, 'saw it']), ...careOf(sim, was).map(k => [k, 'heard']), ...(who !== 'player' ? [[who, 'did it']] : [])]) });
   spreadEvent(sim, sim.cat, e, typeof who === 'number' ? who : (near[0] ?? 0), `Whose is ${label} now?`, null);
   theyCare(sim, b, was, who, 'moved into by');
   return { yes: true, text: `${nameOf(sim, who)} moved into ${label}` };

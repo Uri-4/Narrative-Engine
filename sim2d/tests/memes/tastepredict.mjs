@@ -11,11 +11,11 @@ const V = new Map((await emb(all.map(e => e.label))).map((v, i) => [all[i].id, v
 const marks = JSON.parse(readFileSync(new URL('../interest/marks700.json', import.meta.url))).filter(m => m.mark === 'interesting' || m.mark === 'dull');
 const MV = await emb(marks.map(m => m.label)), cen = w => unit(MV.filter((_, i) => (marks[i].mark === 'interesting') === w).reduce((s, v) => s.map((x, k) => x + v[k]), MV[0].map(() => 0)));
 const hi = cen(true), lo = cen(false), prior = unit(hi.map((x, k) => x - lo[k]));
-const talks = r.talks.filter(t => t.a === 'you' || t.b === 'you').sort((a, b) => a.t - b.t);
+const talks = r.talks.filter(t => t.a === 'player' || t.b === 'player').sort((a, b) => a.t - b.t);
 const log = [], res = { marks: [], fade: [], all: [], floor: [] };
 for (const tk of talks) {
   const alive = all.filter(e => (e.bornAt ?? e.origin?.t ?? 0) < tk.t && !(e.goneAt <= tk.t));
-  const targets = [...new Set((tk.candidates || []).filter(c => c.claim && (!process.env.OWN || c.by === 'you') && /duplicate|restated|pending/.test(c.outcome) && byId.has(c.claim) && (byId.get(c.claim).bornAt ?? 0) < tk.t).map(c => c.claim))];
+  const targets = [...new Set((tk.candidates || []).filter(c => c.claim && (!process.env.OWN || c.by === 'player') && /duplicate|restated|pending/.test(c.outcome) && byId.has(c.claim) && (byId.get(c.claim).bornAt ?? 0) < tk.t).map(c => c.claim))];
   if (targets.length && log.length && alive.length > 20) for (const mode of Object.keys(res)) {
     let d = prior;
     if (mode !== 'marks') { const eng = tasteWeights(log, tk.t, id => id, mode).map(([id, w]) => [V.get(id), w]).filter(([v]) => v), n = eng.reduce((s, [, w]) => s + w, 0);
@@ -26,6 +26,6 @@ for (const tk of talks) {
     for (const id of targets) { const i = sc.findIndex(([x]) => x === id); if (i >= 0) res[mode].push(100 * i / (sc.length - 1)); }
   }
   // OWN=1: only what the player said themselves counts as their engagement (not what was said back to them)
-  for (const c of tk.candidates || []) if (c.claim && (!process.env.OWN || c.by === 'you')) log.push({ id: c.claim, t: tk.t });
+  for (const c of tk.candidates || []) if (c.claim && (!process.env.OWN || c.by === 'player')) log.push({ id: c.claim, t: tk.t });
 }
 for (const [m, xs] of Object.entries(res)) console.log(`${m.padEnd(6)} mean rank of what they took up next: ${(xs.reduce((s, x) => s + x, 0) / (xs.length || 1)).toFixed(0)} (of 100; ${xs.length} cases)`);

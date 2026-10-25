@@ -46,9 +46,10 @@ console.log('the planner may name you');
 check('the planner is told of you', planPrompt(sim, (mindOf(sim, C.id).goal = { aim: 'find out what the stranger wants', strength: 0.8, t: sim.t }, C.id))[0].content.includes('Also in Ashwick: the stranger in the blue cloak'));
 plan = { move: 'ask', person: 'the stranger in the blue cloak', place: 'none', about: 'the salt cart', step: 'ask the stranger what he wants with the salt cart' };
 const st = await planStep(sim, C.id, {});
-check('a talk step to you', st?.person === 'you' && st.move === 'ask', JSON.stringify(st));
+check('a talk step to you', st?.person === 'player' && st.move === 'ask', JSON.stringify(st));
 plan = { ...plan, move: 'convince' };
-check('...but not to join a plotline', (await planStep(sim, C.id, {})) === null);
+// (Uri, 25 Oct: "player may join plots") and to win you over to it
+check('...and to win you over to their plan', (await planStep(sim, C.id, {}))?.move === 'convince');
 mindOf(sim, C.id).goal.step = st;
 check('one whose step is to go to you comes first', whoComes(sim, cat)?.id === C.id && whoComes(sim, cat)?.step === st);
 sim.hasPlayer = false;

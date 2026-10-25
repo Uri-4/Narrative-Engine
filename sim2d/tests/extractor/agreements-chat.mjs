@@ -12,7 +12,7 @@ const cases = [
 ];
 let bad = 0;
 for (const [what, agreeText, want] of cases) {
-  const rec = { a: 'you', b: 0, dialogue: agreeText.now, agreeText }, r = await readAgreement(sim, rec);
+  const rec = { a: 'player', b: 0, dialogue: agreeText.now, agreeText }, r = await readAgreement(sim, rec);
   const got = r ? [r.gives, r.in_return].find(x => x !== 'nothing') : null, ok = want ? got === want : !r;
   if (!ok) bad++; console.log(ok ? '  ok ' : '  ✗  ', what, '→', r ? `${r.gives} for ${r.in_return} · "${r.words}"` : `none${rec.agreementUnsaid ? ` (unsaid: ${JSON.stringify(rec.agreementUnsaid)})` : ''}`);
 }

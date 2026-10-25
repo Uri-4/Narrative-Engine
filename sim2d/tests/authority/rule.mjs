@@ -16,9 +16,9 @@ for (const [p, words] of Object.entries(said)) {
   const gk = s.agents.find(a => !a.gone && a.role === AUTH.powers[p].gate);
   if (!gk) { check(false, `a ${AUTH.powers[p].gate} to carry ${p}`); continue; }
   const r = await playerForce(s, gk.id, 'command', words);
-  check(holderOf(s, p) === 'you', `${gk.name}: ${r.text}`);
+  check(holderOf(s, p) === 'player', `${gk.name}: ${r.text}`);
 }
-check(ruler(s) === 'you', 'the stranger holds all the lord held');
+check(ruler(s) === 'player', 'the stranger holds all the lord held');
 check(s.ledger.some(e => e.kind === 'rule' && /stranger in the blue cloak now holds all/.test(e.text)), 'news to all Ashwick: ' + (s.ledger.find(e => e.kind === 'rule')?.text || 'none'));
 check(s.topics.some(t => /lord of Ashwick now/.test(t.label || t.question || '')), 'on the question "Who is lord of Ashwick now?"');
 console.log(bad ? `${bad} FAILED` : 'all passed'); process.exit(bad ? 1 : 0);

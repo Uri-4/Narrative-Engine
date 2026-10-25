@@ -33,12 +33,12 @@ for (const a of ['farmer', 'tavernkeeper'].map(r => sim.agents.find(x => x.role 
     if (r === '...') continue;
     const rec = await hearChat(sim, cat, a, [line, r]);
     for (const c of rec.candidates || []) {
-      const by = c.by === 'you' ? 'you' : a.name.split(' ')[0];
-      if (by === 'you') you++; else them++;
-      if (c.outcome === 'born') born[by === 'you' ? 'you' : 'them']++;
+      const by = c.by === 'player' ? 'player' : a.name.split(' ')[0];
+      if (by === 'player') you++; else them++;
+      if (c.outcome === 'born') born[by === 'player' ? 'player' : 'them']++;
       const q = sim.topics.find(t => t.id === c.topic)?.label || c.newTopic || '';
       console.log(`   [${c.outcome}${c.gossip === false ? ', weak' : ''}${c.pursued ? ', PURSUED' : ''}] ${by}: "${c.label}"${c.full ? ` (was: ${c.full.slice(0, 70)})` : ''}${c.why ? `  (${c.why})` : ''}${q ? `  → ${q}` : ''}`);
     }
   }
 }
-console.log(`\nclaims credited to you ${you} (${born.you} born), to the villager ${them} (${born.them} born); questions now: ${sim.topics.filter(t => !t.open).map(t => t.label).join(' | ')}`);
+console.log(`\nclaims credited to you ${you} (${born.player} born), to the villager ${them} (${born.them} born); questions now: ${sim.topics.filter(t => !t.open).map(t => t.label).join(' | ')}`);

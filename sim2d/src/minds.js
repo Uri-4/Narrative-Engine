@@ -28,7 +28,7 @@ import { STAND, standingIn, youLands } from './standing.js';
 import { MEME, planCharge, pull, chargeLook, progressPull, moodPull } from './memes.js';
 import { CURIOUS } from './curiosity.js';
 // (curiosity.js, PROPOSED) the planner may name you, the player, as the one a talk step goes to: they come to you at a player turn
-const YOU_NAME = 'the stranger in the blue cloak', YOU = { id: 'you', name: YOU_NAME };
+const YOU_NAME = 'the stranger in the blue cloak', YOU = { id: 'player', name: YOU_NAME };
 const youHere = sim => CURIOUS.on && !!sim.hasPlayer;
 import { dreamNight, ambitionText } from './dreams.js';
 // (a setting from the environment when run under node; none in the browser, where `process` doesn't exist: the lab didn't load from
@@ -298,7 +298,7 @@ export async function hearMinds(sim, rec, opts = {}, cat = null) {
   if (!MIND.on || !rec.dialogue) return;
   rec.minds = [];
   // (both speakers are read at once: the model serves two calls in about the time of one)
-  const reads = [rec.a, rec.b].map(i => sim.agents[i]).filter(Boolean).map(who => {   // (the player has no mind here: a chat with 'you' threw)
+  const reads = [rec.a, rec.b].map(i => sim.agents[i]).filter(Boolean).map(who => {   // (the player has no mind here: a chat with 'player' threw)
     const lines = rec.dialogue.split('\n').filter(l => l.toLowerCase().startsWith(first(who).toLowerCase() + ':'));
     if (!lines.length) return null;
     const m = mindOf(sim, who.id);
@@ -359,7 +359,7 @@ export async function hearMinds(sim, rec, opts = {}, cat = null) {
 // of your rumour carry your weight too, more the more you've engaged with it
 const famRootOf = (sim, cid) => sim.cat?.entries?.get(cid)?.family ?? cid;
 const famAttention = (sim, cid) => sim.attention?.[famRootOf(sim, cid)] || 0;
-export const fromPC = (sim, cid) => sim.baseClaims.get(cid)?.by === 'you' || sim.cat?.entries?.get(famRootOf(sim, cid))?.origin?.by === 'you' || famAttention(sim, cid) > 0
+export const fromPC = (sim, cid) => sim.baseClaims.get(cid)?.by === 'player' || sim.cat?.entries?.get(famRootOf(sim, cid))?.origin?.by === 'player' || famAttention(sim, cid) > 0
   || !!sim.cat?.entries?.get(cid)?.pursued || mentionsName(sim, sim.baseClaims.get(cid)?.label);   // (or names the stranger: pcname.js)
 export const hotShareOf = (sim, cid) => { if (!fromPC(sim, cid)) return MIND.hotShare;
   // (Uri, 25 Oct) × your influence among those who hold it (standing.js), where it was one flat weight
@@ -708,7 +708,7 @@ const plainMove = t => t.replace(/\{person\}/g, 'someone').replace(/\{kind\}/g, 
 // factionName: a faction's name follows its leader, its id stays) and the setting's own groups and places
 // (scenario.entities). [{ id, name }]; the model is asked to use the name, and code reads the id back
 export function entitiesOf(sim) {
-  const live = sim.agents.filter(a => !a.gone && a.id !== 'you');   // (children too; Wilfrith the stranger is a villager here)
+  const live = sim.agents.filter(a => !a.gone && a.id !== 'player');   // (children too; Wilfrith the stranger is a villager here)
   const firsts = live.map(a => a.name.split(' ')[0]), unique = f => firsts.filter(x => x === f).length === 1;
   const OFFICE = ['lord', 'steward', 'priest', 'smith', 'tavernkeeper', 'reeve'];
   return [...live.map(a => { const f = a.name.split(' ')[0];
@@ -1167,7 +1167,7 @@ function planTalk(sim, id, r) {
     if (g.repeats >= 2) { g.repeats = 0; return { move: 'setback', text: `going to ${person.name} again got nowhere`, t: sim.t }; }
   } else g.repeats = 0;
   const plot = mindOf(sim, id).goal.plot && sim.plots.find(p => p.id === mindOf(sim, id).goal.plot);
-  if (r.move === 'convince' && plot && (plot.members[person.id] || (person === YOU && plot.you) || plot.refused?.[person.id] != null)) return null;   // already in, or said no
+  if (r.move === 'convince' && plot && (plot.members[person.id] || (person === YOU && plot.player) || plot.refused?.[person.id] != null)) return null;   // already in, or said no
   if (r.move === 'order' && !(plot && starterOf(plot) === id && plot.members[person?.id])) return null;   // (only to one who follows them)
   // never recruit the one the goal is aimed at (Geoffrey "convinced" Lettice to join making Lettice care, run v21-seek-h)
   const tgt = mindOf(sim, id).goal.target;
@@ -1299,9 +1299,9 @@ export const YOU_SEX = 'm';
 // the wedding, before the village, as wed(): she stays in her house (the stranger has none)
 export function wedYou(sim, id, defied = null) {
   const x = sim.agents[id];
-  x.spouse = 'you'; sim.youSpouse = id;
+  x.spouse = 'player'; sim.playerSpouse = id;
   const text = `the stranger in the blue cloak and ${x.name} were wed${defied != null ? `, though ${sim.agents[defied].name} had refused it` : ''}`;
-  const e = record(sim, { kind: 'wedding', level: 'goal', text: text[0].toUpperCase() + text.slice(1), who: [id], by: [id, 'you'],
+  const e = record(sim, { kind: 'wedding', level: 'goal', text: text[0].toUpperCase() + text.slice(1), who: [id], by: [id, 'player'],
     known: Object.fromEntries(sim.agents.filter(o => !o.gone && o.role !== 'child').map(o => [o.id, o.id === id ? 'did it' : 'at the wedding'])) });
   remember(sim, id, `On ${when(sim.t)} you and the stranger in the blue cloak were wed.`);
   spread(sim, sim.cat, e, id, 'Whom has the stranger in the blue cloak wed?');
@@ -1377,7 +1377,7 @@ async function goneMeets(sim, id, opts) {
 function takeStep(sim, id, st, deeds) {
   const m = mindOf(sim, id); m.goal.step = st;
   (m.moves ||= []).push(st.move); if (m.moves.length > 6) m.moves.shift();   // (34 of 38 steps were "confront" on run w2)
-  if (TALK_MOVES.has(st.move) && st.person !== 'you') sim.agents[id].seek = { target: st.person, until: sim.t + 1440 };   // (to you: they come at a turn, curiosity.js)
+  if (TALK_MOVES.has(st.move) && st.person !== 'player') sim.agents[id].seek = { target: st.person, until: sim.t + 1440 };   // (to you: they come at a turn, curiosity.js)
   else if (st.deed) deeds.push([id, st]);   // (a food deed asks the other first: food.js)
   for (const k of st.with || []) sim.agents[k].seek = { target: id, until: sim.t + 1440, follow: true };   // (with them: after them, no talk of their own, village.js)
 }
@@ -1489,28 +1489,28 @@ function plotOf(sim, x) {
   return plot;
 }
 // (Uri, 25 Oct: "player may join plots and factions") one who came to win you over: did you say yes, in what you said to them next
-// (joinVerdict, as for a villager asked)? Yes: you're in their plot (plot.you; the members stay villagers), it counts in their
+// (joinVerdict, as for a villager asked)? Yes: you're in their plot (plot.player; the members stay villagers), it counts in their
 // following (standing.js), and its question is one you've engaged with. No: refused, as a villager's no. Neither: still asked, for
 // MIND.youAskWait minutes
 export async function youAnswer(sim, cat, id, words, opts = {}) {
-  const ask = sim.youAsked?.[id], g = sim.mind?.[id]?.goal;
+  const ask = sim.playerAsked?.[id], g = sim.mind?.[id]?.goal;
   if (!ask || !words.trim()) return null;
-  if (!g || g.aim !== ask.aim || sim.t - ask.t > MIND.youAskWait) { delete sim.youAsked[id]; return null; }
+  if (!g || g.aim !== ask.aim || sim.t - ask.t > MIND.youAskWait) { delete sim.playerAsked[id]; return null; }
   const X = sim.agents[id], r = await joinVerdict(`Stranger: ${words}`, first(X), 'Stranger', g.aim, opts);
   if (r === 'undecided') return null;
-  delete sim.youAsked[id];
+  delete sim.playerAsked[id];
   g.strength = Math.min(1, Math.max(0, g.strength + (r === 'agreed' ? MIND.convinceGain : -MIND.convinceLoss)));
   const plot = r === 'agreed' ? plotOf(sim, id) : g.plot && sim.plots.find(p => p.id === g.plot);
-  if (r === 'agreed') { plot.you = { part: 'joined', t: sim.t }; if (cat && g.from) (await import('./memes.js')).noteAttention(sim, cat, [g.from]); }
-  else if (plot) (plot.refused ||= {}).you = sim.t;
+  if (r === 'agreed') { plot.player = { part: 'joined', t: sim.t }; if (cat && g.from) (await import('./memes.js')).noteAttention(sim, cat, [g.from]); }
+  else if (plot) (plot.refused ||= {}).player = sim.t;
   remember(sim, id, `On ${when(sim.t)} you asked the stranger in the blue cloak to ${g.aim}, and they ${r === 'agreed' ? 'agreed to join you' : 'refused'}.`);
   return r;
 }
 export function stepWithYou(sim, id, words = '') {
   const st = sim.mind?.[id]?.goal?.step;
-  if (st?.status !== 'open' || st.person !== 'you') return false;
+  if (st?.status !== 'open' || st.person !== 'player') return false;
   st.status = 'done'; st.done = sim.t; sim.agents[id].seek = null;
-  if (st.move === 'convince') (sim.youAsked ||= {})[id] = { t: sim.t, aim: sim.mind[id].goal.aim };   // (answered in what you say next: youAnswer)
+  if (st.move === 'convince') (sim.playerAsked ||= {})[id] = { t: sim.t, aim: sim.mind[id].goal.aim };   // (answered in what you say next: youAnswer)
   remember(sim, id, `On ${when(sim.t)} you ${st.text.replace(/^./, c => c.toLowerCase())}${words ? `: the stranger said: "${words.split(/\s+/).slice(0, 30).join(' ')}"` : ''}.`);
   needPlan(sim, id, 'step done');
   return true;

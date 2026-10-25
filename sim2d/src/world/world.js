@@ -186,7 +186,7 @@ export function createWorld(sim, opts = {}) {
       b.dead = true; b.diedAt = sim.t;
       if (by === player) {   // the stranger killed one: village news, from whoever saw it
         const saw = witnessesAt(b, 8), text = `The stranger in the blue cloak killed a ${WORLD.kinds[b.kind].one}`;
-        if (saw.length) { const e = record(sim, { kind: 'kill', level: 'step', text, who: [], by: ['you'], known: Object.fromEntries(saw.map(k => [k, 'saw it'])) });
+        if (saw.length) { const e = record(sim, { kind: 'kill', level: 'step', text, who: [], by: ['player'], known: Object.fromEntries(saw.map(k => [k, 'saw it'])) });
           if (sim.cat && MIND.news) { const c2 = sim.cat.birth({ label: text, topic: null, newTopic: 'What does the stranger want in Ashwick?', value: 0.7, from: null,
             origin: { kind: 'event', t: sim.t, by: saw[0], with: saw[0], move: 'kill' } }); e.claim = c2.id; for (const i of saw) sim.whisper(i, c2.id, MIND.newsSelf, 'saw it'); } }
       }
@@ -209,7 +209,7 @@ export function createWorld(sim, opts = {}) {
     if (b.act?.lead === b.id) endAct(b.act, 'the leader fell', `${b.name} fell, and the rest gave it up${fallenText(b.act, b.id)}`);
     const text = by?.kind ? `${b.name} was killed by the ${what}${on}` : by ? `${b.name} was killed by ${by.name}` : cause === 'hunger' ? `${b.name} starved` : cause === 'old age' ? `${b.name} died of old age` : `${b.name} died of the sickness`;
     const saw = witnessesAt(b, 8), kin = sim.agents.filter(o => !o.gone && o.family === b.family).map(o => o.id), told = MIND.kinHear ? kin : [];
-    const e = record(sim, { kind: 'death', level: 'goal', text, who: [b.id, ...(killer ? [killer.id] : [])], ...(by === player ? { by: ['you'] } : {}),
+    const e = record(sim, { kind: 'death', level: 'goal', text, who: [b.id, ...(killer ? [killer.id] : [])], ...(by === player ? { by: ['player'] } : {}),
       known: { ...Object.fromEntries(told.map(k => [k, 'heard'])), ...Object.fromEntries(saw.map(k => [k, 'saw it'])), ...(killer ? { [killer.id]: 'did it' } : {}) } });
     sim.deaths = (sim.deaths || 0) + 1;
     // kin are nudged: what someone in their place might want; whether they mean to is theirs (the user, 19 Oct)
@@ -469,13 +469,13 @@ export function createWorld(sim, opts = {}) {
       const here = present().filter(a => a.home === house && a.role !== 'child' && a.role !== 'stranger' && !a.raider);
       // a married couple, the wife young enough (any man and woman under one roof could be father and daughter)
       // (the stranger's wife too: he is home with her at night, minds.js strangerProposes; PLACEHOLDER: strangerHome)
-      const f = here.find(a => sexOf(a) === 'f' && a.spouse != null && !a.pregnant && (a.age ?? 30) <= P.bearUntil && t - (a.bore ?? -1e9) >= P.birthGap * MIN_PER_DAY && (a.spouse === 'you' ? strangerHome(house, t) : here.includes(sim.agents[a.spouse])));
+      const f = here.find(a => sexOf(a) === 'f' && a.spouse != null && !a.pregnant && (a.age ?? 30) <= P.bearUntil && t - (a.bore ?? -1e9) >= P.birthGap * MIN_PER_DAY && (a.spouse === 'player' ? strangerHome(house, t) : here.includes(sim.agents[a.spouse])));
       const fertile = f && Math.max(0, Math.min(1, (P.bearUntil - (f.age ?? 30)) / (P.bearUntil - 30))) * (sim.food?.houses?.[f.family] && sim.food.houses[f.family].store <= 0 ? P.hungryFertility : 1);
       if (f && rng.chance(P.conceivePerDay / 24 * fertile)) f.pregnant = { due: t + P.pregnancyDays * MIN_PER_DAY, father: f.spouse };
     }
     // a child born when it's due, wherever its mother is (the father as at conceiving: the stranger if it was him)
     if (!(t % 60)) for (const f of present().filter(a => a.pregnant && t >= a.pregnant.due)) {
-      const m = f.pregnant.father === 'you' ? STRANGER() : sim.agents[f.pregnant.father];
+      const m = f.pregnant.father === 'player' ? STRANGER() : sim.agents[f.pregnant.father];
       delete f.pregnant;
       if (m) born(f.home || f.inside, m, f);
     }
@@ -521,20 +521,20 @@ export function createWorld(sim, opts = {}) {
   // (a baby has no lore of its own yet, lore: null, so none is looked up by name)
   // a name no one living here has (two girls were both Wilburh, run w16); when all are taken, any
   const freeName = list => { const used = new Set(sim.agents.filter(o => !o.gone).map(o => o.name.split(' ')[0])), free = list.filter(n => !used.has(n)); return rng.pick(free.length ? free : list); };
-  // the stranger as a father (Uri, 24 Oct: his wife bears children, who know him as their father). With a body in the lab (sim.youAt)
+  // the stranger as a father (Uri, 24 Oct: his wife bears children, who know him as their father). With a body in the lab (sim.playerAt)
   // he is home if he is at her house; the headless player has none, and lives with her. PLACEHOLDER
   function strangerHome(house, t) {
-    const y = sim.youAt?.(); if (y) return Math.hypot(y.x - house.door % map.W, y.y - ((house.door / map.W) | 0)) <= 4;
+    const y = sim.playerAt?.(); if (y) return Math.hypot(y.x - house.door % map.W, y.y - ((house.door / map.W) | 0)) <= 4;
     return true;   // (no body: he lives with her, there whenever she is, as a husband of the village is when both are home)
   }
-  const STRANGER = () => ({ id: 'you', name: 'the stranger in the blue cloak', given: sim.pcNameOf?.name || 'Stranger', shirt: '#2f5fb3', hair: '#3a2a1a', skin: '#e2b792' });
+  const STRANGER = () => ({ id: 'player', name: 'the stranger in the blue cloak', given: sim.pcNameOf?.name || 'Stranger', shirt: '#2f5fb3', hair: '#3a2a1a', skin: '#e2b792' });
   function born(house, m, f) {
     const sex = rng.chance(0.5) ? 'm' : 'f', given = freeName(sex === 'm' ? BOY : GIRL), d = xy(house.door);
     const c = sim.addAgent({ name: `${given} ${(m.given || m.name.split(' ')[0])}'s ${sex === 'f' ? 'daughter' : 'son'}`, given, family: m.family ?? f.family, role: 'child', sex, parents: [m.id, f.id], age: 0, lore: null, home: house, workTile: map.well, x: d.x, y: d.y, inside: house, enter: house,
       shirt: m.shirt, hair: m.hair, skin: m.skin, hp: WORLD.people.hp, grownAt: sim.t + WORLD.population.growDays * MIN_PER_DAY,
       disposition: Object.fromEntries(Object.keys(sim.dispositions[f.id]).map(k => [k, Math.max(0, Math.min(1, ((sim.dispositions[m.id]?.[k] ?? sim.dispositions[f.id][k]) + sim.dispositions[f.id][k]) / 2 + rng.normal() * 0.15))])) });   // (the stranger has no temperament of record: the mother's)
     sim.population.born++; f.bore = sim.t;
-    record(sim, { kind: 'birth', level: 'step', text: `A child, ${given}, was born to ${m.name} and ${f.name}`, who: [m.id, f.id, c.id].filter(x => x !== 'you'),
+    record(sim, { kind: 'birth', level: 'step', text: `A child, ${given}, was born to ${m.name} and ${f.name}`, who: [m.id, f.id, c.id].filter(x => x !== 'player'),
       known: Object.fromEntries(present().filter(a => a.home === house).map(a => [a.id, 'was there'])) });
   }
   function plague() {
@@ -595,7 +595,7 @@ export function createWorld(sim, opts = {}) {
     },
     spawn, plague, raid, expel, die,
     // the player: set who they are; strike the nearest creature within reach (true if one was there)
-    setPlayer(p) { player = p; sim.youAt = () => player && { x: player.x, y: player.y }; },   // (where you are: appointments.js)
+    setPlayer(p) { player = p; sim.playerAt = () => player && { x: player.x, y: player.y }; },   // (where you are: appointments.js)
     near(p, reach = 1.6) { return sim.creatures.filter(c => !c.dead && c.state !== 'hidden' && dist(c, p) <= reach).sort((a, b) => dist(a, p) - dist(b, p))[0] || null; },
     playerStrike(p, dmg = [2, 5]) {
       const c = this.near(p); if (!c) return null;
@@ -616,7 +616,7 @@ export function createWorld(sim, opts = {}) {
         const text = `The stranger in the blue cloak attacked ${a.name}`;
         const known = { ...Object.fromEntries(present().filter(o => o !== a && o.family === a.family && o.role !== 'child').map(o => [o.id, 'heard'])),
           ...Object.fromEntries(witnessesAt(a, 8).filter(k => k !== a.id).map(k => [k, 'saw it'])), [a.id]: 'was there' };
-        const e = record(sim, { kind: 'attack', level: 'goal', harm: true, text, who: [a.id], by: ['you'], known });
+        const e = record(sim, { kind: 'attack', level: 'goal', harm: true, text, who: [a.id], by: ['player'], known });
         spreadEvent(sim, sim.cat, e, a.id, `Why did the stranger in the blue cloak attack ${a.name}?`, null);
         remember(sim, a.id, `On ${when(sim.t)} the stranger in the blue cloak attacked you.`);
         (sim.pcGrudge ||= {})[a.id] = { v: 1, t: sim.t, left: true };

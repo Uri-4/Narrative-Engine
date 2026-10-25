@@ -30,15 +30,15 @@ const FROM_NOW = { 'right now': 10, 'soon': 45, 'within the hour': 60 };   // ga
 const MEET = { type: 'object', properties: { agreed: { type: 'boolean' }, place: { type: 'string', enum: [...Object.keys(PLACES), 'none'] },
   time: { type: 'string', enum: [...Object.keys(FROM_NOW), ...Object.keys(TIMES), 'none'] } }, required: ['agreed', 'place', 'time'] };
 const first = a => a.name.split(' ')[0];
-const nameOf = (sim, id) => id === 'you' ? 'the stranger in the blue cloak' : sim.agents[id].name;
+const nameOf = (sim, id) => id === 'player' ? 'the stranger in the blue cloak' : sim.agents[id].name;
 
 // the talk just voiced (births.js rec): did the two agree to meet at a place and a time? Asked of the talk when someone in it said
 // a plan, or the stranger took part
 export async function readMeeting(sim, rec, opts = {}) {
   if (!APPT.on || !MIND.on || !rec.dialogue) return null;
-  const you = rec.a === 'you' || rec.b === 'you';
+  const you = rec.a === 'player' || rec.b === 'player';
   if (!you && !(rec.minds || []).some(x => x.said || x.goal || x.side)) return null;
-  const A = rec.a === 'you' ? 'The stranger' : first(sim.agents[rec.a]), B = rec.b === 'you' ? 'The stranger' : first(sim.agents[rec.b]);
+  const A = rec.a === 'player' ? 'The stranger' : first(sim.agents[rec.a]), B = rec.b === 'player' ? 'The stranger' : first(sim.agents[rec.b]);
   const r = await generate([{ role: 'user', content: `A talk in a medieval village:\n${rec.dialogue}\n\n` +
     `agreed: did ${A} and ${B} both agree, in these words, to meet each other again at a set place and time? (A vague "see you around" is no.)\n` +
     `place: where they will meet, as said ("my house" and "your house" as the one who proposed it said them); else "none".\n` +
@@ -55,8 +55,8 @@ function placeOf(sim, said, proposer, other) {
     if (!road.length) return null; const pick = road.reduce((b, i) => (k === 'east' ? i % sim.map.W > b % sim.map.W : i % sim.map.W < b % sim.map.W) ? i : b);
     return { tile: pick, label: `the ${k} end of the road` }; }
   if (k === 'fields') { const f = sim.map.fieldTiles; if (!f?.length) return null; return { tile: f[f.length >> 1], label: 'the fields' }; }
-  if (k === 'here') { const at = proposer === 'you' ? sim.youAt?.() : A[proposer]; if (!at) return null; return { tile: tileAt(at.x, at.y), label: 'the spot where they agreed it' }; }
-  if (k === 'mine' || k === 'yours') { const who = k === 'mine' ? proposer : other, h = who !== 'you' && A[who]?.home;
+  if (k === 'here') { const at = proposer === 'player' ? sim.playerAt?.() : A[proposer]; if (!at) return null; return { tile: tileAt(at.x, at.y), label: 'the spot where they agreed it' }; }
+  if (k === 'mine' || k === 'yours') { const who = k === 'mine' ? proposer : other, h = who !== 'player' && A[who]?.home;
     return h ? { building: h, label: `${first(A[who])}'s house` } : null; }
   const b = sim.map.buildings.find(x => x.kind === k);
   return b ? { building: b, label: said } : null;
@@ -68,7 +68,7 @@ export function agree(sim, rec, place, time) {
   let at = time in FROM_NOW ? sim.t + FROM_NOW[time] : day + TIMES[time] * 60; if (at <= sim.t) at += MIN_PER_DAY;   // (an hour already past today: tomorrow)
   const ap = { id: `ap${(sim.appointments ||= []).length + 1}`, who: [rec.a, rec.b], place: p, at, made: sim.t, topic: rec.topic, status: 'agreed', going: {} };
   sim.appointments.push(ap);
-  for (const [x, y] of [[rec.a, rec.b], [rec.b, rec.a]]) if (x !== 'you')
+  for (const [x, y] of [[rec.a, rec.b], [rec.b, rec.a]]) if (x !== 'player')
     remember(sim, x, `On ${when(sim.t)} you agreed to meet ${nameOf(sim, y)} at ${p.label}, ${when(at)} at ${String(Math.floor(at % MIN_PER_DAY / 60)).padStart(2, '0')}:00.`);
   return ap;
 }
@@ -76,7 +76,7 @@ const due = (ap, t) => ap.status === 'agreed' && t >= ap.at - APPT.ask;
 // are x and y meeting now, by appointment? (a talk between them there is always voiced: births.js voiceOdds)
 export const meetingNow = (sim, x, y) => (sim.appointments || []).find(ap => ap.status === 'on' && ap.who.includes(x) && ap.who.includes(y) && sim.t >= ap.at - APPT.early);
 const thereNow = (sim, id, p) => {
-  if (id === 'you') { const y = sim.youAt?.(); if (!y) return false; const d = p.building ? p.building.door : p.tile;
+  if (id === 'player') { const y = sim.playerAt?.(); if (!y) return false; const d = p.building ? p.building.door : p.tile;
     return Math.hypot(y.x - d % sim.map.W, y.y - ((d / sim.map.W) | 0)) <= APPT.near; }
   const a = sim.agents[id]; if (!a || a.gone) return false;
   if (p.building && a.inside === p.building) return true;
@@ -91,7 +91,7 @@ export async function appointmentLook(sim, opts = {}) {
     if (due(ap, sim.t)) {
       ap.status = 'on';
       for (const [x, y] of [[ap.who[0], ap.who[1]], [ap.who[1], ap.who[0]]]) {
-        if (x === 'you' || sim.agents[x]?.gone) continue;
+        if (x === 'player' || sim.agents[x]?.gone) continue;
         const a = sim.agents[x];
         const d = await (APPT.decider || decide)(sim, a, `You agreed to meet ${nameOf(sim, y)} at ${ap.place.label} at ${String(Math.floor(ap.at % MIN_PER_DAY / 60)).padStart(2, '0')}:00, within the hour. Will you go?`, opts);
         ap.going[x] = d.yes;
@@ -105,7 +105,7 @@ export async function appointmentLook(sim, opts = {}) {
       if (sim.t >= ap.at + APPT.wait) {
         ap.status = 'over';
         for (const [x, y] of [[ap.who[0], ap.who[1]], [ap.who[1], ap.who[0]]]) {
-          if (x === 'you' || !ap.came?.[x]) continue;
+          if (x === 'player' || !ap.came?.[x]) continue;
           if (!ap.came?.[y]) remember(sim, x, `On ${when(sim.t)} you waited at ${ap.place.label} for ${nameOf(sim, y)}, who never came.`);
           if (sim.agents[x]?.meet?.ap === ap.id) sim.agents[x].meet = null;
         }

@@ -87,7 +87,7 @@ check('a deposing is an event', s.ledger.some(e => e.cause?.faction === f.id && 
   check('the wary and anxious keep it quiet more than the steady and open', ids.slice(0, 3).filter(k => q[k]).length >= ids.slice(3).filter(k => q[k]).length, `${ids.slice(0, 3).filter(k => q[k]).length}/3 vs ${ids.slice(3).filter(k => q[k]).length}/${ids.length - 3}`);
   const out = ad.find(a => !f.members[a.id]);
   check('an outsider doesn\'t know of it', !factionsKnown(s, out.id).includes(f));
-  check('nor the player', !factionsKnown(s, 'you').includes(f));
+  check('nor the player', !factionsKnown(s, 'player').includes(f));
   const e = s.ledger.find(x => x.kind === 'faction' && x.cause?.faction === f.id); know(e, out.id, 'heard', s.t, s);
   check('one who hears the news of it knows of it', factionsKnown(s, out.id).includes(f));
 

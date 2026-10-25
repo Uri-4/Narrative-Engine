@@ -40,7 +40,7 @@ for (let n = 0; ; n++) {
   const lower = c => c.replace(/\.$/, '').replace(/^(The|A|An|Some|Someone)\b/, x => x.toLowerCase());   // (a name keeps its capital)
   const named = th && people.filter(p => th.names.includes(short(p)) && !th.asked.has(p));
   if (th && named.length && r < 0.4) {   // put it to the one it's about, once: as "you"
-    who = pick(named); const you = lower(th.claim).replace(new RegExp(`\\b${short(who)}('s)?\\b`), (m, s) => s ? 'your' : 'you');
+    who = pick(named); const you = lower(th.claim).replace(new RegExp(`\\b${short(who)}('s)?\\b`), (m, s) => s ? 'your' : 'player');
     say = [`People say ${you}. Is it true?`, `Why would they say that about you?`];
   } else if (th && r < 0.75) {   // ask someone it hasn't asked what they make of it
     const others = people.filter(p => !th.asked.has(p) && !th.names.includes(short(p)));

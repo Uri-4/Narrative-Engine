@@ -37,13 +37,13 @@ const adults = sim => sim.agents.filter(a => !a.gone && a.role !== 'child');
 const live = sim => (sim.factions || []).filter(f => f.status !== 'faded');
 const ids_ = f => Object.keys(f.members).map(Number);
 const cap = t => t[0].toUpperCase() + t.slice(1);
-// the player in it (f.you): you hold nothing in your head, so what you hold is what you've said: the last of your words on its
+// the player in it (f.player): you hold nothing in your head, so what you hold is what you've said: the last of your words on its
 // question, within FACTION.youDays, is a version of its core
-const youIn = (sim, f, id) => id === 'you' && !!f.you;
+const youIn = (sim, f, id) => id === 'player' && !!f.player;
 export const factionsOf = (sim, id) => live(sim).filter(f => f.members[id] || youIn(sim, f, id));
 export const fellows = (sim, a, b) => live(sim).some(f => (f.members[a] || youIn(sim, f, a)) && (f.members[b] || youIn(sim, f, b)));
 export function youHold(sim, cat, core) {
-  const c = sim.baseClaims.get(core), last = (sim.youClaims || []).filter(x => sim.t - x.t <= FACTION.youDays * 1440 && sim.baseClaims.get(x.id)?.topic === c?.topic).at(-1);
+  const c = sim.baseClaims.get(core), last = (sim.playerClaims || []).filter(x => sim.t - x.t <= FACTION.youDays * 1440 && sim.baseClaims.get(x.id)?.topic === c?.topic).at(-1);
   return !!last && familyOf(cat, last.id) === core;
 }
 // a claim as part of a sentence: "that the miller cheats" (a name keeps its capital)
@@ -179,7 +179,7 @@ export function factionLook(sim, opts = {}) {
       remember(sim, a.id, `Lately you have found yourself among ${factionName(sim, f)}.`);
     }
     const you = youHold(sim, cat, f.core);
-    if (you !== !!f.you) { f.you = you ? { t: sim.t, how: 'holds it' } : undefined; out.push({ faction: f.id, who: 'you', [you ? 'joined' : 'left']: true }); }
+    if (you !== !!f.player) { f.player = you ? { t: sim.t, how: 'holds it' } : undefined; out.push({ faction: f.id, who: 'player', [you ? 'joined' : 'left']: true }); }
     let ids = ids_(f);
     if (!ids.length) { f.status = 'faded'; f.ended = sim.t; event(sim, cat, f, 'faded', `${cap(them(sim, f))} have drifted apart`, f.leader); out.push({ faction: f.id, faded: true }); continue; }
     // the leader: deposed when most members hold that they lead astray, or stepping down when convinced of it themselves
