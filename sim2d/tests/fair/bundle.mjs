@@ -6,6 +6,8 @@ const { Sim } = await import(R + 'sim.js'); const { LORE_RICH } = await import(R
 const { LLM, generate } = await import(R + 'llm.js'); const { PROMPTS, person, first, BIRTH } = await import(R + 'births.js');
 const { Catalogue } = await import(R + 'catalogue.js'); const { MIND } = await import(R + 'minds.js'); const { makeRng } = await import(R + 'rng.js');
 const model = process.argv[2], tiny = process.argv.includes('--tiny'), seed = +(process.argv.find(a => a.startsWith('--seed='))?.slice(7) || 11);
+const { readFileSync } = await import('fs'), formArg = process.argv.find(a => a.startsWith('--form='))?.slice(7), noPlain = process.argv.includes('--no-plain');
+const F = formArg ? JSON.parse(readFileSync(formArg, 'utf8')) : null;   // (tests/fair/forms: a round of the 4B's form)
 MIND.on = true; mkdirSync('runs/fair/bundle', { recursive: true });
 const s = new Sim({ seed, scenario: LORE_RICH }), cat = new Catalogue(s); while (s.t < 600) s.step();
 const rng = makeRng(seed * 7 + 1), adults = s.agents.filter(a => !a.gone && a.role !== 'child'), topics = s.topics;   // (the open question too: seed 11 has no other at minute 600, and most talk is on it)
@@ -13,16 +15,19 @@ const meetings = Array.from({ length: tiny ? 3 : 24 }, () => { const A = adults[
   return { A, B, topic: topics[rng.int(topics.length)], kind: ['street', 'tavern', 'sought', 'smithy'][rng.int(4)] }; });
 const SAMPLE = /qwen3/.test(model) ? { temperature: 0.7, top_p: 0.8, top_k: 20, presence_penalty: 1.5, repeat_penalty: 1.0 } : null;
 const who_ = i => person(s, i), names = adults.map(first);
-const FORM = { type: 'object', properties: { lines: { type: 'array', items: { type: 'object', properties: {
-  speaker: { type: 'string' }, words: { type: 'string' },
-  kind: { type: 'string', enum: ['news of something that happened', 'an accusation or suspicion', 'a plan of their own', 'a feeling or worry', 'a question', 'nothing new'] },
-  about: { type: 'string', enum: [...names, 'the lord', 'the steward', 'the village', 'no one'] },
+const aboutList = F?.aboutRoles ? adults.map(a => `${first(a)} (${a.role === 'farmer' ? 'farmer' : a.role})`) : names;
+const FIELDS = { speaker: { type: 'string' }, words: { type: 'string' },
+  kind: { type: 'string', enum: F?.kinds || ['news of something that happened', 'an accusation or suspicion', 'a plan of their own', 'a feeling or worry', 'a question', 'nothing new'] },
+  about: { type: 'string', enum: [...aboutList, 'the lord', 'the steward', 'the village', 'no one'] },
   stance: { type: 'string', enum: ['speaks well of them', 'speaks ill of them', 'neither'] },
   sure: { type: 'string', enum: ['saw it', 'heard it', 'suspects it', 'not said'] },
-  statement: { type: 'string' } }, required: ['speaker', 'words', 'kind', 'about', 'stance', 'sure', 'statement'] } } }, required: ['lines'] };
-const FORMTEXT = `\n\nAnswer as JSON: "lines", one entry per line, in order. For each: "speaker" (their first name), "words" (what they say, spoken words only), ` +
+  statement: { type: 'string' } };
+const ORDER = F?.order || ['speaker', 'words', 'kind', 'about', 'stance', 'sure', 'statement'];
+const FORM = { type: 'object', properties: { lines: { type: 'array', items: { type: 'object', properties: Object.fromEntries(ORDER.map(k => [k, FIELDS[k]])), required: ORDER } } }, required: ['lines'] };
+const FORMTEXT0 = `\n\nAnswer as JSON: "lines", one entry per line, in order. For each: "speaker" (their first name), "words" (what they say, spoken words only), ` +
   `and the line's form: "kind" (what the line is), "about" (whom it is about, a name from the village, or "no one"), "stance" (toward them), "sure" ` +
   `(how the speaker knows it), "statement" (what the line says is true, as one short plain sentence, or "none").`;
+const FORMTEXT = F?.text ?? FORMTEXT0;
 const parse = (out, A, B) => (out || '').split('\n').map(l => l.replace(/^\*+|\*+(?=:)/g, '').trim().match(/^([^:]{1,40}):\s*(.+)$/)).filter(m => m && [A, B].some(p => m[1].trim().toLowerCase().startsWith(first(p).toLowerCase())))
   .map(m => `${first([A, B].find(p => m[1].trim().toLowerCase().startsWith(first(p).toLowerCase())))}: ${m[2].replace(/\([^)]*\)|\*[^*]*\*/g, ' ').replace(/^["“]|["”]$/g, '').replace(/\s+/g, ' ').trim()}`).slice(0, 6);
 async function extract(lines) {   // the sim's extractor, as the sim runs it (the 3B, quoted, plain claim prompt)
@@ -37,7 +42,7 @@ for (const [k, m] of meetings.entries()) {
   const msgs = PROMPTS.dialogue(s, m.A, m.B, m.topic, m.kind, who_);
   LLM.model = model; LLM.sampleFor = SAMPLE ? { [model]: SAMPLE } : null;
   let t0 = Date.now();
-  const plain = parse(await generate(msgs, { temperature: 0.9, max: 80 * BIRTH.lines }), m.A, m.B), tp = Date.now() - t0;
+  const plain = noPlain ? [] : parse(await generate(msgs, { temperature: 0.9, max: 80 * BIRTH.lines }), m.A, m.B), tp = Date.now() - t0;
   t0 = Date.now();
   const b = await generate([msgs[0], { ...msgs[1], content: msgs[1].content + FORMTEXT }], { format: FORM, temperature: 0.9, max: 220 * BIRTH.lines });
   const tb = Date.now() - t0;
@@ -48,9 +53,19 @@ for (const [k, m] of meetings.entries()) {
 }
 const words = ls => ls.length ? ls.reduce((s, l) => s + l.split(/\s+/).length - 1, 0) / ls.length : 0, all = k => res.flatMap(r => k === 'p' ? r.plain : r.bundled.map(l => l.line));
 const agree = res.flatMap(r => r.bundled.map((l, i) => [!/^none\b/i.test(l.statement), !!r.xBundled[i]]));
+// (PLAN.md: the choosing score) agree - the extractor's claims the form left none - "about" tags naming no one the line or statement mentions
+const roleOf = n => adults.find(a => first(a) === n)?.role;
+const aboutOk = l => { const a = String(l.about).replace(/ \(.*\)$/, ''), t = `${l.words} ${l.statement}`;
+  if (a === 'no one' || a === 'the village') return true;
+  if (/^the (lord|steward)$/.test(a)) { const r = a.slice(4), who = adults.find(x => x.role === r); return new RegExp(`\\b${r}\\b`, 'i').test(t) || (!!who && new RegExp(`\\b${first(who)}\\b`).test(t)); }
+  const r = roleOf(a); return new RegExp(`\\b${a}\\b`).test(t) || (!!r && r !== 'farmer' && new RegExp(`\\b${r === 'tavernkeeper' ? 'ale' : r}`, 'i').test(t)); };
+const lines = res.flatMap(r => r.bundled), badAbout = lines.filter(l => !aboutOk(l)).length;
+const scoreN = agree.filter(([f, x]) => f === x).length - agree.filter(([f, x]) => !f && x).length - badAbout;
 console.log(`\n${model} (seed ${seed}, ${res.length} talks)
 lines: plain ${all('p').length}, ${words(all('p')).toFixed(1)} words, distinct ${new Set(all('p')).size} · bundled ${all('b').length}, ${words(all('b')).toFixed(1)} words, distinct ${new Set(all('b')).size}
 the sim's extractor finds: on plain ${res.reduce((s, r) => s + r.xPlain.filter(Boolean).length, 0)} claims, on bundled ${res.reduce((s, r) => s + r.xBundled.filter(Boolean).length, 0)}
 the form against the extractor, line by line: both a claim ${agree.filter(([f, x]) => f && x).length}, both none ${agree.filter(([f, x]) => !f && !x).length}, form only ${agree.filter(([f, x]) => f && !x).length}, extractor only ${agree.filter(([f, x]) => !f && x).length}
-seconds a talk: plain ${(res.reduce((s, r) => s + r.msPlain, 0) / res.length / 1000).toFixed(1)}, bundled ${(res.reduce((s, r) => s + r.msBundled, 0) / res.length / 1000).toFixed(1)}`);
-writeFileSync(`runs/fair/bundle/${model.replace(/[:/]/g, '_')}-s${seed}${tiny ? '-tiny' : ''}.json`, JSON.stringify(res, null, 1));
+seconds a talk: plain ${(res.reduce((s, r) => s + r.msPlain, 0) / res.length / 1000).toFixed(1)}, bundled ${(res.reduce((s, r) => s + r.msBundled, 0) / res.length / 1000).toFixed(1)}
+"about" naming no one the line mentions: ${badAbout} of ${lines.length} · kinds: ${JSON.stringify(lines.reduce((m, l) => (m[l.kind] = (m[l.kind] || 0) + 1, m), {}))}
+SCORE (PLAN.md) ${scoreN}${formArg ? ` · form ${formArg}` : ''}`);
+writeFileSync(`runs/fair/bundle/${model.replace(/[:/]/g, '_')}-s${seed}${formArg ? '-' + formArg.split('/').pop().replace('.json', '') : ''}${tiny ? '-tiny' : ''}.json`, JSON.stringify(res, null, 1));

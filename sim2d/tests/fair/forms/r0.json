@@ -1,0 +1,3 @@
+{ "_": "the form as first tested (25 Oct)", "order": ["speaker", "words", "kind", "about", "stance", "sure", "statement"], "aboutRoles": false,
+  "kinds": ["news of something that happened", "an accusation or suspicion", "a plan of their own", "a feeling or worry", "a question", "nothing new"],
+  "text": "\n\nAnswer as JSON: \"lines\", one entry per line, in order. For each: \"speaker\" (their first name), \"words\" (what they say, spoken words only), and the line's form: \"kind\" (what the line is), \"about\" (whom it is about, a name from the village, or \"no one\"), \"stance\" (toward them), \"sure\" (how the speaker knows it), \"statement\" (what the line says is true, as one short plain sentence, or \"none\")." }
