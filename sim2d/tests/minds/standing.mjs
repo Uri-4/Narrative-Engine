@@ -28,10 +28,17 @@ ok(standingOf(s, lord.id, none) >= 0.6 - 1e-9, `the lord's heft rides on top: ${
 // a harm, as each viewer takes it (Uri, 25 Oct: negative deeds negatively, each viewer their own)
 const V0 = F[5], [V, kin, good, hard] = [V0, s.agents.find(a => a.family === V0.family && a !== V0 && !a.gone && a.role !== 'child'), F[7], F[8]].map(a => a.id);
 s.dispositions[good] = { ...s.dispositions[good], good: 0.95 }; s.dispositions[hard] = { ...s.dispositions[hard], good: 0.05 };
+STAND.inCharacter = false;   // (the formula; in character below)
 const H = F[9].id; record(s, { kind: 'attack', level: 'goal', harm: true, text: 'H struck V', who: [V], by: [H], known: { [V]: 'was there', [kin]: 'heard', [good]: 'saw it', [hard]: 'saw it' } });
 const sh = v => standingOf(s, H, v);
 ok(sh(V) < 0 && sh(kin) < 0 && sh(good) < 0 && sh(hard) > 0, `a blow: the struck ${f2(sh(V))}, their kin ${f2(sh(kin))}, a moral onlooker ${f2(sh(good))}, a hard one, as strength ${f2(sh(hard))}`);
 ok(sh(V) >= -1, 'ill repute bottoms at -1');
+// in character (flagged): asked of each who knows of it, a stand-in model; nothing until asked
+STAND.inCharacter = true; s._standC = new Map();
+ok([V, kin, good, hard].every(v => sh(v) === 0), 'in character: until asked, the harm counts for nothing');
+const { judgeHarms } = await import(R + 'standing.js');
+const n = await judgeHarms(s, async m => ({ toward: /is .*kin/.test(m[0].content) || /done to/.test(m[0].content) ? 'much worse' : 'better' }), () => 'steady');
+ok(n >= 4 && sh(kin) < 0 && sh(V) < 0 && sh(hard) > 0, `asked (${n}): the struck ${f2(sh(V))}, their kin ${f2(sh(kin))}, a hard onlooker ${f2(sh(hard))}`);
 // a leader's standing snowballs (gently), and withers with nothing new
 const M = F[10]?.id ?? F[1].id, seer = F[11]?.id ?? F[2].id, gains = [];
 for (let k = 0; k < 4; k++) { const b0 = standingOf(s, M, seer); record(s, { kind: 'deed', text: 'M helped', who: [], by: [M], known: { [seer]: 'heard' } }); s.t += 10; gains.push(standingOf(s, M, seer) - b0); }

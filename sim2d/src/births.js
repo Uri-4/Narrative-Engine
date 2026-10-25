@@ -21,7 +21,7 @@ import { warmth } from './fondness.js';
 import { LORD, isLord } from './lord.js';
 import { DRINK } from './drink.js';
 import { MEME, childOf, chargeLook, chargeOf, pull, noteAttention, noteMet, attentionOf, moodPull, judgeOwn, settleStances } from './memes.js';
-import { youLands, doersOf } from './standing.js';
+import { youLands, doersOf, judgeHarms } from './standing.js';
 import { youAnswer } from './minds.js';
 import { MIND, tagTarget, mindText, hearMinds, mindOf, stepNow, stepMeeting, standingOf, voiceWeight, slips } from './minds.js';
 import { commonText, LEDGER, knownText } from './ledger.js';
@@ -977,6 +977,8 @@ export async function settleFamilies(sim, cat) {
   if (MEME.ownJudge) await judgeOwn(sim, (m, o) => generate(m, { ...o, model: MEME.familyJudge }), describeDisposition);
   // (memes.js lineage) the stance of memes born of another, read now too
   await settleStances(sim, cat, generate, MEME.familyJudge);
+  // (standing.js, flagged) how each who knows of a harm takes its doer, in character
+  await judgeHarms(sim, generate, d => [describeDisposition(d), alignmentText(d)].filter(Boolean).join(' '), MEME.familyJudge);
   const todo = cat.pendingFamily || [];
   if (!todo.length) return [];
   cat.pendingFamily = [];

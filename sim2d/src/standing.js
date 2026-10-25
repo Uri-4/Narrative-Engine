@@ -22,6 +22,11 @@ export const STAND = {
   step: 0.5,          // a small deed counts this much of a big one
   hard: 1.2,          // how far a moral nature turns a harm against the doer (and a hard one for): (0.5 − good) × hard
   floor: 0.2,         // the least what an ill-reputed one says lands, of a stranger's
+  // (Uri, 25 Oct: "harmful deed model call for now, flag") FLAGGED for review: how a harm leaves each one who knows of it toward its
+  // doer is asked of them, in character (their temperament and moral nature, their ties to those it was done to, as plain facts),
+  // once, at the minds look (judgeHarms; 40 a look), not worked out by the formula below; until asked it counts for nothing with them.
+  // inCharacter false: the formula (closeness to the harmed × moral nature)
+  inCharacter: true, harmMax: 40,
   // the player: a little above a newcomer, compounding (gain × (1 + compound × what you hold with them)), fading slower
   player: { start: 0.05, compound: 2.5,   // (more than more until about 0.6)
     saw: 0.15, heard: 0.07, half: 5,
@@ -51,12 +56,29 @@ function byDoer(sim, L) {
   return I.m.get(L) || [];
 }
 // how this viewer takes a deed, -1..1 (1: in the doer's favour)
+const harmful = (e, doers) => e.harm || (e.kind === 'death' && doers.length);
+const TAKE = { 'much better': 1, better: 0.5, 'no different': 0, worse: -0.5, 'much worse': -1 };
 function judge(sim, v, e, doers) {
-  const harmful = e.harm || (e.kind === 'death' && doers.length);
-  if (!harmful) return 1;
+  if (!harmful(e, doers)) return 1;
+  if (STAND.inCharacter) { const r = sim.harmTake?.[v]?.[e.id]; if (r == null) { (sim.harmAsk ||= new Map()).set(`${v}|${e.id}`, [v, e.id]); return 0; } return TAKE[r] ?? 0; }
   const V = sim.agents[v], d = sim.dispositions?.[v] || {};
   const tie = Math.max(0, ...(e.who || []).filter(w => !doers.includes(w)).map(w => w === v || (V?.family && sim.agents[w]?.family === V.family) ? 1 : Math.min(1, sim.fond?.[v]?.[w] || 0)));
   return Math.max(-1, Math.min(1, (0.5 - (d.good ?? 0.5)) * STAND.hard - tie));
+}
+// (STAND.inCharacter) ask those who've come to know of a harm how it leaves them toward its doer, each in character, a batch a look
+export async function judgeHarms(sim, generate, describe, model) {
+  if (!STAND.on || !STAND.inCharacter || !sim.harmAsk?.size) return 0;
+  const todo = [...sim.harmAsk.values()].slice(0, STAND.harmMax); for (const [v, id] of todo) sim.harmAsk.delete(`${v}|${id}`);
+  const ONE = { type: 'object', properties: { toward: { type: 'string', enum: Object.keys(TAKE) } }, required: ['toward'] };
+  const got = await Promise.all(todo.map(([v, id]) => { const e = (sim.ledger || []).find(x => x.id === id), V = sim.agents[v]; if (!e || !V) return null;
+    const did = doersOf(e), who = n => n === 'player' ? 'the stranger in the blue cloak' : sim.agents[n]?.name, me = V.name.split(' ')[0];
+    const ties = (e.who || []).filter(w => !did.includes(w) && sim.agents[w]).map(w => w === v ? `It was done to ${me}.` : sim.agents[w].family && sim.agents[w].family === V.family ? `${sim.agents[w].name} is ${me}'s kin.` : (sim.fond?.[v]?.[w] || 0) >= 0.3 ? `${me} is fond of ${sim.agents[w].name}.` : '').filter(Boolean).join(' ');
+    const k = e.known[v]?.how, how = /saw|there|burial|wedding/.test(k || '') ? 'saw it' : 'heard of it';
+    return generate([{ role: 'user', content: `${V.name}, a villager of Ashwick. Temperament: ${describe(sim.dispositions[v] || {})}.\n${me} ${how}: ${e.text}.${ties ? ' ' + ties : ''}\n\n` +
+      `toward: being who ${me} is, how does this leave ${me} toward ${did.map(who).filter(Boolean).join(' and ') || 'whoever did it'}?` }], { format: ONE, temperature: 0, model }); }));
+  todo.forEach(([v, id], k) => { if (got[k]?.toward) ((sim.harmTake ||= {})[v] ||= {})[id] = got[k].toward; else sim.harmFails = (sim.harmFails || 0) + 1; });
+  sim.harmCalls = (sim.harmCalls || 0) + todo.length; sim._standC = new Map();
+  return todo.length;
 }
 // what this villager makes of L now, from L's deeds as they took them (and, for the player, their lines as they took them), in the
 // order they came to know them: building on itself when good, slower near the top, down to -1, drifting back to where it began
