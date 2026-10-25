@@ -1,6 +1,6 @@
 // Is this faction-level? Three wordings × two models, on 200 real beliefs and plot aims Uri labelled (faction-level-100.json,
 // faction-level-200.json: yes / maybe / no; maybes left out of the score). Calls only. Needs Ollama.
-//   node tests/factions/factionlevel.mjs
+//   node tests/factions/factionlevel.mjs   (MODELS=a,b and WORDINGS=stance,plain to narrow it)
 // Also the 1-10 grades on faction-candidates-300/400.json (Uri, 22 Oct).
 import { readFileSync, writeFileSync } from 'fs';
 const { generate } = await import('../../src/llm.js');
@@ -22,10 +22,10 @@ const V = {
   kinds: { f: KD, q: e => `In a medieval village. ${said(e)}\nWhat could a lasting group of villagers (a faction) gather around here? reason: one short sentence first; then kind, one of: ${KINDS.map(k => `"${k}"`).join(', ')}. ` +
     `"none of these" if it is one person's own matter, a plain fact or idle talk.`, yes: r => r?.kind && r.kind !== 'none of these' },
 };
-const models = ['llama3.2:3b', process.env.PLANNER || 'qwen2.5:7b'], out = {}, scored = items.filter(e => e.y != null);
+const models = process.env.MODELS ? process.env.MODELS.split(',') : ['llama3.2:3b', process.env.PLANNER || 'qwen2.5:7b'], out = {}, scored = items.filter(e => e.y != null);
 console.log(`${items.length} items, ${scored.filter(e => e.y).length} faction-level, ${scored.filter(e => !e.y).length} not, ${items.length - scored.length} maybe (left out)\n`);
 console.log('model'.padEnd(14) + 'wording'.padEnd(9) + 'caught'.padStart(10) + 'false yes'.padStart(12) + '  secs');
-for (const model of models) for (const [name, v] of Object.entries(V)) {
+for (const model of models) for (const [name, v] of Object.entries(V).filter(([k]) => !process.env.WORDINGS || process.env.WORDINGS.split(',').includes(k))) {
   const t0 = Date.now(), got = [];
   for (const e of items) { const r = await generate([{ role: 'user', content: v.q(e) }], { format: v.f, temperature: 0, model }); got.push({ n: e.n, yes: !!v.yes(r), r }); }
   out[`${model} ${name}`] = got;

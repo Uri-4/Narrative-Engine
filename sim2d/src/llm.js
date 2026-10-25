@@ -148,9 +148,11 @@ const INPUT_FLAGS = [
   'are you an ai', 'are you a bot', 'language model', 'chatgpt', 'openai', 'anthropic',
 ];
 
+// a thinking model (qwen3, qwen3.5, also under a namespace: huihui_ai/qwen3.5-abliterated) answers with its thinking off
+const noThink = m => /(^|\/)qwen3|deepseek-r1/.test(m || '') ? { think: false } : {};
 async function call(messages, options) {
   try {
-    const data = await post({ model: LLM.model, stream: false, messages, options }, true);
+    const data = await post({ model: LLM.model, stream: false, messages, options, ...noThink(LLM.model) }, true);
     const reply = data.message.content.trim();
     const low = reply.toLowerCase();
     if (BREAK_SIGNALS.some(s => low.includes(s))) return null;
@@ -260,7 +262,7 @@ export async function generate(messages, { format, temperature = 0.7, seed, mode
   try {
     // (a thinking model, qwen3: thinking off, or every answer writes its reasoning first, slow and outside the format)
     const m = model || LLM.model;
-    const r = await post({ model: m, stream: false, messages, format, ...(/^qwen3|deepseek-r1/.test(m) ? { think: false } : {}), options: { temperature, seed, ...(max ? { num_predict: max } : {}) } }, urgent);
+    const r = await post({ model: m, stream: false, messages, format, ...noThink(m), options: { temperature, seed, ...(max ? { num_predict: max } : {}) } }, urgent);
     if (!r.cached) count(`${(model || LLM.model).split(':')[0]} ${who}`, Date.now() - t0, r);
     if (meta) Object.assign(meta, { inTok: r.prompt_eval_count || 0, outTok: r.eval_count || 0, readMs: (r.prompt_eval_duration || 0) / 1e6, writeMs: (r.eval_duration || 0) / 1e6, loadMs: (r.load_duration || 0) / 1e6 });
     const text = r.message.content.trim();

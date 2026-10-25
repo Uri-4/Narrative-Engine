@@ -686,7 +686,7 @@ export function unsaidWhy(sim, quote, claim, speaker, line = quote) {
   if (who && /\b(i|i'm|i've|i'd|i'll|me|my)\b/i.test(quote) && !/\b(he|she|him|her|his|hers)\b/i.test(quote) && first(who) !== speaker && !new RegExp(`\\b${first(who)}\\b`, 'i').test(quote)) return `"I" put on ${first(who)}`;
   return null;
 }
-async function quoted(sim, rec, out, unsaid) {
+export async function quoted(sim, rec, out, unsaid) {   // (exported for tests/extractor/variants.mjs)
   const lines = rec.dialogue.split('\n'), text = l => l.replace(/^[^:]+:\s*/, ''), lines_ = [];
   const pairs = quotePairs(out);
   // the words as the claim would say them: "I've been working hard" → "Wulfric has been working hard" (q1: 0.54 as copied)
@@ -756,6 +756,27 @@ async function checkClaims(sim, cat, rec, raw, A, B, who_, opts) {
 }
 
 // One extracted claim through the checks. Returns the candidate with its own outcome.
+// (exported for tests/extractor/variants.mjs)
+export async function gistStep(cand, opts = {}) {
+  if (BIRTH.gist && cand.label.trim().split(/\s+/).length > 6) {   // (already gist-length: no call, 22 Oct speed)
+    const g = (await ask('gist', PROMPTS.gist(cand.label), { ...opts, format: GIST, temperature: 0 }))?.gist?.trim().replace(/^["']|["'.]+$/g, '');
+    const n = g ? g.split(/\s+/).length : 0;
+    if (g && n >= 2 && n <= 8 && g.toLowerCase() !== cand.label.toLowerCase().replace(/\.$/, '')) {
+      const v = await embed([g, cand.label]);
+      const same = v && (() => { const [a, b] = v.map(x => { const m = Math.hypot(...x); return x.map(y => y / m); }); return a.reduce((s, x, i) => s + x * b[i], 0); })();
+      cand.gistTried = { text: g, same: same == null ? null : +same.toFixed(2) };
+      // a gist that borrows the examples' words is the model copying them, not shortening the claim
+      const copied = /\b(before dawn|rises|ford|bridge|collapse|baker)\b/i.test(g) && !/\b(before dawn|rises|ford|bridge|collapse|baker)\b/i.test(cand.label);
+      if (copied) cand.gistTried.copied = true;
+      // a gist may not add a charge the claim doesn't carry, or lose or add a not (21 Oct, hear.mjs: "…since Edric and Eadgyth were
+      // young" → "Edric and Eadgyth are dead"; "…too well to be swayed by empty promises" → "The village elder will betray")
+      const loaded = t => new Set((t.toLowerCase().match(LOADED) || []).map(w => w.slice(0, 5)));
+      const adds = [...loaded(g)].filter(w => !loaded(cand.label).has(w));
+      if (adds.length || NOT.test(g) !== NOT.test(cand.label)) cand.gistTried.unfaithful = adds.length ? `adds ${adds.join(', ')}` : 'a not lost or added';
+      if (same != null && same >= BIRTH.gistFaithful && !copied && !cand.gistTried.unfaithful) { cand.full = cand.label; cand.label = g.charAt(0).toUpperCase() + g.slice(1); }
+    }
+  }
+}
 async function assess(sim, cat, rec, x, A, B, who_, opts) {
   // Credit whoever's own lines share the most words with the claim; the small model often mixes up who said what.
   const linesOf = p => rec.dialogue.split('\n').filter(l => l.toLowerCase().startsWith(first(p).toLowerCase())).join(' ');
@@ -862,24 +883,7 @@ async function assess(sim, cat, rec, x, A, B, who_, opts) {
   }
 
   // 2b. gist: the claim as a villager would pass it on, kept only if it still means the same (BIRTH.gist)
-  if (BIRTH.gist && cand.label.trim().split(/\s+/).length > 6) {   // (already gist-length: no call, 22 Oct speed)
-    const g = (await ask('gist', PROMPTS.gist(cand.label), { ...opts, format: GIST, temperature: 0 }))?.gist?.trim().replace(/^["']|["'.]+$/g, '');
-    const n = g ? g.split(/\s+/).length : 0;
-    if (g && n >= 2 && n <= 8 && g.toLowerCase() !== cand.label.toLowerCase().replace(/\.$/, '')) {
-      const v = await embed([g, cand.label]);
-      const same = v && (() => { const [a, b] = v.map(x => { const m = Math.hypot(...x); return x.map(y => y / m); }); return a.reduce((s, x, i) => s + x * b[i], 0); })();
-      cand.gistTried = { text: g, same: same == null ? null : +same.toFixed(2) };
-      // a gist that borrows the examples' words is the model copying them, not shortening the claim
-      const copied = /\b(before dawn|rises|ford|bridge|collapse|baker)\b/i.test(g) && !/\b(before dawn|rises|ford|bridge|collapse|baker)\b/i.test(cand.label);
-      if (copied) cand.gistTried.copied = true;
-      // a gist may not add a charge the claim doesn't carry, or lose or add a not (21 Oct, hear.mjs: "…since Edric and Eadgyth were
-      // young" → "Edric and Eadgyth are dead"; "…too well to be swayed by empty promises" → "The village elder will betray")
-      const loaded = t => new Set((t.toLowerCase().match(LOADED) || []).map(w => w.slice(0, 5)));
-      const adds = [...loaded(g)].filter(w => !loaded(cand.label).has(w));
-      if (adds.length || NOT.test(g) !== NOT.test(cand.label)) cand.gistTried.unfaithful = adds.length ? `adds ${adds.join(', ')}` : 'a not lost or added';
-      if (same != null && same >= BIRTH.gistFaithful && !copied && !cand.gistTried.unfaithful) { cand.full = cand.label; cand.label = g.charAt(0).toUpperCase() + g.slice(1); }
-    }
-  }
+  await gistStep(cand, opts);
 
   // 3. dedupe: close rewording by shared words, otherwise ask about the nearest known claim
   const near = cat.nearest(cand.label);

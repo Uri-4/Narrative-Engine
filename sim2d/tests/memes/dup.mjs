@@ -40,7 +40,7 @@ if (process.argv.includes('--llm')) {
   const q = (a, b) => `Two things villagers say:\nA: "${a}"\nB: "${b}"\n\n` +
     `relation: "same" if B says what A says in other words (the same person, the same deed or state of affairs, the same direction). ` +
     `"sharper" or "softer" if B tells A's story about the same person but makes it worse or milder. "other" if it is about a different person, a different matter, or says the opposite.`;
-  for (const model of ['llama3.2:3b', 'qwen2.5:7b']) {
+  for (const model of process.env.MODELS ? process.env.MODELS.split(',') : ['llama3.2:3b', 'qwen2.5:7b']) {   // (MODELS=a,b)
     const t0 = Date.now();
     const raw = await Promise.all(pairs.map(p => generate([{ role: 'user', content: q(p[0], p[1]) }], { format: S3, temperature: 0, model }).then(r => r?.relation || 'other')));
     const secs = (Date.now() - t0) / 1000;
