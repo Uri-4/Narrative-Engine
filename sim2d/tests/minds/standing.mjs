@@ -25,6 +25,21 @@ s.t += STAND.followHalf * 1440;
 ok(st(member) < 0.6 * before, `...and it fades: ${f2(st(member))} after ${STAND.followHalf} days`);
 const lord = s.agents.find(a => a.role === 'lord');
 ok(standingOf(s, lord.id, none) >= 0.6 - 1e-9, `the lord's heft rides on top: ${f2(standingOf(s, lord.id, none))}`);
+// a harm, as each viewer takes it (Uri, 26 Oct: negative deeds negatively, each viewer their own)
+const V0 = F[5], [V, kin, good, hard] = [V0, s.agents.find(a => a.family === V0.family && a !== V0 && !a.gone && a.role !== 'child'), F[7], F[8]].map(a => a.id);
+s.dispositions[good] = { ...s.dispositions[good], good: 0.95 }; s.dispositions[hard] = { ...s.dispositions[hard], good: 0.05 };
+const H = F[9].id; record(s, { kind: 'attack', level: 'goal', harm: true, text: 'H struck V', who: [V], by: [H], known: { [V]: 'was there', [kin]: 'heard', [good]: 'saw it', [hard]: 'saw it' } });
+const sh = v => standingOf(s, H, v);
+ok(sh(V) < 0 && sh(kin) < 0 && sh(good) < 0 && sh(hard) > 0, `a blow: the struck ${f2(sh(V))}, their kin ${f2(sh(kin))}, a moral onlooker ${f2(sh(good))}, a hard one, as strength ${f2(sh(hard))}`);
+ok(sh(V) >= -1, 'ill repute bottoms at -1');
+// a leader's standing snowballs (gently), and withers with nothing new
+const M = F[10]?.id ?? F[1].id, seer = F[11]?.id ?? F[2].id, gains = [];
+for (let k = 0; k < 4; k++) { const b0 = standingOf(s, M, seer); record(s, { kind: 'deed', text: 'M helped', who: [], by: [M], known: { [seer]: 'heard' } }); s.t += 10; gains.push(standingOf(s, M, seer) - b0); }
+ok(gains.every((g, k) => !k || g > gains[k - 1]), `small deeds heard of build on themselves: ${gains.map(x => x.toFixed(3)).join(', ')}`);
+for (let k = 0; k < 20; k++) { record(s, { kind: 'deed', level: 'goal', text: 'M helped', who: [], by: [M], known: { [seer]: 'saw it' } }); s.t += 10; }
+ok(standingOf(s, M, seer) < 1, `twenty big deeds seen in an afternoon: ${f2(standingOf(s, M, seer))}, no runaway`);
+const top = standingOf(s, M, seer); s.t += 6 * 1440;
+ok(standingOf(s, M, seer) < top / 3, `nothing new for six days: withers to ${f2(standingOf(s, M, seer))}`);
 STAND.on = false; s.mind[L].goal.strength = 0.9;
 ok(standingOf(s, L, saw) === standingOf(s, L, none), 'STAND.on false: one number for all, as before');
 console.log(fails ? `${fails} FAILED` : 'all passed'); process.exit(fails ? 1 : 0);

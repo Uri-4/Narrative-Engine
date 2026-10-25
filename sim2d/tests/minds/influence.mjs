@@ -15,7 +15,7 @@ ok(influenceWith(s, a) > influenceWith(s, b) && influenceWith(s, c) === STAND.pl
 const y1 = influenceWith(s, a) - STAND.player.start, n1 = standingOf(s, npc, a);
 deed('player', { [a]: 'saw it' }); deed(npc, { [a]: 'saw it' });
 const y2 = influenceWith(s, a) - STAND.player.start - y1, n2 = standingOf(s, npc, a) - n1;
-ok(y2 > y1 * 1.05 && y2 > n2, `compounds: your second deed seen adds ${f2(y2)} (first ${f2(y1)}); a villager's second adds ${f2(n2)}`);
+ok(y2 > y1 && y2 / y1 > n2 / n1, `compounds, faster than a villager's: your second deed seen adds ${f2(y2)} (first ${f2(y1)}); a villager's ${f2(n2)} (first ${f2(n1)})`);
 for (let k = 0; k < 6; k++) deed('player', { [a]: 'saw it' });
 const hi = influenceWith(s, a);
 ok(hi <= 1, `six more deeds in an afternoon: ${f2(hi)} with them (capped at 1)`);
@@ -25,5 +25,11 @@ ok(youLands(s, a) > youLands(s, c) && youRaised(s, a) > youRaised(s, c), `throug
 // your deeds are on record as yours
 const { playerForce } = await import(R + 'authority.js');
 ok(s.ledger.every(e => !e.by || Array.isArray(e.by)), 'deeds carry who did them');
+// talk: how they took your lines (chat.js takeOffence), more the better they know you
+const tk = (v, feels, n) => { for (let k = 0; k < n; k++) ((s.playerTakes ||= {})[v] ||= []).push({ t: s.t, feels }); s.t += 5; };
+const t0 = influenceWith(s, n); tk(n, 'pleased', 4);
+ok(influenceWith(s, n) > t0, `pleasing talk builds it: ${f2(t0)} → ${f2(influenceWith(s, n))}`);
+const t1 = influenceWith(s, n); tk(n, 'angry', 3);
+ok(influenceWith(s, n) < t1, `angering them loses it: ${f2(t1)} → ${f2(influenceWith(s, n))}`);
 STAND.on = false; ok(youLands(s, a) === 1 && influenceWith(s, a) === 0, 'STAND.on false: one flat weight, as before');
 console.log(fails ? `${fails} FAILED` : 'all passed'); process.exit(fails ? 1 : 0);

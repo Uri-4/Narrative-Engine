@@ -13,15 +13,28 @@ export const STAND = {
   followHalf: 2,      // days for a following, once no longer seen, to fade by half
   aware: 0.6,         // a following counts this much for one who has only heard of its question (members: in full)
   village: 0.3,       // the most the village taking up their belief adds (sim.influence: a communal belief begun)
+  // (Uri, 26 Oct: "snowball without runaway, or slowly wither; different deeds differently; negative deeds negatively") each deed as
+  // this viewer takes it: a big one (level 'goal') in full, a step half; for the doer unless it harms, and a harm against the doer the
+  // more it touches them (they, their kin, one they're fond of) and the more moral they are, for the doer in a hard eye with no tie
+  // to it (as strength). What they hold builds on itself (compound), slower near the top, down to ill repute at -1
+  compound: 1.5,      // a villager leader's: gain × (1 + compound × what they already hold), when it's good (over 1 to beat the slowing near the top:
+                      // each deed adds more than the last until about a third, then less)
+  step: 0.5,          // a small deed counts this much of a big one
+  hard: 1.2,          // how far a moral nature turns a harm against the doer (and a hard one for): (0.5 − good) × hard
+  floor: 0.2,         // the least what an ill-reputed one says lands, of a stranger's
   // the player: a little above a newcomer, compounding (gain × (1 + compound × what you hold with them)), fading slower
-  player: { start: 0.05, compound: 2, saw: 0.15, heard: 0.07, half: 5,
+  player: { start: 0.05, compound: 2.5,   // (more than more until about 0.6)
+    saw: 0.15, heard: 0.07, half: 5,
+    // (Uri, 26 Oct: "talk builds influence, in context and relation") each of your lines as they took it (chat.js takeOffence, read in
+    // the talk and in their character), × (0.5 + how well they know you)
+    take: { pleased: 0.06, fine: 0.015, annoyed: -0.03, angry: -0.08, furious: -0.15 },
     lands: 3,         // what you say lands × (1 + lands × your influence with the listener)
     raise: 2 },       // a villager raises your matters × (1 + raise × your influence with them)
 };
 // the player's influence with a villager (their standing in that villager's eyes), and what it does to the channels a leader's has
 export const influenceWith = (sim, v) => STAND.on ? standingIn(sim, 'player', v, null) : 0;
-export const youLands = (sim, v) => STAND.on ? 1 + STAND.player.lands * influenceWith(sim, v) : 1;
-export const youRaised = (sim, v) => STAND.on ? 1 + STAND.player.raise * influenceWith(sim, v) : 1;
+export const youLands = (sim, v) => STAND.on ? Math.max(STAND.floor, 1 + STAND.player.lands * influenceWith(sim, v)) : 1;
+export const youRaised = (sim, v) => STAND.on ? Math.max(STAND.floor, 1 + STAND.player.raise * influenceWith(sim, v)) : 1;
 const SAW = new Set(['saw it', 'was there', 'at the burial', 'at the wedding', 'did it']), HEARD = new Set(['heard', 'was told']);
 // who did a deed: the entry's doers if it names them (by), else those marked "did it", and the one whose goal it served
 export function doersOf(e) {
@@ -37,20 +50,29 @@ function byDoer(sim, L) {
   I.n = sim.ledger?.length || 0;
   return I.m.get(L) || [];
 }
-// what this villager makes of L's deeds now, in the order they came to know them
+// how this viewer takes a deed, -1..1 (1: in the doer's favour)
+function judge(sim, v, e, doers) {
+  const harmful = e.harm || (e.kind === 'death' && doers.length);
+  if (!harmful) return 1;
+  const V = sim.agents[v], d = sim.dispositions?.[v] || {};
+  const tie = Math.max(0, ...(e.who || []).filter(w => !doers.includes(w)).map(w => w === v || (V?.family && sim.agents[w]?.family === V.family) ? 1 : Math.min(1, sim.fond?.[v]?.[w] || 0)));
+  return Math.max(-1, Math.min(1, (0.5 - (d.good ?? 0.5)) * STAND.hard - tie));
+}
+// what this villager makes of L now, from L's deeds as they took them (and, for the player, their lines as they took them), in the
+// order they came to know them: building on itself when good, slower near the top, down to -1, drifting back to where it began
 function deeds(sim, v, L) {
-  const P = L === 'player' ? STAND.player : STAND, comp = L === 'player' ? STAND.player.compound : 0;
+  const P = L === 'player' ? STAND.player : STAND, comp = L === 'player' ? STAND.player.compound : STAND.compound, start = L === 'player' ? STAND.player.start : 0;
   const got = [];
   for (const e of byDoer(sim, L)) {
     const k = e.known?.[v]; if (!k) continue;
-    const g = SAW.has(k.how) ? P.saw : HEARD.has(k.how) ? P.heard : P.heard;
+    const g = (SAW.has(k.how) ? P.saw : P.heard) * (e.level === 'goal' ? 1 : STAND.step) * judge(sim, v, e, doersOf(e));
     got.push([k.t, g]);
   }
+  if (L === 'player') { const fam = sim.familiar?.[v] ?? 0; for (const x of sim.playerTakes?.[v] || []) got.push([x.t, (P.take[x.feels] ?? 0) * (0.5 + Math.min(1, fam))]); }
   got.sort((a, b) => a[0] - b[0]);
-  let x = L === 'player' ? STAND.player.start : 0, t = got[0]?.[0] ?? sim.t;
+  let x = start, t = got[0]?.[0] ?? sim.t;
   // (slower near the top: never past 1, so fading starts from where it is; the test's eight deeds in an afternoon ran it to 6)
-  for (const [tk, g] of got) { x *= 0.5 ** ((tk - t) / 1440 / P.half); x += g * (1 + comp * x) * Math.max(0, 1 - x); t = tk; }
-  const start = L === 'player' ? STAND.player.start : 0;
+  for (const [tk, g] of got) { x = start + (x - start) * 0.5 ** ((tk - t) / 1440 / P.half); x += g > 0 ? g * (1 + comp * Math.max(0, x)) * Math.max(0, 1 - x) : g * Math.max(0, 1 + x); t = tk; }
   return start + (x - start) * 0.5 ** ((sim.t - t) / 1440 / P.half);
 }
 // the following they know L has: L's plan as its members, or those who have heard of its question, see it; remembered when out of
@@ -79,6 +101,6 @@ export function standingIn(sim, L, v, live) {
   }
   const key = `${L}>${v}@${sim.t}`, C = (sim._standC ||= new Map());
   if (C.has(key)) return C.get(key);
-  const x = Math.min(1, deeds(sim, v, L) + following(sim, L, v, live) + Math.min(STAND.village, sim.influence?.[L] || 0) + heftOf(sim, L));
+  const x = Math.max(-1, Math.min(1, deeds(sim, v, L) + following(sim, L, v, live) + Math.min(STAND.village, sim.influence?.[L] || 0) + heftOf(sim, L)));
   C.set(key, x); return x;
 }

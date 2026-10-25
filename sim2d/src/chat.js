@@ -264,6 +264,7 @@ export async function takeOffence(sim, a, text, history) {
     // (Uri's play, 24 Oct: a lost, frightened stranger, "i find myself lost", "im possesed", read as annoyed and angry: Hereward turned curt, then away)
     `Someone lost, frightened, confused, unwell or asking for help is not being rude: that is "fine", or "pleased" if they open up to ${first(a)}.` }],
     { format: OFFENCE, temperature: 0, urgent: true });   // (your chat: first in line, llm.js)
+  if (r?.feels) ((sim.playerTakes ||= {})[a.id] ||= []).push({ t: sim.t, feels: r.feels });   // (how they took it builds your standing with them: standing.js)
   const g = (sim.pcGrudge ||= {})[a.id] ||= { v: 0, t: sim.t };
   const add = (GRUDGE.gain[r?.feels] ?? 0) + (RUDE.test(text) ? GRUDGE.rude : 0);
   g.v = Math.max(0, Math.min(1, grudgeOf(sim, a.id) + (add > 0 ? add * (0.5 + temperOf(d)) : add))); g.t = sim.t;
