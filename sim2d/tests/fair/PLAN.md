@@ -88,7 +88,7 @@ stance toward them, how sure, and the statement it makes, or none).
   none, one only); 30 lines marked by hand, form hidden, then compared.
 - Models: qwen3.5:4b (makers' sampling), qwen2.5:7b. The 3B plain as the baseline for the lines.
 
-## Lookup when relevant (Uri, 26 Oct, approved to TEST). Written before running
+## Lookup when relevant (Uri, 25 Oct, approved to TEST). Written before running
 
 `lookup.mjs`, qwen3.5:4b on its own prompt ('q', makers' sampling), the village of seed 11. Each case answered twice: the prompt as
 now (fixed blocks: views, memories, talk heard lately, past talks) and with lookup (lookup.js: the character fixed, what they know
@@ -103,9 +103,9 @@ pulled for the moment: by who, by kind of moment, by meaning; top 6).
   many name someone of the village.
 - Small run first (3 cases each), under timeout.
 
-(Changed before running, 26 Oct, Uri: "emergence comes from decentralized agent nodes, not central code": lookup is by who and by meaning only, no table of what a kind of moment calls for. The planted cases stand; the looks now come in only by meaning.)
+(Changed before running, 25 Oct, Uri: "emergence comes from decentralized agent nodes, not central code": lookup is by who and by meaning only, no table of what a kind of moment calls for. The planted cases stand; the looks now come in only by meaning.)
 
-## News hunger and one-story-or-two (26 Oct). Written before running
+## News hunger and one-story-or-two (25 Oct). Written before running
 
 3 days each, seeds 7 and 17, flags as the Haiku runs without a player: **as now** (hunger on, the catalogue's families), **no hunger**
 (--hunger=false), **own judgement** (--own-judge). Reported:
@@ -113,11 +113,11 @@ pulled for the moment: by who, by kind of moment, by meaning; top 6).
   trivia or small real stories, with examples (talks in hours with no 'goal' event in the 6 hours before);
 - own judgement: calls a day, communal beliefs, rivals per question (versions and, per holder, stories as they see them).
 
-(26 Oct, Uri: "move into store". After the first lookup test, which made no difference (the prompt barely shrank; by meaning, nothing
+(25 Oct, Uri: "move into store". After the first lookup test, which made no difference (the prompt barely shrank; by meaning, nothing
 came in at 0.62), the village's happenings, people, what all say and know go to the store too, the meaning bar 0.5, 8 items kept. Run
 again on the same cases: not held-out any more, reported as such.)
 
-## The 4B's bundled form, tuned (26 Oct, Uri: "keep tuning for 4b bundle, I believe it can be done"). Written before tuning
+## The 4B's bundled form, tuned (25 Oct, Uri: "keep tuning for 4b bundle, I believe it can be done"). Written before tuning
 
 qwen3.5:4b only. Tuning on the village of seed 5 (24 meetings), at most 6 rounds, each round's form kept in tests/fair/forms/; the
 held-out village is seed 13 (seed 11 has been seen), run once at the end with the chosen form, and the 7B's form as it is beside it.

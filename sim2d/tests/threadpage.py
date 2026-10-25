@@ -7,7 +7,7 @@ import json, sys
 
 def thread(path, words):
     r = json.load(open(path)); wants = [w.lower() for w in words.split('|')]
-    names = {a['id']: a['name'] for a in r['agents']}; names['you'] = names['player'] = 'the player'   # (the player's id: 'you' in runs before 26 Oct, 'player' since)
+    names = {a['id']: a['name'] for a in r['agents']}; names['you'] = names['player'] = 'the player'   # (the player's id: 'you' in runs before 25 Oct, 'player' since)
     cat = {e['id']: e for e in r['catalogue'] + r.get('goneEntries', [])}
     labels = {t['id']: t['label'] for t in r['topics']}
     qs = [q for q, l in labels.items() if any(w in l.lower() for w in wants)]

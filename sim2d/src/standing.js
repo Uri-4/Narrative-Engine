@@ -13,7 +13,7 @@ export const STAND = {
   followHalf: 2,      // days for a following, once no longer seen, to fade by half
   aware: 0.6,         // a following counts this much for one who has only heard of its question (members: in full)
   village: 0.3,       // the most the village taking up their belief adds (sim.influence: a communal belief begun)
-  // (Uri, 26 Oct: "snowball without runaway, or slowly wither; different deeds differently; negative deeds negatively") each deed as
+  // (Uri, 25 Oct: "snowball without runaway, or slowly wither; different deeds differently; negative deeds negatively") each deed as
   // this viewer takes it: a big one (level 'goal') in full, a step half; for the doer unless it harms, and a harm against the doer the
   // more it touches them (they, their kin, one they're fond of) and the more moral they are, for the doer in a hard eye with no tie
   // to it (as strength). What they hold builds on itself (compound), slower near the top, down to ill repute at -1
@@ -25,7 +25,7 @@ export const STAND = {
   // the player: a little above a newcomer, compounding (gain × (1 + compound × what you hold with them)), fading slower
   player: { start: 0.05, compound: 2.5,   // (more than more until about 0.6)
     saw: 0.15, heard: 0.07, half: 5,
-    // (Uri, 26 Oct: "talk builds influence, in context and relation") each of your lines as they took it (chat.js takeOffence, read in
+    // (Uri, 25 Oct: "talk builds influence, in context and relation") each of your lines as they took it (chat.js takeOffence, read in
     // the talk and in their character), × (0.5 + how well they know you)
     take: { pleased: 0.06, fine: 0.015, annoyed: -0.03, angry: -0.08, furious: -0.15 },
     lands: 3,         // what you say lands × (1 + lands × your influence with the listener)

@@ -1,4 +1,4 @@
-// Friction (memes.js lineage; Uri, 26 Oct, approved): two who hold one story on opposite sides raise it more between them; a harm's
+// Friction (memes.js lineage; Uri, 25 Oct, approved): two who hold one story on opposite sides raise it more between them; a harm's
 // counter-reading is born into its line. No outcome forced.   node tests/memes/friction.mjs
 const R = '../../src/';
 const { Sim } = await import(R + 'sim.js'); const { LORE_RICH } = await import(R + 'scenario.js');

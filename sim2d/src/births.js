@@ -1009,8 +1009,11 @@ async function finish(sim, cat, rec, cand, x, near, who, A, B, who_, opts) {
 
   // grew from: the closest known claim, if it's close enough to be a twist on it
   if (near.entry && near.score >= BIRTH.askOverlap) cand.from = near.entry.id;
-  // (Uri, 26 Oct: lineage) a claim of no known line, naming whoever did a harm the speaker knows of lately, is of that deed's news: a
-  // counter-reading of it ("Beorn's lot are bullies") is born into its line, and its stance read like any (memes.js settleStances)
+  // (Uri, 25 Oct: lineage) a claim of no known line, naming whoever did a harm the speaker knows of lately, is of that deed's news: a
+  // counter-reading of it ("Beorn's lot are bullies") is born into its line, and its stance read like any (memes.js settleStances).
+  // LIMIT (Uri's audit, 25 Oct): identity by wording. A first name, or "stranger"/"blue cloak" for the player: it misses "the cloaked
+  // man", is fooled by a shared name (a player called Godwin, as the priest is), and breaks once the player's looks can be chosen. The
+  // bundled call's "about whom", as ids, is to replace it
   if (!cand.from && MEME.on && MEME.lineage.on && typeof cand.by === 'number') {
     const e = [...(sim.ledger || [])].reverse().find(e => e.claim && e.harm && e.known?.[cand.by] && sim.t - e.t < 3 * 1440 && doersOf(e).some(d => d !== cand.by && (d === 'player' ? /stranger|blue cloak/i : new RegExp(`\\b${sim.agents[d]?.name.split(' ')[0]}\\b`)).test(cand.label)));
     if (e) cand.from = e.claim;

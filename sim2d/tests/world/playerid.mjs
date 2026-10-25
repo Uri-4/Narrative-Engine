@@ -1,4 +1,4 @@
-// Saved runs with the old player id ('you') read as 'player' (playerid.js; Uri, 26 Oct).   node tests/world/playerid.mjs
+// Saved runs with the old player id ('you') read as 'player' (playerid.js; Uri, 25 Oct).   node tests/world/playerid.mjs
 import { fromOldIds } from '../../src/playerid.js';
 let fails = 0; const ok = (c, m) => { console.log(`  ${c ? 'ok ' : 'FAIL'}  ${m}`); if (!c) fails++; };
 const old = { talks: [{ a: 'you', b: 3, candidates: [{ by: 'you', label: 'You never know' }] }], ledger: [{ who: [2], by: ['you', 2], known: { you: { how: 'did it', t: 5 }, 2: { how: 'saw it', t: 5 } } }],

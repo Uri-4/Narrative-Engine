@@ -19,7 +19,7 @@
 import { MIND, mindOf, remember, nudge, spreadEvent, standingOf, when } from './minds.js';
 import { record } from './ledger.js';
 import { familyOf, branchOf, MEME } from './memes.js';
-// (Uri, 26 Oct: "a strong branch with members is a faction", the egregore) under memes.js lineage, a faction gathers round one side
+// (Uri, 25 Oct: "a strong branch with members is a faction", the egregore) under memes.js lineage, a faction gathers round one side
 // of one story (a branch: its claims, deeds and news, on any question), not only an ideological belief; it has no will and no call of
 // its own, only the pattern in its holders
 const lineage = () => MEME.on && MEME.lineage.on;

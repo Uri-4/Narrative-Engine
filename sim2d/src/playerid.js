@@ -1,4 +1,4 @@
-// The player's id was 'you' until 26 Oct (Uri: "'you' is confusing because prompts use 'you' for the villager"); it is 'player'.
+// The player's id was 'you' until 25 Oct (Uri: "'you' is confusing because prompts use 'you' for the villager"); it is 'player'.
 // Saved runs, snapshots and replays written before read through this: a value that is exactly 'you' becomes 'player'; a key 'you'
 // holding an object or a number (who knew of a deed, a plot's or a faction's player, a refusal) becomes 'player' (a key 'you' holding
 // words is the player's line in a play turn, and stays); the sim's you… fields become player… (youInv: playerInv)

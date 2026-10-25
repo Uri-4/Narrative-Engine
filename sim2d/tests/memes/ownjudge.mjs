@@ -1,4 +1,4 @@
-// One story or two, each holder's own judgement (MEME.ownJudge, a TEST for Uri's review, 26 Oct): a villager holding two versions is
+// One story or two, each holder's own judgement (MEME.ownJudge, a TEST for Uri's review, 25 Oct): a villager holding two versions is
 // asked once, in their own temperament, and pools them by their answer; communal counts those who take their main view as the story.
 // A stand-in model here.   node tests/memes/ownjudge.mjs
 const R = '../../src/';

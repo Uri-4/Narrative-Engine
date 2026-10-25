@@ -1,4 +1,4 @@
-// One side of one story pools (memes.js lineage; Uri, 26 Oct, approved: "family = lineage + stance"): a meme born of another and
+// One side of one story pools (memes.js lineage; Uri, 25 Oct, approved: "family = lineage + stance"): a meme born of another and
 // going along with it props it up in its holders' minds, on its question and others; one against it competes; a story is communal
 // when most hold some version of one side of it, under the version most hold.   node tests/memes/pool.mjs
 import { EVIDENCE } from '../../src/models/evidence.js';

@@ -1,4 +1,4 @@
-// Lookup when relevant (Uri, 26 Oct, approved to TEST): a villager's reply carries only what this moment calls for, pulled from what
+// Lookup when relevant (Uri, 25 Oct, approved to TEST): a villager's reply carries only what this moment calls for, pulled from what
 // they hold, instead of fixed blocks of everything. Their character stays in the prompt (who they are, their temper, how they talk,
 // where they are, their mood and aims); what they know comes from a store: their memories, the events they know, their views, what
 // they've heard said lately, their past talks with the stranger, and the stranger's looks. Three ways in, just before the reply:
@@ -13,10 +13,10 @@ import { worldParts } from './births.js';
 
 export const LOOKUP = {
   on: false,
-  keep: 8,          // items kept for one reply (26 Oct: 8, with the village's happenings and people in the store too)
+  keep: 8,          // items kept for one reply (25 Oct: 8, with the village's happenings and people in the store too)
   half: 3,          // days for an item's recency to count half
-  meaningAt: 0.5,   // this close in meaning to the line just said to come in by meaning (26 Oct, the first test: at 0.62 nothing came in)
-  // (Uri, 26 Oct: "emergence comes from decentralized agent nodes, not central code": no table of what a kind of moment calls for;
+  meaningAt: 0.5,   // this close in meaning to the line just said to come in by meaning (25 Oct, the first test: at 0.62 nothing came in)
+  // (Uri, 25 Oct: "emergence comes from decentralized agent nodes, not central code": no table of what a kind of moment calls for;
   // relevance from who is there and what is said)
 };
 const names = sim => sim.agents.filter(a => !a.gone).map(a => [a.id, a.name.split(' ')[0]]);
@@ -36,7 +36,7 @@ export function storeOf(sim, cat, a) {
   for (const x of sim.playerTalks?.[a.id] || []) add('talk with the stranger', timed(`On ${when(x.t)}: ${x.text}`, sim.t), x.t, ['player']);
   for (const r of (cat?.talks || []).filter(r => (r.a === a.id || r.b === a.id) && r.dialogue && r.a !== 'player' && r.b !== 'player').slice(-6))
     add('heard said', r.dialogue.split('\n').filter(l => !l.startsWith(a.name.split(' ')[0] + ':')).join(' ').slice(0, 220), r.t, idsIn(sim, r.dialogue));
-  // (Uri, 26 Oct: "move into store") the village's happenings this year, its people, what all say and know: timeless, brought up by
+  // (Uri, 25 Oct: "move into store") the village's happenings this year, its people, what all say and know: timeless, brought up by
   // who or by meaning like the rest
   const W = worldParts(sim);
   for (const x of W.year) add('village', x, 0, idsIn(sim, x), 0.5);

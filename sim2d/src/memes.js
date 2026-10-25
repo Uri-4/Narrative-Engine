@@ -72,18 +72,18 @@ export const MEME = {
   // its family: a version telling it at the same stakes by near, a sharper or softer one by far × (1 − the holder's grievance:
   // one who feels wronged keeps the sharp and the soft telling apart). Families still compete on a question. PLACEHOLDER numbers
   pool: { on: true, near: 0.8, far: 0.3 },
-  // (TEST, Uri 26 Oct: "not sure about meme family NPC deciding, extra call: test, and flag for review") whether two versions are one
+  // (TEST, Uri 25 Oct: "not sure about meme family NPC deciding, extra call: test, and flag for review") whether two versions are one
   // story is each holder's own judgement, not the catalogue's: central code merges only the obvious (near the same words, exactAt in
   // meaning); a villager holding two versions on a question is asked once, in their own temperament, at the minds look (ownMax a
   // look), and pools them by their answer (same: near, the same but worse or milder: far, different: none). Off: as built
   ownJudge: false, exactAt: 0.97, ownMax: 40,
-  // (Uri, 26 Oct, approved, his own: "family = lineage + stance", the egregore) a meme's family is its whole line of descent (its `from`,
+  // (Uri, 25 Oct, approved, his own: "family = lineage + stance", the egregore) a meme's family is its whole line of descent (its `from`,
   // up to the root), across questions: the news of a deed is of the story behind it. Each meme born of another is read once for its
   // stance to it (with or against: settleStances, at the minds look), and a branch is the root and the sign along the way (against an
   // against is with). In a holder's mind a version draws on its branch, on this question and others (near), never on the other
   // branch; and when two who hold opposing branches meet, their contested matter comes up more (friction). PLACEHOLDER numbers
   lineage: { on: true, near: 0.8, across: 0.5, friction: 2, stanceMax: 60 },
-  // (Uri, 26 Oct, his own: news hunger) the fewer memes a villager has heard lately, the more readily memes go through them: they raise
+  // (Uri, 25 Oct, his own: news hunger) the fewer memes a villager has heard lately, the more readily memes go through them: they raise
   // what they hold more (over open questions) and take up what they hear more; quiet makes them hungry, a run of news sates them. Their
   // appetite is their temper: who loves passing on what they hear (credulity), is open to others (1 - wariness) and quick (intelligence)
   // runs high, the dour low. Nothing central: each villager's own. PLACEHOLDER numbers
@@ -158,17 +158,20 @@ export function lineOf(cat, id) {
 // the story a meme is of (the lineage, both sides of it); and the side of it (the branch: one story told one way)
 export const familyOf = (cat, id) => MEME.on && MEME.lineage.on ? lineOf(cat, id).root : cat?.entries?.get(id)?.family ?? id;
 export const branchOf = (cat, id) => { if (!(MEME.on && MEME.lineage.on)) return familyOf(cat, id); const l = lineOf(cat, id); return l.sign == null ? id : `${l.root}${l.sign > 0 ? '+' : '-'}`; };
-// read the stance of memes born of another, not yet read: with or against (one question each to the bigger model, at the look)
+// read the stance of memes born of another, not yet read: with or against (one question each to the bigger model, at the look).
+// STOPGAP (Uri's audit, 25 Oct): a central reader, outside the nodes; once the bundled call passes its test the speaker declares their
+// stance to the parent in their own call, and this goes. A failed read leaves the stance unknown (no pooling), tried again up to 3 times;
+// calls and failures counted (sim.stanceCalls, sim.stanceFails)
 const STANCE1 = { type: 'object', properties: { stance: { type: 'string', enum: ['with', 'against'] } }, required: ['stance'] };
 export async function settleStances(sim, cat, generate, model) {
   if (!MEME.on || !MEME.lineage.on || !cat) return 0;
-  const todo = cat.list().filter(e => (e.from ?? e.parent) != null && e.stance == null && !e.stanceAsked).slice(0, MEME.lineage.stanceMax);
+  const todo = cat.list().filter(e => (e.from ?? e.parent) != null && e.stance == null && (e.stanceTries || 0) < 3).slice(0, MEME.lineage.stanceMax);
   if (!todo.length) return 0;
-  const got = await Promise.all(todo.map(e => { const p = entryOf(cat, e.from ?? e.parent); e.stanceAsked = true;
+  const got = await Promise.all(todo.map(e => { const p = entryOf(cat, e.from ?? e.parent); e.stanceTries = (e.stanceTries || 0) + 1;
     return p ? generate([{ role: 'user', content: `A: "${p.label}"\nB: "${e.label}"\n\nB came of A: told on from it, its news, or an answer to it. ` +
       `stance: "with" if B goes along with A (tells it again, more of it, or what came of it, on the same side); "against" if B goes against A (denies it, ` +
       `turns it round, blames those A sides with, or takes the part of those A blames).` }], { format: STANCE1, temperature: 0, model }) : null; }));
-  todo.forEach((e, k) => { e.stance = got[k]?.stance || 'with'; });
+  todo.forEach((e, k) => { if (got[k]?.stance) e.stance = got[k].stance; else sim.stanceFails = (sim.stanceFails || 0) + 1; });
   cat._lineC = new Map();
   sim.stanceCalls = (sim.stanceCalls || 0) + todo.length;
   return todo.length;

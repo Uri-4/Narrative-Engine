@@ -1,4 +1,4 @@
-// News hunger (Uri, 26 Oct, his own): the fewer memes a villager has heard lately, the more readily memes go through them; quiet makes
+// News hunger (Uri, 25 Oct, his own): the fewer memes a villager has heard lately, the more readily memes go through them; quiet makes
 // them hungry, a run of news sates them; the gossipy and open run higher than the dour.   node tests/memes/hunger.mjs
 const R = '../../src/';
 const { Sim } = await import(R + 'sim.js'); const { LORE_RICH } = await import(R + 'scenario.js');

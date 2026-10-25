@@ -25,7 +25,7 @@ s.t += STAND.followHalf * 1440;
 ok(st(member) < 0.6 * before, `...and it fades: ${f2(st(member))} after ${STAND.followHalf} days`);
 const lord = s.agents.find(a => a.role === 'lord');
 ok(standingOf(s, lord.id, none) >= 0.6 - 1e-9, `the lord's heft rides on top: ${f2(standingOf(s, lord.id, none))}`);
-// a harm, as each viewer takes it (Uri, 26 Oct: negative deeds negatively, each viewer their own)
+// a harm, as each viewer takes it (Uri, 25 Oct: negative deeds negatively, each viewer their own)
 const V0 = F[5], [V, kin, good, hard] = [V0, s.agents.find(a => a.family === V0.family && a !== V0 && !a.gone && a.role !== 'child'), F[7], F[8]].map(a => a.id);
 s.dispositions[good] = { ...s.dispositions[good], good: 0.95 }; s.dispositions[hard] = { ...s.dispositions[hard], good: 0.05 };
 const H = F[9].id; record(s, { kind: 'attack', level: 'goal', harm: true, text: 'H struck V', who: [V], by: [H], known: { [V]: 'was there', [kin]: 'heard', [good]: 'saw it', [hard]: 'saw it' } });

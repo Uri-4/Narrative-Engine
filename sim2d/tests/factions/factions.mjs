@@ -28,7 +28,7 @@ check('not at once: as long as a belief takes to become communal', !(s.factions 
 days(s); hold(s, ids, C, 2); hold(s, ids, T, 2); hold(s, ids.slice(0, -1), D, 2); await look(s);
 const f = s.factions.find(x => x.core === C.id);
 check('an ideological belief held by a strong thread\'s share, for days, is a faction', !!f && Object.keys(f.members).length === ids.length, f && factionName(s, f));
-// (Uri, 26 Oct, the egregore: "a strong branch with members is a faction", not only an ideological belief; memes.js lineage)
+// (Uri, 25 Oct, the egregore: "a strong branch with members is a faction", not only an ideological belief; memes.js lineage)
 check('a matter of the day, held as widely, is one too (lineage)', MEME.lineage.on ? s.factions.some(x => x.core === T.id) : !s.factions.some(x => x.core === T.id));
 check('its beliefs: the core and the other ideological ones most members share', f.creed.includes(D.id) && !f.creed.includes(T.id), f.creed.map(c => s.baseClaims.get(c).label).join('; '));
 check('a member\'s prompt carries them', /taken as true that: the lord has no right to the mill; the rent should be halved/.test(factionText(s, s.agents[ids[0]])), factionText(s, s.agents[ids[0]]));

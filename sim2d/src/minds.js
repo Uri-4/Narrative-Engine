@@ -643,7 +643,7 @@ export async function updateMinds(sim, opts = {}) {
   const gate = k => { (sim.nudgeGates ||= {})[k] = (sim.nudgeGates[k] || 0) + 1; };
   // (memetics, 19 Oct: a meme family's believers on a question count together, under its root meme; p3's steward story was
   // spread over versions none of which reached the bar)
-  // (Uri, 26 Oct: lineage + stance) one side of one story counts together, under the version most hold on this question
+  // (Uri, 25 Oct: lineage + stance) one side of one story counts together, under the version most hold on this question
   const famOf = id => branchOf(opts.cat || sim.cat, id);
   for (const t of sim.topics.filter(t => !t.open)) for (const [cid, share] of Object.values(Object.entries(snap[t.id]?.dom || {})
       .reduce((m, [id, x]) => { const f = famOf(id), g = (m[f] ||= [id, 0, 0]); g[1] += x; if (x > g[2]) { g[0] = id; g[2] = x; } return m; }, {})).map(([id, s]) => [id, s])) {

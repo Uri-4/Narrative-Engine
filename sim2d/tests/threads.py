@@ -3,7 +3,7 @@
 import json, sys, collections
 
 r = json.load(open(sys.argv[1])); N = int(sys.argv[2]) if len(sys.argv) > 2 else 4
-names = {a['id']: a['name'].split()[0] for a in r['agents']}; names['you'] = names['player'] = 'the player'   # (the player's id: 'you' in runs before 26 Oct, 'player' since)
+names = {a['id']: a['name'].split()[0] for a in r['agents']}; names['you'] = names['player'] = 'the player'   # (the player's id: 'you' in runs before 25 Oct, 'player' since)
 cat = {e['id']: e for e in r['catalogue'] + r.get('goneEntries', [])}
 dom = lambda d, c: d['holders'].get(c, {}).get('evidence', {}).get('dom', 0)
 said = {}
