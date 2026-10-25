@@ -688,7 +688,7 @@ const FEED_MAX = 4000;
 let feedSeq = 0;
 const nearBottom = el => el.scrollHeight - el.scrollTop - el.clientHeight < 30;
 function feedLine(e) {
-  const name = id => id === 'you' ? 'you' : esc(sim.agents[id]?.name.split(' ')[0] ?? id);
+  const name = id => id === 'player' ? 'you' : esc(sim.agents[id]?.name.split(' ')[0] ?? id);
   const topicLabel = id => esc(sim.topics.find(t => t.id === id)?.label ?? id);
   const li = document.createElement('li');
   li.dataset.seq = e.seq;
@@ -783,7 +783,7 @@ function beliefEvents() {
 }
 function tickerLine(e) {
   const box = $('#ticker-log'), stick = nearBottom(box);
-  const name = id => id === 'you' ? 'you' : esc(sim.agents[id]?.name.split(' ')[0] ?? id);
+  const name = id => id === 'player' ? 'you' : esc(sim.agents[id]?.name.split(' ')[0] ?? id);
   const li = document.createElement('li');
   li.className = e.ev;
   li.dataset.claim = e.claim;
@@ -820,7 +820,7 @@ function candidatesHtml(r, who) {
   return list.length ? list.map(c => candidateLine(c, who)).join('') : r.dialogue ? '<p class="muted">Nothing was asserted.</p>' : '';
 }
 function talkDetail(r) {
-  const first = id => id === 'you' ? 'you' : esc(sim.agents[id].name.split(' ')[0]);
+  const first = id => id === 'player' ? 'you' : esc(sim.agents[id].name.split(' ')[0]);
   return `<div class="talk-detail">${r.dialogue ? `<pre>${esc(r.dialogue)}</pre>` : `<p class="muted">${r.outcome === 'failed' ? 'The LLM did not answer.' : 'Listening…'}</p>`}
     ${r.dialogue ? candidatesHtml(r, first) : ''}</div>`;
 }
@@ -857,7 +857,7 @@ async function voiceQueue() {
 const OUTCOME = { born: 'new belief', duplicate: 'reinvented', restated: 'restated', vague: 'not a claim', rejected: 'out of character', unchecked: 'not checked', nothing: 'nothing new', failed: 'LLM failed' };
 let lastTalks = -1;
 const catRows = new Map();
-const who = (id, text = sim.agents[id]?.name.split(' ')[0]) => id === 'you' ? '<b>you</b>' : !sim.agents[id] ? '<span class="muted">someone</span>'   // (an id from another village: a loaded record)
+const who = (id, text = sim.agents[id]?.name.split(' ')[0]) => id === 'player' ? '<b>you</b>' : !sim.agents[id] ? '<span class="muted">someone</span>'   // (an id from another village: a loaded record)
   : `<span class="who" data-id="${id}" title="Select ${esc(sim.agents[id].name)}">${esc(text)}</span>`;
 
 function birthsStatus() {
@@ -877,12 +877,12 @@ function catalogueRow(c) {
   const o = c.origin;
   li.className = o.kind === 'scenario' ? '' : 'born';
   const origin = o.kind === 'scenario' ? 'given at the start (scenario)'
-    : o.by === 'you' ? `you told ${who(o.with)}, ${fmtTime(o.t)}`
+    : o.by === 'player' ? `you told ${who(o.with)}, ${fmtTime(o.t)}`
     : `${who(o.by)} came up with it talking to ${who(o.with)}, ${fmtTime(o.t)}` + (c.from ? `, out of “${esc(claimLabel(c.from))}”` : '');
   li.innerHTML = `<div class="claim"><span class="sw"></span>“${esc(c.label)}”<button class="cur" data-cur title="Override the dormant rule for this claim"></button></div>
     <div class="meta">${esc(cat.topicLabel(c.topic))} · ${origin}<span data-re></span></div>
     <div class="meta" data-held></div>
-    ${o.kind === 'scenario' || o.by === 'you' ? '' : `<div class="meta tech-line">inventor: ${esc(describeDisposition(sim.dispositions[o.by]))}${o.why ? ` · judge: ${esc(o.why)}` : ''}</div>`}`;
+    ${o.kind === 'scenario' || o.by === 'player' ? '' : `<div class="meta tech-line">inventor: ${esc(describeDisposition(sim.dispositions[o.by]))}${o.why ? ` · judge: ${esc(o.why)}` : ''}</div>`}`;
   return li;
 }
 
@@ -1122,20 +1122,20 @@ const doorOf = b => b && { b, x: b.door % sim.map.W, y: (b.door / sim.map.W) | 0
 const innDoor = () => doorOf(sim.map.buildings.find(x => x.kind === 'tavern'));
 const nearDoor = d => d && Math.hypot(you.x - d.x, you.y - d.y) <= 2.5;
 // a bed: your own house, if you have one and are at its door, else the alehouse
-const bedDoor = () => { const h = sim.youHome != null && doorOf(sim.map.buildings.find(b => b.id === sim.youHome)); return nearDoor(h) ? h : innDoor(); };
+const bedDoor = () => { const h = sim.playerHome != null && doorOf(sim.map.buildings.find(b => b.id === sim.playerHome)); return nearDoor(h) ? h : innDoor(); };
 // H: move into the empty house whose door you're at (the user, 24 Oct: "empty means no owner"; property.js takeHouse)
-const emptyDoor = () => sim.book && sim.map.buildings.filter(b => b.kind === 'house' && b.id !== sim.youHome && isEmpty(sim, b)).map(doorOf).find(nearDoor);
+const emptyDoor = () => sim.book && sim.map.buildings.filter(b => b.kind === 'house' && b.id !== sim.playerHome && isEmpty(sim, b)).map(doorOf).find(nearDoor);
 function moveIn() {
   const d = emptyDoor();
   if (!d) return flashNote(sim.book ? 'To move into an empty house, walk to its door and press H.' : 'There is no property: switch on food (Settings) and Restart.');
-  const r = takeHouse(sim, 'you', d.b);
+  const r = takeHouse(sim, 'player', d.b);
   flashNote(`${r.text[0].toUpperCase()}${r.text.slice(1)}.${r.yes ? ' Z at its door to sleep there.' : ''}`);
   needsDraw = true; updateHud();
 }
 function sleepAtInn() {
   if (you.asleep) return;
-  const d = bedDoor(), own = d?.b.id === sim.youHome;
-  if (!nearDoor(d)) return flashNote(`To sleep, walk to the alehouse door${sim.youHome != null ? ' or your own' : ''} and press Z.`);
+  const d = bedDoor(), own = d?.b.id === sim.playerHome;
+  if (!nearDoor(d)) return flashNote(`To sleep, walk to the alehouse door${sim.playerHome != null ? ' or your own' : ''} and press Z.`);
   if (you.talking >= 0) closeGameChat();
   you.asleep = { until: sim.t + SLEEP.hours * 60, wasPlaying: playing };
   you.inside = d.b; you.keys.clear();   // (inside: creatures leave you be, world.js)
@@ -1191,8 +1191,8 @@ function dieAndRestart() {
 }
 function updateHud() {
   const el = $('#hud-hp'); if (!el) return;
-  el.hidden = !sim.world && !sim.youInv;
-  el.textContent = [sim.world && `♥ ${Math.max(0, you.hp)}/${you.maxHp}`, sim.youInv && `${sim.youInv.coin} coin`, sim.youHome != null && `home: ${houseLabel(sim, sim.map.buildings.find(b => b.id === sim.youHome))}`].filter(Boolean).join(' · ');
+  el.hidden = !sim.world && !sim.playerInv;
+  el.textContent = [sim.world && `♥ ${Math.max(0, you.hp)}/${you.maxHp}`, sim.playerInv && `${sim.playerInv.coin} coin`, sim.playerHome != null && `home: ${houseLabel(sim, sim.map.buildings.find(b => b.id === sim.playerHome))}`].filter(Boolean).join(' · ');
   el.style.color = you.hp <= you.maxHp * 0.3 ? '#ff6b5b' : '';
 }
 function talkTo(a) {
@@ -1365,10 +1365,10 @@ function uiUpdate() {
 // to you (a.steer, after you as you move), give up after two sim hours, and on reaching you open the talk with their own words
 function comeLook() {
   if (coming) {
-    const a = sim.agents[coming.id], quit = () => { if (a?.steer?.key === 'you') a.steer = null; coming = null; };
+    const a = sim.agents[coming.id], quit = () => { if (a?.steer?.key === 'player') a.steer = null; coming = null; };
     if (!a || a.gone || (you.talking >= 0 && you.talking !== a.id) || sim.t - coming.t > 120) return quit();
     if (Math.hypot(a.x - you.x, a.y - you.y) <= YOU_REACH) { const c = coming; quit(); comesUp(a, c); return; }
-    a.steer = { key: 'you', tile: Math.round(you.y) * sim.map.W + Math.round(you.x) };
+    a.steer = { key: 'player', tile: Math.round(you.y) * sim.map.W + Math.round(you.x) };
     return;
   }
   const h = Math.floor(sim.t / 60) % 24;
@@ -1411,7 +1411,7 @@ function frame(now) {
     if (talkQueue.length || mindsDue) voiceQueue();   // (also resumed here after a pause)
   }
   const alpha = playing ? Math.min(1, acc) : 1;
-  { const c = `${sim.youInv?.coin}|${sim.youHome}`; if (c !== you.seenPurse) { you.seenPurse = c; updateHud(); } }   // (coin changes in talk: a sale, a bribe)
+  { const c = `${sim.playerInv?.coin}|${sim.playerHome}`; if (c !== you.seenPurse) { you.seenPurse = c; updateHud(); } }   // (coin changes in talk: a sale, a bribe)
   if (sim.world && you.hurtAt !== you.seenHurt) { you.seenHurt = you.hurtAt; you.hurtFlash = performance.now() + 250; updateHud(); needsDraw = true; }
   if (you.down) dieAndRestart();
   if (sim.world && you.hp < you.maxHp && sim.t - (you.hurtAt ?? -1e9) > 120 && sim.t % 60 === 0 && you.healedAt !== sim.t) { you.healedAt = sim.t; you.hp++; updateHud(); }   // wounds mend, a point an hour
