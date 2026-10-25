@@ -17,6 +17,7 @@ import { describeDisposition, alignmentText } from './dispositions.js';
 import { MIN_PER_DAY, kinText, ageVoice, householdWord } from './village.js';
 import { generate } from './llm.js';
 import { remember, mindText, MIND, when, movesNow } from './minds.js';
+import { timed } from './calendar.js';
 import { loreOf } from './lore.js';
 import { nameLine } from './pcname.js';
 import { knownText } from './ledger.js';
@@ -95,6 +96,27 @@ function lately(sim, cat, a) {
   });
 }
 
+// ── past talks with the stranger (Uri, 24 Oct: "the limited memory of npcs is bad. maybe turn the previous conversation with player
+// into summaries"): a talk with you is over when you come back to them CHATMEM.gap sim minutes after its last line; it is put in a
+// sentence or two, by name (their prompt turns their own name to "you"; one call, the 7B), kept apart from their memories (which the village's goings-on
+// push out within hours), the last CHATMEM.keep of them in their chat prompt, and the new talk starts afresh
+// model 'plan': the planner's (the 7B); the 3B, on the test, had the stranger refuse the marriage he asked for (one talk's summary, once)
+export const CHATMEM = { on: true, gap: 60, keep: 5, model: 'plan' };   // PLACEHOLDER numbers
+export async function freshChat(sim, a, hist, opts = {}) {
+  if (!CHATMEM.on) return;
+  if (hist.length && hist.at != null && sim.t - hist.at >= CHATMEM.gap) {
+    const A = first(a), lines = hist.filter(m => !/^\(You have (come up to|sought out) the stranger/.test(m.content))
+      .map(m => `${m.role === 'user' ? 'Stranger' : A}: ${m.content.replace(/\s*\n\s*/g, ' ')}`);
+    const t = hist.from ?? hist.at, text = lines.length ? (await generate([{ role: 'user', content: `A talk between ${a.name} and a stranger in a blue cloak:\n${lines.join('\n')}\n\n` +
+      `In one or two sentences, say what passed between ${A} and the stranger: what was asked, told, offered, agreed or refused, and how it went. ` +
+      `Call them "${A}" and "the stranger" every time, never he or she. Only what is in the talk. Just the sentences.` }], { temperature: 0.2, max: 90, seed: opts.seed, model: CHATMEM.model === 'plan' ? MIND.planModel : CHATMEM.model || undefined }) || '').trim().replace(/^["“]|["”]$/g, '') : '';
+    if (text) { const k = ((sim.youTalks ||= {})[a.id] ||= []); k.push({ t, text }); k.splice(0, Math.max(0, k.length - CHATMEM.keep)); }
+    hist.length = 0; hist.from = null;
+  }
+  hist.from ??= sim.t; hist.at = sim.t;
+}
+const pastTalks = (sim, a) => (sim.youTalks?.[a.id] || []).map(x => timed(`On ${when(x.t)}: ${x.text}`, sim.t)).join('\n');
+
 export function chatSystem(sim, cat, a, { where, turns }) {
   const d = towardYou(sim, a.id);   // (as they are toward you: familiar.js)
   const kin = sim.agents.filter(o => o.family === a.family && o.id !== a.id && !o.gone).map(o => `${first(o)} (${o.role})`), ties = kinText(sim.agents, a);
@@ -120,6 +142,7 @@ export function chatSystem(sim, cat, a, { where, turns }) {
     loreOf(a)?.private ? `What weighs on you, which you keep to yourself and let show only in how you speak: ${loreOf(a).private}` : '',
     mindText(sim, a) ? `Where you are in your own life now: ${mindText(sim, a)}` : '',
     familiarText(sim, a.id),   // (how well they know you: familiar.js)
+    pastTalks(sim, a) ? `Your past talks with the stranger in the blue cloak, as you remember them:\n${pastTalks(sim, a)}` : '',
     knownText(sim, a.id) && !MIND.on ? `What you know has happened lately: ${knownText(sim, a.id)}.` : '',
     sim.agents.some(o => o.gone && o.role !== 'child') ? `No longer in Ashwick: ${sim.agents.filter(o => o.gone && o.role !== 'child').map(o => `${o.name} (${o.gone === 'dead' ? 'dead' : o.gone})`).join('; ')}. Of how it came about you know only what is above.` : '',
     `The grown folk of Ashwick, the only people you can name: ${known.join(', ')}.`,

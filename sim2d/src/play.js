@@ -6,7 +6,7 @@
 // exchange through the extractor (births.js hearChat), so what you say can become what the village says.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'fs';
 import { villagerReply, LLM } from './llm.js';
-import { chatSystem, toneNote, takeOffence, leftYou, readForce } from './chat.js';
+import { chatSystem, toneNote, takeOffence, leftYou, readForce, freshChat } from './chat.js';
 import { tellName } from './pcname.js';
 import { hearChat } from './births.js';
 import { commonText } from './ledger.js';
@@ -64,7 +64,7 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180, opts 
   let came = null;
   const c = whoComes(sim, cat, x => x.busy > 0 && x.talkingWith >= 0 || !!x.steer || !!x.fight || !!x.leaving);
   if (c) {
-    const a = sim.agents[c.id], hist = chats.get(a.id) || []; chats.set(a.id, hist);
+    const a = sim.agents[c.id], hist = chats.get(a.id) || []; chats.set(a.id, hist); await freshChat(sim, a, hist);
     if (opts.hold) { a.busy = 1e9; a.talkingWith = 'you'; }
     const says = await villagerReply(a, chatSystem(sim, cat, a, { where: whereOf(a), turns: hist.length / 2 }), hist, comeNote(sim, c)); lap('came');
     noteCame(sim, a.id);
@@ -95,7 +95,7 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180, opts 
     const r = await playerForce(sim, a.id, mv.threaten ? 'threaten' : 'command', mv.threaten || mv.command);
     return { to: a.name, did: mv.threaten ? 'threaten' : 'command', result: r.yes ? 'yes' : 'no', text: r.text };
   }
-  const hist = chats.get(a.id) || []; chats.set(a.id, hist);
+  const hist = chats.get(a.id) || []; chats.set(a.id, hist); await freshChat(sim, a, hist);   // (a talk long over: kept as their memory of it)
   const said = [...cameSaid];
   if (opts.hold) { a.busy = 1e9; a.talkingWith = 'you'; }
   try {
@@ -109,6 +109,7 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180, opts 
     const reply = await villagerReply(a, chatSystem(sim, cat, a, { where: whereOf(a), turns: hist.length / 2 }), hist, text, tone); lap('reply');
     const left = LLM.left;
     noteChat(sim, a.id, (off.feels && off.feels !== 'fine' && off.feels !== 'pleased') || left);   // (familiar.js)
+    hist.at = sim.t;   // (the talk's last line: freshChat)
     said.push({ you: text, them: reply, left: !!left, claims: [], ...(forced ? { forced: forced.text } : {}) });
     if (left) { leftYou(sim, a); break; }
   }
