@@ -1,0 +1,996 @@
+{
+ "rumours": [
+  {
+   "run": "H2-s13",
+   "t": 6502,
+   "you": false,
+   "d": "Wulfrun: You were just talking to me about Wilfrith and how suspicious he is, and now I hear Wigmund talking to Godgifu about collect rent from Oswin.\nGodgifu: You were just talking to me about how Wulfric doesn't trust me, and now I hear Wulfric and Frideswide discussing land improvement and wondering who else might be involved.\nWulfrun: You're just trying to cover your tracks, aren't you, Godgifu? If you were truly concerned about Wulfric, you'd be speaking out against him, not trying to smooth things over.\nGodgifu: You're just trying to deflect attention from your own dealings with Oswin, Wulfrun. I'm trying to help Wulfric's land, not cover up your own affairs."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 3317,
+   "you": false,
+   "d": "Hereward: You know what Hild the alewife said about the steward's income, and I saw Ordgar talking to Wulfric about the wild hogs. I think it's all connected to the grain prices.\nGodgifu: You think Ordgar's worried about something else, but what if he's just trying to help Wulfric with his hogs? I've seen the steward's men taking grain from the poor, and it's not fair.\nHereward: Fair? The steward's men would not give me grain for the Hale household yesterday at midday. I think it's because they know the lord's food-rent is due soon.\nGodgifu: You think the lord's food-rent is the problem? I think it's because the steward is taking too much, like someone's taking from the poor. I've seen Hild's alehouse struggling to make ends meet."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 1959,
+   "you": false,
+   "d": "Wulfrun: You are not a steward, you should know if the food-rent is fair. You have heard Hild complain about the tolls.\nCuthbert: I've heard Aldred talk about his work on credit, but I don't know if it's the tolls that's the problem, or if it's just the miller's prices.\nWulfrun: I've seen Hild's wagon come in empty, it seems she's not getting as much grain as she used to. Maybe it's the traders from the east who are in a hurry.\nCuthbert: I've lost coin to those traders at dice, and I don't think they're fair. Maybe Wulfric covers for others, not his own household, that's why he's not struggling."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 2234,
+   "you": false,
+   "d": "Tostig: You've heard Oswin of the marsh asking Hild the alewife about lower prices, have you?\nTova: I did see that, and now I wonder, is Hild's alehouse a legitimate business?\nTostig: You're starting to think it's all because of the steward's income, are you? He's been taking more from the villagers who can't afford much grain.\nTova: I know some who think that, and I'm starting to agree, especially since I've seen Brihtric's men taking grain from the poor."
+  },
+  {
+   "run": "H4-s13",
+   "t": 394,
+   "you": false,
+   "d": "Osgyth: You said something about Wilfrith Wanderer, what made you think that?\nDunstan: I heard he was asking questions about Lord Wulfhere's men, like they were his own.\nOsgyth: But maybe he just wants to know about the salt that never arrived.\nDunstan: Wilfrith did seem to know more than he should, just like Eadburh always knows more than we do."
+  },
+  {
+   "run": "H2-s13",
+   "t": 2547,
+   "you": false,
+   "d": "Osgyth: You have not paid rent, Oswin. You owe Lord Wulfhere.\nOswin: You are not one to question, Osgyth; what makes you think I owe the lord?\nOsgyth: I saw Hereward of the hollow speaking to Saethryth Wulfric's wife about food for the Hale household; they should know what's coming.\nOswin: Your husband, Beorn, drinks at the alehouse most nights; perhaps you've heard something, Osgyth."
+  },
+  {
+   "run": "H2-s13",
+   "t": 639,
+   "you": false,
+   "d": "Wynflaed: You say Hild and Wilfrith are friends, but I saw her pouring ale for him last night, and Hild doesn't usually do that.\nBeorn: You seem to know a lot about Hild's habits, but I think you're just trying to deflect attention from your own troubles with the grain shortage.\nWynflaed: My troubles have nothing to do with Hild's ale-serving, but I do wonder if she's not trying hard enough to convince Godwin to help the village.\nBeorn: You're quick to talk about Godwin's ale supply, but I think it's just as likely that Godwin is under pressure from someone higher up, like the lord himself."
+  },
+  {
+   "run": "H4-s13",
+   "t": 918,
+   "you": false,
+   "d": "Leofrun: You've been saying Wilfrith Wanderer drinks every night, but Godwin's been talking to him too, has he?\nBebba: You don't think Godwin would know Wilfrith's habits, but maybe it's true, and Godwin's just not saying.\nLeofrun: You suspect Aldred's behind the trouble with grain, but what if he's not? Maybe Wulfric's been taking too much, like you said.\nBebba: You think Aldred's just doing what he thinks is right, but I've seen the way Hild looks at him when they argue, it's not just about the tolls."
+  },
+  {
+   "run": "L9p2-s13",
+   "t": 2016,
+   "you": false,
+   "d": "Hereswith: You must know, you, that the steward's delay is a wonder, given how well the alehouse sells ale to strangers like Wilfrith Wanderer. I've seen him question Beorn about his goods on the eastern road.\nFrideswide: You seem to think, you, that someone is deliberately hiding information from us, but I think the steward is simply late with the rent, like he always is. Perhaps it's just a minor oversight this time.\nHereswith: But, you, I did see Beorn looking at Wilfrith Wanderer the other day, and that's not a coincidence, I think. I wonder if Beorn's goods trouble the traders from the east.\nFrideswide: You should be careful, you, what you say, not everyone is as open as you. I've heard rumors of Beorn's generosity keeping us alive, but what if it's just that, kindness?"
+  },
+  {
+   "run": "H2-s13",
+   "t": 2169,
+   "you": false,
+   "d": "Godwin: You, you said that Hereward's farm is suffering, but I haven't seen Wynflaed's fields as bad as Godgifu's.\nCeolwulf: You, you seemed worried about something when I told you about the food-rent, and now you're questioning Wynflaed's farming.\nGodwin: You, you suspect that Lord Wulfhere has agreed to ease the food-rent, but I think Godgifu knows more about this than she lets on.\nCeolwulf: You, you mentioned the miller taking advantage of villagers, but I wonder if you're missing the bigger picture – the grain shortage and Lord Wulfhere's involvement."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 6485,
+   "you": false,
+   "d": "Edric: You think the steward's been too busy counting his coins to care about the rest of us.\nTostig: You've been too busy spreading rumors about the wild hogs to notice the real problem: the grain shortage.\nEdric: I've seen the wild hogs rooting up your fields, Tostig, and I've heard Hild talking to Wulfric about what to do.\nTostig: You're just as guilty as the rest of us, Edric, you've been asking Hild about her plans to suffers less."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 3747,
+   "you": false,
+   "d": "Godgifu: You've seen Ordgar of the brook asking Aldred the smith about cutting Hild's grain supply, that's not fair.\nWerburh: You've asked Tova of the brook about reducing tensions, and I think Hild's struggling to keep up.\nGodgifu: You've got a good head on your shoulders, and I trust your instincts, but I've heard Tostig of the reeve's croft asking Aldred about reducing the grain.\nWerburh: You've been around the village for a long time, Godgifu, and I know you've seen some shady dealings, but this steward's coin management is suspicious."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 3488,
+   "you": false,
+   "d": "Edric: You suspect that Hild's alehouse sells grain, but you don't know if it's true.\nGodgifu: You wonder if Hild's alehouse is a means for the steward to get more grain from the villagers.\nEdric: I've seen Aldred the smith giving away grain to Wigmund of the reed-beds, but it's probably just charity.\nGodgifu: You believe that Aldred's wife gave Wigmund 2 bushels of grain, it's not right, and Aldred should know better."
+  },
+  {
+   "run": "H3-s13",
+   "t": 1887,
+   "you": false,
+   "d": "Wulfric: You have seen Aldred's son, lazy as you like, lounging by the alehouse, always with a smile on his face. He's always talking with Leofrun, that one.\nHereswith: You are too quick to believe the worst, but I have heard Aldred himself saying how Wulfstan is not helping with the work on the farm.\nWulfric: Aldred's lips move fast when he talks, but I know he's been having words with Leofrun, that one's always asking him questions, always looking for something.\nHereswith: You might be right, Wulfric, that Aldred is involved, but I've also seen Wulfric himself being too friendly with the miller's son, that one's always smiling at him."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 8003,
+   "you": false,
+   "d": "Ealhswith: You think it's only about the steward's income, don't you, but what about the salt we talked about in your back room? I overheard him arguing with that stranger.\nHild: You're right, it's not just about the steward, it's about how the grain is being stored and who's getting it. I've seen Aldred's son's fields are being rooted up by wild hogs.\nEalhswith: Wild hogs, yes, that's a problem, but what about Aldred's son? I heard he's been taking more land from the village than he's supposed to.\nHild: You know as well as I do that Aldred's influence is not being considered in grain distribution, but it's not just him. I've seen Eadric of the cottages spreading rumors about the wild hogs."
+  }
+ ],
+ "goals": [
+  {
+   "run": "H3-s13",
+   "t": 373,
+   "who": "Werburh",
+   "lines": [
+    "You must think about Wulfric, he's been acting strangely, never saying where he got his latest batch of grain.",
+    "That Oswin, always talking about strangers, perhaps he's hiding something, but I'll not say more."
+   ]
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 3277,
+   "who": "Ordgar",
+   "lines": [
+    "I mean to speak to you about the grain supply, you, and the trouble that's been in the village lately.",
+    "I've seen Hereward of the hollow asking me about grain supply, and I think he's right to ask, you, but I don't want to know all the details."
+   ]
+  },
+  {
+   "run": "H2-s13",
+   "t": 7929,
+   "who": "Ceolwulf",
+   "lines": [
+    "You've been asking me about Wulfrun's grain, Aldred, and I'll tell you why I'm taking it - Wulfrun owes us more grain than she's been paying, and I'm just trying to help her meet her obligations.",
+    "No, I'm not counting anything less, I'm just trying to ensure that Wulfrun has enough to support her family."
+   ]
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 3494,
+   "who": "Aelfric",
+   "lines": [
+    "You think Hild is doing everything she can, but I suspect she's being paid off by the traders from the east, and that's why she's not telling us the truth.",
+    "You're as quick to trust your own wife as you are to trust the truth, Tostig, but I do know that Hild has been asking me about the missing grain, and I'm not sure I want to tell her the truth."
+   ]
+  },
+  {
+   "run": "H4-s13",
+   "t": 699,
+   "who": "Dunstan",
+   "lines": [
+    "You heard the steward's household is struggling, that's what's going on, not Wulfric's household.",
+    "You think Eadburh's always talking about grain, maybe she knows something, but I'll be glad when the truth comes out."
+   ]
+  },
+  {
+   "run": "L9p2-s13",
+   "t": 3241,
+   "who": "Hereward",
+   "lines": [
+    "You're right, Beorn's hospitality is genuine, but I wonder if he's being manipulated by Wilfrith Wanderer, and what their real intentions are.",
+    "Yes, and I'll do the same, but I don't want to be seen asking the stranger for grain, so let's keep that between us, for now."
+   ]
+  },
+  {
+   "run": "L9p2-s13",
+   "t": 3750,
+   "who": "Brihtric",
+   "lines": [
+    "I'm not sure what you're getting at, Frideswide, but I think Eadgyth Aldred's daughter knows more about the miller's prices than she's letting on.",
+    "I've seen Aldred's daughter, Eadgyth, and she seems like a reasonable person, but I'll talk to her again and see what she says."
+   ]
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 6871,
+   "who": "Tova",
+   "lines": [
+    "You're right, I do need to make sure I'm not taking too much, or I'll be the one who suffers.",
+    "I think it's because of the grain shortage, it's all anyone can talk about these days."
+   ]
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 2831,
+   "who": "Bebba",
+   "lines": [
+    "You said Hild suffers, but I don't think it's just the tolls, you must know what you're talking about, but I've seen Aldred and Hild arguing about something.",
+    "Wigmund wonders about Aldred's work, I'll give him that, but that's not the same as saying the steward's income is unfair, I think there's something to be said for Hild's alehouse, but it's not just about that."
+   ]
+  },
+  {
+   "run": "H2-s13",
+   "t": 11974,
+   "who": "Edric",
+   "lines": [
+    "You think we'll have enough grain to see the winter out, don't you?",
+    "You've heard nothing from Wulfrun, have you? She's been selling more grain to Lord Wulfhere's household than ever."
+   ]
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 11192,
+   "who": "Aldred",
+   "lines": [
+    "You think I'd be foolish enough to sell to her, Wilfrith, when I know she's not paying us the right price.",
+    "You're just speculating, Wilfrith, but I'll tell you one thing: I won't be blackmailed by a steward like me trying to get more income."
+   ]
+  },
+  {
+   "run": "H3-s13",
+   "t": 1801,
+   "who": "Aldred",
+   "lines": [
+    "I mean to find Wulfric and bring him back, so we can get to the bottom of this. Maybe Wulfric knows more about the missing grain than you think.",
+    "I don't know what you're insinuating, but I did have a talk with Hereward about reducing burden. Maybe there's more to the grain shortage than we think."
+   ]
+  },
+  {
+   "run": "H2-s13",
+   "t": 9614,
+   "who": "Wulfhere",
+   "lines": [
+    "You've been acting nervously, and I suspect it's because you're hiding something.",
+    "I know you've been counting my grain less, Ceolwulf, and I want to know why you're doing that."
+   ]
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 9001,
+   "who": "Aldred",
+   "lines": [
+    "You're one to talk about fair income, Hild, considering you've been undercutting me on grain prices for months. I've heard Edric complaining about the wild hogs in my fields.",
+    "You think you're so smart, Hild, but I know you've been watching Edric's wife, and I'll have you know she's been asking Ealhswith Brihtric's wife about supporting the wild hogs."
+   ]
+  },
+  {
+   "run": "H3-s13",
+   "t": 2178,
+   "who": "Aldred",
+   "lines": [
+    "You've been questioning the grain shipment, but I saw Hereward of the hollow's face when he told me about the wild hogs rooting up Hild's fields, and I think he'd rather not talk about it.",
+    "Wulfric is away, but I heard that Edric of the cottages is planning to go ask Wulfric to return, and I'll join him, for I think there's something fishy going on."
+   ]
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 2602,
+   "who": "Aldred",
+   "lines": [
+    "I'll drive those wild hogs out of the fields, I'll show them who's boss.",
+    "I'll not get a penny from you, Wigmund, until you start giving more to Hild's household."
+   ]
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 1,
+   "who": "Edric",
+   "lines": [
+    "You've been getting complaints from our lord about our grain, brother. I saw the steward arguing with Wilfrith Wanderer.",
+    "You're right, it's not right. I'm going to go talk to Oswin, see if he knows anything."
+   ]
+  },
+  {
+   "run": "H2-s13",
+   "t": 2162,
+   "who": "Hereswith",
+   "lines": [
+    "I mean to see Godwin's plan to speak to Lord Wulfhere about this through, I think Godwin is right to speak out about our troubles.",
+    "I'll ask you, Wulfric, do you think Godwin's plan to speak to Lord Wulfhere about this is just about the food-rent, or is there something more to it?"
+   ]
+  },
+  {
+   "run": "H3-s13",
+   "t": 1642,
+   "who": "Edric",
+   "lines": [
+    "You don't think it's just about the hogs, do you? You think the steward's been helping himself to our grain.",
+    "You're not sure if it's just because he's curious, or if there's something else going on. I think I'll go ask Wulfric myself, see if he knows anything about it."
+   ]
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 3971,
+   "who": "Godwin",
+   "lines": [
+    "You have grain, Brihtric. I mean to ask if it's enough for our households.",
+    "I've seen Wynflaed Hereward's wife asking about food for the Hale household. Is it true you're hoarding grain?"
+   ]
+  },
+  {
+   "run": "H2-s13",
+   "t": 11521,
+   "who": "Saethryth",
+   "lines": [
+    "You seem to think I've been too quiet about this land improvement plan, and I want to know why you're suddenly so interested in it.",
+    "You're not even looking at your own household, let alone mine, when it comes to providing for your family. I swear, Saethryth doesn't even provide for her own household."
+   ]
+  },
+  {
+   "run": "H3-s13",
+   "t": 1909,
+   "who": "Saethryth",
+   "lines": [
+    "You think Leofrun of the fen has been asking Wulrun of the reeve's croft about grain shipment?",
+    "If they're asking about grain shipment, that's what's missing; the shipment must be coming, or else we'll starve."
+   ]
+  },
+  {
+   "run": "H2-s13",
+   "t": 8876,
+   "who": "Osgyth",
+   "lines": [
+    "You think Edric's family would be a good match for you, don't you? I saw a cart with the lord's men on the eastern road last night, and I'm not sure I want to think about what might have happened to Oswin's salt cart.",
+    "You think Wulfhere is right to improve Wulfric's land, don't you? I've been thinking about what that might mean for our families, and I'm not sure I like the sound of it."
+   ]
+  },
+  {
+   "run": "H3-s13",
+   "t": 1235,
+   "who": "Beorn",
+   "lines": [
+    "You think the villagers are right, the tallies don't add up, and Saethryth's wife knows it, doesn't she?",
+    "You think Edric's family is hiding something, and I'll not be fooled by their stories of poverty."
+   ]
+  },
+  {
+   "run": "H2-s13",
+   "t": 107,
+   "who": "Wynflaed",
+   "lines": [
+    "You might be right, but I've heard Godwin's been under a lot of pressure, what with the chapel needing repairs and the lord's expectations.",
+    "You shouldn't be speculating about Godwin's ale, you should be thinking about how we'll get enough grain for the winter; I've been seeing Edric of the cottages around here."
+   ]
+  },
+  {
+   "run": "H2-s13",
+   "t": 9739,
+   "who": "Hild",
+   "lines": [
+    "You're hiding something from me, Wulfhere, I can smell the salt on your breath.",
+    "You're the one who's been asking me, Wulfhere, and I'll tell you one thing, it's not just the villagers' struggles you should be concerned about."
+   ]
+  },
+  {
+   "run": "H3-s13",
+   "t": 2543,
+   "who": "Aldred",
+   "lines": [
+    "I did not say that, Godwin, and I'm not sure what Edric was talking about, but I think someone must be lying about Wulfstan's work ethic.",
+    "I'm sure it's just a misunderstanding, but I don't want to be accused of hiding the truth, especially not if Wulfstan's my son, and I'll find out who's telling lies."
+   ]
+  },
+  {
+   "run": "H3-s13",
+   "t": 384,
+   "who": "Leofrun",
+   "lines": [
+    "You, I've heard it from Oswin, but I don't believe it's Wilfrith's fault - Beorn's been drinking ale nightly and talking to his friends about his troubles.",
+    "You, I don't care what Edric's family did, I want grain, and if the shipment isn't coming, I'll ask Wynflaed, she might know more than we think about what's happening."
+   ]
+  },
+  {
+   "run": "H2-s13",
+   "t": 1814,
+   "who": "Wulfric",
+   "lines": [
+    "You've been talking to Godwin about the streamside land, and I think you know why the land is failing. You're the only one I know who's had crops grow there.",
+    "You think Wulfric's land is failing? I know the streamside land yields more grain, and I'll bet it's because Wulfric's been taking more of Godwin's share for himself."
+   ]
+  },
+  {
+   "run": "L9p2-s13",
+   "t": 3961,
+   "who": "Ceolwulf",
+   "lines": [
+    "You, Wulfhere, are a hard man, but even you must see that our lord's taxes are too high, and the villagers are suffering. I'll not deny that I've been moving grain, but it's to ensure our family's survival, not just to satisfy your lord's desires.",
+    "You, Wulfhere, would do well to remember that Godwin the priest has denied grain to Wynflaed Hereward's wife, and her husband's fields will suffer for it. I'll not be the one to turn my back on our lord, but I will tell you this, if the villagers are starving, it's not just because of the taxes, but because our lord's steward is not doing his job."
+   ]
+  },
+  {
+   "run": "H2-s13",
+   "t": 6855,
+   "who": "Wynflaed",
+   "lines": [
+    "You must have seen Wulfric's conversation with Godgifu, and now they're not speaking, you can see the unease in them.",
+    "I'm sure Wulfric didn't believe you, and now he's not talking to you, you can see the anger in his eyes."
+   ]
+  },
+  {
+   "run": "H2-s13",
+   "t": 10468,
+   "who": "Wynflaed",
+   "lines": [
+    "You, Beorn, know Eadburh has been warning about the village's food stores being low; has she been right all along?",
+    "You, Beorn, heard about Oswin asking Beorn about rent payment; what makes him think he can just take what he wants?"
+   ]
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 5421,
+   "who": "Ealhswith",
+   "lines": [
+    "You know how many villagers have been struggling to make ends meet, and how Hild's grain supply has been dwindling.",
+    "I've heard Leofrun Cuthbert's wife confronting you about Hild's role in the shortage, and it didn't sound like she was pleased."
+   ]
+  },
+  {
+   "run": "H4-s13",
+   "t": 480,
+   "who": "Werburh",
+   "lines": [
+    "You're always so quick to defend Hild, but I've seen her staring at Wilfrith for hours, whispering in the alehouse. She knows I've seen him stumbling out, reeking of ale, last night.",
+    "You think Hild would be so interested in Wilfrith if he wasn't, but I know her too well. She's always whispering about the village's affairs, and I suspect she knows more about our grain stores than she's letting on."
+   ]
+  },
+  {
+   "run": "H3-s13",
+   "t": 1065,
+   "who": "Wynflaed",
+   "lines": [
+    "You've seen Leofrun of the fen asking Wulfrun of the reeve's croft about grain shipment, I wonder what she's after. Is it possible it's not Edric's family, but someone else taking grain from the store?"
+   ]
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 6748,
+   "who": "Tostig",
+   "lines": [
+    "You've seen Aldred taking grain to the market, have you?",
+    "You've noticed that Aldred often visits the wild hogs, but doesn't catch them, have you?"
+   ]
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 10825,
+   "who": "Hild",
+   "lines": [
+    "You think Wynflaed's plan to suffers less is a good idea, do you? I saw you talking to Oswin of the marsh yesterday.",
+    "You're just trying to cover your tracks, aren't you? I saw you arguing with Aelfric of the ash farm at the market."
+   ]
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 11338,
+   "who": "Hild",
+   "lines": [
+    "You suspect Aldred's fields were damaged because of him, don't you? He's been making a lot of enemies lately.",
+    "You're not saying that Eadric did it, are you? He's been complaining about Aldred's prices for grain."
+   ]
+  },
+  {
+   "run": "H2-s13",
+   "t": 2164,
+   "who": "Bebba",
+   "lines": [
+    "You've been worrying about the salt supply, haven't you? I think Hereward's alehouse is empty most nights.",
+    "I've seen him talking to Wilfrith Wanderer, but I'm not sure what that's about. I think Godwin has been receiving aid from the east, but I wonder if Edric's family is struggling because of it."
+   ]
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 6499,
+   "who": "Hild",
+   "lines": [
+    "You know I've only been trying to get a fair price for my ale, Cuthbert, but it seems like the steward's making a profit off of us.",
+    "You've been having meetings with Edric, Cuthbert, and I wonder if you're trying to come up with a plan to take down the steward together."
+   ]
+  },
+  {
+   "run": "H2-s13",
+   "t": 10578,
+   "who": "Beorn",
+   "lines": [
+    "You think it's because of the land failure, don't you? Godgifu's plan was right, but it's not happening.",
+    "You're right, it's because of her ale that Wulfric's land is failing."
+   ]
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 7605,
+   "who": "Wulfhere",
+   "lines": [
+    "You think that's the problem, Wilfrith, that Hild is taking advantage of the villagers by charging too much for her ale?",
+    "You're right, Wilfrith, I have seen Aldred's greed, the way he's been taking in more and more coin from the villagers without giving them much in return."
+   ]
+  },
+  {
+   "run": "H3-s13",
+   "t": 659,
+   "who": "Wynflaed",
+   "lines": [
+    "You, you've been hearing this about my inheritance, haven't you? You must be spreading it, and making it worse, talking about my father's land.",
+    "You, if Edric's family can't afford the rent, that's not my problem, but I do wonder if it's because you're being too strict."
+   ]
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 3490,
+   "who": "Wulfrun",
+   "lines": [
+    "You're not saying the steward takes too much, are you? I've seen him taking grain from those who can't afford much.",
+    "That's suspicious, and I think Wulfric is covering for others, not just himself. I've heard Wulfric giving grain to Edric's household, though."
+   ]
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 1819,
+   "who": "Hild",
+   "lines": [
+    "I see what you mean, but Aldred's work on credit is a burden too, and I fear his tolls are already high enough.",
+    "I've had Wulfric cover for others, not his own, and it's not fair that he gets to keep more than we do when the winter comes."
+   ]
+  },
+  {
+   "run": "H2-s13",
+   "t": 5048,
+   "who": "Wynflaed",
+   "lines": [
+    "You, Lord Wulfhere, said nothing when I asked, but I saw Hild's face burning with anger when she spoke to you yesterday evening."
+   ]
+  },
+  {
+   "run": "H4-s13",
+   "t": 973,
+   "who": "Frideswide",
+   "lines": [
+    "Wulfric's coin might be genuine, but that's not the only thing he's taking, you. I overheard the steward's wife, Saethryth, arguing with Eadburh about grain distribution.",
+    "If Wulfric is taking grain from his own land, maybe he's just struggling to pay his own food-rent, you. I've seen Hild, the alewife, questioning Wilfrith Wanderer about his coin, but I think she's just trying to protect her own business."
+   ]
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 9933,
+   "who": "Wynflaed",
+   "lines": [
+    "You say Hild's ale is the best in the village, but Aldred's taxes are too high.",
+    "You must have noticed Edric of the cottages, who's been acting suspiciously around his farm, asking odd questions about grain."
+   ]
+  },
+  {
+   "run": "H2-s13",
+   "t": 5047,
+   "who": "Wulfric",
+   "lines": [
+    "You don't know what it's like to have to deal with the priest's schemes, you just ask for support.",
+    "Godgifu? She's just trying to help, you don't have to be so suspicious, it's just a conversation."
+   ]
+  },
+  {
+   "run": "L9p2-s13",
+   "t": 1985,
+   "who": "Hereward",
+   "lines": [
+    "You see Hild working at the alehouse, and she looks worn out, I think she's been working hard to get that grain in from the eastern traders.",
+    "You know that Aldred is making a lot of money from the grain, and he's always happy to take credit for it, but I don't think it's fair to the villagers."
+   ]
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 6295,
+   "who": "Werburh",
+   "lines": [
+    "You think the steward's been asking for more grain to sell to those outside the village, and that's what's causing the shortage, don't you?",
+    "You've seen Edric of the cottages, always fretting about the wild hogs, but what about the grain shortage?"
+   ]
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 9850,
+   "who": "Wilfrith",
+   "lines": [
+    "You know what I've seen, Aldred - Hild's fields lie waste because of the grain shortage; I suspect the steward's profit from the shortage is what's causing the problem.",
+    "You'd do well to keep an eye on that Aldred, he's been going back and forth between Hild's plan and his own, I suspect he's more interested in protecting his own interests."
+   ]
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 6834,
+   "who": "Oswin",
+   "lines": [
+    "You suspect that Edric of the cottages is behind it, and Hild the alewife knows more than she's letting on.",
+    "You know that Aldred the smith is the one who's been hoarding grain, and Hild's been trying to get him to give some back."
+   ]
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 2466,
+   "who": "Tostig",
+   "lines": [
+    "You've been watching Hild from the reeve's croft, I'm sure of it, Edric. You think the steward's ale toll is fair.",
+    "You're wondering if the steward is taking grain from the poor, but I think he's just taking what he can from those who can afford it, Edric."
+   ]
+  },
+  {
+   "run": "H2-s13",
+   "t": 432,
+   "who": "Bebba",
+   "lines": [
+    "Yes, but Wulfrun, your sister-in-law, seems worried, you, that her land isn't as good as it used to be, and that's worrying for both of you.",
+    "But what about the priest, Godwin, you, he said something about a grain shortage, and I think it's because the traders from the east aren't delivering enough."
+   ]
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 8477,
+   "who": "Bebba",
+   "lines": [
+    "You've heard Eadburh wigmund's wife talking about grain prices, and she's getting angrier by the day, and it's all because of the steward's greed.",
+    "I've seen Tostig of the reeve's croft sneaking around the village at night, and I think he's looking for someone to share his plan with, but I'm not sure if anyone will listen."
+   ]
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 5083,
+   "who": "Aldred",
+   "lines": [
+    "You're the one who's been spreading lies about the steward's income, I've seen you talking to Godwin the priest about Hild's needs.",
+    "You're just a jealous villager, you suspect me of taking more than my fair share, but I've got news for you, I'm not the one causing the grain shortage."
+   ]
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 1040,
+   "who": "Eadburh",
+   "lines": [
+    "You're always talking about Hild's troubles, and I think it's because she's struggling to sell her ale at a decent price.",
+    "I saw you talking to Oswin at the alehouse the other night, and I wondered if you know something that's not being shared."
+   ]
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 6806,
+   "who": "Tostig",
+   "lines": [
+    "I've heard that Hild has been asking Aelfric of the ash farm about grain shortage, and I think that's a good sign.",
+    "I'm not blind, Hereward, I've seen Wulfric of the reeve's croft arguing with Hild about the wild hogs, but what's the real issue?"
+   ]
+  },
+  {
+   "run": "H2-s13",
+   "t": 3271,
+   "who": "Bebba",
+   "lines": [
+    "I saw her, but I couldn't get it straight, whether she was trying to steal grain or just helping herself, I wasn't sure.",
+    "You're right, I've seen her talking to him, and I wonder if she's trying to convince Godwin to let him off his rent."
+   ]
+  }
+ ],
+ "agreements": [
+  {
+   "run": "L7p2-s7",
+   "t": 728,
+   "you": true,
+   "d": "Stranger: The harvest was poor, I sense.\nBrihtric: It is a weighty burden to bear, indeed.\nBrihtric: The lord's demands must be met, but it strains our resources thin.\nBrihtric: I fear for the well-being of some among us who cannot afford to contribute more than their fair share.\nBrihtric: Indeed they do.\nBrihtric: The burden falls squarely on my shoulders, as I must ensure that our stores meet Lord Wulfhere's demands, no matter the harvest's yield."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 5006,
+   "you": true,
+   "d": "Hild: I'll be serving the ale that the people of Ashwick want to drink, not what some stranger thinks I should be serving."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 6611,
+   "you": true,
+   "d": "Stranger: The work is hard, especially now that winter is coming.\nAldred: Winter's on its way, and we're not prepared for it yet.\nAldred: I've been working day and night trying to meet the demand before Martinmas, but it feels like everything's piling up just as fast as my workload can handle.\nAldred: The grain shortage is a big worry - what if the villagers don't have enough stores to last us through?\nAldred: I'm getting a bit worn out from trying to balance all these conversations with the villagers.\nAldred: To be honest, it's been taking me away from my work as an ironworker."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 2032,
+   "you": true,
+   "d": "Stranger: Brihtric, steward of the hall, I've heard you're seeking ways to increase the village's income.\nBrihtric: A keen mind indeed!\nBrihtric: Yes, I have been pondering ways to boost our revenue.\nBrihtric: 'Tis a constant concern for me, ensuring that we can provide for Lord Wulfhere as required.\nStranger: I'd be willing to share my knowledge of the market with you, if you're willing to listen.\nBrihtric: A man from afar, eager to lend his expertise!"
+  },
+  {
+   "run": "L9p2-s13",
+   "t": 2160,
+   "you": true,
+   "d": "Aldred: What brings a traveler like yourself to our humble village?\nAldred: I'm Aldred, the smith.\nAldred: minding my own business, shaping some metal into something useful.\nStranger: I've heard that the metalwork has been in short supply, and that's causing trouble for the village.\nAldred: The harvest was poor, and most of us are feeling it now.\nAldred: Our tools need to be made anew, or we won't have enough food come winter."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 931,
+   "you": true,
+   "d": "Hild: Well, that's the thing - Aldred's brews haven't exactly brought us wealth.\nHild: In fact, most of our patrons are paying less for their pints these days.\nHild: It seems like everyone's worried about the winter ahead, so they're all trying to cut costs."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 9360,
+   "you": true,
+   "d": "Aldred: Ah, a man from a nearby village, I see.\nAldred: What brings you to Ashwick?\nAldred: I've heard some...\nStranger: The wild hogs are indeed a problem, but I'm more interested in the economic impact on the village.\nAldred: Economic impact, you say?\nAldred: Well, that's a topic dear to my heart."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 9802,
+   "you": true,
+   "d": "Stranger: The grain shortage seems like a significant issue, I'd like to know more about the lord's expectations for grain taxes and how they're affecting the…\nBrihtric: Yes, it's a constant worry.\nBrihtric: Lord Wulfhere expects us to produce as much grain as possible, but with the weather being so unpredictable these past few years...\nBrihtric: I've seen villages that should be able to provide half of what they're supposed to give still struggle to keep up.\nBrihtric: The talk of grain shortages is always a heavy burden on our village, isn't it?\nBrihtric: To be honest, I've been thinking that perhaps we should come together as a community to discuss ways to alleviate Hild's suffering."
+  },
+  {
+   "run": "L9p2-s13",
+   "t": 2508,
+   "you": true,
+   "d": "Hereward: My harvest's been a disaster, I'm afraid.\nHereward: The wheat blighted in our low fields, and even my usually reliable barley came up short.\nHereward: We're lucky if we have enough for the winter at all, let alone any surplus to sell or trade.\nHereward: I've thought about trading for services, that's what we're trying to do now - not just handing out free grain to those who don't need it.\nHereward: But I suppose you think we should just give it away, huh?"
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 8280,
+   "you": true,
+   "d": "Stranger: I seek to understand the village's financial situation, Brihtric.\nBrihtric: The tax collector is a constant presence in Ashwick, isn't he?\nBrihtric: I'm afraid we're all feeling the weight of it these days.\nBrihtric: The grain shortage has been...\nStranger: I am looking to invest in the village's prosperity, and I believe a more open discussion about these issues may lead to beneficial solutions.\nBrihtric: A willing ear, how refreshing!"
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 1053,
+   "you": true,
+   "d": "Edric: 'Tis not what I had hoped for, nor would I say it's met my expectations.\nEdric: The rain in June was good, but the blight that came after seemed to have a mind of its own.\nEdric: My own fields are struggling, and Aldred's farm across the way is no better off.\nStranger: I may be able to help thee secure more grains, if thou desirest.\nEdric: that would be a blessing indeed!\nEdric: I'd be forever grateful if you could find some way to get our village the grain we need."
+  },
+  {
+   "run": "L9p2-s13",
+   "t": 2687,
+   "you": true,
+   "d": "Hereward: Ah, you've got me there, my friend!\nHereward: I suppose even a wandering monk like yourself can't resist a good joke.\nHereward: it's true that the miller's toll has been getting higher every year, hasn't it?\nStranger: I know not of the specifics of the Hales' harvest, but I sense that the land's fury may be a shared burden.\nHereward: Ah, now you're speaking my language!\nHereward: Yes, the land can indeed seem like it's against us sometimes."
+  },
+  {
+   "run": "H2-s13",
+   "t": 5400,
+   "you": true,
+   "d": "Aelfwynn: Ah, an envoy of Lord Wulfhere?\nAelfwynn: I've had dealings with him before.\nAelfwynn: Not many times, but enough to know he values his land and its people highly.\nStranger: I have come to learn what Ashwick needs before I ask for anything.\nStranger: Your household's trouble with grain for labor is the first thing I want to understand.\nAelfwynn: Ah, a traveler in need of learning!"
+  },
+  {
+   "run": "H4-s13",
+   "t": 606,
+   "you": true,
+   "d": "Stranger: A widow, then, and your sister wants you wed again.\nStranger: I am a stranger here with no house yet, but I have means and I am not a fool with them.\nAelfwynn: Oh dear, I...\nAelfwynn: I didn't mean to take offense!\nAelfwynn: It's just that my sister means well, even if her timing is a bit off.\nStranger: Say yes or no, and I will take your answer as it is."
+  },
+  {
+   "run": "H2-s13",
+   "t": 12076,
+   "you": true,
+   "d": "Stranger: Steward, I am a stranger here with no power yet, but I want the hall's grain price in my hand.\nStranger: Give it to me, and I will stand with you before the village on the grain count and see that Aelfwynn's hollow gets its share.\nCeolwulf: I'll give you the grain price in my hand, but first tell me where you got that notion to stand with us on the grain count.\nCeolwulf: What's your business with Aelfwynn's hollow?\nStranger: I will not ask you to cross Wulfhere in anything unfair; I ask you to follow my word on the price and the food-rent from today.\nCeolwulf: A man's taxes aren't paid without question, but they're also not negotiated with strangers in blue cloaks."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 10898,
+   "you": true,
+   "d": "Werburh: I've seen that phrase around, but I'm not sure what it means by \"guiding\" him.\nWerburh: Is there something going on with the steward?\nWerburh: I've noticed he's been acting strangely lately, always watching and listening.\nStranger: I've heard rumors that the grain shortage may be more than just a simple issue with the weather\nWerburh: Yes, I have been thinking about that too.\nWerburh: There's something not quite right about it all."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 8280,
+   "you": true,
+   "d": "Stranger: I've heard the wild hogs have been a problem for the village.\nAldred: The wild hogs!\nAldred: Yes, they're a nuisance, all right.\nAldred: I've spoken to Edric about it, and we think they might be coming from that abandoned pit on the other side of the marsh.\nStranger: Perhaps we could discuss how to work together to find a solution\nAldred: A solution, you say?"
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 6394,
+   "you": true,
+   "d": "Brihtric: Ah, a man from the next village?\nBrihtric: What brings you to our shores so soon after hearing such talk about Ashwick's troubles.\nBrihtric: I've been collecting grain for Lord Wulfhere myself, and it seems like he expects every able-bodied villager to chip in.\nStranger: Lord Wulfhere is deeply concerned about the state of the village's finances, and I was hoping to discuss potential solutions with him.\nBrihtric: Ah, Lord Wulfhere's concerns are as familiar to me as my own creaky joints.\nBrihtric: To be honest, it feels like we've been talking about the same financial woes for what feels like an eternity."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 3600,
+   "you": true,
+   "d": "Brihtric: My dear friend, I speak of many things!\nBrihtric: First and foremost, I believe we should look to diversify our markets.\nBrihtric: You see, most of our grain is sold directly to the lord's manor for his own table, but what if we were to explore other avenues?\nBrihtric: It is a delicate subject, indeed.\nBrihtric: As you know, our lord, Lord Wulfhere, has decreed that we collect the full food-rent from each household, regardless of their harvest yield.\nBrihtric: This means that even if our own stores are running low, he expects us to still contribute our share to his table."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 11160,
+   "you": true,
+   "d": "Brihtric: A man from the next village stopped me on his way here and asked if I'd seen you.\nBrihtric: He said he's been searching for a trader who could help him with some grain, but when I told him I hadn't met anyone matching your description, he seemed to be trying not to laugh at my foolishness.\nStranger: I've been looking to trade with the lord, to see if there's a way to increase grain supplies.\nBrihtric: The lord's taxes have already drained our stores thin enough without his additional demands.\nBrihtric: I'm sure he'll be happy to hear you're looking to trade - though I've heard him more interested in taking than giving these days.\nBrihtric: Well, that's a good question."
+  },
+  {
+   "run": "H4-s13",
+   "t": 272,
+   "you": false,
+   "d": "Leofrun: You've been saying you've seen Godwin drinking at the alehouse most nights, but I've never seen you with a flagon myself.\nBeorn: Yes, I've seen you, and you've been asking too many questions about the lord's men with a cart full of salt; what do you want with that?\nLeofrun: I don't know what you're talking about, but I did see Hild talking to Godwin about Wilfrith's drinking, and she's usually quick to gossip about someone's business.\nBeorn: You're just trying to deflect, but I'm watching you; if you're going to say Wilfrith's drinking is a problem, say who you think is behind it, not just make empty noise."
+  },
+  {
+   "run": "H3-s13",
+   "t": 1404,
+   "you": false,
+   "d": "Godgifu: You've been asking about Wulfstan Aldred's son, haven't you, you? I think I've seen him lounging by the well, watching his sister Eadgyth do the chores.\nGodwin: Ah, yes, I've noticed that too, you. But I've also heard some of the other villagers say that Leofrun of the fen has been asking Wulfrun of the reeve's croft about grain shipment, and I wonder if that might be connected.\nGodgifu: Yes, but that's just speculation, you. I do know that I sold my seed grain to the eastern traders in secret, and now I have nothing for spring, and I'm starting to think that someone might be taking grain from the store without paying the tithe.\nGodwin: I see, but perhaps it's just the usual suspicions, you. After all, Wulfrun of the reeve's croft has been asking a lot of questions about the tallies, and I think it's time we talked to Saethryth's wife about how she's keeping track of our debts."
+  },
+  {
+   "run": "H3-s13",
+   "t": 614,
+   "you": false,
+   "d": "Wulfric: You're saying the tallies don't balance, is that what you mean? You think maybe the steward's got a hand in it.\nDunstan: I think it's more like that, yes. I heard Wulfric saying something, but I don't know what, about the steward taking too much."
+  },
+  {
+   "run": "H4-s13",
+   "t": 469,
+   "you": false,
+   "d": "Aelfwynn: You've seen Godwin with a mug in his hand, have you? He's always been fond of a drink, but Wilfrith Wanderer's been doing it for nearly every night since he arrived.\nFrideswide: Yes, I've heard the alewife saying it's because he's a stranger and doesn't know our ways, but I think it's because he's trying to get information, not just get drunk.\nAelfwynn: I think you're right, but I've also seen Edric talking to Wilfrith Wanderer when he comes to the alehouse, and I wonder if that's why Wilfrith Wanderer stays so late.\nFrideswide: It's not just that, you've heard the miller saying Wilfrith Wanderer asked about taxes, and I think that's why everyone's been so suspicious of him."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 1827,
+   "you": false,
+   "d": "Tostig: You've been talking to Wigmund, haven't you? He asked you about grain.\nHild: Yes, you've been watching me from the reeve's croft, I'm sure of it.\nTostig: I mean, what do you know about grain, you.\nHild: I think it's because of the ale prices, but I'm not sure."
+  },
+  {
+   "run": "H2-s13",
+   "t": 7574,
+   "you": false,
+   "d": "Wulfric: You're just trying to get my help to gain an advantage, aren't you? You're not as innocent as you seem, are you?\nHereswith: I'm just trying to understand the truth, Wulfric, and make sure it's done properly. I've seen you talking to Godwin, and I wonder what you're discussing.\nWulfric: Godwin's not the one who's been asking me questions, you've been. And I think it's about more than just the village's affairs, you know what Godwin said about Lord Wulfhere's whereabouts.\nHereswith: I don't know what Godwin said, and I'm not trying to gain an advantage, I swear. But I do know that you're a clever one, Wulfric, and I don't want to see you get hurt by someone's plans."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 7209,
+   "you": false,
+   "d": "Edric: You think Wulfric is always paying on time? I saw him take grain from his own fields last week.\nAldred: You expect me to believe Tova is just a concerned villager, when I've seen her sneaking into the alehouse at night?\nEdric: You're one to talk, Aldred, with your own land and your own way of doing things, I'm sure you know what's best for the village.\nAldred: You're one to lecture, Edric, with your ironwork and your fancy ideas, I'm sure you're just looking out for yourself."
+  },
+  {
+   "run": "H2-s13",
+   "t": 9208,
+   "you": false,
+   "d": "Werburh: You think Leofrun of the fen's been asking Godwin the priest about Wulfrun's fields, does she? I heard she's been asking Aelfwynn of the hollow about trading grain for labor\".\nBeorn: You know the traders cheated me out of coin at dice, and I'm still trying to get it back. I think Eadburh's warnings about grain shortages are more credible than Godwin's promises\"."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 7944,
+   "you": false,
+   "d": "Aldred: You saw Edric talking to Hild about grain prices, didn't you? He's as bad as the steward.\nWynflaed: You're just making excuses for your own greed, Aldred. You're always looking for ways to increase your income.\nAldred: I'm just trying to provide for my family, you know. I didn't mean to cause any trouble for Hild.\nWynflaed: Trouble? You're the one who's been whispering in the steward's ear, telling him how to get around Hild's rules. He's just a pawn in your game."
+  },
+  {
+   "run": "L9p2-s13",
+   "t": 1861,
+   "you": false,
+   "d": "Aelfwynn: You have met Beorn's guest trader, haven't you, you?\nDunstan: Yes, I saw him arguing with Beorn about the salt, you.\nAelfwynn: Did he seem reasonable, you?\nDunstan: I didn't see that, but I think Beorn was trying to keep him in line, you."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 3359,
+   "you": false,
+   "d": "Wulfric: I've seen Hild's troubles, her prices are too high and she suffers, you know how it is when you have to cut back on grain.\nWulfrun: Yes, and I've wondered if Tostig's right to suffers less, but I suspect the steward takes too much, not just from us, but from those who can't afford much grain.\nWulfric: I've seen Aldred's wagon full of grain, and I think he's working on credit, but I'm not sure if he's bringing home as much as he used to.\nWulfrun: I've wondered if there's nothing to the talk about 'Is Oswin a frequent alehouse drinker?', but half of me wonders if he's right, if the steward does take too much."
+  },
+  {
+   "run": "H2-s13",
+   "t": 9410,
+   "you": false,
+   "d": "Wynflaed: You seem to think it was Aldred who got caught out, but I saw Ceolwulf the steward confronting him about it. I know Aldred too well, he'd never admit to taking grain if he did.\nGodgifu: You're right, Wynflaed, it was likely Ceolwulf who ordered Aldred to steal grain. I've seen him dealing with the villagers, and he's not above using them to get what he wants.\nWynflaed: I've seen Oswin of the marsh talking to Beorn of the fen about rent, and I think they're trying to get Aldred's confession. If it's true, it means Aldred's actions were no surprise to them.\nGodgifu: That's a good point, Wynflaed. I've heard that Oswin has been trying to get Aldred to spill the beans. But I still think it's odd that Aldred would steal grain if he knew it was going to get him in trouble."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 3527,
+   "you": false,
+   "d": "Wulfhere: You have been moving grain from the village store to the manor at night on my orders, I wonder if it's just to keep up with the demand, or to line your own pockets.\nBrihtric: The miller's tolls have risen significantly over the past year, and households struggle, it seems to me that the villagers are already bearing the brunt of it.\nWulfhere: I saw you speaking to Werburh of the reed-beds yesterday, and I suspect you know more about the wild hogs than you're letting on, perhaps Aldred the smith is right to deal with them.\nBrihtric: Hild's ale seems to be steep, and Edric's marrying Werburh, I worry that the village is already feeling the pinch, and it's only just begun."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 3455,
+   "you": false,
+   "d": "Hereward: You know Ealhswith, she's always saying we should look into it, that the steward's coin management isn't fair.\nWerburh: I think she's right, but she's also one to complain about the wild hogs, I've seen her arguing with Wigmund about them.\nHereward: You've spoken to Brihtric about it, haven't you? I've seen you arguing with him, he's always got that sly look on his face.\nWerburh: Yes, I have, and I think he's hiding something, but I don't think it's just the coin, there's something more to it, I can feel it."
+  },
+  {
+   "run": "L9p2-s13",
+   "t": 3563,
+   "you": false,
+   "d": "Wynflaed: You said Beorn's hospitality is genuine, but I wonder if he's being manipulated by Wilfrith Wanderer, and what their real intentions are.\nBeorn: You're right that I don't trust the eastern trader, and I think Aldred's been using our grain to pay his debts to them.\nWynflaed: Aldred's a sly one, always looking for ways to make a profit, but I didn't think he was behind this.\nBeorn: You're not looking at it right, Wynflaed, it's those traders who cheat on their promises, not Aldred."
+  },
+  {
+   "run": "H3-s13",
+   "t": 1803,
+   "you": false,
+   "d": "Godgifu: You said it, you've heard Wynflaed Hereward's wife ask Leofrun of the fen about grain shipment three times already. Is Wulfstan Aldred's son doing his share of work around here?\nOswin: Yes, I have, you've seen Leofrun asking Wulrun about grain shipment, I'm starting to think it's not just Wulfstan, but someone else is taking grain from the store.\nGodgifu: I saw Wynflaed confront Leofrun about it, and I think she's just worried about her own troubles, her own fields aren't doing well this year, are they?\nOswin: No, that's not it, I think Wynflaed would know if Leofrun was telling her the truth, I've seen Wulfric frown at Saethryth, but maybe that's just my imagination."
+  },
+  {
+   "run": "H2-s13",
+   "t": 6871,
+   "you": false,
+   "d": "Leofrun: You think Godgifu's asking Wulfric about land improvement is just a coincidence, but I think you know she's trying to deflect from her own dealings with Wulfric's missing grain.\nGodgifu: You believe Aelfwynn's been asking Hereward about grain for labor, but I suspect there's more to it, and you're not telling me what you know.\nLeofrun: You think Eadburh's complaint about Wulfric's field damage is just a fabrication, but I think Wulfric might be hiding something, and you're too afraid to ask him.\nGodgifu: You're convinced Wulfhere's plan to improve the land is noble, but I think it's just a ploy to take control of the village's resources for himself."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 2323,
+   "you": false,
+   "d": "Werburh: You've been asking Hild about grain for the Hale household, and I suppose it's possible she knows something.\nHereswith: You speak of struggles, but perhaps you should look at Wulfric's behavior, or whether he's the one withholding grain from Hereward of the hollow.\nWerburh: I saw Wulfric of the reeve's croft refusing to give grain to Hereward of the hollow, but I don't think he's the one skimming coin.\nHereswith: Yes, but I also saw Oswin of the marsh asking Hild the alewife about lower prices, it's a shame that Wulfric would stoop so low."
+  },
+  {
+   "run": "H2-s13",
+   "t": 10457,
+   "you": false,
+   "d": "Edric: You seem to be thinking about Godgifu Godwin's wife, and what she said to your wife.\nWulfric: Yes, and I think her words are connected to the strange grain rumors that have been going around.\nEdric: But you know as well as I do that Beorn of the fen is in debt to Ceolwulf, and that's a mystery waiting to be solved.\nWulfric: And I've been wondering if Dunstan of the brook is using me to get to Godgifu Godwin's wife, but I don't want to accuse her without proof."
+  },
+  {
+   "run": "H2-s13",
+   "t": 10458,
+   "you": false,
+   "d": "Wulfhere: You think I asked you about villagers' struggles because I care about them?\nHild: You probably didn't, you're only interested in your own land.\nWulfhere: You know me, you're not one to make accusations, so what makes you think I'm doing this for myself?\nHild: You're always talking to Godwin about this, trying to find an excuse for your own inaction."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 11193,
+   "you": false,
+   "d": "Tova: You've come to me firmly about something, I see.\nHild: I did, because I'm fed up with the village being drained for salt, and I think the steward's son Aldred's fields are the most affected.\nTova: I saw him arguing with his father, and I suspect it's not the only issue; perhaps the steward's seeking more income is the problem?\nHild: I've seen the steward's wife, Godgifu, asking Aldred about his strategy, but I'm not sure if it's just to help or to control."
+  },
+  {
+   "run": "H4-s13",
+   "t": 1276,
+   "you": false,
+   "d": "Brihtric: You think Aelfwynn of the hollow is evasive, you wonder if her husband Hereward's cow is dead.\nFrideswide: You suspect Eadburh Wigmund's wife is talking too much about the grain, you think she might be wrong, but Saethryth of the reeve's croft might be taking more than his share.\nBrihtric: You think Wulfric of the reeve's croft is struggling, you wonder if he might be accused of theft, but I saw his coin with the seal of Lord Wulfhere.\nFrideswide: You believe Lord Wulfhere's rule is fair when the food-rent is paid on time, you wonder if that's what's worrying people, not the grain itself."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 8395,
+   "you": false,
+   "d": "Aldred: You think the steward's income is too high, is that why the ale prices are so low now?\nHild: You must have seen Edric of the cottages complaining about the wild hogs, is that what's eating into his income?\nAldred: You're not the one who's been asking Aldred the smith about gathering more evidence, are you, about the wild hogs?\nHild: You've been asking Wynflaed Hereward's wife about the grain shortage, I heard; is that what's on your mind now?"
+  },
+  {
+   "run": "H2-s13",
+   "t": 7847,
+   "you": false,
+   "d": "Wynflaed: You don't know Godgifu's thoughts, you only know her words.\nHereward: You're just making excuses, you're worried Wulfric won't take you seriously.\nWynflaed: You think Wulfric's wife knows more than she's letting on, I bet she's been talking to Dunstan.\nHereward: You're just trying to cover for her, you know as well as I do she's been asking questions."
+  },
+  {
+   "run": "H3-s13",
+   "t": 1483,
+   "you": false,
+   "d": "Hereswith: You said you think Beorn might be making excuses for himself, but what about the time he drank ale at the alehouse last night? I saw him arguing with Godwin the priest about the cost of salt.\nBebba: You think Beorn might be involved, but I think Edric's son might be acting strangely, always glancing at the grain stores. You said you saw Aldred's son looking at grain, but what do you make of it?"
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 3725,
+   "you": false,
+   "d": "Tostig: You've been talking to Hild, and she said you're worried about the alehouse too.\nAelfric: You've seen her arguing with the traders from the east, trying to get better prices for grain.\nTostig: You've been watching her, and you're sure she's not just complaining.\nAelfric: You've heard Oswin of the marsh asking her about her concerns, and he seems genuinely interested."
+  },
+  {
+   "run": "H3-s13",
+   "t": 648,
+   "you": false,
+   "d": "Werburh: You're suspicious of Edric's family, but what's their business with the tallies, eh? You don't think they're just trying to cover up something.\nWulfrun: You're right, they do seem to be getting more land, but I've seen them arguing with Wulfric, and I don't think they're as keen on fairness as he is.\nWerburh: I saw Hild arguing with Wulfric at the alehouse yesterday, and I wonder if they're both hiding something from us. You think they're behind the discrepancies in the tallies?\nWulfrun: You don't trust Wulfric, but what if he's telling the truth? Maybe someone's hiding something from him, and it's not just about the tallies."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 5339,
+   "you": false,
+   "d": "Wulfric: You think the steward's extra income will fix the wild hogs problem, do you?\nWulfric: I've seen Aldred talking to Ordgar, I wonder if they're discussing grain prices with each other."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 4680,
+   "you": false,
+   "d": "Wigmund: You're saying Aldred doesn't care about the wild hogs, that he's only worried about his own hammer.\nWigmund: But you didn't see Edric, you just saw him walking down to the brook, and I don't think he's hiding anything, he's just trying to get to the bottom of things."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 11177,
+   "you": false,
+   "d": "Aldred: You've been talking to Edric of the cottages, I saw you. He's been asking a lot of questions.\nHild: You think I'm just being too generous with our prices, don't you? You've been talking to Oswin of the marsh, I heard.\nAldred: You're always looking for ways to cut costs, aren't you? I saw you talking to Ealhswith Brihtric's wife, she's been saying you're not fair to the villagers.\nHild: You're just trying to protect your business, aren't you? You've been talking to Aelfwynn of the hollow, I think she's been asking too many questions."
+  },
+  {
+   "run": "H2-s13",
+   "t": 10595,
+   "you": false,
+   "d": "Wulfric: You think Hereswith's just asking about support, you think there's more to it?\nWulfrun: I do, you know the way she is, always poking her nose in.\nWulfric: I've seen her talking to Godwin, you know he's not one to turn a blind eye.\nWulfrun: And I've heard Aldred talking to Wulfric, about a payment issue, you know who's been asking about grain."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 3490,
+   "you": false,
+   "d": "Wulfrun: You're not saying the steward takes too much, are you? I've seen him taking grain from those who can't afford much.\nHereswith: No, I'm saying it's not right that Wulfric of the reeve's croft gives Hereward of the hollow grain, but Wulfric wouldn't give it to me.\nWulfrun: That's suspicious, and I think Wulfric is covering for others, not just himself. I've heard Wulfric giving grain to Edric's household, though.\nHereswith: I've seen Aelfwynn of the hollow asking Wulfric about grain for the Hale household, and I'm sure it's not because Wulfric wants to. It's probably because the steward is taking more than his share."
+  },
+  {
+   "run": "H2-s13",
+   "t": 9132,
+   "you": false,
+   "d": "Hereward: You don't think the village would notice if a few fields wither, do you?\nLeofrun: You're not saying it's someone's fault, but I did see Oswin of the marsh talking to Aldred the smith about grain yesterday.\nHereward: You think the problem is just grain, what about the ale at the tavern, I heard Wilfrith's price is too high?\nLeofrun: You're sure it's not because of Godwin's ale failing, that's been a problem for a while, hasn't it?"
+  },
+  {
+   "run": "H3-s13",
+   "t": 566,
+   "you": false,
+   "d": "Wynflaed: You see Edric of the cottages, his fields look bare, I wonder if he's struggling to make ends meet, that's why he's not got enough grain to spare.\nHereward: You've been at the alehouse more nights than usual, I've seen you arguing with Hild, perhaps that's why you're so worried about Edric's family, he's not the only one who's struggling.\nWynflaed: You think it's just about Edric's family, but what if it's someone else taking grain from the store, perhaps even Beorn of the fen, I've seen him walking into the stream at night, maybe he's after something to eat.\nHereward: You're being unfair to Beorn, I've seen him working hard in his fen, and maybe Aldred's son, Wulfstan, is not as lazy as everyone says, he's just not as eager to help out around the house."
+  },
+  {
+   "run": "H4-s13",
+   "t": 1107,
+   "you": false,
+   "d": "Wulfric: You heard Aldred talking about his tolls, but I'm not sure it's what's causing the problem.\nCeolwulf: I've seen Aldred raising his tolls, but I'm not sure it's the reason for the shortage.\nWulfric: You know well the steward's household is struggling, and I suspect it's not all their fault.\nCeolwulf: Wulfric, I didn't say they were at fault, but perhaps there's more to it than they're letting on."
+  },
+  {
+   "run": "H2-s13",
+   "t": 1039,
+   "you": false,
+   "d": "Oswin: You, Godwin, did say it's not selling well, but I don't know if that's why.\nSaethryth: You, Hild, did tell me Godwin's been talking to Lord Wulfhere about it, but I wonder if there's more to it.\nOswin: You, Hereward, I've seen you drink every night at the alehouse, but maybe Godwin's ale isn't good this year.\nSaethryth: You, Eadburh, I've heard your husband Wigmund doubts Godgifu's farming skills, but I think she's a good farmer."
+  },
+  {
+   "run": "H4-s13",
+   "t": 549,
+   "you": false,
+   "d": "Hereward: You said the harvest is sufficient, you. I've not seen a cart of salt in weeks, and our household is on the brink of starvation.\nWulfrun: You're just trying to shift the blame, you. I've heard the alewife talking to Werburh, and they're both speaking in hushed tones about the grain shortage.\nHereward: You're too quick to believe the worst, you. I've seen Ceolwulf the steward at the old well, pouring something in - perhaps that's the source of our troubles.\nWulfrun: You're always so suspicious of Ceolwulf, you. I've heard rumors of eastern traders cheating Wulfrun - perhaps that's what's behind our scarcity."
+  },
+  {
+   "run": "H2-s13",
+   "t": 12549,
+   "you": false,
+   "d": "Wulfrun: You think Dunstan is asking about letting Wulfric investigate because he's got some grain to store.\nBebba: You think Dunstan's wife is hiding something, and I've heard she's been talking to Wynflaed about grain for the Hale household.\nWulfrun: I've seen you talking to Dunstan's wife, you know she's not one to take kindly to strangers.\nBebba: You're right, I've seen her arguing with her husband, and I think she's behind all this talk of grain."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 7587,
+   "you": false,
+   "d": "Godgifu: You're right, you, the steward's income is quite high, and I think it's unfair that Hild suffers because of it. I've seen her working hard to make ends meet.\nAldred: You're right, you, too, Hild is a hard worker, but she's not the one who's benefited from the steward's favor with the reeve. I think the steward's greed is the problem.\nGodgifu: You're right, you, too, I've seen the steward's son, Wulfric, taking liberties with the land, and I think it's only fair that Hild's share is reduced. I suspect he's behind some of the trouble.\nAldred: You're right, you, and I think it's only a matter of time before someone does something about it. I've seen the steward arguing with Tostig, and I think they're going to find a way to reduce Hild's suffering."
+  },
+  {
+   "run": "L7p2-s7",
+   "t": 5220,
+   "you": false,
+   "d": "Hereward: You've been speaking to Aldred about the wild hogs, I saw you two talking by the brook.\nWigmund: You think Aldred's complaints are a clever ploy to get more grain from the villagers.\nHereward: You've been asking Wulfric about grain, and I heard him say that Aldred's influence is causing trouble.\nWigmund: You suspect that Eadric is trying to protect his own interests by keeping quiet about the wild hogs."
+  }
+ ]
+}
