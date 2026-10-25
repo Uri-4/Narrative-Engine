@@ -52,7 +52,7 @@ export const EVIDENCE = {
     // voiced nor held until its family lifts it; revive() makes it an ordinary belief again
     const lift = new Map();
     // (memes.js kin, MEME.pool) how much one version of a story props up another in a villager's view; and whether two are one story
-    let kin = null, fam = null;
+    let kin = null, fam = null, uptake = null;
     const W = (id, e) => { const r = claims.get(id).root; return lift.has(r) ? weight(e) * lift.get(r) : weight(e); };
 
     function hear(pile, claim, amount, teller) {
@@ -102,6 +102,7 @@ export const EVIDENCE = {
       save: () => ({ now, st, lift, told }), load: v => { now = v.now; },   // (snapshot.js: what the closure holds, kept and put back)
       seed(i, claim, strength) { hear(S(i, claim.topic), claim, strength); },
       exchange(from, to, topic) {
+        let heardOne = null;
         const pile = S(from, topic);
         const ids = [...pile.keys()].filter(id => W(id, pile.get(id)) > 0);
         if (!ids.length) return;
@@ -146,13 +147,16 @@ export const EVIDENCE = {
           const t = topics.find(t => t.id === topic), no = t?.doubt && claims.get(t.doubt);
           if (no && c.root !== no.id) hear(heard, no, p.doubtFirst.value * (1 - (disp?.[to]?.credulity ?? 0.5)));
         }
+        if (uptake) gain *= uptake(to);   // (memes.js news hunger: a hungry listener takes it up more)
         hear(heard, c, gain, from);
+        heardOne = c.root;
         // self echo: the topic came up, so whoever holds a claim about themselves on it (Isolde's "I'm no thief")
         // goes over it again. Without this, a self-defence faded in ~5 days while the rumour kept being retold to them.
         if (p.selfEcho.value) for (const who of [from, to]) {
           const mine = S(who, topic);
           for (const id of [...mine.keys()]) if (claims.get(claims.get(id).root)?.about === who) { hear(mine, claims.get(id), p.selfEcho.value); break; }
         }
+        return heardOne;
       },
       sinceTold: root => told.has(root) ? now - told.get(root) : null,
       suppress(rootId) { lift.set(rootId, 0); },
@@ -160,6 +164,7 @@ export const EVIDENCE = {
       revive(rootId) { lift.delete(rootId); },
       isLatent: rootId => lift.has(rootId),
       setKin(k, f) { kin = k; fam = f; },
+      setUptake(f) { uptake = f; },
       // who still carries it (any slow trace left), latent or not
       carriers(rootId, topic) { const out = []; st.forEach((agent, i) => { for (const [id, e] of agent[topic] || []) if (claims.get(id).root === rootId && e.slow > 0) { out.push(i); break; } }); return out; },
       forget(rootId) {

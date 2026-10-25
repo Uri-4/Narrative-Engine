@@ -72,6 +72,11 @@ export const MEME = {
   // its family: a version telling it at the same stakes by near, a sharper or softer one by far × (1 − the holder's grievance:
   // one who feels wronged keeps the sharp and the soft telling apart). Families still compete on a question. PLACEHOLDER numbers
   pool: { on: true, near: 0.8, far: 0.3 },
+  // (Uri, 26 Oct, his own: news hunger) the fewer memes a villager has heard lately, the more readily memes go through them: they raise
+  // what they hold more (over open questions) and take up what they hear more; quiet makes them hungry, a run of news sates them. Their
+  // appetite is their temper: who loves passing on what they hear (credulity), is open to others (1 - wariness) and quick (intelligence)
+  // runs high, the dour low. Nothing central: each villager's own. PLACEHOLDER numbers
+  hunger: { on: true, half: 0.5, sated: 6, raise: 1, uptake: 1 },
   dieSpare: 0.8,       // a meme charged this high doesn't die quietly (MEME.die)       // what an angry, afraid or grieving villager is heard say lands × (1 + moodTell × the mood's strength)
 };
 
@@ -128,6 +133,15 @@ function tasteDirection(sim, prior, vecs) {
 // the charge of a meme by its id (0.5 until measured)
 export const chargeOf = (sim, id) => sim.memeCharge?.get(id) ?? 0.5;
 export const familyOf = (cat, id) => cat?.entries?.get(id)?.family ?? id;
+// what they've heard lately: a count fading by half every hunger.half days
+const heardNow = (sim, i) => { const h = sim.heardLately?.[i]; return h ? h.x * 0.5 ** ((sim.t - h.t) / 1440 / MEME.hunger.half) : 0; };
+export function noteHeard(sim, i) { if (typeof i !== 'number') return; const H = (sim.heardLately ||= {}); H[i] = { x: heardNow(sim, i) + 1, t: sim.t }; }
+// how hungry for news a villager is now, 0..(their appetite, about 0.5-1.5)
+export function hungerOf(sim, i) {
+  if (!MEME.on || !MEME.hunger.on || typeof i !== 'number') return 0;
+  const d = sim.dispositions?.[i] || {}, appetite = 0.5 + ((d.credulity ?? 0.5) + (1 - (d.wariness ?? 0.5)) + (d.intelligence ?? 0.5)) / 3;
+  return appetite / (1 + heardNow(sim, i) / MEME.hunger.sated);
+}
 // how much version b weighs for version a in villager i's eyes (MEME.pool): 0 for another story
 export function kin(sim, i, a, b) {
   if (!MEME.on || !MEME.pool.on) return 0;
@@ -231,7 +245,8 @@ export function reshape(sim, a, topics, w, view) {
     const dom = view(t.id).dominant;
     let x = w[i] * recency(sim, t);
     if (dom) x *= pull(chargeOf(sim, dom)) * novelty(sim, cat, dom) * (1 + MEME.attention * Math.log1p(attentionOf(sim, cat, dom)))
-      * (fromPC(sim, dom) ? youRaised(sim, a.id) : 1);   // (Uri, 25 Oct: your matters, raised more by those you have influence with: standing.js)
+      * (fromPC(sim, dom) ? youRaised(sim, a.id) : 1)
+      * (1 + MEME.hunger.raise * hungerOf(sim, a.id));   // (news hunger: a hungry villager raises what they hold more)   // (Uri, 25 Oct: your matters, raised more by those you have influence with: standing.js)
     return x;
   });
   // (the cap is over the questions they hold a view on and aren't pinned; one they hold nothing on carries nothing anyway)

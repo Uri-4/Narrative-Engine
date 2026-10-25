@@ -8,7 +8,7 @@ const { Catalogue } = await import(R + 'catalogue.js'); const { MIND } = await i
 const model = process.argv[2], tiny = process.argv.includes('--tiny'), seed = +(process.argv.find(a => a.startsWith('--seed='))?.slice(7) || 11);
 MIND.on = true; mkdirSync('runs/fair/bundle', { recursive: true });
 const s = new Sim({ seed, scenario: LORE_RICH }), cat = new Catalogue(s); while (s.t < 600) s.step();
-const rng = makeRng(seed * 7 + 1), adults = s.agents.filter(a => !a.gone && a.role !== 'child'), topics = s.topics.filter(t => !t.open);
+const rng = makeRng(seed * 7 + 1), adults = s.agents.filter(a => !a.gone && a.role !== 'child'), topics = s.topics;   // (the open question too: seed 11 has no other at minute 600, and most talk is on it)
 const meetings = Array.from({ length: tiny ? 3 : 24 }, () => { const A = adults[rng.int(adults.length)]; let B; do B = adults[rng.int(adults.length)]; while (B === A);
   return { A, B, topic: topics[rng.int(topics.length)], kind: ['street', 'tavern', 'sought', 'smithy'][rng.int(4)] }; });
 const SAMPLE = /qwen3/.test(model) ? { temperature: 0.7, top_p: 0.8, top_k: 20, presence_penalty: 1.5, repeat_penalty: 1.0 } : null;

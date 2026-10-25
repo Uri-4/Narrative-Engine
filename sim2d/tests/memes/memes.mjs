@@ -22,6 +22,7 @@ const topics = [...'abcdefghij'].map((x, i) => ({ id: `t${x}`, t: 0 })), w = top
 topics.push({ id: 'qj', t: 0 }); w.push(0.5);
 s.t = 0; s.topicLast = Object.fromEntries(topics.map(t => [t.id, 0]));
 const held = () => ({ dominant: 'n0' });
+MEME.hunger.on = false;   // (these check the cap and pins; news hunger scales all of one villager's weights alike: tests/memes/hunger.mjs)
 const r0 = reshape(s, a, topics, w, held);
 const kept = r0.filter((x, i) => i < 10 && x === w[i]).length;
 check('only their top few keep full pull', kept === sz(a), `${kept} of 10 (front ${sz(a)})`);

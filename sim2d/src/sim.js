@@ -8,7 +8,7 @@ import { Claims } from './claims.js';
 import { applyLore } from './lore.js';
 import { createLord } from './lord.js';
 import { drinkLore, tickDrink } from './drink.js';
-import { reshape, noteTalk, quietDeath, MEME, chargeOf, pull, attentionOf, kin, familyOf } from './memes.js';
+import { reshape, noteTalk, quietDeath, MEME, chargeOf, pull, attentionOf, kin, familyOf, hungerOf, noteHeard } from './memes.js';
 import { onRecord, sanityDay } from './sanity.js';
 import { noteFondness, fadeFondness, seekFondly } from './fondness.js';
 import { MODELS } from './models/index.js';
@@ -45,6 +45,7 @@ export class Sim {
       };
     });
     for (const m of this.models) m.inst.setKin?.((i, a, b) => kin(this, i, a, b), id => familyOf(this.cat, id));   // (MEME.pool)
+    for (const m of this.models) m.inst.setUptake?.(i => 1 + MEME.hunger.uptake * hungerOf(this, i));   // (MEME.hunger)
     // Salience (15 Oct, overnight): people talk about what's on their minds. With salience > 0 a conversation's topic is
     // weighted by how strongly the speaker holds a view on it and how much of the village holds a real answer to it
     // (heat), instead of any topic at random; with many questions, random topics scattered talk over dead ones.
@@ -129,6 +130,8 @@ export class Sim {
   }
 
   whisper(agentId, claimId, strength = 1, note = 'whisper') {
+    // (news hunger) what's said to them in talk lands harder on a hungry listener, and counts as heard
+    if (/said|told by/.test(note)) { strength *= 1 + MEME.hunger.uptake * hungerOf(this, agentId); noteHeard(this, agentId); }
     strength *= this.whisperBoost?.(agentId, claimId) ?? 1;   // (pcname.js: beliefs about the stranger, by name, in those who know it)
     for (const m of this.models) m.inst.seed(agentId, m.claims.get(claimId), strength);
     this.pushLog({ t: this.t, kind: note, listener: agentId, claim: claimId });
@@ -157,8 +160,10 @@ export class Sim {
     for (const e of events) {
       for (const m of this.models) {
         // a secret (minds.js keepSecret) is never passed on: its keeper doesn't speak their view on its question
-        if (!this.secrets?.[e.speaker]?.[e.topic]) m.inst.exchange(e.speaker, e.listener, e.topic);
-        if (e.mutual && !this.secrets?.[e.listener]?.[e.topic]) m.inst.exchange(e.listener, e.speaker, e.topic);
+        // (news hunger: what the listener heard, counted under the rule watched)
+        const lens = m.def.id === (this.lens || this.models[0].def.id);
+        if (!this.secrets?.[e.speaker]?.[e.topic] && m.inst.exchange(e.speaker, e.listener, e.topic) && lens) noteHeard(this, e.listener);
+        if (e.mutual && !this.secrets?.[e.listener]?.[e.topic] && m.inst.exchange(e.listener, e.speaker, e.topic) && lens) noteHeard(this, e.speaker);
       }
       this.pushLog(e);
       this.onEncounter?.(e);
