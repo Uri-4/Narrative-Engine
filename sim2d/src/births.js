@@ -20,7 +20,7 @@ import { nameLine } from './pcname.js';
 import { warmth } from './fondness.js';
 import { LORD, isLord } from './lord.js';
 import { DRINK } from './drink.js';
-import { MEME, childOf, chargeLook, chargeOf, pull, noteAttention, noteMet, attentionOf, moodPull, judgeOwn } from './memes.js';
+import { MEME, childOf, chargeLook, chargeOf, pull, noteAttention, noteMet, attentionOf, moodPull, judgeOwn, settleStances } from './memes.js';
 import { youLands } from './standing.js';
 import { youAnswer } from './minds.js';
 import { MIND, tagTarget, mindText, hearMinds, mindOf, stepNow, stepMeeting, standingOf, voiceWeight, slips } from './minds.js';
@@ -966,6 +966,8 @@ const STAKES = { type: 'object', properties: { stakes: { type: 'string', enum: [
 export async function settleFamilies(sim, cat) {
   // (MEME.ownJudge) the villagers' own judgements of which versions are one story, asked now, when the bigger model is loaded
   if (MEME.ownJudge) await judgeOwn(sim, (m, o) => generate(m, { ...o, model: MEME.familyJudge }), describeDisposition);
+  // (memes.js lineage) the stance of memes born of another, read now too
+  await settleStances(sim, cat, generate, MEME.familyJudge);
   const todo = cat.pendingFamily || [];
   if (!todo.length) return [];
   cat.pendingFamily = [];

@@ -77,6 +77,12 @@ export const MEME = {
   // meaning); a villager holding two versions on a question is asked once, in their own temperament, at the minds look (ownMax a
   // look), and pools them by their answer (same: near, the same but worse or milder: far, different: none). Off: as built
   ownJudge: false, exactAt: 0.97, ownMax: 40,
+  // (Uri, 26 Oct, approved, his own: "family = lineage + stance", the egregore) a meme's family is its whole line of descent (its `from`,
+  // up to the root), across questions: the news of a deed is of the story behind it. Each meme born of another is read once for its
+  // stance to it (with or against: settleStances, at the minds look), and a branch is the root and the sign along the way (against an
+  // against is with). In a holder's mind a version draws on its branch, on this question and others (near), never on the other
+  // branch; and when two who hold opposing branches meet, their contested matter comes up more (friction). PLACEHOLDER numbers
+  lineage: { on: true, near: 0.8, across: 0.5, friction: 2, stanceMax: 60 },
   // (Uri, 26 Oct, his own: news hunger) the fewer memes a villager has heard lately, the more readily memes go through them: they raise
   // what they hold more (over open questions) and take up what they hear more; quiet makes them hungry, a run of news sates them. Their
   // appetite is their temper: who loves passing on what they hear (credulity), is open to others (1 - wariness) and quick (intelligence)
@@ -137,7 +143,36 @@ function tasteDirection(sim, prior, vecs) {
 }
 // the charge of a meme by its id (0.5 until measured)
 export const chargeOf = (sim, id) => sim.memeCharge?.get(id) ?? 0.5;
-export const familyOf = (cat, id) => cat?.entries?.get(id)?.family ?? id;
+const entryOf = (cat, id) => { if (!cat) return null; const e = cat.entries?.get(id); if (e) return e;
+  const g = cat.goneEntries || []; if (cat._goneN !== g.length) { cat._gone = new Map(g.map(x => [x.id, x])); cat._goneN = g.length; } return cat._gone.get(id) || null; };
+// a meme's line: its root, and its sign to the root (+1 with, -1 against; null while a stance on the way is unread)
+export function lineOf(cat, id) {
+  const C = (cat ||= {})._lineC ||= new Map(); if (C.has(id)) return C.get(id);
+  let e = entryOf(cat, id), sign = 1, root = id; const seen = new Set();
+  while (e && (e.from ?? e.parent) != null && !seen.has(e.id)) {
+    seen.add(e.id); if (e.stance == null) sign = null; else if (sign != null && e.stance === 'against') sign = -sign;
+    const up = entryOf(cat, e.from ?? e.parent); if (!up) break; root = up.id; e = up;
+  }
+  const out = { root: e?.id ?? root, sign }; C.set(id, out); return out;
+}
+// the story a meme is of (the lineage, both sides of it); and the side of it (the branch: one story told one way)
+export const familyOf = (cat, id) => MEME.on && MEME.lineage.on ? lineOf(cat, id).root : cat?.entries?.get(id)?.family ?? id;
+export const branchOf = (cat, id) => { if (!(MEME.on && MEME.lineage.on)) return familyOf(cat, id); const l = lineOf(cat, id); return l.sign == null ? id : `${l.root}${l.sign > 0 ? '+' : '-'}`; };
+// read the stance of memes born of another, not yet read: with or against (one question each to the bigger model, at the look)
+const STANCE1 = { type: 'object', properties: { stance: { type: 'string', enum: ['with', 'against'] } }, required: ['stance'] };
+export async function settleStances(sim, cat, generate, model) {
+  if (!MEME.on || !MEME.lineage.on || !cat) return 0;
+  const todo = cat.list().filter(e => (e.from ?? e.parent) != null && e.stance == null && !e.stanceAsked).slice(0, MEME.lineage.stanceMax);
+  if (!todo.length) return 0;
+  const got = await Promise.all(todo.map(e => { const p = entryOf(cat, e.from ?? e.parent); e.stanceAsked = true;
+    return p ? generate([{ role: 'user', content: `A: "${p.label}"\nB: "${e.label}"\n\nB came of A: told on from it, its news, or an answer to it. ` +
+      `stance: "with" if B goes along with A (tells it again, more of it, or what came of it, on the same side); "against" if B goes against A (denies it, ` +
+      `turns it round, blames those A sides with, or takes the part of those A blames).` }], { format: STANCE1, temperature: 0, model }) : null; }));
+  todo.forEach((e, k) => { e.stance = got[k]?.stance || 'with'; });
+  cat._lineC = new Map();
+  sim.stanceCalls = (sim.stanceCalls || 0) + todo.length;
+  return todo.length;
+}
 // (MEME.ownJudge) do they take b as the same story as a? (communal: sim.js)
 export const sameTo = (sim, i, a, b) => a === b || ['same', 'worse', 'milder'].includes(sim.sameFor?.[i]?.[a < b ? `${a}|${b}` : `${b}|${a}`]);
 // ask the villagers holding two versions whether they're one story, each in their own temperament (one call each, a batch)
@@ -170,6 +205,7 @@ export function kin(sim, i, a, b) {
     if (said === undefined) { (sim.sameAsk ||= new Map()).set(`${i}|${k}`, [i, a, b]); return 0; }
     return said === 'same' ? MEME.pool.near : said === 'worse' || said === 'milder' ? MEME.pool.far : 0;
   }
+  if (MEME.lineage.on) { const ka = branchOf(sim.cat, a); return ka !== a && ka === branchOf(sim.cat, b) ? MEME.lineage.near : 0; }   // (one side of one story)
   const E = sim.cat?.entries, ea = E?.get(a), eb = E?.get(b);
   if (!ea || !eb || (ea.family ?? ea.id) !== (eb.family ?? eb.id)) return 0;
   const stakes = e => e.rel === 'sharper' || e.rel === 'softer' ? e.rel : '';   // (the family's first and its variants: as told first)

@@ -25,7 +25,7 @@ import { sanityText } from './sanity.js';
 import { drinkText } from './drink.js';
 import { heftOf, isLord } from './lord.js';
 import { STAND, standingIn, youLands } from './standing.js';
-import { MEME, planCharge, pull, chargeLook, progressPull, moodPull } from './memes.js';
+import { MEME, planCharge, pull, chargeLook, progressPull, moodPull, branchOf } from './memes.js';
 import { CURIOUS } from './curiosity.js';
 // (curiosity.js, PROPOSED) the planner may name you, the player, as the one a talk step goes to: they come to you at a player turn
 const YOU_NAME = 'the stranger in the blue cloak', YOU = { id: 'player', name: YOU_NAME };
@@ -643,9 +643,10 @@ export async function updateMinds(sim, opts = {}) {
   const gate = k => { (sim.nudgeGates ||= {})[k] = (sim.nudgeGates[k] || 0) + 1; };
   // (memetics, 19 Oct: a meme family's believers on a question count together, under its root meme; p3's steward story was
   // spread over versions none of which reached the bar)
-  const famOf = id => (opts.cat || sim.cat)?.entries?.get(id)?.family ?? id;
-  for (const t of sim.topics.filter(t => !t.open)) for (const [cid, share] of Object.entries(Object.entries(snap[t.id]?.dom || {})
-      .reduce((m, [id, x]) => { const f = sim.baseClaims.get(famOf(id)) ? famOf(id) : id; m[f] = (m[f] || 0) + x; return m; }, {}))) {
+  // (Uri, 26 Oct: lineage + stance) one side of one story counts together, under the version most hold on this question
+  const famOf = id => branchOf(opts.cat || sim.cat, id);
+  for (const t of sim.topics.filter(t => !t.open)) for (const [cid, share] of Object.values(Object.entries(snap[t.id]?.dom || {})
+      .reduce((m, [id, x]) => { const f = famOf(id), g = (m[f] ||= [id, 0, 0]); g[1] += x; if (x > g[2]) { g[0] = id; g[2] = x; } return m; }, {})).map(([id, s]) => [id, s])) {
     const c = sim.baseClaims.get(cid);
     if (!c || c.doubt || c.dull || c.gone || c.plan) continue;
     if (share < hotShareOf(sim, cid) * MIND.nudgeShare / MIND.hotShare) { gate('belief: too few hold it'); continue; }
@@ -674,7 +675,7 @@ export async function updateMinds(sim, opts = {}) {
     for (const a of sim.agents) {
       if (a.role === 'child' || mindOf(sim, a.id).goal) continue;
       const v = lens.inst.view(a.id, t.id), d = sim.dispositions[a.id], mood = mindOf(sim, a.id).mood;
-      if (!v.dominant || famOf(v.dominant) !== cid && v.dominant !== cid) continue;
+      if (!v.dominant || famOf(v.dominant) !== famOf(cid) && v.dominant !== cid) continue;
       if (v.conviction < MIND.nudgeConviction) { gate('believer: not sure enough'); continue; }
       if (g.target && new RegExp(`\\b${first(a)}\\b`, 'i').test(g.target)) continue;   // (not a goal against themselves)
       if (aboutSelf(a, g.aim)) continue;

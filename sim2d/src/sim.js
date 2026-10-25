@@ -8,7 +8,7 @@ import { Claims } from './claims.js';
 import { applyLore } from './lore.js';
 import { createLord } from './lord.js';
 import { drinkLore, tickDrink } from './drink.js';
-import { reshape, noteTalk, quietDeath, MEME, chargeOf, pull, attentionOf, kin, familyOf, hungerOf, noteHeard, sameTo } from './memes.js';
+import { reshape, noteTalk, quietDeath, MEME, chargeOf, pull, attentionOf, kin, familyOf, hungerOf, noteHeard, sameTo, branchOf } from './memes.js';
 import { onRecord, sanityDay } from './sanity.js';
 import { noteFondness, fadeFondness, seekFondly } from './fondness.js';
 import { MODELS } from './models/index.js';
@@ -46,6 +46,7 @@ export class Sim {
     });
     for (const m of this.models) m.inst.setKin?.((i, a, b) => kin(this, i, a, b), id => familyOf(this.cat, id));   // (MEME.pool)
     for (const m of this.models) m.inst.setUptake?.(i => 1 + MEME.hunger.uptake * hungerOf(this, i));   // (MEME.hunger)
+    if (MEME.on && MEME.lineage.on) for (const m of this.models) m.inst.setBranch?.(id => branchOf(this.cat, id), MEME.lineage.across);   // (memes.js lineage)
     // Salience (15 Oct, overnight): people talk about what's on their minds. With salience > 0 a conversation's topic is
     // weighted by how strongly the speaker holds a view on it and how much of the village holds a real answer to it
     // (heat), instead of any topic at random; with many questions, random topics scattered talk over dead ones.
@@ -265,7 +266,7 @@ export class Sim {
       const judged = this.models.filter(m => !this.lens || m.def.id === this.lens);
       // (Uri, 25 Oct: one story heavy enough to become communal while its versions fight over the telling) the share holding any
       // version of its story as their main view; the version most hold speaks for it
-      const fam = familyOf(this.cat, c.id), dom = m => Object.entries(snap[m.def.id][c.topic]?.dom || {}).filter(([id]) => (MEME.on && MEME.pool.on ? familyOf(this.cat, id) === fam : id === c.id));
+      const fam = branchOf(this.cat, c.id), dom = m => Object.entries(snap[m.def.id][c.topic]?.dom || {}).filter(([id]) => (MEME.on && MEME.pool.on ? branchOf(this.cat, id) === fam : id === c.id));   // (one side of one story: memes.js lineage)
       // (MEME.ownJudge) the share whose main view is a version they themselves take as this story
       const own = m => { const here = this.agents.filter(a => !a.gone); return here.filter(a => { const d = m.inst.view(a.id, c.topic).dominant; return d && sameTo(this, a.id, c.id, d); }).length / (here.length || 1); };
       const share = Math.min(...(judged.length ? judged : this.models).map(m => MEME.on && MEME.ownJudge ? own(m) : dom(m).reduce((s, [, x]) => s + x, 0)));

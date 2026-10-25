@@ -52,7 +52,12 @@ export const EVIDENCE = {
     // voiced nor held until its family lifts it; revive() makes it an ordinary belief again
     const lift = new Map();
     // (memes.js kin, MEME.pool) how much one version of a story props up another in a villager's view; and whether two are one story
-    let kin = null, fam = null, uptake = null;
+    let kin = null, fam = null, uptake = null, branch = null, acrossW = 0;
+    // (memes.js lineage) what a holder holds of each branch, over all their questions, worked out once a minute
+    const lineC = new Map();
+    function lineWeights(i) { const c = lineC.get(i); if (c && c.now === now) return c.m; const m = new Map();
+      for (const pile of Object.values(grow(i))) for (const [id, e] of pile) { const k = branch(claims.get(id).root); if (k !== claims.get(id).root) m.set(k, (m.get(k) || 0) + W(id, e)); }
+      lineC.set(i, { now, m }); return m; }
     const W = (id, e) => { const r = claims.get(id).root; return lift.has(r) ? weight(e) * lift.get(r) : weight(e); };
 
     function hear(pile, claim, amount, teller) {
@@ -81,6 +86,10 @@ export const EVIDENCE = {
       // each version with what its family adds to it, in this villager's eyes (versions of one story still rank against each other)
       let rank = byRoot;
       if (kin && byRoot.size > 1) { rank = new Map(); for (const [r, w] of byRoot) { let x = w; for (const [s, v] of byRoot) if (s !== r) x += kin(i, r, s) * v; rank.set(r, x); } }
+      // ...and on their other questions: the story behind the news, its news, told one way (across)
+      if (branch) { const L = lineWeights(i), here = new Map(); for (const [r, w] of byRoot) { const k = branch(r); if (k !== r) here.set(k, (here.get(k) || 0) + w); }
+        if (rank === byRoot) rank = new Map(byRoot);
+        for (const [r] of byRoot) { const k = branch(r); if (k === r) continue; const other = (L.get(k) || 0) - (here.get(k) || 0); if (other > 0) rank.set(r, rank.get(r) + acrossW * other); } }
       const sum = [...rank.values()].reduce((a, b) => a + b, 0);
       const held = [...rank].map(([root, w]) => ({ root, w: w / sum })).sort((a, b) => b.w - a.w);
       const lineage = new Map();
@@ -141,7 +150,7 @@ export const EVIDENCE = {
         }
         // a question with a communal answer: rival stories barely land (hard, not impossible, to overturn)
         const communal = topics.find(t => t.id === topic)?.communal;
-        if (communal && c.root !== communal && !(fam && fam(c.root) === fam(communal))) gain *= p.communalHold.value;   // (its own family's versions aren't rivals)
+        if (communal && c.root !== communal && !(branch && branch(c.root) !== c.root && branch(c.root) === branch(communal)) && !(!branch && fam && fam(c.root) === fam(communal))) gain *= p.communalHold.value;   // (its own side's versions aren't rivals)
         // first hearing on a question born in the village: some doubt comes with it
         if (p.doubtFirst.value && !heard.size) {
           const t = topics.find(t => t.id === topic), no = t?.doubt && claims.get(t.doubt);
@@ -165,6 +174,7 @@ export const EVIDENCE = {
       isLatent: rootId => lift.has(rootId),
       setKin(k, f) { kin = k; fam = f; },
       setUptake(f) { uptake = f; },
+      setBranch(f, a) { branch = f; acrossW = a; },
       // who still carries it (any slow trace left), latent or not
       carriers(rootId, topic) { const out = []; st.forEach((agent, i) => { for (const [id, e] of agent[topic] || []) if (claims.get(id).root === rootId && e.slow > 0) { out.push(i); break; } }); return out; },
       forget(rootId) {
