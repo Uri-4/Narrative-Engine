@@ -600,7 +600,7 @@ export async function voice(sim, cat, enc) {
 // what the two in a talk agreed between themselves, as fixed choices (who gives, who gets, what, what in return), the words where
 // it was agreed copied and checked in code. Noted only here (rec.agreement, sim.agreements); the world takes it up elsewhere.
 // (A free-text line in the claims extraction got who gave and who got backwards, and made up promises: tests/extractor/agreements.mjs)
-export const THINGS = ['coin', 'grain', 'a house', "writing a house in the steward's book", 'marriage', 'easing a debt or a rent', 'keeping quiet', 'a task or a favour', 'nothing'];   // (easing a rent: read as 'a house' in the Haiku run)
+export const THINGS = ['coin', 'grain', 'a house', "writing a house in the steward's book", 'marriage', 'easing a debt or a rent', "carrying out one of the lord's powers at someone's word", 'keeping quiet', 'a task or a favour', 'nothing'];   // (easing a rent: read as 'a house' in the Haiku run)
 export async function readAgreement(sim, rec, opts = {}) {
   if (!BIRTH.agreements || !rec.dialogue) return null;
   const nm = i => i === 'you' ? 'Stranger' : sim.agents[i]?.name.split(' ')[0];

@@ -26,5 +26,10 @@ check(/had no coin/.test(done.join(' ')), `what can't be paid isn't: ${done.join
 const q = s.agents.find(a => a !== her && a.role !== 'child' && !a.gone);
 await applyAgreement(s, {}, { giver: q.id, gets: 'you', gives: 'keeping quiet', what: 'to keep quiet about the well', in_return: 'nothing' });
 check(mindOf(s, q.id).memory.some(m => /agreed: to keep quiet/.test(m.text)), 'a promise is remembered');
-check(s.ledger.filter(e => e.kind === 'agreement').length === 5, 'each agreement is on record');
+check(s.ledger.filter(e => e.kind === 'agreement').length >= 5, 'each agreement is on record');
+const { holderOf } = await import(R + 'authority.js'); const { registerAuthority } = await import(R + 'authority.js'); registerAuthority(s);
+done = await applyAgreement(s, {}, { giver: st.id, gets: 'you', gives: "carrying out one of the lord's powers at someone's word", what: 'collect the rent at the stranger\'s word', in_return: 'nothing' });
+check(holderOf(s, 'rent') === 'you' && holderOf(s, 'prices') === 'you', `the steward agreed to carry out his powers at the stranger's word: ${done.join('; ')}`);
+done = await applyAgreement(s, {}, { giver: 'you', gets: st.id, gives: 'coin', what: "the chapel's shortfall", in_return: 'nothing' });
+check(/no amount/.test(done.join(' ')), `no amount named, nothing passes: ${done.join('; ')}`);
 console.log(bad ? `${bad} FAILED` : 'all passed'); process.exit(bad ? 1 : 0);

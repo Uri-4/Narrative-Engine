@@ -9,11 +9,13 @@ import { record } from './ledger.js';
 import { sexOf } from './village.js';
 import { unwed } from './fondness.js';
 import { ownerOf, isEmpty, houseLabel } from './property.js';
+import { takeWord } from './authority.js';
 
 const nameOf = (sim, id) => id === 'you' ? 'the stranger in the blue cloak' : sim.agents[id]?.name;
 const first = (sim, id) => id === 'you' ? 'the stranger' : sim.agents[id]?.name.split(' ')[0];
 const NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12, fifteen: 15, twenty: 20, thirty: 30 };
-const amount = text => { const m = (text || '').toLowerCase().match(/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty)\b/); return m ? (NUM[m[1]] ?? +m[1]) : 1; };
+// (no amount said: nothing passes; the Haiku run read 'pay the chapel's shortfall' as 1 coin)
+const amount = text => { const m = (text || '').toLowerCase().match(/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty)\b/); return m ? (NUM[m[1]] ?? +m[1]) : 0; };
 const purse = (sim, id) => id === 'you' ? sim.youInv : sim.agents[id]?.inv;
 const store = (sim, id) => id === 'you' ? sim.youInv : sim.food?.houses?.[sim.agents[id]?.family];
 function give(sim, from, to, kind, n) {   // from the purse, then the household's store; what can't be paid isn't
@@ -26,7 +28,7 @@ function give(sim, from, to, kind, n) {   // from the purse, then the household'
 }
 // one side's part of the bargain: what giver gives gets
 async function part(sim, giver, gets, thing, what, opts) {
-  if (thing === 'coin' || thing === 'grain') { const want = amount(what), got = give(sim, giver, gets, thing, want);
+  if (thing === 'coin' || thing === 'grain') { const want = amount(what); if (!want) return `no amount of ${thing} was named`; const got = give(sim, giver, gets, thing, want);
     return got ? `${first(sim, giver)} gave ${first(sim, gets)} ${got} ${thing === 'coin' ? 'coin' : 'bushels of grain'}` : `${first(sim, giver)} had no ${thing} to give`; }
   if (thing === 'a house') {
     const b = sim.map.buildings.find(x => x.kind === 'house' && ownerOf(sim, x) === giver); if (!b) return `${first(sim, giver)} owns no house to give`;
@@ -44,6 +46,9 @@ async function part(sim, giver, gets, thing, what, opts) {
     return `${first(sim, giver)} wrote ${houseLabel(sim, b)} to ${nameOf(sim, gets)} in the steward's book`;
   }
   if (thing === 'marriage') return marry(sim, giver, gets, opts);
+  // (the Haiku run: the steward said yes to carrying out his office under the stranger, and nothing changed) a power passes when the one
+  // who carries it out agrees to do so at another's word: the same change as an order taken (authority.js takeWord)
+  if (thing === "carrying out one of the lord's powers at someone's word") return takeWord(sim, giver, gets);
   return null;   // (keeping quiet, a task or a favour: remembered, below)
 }
 // a marriage agreed between the two: a man and a woman, both unwed; for an unwed woman, her head of household is asked in character

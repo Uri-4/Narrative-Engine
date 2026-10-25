@@ -194,6 +194,14 @@ export function refused(sim, id, holder, p) {
   return e;
 }
 
+// a gatekeeper who agreed, in a talk, to carry out their powers at another's word (agreements.js): each power they carry passes
+export function takeWord(sim, gk, holder) {
+  if (gk === 'you') return null;
+  const ps = Object.keys(AUTH.powers).filter(k => AUTH.powers[k].gate === sim.agents[gk]?.role);
+  if (!ps.length) return `${name(sim, gk)} carries out none of the lord's powers`;
+  for (const p of ps) { sim.powers[p] = { holder, since: sim.t, how: 'agreed' }; powerFact(sim, p, holder, gk); }
+  return `${name(sim, gk)} now carries out ${ps.map(p => AUTH.powers[p].text).join(' and ')} at ${name(sim, holder)}'s word`;
+}
 // ── the gatekeeper's choice, in character (one call, rare): take this one's word on the power?
 const YES = { type: 'object', properties: { answer: { type: 'string', enum: ['yes', 'no'] } }, required: ['answer'] };
 async function gatekeeperTakes(sim, gk, by, p) {
