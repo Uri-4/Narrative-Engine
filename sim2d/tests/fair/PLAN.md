@@ -62,3 +62,15 @@ The first voicing test gave qwen3.5 the prompt written over weeks for the 3B. He
   better villager", or no difference. That decides it. (2) Claude marks every reply before reading the key: in character, keeps the
   stance given, answers what was said, and plain speech of fitting length (no narration, no run-on, nothing dragged in from the
   prompt unasked). Seconds per reply recorded.
+
+## The 3B tuned the same way, then a test of conversation (added 25 Oct, before running: Uri, "is its conversation more interesting
+## and more according to character, and more intelligently behaving. The goal is a story engine. Could Llama be better tuned the same way")
+
+1. **The 3B from the ground up**: same budget as qwen3.5 (6 rounds on the 30 tuning cases, 3 samples a case), starting from the
+   qwen3.5 prompt ('q') with both samplings; its own variant ('l') if it needs one. Then the 24 held-out cases once, marked blind as before.
+2. **Character, by matching**: two villagers of opposite temper, the same 10 questions; a judge given both temperaments and the two
+   replies unlabelled says whose is whose. Chance is 50%.
+3. **Intelligence, with right answers from the sim**: facts in its prompt, a secret kept, its own words three turns back, a
+   contradiction by the stranger noticed, a plain inference from its own state.
+4. **Interest**: 8-exchange talks with the stranger played by qwen2.5:7b with a goal, pairs read blind by Uri; and the same 20
+   villager meetings voiced by each model (births.js dialogue), the same reader counting claims, plans and agreements, some pairs to Uri.
