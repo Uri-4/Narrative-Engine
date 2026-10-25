@@ -297,6 +297,7 @@ function pinned(sim, a) {
   const g = mindOf(sim, a.id).goal, out = new Set(g?.topic ? [g.topic] : []);
   for (const p of sim.plots || []) if (p.status !== 'over' && p.members[a.id] && p.q) { out.add(p.q.join); out.add(p.q.lead); if (p.topic) out.add(p.topic); }
   for (const [t, at] of Object.entries(sim.metYou?.[a.id] || {})) if (sim.t - at <= MEME.metPin * 1440) out.add(t);
+  for (const f of sim.factions || []) if (f.status !== 'faded' && f.rally && f.members[a.id]) out.add(f.rally.topic);   // (a rally's members raise its call: factions.js)
   return out;
 }
 // the topic chooser's weights, reshaped (sim.js chooseTopic): charge, novelty and attention of what they hold, recency of

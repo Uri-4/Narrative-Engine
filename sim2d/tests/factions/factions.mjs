@@ -9,6 +9,7 @@ const { know } = await import(R + 'ledger.js');
 MIND.on = true; MIND.news = true;
 let bad = 0; const check = (name, ok, more = '') => { if (!ok) bad++; console.log(ok ? 'ok' : 'XX', name, more); };
 const { MEME } = await import('../../src/memes.js');
+const { FACTION: FX } = await import('../../src/factions.js'); FX.rally = false;   // (the share gate: rallies, tests/factions/rally.mjs)
 const fresh = () => { const s = new Sim({ seed: 5, scenario: LORE_RICH }); while (s.t < 600) s.step(); s.cat = new Catalogue(s); s.lens = 'evidence'; s.ideal = {}; return s; };
 const claim = (s, label, by, ideal) => { const e = s.cat.birth({ label, topic: null, newTopic: `${label}?`, value: 0.7, from: null, origin: { kind: 'talk', by, t: s.t } });
   s.ideal[e.id] = ideal; return e; };

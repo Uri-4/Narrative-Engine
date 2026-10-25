@@ -17,6 +17,8 @@
 //  - knowledge: how the faction stands is a fact (facts.js), known to members, learnt by others with the news of it
 // PLACEHOLDER: saidHalf, leadPlot, fear, and the prompt wordings.
 import { MIND, mindOf, remember, nudge, spreadEvent, standingOf, when } from './minds.js';
+import { generate } from './llm.js';
+import { describeDisposition } from './dispositions.js';
 import { record } from './ledger.js';
 import { familyOf, branchOf, MEME } from './memes.js';
 // (Uri, 25 Oct: "a strong branch with members is a faction", the egregore) under memes.js lineage, a faction gathers round one side
@@ -30,7 +32,12 @@ import { makeRng, hashSeed } from './rng.js';
 
 export const FACTION = {
   on: true,
-  youDays: 3,        // (Uri, 25 Oct: the player may join) you hold what you've said in the last this many days, unless you've said otherwise since. PLACEHOLDER
+  youDays: 3,
+  // (Uri, 25 Oct, approved: factions form by RALLY, no share gate) one who holds a side firmly is asked, in character, whether to gather
+  // those who think as they do (the code decides when to ask, they whether); the rally is a meme with its question, born into that
+  // story's line, spread by talk; holding "for" it firmly is membership; the one who raised it leads at first. A faction is to a side
+  // what a plot is to a deed. One the raiser alone still holds after rallyWait days fades. Off (false): the share gate. PLACEHOLDER
+  rally: true, rallyAsk: 3, rallyWait: 3,        // (Uri, 25 Oct: the player may join) you hold what you've said in the last this many days, unless you've said otherwise since. PLACEHOLDER
   saidHalf: 2,       // days for a telling of its beliefs to count half (involvement)
   leadPlot: 2,       // leading a live plot born of its beliefs counts as this many tellings
   fear: 0.5,         // one made to join at bladepoint stays while the threat's sum (authority.js complyChance) is at least this
@@ -67,6 +74,36 @@ function holds(sim, cat, id, claim) {
   return v.dominant != null && (v.dominant === claim || familyOf(cat, v.dominant) === claim) ? v.conviction || 0 : 0;
 }
 const believes = (sim, cat, id, claim) => holds(sim, cat, id, claim) > 0;
+// (FACTION.rally) holding its call: "for" it, firmly
+const forRally = (sim, f, id) => { const v = lensOf(sim).inst.view(id, f.rally.topic); return v.dominant === f.rally.for && v.conviction >= MIND.joinConviction; };
+const inIt = (sim, cat, f, id) => f.rally ? forRally(sim, f, id) : believes(sim, cat, id, f.core);
+// who might rally whom, and whether they will: asked in character, the firmest holders of a side with no faction first, a few a look
+const RALLY = { type: 'object', properties: { answer: { type: 'string', enum: ['yes', 'no'] } }, required: ['answer'] };
+async function rallies(sim, cat, people, out, ask = generate) {
+  const asked = (sim.rallyAsked ||= {}), lens = lensOf(sim), cands = [];
+  for (const a of people) for (const t of sim.topics) { if (t.open) continue;
+    const v = lens.inst.view(a.id, t.id), c = v.dominant && sim.baseClaims.get(v.dominant);
+    if (!c || c.gone || c.doubt || c.plan || v.conviction < MIND.joinConviction) continue;
+    const k = side(cat, c.id); if (asked[`${a.id}|${k}`] || live(sim).some(f => side(cat, f.core) === k)) continue;
+    cands.push([a, c, v.conviction, k]); }
+  cands.sort((x, y) => y[2] - x[2]);
+  const done = new Set();
+  for (const [a, c, , k] of cands) {
+    if (done.size >= FACTION.rallyAsk || done.has(k)) continue; done.add(k); asked[`${a.id}|${k}`] = sim.t;
+    const r = await ask([{ role: 'user', content: `${a.name}, a villager of Ashwick. Temperament: ${describeDisposition(sim.dispositions[a.id] || {})}.\n${first(a)} holds that ${labelOf(sim, c.id)}.\n\n` +
+      `answer: would ${first(a)}, being who they are, go about gathering those who think as they do, to stand together over it?` }], { format: RALLY, temperature: 0 });
+    sim.rallyCalls = (sim.rallyCalls || 0) + 1;
+    if (r?.answer !== 'yes' || live(sim).some(f => side(cat, f.core) === k)) continue;
+    const o = { kind: 'plan', t: sim.t, by: a.id, with: a.id, move: 'rally' }, what = labelOf(sim, c.id);
+    const yes = cat.birth({ label: `Those who hold that ${what} should stand together, with ${a.name}`, topic: null, newTopic: `Should those who hold that ${what} stand together?`, value: 0.7, from: c.id, origin: o });
+    const no = cat.birth({ label: `There is no call to band together over ${what}`, topic: yes.topic, value: -0.7, from: c.id, origin: o });
+    const f = { id: `f${sim.factions.length + 1}`, core: c.id, creed: [c.id], word: [], members: { [a.id]: { t: sim.t, how: 'raised it' } }, leader: a.id, t: sim.t, status: 'live', rally: { topic: yes.topic, for: yes.id, against: no.id } };
+    for (const x of [yes, no]) sim.baseClaims.get(x.id).plan = f.id;   // (not a thread: no aims drawn from these)
+    sim.factions.push(f); sim.whisper(a.id, yes.id, MIND.newsSelf, 'raised it');
+    remember(sim, a.id, `On ${when(sim.t)} you set about gathering those who hold, as you do, that ${what}.`);
+    out.push({ faction: f.id, rallied: a.id, core: c.id });
+  }
+}
 
 // involvement: each telling of a faction belief in talk (births.js), fading; and leading a plot born of one
 export function noteSaid(sim, cat, by, claim) {
@@ -153,7 +190,7 @@ function breakAway(sim, cat, f, k, out) {
 }
 
 // at every look (minds.js updateMinds). Returns log items
-export function factionLook(sim, opts = {}) {
+export async function factionLook(sim, opts = {}) {
   if (!FACTION.on) return [];
   const cat = opts.cat || sim.cat, out = [], people = adults(sim);
   sim.factions ||= [];
@@ -162,7 +199,8 @@ export function factionLook(sim, opts = {}) {
   // (lineage: every side of every story, by the version most hold, not only the ideological; never a faction's or plot's own question)
   const cands = lineage() ? Object.fromEntries([...new Map((cat?.list?.() || []).filter(e => { const c = sim.baseClaims.get(e.id); return c && !c.gone && !c.doubt && !c.plan; })
       .map(e => [side(cat, e.id), e.id])).values()].map(id => [id, true])) : sim.ideal || {};
-  for (const [cid, ideal] of Object.entries(cands)) {
+  if (FACTION.rally) await rallies(sim, cat, people, out, opts.generate);
+  for (const [cid, ideal] of Object.entries(FACTION.rally ? {} : cands)) {
     const c = sim.baseClaims.get(cid);
     if (!ideal || !c || c.gone || live(sim).some(f => f.core === cid || (lineage() && side(cat, f.core) === side(cat, cid)))) { delete since[cid]; continue; }
     const holders = people.filter(a => believes(sim, cat, a.id, cid));
@@ -180,19 +218,21 @@ export function factionLook(sim, opts = {}) {
   for (const f of live(sim)) {
     // members come and go as they come to hold it or stop (or as fear holds them)
     for (const k of ids_(f)) {
-      const m = f.members[k], held = believes(sim, cat, k, f.core);
+      const m = f.members[k], held = k === f.leader && f.rally && sim.t - f.t < 60 ? true : inIt(sim, cat, f, k);
       if (m.how === 'made to' && held) m.how = 'came to hold it';
       const forced = m.how === 'made to' && !sim.agents[m.by]?.gone && complyChance(sim, m.by, k) >= FACTION.fear;
       if (sim.agents[k].gone || (!held && !forced)) { delete f.members[k]; out.push({ faction: f.id, who: k, left: true }); if (f.leader === k) f.leader = null; }
     }
     const split = new Set(live(sim).filter(x => x !== f && (x.splitFrom === f.id || f.splitFrom === x.id)).flatMap(ids_));
-    for (const a of people) if (!f.members[a.id] && !split.has(a.id) && !astrayOf(sim, f, a.id) && believes(sim, cat, a.id, f.core)) {
+    for (const a of people) if (!f.members[a.id] && !split.has(a.id) && !astrayOf(sim, f, a.id) && inIt(sim, cat, f, a.id)) {
       f.members[a.id] = { t: sim.t, how: 'holds it' }; quiet(sim, f, a.id); out.push({ faction: f.id, who: a.id, joined: true });
       remember(sim, a.id, `Lately you have found yourself among ${factionName(sim, f)}.`);
     }
     const you = youHold(sim, cat, f.core);
     if (you !== !!f.player) { f.player = you ? { t: sim.t, how: 'holds it' } : undefined; out.push({ faction: f.id, who: 'player', [you ? 'joined' : 'left']: true }); }
     let ids = ids_(f);
+    // (a rally no one took up: its raiser alone still, after rallyWait days)
+    if (f.rally && ids.length <= 1 && sim.t - f.t >= FACTION.rallyWait * 1440) { for (const k of ids) delete f.members[k]; ids = []; }
     if (!ids.length) { f.status = 'faded'; f.ended = sim.t; event(sim, cat, f, 'faded', `${cap(them(sim, f))} have drifted apart`, f.leader); out.push({ faction: f.id, faded: true }); continue; }
     // the leader: deposed when most members hold that they lead astray, or stepping down when convinced of it themselves
     const q = leadQuestion(sim, cat, f);
