@@ -506,6 +506,9 @@ export async function voice(sim, cat, enc) {
   // a queued conversation's question can be retired before the LLM gets to it: fall back to the first question
   const topic = sim.topics.find(t => t.id === enc.topic) || sim.topics[0];
   const rec = { t: enc.t, a: A.id, b: B.id, topic: topic.id, kind: enc.kind, outcome: 'nothing', ...(enc.agreeText ? { agreeText: enc.agreeText } : {}) };
+  // (Uri, 25 Oct: "plans should go into the sim") a talk one of them came to have, for a step of their plan (asking for grain,
+  // bargaining for land or a house), is read for what was agreed, as the stranger's are
+  if (MIND.on && A.id !== 'you' && B.id !== 'you' && stepMeeting(sim, { speaker: A.id, listener: B.id })) rec.stepTalk = true;
   cat.talks.push(rec);
   const opts = { seed: BIRTH.seed + cat.talks.length, trace: enc.trace };
 
@@ -578,7 +581,7 @@ export async function voice(sim, cat, enc) {
   await minds;
   // an agreement between the two (readAgreement), read when the stranger is in the talk or someone in it said a plan of their own,
   // and taken up by the world (agreements.js)
-  if (BIRTH.agreements && MIND.on && (rec.a === 'you' || rec.b === 'you' || (rec.minds || []).some(x => x.said || x.goal || x.side))) {
+  if (BIRTH.agreements && MIND.on && (rec.a === 'you' || rec.b === 'you' || rec.stepTalk || (rec.minds || []).some(x => x.said || x.goal || x.side))) {
     const ag = await readAgreement(sim, rec, opts).catch(() => null);
     if (ag) await (await import('./agreements.js')).applyAgreement(sim, rec, ag, opts).catch(e => { rec.agreementError = e.message; });
   }
@@ -614,7 +617,7 @@ export async function voice(sim, cat, enc) {
 // what the two in a talk agreed between themselves, as fixed choices (who gives, who gets, what, what in return), the words where
 // it was agreed copied and checked in code. Noted only here (rec.agreement, sim.agreements); the world takes it up elsewhere.
 // (A free-text line in the claims extraction got who gave and who got backwards, and made up promises: tests/extractor/agreements.mjs)
-export const THINGS = ['coin', 'grain', 'a house', "writing a house in the steward's book", 'marriage', 'easing a debt or a rent', "carrying out one of the lord's powers at someone's word", 'keeping quiet', 'a task or a favour', 'nothing'];   // (easing a rent: read as 'a house' in the Haiku run)
+export const THINGS = ['coin', 'grain', 'land', 'a house', "writing a house in the steward's book", 'marriage', 'easing a debt or a rent', "carrying out one of the lord's powers at someone's word", 'keeping quiet', 'a task or a favour', 'nothing'];   // (easing a rent: read as 'a house' in the Haiku run)
 export async function readAgreement(sim, rec, opts = {}) {
   const said = rec.agreeText, now = said?.now ?? rec.dialogue, text = said?.before ? `${said.before}\n--- now ---\n${now}` : now;
   if (!BIRTH.agreements || !now) return null;

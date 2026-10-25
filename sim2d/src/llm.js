@@ -257,12 +257,32 @@ async function embedAsk(texts, model) {
 
 // meta: an object to fill with what Ollama reports (tokens in and out, milliseconds reading the prompt and writing), for --timing
 // urgent: the player's chat (it goes first, and holds back new village calls while it waits or runs: next)
+// TEST switches (tests/fair, Uri 25 Oct; off unless a test sets them): LLM.sample, sampling settings over the call's own (the model
+// maker's recommended); LLM.free, a schema call answered as plain "name: value" lines and read afterwards ("reason free, constrain
+// late"); LLM.prefix, text put before the first message (worked examples)
+function freeLines(format) {
+  return `\n\nAnswer with exactly these lines and nothing else:\n` + Object.entries(format.properties).map(([k, v]) =>
+    `${k}: ${v.enum ? v.enum.map(e => `"${e}"`).join(' or ') : v.type === 'boolean' ? 'true or false' : '<your answer>'}`).join('\n');
+}
+export function readFree(text, format) {
+  const out = {};
+  for (const [k, v] of Object.entries(format.properties)) {
+    const m = text.match(new RegExp(`^\\s*[*-]?\\s*${k}\\s*[:=]\\s*(.*)$`, 'im')), raw = (m?.[1] || '').trim().replace(/^["'<]|["'>.,]$/g, '').trim();
+    out[k] = v.type === 'boolean' ? /^(true|yes)\b/i.test(raw) : v.enum ? (v.enum.find(e => e.toLowerCase() === raw.toLowerCase()) ?? v.enum.find(e => raw.toLowerCase().includes(e.toLowerCase())) ?? v.enum.at(-1)) : raw;
+  }
+  return out;
+}
 export async function generate(messages, { format, temperature = 0.7, seed, model, max, meta, urgent = false } = {}) {
   const t0 = Date.now(), who = caller();
+  if (LLM.free && format) { const f = format; format = undefined;
+    messages = [...messages.slice(0, -1), { ...messages.at(-1), content: messages.at(-1).content + freeLines(f) }];
+    const text = await generate(messages, { temperature, seed, model, max: max || 300, meta, urgent });
+    return text == null ? null : readFree(text, f); }
+  if (LLM.prefix) messages = [{ ...messages[0], content: LLM.prefix + messages[0].content }, ...messages.slice(1)];   // (once: the free answer comes back through here)
   try {
     // (a thinking model, qwen3: thinking off, or every answer writes its reasoning first, slow and outside the format)
     const m = model || LLM.model;
-    const r = await post({ model: m, stream: false, messages, format, ...noThink(m), options: { temperature, seed, ...(max ? { num_predict: max } : {}) } }, urgent);
+    const r = await post({ model: m, stream: false, messages, format, ...noThink(m), options: { temperature, seed, ...(max ? { num_predict: max } : {}), ...(LLM.sample || {}) } }, urgent);
     if (!r.cached) count(`${(model || LLM.model).split(':')[0]} ${who}`, Date.now() - t0, r);
     if (meta) Object.assign(meta, { inTok: r.prompt_eval_count || 0, outTok: r.eval_count || 0, readMs: (r.prompt_eval_duration || 0) / 1e6, writeMs: (r.eval_duration || 0) / 1e6, loadMs: (r.load_duration || 0) / 1e6 });
     const text = r.message.content.trim();

@@ -9,7 +9,8 @@ import { record } from './ledger.js';
 import { sexOf } from './village.js';
 import { unwed } from './fondness.js';
 import { ownerOf, isEmpty, houseLabel } from './property.js';
-import { takeWord } from './authority.js';
+import { takeWord, holderOf } from './authority.js';
+import { FOOD, houseOf, housesOf, needOf } from './food.js';
 
 const nameOf = (sim, id) => id === 'you' ? 'the stranger in the blue cloak' : sim.agents[id]?.name;
 const first = (sim, id) => id === 'you' ? 'the stranger' : sim.agents[id]?.name.split(' ')[0];
@@ -17,7 +18,16 @@ const NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eigh
 // (no amount said: nothing passes; the Haiku run read 'pay the chapel's shortfall' as 1 coin)
 const amount = text => { const m = (text || '').toLowerCase().match(/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty)\b/); return m ? (NUM[m[1]] ?? +m[1]) : 0; };
 const purse = (sim, id) => id === 'you' ? sim.youInv : sim.agents[id]?.inv;
-const store = (sim, id) => id === 'you' ? sim.youInv : sim.food?.houses?.[sim.agents[id]?.family];
+// (the one who holds the hall's grain price sells the hall's grain: the food-rent taken in, food.js)
+const store = (sim, id) => id === 'you' ? sim.youInv : sim.food && sim.powers && holderOf(sim, 'prices') === id ? sim.food.hall : houseOf(sim, id);
+// grain agreed with no amount said ("lend us some grain", the way villagers ask): AGREE.grainDays of the getter's household's food,
+// at most half of what the giver has beyond FOOD.giveKeep days of their own (as the asking deed gave, before 25 Oct). PLACEHOLDER
+export const AGREE = { grainDays: 21 };
+function grainFor(sim, giver, gets) {
+  const days = id => id === 'you' ? 1 : needOf(housesOf(sim)[sim.agents[id]?.family] || [sim.agents[id]].filter(Boolean)), src = store(sim, giver);
+  const spare = Math.max(0, (src?.store ?? src?.grain ?? 0) - (src === sim.food?.hall || giver === 'you' ? 0 : days(giver) * FOOD.giveKeep));
+  return Math.floor(Math.min(days(gets) * AGREE.grainDays, spare * 0.5));
+}
 function give(sim, from, to, kind, n) {   // from the purse, then the household's store; what can't be paid isn't
   const key = kind === 'coin' ? 'coin' : kind === 'grain' ? (from === 'you' ? 'grain' : 'store') : null; if (!key) return 0;
   const srcs = [purse(sim, from), store(sim, from)].filter(Boolean); let left = n;
@@ -28,8 +38,16 @@ function give(sim, from, to, kind, n) {   // from the purse, then the household'
 }
 // one side's part of the bargain: what giver gives gets
 async function part(sim, giver, gets, thing, what, opts) {
-  if (thing === 'coin' || thing === 'grain') { const want = amount(what); if (!want) return `no amount of ${thing} was named`; const got = give(sim, giver, gets, thing, want);
+  if (thing === 'coin' || thing === 'grain') { const want = amount(what) || (thing === 'grain' ? grainFor(sim, giver, gets) : 0); if (!want) return thing === 'grain' ? `${first(sim, giver)} had no grain to spare` : `no amount of ${thing} was named`; const got = give(sim, giver, gets, thing, want);
     return got ? `${first(sim, giver)} gave ${first(sim, gets)} ${got} ${thing === 'coin' ? 'coin' : 'bushels of grain'}` : `${first(sim, giver)} had no ${thing} to give`; }
+  // land: acres from one household's fields to the other's; "a strip" as FOOD.sellAcres; never a household's last
+  if (thing === 'land') {
+    const from = giver === 'you' ? null : houseOf(sim, giver), to = gets === 'you' ? null : houseOf(sim, gets);
+    if (!from || !to || from === to) return `${first(sim, giver)} has no land to give ${first(sim, gets)}`;
+    const n = Math.min(amount(what) || (/\bstrip\b/i.test(what || '') ? FOOD.sellAcres : 0), from.acres - 1);
+    if (n < 1) return amount(what) || /\bstrip\b/i.test(what || '') ? `${first(sim, giver)} has too little land` : 'no amount of land was named';
+    from.acres -= n; to.acres += n; return `${first(sim, giver)} gave ${first(sim, gets)} ${n} acre${n > 1 ? 's' : ''} of land`;
+  }
   if (thing === 'a house') {
     const b = sim.map.buildings.find(x => x.kind === 'house' && ownerOf(sim, x) === giver); if (!b) return `${first(sim, giver)} owns no house to give`;
     purse(sim, gets)?.items.push({ kind: 'deed', house: b.id, from: giver, to: gets, t: sim.t });

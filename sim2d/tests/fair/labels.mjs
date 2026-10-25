@@ -25,11 +25,12 @@ export const rumours = [
   [K(['stranger']), K(['Aldred', 'hog']), K(['Aldred', 'land']), K(['Eadric', 'hog'])],
 ];
 const T = true, F = false, _ = null;
-export const goals = [F, F, _, F, F, _, T, _, F, F, F, T, F, F, T, T, T, T, T, F, F, F, F, F, F, F, T, T, F, F,   // G0-G29
+// (Uri's spot-check, 25 Oct: G2 "probably plan", X6 "plan": both changed from borderline)
+export const goals = [F, F, T, F, F, _, T, _, F, F, F, T, F, F, T, T, T, T, T, F, F, F, F, F, F, F, T, T, F, F,   // G0-G29
   F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F, F];                       // G30-G59
 export const goalsMore = [_, F, F, F, T, F, F, F, F, F, F, T, F, F, F, _, F, F, F, T, F, F, _, _, T, _, F, _, T, F];   // M0-M29
 // agreements: A0-A59 (cases-raw.json), then X0-X6 (the talks the Haiku runs flagged, below)
 export const agreements = Array.from({ length: 60 }, (_, i) => [3, 10, 14].includes(i) ? 'E' : null);
 export const flagged = [   // H2-s13 720, 966, 12531; H3-s13 966, 2520; H4-s13 606, 1080
   { run: 'H2-s13', t: 720, want: 'easing a debt or a rent' }, { run: 'H2-s13', t: 966, want: 'easing a debt or a rent' }, { run: 'H2-s13', t: 12531, want: 'E' },
-  { run: 'H3-s13', t: 966, want: 'coin|a task or a favour' }, { run: 'H3-s13', t: 2520, want: 'coin' }, { run: 'H4-s13', t: 606, want: null }, { run: 'H4-s13', t: 1080, want: 'E' }];
+  { run: 'H3-s13', t: 966, want: 'coin|a task or a favour' }, { run: 'H3-s13', t: 2520, want: 'coin' }, { run: 'H4-s13', t: 606, want: null }, { run: 'H4-s13', t: 1080, want: "carrying out one of the lord's powers at someone's word" }];

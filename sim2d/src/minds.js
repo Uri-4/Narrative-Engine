@@ -1122,10 +1122,6 @@ function stepFrom(sim, id, r) {
   if (r?.step) r.step = plainStep(sim.agents[id].name, r.step);
   if (r?.move === 'done' || r?.move === 'stop') return { move: 'done', text: r.step?.trim() || 'stop', t: sim.t };
   if (!r?.step?.trim()) return null;
-  // (the other way round: a talk step that asks someone for grain or food is that deed, f1 / tests/food: "ask" was chosen
-  // over ask_grain every time, and nothing changed hands)
-  // (f2: "get Hild to tell me if she knows of any grain" became one: asking for food, not about it)
-  if (TALK_MOVES.has(r.move) && DEEDS.ask_grain?.who?.(sim, id) && /\b(give|lend|spare|share|loan|borrow|part with)\b/i.test(r.step || '') && /\b(grain|food|bread|bushels?|flour|meal)\b/i.test(r.step || '')) r.move = 'ask_grain';
   if (DEEDS[r.move]) {   // a deed: at a villager, or at a kind of thing the world has
     const d = DEEDS[r.move], who = sim.agents.find(x => x.name === r.person && x.id !== id && !x.gone), kind = (MIND.targets?.(sim) || []).includes(r.person) ? r.person : null;
     if (d.target === 'person' ? !who : d.target === 'none' ? false : !kind && !who) return null;   // ('none': a decree, to all)

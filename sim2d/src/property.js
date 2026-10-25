@@ -141,21 +141,13 @@ export function takeHouse(sim, who, b) {
   return { yes: true, text: `${nameOf(sim, who)} moved into ${label}` };
 }
 
-// ── the same, as villagers' deeds (offered to their planners, as selling land is: food.js)
+// ── moving into an empty house, as a villagers' deed. (Uri, 25 Oct: "plans should go into the sim") selling, buying or having a
+// house written in the book are agreed in talk, not deeds: births.js readAgreement, agreements.js
 let registered = false;
 function registerPropertyDeeds() {
   if (registered) return; registered = true;
   const owns = (sim, id) => sim.map.buildings.some(b => b.kind === 'house' && ownerOf(sim, b) === id);
   Object.assign(DEEDS, {
-    sell_house: { spoken: true, text: 'sell your house to {person} for coin', target: 'person', who: (sim, id) => PROP.on && !!sim.book && owns(sim, id),
-      async begin(sim, id, st) { const r = await sellHouse(sim, st.person, id); deedDone(sim, id, { text: r.text, did: [id], to: [st.person], result: r.yes ? 'agreed' : 'refused' }); } },
-    buy_house: { spoken: true, text: "buy {person}'s house for coin", target: 'person', who: (sim, id) => PROP.on && !!sim.book && canPay(sim, id, PROP.housePrice),
-      async begin(sim, id, st) { const r = await sellHouse(sim, id, st.person); deedDone(sim, id, { text: r.text, did: [id], to: [st.person], result: r.yes ? 'agreed' : 'refused' }); } },
-    claim_house: { spoken: true, text: "go to {person}, the steward, and have a house written to you in the book: one you bought, or one that stands empty", target: 'person',
-      who: (sim, id) => PROP.on && !!sim.book && (sim.agents[id].inv?.items.some(i => i.kind === 'deed') || sim.map.buildings.some(b => isEmpty(sim, b))),
-      async begin(sim, id, st) {
-        const deed = sim.agents[id].inv?.items.find(i => i.kind === 'deed'), b = deed ? sim.map.buildings[deed.house] : sim.map.buildings.find(x => isEmpty(sim, x) && x.kind === 'house');
-        const r = await claimHouse(sim, id, b); deedDone(sim, id, { text: r.text, did: [id], to: [st.person], result: r.yes ? 'agreed' : 'refused' }); } },
     take_house: { text: 'move into a house that stands empty', target: 'none', who: (sim, id) => PROP.on && !!sim.book && sim.map.buildings.some(b => isEmpty(sim, b) && b.kind === 'house'),
       async begin(sim, id) { const b = sim.map.buildings.find(x => isEmpty(sim, x) && x.kind === 'house'); const r = b ? takeHouse(sim, id, b) : { yes: false, text: 'no house stands empty' };
         deedDone(sim, id, { text: r.text, did: [id], result: r.yes ? 'done' : 'failed' }); } },

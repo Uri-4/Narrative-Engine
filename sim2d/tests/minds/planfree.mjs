@@ -37,10 +37,10 @@ check('no "enough to act now"', !/enough to act/.test(p));
 
 console.log('the answer read as the sim\'s step');
 plan = { reason: 'We have nothing.', action: `beg ${F(other.name)} for a sack of grain` };
-read = { move: 'ask_grain', person: other.name, about: 'grain', step: `ask ${F(other.name)} for grain` };
+read = { move: 'ask', person: other.name, about: 'grain', step: `ask ${F(other.name)} for grain` };   // (since 25 Oct a talk: what they agree is read from it)
 let st = await planStep(sim, hungry.id, { seed: 1 });
-check('words in, a deed out: asking for grain, of the one named', st?.move === 'ask_grain' && st.deed && st.person === other.id, JSON.stringify(st));
-check('the reader, not the planner, is shown the moves', /- ask_grain:/.test(asked.read) && /beg .* for a sack of grain/.test(asked.read));
+check('words in, a step out: asking for grain, a talk with the one named', st?.move === 'ask' && st.person === other.id, JSON.stringify(st));
+check('the reader, not the planner, is shown the moves', /- ask:/.test(asked.read) && /beg .* for a sack of grain/.test(asked.read));
 plan = { reason: 'The town has grain.', action: 'walk to the market town and buy grain' }; read = { move: 'none', person: 'none', about: '', step: '' };
 st = await planStep(sim, hungry.id, { seed: 2 });
 check('a plan the village can\'t play out: no step', st === null && mindOf(sim, hungry.id).goal.unplayable === 'walk to the market town and buy grain');
@@ -80,7 +80,7 @@ check('...and is to plan their own next step (nothing set for them)', sim.planQu
 check('the leader\'s step is done', mindOf(sim, L.id).goal.step.status === 'done');
 
 console.log('how hot (the reader says)');
-plan = { reason: '', action: `angrily demands grain from ${F(other.name)}` }; read = { move: 'ask_grain', person: other.name, about: 'grain', step: `demand grain of ${F(other.name)}`, how: 'in anger' };
+plan = { reason: '', action: `angrily demands grain from ${F(other.name)}` }; read = { move: 'confront', person: other.name, about: 'grain', step: `demand grain of ${F(other.name)}`, how: 'in anger' };
 st = await planStep(sim, hungry.id, { seed: 8 });
 check('the reader says how: in anger', st?.heat === 3, st?.heat);
 mindOf(sim, hungry.id).goal.step = { ...st, status: 'open' };

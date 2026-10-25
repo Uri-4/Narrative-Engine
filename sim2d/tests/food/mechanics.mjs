@@ -1,4 +1,4 @@
-// The food mechanics, each checked on the real code (src/food.js). No model except where marked (ask_grain: LLM=1).
+// The food mechanics, each checked on the real code (src/food.js). No model except where marked (LLM=1).
 //   node tests/food/mechanics.mjs
 const R = '../../src/';
 const { Sim } = await import(R + 'sim.js'); const { LORE_RICH } = await import(R + 'scenario.js');
@@ -55,19 +55,21 @@ check('a starvation is a death in the ledger', (s.ledger || []).some(e => / star
 // deeds
 s = fresh(); const [hA, hB] = Object.values(s.food.houses); hA.store = 2; hB.store = 300;
 const A = s.agents.find(a => houseOf(s, a.id) === hA && a.role !== 'child'), B = s.agents.find(a => houseOf(s, a.id) === hB && a.role !== 'child');
-check('the food deeds are offered', ['ask_grain', 'steal_grain', 'sell_land', 'buy_land'].every(k => DEEDS[k]));
+// (Uri, 25 Oct: "plans should go into the sim") asking, buying and selling are talks now, agreed in words (agreements.js): only stealing is a deed
+check('stealing is the food deed; asking, buying and selling are not', DEEDS.steal_grain && !['ask_grain', 'buy_grain', 'sell_land', 'buy_land'].some(k => DEEDS[k]));
 const before = hB.store; await DEEDS.steal_grain.begin(s, A.id, { person: B.id });
 check('stealing moves grain', hB.store < before && hA.store > 2, `${before} → ${hB.store.toFixed(0)}`);
 check('a theft is news, seen or unseen', (s.ledger || []).some(e => /grain from the .* store/.test(e.text)), (s.ledger || []).at(-1)?.text);
 let thefts = 0, seen = 0; for (let i = 0; i < 200; i++) { s.t += 7; const l = (s.ledger || []).length; await DEEDS.steal_grain.begin(s, A.id, { person: B.id }); thefts++; if (/ stole /.test(s.ledger.at(-1).text)) seen++; }
 check(`thefts seen about FOOD.stealSeen (${FOOD.stealSeen})`, Math.abs(seen / thefts - FOOD.stealSeen) < 0.1, `${seen}/${thefts}`);
-if (process.env.LLM) {
+{ // what was agreed in talk moves grain and land (agreements.js): grain with no amount said, a strip of land, the hall's grain
+  const { applyAgreement } = await import(R + 'agreements.js');
   const s2 = fresh(); const [x, y] = Object.values(s2.food.houses); x.store = 0; y.store = 400;
   const X = s2.agents.find(a => houseOf(s2, a.id) === x && a.role !== 'child'), Y = s2.agents.find(a => houseOf(s2, a.id) === y && a.role !== 'child');
-  await DEEDS.ask_grain.begin(s2, X.id, { person: Y.id });
-  check('asking for grain: the one asked decides (LLM)', /gave|would not give/.test(s2.ledger.at(-1).text), s2.ledger.at(-1).text);
-  await DEEDS.sell_land.begin(s2, X.id, { person: Y.id });
-  check('selling land: the buyer decides; land and grain move together (LLM)', /sold|would not buy/.test(s2.ledger.at(-1).text), `${s2.ledger.at(-1).text} · acres ${x.acres}/${y.acres}`);
+  let done = await applyAgreement(s2, {}, { giver: Y.id, gets: X.id, gives: 'grain', what: 'some grain to see them through', in_return: 'nothing' });
+  check('grain agreed with no amount said: weeks of the asker\'s food, what the giver can spare', x.store > 0 && y.store < 400, done.join('; '));
+  const ax = x.acres, ay = y.acres; done = await applyAgreement(s2, {}, { giver: X.id, gets: Y.id, gives: 'land', what: 'a strip of land', in_return: 'grain' });
+  check('a strip of land for grain', x.acres === ax - FOOD.sellAcres && y.acres === ay + FOOD.sellAcres, done.join('; '));
 }
 if (process.env.LLM) {
   // the planner, given an empty store and a goal to get food, can choose a food deed (f1: it never did; it never saw the grain,
@@ -76,15 +78,12 @@ if (process.env.LLM) {
   const s3 = fresh(); const [x] = Object.values(s3.food.houses); x.store = 0;
   const X = s3.agents.find(a => houseOf(s3, a.id) === x && a.role !== 'child'); mindOf(s3, X.id).goal = { aim: `get food for the ${x.family} household`, strength: 0.9, t: s3.t, objectives: [] };
   const picks = []; for (const seed of [1, 2, 3, 4]) { const st = await planStep(s3, X.id, { seed }); picks.push(st?.move || 'none'); if (process.env.SHOW) console.log('   step:', st?.move, '|', st?.text); }
-  const lord = s3.agents.find(a => a.role === 'lord'); s3.food.hall.store = 100; const before3 = x.store;
-  await DEEDS.ask_grain.begin(s3, X.id, { person: lord.id });
-  check('asking the lord draws on the hall (LLM): he decides', /gave|would not give/.test(s3.ledger.at(-1).text) && (x.store > before3) === / gave /.test(s3.ledger.at(-1).text), s3.ledger.at(-1).text);
   // desperate (starving, refused four times): stronger measures (20 Oct: steal 6 of 6, always the biggest house)
   const { remember } = await import(R + 'minds.js');
   x.store = 0; s3.food.hunger[X.id] = 0.6; s3.food.fed = { [X.id]: 0 };   // (the lord's gift above lifted it past the hungry line)
   for (const o of s3.agents.filter(a => a.role !== 'child' && houseOf(s3, a.id) && houseOf(s3, a.id) !== x).slice(0, 4)) remember(s3, X.id, `On day 2 you asked ${o.name} for grain and they would not give you any.`);
   const hard = []; for (const seed of [11, 12, 13]) hard.push((await planStep(s3, X.id, { seed }))?.move);
-  check('refused and starving, they turn to stronger measures (LLM)', hard.some(m => ['steal_grain', 'sell_land'].includes(m)), hard.join(', '));
-  check('the planner chooses food deeds for a food goal (LLM)', picks.filter(m => ['ask_grain', 'steal_grain', 'sell_land', 'buy_land'].includes(m)).length >= 2, picks.join(', '));
+  check('refused and starving, they turn to stronger measures (LLM)', hard.some(m => ['steal_grain', 'attack', 'confront'].includes(m)), hard.join(', '));
+  check('the planner goes to someone about food, or steals, for a food goal (LLM)', picks.filter(m => ['ask', 'convince', 'confront', 'steal_grain'].includes(m)).length >= 2, picks.join(', '));
 }
 console.log(bad ? `${bad} failed` : 'all passed'); process.exit(bad ? 1 : 0);
