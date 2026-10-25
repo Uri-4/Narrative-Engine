@@ -74,3 +74,16 @@ The first voicing test gave qwen3.5 the prompt written over weeks for the 3B. He
    contradiction by the stranger noticed, a plain inference from its own state.
 4. **Interest**: 8-exchange talks with the stranger played by qwen2.5:7b with a goal, pairs read blind by Uri; and the same 20
    villager meetings voiced by each model (births.js dialogue), the same reader counting claims, plans and agreements, some pairs to Uri.
+
+## The line and the claim form in one call (Uri, 25 Oct: "test qwen3.5:4b with the writing and extraction bundled into one call", and
+## qwen2.5:7b the same; the 8Bs skipped). Written before running
+
+`bundle.mjs`. 24 meetings from a village (seed 11, the held-out village; tuning, if any, on seed 5), each talk written twice by the
+same model from the sim's own dialogue prompt (births.js PROMPTS.dialogue): **plain** (as the sim does now, "Name: words" lines) and
+**bundled** (the same prompt, the answer as JSON: each line with its form: kind, about whom (a name from the village or "no one"),
+stance toward them, how sure, and the statement it makes, or none).
+- **Do the lines go stiff?** Words a line, distinct lines, and the sim's own extractor (the 3B, extractQuote, as the sim runs it) on
+  both sets of lines: claims it finds. Pairs of talks, plain against bundled, shuffled, for Uri to read blind.
+- **Is the form right?** On the bundled lines: the form's statement against the sim's extractor, line by line (both a claim, both
+  none, one only); 30 lines marked by hand, form hidden, then compared.
+- Models: qwen3.5:4b (makers' sampling), qwen2.5:7b. The 3B plain as the baseline for the lines.
