@@ -104,3 +104,11 @@ pulled for the moment: by who, by kind of moment, by meaning; top 6).
 - Small run first (3 cases each), under timeout.
 
 (Changed before running, 26 Oct, Uri: "emergence comes from decentralized agent nodes, not central code": lookup is by who and by meaning only, no table of what a kind of moment calls for. The planted cases stand; the looks now come in only by meaning.)
+
+## News hunger and one-story-or-two (26 Oct). Written before running
+
+3 days each, seeds 7 and 17, flags as the Haiku runs without a player: **as now** (hunger on, the catalogue's families), **no hunger**
+(--hunger=false), **own judgement** (--own-judge). Reported:
+- hunger: goals taken up per event (villagers' goals set ÷ ledger events of level 'goal'), by day; what the quiet hours' talk was about,
+  trivia or small real stories, with examples (talks in hours with no 'goal' event in the 6 hours before);
+- own judgement: calls a day, communal beliefs, rivals per question (versions and, per holder, stories as they see them).
