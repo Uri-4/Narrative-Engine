@@ -473,7 +473,7 @@ async function sameClaim(a, b, opts) {
 // Voice one encounter and maybe birth a belief. Returns the talk record (also stored on cat.talks).
 // You, the player, in a conversation: not a villager, so nothing is stored in your head. What you say is heard by the
 // villager you're talking to, more readily the more credulous and the less wary of strangers they are (placeholder).
-export const STRANGER = { id: 'you', name: 'Stranger', role: 'stranger', family: '' };
+export const STRANGER = { id: 'player', name: 'Stranger', role: 'stranger', family: '' };
 // (d: as they are toward you now: familiar.js)
 // (Uri, 25 Oct: the player earns influence) × your influence with them (standing.js), where it was one flat weight for all
 const tellStrength = (sim, to) => { const d = towardYou(sim, to); return BIRTH.strangerStrength * MIND.pcWeight * youLands(sim, to) * (0.5 + d.credulity) * (1.5 - d.wariness); };   // (× the player's narrative weight)
@@ -501,26 +501,26 @@ export async function hearChat(sim, cat, agent, pairs, trace) {
   // few exchanges before it; the yes must be in this turn's, so one yes isn't taken twice
   const whole = list.map(([said, reply]) => [said?.trim() && `Stranger: ${said}`, reply && reply !== '...' && `${first(agent)}: ${reply}`].filter(Boolean).map(l => l.replace(/\s*\n\s*/g, ' ')).join('\n')).filter(Boolean);
   // (Uri, 25 Oct: "player may join plots") one who came to win you over hears your answer in what you say (minds.js youAnswer)
-  if (MIND.on && sim.youAsked?.[agent.id]) await youAnswer(sim, cat, agent.id, list.map(([said]) => said || '').join(' ')).catch(() => null);
-  const before = ((sim.youSaid ||= {})[agent.id] ||= []), agreeText = { before: before.slice(-BIRTH.agreeBefore).join('\n'), now: whole.join('\n') };
+  if (MIND.on && sim.playerAsked?.[agent.id]) await youAnswer(sim, cat, agent.id, list.map(([said]) => said || '').join(' ')).catch(() => null);
+  const before = ((sim.playerSaid ||= {})[agent.id] ||= []), agreeText = { before: before.slice(-BIRTH.agreeBefore).join('\n'), now: whole.join('\n') };
   before.push(...whole); before.splice(0, Math.max(0, before.length - BIRTH.agreeBefore));
-  const rec = await voice(sim, cat, { t: sim.t, speaker: 'you', listener: agent.id, topic: sim.topics[0].id, kind: 'street', trace,
+  const rec = await voice(sim, cat, { t: sim.t, speaker: 'player', listener: agent.id, topic: sim.topics[0].id, kind: 'street', trace,
     dialogue: parts.flat().join('\n'), agreeText });
   if (rec) rec.pairLines = parts.map(p => p.length);
   return rec;
 }
 
 export async function voice(sim, cat, enc) {
-  const A = enc.speaker === 'you' ? STRANGER : sim.agents[enc.speaker], B = enc.listener === 'you' ? STRANGER : sim.agents[enc.listener];
+  const A = enc.speaker === 'player' ? STRANGER : sim.agents[enc.speaker], B = enc.listener === 'player' ? STRANGER : sim.agents[enc.listener];
   // (Uri: villagers took him for Wilfrith Wanderer, the other stranger, lodging at the alehouse: world.js) told apart, as minds.js YOU_NAME
   const others = sim.agents.filter(o => o.role === 'stranger' && !o.gone).map(o => o.name);
-  const who_ = i => i === 'you' ? `the stranger in the blue cloak, passing through${others.length ? ` (not ${others.join(' or ')})` : ''}` : enc.people?.[i] ?? person(sim, i);
+  const who_ = i => i === 'player' ? `the stranger in the blue cloak, passing through${others.length ? ` (not ${others.join(' or ')})` : ''}` : enc.people?.[i] ?? person(sim, i);
   // a queued conversation's question can be retired before the LLM gets to it: fall back to the first question
   const topic = sim.topics.find(t => t.id === enc.topic) || sim.topics[0];
   const rec = { t: enc.t, a: A.id, b: B.id, topic: topic.id, kind: enc.kind, outcome: 'nothing', ...(enc.agreeText ? { agreeText: enc.agreeText } : {}) };
   // (Uri, 25 Oct: "plans should go into the sim") a talk one of them came to have, for a step of their plan (asking for grain,
   // bargaining for land or a house), is read for what was agreed, as the stranger's are
-  if (MIND.on && A.id !== 'you' && B.id !== 'you' && stepMeeting(sim, { speaker: A.id, listener: B.id })) rec.stepTalk = true;
+  if (MIND.on && A.id !== 'player' && B.id !== 'player' && stepMeeting(sim, { speaker: A.id, listener: B.id })) rec.stepTalk = true;
   cat.talks.push(rec);
   const opts = { seed: BIRTH.seed + cat.talks.length, trace: enc.trace };
 
@@ -564,9 +564,9 @@ export async function voice(sim, cat, enc) {
       // ('turns': the same talk written the other way, one call or line by line)
       const [o, k] = vm ? [LLM, 'voiceModel'] : BIRTH.ab === 'retell' ? [BIRTH, 'retell'] : BIRTH.ab === 'turns' ? [BIRTH, 'turns'] : [LEDGER, 'noteworthy'], was = o[k];
       const now = vm || (k === 'turns' ? (was === 'one-shot' ? 'turn-by-turn' : 'one-shot') : !was), flip = [o, k, now];
-      const alt = [], knownAlt = under(flip, () => [A, B].map(x => x.id === 'you' ? '' : knownText(sim, x.id)));
+      const alt = [], knownAlt = under(flip, () => [A, B].map(x => x.id === 'player' ? '' : knownText(sim, x.id)));
       await turns(alt, flip);
-      rec.ab = { flipped: k, [k]: now, noteworthy: k === 'noteworthy' ? now : LEDGER.noteworthy, dialogue: alt.join('\n'), knownAlt, known: [A, B].map(x => x.id === 'you' ? '' : knownText(sim, x.id)) };
+      rec.ab = { flipped: k, [k]: now, noteworthy: k === 'noteworthy' ? now : LEDGER.noteworthy, dialogue: alt.join('\n'), knownAlt, known: [A, B].map(x => x.id === 'player' ? '' : knownText(sim, x.id)) };
       const xt2 = alt.length ? await ask('extract claims (quoted, A/B)', PROMPTS.extractQuote(rec.ab.dialogue), { ...opts, temperature: 0.1, max: (BIRTH.claimPrompt === 'plain' ? 120 : 90) * alt.length }) : null;
       const un2 = [], x2 = xt2 ? await quoted(sim, { ...rec, dialogue: rec.ab.dialogue }, xt2, un2) : { lines: [] };
       rec.ab.claims = x2.lines.map(l => ({ claim: l.claim, quote: l.quote })); rec.ab.unsaid = un2.map(u => ({ claim: u.label, why: u.why }));
@@ -594,7 +594,7 @@ export async function voice(sim, cat, enc) {
   await minds;
   // an agreement between the two (readAgreement), read when the stranger is in the talk or someone in it said a plan of their own,
   // and taken up by the world (agreements.js)
-  if (BIRTH.agreements && MIND.on && (rec.a === 'you' || rec.b === 'you' || rec.stepTalk || (rec.minds || []).some(x => x.said || x.goal || x.side))) {
+  if (BIRTH.agreements && MIND.on && (rec.a === 'player' || rec.b === 'player' || rec.stepTalk || (rec.minds || []).some(x => x.said || x.goal || x.side))) {
     const ag = await readAgreement(sim, rec, opts).catch(() => null);
     if (ag) await (await import('./agreements.js')).applyAgreement(sim, rec, ag, opts).catch(e => { rec.agreementError = e.message; });
   }
@@ -605,7 +605,7 @@ export async function voice(sim, cat, enc) {
   const lineOf = s => rec.dialogue.split('\n')[s - 1] || '';
   const speakerOf = line => [A, B].find(p => line.toLowerCase().startsWith(first(p).toLowerCase() + ':'));
   // (retell.js) a retelling may invent, but not against what the teller knows
-  if (BIRTH.retell) x.lines = x.lines.filter(l => { const p = speakerOf(lineOf(l.line)), why = p && p.id !== 'you' ? knownContradiction(sim, l.claim, p.id, cat) : '';
+  if (BIRTH.retell) x.lines = x.lines.filter(l => { const p = speakerOf(lineOf(l.line)), why = p && p.id !== 'player' ? knownContradiction(sim, l.claim, p.id, cat) : '';
     if (why) unsaid.push({ outcome: 'unsaid', line: l.line, label: l.claim, why: `against what they know: ${why}` }); return !why; });
   const seen = new Set();
   const raw = [
@@ -619,7 +619,7 @@ export async function voice(sim, cat, enc) {
   if (!raw.length) return withUnsaid(rec);
   // (talks are voiced two at a time, births-headless.js: each checks its claims against the catalogue in turn, so a duplicate
   // is still caught as it's made; only the writing and the reading run side by side)
-  const release = await checkTurn(cat, A.id === 'you' || B.id === 'you');
+  const release = await checkTurn(cat, A.id === 'player' || B.id === 'player');
   try { return withUnsaid(await checkClaims(sim, cat, rec, raw, A, B, who_, opts)); } finally { release(); }
 }
 
@@ -634,7 +634,7 @@ export const THINGS = ['coin', 'grain', 'land', 'a house', "writing a house in t
 export async function readAgreement(sim, rec, opts = {}) {
   const said = rec.agreeText, now = said?.now ?? rec.dialogue, text = said?.before ? `${said.before}\n--- now ---\n${now}` : now;
   if (!BIRTH.agreements || !now) return null;
-  const nm = i => i === 'you' ? 'Stranger' : sim.agents[i]?.name.split(' ')[0];
+  const nm = i => i === 'player' ? 'Stranger' : sim.agents[i]?.name.split(' ')[0];
   const A = nm(rec.a), B = nm(rec.b); if (!A || !B) return null;
   // (an agreement takes two: the words of the one who offers or asks, and of the other who accepts, each in their own lines. Asked
   // for one quote, the 3B called 16 of 40 recorded talks agreements, all of them one speaker's line)
@@ -646,7 +646,7 @@ export async function readAgreement(sim, rec, opts = {}) {
     `other saying yes to it${said?.before ? ' after "--- now ---"' : ''}? Agreeing with an opinion, or a plan of one's own, is no.\n` +
     `offered_by: who offered or asked. offer_words: copy their exact words of the offer. accept_words: copy the other one's exact words saying yes ` +
     `(or "" if no one said yes).\ngiver: who gives or does the thing. gives: what. what: it in a few words (how much, which house, what task). ` +
-    `in_return: what the other gives back (or nothing).` }], { format: fmt, temperature: 0, seed: opts.seed, model: (BIRTH.agreeModel === 'plan' ? MIND.planModel : BIRTH.agreeModel) || undefined, urgent: rec.a === 'you' || rec.b === 'you' });
+    `in_return: what the other gives back (or nothing).` }], { format: fmt, temperature: 0, seed: opts.seed, model: (BIRTH.agreeModel === 'plan' ? MIND.planModel : BIRTH.agreeModel) || undefined, urgent: rec.a === 'player' || rec.b === 'player' });
   if (!r?.agreed || r.gives === 'nothing') return null;
   const norm = x => (x || '').toLowerCase().replace(/[^a-z' ]+/g, ' ').replace(/\s+/g, ' ').trim();
   const linesOf = (who, from = text) => norm(from.split('\n').filter(l => l.split(':')[0].trim().split(' ')[0] === who).map(l => l.replace(/^[^:]+:/, '')).join(' / '));
@@ -656,7 +656,7 @@ export async function readAgreement(sim, rec, opts = {}) {
   // answer asked apart, only here: as a field of the read above it put the written cases at 3/7 from 5/7
   const ans = await generate([{ role: 'user', content: `${r.offered_by}: "${r.offer_words.trim()}"\n${other}: "${r.accept_words.trim()}"\n\nDid ${other} say yes to it?` }],
     { format: { type: 'object', properties: { answer: { type: 'string', enum: ['yes', 'no', 'not answered'] } }, required: ['answer'] }, temperature: 0, seed: opts.seed,
-      model: (BIRTH.agreeModel === 'plan' ? MIND.planModel : BIRTH.agreeModel) || undefined, urgent: rec.a === 'you' || rec.b === 'you' });
+      model: (BIRTH.agreeModel === 'plan' ? MIND.planModel : BIRTH.agreeModel) || undefined, urgent: rec.a === 'player' || rec.b === 'player' });
   if (ans?.answer !== 'yes') { rec.agreementUnsaid = { ...r, answer: ans?.answer }; return null; }
   // (tests/minds/steptalk.mjs: grain lent read as gives "a house", what "a small amount of grain", 2 of 3) the thing picked must fit the
   // reader's own words for what passes: if it doesn't and exactly one other thing does, that one (checked late, in code)
@@ -758,7 +758,7 @@ async function checkClaims(sim, cat, rec, raw, A, B, who_, opts) {
       // the listener heard it said: what was actually said passes to them (BIRTH.hearSaid), not only to the one who said it
       const heard = cand.with ?? (cand.by === A.id ? B.id : A.id);
       if (cand.claim && ['born', 'duplicate', 'restated'].includes(cand.outcome) && typeof cand.by === 'number') noteSaid(sim, cat, cand.by, cand.claim);   // (who talks a meme up: factions.js)
-      if (BIRTH.hearSaid && cand.claim && ['born', 'duplicate', 'restated'].includes(cand.outcome) && cand.by !== 'you' && typeof heard === 'number' && sim.baseClaims.get(cand.claim))
+      if (BIRTH.hearSaid && cand.claim && ['born', 'duplicate', 'restated'].includes(cand.outcome) && cand.by !== 'player' && typeof heard === 'number' && sim.baseClaims.get(cand.claim))
         sim.whisper(heard, cand.claim, BIRTH.heardStrength * (cand.gossip === false ? 0.5 : 1) * (isLord(sim.agents[cand.by]) ? 1 + LORD.heft : 1)   // (the lord's word lands harder: lord.js)
           * (MEME.on ? pull(chargeOf(sim, cand.claim)) * (1 + MEME.attention * Math.log1p(attentionOf(sim, cat, cand.claim))) * moodPull(sim, cand.by) : 1), 'heard said');   // (charge, attention, the teller's mood: memes.js)
     }
@@ -771,8 +771,8 @@ async function checkClaims(sim, cat, rec, raw, A, B, who_, opts) {
     // the player engaged with what they said themselves (t6: counting every claim in their talks, the villagers' replies too,
     // the taste predicted their next pick 59/100; their own lines only, 68: tests/memes/tastepredict.mjs OWN=1). What a
     // villager tells them counts once they take it up
-    if (rec.a === 'you' || rec.b === 'you') noteAttention(sim, cat, rec.candidates.filter(c => c.claim && c.by === 'you').map(c => c.claim));
-    if (rec.a === 'you' || rec.b === 'you') noteMet(sim, cat, rec.a === 'you' ? rec.b : rec.a, rec.candidates.filter(c => c.claim).map(c => c.claim));
+    if (rec.a === 'player' || rec.b === 'player') noteAttention(sim, cat, rec.candidates.filter(c => c.claim && c.by === 'player').map(c => c.claim));
+    if (rec.a === 'player' || rec.b === 'player') noteMet(sim, cat, rec.a === 'player' ? rec.b : rec.a, rec.candidates.filter(c => c.claim).map(c => c.claim));
   }
   rec.candidates.sort((p, q) => RANK.indexOf(p.outcome) - RANK.indexOf(q.outcome));
   const best = rec.candidates[0];
@@ -979,7 +979,7 @@ export async function settleFamilies(sim, cat) {
         await finish(sim, cat, p.rec, cand, p.x, p.near, p.who, p.A, p.B, p.who_, { seed: BIRTH.seed + i }); }
       const heard = cand.with ?? (cand.by === p.A.id ? p.B.id : p.A.id);   // (the listener heard it said, as at the talk: checkClaims)
       if (cand.claim && ['born', 'duplicate', 'restated'].includes(cand.outcome) && typeof cand.by === 'number') noteSaid(sim, cat, cand.by, cand.claim);
-      if (BIRTH.hearSaid && cand.claim && ['born', 'duplicate', 'restated'].includes(cand.outcome) && cand.by !== 'you' && typeof heard === 'number' && sim.baseClaims.get(cand.claim))
+      if (BIRTH.hearSaid && cand.claim && ['born', 'duplicate', 'restated'].includes(cand.outcome) && cand.by !== 'player' && typeof heard === 'number' && sim.baseClaims.get(cand.claim))
         sim.whisper(heard, cand.claim, BIRTH.heardStrength * (isLord(sim.agents[cand.by]) ? 1 + LORD.heft : 1) * pull(chargeOf(sim, cand.claim)), 'heard said');
       out.push(cand);
     }
@@ -1066,10 +1066,10 @@ async function finish(sim, cat, rec, cand, x, near, who, A, B, who_, opts) {
   const partner = who === A ? B : A;
   if (who === STRANGER) {   // the player's claim: born into the village through the villager who heard it
     const e = cat.birth({ label: cand.label, topic: cand.topic, newTopic: cand.newTopic, value: cand.value, from: cand.from,
-      origin: { kind: 'player', t: rec.t, by: 'you', with: partner.id, excerpt: theirLines } });
+      origin: { kind: 'player', t: rec.t, by: 'player', with: partner.id, excerpt: theirLines } });
     if (cand.child) { e.family = cand.child.family; e.parent = cand.child.parent; e.rel = cand.child.rel; }
     tagTarget(sim, e);
-    sim.whisper(partner.id, e.id, tellStrength(sim, partner.id) * (strength ? BIRTH.dullStrength : 1), 'told by you'); (sim.youClaims ||= []).push({ id: e.id, t: sim.t });   // (what you hold, as you've said it: factions.js)
+    sim.whisper(partner.id, e.id, tellStrength(sim, partner.id) * (strength ? BIRTH.dullStrength : 1), 'told by you'); (sim.playerClaims ||= []).push({ id: e.id, t: sim.t });   // (what you hold, as you've said it: factions.js)
     cand.outcome = 'born'; cand.claim = e.id;
     return cand;
   }
@@ -1104,11 +1104,11 @@ export { person, EXTRACT, SIDE, SAME, JUDGE, TOPIC, STANCE, QUESTION };
 
 function reinvent(sim, cat, cand, entry, why) {
   cand.claim = entry.id; cand.why = why;
-  if (cand.by === 'you') {   // the player repeating a known story: the villager hears it from them
+  if (cand.by === 'player') {   // the player repeating a known story: the villager hears it from them
     // A story you tell more than once is one you're pursuing: it counts as gossip, at full strength (the user's call).
-    entry.toldByYou = (entry.toldByYou || (entry.origin.by === 'you' ? 1 : 0)) + 1;
+    entry.toldByYou = (entry.toldByYou || (entry.origin.by === 'player' ? 1 : 0)) + 1;
     if (entry.toldByYou >= 2) { entry.pursued = true; cand.pursued = true; }
-    sim.whisper(cand.with, entry.id, tellStrength(sim, cand.with) * (entry.pursued ? 1.5 : 1), 'told by you'); (sim.youClaims ||= []).push({ id: entry.id, t: sim.t });
+    sim.whisper(cand.with, entry.id, tellStrength(sim, cand.with) * (entry.pursued ? 1.5 : 1), 'told by you'); (sim.playerClaims ||= []).push({ id: entry.id, t: sim.t });
     cand.outcome = 'duplicate';
     return cand;
   }

@@ -10,10 +10,10 @@ MIND.on = true; WORLD.on = true; FOOD.on = true;
 let bad = 0; const check = (ok, what) => { console.log(ok ? '  ok ' : '  ✗  ', what); if (!ok) bad++; };
 const s = new Sim({ seed: 5, scenario: LORE_RICH }); s.world = createWorld(s); setupFood(s); registerAuthority(s); while (s.t < 600) s.step();
 const child = s.agents.find(a => a.role === 'child' && !a.gone && s.food.houses[a.family]), before = s.food.houses[child.family].store;
-let gave = 0; for (let i = 0; i < 20; i++) { s.t += 7; if (threaten(s, 'you', child.id, 'hand over your grain').yes) gave++; }
-check(!gave && s.food.houses[child.family].store === before, `a child never hands over the household's grain (${threaten(s, 'you', child.id, 'hand over your grain').text})`);
+let gave = 0; for (let i = 0; i < 20; i++) { s.t += 7; if (threaten(s, 'player', child.id, 'hand over your grain').yes) gave++; }
+check(!gave && s.food.houses[child.family].store === before, `a child never hands over the household's grain (${threaten(s, 'player', child.id, 'hand over your grain').text})`);
 const adult = s.agents.find(a => a.role !== 'child' && !a.gone && s.food.houses[a.family]);
-let yes = 0; for (let i = 0; i < 20; i++) { s.t += 7; if (threaten(s, 'you', adult.id, 'hand over your grain').yes) yes++; }
+let yes = 0; for (let i = 0; i < 20; i++) { s.t += 7; if (threaten(s, 'player', adult.id, 'hand over your grain').yes) yes++; }
 check(yes > 0, `an adult may give way (${yes} of 20)`);
-const q = threaten(s, 'you', child.id, 'keep quiet about the salt'); check(!/not .* to give/.test(q.text), `a child can be made to keep quiet: ${q.text}`);
+const q = threaten(s, 'player', child.id, 'keep quiet about the salt'); check(!/not .* to give/.test(q.text), `a child can be made to keep quiet: ${q.text}`);
 console.log(bad ? `${bad} FAILED` : 'all passed'); process.exit(bad ? 1 : 0);

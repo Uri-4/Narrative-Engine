@@ -4,7 +4,7 @@ import { chemistry } from '../../src/fondness.js';
 const sim = { seed: 7, agents: [{ id: 0, role: 'farmer' }, { id: 1, role: 'stranger' }, { id: 2, role: 'farmer' }],
   dispositions: { 0: { wariness: 0.8 }, 1: { wariness: 0.5 }, 2: { wariness: 0.8 } } };
 const w0 = warinessToward(sim, 0, 1), c0 = chemistry(sim, sim.agents[0], sim.agents[1]);
-for (let i = 0; i < 40; i++) noteMeetings(sim, [{ speaker: 0, listener: 1 }, { speaker: 0, listener: 2 }, { speaker: 'you', listener: 0 }]);
+for (let i = 0; i < 40; i++) noteMeetings(sim, [{ speaker: 0, listener: 1 }, { speaker: 0, listener: 2 }, { speaker: 'player', listener: 0 }]);
 const w1 = warinessToward(sim, 0, 1), c1 = chemistry(sim, sim.agents[0], sim.agents[1]);
 const checks = [
   ['wariness eases', w1 < w0 && w1 >= 0.8 * 0.3],

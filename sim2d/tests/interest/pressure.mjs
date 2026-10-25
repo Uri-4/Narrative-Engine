@@ -15,7 +15,7 @@ const top = k => { const ix = held.map((h, i) => i).sort((a, b) => held[b] - hel
 console.log(`${memes.length} memes; held by anyone at the end: ${held.filter(h => h > 0).length}`);
 // against the player (play runs): nearness to what the player engaged with, among memes they never touched themselves, so a
 // meme that spread only because the player said it doesn't count (Uri, 21 Oct: "test stronger correlation")
-const yt = run.talks.filter(t => t.a === 'you' || t.b === 'you');
+const yt = run.talks.filter(t => t.a === 'player' || t.b === 'player');
 if (yt.length) {
   const touched = new Set([...yt.flatMap(t => (t.candidates || []).map(c => c.claim).filter(Boolean)), ...run.catalogue.filter(c => c.toldByYou).map(c => c.id)]);
   const ix = memes.map((c, i) => i).filter(i => touched.has(memes[i].id)), rest = memes.map((c, i) => i).filter(i => !touched.has(memes[i].id));

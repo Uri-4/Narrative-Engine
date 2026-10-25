@@ -44,7 +44,7 @@ S[q.id] = kept;
 sim.removeAgent(X.id, 'driven out');
 check('with the threatener driven out, the quiet is theirs to break', !Object.values(sim.secrets[Y.id]).some(s => s.by === X.id) && /the threat that kept you quiet/.test(mindOf(sim, Y.id).memory.at(-1)?.text || ''));
 const e2 = sim.ledger.at(-1), word = q.label.split(/\s+/).filter(w => w.length > 3).slice(0, 3).join(' ');
-check('the player making someone keep quiet: on the question the words fit', silence(sim, W.id, 'you', e2, `keep quiet about ${q.label}`).includes(q.id), word);
+check('the player making someone keep quiet: on the question the words fit', silence(sim, W.id, 'player', e2, `keep quiet about ${q.label}`).includes(q.id), word);
 
 console.log('a grudge in the prompt');
 check('in their talk', new RegExp(`You bear ${X.name} a grudge: they threatened you`).test(mindText(sim, Y)));

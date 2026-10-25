@@ -29,7 +29,7 @@ for (const [d, want] of written) {
 console.log(`written: ${ok}/${written.length}`);
 const talks = [];
 for (const f of ['L6p2-s17', 'R13p2a'].map(r => `/home/uri/Projects/engine-world/sim2d/runs/${r}.json`))
-  if (existsSync(f)) talks.push(...JSON.parse(readFileSync(f, 'utf8')).talks.filter(t => t.dialogue && t.a !== 'you' && t.b !== 'you').map(t => t.dialogue));
+  if (existsSync(f)) talks.push(...JSON.parse(readFileSync(f, 'utf8')).talks.filter(t => t.dialogue && t.a !== 'player' && t.b !== 'player').map(t => t.dialogue));
 const picked = process.env.FEW ? [] : talks.filter((_, i) => i % Math.max(1, Math.floor(talks.length / n)) === 0).slice(0, n);
 let found = 0;
 for (const d of picked) { const t0 = Date.now(), { sim, rec } = talkOf(d), r = await readAgreement(sim, rec); ms += Date.now() - t0; calls++;

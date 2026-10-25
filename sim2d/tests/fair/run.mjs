@@ -57,8 +57,8 @@ async function goals(v, h) {
   return { score: s.hit - s.falseN, detail: `plans caught ${s.hit}/${s.plans}, false plans ${s.falseN}/${s.non}, ${(s.ms / 1000 / Math.max(1, out.length)).toFixed(1)} s a read`, out };
 }
 const talkOf = d => { const names = [...new Set(d.split('\n').map(l => l.split(':')[0].trim()))].slice(0, 2), agents = [];
-  const ids = names.map(n => n === 'Stranger' ? 'you' : (agents.push({ id: agents.length, name: n }), agents.length - 1));
-  return { sim: { agents, t: 0 }, rec: { a: ids[0], b: ids[1] ?? 'you', dialogue: d } }; };
+  const ids = names.map(n => n === 'Stranger' ? 'player' : (agents.push({ id: agents.length, name: n }), agents.length - 1));
+  return { sim: { agents, t: 0 }, rec: { a: ids[0], b: ids[1] ?? 'player', dialogue: d } }; };
 async function agreements(v, h) {
   BIRTH.agreeModel = model;
   const runs = {}, runOf = f => runs[f] ||= JSON.parse(readFileSync(`runs/${f}.json`, 'utf8'));

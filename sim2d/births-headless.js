@@ -6,6 +6,7 @@
 // so spread settings can be compared on identical births in seconds. Model params, e.g.
 // --evidence.sharpness=1 --mog.floor=0.3. Needs Ollama on :11434 unless replaying.
 const STANDING = await import('./src/standing.js'), MINDS_FOR_LOG = await import('./src/minds.js');
+import { fromOldIds } from './src/playerid.js';
 import { Sim, defaultParams } from './src/sim.js';
 import { SCENARIO, BLANK, EMPTY, EMPTY_RICH, LORE_RICH, LORE_SMALL } from './src/scenario.js';
 import { Catalogue } from './src/catalogue.js';
@@ -136,7 +137,7 @@ if (WORLD.on) registerAuthority(sim);
 sim.cat = cat;   // (deeds and deaths are news: minds.js deedDone, world.js)
 let ledgerSeen = 0;
 const TALKS = new Set(['convince', 'ask', 'confront', 'tell', 'question']);
-const name = i => i === 'you' ? 'you (the player)' : sim.agents[i]?.name ?? String(i);   // (the player's claims, settled later, are by 'you')
+const name = i => i === 'player' ? 'you (the player)' : sim.agents[i]?.name ?? String(i);   // (the player's claims, settled later, are by 'player')
 const feed = [];   // the newest lines of the log, for the live map (live.html)
 const log = (...a) => { const l = a.join(' '); if (l.trim()) { feed.push(l); if (feed.length > 60) feed.shift(); } if (!quiet) console.log(...a); };
 const queue = [];
@@ -144,7 +145,7 @@ const queue = [];
 // replay: births and reinventions from a recorded run, keyed by sim minute
 // --replay-until=N (a fertile start): replay only to sim day N, then go live (talk voiced, minds and plots on) from there, so a
 // test skips the days every run spends growing a village. Record day 0 once per seed with the code it should start from
-let replay = args.replay && JSON.parse(readFileSync(args.replay, 'utf8'));
+let replay = args.replay && fromOldIds(JSON.parse(readFileSync(args.replay, 'utf8')));   // (runs saved with the old player id: playerid.js)
 const replayUntil = args['replay-until'] != null ? N(args['replay-until']) * 1440 : Infinity;
 const due = new Map();
 if (replay) {
@@ -184,7 +185,7 @@ function replayAt(t) {
       // (ids map recorded → replayed: the recorded run's minds also made claims (news, plot questions) the replay doesn't,
       // so a strict id match drifts; a full replay still checks it)
       const tid = idMap.get(src.topic) ?? src.topic, known = sim.topics.some(x => x.id === tid);
-      const self = typeof r.by === 'number' && aboutSelf(sim.agents[r.by], src.label);   // (the player's claims: by 'you')
+      const self = typeof r.by === 'number' && aboutSelf(sim.agents[r.by], src.label);   // (the player's claims: by 'player')
       const e = cat.birth({ label: src.label, topic: known ? tid : null, newTopic: topicDef?.label,
         value: src.value, from: src.from, about: self ? r.by : undefined, origin: { ...src.origin } });
       if (replayUntil === Infinity && (e.id !== src.id || (src.topic && e.topic !== src.topic))) throw new Error(`replay drift: ${e.id}/${e.topic} vs ${src.id}/${src.topic}`);
@@ -192,17 +193,17 @@ function replayAt(t) {
       if (src.family) Object.assign(cat.entries.get(e.id), { family: idMap.get(src.family) ?? src.family, rel: src.rel });   // (its recorded meme family: memes.js, latent lift)
       // (a claim the gossip check found dull was born weak; the player's claims went to the villager who heard them)
       const strength = self ? BIRTH.selfStrength : r.gossip === false ? BIRTH.dullStrength : BIRTH.inventorStrength;
-      if (r.by === 'you') sim.whisper(r.with ?? src.origin.with, e.id, strength, 'told by you'); else sim.whisper(r.by, e.id, strength, 'born');
+      if (r.by === 'player') sim.whisper(r.with ?? src.origin.with, e.id, strength, 'told by you'); else sim.whisper(r.by, e.id, strength, 'born');
       if (r.gossip === false) sim.baseClaims.get(e.id).dull = true;
     } else {
       const cid = idMap.get(r.claim) ?? r.claim;
       if (!cat.entries.has(cid)) continue;
       if ('restated-fix' in args) {
-        const v = r.by === 'you' ? { held: [] } : sim.models.find(m => m.def.id === BIRTH.lens).inst.view(r.by, cat.entries.get(cid).topic);
+        const v = r.by === 'player' ? { held: [] } : sim.models.find(m => m.def.id === BIRTH.lens).inst.view(r.by, cat.entries.get(cid).topic);
         if (v.held.some(h => h.root === cid && h.w >= 0.1)) continue;
       }
       cat.entries.get(cid).reinventions++;
-      if (r.by === 'you') { if (typeof r.with === 'number') sim.whisper(r.with, cid, 1, 'told by you'); } else sim.whisper(r.by, cid, 1, 'reinvented');
+      if (r.by === 'player') { if (typeof r.with === 'number') sim.whisper(r.with, cid, 1, 'told by you'); } else sim.whisper(r.by, cid, 1, 'reinvented');
     }
   }
 }
@@ -256,20 +257,20 @@ function writeLive() {
 }
 // (Uri, 25 Oct: tune the player's influence on two measures) every game hour: your influence across the villagers (median, max),
 // and who has acted on your account unasked: raised your matter in a talk you weren't in, holds a goal about you, is in a plot of yours
-const youLog = [];
-let youTalksSeen = 0;
-function youHour() {
+const playerLog = [];
+let playerTalksSeen = 0;
+function playerHour() {
   const { influenceWith } = STANDING, { fromPC } = MINDS_FOR_LOG;
   const xs = sim.agents.filter(a => !a.gone && a.role !== 'child').map(a => influenceWith(sim, a.id)).sort((a, b) => a - b);
-  const talks = cat.talks.slice(youTalksSeen); youTalksSeen = cat.talks.length;
-  const raised = talks.filter(r => r.a !== 'you' && r.b !== 'you' && r.dialogue && (r.candidates || []).some(c => c.claim && fromPC(sim, c.claim))).map(r => r.a);
+  const talks = cat.talks.slice(playerTalksSeen); playerTalksSeen = cat.talks.length;
+  const raised = talks.filter(r => r.a !== 'player' && r.b !== 'player' && r.dialogue && (r.candidates || []).some(c => c.claim && fromPC(sim, c.claim))).map(r => r.a);
   const goals = Object.entries(sim.mind || {}).filter(([, m]) => m.goal && /stranger|blue cloak/i.test(`${m.goal.aim} ${m.goal.target || ''}`)).map(([k]) => +k);
-  const inPlot = (sim.plots || []).filter(p => p.status !== 'over' && p.you).map(p => Object.keys(p.members).length - 1);
-  youLog.push({ t: sim.t, median: xs[xs.length >> 1] ?? 0, max: xs.at(-1) ?? 0, raised: raised.length, goalsAboutYou: goals.length, withYouInPlots: inPlot.reduce((a, b) => a + b, 0) });
+  const inPlot = (sim.plots || []).filter(p => p.status !== 'over' && p.player).map(p => Object.keys(p.members).length - 1);
+  playerLog.push({ t: sim.t, median: xs[xs.length >> 1] ?? 0, max: xs.at(-1) ?? 0, raised: raised.length, goalsAboutYou: goals.length, withYouInPlots: inPlot.reduce((a, b) => a + b, 0) });
 }
 for (let i = 0; i < days * 1440; i++) {
   sim.step();
-  if (sim.t % 60 === 0) youHour();
+  if (sim.t % 60 === 0) playerHour();
   if (replay) replayAt(sim.t);
   if (replay && sim.t >= replayUntil) { replay = null; log(`\n— live from ${cat.when(sim.t)} (replayed until here) —\n`); }
   if (args.live !== 'false' && Date.now() - liveAt >= 400) writeLive();   // --live=false: no picture (live.html)
@@ -411,7 +412,7 @@ for (const e of cat.list()) {
   const src = o.kind === 'scenario' ? 'scenario' : `${cat.when(o.t)}, ${name(o.by)} talking with ${name(o.with)}`;
   log(`${e.id.padEnd(12)} [${cat.topicLabel(e.topic)}] ${e.label}`);
   log(`${''.padEnd(12)} from: ${src}${e.from ? ` · grew from ${e.from}` : ''}${e.reinventions ? ` · reinvented ×${e.reinventions}` : ''}`);
-  if (o.kind !== 'scenario') log(`${''.padEnd(12)} inventor: ${o.by === 'you' ? 'you, the player' : sim.dispositions[o.by] ? describeDisposition(sim.dispositions[o.by]) : '?'}`);
+  if (o.kind !== 'scenario') log(`${''.padEnd(12)} inventor: ${o.by === 'player' ? 'you, the player' : sim.dispositions[o.by] ? describeDisposition(sim.dispositions[o.by]) : '?'}`);
   log(`${''.padEnd(12)} held: ` + ids.map(id => `${H[e.id][id].dom}+${H[e.id][id].lat}`).join(' / '));
 }
 if (cat.rejected.length) {
@@ -439,7 +440,7 @@ const out = outPath();
 const H = cat.holders();
 writeFileSync(out, JSON.stringify({
   seed, days, args, BIRTH, budget: budget ? budgetReport(budget) : null, appointments: (sim.appointments || []).map(ap => ({ ...ap, place: ap.place.label })), secs: (Date.now() - t0) / 1000, llmStats: LLM.stats, cacheHits: LLM.hits, playTiming: { turns: play.turns || 0, secs: (play.ms || 0) / 1000, simMinutes: play.simMin || 0 }, topics: sim.topics,
-  youLog, communal: sim.communal, catalogue: cat.list(), goneEntries: cat.goneEntries || [], rejected: cat.rejected, talks: cat.talks, holders: H, daily,
+  playerLog, communal: sim.communal, catalogue: cat.list(), goneEntries: cat.goneEntries || [], rejected: cat.rejected, talks: cat.talks, holders: H, daily,
   minds: sim.mind || null, plots: sim.plots || [], factions: sim.factions || [], ideal: sim.ideal || {}, memeCharge: Object.fromEntries(sim.memeCharge || []), attention: sim.attention || {}, tasteLog: sim.tasteLog || [], died: sim.died || 0, latent: [...sim.baseClaims.byId.values()].filter(c => c.latent || c.returned).map(c => ({ id: c.id, label: c.label, topic: c.topic, latent: !!c.latent, latentAt: c.latentAt, lift: c.lift || 0, returned: c.returned || 0 })), threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], coastLog: sim.coastLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [], ledger: sim.ledger || [], secrets: sim.secrets || {}, fond: sim.fond || {}, influence: sim.influence || {},
   dispositions: sim.dispositions, agents: sim.agents.map(a => ({ id: a.id, name: a.name, role: a.role, family: a.family, gone: a.gone || null, goneAt: a.goneAt ?? null, hp: a.hp })),
   creatures: (sim.creatures || []).map(({ foe, ...c }) => ({ ...c, foe: foe ? foe.id : null })), population: sim.population ? { ...sim.population, sick: Object.keys(sim.population.sick) } : null,

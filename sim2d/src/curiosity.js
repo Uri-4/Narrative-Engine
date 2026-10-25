@@ -23,7 +23,7 @@ const lensOf = sim => (sim.models.find(m => m.def.id === sim.lens) || sim.models
 const ABOUT_YOU = /\b(stranger in the blue cloak|blue cloak|the stranger|a stranger)\b/i;
 // is a claim about you (not the other stranger living here, who goes by his name)?
 const aboutYou = (sim, label) => ABOUT_YOU.test(label || '') || mentionsName(sim, label);
-const yours = (sim, cat, cid) => { const e = cat?.entries?.get(cid), root = e && cat.entries.get(e.family ?? e.id); return e?.origin?.by === 'you' || root?.origin?.by === 'you' || !!e?.toldByYou; };
+const yours = (sim, cat, cid) => { const e = cat?.entries?.get(cid), root = e && cat.entries.get(e.family ?? e.id); return e?.origin?.by === 'player' || root?.origin?.by === 'player' || !!e?.toldByYou; };
 
 // what draws one villager to you: { interest, why } (why: the claim or deed of yours foremost in their mind)
 export function interestIn(sim, cat, id) {
@@ -36,7 +36,7 @@ export function interestIn(sim, cat, id) {
     if (aboutYou(sim, c.label)) pulls.push([C.heldAbout * h.w, c.label]);
     else if (yours(sim, cat, h.root)) pulls.push([C.heldYours * h.w, c.label]);
   }
-  const did = (sim.ledger || []).filter(e => e.known[id] && (ABOUT_YOU.test(e.text) || e.who?.includes('you'))).slice(-C.knownMax);
+  const did = (sim.ledger || []).filter(e => e.known[id] && (ABOUT_YOU.test(e.text) || e.who?.includes('player'))).slice(-C.knownMax);
   for (const e of did) pulls.push([C.knownDid, e.text]);
   const pull = pulls.reduce((s, [w]) => s + w, 0), open = 1 - (towardYou(sim, id)?.wariness ?? 0.5);
   const why = pulls.sort((x, y) => y[0] - x[0])[0]?.[1] || null;
@@ -47,7 +47,7 @@ export function interestIn(sim, cat, id) {
 export function whoComes(sim, cat, busy = () => false) {
   if (!CURIOUS.on) return null;
   const free = a => !a.gone && a.role !== 'child' && !busy(a) && !(sim.pcGrudge?.[a.id]?.left) && sim.t - (sim.approached?.[a.id] ?? -1e9) >= CURIOUS.againDays * 1440;
-  const stepper = sim.agents.find(a => free(a) && sim.mind?.[a.id]?.goal?.step?.status === 'open' && sim.mind[a.id].goal.step.person === 'you');
+  const stepper = sim.agents.find(a => free(a) && sim.mind?.[a.id]?.goal?.step?.status === 'open' && sim.mind[a.id].goal.step.person === 'player');
   if (stepper) { const st = sim.mind[stepper.id].goal.step; return { id: stepper.id, why: st.text, step: st }; }
   let best = null;
   for (const a of sim.agents) { if (!free(a)) continue; const x = interestIn(sim, cat, a.id); if (x.interest >= CURIOUS.bar && (!best || x.interest > best.interest)) best = { id: a.id, ...x }; }

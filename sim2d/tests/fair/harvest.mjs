@@ -7,7 +7,7 @@ const rng = makeRng(2510), pick = (a, n) => { const b = [...a], out = []; while 
 const talks = [];
 for (const f of ['H2-s13', 'H3-s13', 'H4-s13', 'L9p2-s13', 'L7p2-s7']) {
   const p = `runs/${f}.json`; let r; try { r = JSON.parse(readFileSync(p, 'utf8')); } catch { continue; }
-  for (const t of r.talks.filter(t => t.dialogue)) talks.push({ run: f, t: t.t, you: t.a === 'you' || t.b === 'you', d: (t.agreeText ? [t.agreeText.before, t.agreeText.now].filter(Boolean).join('\n') : t.dialogue) });
+  for (const t of r.talks.filter(t => t.dialogue)) talks.push({ run: f, t: t.t, you: t.a === 'player' || t.b === 'player', d: (t.agreeText ? [t.agreeText.before, t.agreeText.now].filter(Boolean).join('\n') : t.dialogue) });
 }
 const seen = new Set(), uniq = talks.filter(x => !seen.has(x.d) && seen.add(x.d));
 const lines = d => d.split('\n'), who = l => l.split(':')[0].trim();

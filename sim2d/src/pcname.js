@@ -20,7 +20,7 @@ export function tellName(sim, cat, a, name) {
   const P = sim.pcNameOf ||= { name: null, claim: null, told: {} };
   if (P.name !== name) {
     const e = cat.birth({ label: `The stranger in the blue cloak is called ${name}`, topic: null, newTopic: 'Who is the stranger in the blue cloak?', value: 0.7, from: null,
-      origin: { kind: 'player', t: sim.t, by: 'you', with: a.id } });
+      origin: { kind: 'player', t: sim.t, by: 'player', with: a.id } });
     Object.assign(P, { name, claim: e.id, told: {} });
   }
   P.told[a.id] = true;

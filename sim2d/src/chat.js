@@ -88,7 +88,7 @@ export function toneNote(text, d) {
 // The last few things said to or by them in voiced village talks, with who said it
 function lately(sim, cat, a) {
   const me = first(a);
-  return cat.talks.filter(r => (r.a === a.id || r.b === a.id) && r.a !== 'you' && r.b !== 'you' && r.dialogue).slice(-2).map(r => {
+  return cat.talks.filter(r => (r.a === a.id || r.b === a.id) && r.a !== 'player' && r.b !== 'player' && r.dialogue).slice(-2).map(r => {
     const other = sim.agents[r.a === a.id ? r.b : r.a];
     const when = Math.floor((sim.t - r.t) / MIN_PER_DAY);
     const lines = r.dialogue.split('\n').slice(0, 4).map(l => l.startsWith(me + ':') ? l.replace(me + ':', 'You:') : l).join(' / ');
@@ -110,12 +110,12 @@ export async function freshChat(sim, a, hist, opts = {}) {
     const t = hist.from ?? hist.at, text = lines.length ? (await generate([{ role: 'user', content: `A talk between ${a.name} and a stranger in a blue cloak:\n${lines.join('\n')}\n\n` +
       `In one or two sentences, say what passed between ${A} and the stranger: what was asked, told, offered, agreed or refused, and how it went. ` +
       `Call them "${A}" and "the stranger" every time, never he or she. Only what is in the talk. Just the sentences.` }], { temperature: 0.2, max: 90, seed: opts.seed, model: CHATMEM.model === 'plan' ? MIND.planModel : CHATMEM.model || undefined }) || '').trim().replace(/^["“]|["”]$/g, '') : '';
-    if (text) { const k = ((sim.youTalks ||= {})[a.id] ||= []); k.push({ t, text }); k.splice(0, Math.max(0, k.length - CHATMEM.keep)); }
+    if (text) { const k = ((sim.playerTalks ||= {})[a.id] ||= []); k.push({ t, text }); k.splice(0, Math.max(0, k.length - CHATMEM.keep)); }
     hist.length = 0; hist.from = null;
   }
   hist.from ??= sim.t; hist.at = sim.t;
 }
-const pastTalks = (sim, a) => (sim.youTalks?.[a.id] || []).map(x => timed(`On ${when(x.t)}: ${x.text}`, sim.t)).join('\n');
+const pastTalks = (sim, a) => (sim.playerTalks?.[a.id] || []).map(x => timed(`On ${when(x.t)}: ${x.text}`, sim.t)).join('\n');
 
 // (the voicing test, 25 Oct: Uri, "do the 4b fair comparison rewriting the prompt and tuning from the ground up") the prompt
 // written for qwen3.5:4b, from the same facts: 'base' is the 3B's. tests/fair/PLAN.md
@@ -130,7 +130,7 @@ function chatSystemQ(sim, cat, a, { where, turns, recall = null }) {
       : (a.parents?.length && o.parents?.some(p => a.parents.includes(p))) || o.siblingOf === a.id || a.siblingOf === o.id ? w('your brother', 'your sister') : ''; };
   const kin = sim.agents.filter(o => o.family === a.family && o.id !== a.id && !o.gone).map(o => `${first(o)} (${[rel(o), o.role === 'child' ? 'a child' : o.role].filter(Boolean).join(', ')})`);
   const role = a.role === 'child' ? 'a child' : a.role === 'farmer' ? 'a farmer' : a.role === 'lord' ? 'the lord of Ashwick, who holds the hall on the hill and is owed the food-rent' : a.role === 'steward' ? "the lord's steward, who collects the food-rent" : `the village ${a.role}`;
-  const wed = a.role === 'child' ? '' : a.spouse === 'you' ? 'You are married to the stranger in the blue cloak.' : a.spouse != null && sim.agents[a.spouse] && !sim.agents[a.spouse].gone ? `You are married to ${first(sim.agents[a.spouse])}.` : a.spouse != null && sim.agents[a.spouse]?.gone === 'dead' ? `You are widowed: ${first(sim.agents[a.spouse])} is dead.` : 'You are unwed.';
+  const wed = a.role === 'child' ? '' : a.spouse === 'player' ? 'You are married to the stranger in the blue cloak.' : a.spouse != null && sim.agents[a.spouse] && !sim.agents[a.spouse].gone ? `You are married to ${first(sim.agents[a.spouse])}.` : a.spouse != null && sim.agents[a.spouse]?.gone === 'dead' ? `You are widowed: ${first(sim.agents[a.spouse])} is dead.` : 'You are unwed.';
   // their own name as "you", but not inside another's name ("Wynflaed Wulfstan's wife")
   const own = [a.name, me].map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).map(n => `(?:(?:Lord|Lady|Father|Sir|Master|Mistress)\\s+)?${n}`).join('|');
   const self = new RegExp(`\\b(?:${own})\\b(?!'s (?:wife|husband|son|daughter))`, 'g');
@@ -183,7 +183,7 @@ export function chatSystem(sim, cat, a, { where, turns, recall = null }) {
     `You are ${a.name}, ${role} of the household ${householdWord(a)} in Ashwick. ${kin.length ? `Your household: ${kin.join(', ')}.` : ''}` +
       (ties ? ` You are the ${ties}. These are your only family: don't invent others.` : '') +
       // (the Haiku run, 25 Oct: Aelfwynn, unwed, spoke of "her husband Hereward", her sister's husband) whether they are wed, said plainly
-      (a.role !== 'child' ? (a.spouse === 'you' ? ' You are married to the stranger in the blue cloak.' : a.spouse != null && sim.agents[a.spouse] && !sim.agents[a.spouse].gone ? ` You are married to ${sim.agents[a.spouse].name}.` : a.spouse != null && sim.agents[a.spouse]?.gone === 'dead' ? ` You are widowed: ${sim.agents[a.spouse].name} is dead.` : ' You are unwed.') : '') +
+      (a.role !== 'child' ? (a.spouse === 'player' ? ' You are married to the stranger in the blue cloak.' : a.spouse != null && sim.agents[a.spouse] && !sim.agents[a.spouse].gone ? ` You are married to ${sim.agents[a.spouse].name}.` : a.spouse != null && sim.agents[a.spouse]?.gone === 'dead' ? ` You are widowed: ${sim.agents[a.spouse].name} is dead.` : ' You are unwed.') : '') +
       (nameLine(sim, a.id) ? ` ${nameLine(sim, a.id)}` : ''),
     world(sim),
     `Right now you are ${where}. ${a.age != null ? `You are ${a.age}. ` : ''}Temperament: ${describeDisposition(d)}.${alignmentText(d) ? ' ' + alignmentText(d) : ''} How you talk: ${voiceOf(d)}.${ageVoice(a.age) ? ' ' + ageVoice(a.age) : ''} Talk like who you are: your age, your station and your temper.`,
