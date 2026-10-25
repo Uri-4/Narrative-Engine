@@ -42,9 +42,10 @@ export const LEDGER = {
   renewDays: 2,    // ...an older one whose news was passed on this lately is in full again
 };
 
-export function record(sim, { kind, level = 'step', text, who = [], claim = null, goal = null, cause = null, after = null, known = {}, harm = false }) {
+// by: who did it, the player ('you') among them, where `who` leaves the player out (standing.js: a deed counts for its doers)
+export function record(sim, { kind, level = 'step', text, who = [], claim = null, goal = null, cause = null, after = null, known = {}, harm = false, by = null }) {
   sim.ledger ||= [];
-  const e = { id: `L${sim.ledger.length + 1}`, t: sim.t, kind, level, text, who, claim, goal, cause, after, known: {}, ...(harm ? { harm } : {}) };
+  const e = { id: `L${sim.ledger.length + 1}`, t: sim.t, kind, level, text, who, claim, goal, cause, after, known: {}, ...(harm ? { harm } : {}), ...(by ? { by } : {}) };
   for (const [id, how] of Object.entries(known)) e.known[id] = { how, t: sim.t };
   sim.ledger.push(e);
   sim.onRecord?.(e);   // (sanity.js: the shocks)

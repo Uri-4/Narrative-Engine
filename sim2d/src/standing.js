@@ -14,9 +14,15 @@ export const STAND = {
   aware: 0.6,         // a following counts this much for one who has only heard of its question (members: in full)
   village: 0.3,       // the most the village taking up their belief adds (sim.influence: a communal belief begun)
   // the player: a little above a newcomer, compounding (gain × (1 + compound × what you hold with them)), fading slower
-  you: { start: 0.05, compound: 2, saw: 0.15, heard: 0.07, half: 5 },
+  you: { start: 0.05, compound: 2, saw: 0.15, heard: 0.07, half: 5,
+    lands: 3,         // what you say lands × (1 + lands × your influence with the listener)
+    raise: 2 },       // a villager raises your matters × (1 + raise × your influence with them)
 };
-const SAW = new Set(['saw it', 'was there', 'at the burial', 'did it']), HEARD = new Set(['heard', 'was told']);
+// the player's influence with a villager (their standing in that villager's eyes), and what it does to the channels a leader's has
+export const influenceWith = (sim, v) => STAND.on ? standingIn(sim, 'you', v, null) : 0;
+export const youLands = (sim, v) => STAND.on ? 1 + STAND.you.lands * influenceWith(sim, v) : 1;
+export const youRaised = (sim, v) => STAND.on ? 1 + STAND.you.raise * influenceWith(sim, v) : 1;
+const SAW = new Set(['saw it', 'was there', 'at the burial', 'at the wedding', 'did it']), HEARD = new Set(['heard', 'was told']);
 // who did a deed: the entry's doers if it names them (by), else those marked "did it", and the one whose goal it served
 export function doersOf(e) {
   if (e.by) return e.by;
@@ -42,7 +48,8 @@ function deeds(sim, v, L) {
   }
   got.sort((a, b) => a[0] - b[0]);
   let x = L === 'you' ? STAND.you.start : 0, t = got[0]?.[0] ?? sim.t;
-  for (const [tk, g] of got) { x *= 0.5 ** ((tk - t) / 1440 / P.half); x += g * (1 + comp * x); t = tk; }
+  // (slower near the top: never past 1, so fading starts from where it is; the test's eight deeds in an afternoon ran it to 6)
+  for (const [tk, g] of got) { x *= 0.5 ** ((tk - t) / 1440 / P.half); x += g * (1 + comp * x) * Math.max(0, 1 - x); t = tk; }
   const start = L === 'you' ? STAND.you.start : 0;
   return start + (x - start) * 0.5 ** ((sim.t - t) / 1440 / P.half);
 }

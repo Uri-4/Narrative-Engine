@@ -14,7 +14,8 @@
 //  - attention: every time the player engages with a meme (says it, hears it, asks of it), its meme family counts it;
 //    an attended meme family is raised more and lands harder
 // PLACEHOLDER numbers and anchor words throughout, the designer's call.
-import { mindOf } from './minds.js';
+import { mindOf, fromPC } from './minds.js';
+import { youRaised } from './standing.js';
 // (a setting from the environment when run under node; none in the browser, where `process` doesn't exist: the lab didn't load from
 // 21 Oct, ba02f10, to the 22 Oct sweep)
 const env = k => typeof process !== 'undefined' ? process.env[k] : undefined;
@@ -229,7 +230,8 @@ export function reshape(sim, a, topics, w, view) {
     if (t.open) return w[i];
     const dom = view(t.id).dominant;
     let x = w[i] * recency(sim, t);
-    if (dom) x *= pull(chargeOf(sim, dom)) * novelty(sim, cat, dom) * (1 + MEME.attention * Math.log1p(attentionOf(sim, cat, dom)));
+    if (dom) x *= pull(chargeOf(sim, dom)) * novelty(sim, cat, dom) * (1 + MEME.attention * Math.log1p(attentionOf(sim, cat, dom)))
+      * (fromPC(sim, dom) ? youRaised(sim, a.id) : 1);   // (Uri, 25 Oct: your matters, raised more by those you have influence with: standing.js)
     return x;
   });
   // (the cap is over the questions they hold a view on and aren't pinned; one they hold nothing on carries nothing anyway)

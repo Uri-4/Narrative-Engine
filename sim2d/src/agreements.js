@@ -88,7 +88,7 @@ export async function applyAgreement(sim, rec, ag, opts = {}) {
   const done = [await part(sim, ag.giver, ag.gets, ag.gives, ag.what, opts), ag.in_return !== 'nothing' && ag.in_return !== ag.gives ? await part(sim, ag.gets, ag.giver, ag.in_return, ag.what, opts) : null].filter(Boolean);
   const said = `${nameOf(sim, ag.giver)} agreed with ${nameOf(sim, ag.gets)}: ${ag.what}${ag.in_return !== 'nothing' ? `, for ${ag.in_return}` : ''}`;
   for (const k of [ag.giver, ag.gets].filter(x => x !== 'you')) remember(sim, k, `On ${when(sim.t)} you and ${nameOf(sim, k === ag.giver ? ag.gets : ag.giver)} agreed: ${ag.what}${ag.in_return !== 'nothing' ? `, for ${ag.in_return}` : ''}${done.length ? ` (${done.join('; ')})` : ''}.`);
-  const e = record(sim, { kind: 'agreement', level: 'goal', text: said[0].toUpperCase() + said.slice(1) + (done.length ? `; ${done.join('; ')}` : ''), who: [ag.giver, ag.gets].filter(x => x !== 'you'),
+  const e = record(sim, { kind: 'agreement', level: 'goal', text: said[0].toUpperCase() + said.slice(1) + (done.length ? `; ${done.join('; ')}` : ''), who: [ag.giver, ag.gets].filter(x => x !== 'you'), by: [ag.giver, ag.gets],
     known: Object.fromEntries([ag.giver, ag.gets].filter(x => x !== 'you').map(k => [k, 'did it'])) });
   if (sim.cat) spreadEvent(sim, sim.cat, e, ag.giver !== 'you' ? ag.giver : ag.gets, `What did ${first(sim, ag.giver)} and ${first(sim, ag.gets)} agree?`, null);
   ag.done = done; return done;

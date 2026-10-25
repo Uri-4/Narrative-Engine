@@ -81,7 +81,7 @@ export async function sellHouse(sim, buyer, seller, opts = {}) {
   pay(sim, buyer, seller, PROP.housePrice);
   const near = sim.agents.filter(o => !o.gone && o.id !== seller && Math.hypot(o.x - s.x, o.y - s.y) < 6).map(o => o.id);
   const text = `${nameOf(sim, seller)} sold ${houseName(sim, b)} to ${nameOf(sim, buyer)} for ${PROP.housePrice} coin`;
-  const e = record(sim, { kind: 'sale', level: 'goal', text: text[0].toUpperCase() + text.slice(1), who: [seller, buyer].filter(x => x !== 'you'),
+  const e = record(sim, { kind: 'sale', level: 'goal', text: text[0].toUpperCase() + text.slice(1), who: [seller, buyer].filter(x => x !== 'you'), by: [seller, buyer],
     known: { ...Object.fromEntries(near.map(k => [k, 'saw it'])), [seller]: 'was there', ...(buyer !== 'you' ? { [buyer]: 'did it' } : {}) } });
   purse(sim, buyer)?.items.push({ kind: 'deed', house: b.id, from: seller, to: buyer, t: sim.t, entry: e.id });
   spreadEvent(sim, sim.cat, e, seller, `Who owns ${houseName(sim, b)} now?`, null);
@@ -114,14 +114,14 @@ export async function claimHouse(sim, claimant, b, coin = 0, opts = {}) {
   if (!d.yes) return no(`${st.name} would not write ${houseName(sim, b)} to ${nameOf(sim, claimant)}${d.why ? `: ${d.why}` : ''}`);
   const label = houseName(sim, b);
   sim.book[b.id] = { owner: claimant, since: sim.t, how: deeds.length ? 'bought' : tookBribe ? 'written for coin' : 'claimed' };
-  const e = record(sim, { kind: 'book', level: 'goal', text: `${st.name} wrote ${label} to ${nameOf(sim, claimant)} in the steward's book`, who: [st.id, claimant].filter(x => x !== 'you'),
+  const e = record(sim, { kind: 'book', level: 'goal', text: `${st.name} wrote ${label} to ${nameOf(sim, claimant)} in the steward's book`, who: [st.id, claimant].filter(x => x !== 'you'), by: [st.id, claimant],
     known: Object.fromEntries([[st.id, 'did it'], ...(claimant !== 'you' ? [[claimant, 'was there']] : []), ...careOf(sim, was).map(k => [k, 'heard'])]) });
   spreadEvent(sim, sim.cat, e, st.id, `Who owns ${label} now?`, null);
   // (a sale the owner made, written on its deed: they are told; anything else, a house taken from them: they care, moved to get it back)
   if (deeds.some(d => d.from === was)) for (const k of careOf(sim, was)) remember(sim, k, `On ${when(sim.t)} the steward wrote ${label} to ${nameOf(sim, claimant)}, who bought it.`);
   else theyCare(sim, b, was, claimant, 'written in the steward\'s book to');
   if (tookBribe) {   // a secret of the steward's (and the giver's): it can slip in drink, like any (minds.js secrets, births.js voiceOdds)
-    const bx = record(sim, { kind: 'bribe', level: 'step', text: `${st.name} took ${coin} coin from ${nameOf(sim, claimant)} to write ${label} to them`, who: [st.id], known: { [st.id]: 'did it', ...(claimant !== 'you' ? { [claimant]: 'was there' } : {}) } });
+    const bx = record(sim, { kind: 'bribe', level: 'step', text: `${st.name} took ${coin} coin from ${nameOf(sim, claimant)} to write ${label} to them`, who: [st.id], by: [st.id, claimant], known: { [st.id]: 'did it', ...(claimant !== 'you' ? { [claimant]: 'was there' } : {}) } });
     spreadEvent(sim, sim.cat, bx, st.id, `Did ${st.name} take coin to write ${label}?`, null);
     for (const k of [st.id, claimant].filter(x => x !== 'you')) { const c = sim.cat?.entries?.get(bx.claim); if (c) ((sim.secrets ||= {})[k] ||= {})[c.topic] = { entry: bx.id, claim: bx.claim, text: bx.text, t: sim.t }; }
   }
@@ -134,7 +134,7 @@ export function takeHouse(sim, who, b) {
   const label = houseName(sim, b), was = sim.book[b.id].owner;
   if (who === 'you') sim.youHome = b.id; else sim.agents[who].home = b;
   const near = sim.agents.filter(o => !o.gone && o.home === b && o.id !== who).map(o => o.id);
-  const e = record(sim, { kind: 'move in', level: 'goal', text: `${nameOf(sim, who)} moved into ${label}`, who: [who].filter(x => x !== 'you'),
+  const e = record(sim, { kind: 'move in', level: 'goal', text: `${nameOf(sim, who)} moved into ${label}`, who: [who].filter(x => x !== 'you'), by: [who],
     known: Object.fromEntries([...near.map(k => [k, 'saw it']), ...careOf(sim, was).map(k => [k, 'heard']), ...(who !== 'you' ? [[who, 'did it']] : [])]) });
   spreadEvent(sim, sim.cat, e, typeof who === 'number' ? who : (near[0] ?? 0), `Whose is ${label} now?`, null);
   theyCare(sim, b, was, who, 'moved into by');

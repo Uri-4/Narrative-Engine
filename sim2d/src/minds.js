@@ -24,7 +24,7 @@ import { alignmentText } from './dispositions.js';
 import { sanityText } from './sanity.js';
 import { drinkText } from './drink.js';
 import { heftOf, isLord } from './lord.js';
-import { STAND, standingIn } from './standing.js';
+import { STAND, standingIn, youLands } from './standing.js';
 import { MEME, planCharge, pull, chargeLook, progressPull, moodPull } from './memes.js';
 import { CURIOUS } from './curiosity.js';
 // (curiosity.js, PROPOSED) the planner may name you, the player, as the one a talk step goes to: they come to you at a player turn
@@ -358,10 +358,12 @@ export async function hearMinds(sim, rec, opts = {}, cat = null) {
 // of your rumour carry your weight too, more the more you've engaged with it
 const famRootOf = (sim, cid) => sim.cat?.entries?.get(cid)?.family ?? cid;
 const famAttention = (sim, cid) => sim.attention?.[famRootOf(sim, cid)] || 0;
-const fromPC = (sim, cid) => sim.baseClaims.get(cid)?.by === 'you' || sim.cat?.entries?.get(famRootOf(sim, cid))?.origin?.by === 'you' || famAttention(sim, cid) > 0
+export const fromPC = (sim, cid) => sim.baseClaims.get(cid)?.by === 'you' || sim.cat?.entries?.get(famRootOf(sim, cid))?.origin?.by === 'you' || famAttention(sim, cid) > 0
   || !!sim.cat?.entries?.get(cid)?.pursued || mentionsName(sim, sim.baseClaims.get(cid)?.label);   // (or names the stranger: pcname.js)
 export const hotShareOf = (sim, cid) => { if (!fromPC(sim, cid)) return MIND.hotShare;
-  const w = MIND.pcWeight * (mentionsName(sim, sim.baseClaims.get(cid)?.label) ? PCNAME.strength : 1)   // (about the stranger by name: stronger still)
+  // (Uri, 25 Oct) × your influence among those who hold it (standing.js), where it was one flat weight
+  const c = sim.baseClaims.get(cid), lens = lensOf(sim), holders = c ? sim.agents.filter(a => !a.gone && a.role !== 'child' && lens.inst.view(a.id, c.topic).dominant === cid) : [];
+  const w = MIND.pcWeight * (holders.length ? holders.reduce((s, a) => s + youLands(sim, a.id), 0) / holders.length : 1) * (mentionsName(sim, sim.baseClaims.get(cid)?.label) ? PCNAME.strength : 1)   // (about the stranger by name: stronger still)
     * (1 + MEME.attention * Math.log1p(famAttention(sim, cid)));   // (and the more you've engaged with it: memes.js)
   return w > 0 ? Math.min(0.95, Math.max(0.05, MIND.hotShare / w)) : Infinity; };
 const sureBeliever = (sim, id) => {
@@ -1298,7 +1300,7 @@ export function wedYou(sim, id, defied = null) {
   const x = sim.agents[id];
   x.spouse = 'you'; sim.youSpouse = id;
   const text = `the stranger in the blue cloak and ${x.name} were wed${defied != null ? `, though ${sim.agents[defied].name} had refused it` : ''}`;
-  const e = record(sim, { kind: 'wedding', level: 'goal', text: text[0].toUpperCase() + text.slice(1), who: [id],
+  const e = record(sim, { kind: 'wedding', level: 'goal', text: text[0].toUpperCase() + text.slice(1), who: [id], by: [id, 'you'],
     known: Object.fromEntries(sim.agents.filter(o => !o.gone && o.role !== 'child').map(o => [o.id, o.id === id ? 'did it' : 'at the wedding'])) });
   remember(sim, id, `On ${when(sim.t)} you and the stranger in the blue cloak were wed.`);
   spread(sim, sim.cat, e, id, 'Whom has the stranger in the blue cloak wed?');

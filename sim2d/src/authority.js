@@ -292,7 +292,7 @@ export async function playerForce(sim, id, kind, text) {
   // (as a villager's deed, minds.js deedDone: kin hear of a harm at once, and it is news, a belief like any other; what they make of
   // it is theirs)
   const harm = kind === 'threaten', kin = harm && MIND.kinHear ? sim.agents.filter(o => !o.gone && o.id !== id && o.family === a.family).map(o => o.id) : [];
-  const e = record(sim, { kind, level: 'goal', harm, text: r.text, who: [id],
+  const e = record(sim, { kind, level: 'goal', harm, text: r.text, who: [id], by: ['you'],
     known: { ...Object.fromEntries(kin.map(k => [k, 'heard'])), ...Object.fromEntries(seen.map(k => [k, 'saw it'])), [id]: 'was there' } });
   spreadEvent(sim, sim.cat, e, id, `What happened when ${r.text.split(' ').slice(0, 6).join(' ')}?`);
   if (kind === 'threaten' && r.yes && r.kind === 'quiet') silence(sim, id, 'you', e, text);   // (PROPOSED: authority.js)

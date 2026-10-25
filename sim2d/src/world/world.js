@@ -186,7 +186,7 @@ export function createWorld(sim, opts = {}) {
       b.dead = true; b.diedAt = sim.t;
       if (by === player) {   // the stranger killed one: village news, from whoever saw it
         const saw = witnessesAt(b, 8), text = `The stranger in the blue cloak killed a ${WORLD.kinds[b.kind].one}`;
-        if (saw.length) { const e = record(sim, { kind: 'kill', level: 'step', text, who: [], known: Object.fromEntries(saw.map(k => [k, 'saw it'])) });
+        if (saw.length) { const e = record(sim, { kind: 'kill', level: 'step', text, who: [], by: ['you'], known: Object.fromEntries(saw.map(k => [k, 'saw it'])) });
           if (sim.cat && MIND.news) { const c2 = sim.cat.birth({ label: text, topic: null, newTopic: 'What does the stranger want in Ashwick?', value: 0.7, from: null,
             origin: { kind: 'event', t: sim.t, by: saw[0], with: saw[0], move: 'kill' } }); e.claim = c2.id; for (const i of saw) sim.whisper(i, c2.id, MIND.newsSelf, 'saw it'); } }
       }
@@ -209,7 +209,7 @@ export function createWorld(sim, opts = {}) {
     if (b.act?.lead === b.id) endAct(b.act, 'the leader fell', `${b.name} fell, and the rest gave it up${fallenText(b.act, b.id)}`);
     const text = by?.kind ? `${b.name} was killed by the ${what}${on}` : by ? `${b.name} was killed by ${by.name}` : cause === 'hunger' ? `${b.name} starved` : cause === 'old age' ? `${b.name} died of old age` : `${b.name} died of the sickness`;
     const saw = witnessesAt(b, 8), kin = sim.agents.filter(o => !o.gone && o.family === b.family).map(o => o.id), told = MIND.kinHear ? kin : [];
-    const e = record(sim, { kind: 'death', level: 'goal', text, who: [b.id, ...(killer ? [killer.id] : [])],
+    const e = record(sim, { kind: 'death', level: 'goal', text, who: [b.id, ...(killer ? [killer.id] : [])], ...(by === player ? { by: ['you'] } : {}),
       known: { ...Object.fromEntries(told.map(k => [k, 'heard'])), ...Object.fromEntries(saw.map(k => [k, 'saw it'])), ...(killer ? { [killer.id]: 'did it' } : {}) } });
     sim.deaths = (sim.deaths || 0) + 1;
     // kin are nudged: what someone in their place might want; whether they mean to is theirs (the user, 19 Oct)
@@ -616,7 +616,7 @@ export function createWorld(sim, opts = {}) {
         const text = `The stranger in the blue cloak attacked ${a.name}`;
         const known = { ...Object.fromEntries(present().filter(o => o !== a && o.family === a.family && o.role !== 'child').map(o => [o.id, 'heard'])),
           ...Object.fromEntries(witnessesAt(a, 8).filter(k => k !== a.id).map(k => [k, 'saw it'])), [a.id]: 'was there' };
-        const e = record(sim, { kind: 'attack', level: 'goal', harm: true, text, who: [a.id], known });
+        const e = record(sim, { kind: 'attack', level: 'goal', harm: true, text, who: [a.id], by: ['you'], known });
         spreadEvent(sim, sim.cat, e, a.id, `Why did the stranger in the blue cloak attack ${a.name}?`, null);
         remember(sim, a.id, `On ${when(sim.t)} the stranger in the blue cloak attacked you.`);
         (sim.pcGrudge ||= {})[a.id] = { v: 1, t: sim.t, left: true };

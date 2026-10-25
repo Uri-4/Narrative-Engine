@@ -21,6 +21,7 @@ import { warmth } from './fondness.js';
 import { LORD, isLord } from './lord.js';
 import { DRINK } from './drink.js';
 import { MEME, childOf, chargeLook, chargeOf, pull, noteAttention, noteMet, attentionOf, moodPull } from './memes.js';
+import { youLands } from './standing.js';
 import { MIND, tagTarget, mindText, hearMinds, mindOf, stepNow, stepMeeting, standingOf, voiceWeight, slips } from './minds.js';
 import { commonText, LEDGER, knownText } from './ledger.js';
 import { retellText, knownContradiction } from './retell.js';
@@ -473,7 +474,8 @@ async function sameClaim(a, b, opts) {
 // villager you're talking to, more readily the more credulous and the less wary of strangers they are (placeholder).
 export const STRANGER = { id: 'you', name: 'Stranger', role: 'stranger', family: '' };
 // (d: as they are toward you now: familiar.js)
-const tellStrength = (sim, to) => { const d = towardYou(sim, to); return BIRTH.strangerStrength * MIND.pcWeight * (0.5 + d.credulity) * (1.5 - d.wariness); };   // (× the player's narrative weight)
+// (Uri, 25 Oct: the player earns influence) × your influence with them (standing.js), where it was one flat weight for all
+const tellStrength = (sim, to) => { const d = towardYou(sim, to); return BIRTH.strangerStrength * MIND.pcWeight * youLands(sim, to) * (0.5 + d.credulity) * (1.5 - d.wariness); };   // (× the player's narrative weight)
 
 // A chat with the player, through the same extractor and checks as a village conversation: the villager's claims are
 // born in their head, the player's are heard by the villager. exchange: [player line, villager reply].
