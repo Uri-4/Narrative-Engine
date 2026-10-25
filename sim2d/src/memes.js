@@ -72,6 +72,11 @@ export const MEME = {
   // its family: a version telling it at the same stakes by near, a sharper or softer one by far × (1 − the holder's grievance:
   // one who feels wronged keeps the sharp and the soft telling apart). Families still compete on a question. PLACEHOLDER numbers
   pool: { on: true, near: 0.8, far: 0.3 },
+  // (TEST, Uri 26 Oct: "not sure about meme family NPC deciding, extra call: test, and flag for review") whether two versions are one
+  // story is each holder's own judgement, not the catalogue's: central code merges only the obvious (near the same words, exactAt in
+  // meaning); a villager holding two versions on a question is asked once, in their own temperament, at the minds look (ownMax a
+  // look), and pools them by their answer (same: near, the same but worse or milder: far, different: none). Off: as built
+  ownJudge: false, exactAt: 0.97, ownMax: 40,
   // (Uri, 26 Oct, his own: news hunger) the fewer memes a villager has heard lately, the more readily memes go through them: they raise
   // what they hold more (over open questions) and take up what they hear more; quiet makes them hungry, a run of news sates them. Their
   // appetite is their temper: who loves passing on what they hear (credulity), is open to others (1 - wariness) and quick (intelligence)
@@ -133,6 +138,21 @@ function tasteDirection(sim, prior, vecs) {
 // the charge of a meme by its id (0.5 until measured)
 export const chargeOf = (sim, id) => sim.memeCharge?.get(id) ?? 0.5;
 export const familyOf = (cat, id) => cat?.entries?.get(id)?.family ?? id;
+// (MEME.ownJudge) do they take b as the same story as a? (communal: sim.js)
+export const sameTo = (sim, i, a, b) => a === b || ['same', 'worse', 'milder'].includes(sim.sameFor?.[i]?.[a < b ? `${a}|${b}` : `${b}|${a}`]);
+// ask the villagers holding two versions whether they're one story, each in their own temperament (one call each, a batch)
+export async function judgeOwn(sim, generate, describe) {
+  if (!MEME.on || !MEME.ownJudge || !sim.sameAsk?.size) return 0;
+  const todo = [...sim.sameAsk.values()].slice(0, MEME.ownMax); for (const [i, a, b] of todo) sim.sameAsk.delete(`${i}|${a < b ? `${a}|${b}` : `${b}|${a}`}`);
+  const ONE = { type: 'object', properties: { answer: { type: 'string', enum: ['same', 'worse', 'milder', 'different'] } }, required: ['answer'] };
+  const got = await Promise.all(todo.map(([i, a, b]) => { const A = sim.agents[i], la = sim.baseClaims.get(a)?.label, lb = sim.baseClaims.get(b)?.label;
+    return la && lb ? generate([{ role: 'user', content: `${A.name}, a villager. Temperament: ${describe(sim.dispositions[i] || {})}.\n${A.name.split(' ')[0]} has heard: "${la}"\nand has also heard: "${lb}"\n\n` +
+      `answer: to ${A.name.split(' ')[0]}, being who they are, is the second the same story as the first, told another way ("same"), the same story but worse ("worse") or milder ("milder"), or a different story ("different")?` }],
+      { format: ONE, temperature: 0 }) : null; }));
+  todo.forEach(([i, a, b], k) => { if (got[k]?.answer) ((sim.sameFor ||= {})[i] ||= {})[a < b ? `${a}|${b}` : `${b}|${a}`] = got[k].answer; });
+  sim.sameCalls = (sim.sameCalls || 0) + todo.length;
+  return todo.length;
+}
 // what they've heard lately: a count fading by half every hunger.half days
 const heardNow = (sim, i) => { const h = sim.heardLately?.[i]; return h ? h.x * 0.5 ** ((sim.t - h.t) / 1440 / MEME.hunger.half) : 0; };
 export function noteHeard(sim, i) { if (typeof i !== 'number') return; const H = (sim.heardLately ||= {}); H[i] = { x: heardNow(sim, i) + 1, t: sim.t }; }
@@ -145,6 +165,11 @@ export function hungerOf(sim, i) {
 // how much version b weighs for version a in villager i's eyes (MEME.pool): 0 for another story
 export function kin(sim, i, a, b) {
   if (!MEME.on || !MEME.pool.on) return 0;
+  if (MEME.ownJudge) {   // (their own judgement: asked at the next look if not yet)
+    const k = a < b ? `${a}|${b}` : `${b}|${a}`, said = sim.sameFor?.[i]?.[k];
+    if (said === undefined) { (sim.sameAsk ||= new Map()).set(`${i}|${k}`, [i, a, b]); return 0; }
+    return said === 'same' ? MEME.pool.near : said === 'worse' || said === 'milder' ? MEME.pool.far : 0;
+  }
   const E = sim.cat?.entries, ea = E?.get(a), eb = E?.get(b);
   if (!ea || !eb || (ea.family ?? ea.id) !== (eb.family ?? eb.id)) return 0;
   const stakes = e => e.rel === 'sharper' || e.rel === 'softer' ? e.rel : '';   // (the family's first and its variants: as told first)

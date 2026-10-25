@@ -20,7 +20,7 @@ import { nameLine } from './pcname.js';
 import { warmth } from './fondness.js';
 import { LORD, isLord } from './lord.js';
 import { DRINK } from './drink.js';
-import { MEME, childOf, chargeLook, chargeOf, pull, noteAttention, noteMet, attentionOf, moodPull } from './memes.js';
+import { MEME, childOf, chargeLook, chargeOf, pull, noteAttention, noteMet, attentionOf, moodPull, judgeOwn } from './memes.js';
 import { youLands } from './standing.js';
 import { youAnswer } from './minds.js';
 import { MIND, tagTarget, mindText, hearMinds, mindOf, stepNow, stepMeeting, standingOf, voiceWeight, slips } from './minds.js';
@@ -926,17 +926,19 @@ async function assess(sim, cat, rec, x, A, B, who_, opts) {
     // look, when it's loaded for planning anyway: memes.js; until then the claim waits, unborn)
     // (Uri, 19 Oct: named memes take precedence) a retelling that names who did it, close to one that names no one, is never
     // merged into it: it's born a sharper child of it, in its meme family, at once. The other way round, nameless into named, merges
-    if (MEME.on && d && d.score >= MEME.childAt && d.namedOver) cand.child = { parent: d.entry.id, family: d.entry.family ?? d.entry.id, topic: d.entry.topic, rel: 'sharper', named: true, score: d.score };
+    // (MEME.ownJudge, a test: the catalogue merges only the obvious; one story or two is each holder's: memes.js judgeOwn)
+    if (MEME.on && MEME.ownJudge) { if (d && d.score >= MEME.exactAt) return reinvent(sim, cat, cand, d.entry, `the same words in meaning (${d.score.toFixed(2)})`); }
+    else if (MEME.on && d && d.score >= MEME.childAt && d.namedOver) cand.child = { parent: d.entry.id, family: d.entry.family ?? d.entry.id, topic: d.entry.topic, rel: 'sharper', named: true, score: d.score };
     else if (MEME.on && MEME.familyJudge && d && d.score >= MEME.childAt) {
       (cat.pendingFamily ||= []).push({ cand, x, near, who, A, B, who_, rec, parent: d.entry, score: d.score });
       cand.outcome = 'pending'; cand.why = `in the meme family of "${d.entry.label}" (${d.score.toFixed(2)}): same, or a child? asked at the next look`;
       return cand;
     }
-    if (d && d.score >= BIRTH.dupAt && !cand.child) return reinvent(sim, cat, cand, d.entry, `close in meaning (${d.score.toFixed(2)}), about the same one`);
+    if (!(MEME.on && MEME.ownJudge) && d && d.score >= BIRTH.dupAt && !cand.child) return reinvent(sim, cat, cand, d.entry, `close in meaning (${d.score.toFixed(2)}), about the same one`);
     // close, about the same one, but not the same: a child meme in its parent's meme family, on its question (memes.js)
-    cand.child ||= await childOf(cat, cand, d);
+    if (!(MEME.on && MEME.ownJudge)) cand.child ||= await childOf(cat, cand, d);
   }
-  if (near.score >= BIRTH.askOverlap) {
+  if (near.score >= BIRTH.askOverlap && !(MEME.on && MEME.ownJudge)) {
     const why = await sameClaim(cand.label, near.entry.label, opts);
     if (why) return reinvent(sim, cat, cand, near.entry, `judge: ${why}`);
   }
@@ -962,6 +964,8 @@ async function assess(sim, cat, rec, x, A, B, who_, opts) {
 // three answers joined 6, merging as many retellings (tests/memes/PLAN-merge.md, merge.mjs: 90 against 83); a lower bar didn't pay
 const STAKES = { type: 'object', properties: { stakes: { type: 'string', enum: ['same', 'higher', 'lower', 'different'] } }, required: ['stakes'] };
 export async function settleFamilies(sim, cat) {
+  // (MEME.ownJudge) the villagers' own judgements of which versions are one story, asked now, when the bigger model is loaded
+  if (MEME.ownJudge) await judgeOwn(sim, (m, o) => generate(m, { ...o, model: MEME.familyJudge }), describeDisposition);
   const todo = cat.pendingFamily || [];
   if (!todo.length) return [];
   cat.pendingFamily = [];

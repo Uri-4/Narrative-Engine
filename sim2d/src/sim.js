@@ -8,7 +8,7 @@ import { Claims } from './claims.js';
 import { applyLore } from './lore.js';
 import { createLord } from './lord.js';
 import { drinkLore, tickDrink } from './drink.js';
-import { reshape, noteTalk, quietDeath, MEME, chargeOf, pull, attentionOf, kin, familyOf, hungerOf, noteHeard } from './memes.js';
+import { reshape, noteTalk, quietDeath, MEME, chargeOf, pull, attentionOf, kin, familyOf, hungerOf, noteHeard, sameTo } from './memes.js';
 import { onRecord, sanityDay } from './sanity.js';
 import { noteFondness, fadeFondness, seekFondly } from './fondness.js';
 import { MODELS } from './models/index.js';
@@ -266,7 +266,9 @@ export class Sim {
       // (Uri, 25 Oct: one story heavy enough to become communal while its versions fight over the telling) the share holding any
       // version of its story as their main view; the version most hold speaks for it
       const fam = familyOf(this.cat, c.id), dom = m => Object.entries(snap[m.def.id][c.topic]?.dom || {}).filter(([id]) => (MEME.on && MEME.pool.on ? familyOf(this.cat, id) === fam : id === c.id));
-      const share = Math.min(...(judged.length ? judged : this.models).map(m => dom(m).reduce((s, [, x]) => s + x, 0)));
+      // (MEME.ownJudge) the share whose main view is a version they themselves take as this story
+      const own = m => { const here = this.agents.filter(a => !a.gone); return here.filter(a => { const d = m.inst.view(a.id, c.topic).dominant; return d && sameTo(this, a.id, c.id, d); }).length / (here.length || 1); };
+      const share = Math.min(...(judged.length ? judged : this.models).map(m => MEME.on && MEME.ownJudge ? own(m) : dom(m).reduce((s, [, x]) => s + x, 0)));
       const topic = this.topics.find(t => t.id === c.topic);
       const isCommunal = topic?.communal === c.id;
       const lead = dom(judged[0] || this.models[0]).sort((x, y) => y[1] - x[1])[0]?.[0];
