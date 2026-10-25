@@ -23,6 +23,7 @@ import { WORLD, createWorld } from './world/world.js';
 import { playerForce } from './authority.js';
 import { FOOD, setupFood, registerFoodDeeds } from './food.js';
 import { setupProperty, takeHouse, isEmpty, houseLabel } from './property.js';
+import { snapshot, restore } from './snapshot.js';
 import { registerAuthority } from './authority.js';
 import { describeDisposition } from './dispositions.js';
 import { makeRng, hashSeed } from './rng.js';
@@ -63,6 +64,12 @@ let coming = null, lastComeLook = -1e9;   // (curiosity.js: the one walking over
 let budget = null, clockScale = 1;   // (budget.js: the voicing budget; the clock's slowing when must-voice talks outrun it)
 let cat, voiceRng, talkQueue = [], voicing = false, birthsOn = false, epoch = 0, topicCount = 0, catDirty = true;
 let lastApptLook = -1e9, apptBusy = false;   // appointments: the last look, and one running
+// the village as it stood at dawn (snapshot.js; Uri, 24 Oct: "if player dies make it restart the day"): kept each dawn and at the
+// start, put back when you die. DAWN: the hour the day is kept at, PLACEHOLDER
+const DAWN = 6 * 60;
+let dawnSnap = null, dawnDay = null;
+const dayOf = t => Math.floor((t - DAWN) / 1440);
+function keepDawn() { dawnSnap = snapshot(sim, cat, chats, you, budget); dawnDay = dayOf(sim.t); }
 // minds (minds.js): every MIND.every sim minutes goals are looked at and planned, in the same queue as voiced talks
 // (Ollama runs one request at a time)
 let mindsDue = false, nextMinds = 0, mindsBusy = false, mindsSig = '';
@@ -137,6 +144,7 @@ function reset(days = 390 / 1440) {
   if (FOOD.on) { setupFood(sim); if (!foodDeeds) { registerFoodDeeds(); foodDeeds = true; } setupProperty(sim); }   // (property needs the food stores: coin sits beside the grain)
   updateHud();
   if (WORLD.on) registerAuthority(sim);
+  dawnSnap = null; dawnDay = null;   // (kept once the start is set up: the frame loop's first look)
   // with nothing to start from, nothing happens unless conversations can make beliefs
   if (!scenario.claims.length && !$('#births-on').checked) { $('#births-on').checked = true; $('#births-on').dispatchEvent(new Event('change')); }
   // (budget.js) every talk that might be voiced is offered with its odds; a step meeting or a talk within sight of you must be.
@@ -1167,6 +1175,20 @@ function strikePerson() {
   flashNote(r.dead ? `You killed ${first}.` : !r.hit ? `You missed ${first}.` : r.who.fight === you ? `You struck ${first}. They fight back.` : r.who.steer?.key === 'flee' ? `You struck ${first}. They run.` : `You struck ${first}.`);
   needsDraw = true; updateHud();
 }
+// you died: the day begins again from its dawn (the village as it stood, put back in place: snapshot.js)
+function dieAndRestart() {
+  closeGameChat();
+  if (!dawnSnap) { you.down = false; you.hp = you.maxHp; return; }
+  restore(dawnSnap);
+  epoch++; talkQueue = []; clockScale = 1;   // (model calls from the lost day are dropped when they come back)
+  mindsDue = false; nextMinds = Math.ceil((sim.t + 1) / MIND.every) * MIND.every; mindsSig = '';
+  lastApptLook = -1e9; coming = null; lastComeLook = -1e9; acc = 0;
+  you.keys.clear(); you.down = false; you.talking = -1; you.hp = Math.max(1, you.hp);
+  $('#stage').classList.toggle('asleep', !!you.asleep);
+  catDirty = true; chartsDirty = true; needsDraw = true;
+  updateCards(); updateHud();
+  flashNote('You died. The day begins again.');
+}
 function updateHud() {
   const el = $('#hud-hp'); if (!el) return;
   el.hidden = !sim.world && !sim.youInv;
@@ -1363,6 +1385,7 @@ function frame(now) {
     let n = 0;
     while (acc >= 1 && n < 3000) { sim.step(); acc -= 1; n++; }
     if (acc >= 1) acc = 0;   // fell behind: drop time rather than spiral
+    if (dayOf(sim.t) !== dawnDay) keepDawn();   // (after the steps, never mid-step; a whole night slept through keeps the new day)
     // the draw (budget.js): what must be voiced, then the rest by lottery while the bucket has room. If what must be voiced alone
     // outruns it, the clock slows a little (never below half, never stopping) and comes back up as it catches up
     if (budget && birthsOn && drawDue(budget, sim.t)) { const r = draw(budget, sim.t, voiceRng); talkQueue.push(...r.talks); clockScale = r.valve ? Math.max(0.5, clockScale * 0.95) : Math.min(1, clockScale * 1.02); }
@@ -1378,11 +1401,7 @@ function frame(now) {
   const alpha = playing ? Math.min(1, acc) : 1;
   { const c = `${sim.youInv?.coin}|${sim.youHome}`; if (c !== you.seenPurse) { you.seenPurse = c; updateHud(); } }   // (coin changes in talk: a sale, a bribe)
   if (sim.world && you.hurtAt !== you.seenHurt) { you.seenHurt = you.hurtAt; you.hurtFlash = performance.now() + 250; updateHud(); needsDraw = true; }
-  if (you.down) {   // gored to nothing: you black out and come to at the tavern
-    you.down = false; you.hp = Math.ceil(you.maxHp / 2); closeGameChat();
-    const tv = sim.map.buildings.find(b => b.kind === 'tavern'); if (tv) { you.x = tv.door % sim.map.W; you.y = ((tv.door / sim.map.W) | 0) + 1; }
-    flashNote('The hogs gored you and you blacked out. You come to by the alehouse.'); updateHud(); needsDraw = true;
-  }
+  if (you.down) dieAndRestart();
   if (sim.world && you.hp < you.maxHp && sim.t - (you.hurtAt ?? -1e9) > 120 && sim.t % 60 === 0 && you.healedAt !== sim.t) { you.healedAt = sim.t; you.hp++; updateHud(); }   // wounds mend, a point an hour
   if (moveYou(dt)) needsDraw = true;
   const near = nearestToYou();
