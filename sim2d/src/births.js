@@ -58,6 +58,7 @@ function thoughts(sim, a) {
 // Mechanism knobs.
 export const BIRTH = {
   agreements: true,     // (Uri, 24 Oct) what the two agreed between themselves, read from each voiced talk with fixed choices: readAgreement
+  agreeBefore: 4,       // PLACEHOLDER: exchanges with the stranger before this turn the agreement reader also sees (an offer made then, a yes now)
   agreeModel: 'plan',   // the model that reads it: 'plan', the planner's (the 7B: 5/7 and no false ones on 40 recorded talks; the 3B and the
                         // 4Bs 2-4/7, the 3B 2 false, gemma3 7: tests/extractor/agreements.mjs, 24 Oct); null: the dialogue model
   chance: 0.05,           // share of adult conversations voiced (~87 a day, so ~4)
@@ -478,8 +479,14 @@ export function chatLines(said, reply, name) {
 // went through extraction and the claim-check line; now once). rec.pairLines: how many lines each exchange gave, in order
 export async function hearChat(sim, cat, agent, pairs, trace) {
   const list = Array.isArray(pairs[0]) ? pairs : [pairs], parts = list.map(([said, reply]) => chatLines(said, reply, first(agent)));
+  // (the Haiku run H4: "will you marry me? Say yes or no" / "…Yes." and no marriage: the lines above are cut for claims, questions and
+  // a lone "Yes." left out, and a yes can answer the turn before) the agreement reader gets the whole of what was said, with the last
+  // few exchanges before it; the yes must be in this turn's, so one yes isn't taken twice
+  const whole = list.map(([said, reply]) => [said?.trim() && `Stranger: ${said}`, reply && reply !== '...' && `${first(agent)}: ${reply}`].filter(Boolean).map(l => l.replace(/\s*\n\s*/g, ' ')).join('\n')).filter(Boolean);
+  const before = ((sim.youSaid ||= {})[agent.id] ||= []), agreeText = { before: before.slice(-BIRTH.agreeBefore).join('\n'), now: whole.join('\n') };
+  before.push(...whole); before.splice(0, Math.max(0, before.length - BIRTH.agreeBefore));
   const rec = await voice(sim, cat, { t: sim.t, speaker: 'you', listener: agent.id, topic: sim.topics[0].id, kind: 'street', trace,
-    dialogue: parts.flat().join('\n') });
+    dialogue: parts.flat().join('\n'), agreeText });
   if (rec) rec.pairLines = parts.map(p => p.length);
   return rec;
 }
@@ -491,7 +498,7 @@ export async function voice(sim, cat, enc) {
   const who_ = i => i === 'you' ? `the stranger in the blue cloak, passing through${others.length ? ` (not ${others.join(' or ')})` : ''}` : enc.people?.[i] ?? person(sim, i);
   // a queued conversation's question can be retired before the LLM gets to it: fall back to the first question
   const topic = sim.topics.find(t => t.id === enc.topic) || sim.topics[0];
-  const rec = { t: enc.t, a: A.id, b: B.id, topic: topic.id, kind: enc.kind, outcome: 'nothing' };
+  const rec = { t: enc.t, a: A.id, b: B.id, topic: topic.id, kind: enc.kind, outcome: 'nothing', ...(enc.agreeText ? { agreeText: enc.agreeText } : {}) };
   cat.talks.push(rec);
   const opts = { seed: BIRTH.seed + cat.talks.length, trace: enc.trace };
 
@@ -602,7 +609,8 @@ export async function voice(sim, cat, enc) {
 // (A free-text line in the claims extraction got who gave and who got backwards, and made up promises: tests/extractor/agreements.mjs)
 export const THINGS = ['coin', 'grain', 'a house', "writing a house in the steward's book", 'marriage', 'easing a debt or a rent', "carrying out one of the lord's powers at someone's word", 'keeping quiet', 'a task or a favour', 'nothing'];   // (easing a rent: read as 'a house' in the Haiku run)
 export async function readAgreement(sim, rec, opts = {}) {
-  if (!BIRTH.agreements || !rec.dialogue) return null;
+  const said = rec.agreeText, now = said?.now ?? rec.dialogue, text = said?.before ? `${said.before}\n--- now ---\n${now}` : now;
+  if (!BIRTH.agreements || !now) return null;
   const nm = i => i === 'you' ? 'Stranger' : sim.agents[i]?.name.split(' ')[0];
   const A = nm(rec.a), B = nm(rec.b); if (!A || !B) return null;
   // (an agreement takes two: the words of the one who offers or asks, and of the other who accepts, each in their own lines. Asked
@@ -610,17 +618,23 @@ export async function readAgreement(sim, rec, opts = {}) {
   const fmt = { type: 'object', properties: { agreed: { type: 'boolean' }, offered_by: { type: 'string', enum: [A, B] }, offer_words: { type: 'string' },
     accept_words: { type: 'string' }, giver: { type: 'string', enum: [A, B] }, gives: { type: 'string', enum: THINGS }, what: { type: 'string' },
     in_return: { type: 'string', enum: THINGS } }, required: ['agreed', 'offered_by', 'offer_words', 'accept_words', 'giver', 'gives', 'what', 'in_return'] };
-  const r = await generate([{ role: 'user', content: `A talk in a medieval village:\n${rec.dialogue}\n\n` +
+  const r = await generate([{ role: 'user', content: `A talk in a medieval village:\n${text}\n\n` +
     `agreed: did ${A} and ${B} make an agreement between themselves in this talk: one offering or asking to give or do something, and the ` +
-    `other saying yes to it? Agreeing with an opinion, or a plan of one's own, is no.\n` +
+    `other saying yes to it${said?.before ? ' after "--- now ---"' : ''}? Agreeing with an opinion, or a plan of one's own, is no.\n` +
     `offered_by: who offered or asked. offer_words: copy their exact words of the offer. accept_words: copy the other one's exact words saying yes ` +
     `(or "" if no one said yes).\ngiver: who gives or does the thing. gives: what. what: it in a few words (how much, which house, what task). ` +
     `in_return: what the other gives back (or nothing).` }], { format: fmt, temperature: 0, seed: opts.seed, model: (BIRTH.agreeModel === 'plan' ? MIND.planModel : BIRTH.agreeModel) || undefined, urgent: rec.a === 'you' || rec.b === 'you' });
   if (!r?.agreed || r.gives === 'nothing') return null;
   const norm = x => (x || '').toLowerCase().replace(/[^a-z' ]+/g, ' ').replace(/\s+/g, ' ').trim();
-  const linesOf = who => norm(rec.dialogue.split('\n').filter(l => l.split(':')[0].trim().split(' ')[0] === who).map(l => l.replace(/^[^:]+:/, '')).join(' / '));
+  const linesOf = (who, from = text) => norm(from.split('\n').filter(l => l.split(':')[0].trim().split(' ')[0] === who).map(l => l.replace(/^[^:]+:/, '')).join(' / '));
   const other = r.offered_by === A ? B : A, ow = norm(r.offer_words), aw = norm(r.accept_words);
-  if (ow.split(' ').length < 2 || !linesOf(r.offered_by).includes(ow) || !aw || !linesOf(other).includes(aw)) { rec.agreementUnsaid = r; return null; }
+  if (ow.split(' ').length < 2 || !linesOf(r.offered_by).includes(ow) || !aw || !linesOf(other, now).includes(aw)) { rec.agreementUnsaid = r; return null; }
+  // (tests/extractor/agreements-chat.mjs: "will you marry me?" / "No. I will not." was read as agreed, the no copied as the yes) the
+  // answer asked apart, only here: as a field of the read above it put the written cases at 3/7 from 5/7
+  const ans = await generate([{ role: 'user', content: `${r.offered_by}: "${r.offer_words.trim()}"\n${other}: "${r.accept_words.trim()}"\n\nDid ${other} say yes to it?` }],
+    { format: { type: 'object', properties: { answer: { type: 'string', enum: ['yes', 'no', 'not answered'] } }, required: ['answer'] }, temperature: 0, seed: opts.seed,
+      model: (BIRTH.agreeModel === 'plan' ? MIND.planModel : BIRTH.agreeModel) || undefined, urgent: rec.a === 'you' || rec.b === 'you' });
+  if (ans?.answer !== 'yes') { rec.agreementUnsaid = { ...r, answer: ans?.answer }; return null; }
   const giver = r.giver === A ? rec.a : rec.b, gets = giver === rec.a ? rec.b : rec.a;
   rec.agreement = { giver, gets, gives: r.gives, what: (r.what || '').trim(), in_return: r.in_return, words: `${r.offer_words.trim()} / ${r.accept_words.trim()}`, t: sim.t };
   (sim.agreements ||= []).push(rec.agreement);
