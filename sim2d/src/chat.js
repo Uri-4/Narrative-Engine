@@ -169,7 +169,8 @@ export function chatSystem(sim, cat, a, { where, turns }) {
   // (Uri's play, 24 Oct: Cyneburh spoke of "cyneburh" as someone else, and of "the man with blue cloak" to his face) past the opening,
   // their own name is "you" (beliefs and kin read "Cyneburh is…", "mother of Cyneburh…"), and whatever they hold or remember of the
   // stranger in the blue cloak is about the one in front of them
-  const own = [a.name, first(a)].map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), self = new RegExp(`\\b(?:${own})\\b`, 'g');
+  // (the voicing test, 25 Oct: the lord said "I'm Lord You": "Lord Wulfhere" became "Lord you") a title goes with the name
+  const own = [a.name, first(a)].map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).map(n => `(?:(?:Lord|Lady|Father|Sir|Master|Mistress)\\s+)?${n}`).join('|'), self = new RegExp(`\\b(?:${own})\\b`, 'g');
   const asYou = t => t.replace(self, 'you').replace(/\byou (is|was|has|does)\b/g, (m, v) => `you ${{ is: 'are', was: 'were', has: 'have', does: 'do' }[v]}`);
   return [parts[0], ...parts.slice(1).map(t => t.startsWith('The grown folk of Ashwick') ? t : asYou(t)),
     `Whatever you hold, remember or have heard about the stranger in the blue cloak is about this person talking with you now: speak to them as "you".`].join('\n\n');
