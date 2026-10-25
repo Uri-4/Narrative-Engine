@@ -106,6 +106,8 @@ export function chatSystem(sim, cat, a, { where, turns }) {
   const parts = [
     `You are ${a.name}, ${role} of the household ${householdWord(a)} in Ashwick. ${kin.length ? `Your household: ${kin.join(', ')}.` : ''}` +
       (ties ? ` You are the ${ties}. These are your only family: don't invent others.` : '') +
+      // (the Haiku run, 25 Oct: Aelfwynn, unwed, spoke of "her husband Hereward", her sister's husband) whether they are wed, said plainly
+      (a.role !== 'child' ? (a.spouse === 'you' ? ' You are married to the stranger in the blue cloak.' : a.spouse != null && sim.agents[a.spouse] && !sim.agents[a.spouse].gone ? ` You are married to ${sim.agents[a.spouse].name}.` : a.spouse != null && sim.agents[a.spouse]?.gone === 'dead' ? ` You are widowed: ${sim.agents[a.spouse].name} is dead.` : ' You are unwed.') : '') +
       (nameLine(sim, a.id) ? ` ${nameLine(sim, a.id)}` : ''),
     world(sim),
     `Right now you are ${where}. ${a.age != null ? `You are ${a.age}. ` : ''}Temperament: ${describeDisposition(d)}.${alignmentText(d) ? ' ' + alignmentText(d) : ''} How you talk: ${voiceOf(d)}.${ageVoice(a.age) ? ' ' + ageVoice(a.age) : ''} Talk like who you are: your age, your station and your temper.`,
