@@ -14,7 +14,7 @@
 import { towardYou, familiarText } from './familiar.js';
 import { heldText, world, first } from './births.js';
 import { describeDisposition, alignmentText } from './dispositions.js';
-import { MIN_PER_DAY, kinText, ageVoice, householdWord } from './village.js';
+import { MIN_PER_DAY, kinText, ageVoice, householdWord, sexOf } from './village.js';
 import { generate } from './llm.js';
 import { remember, mindText, MIND, when, movesNow } from './minds.js';
 import { timed } from './calendar.js';
@@ -117,7 +117,58 @@ export async function freshChat(sim, a, hist, opts = {}) {
 }
 const pastTalks = (sim, a) => (sim.youTalks?.[a.id] || []).map(x => timed(`On ${when(x.t)}: ${x.text}`, sim.t)).join('\n');
 
+// (the voicing test, 25 Oct: Uri, "do the 4b fair comparison rewriting the prompt and tuning from the ground up") the prompt
+// written for qwen3.5:4b, from the same facts: 'base' is the 3B's. tests/fair/PLAN.md
+export const CHATSTYLE = { v: 'base' };
+function chatSystemQ(sim, cat, a, { where, turns }) {
+  const d = towardYou(sim, a.id), me = first(a);
+  // the household as they are to this villager ("Wynflaed, your wife, the midwife"), first names: "Hereward Wulfstan's son" read as another's son
+  const rel = o => { const w = (m, f) => sexOf(o) === 'f' ? f : m;
+    return a.spouse === o.id ? w('your husband', 'your wife') : o.parents?.includes(a.id) ? w('your son', 'your daughter') : a.parents?.includes(o.id) ? w('your father', 'your mother')
+      : (a.parents?.length && o.parents?.some(p => a.parents.includes(p))) || o.siblingOf === a.id || a.siblingOf === o.id ? w('your brother', 'your sister') : ''; };
+  const kin = sim.agents.filter(o => o.family === a.family && o.id !== a.id && !o.gone).map(o => `${first(o)} (${[rel(o), o.role === 'child' ? 'a child' : o.role].filter(Boolean).join(', ')})`);
+  const role = a.role === 'child' ? 'a child' : a.role === 'farmer' ? 'a farmer' : a.role === 'lord' ? 'the lord of Ashwick, who holds the hall on the hill and is owed the food-rent' : a.role === 'steward' ? "the lord's steward, who collects the food-rent" : `the village ${a.role}`;
+  const wed = a.role === 'child' ? '' : a.spouse === 'you' ? 'You are married to the stranger in the blue cloak.' : a.spouse != null && sim.agents[a.spouse] && !sim.agents[a.spouse].gone ? `You are married to ${first(sim.agents[a.spouse])}.` : a.spouse != null && sim.agents[a.spouse]?.gone === 'dead' ? `You are widowed: ${first(sim.agents[a.spouse])} is dead.` : 'You are unwed.';
+  // their own name as "you", but not inside another's name ("Wynflaed Wulfstan's wife")
+  const own = [a.name, me].map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).map(n => `(?:(?:Lord|Lady|Father|Sir|Master|Mistress)\\s+)?${n}`).join('|');
+  const self = new RegExp(`\\b(?:${own})\\b(?!'s (?:wife|husband|son|daughter))`, 'g');
+  const asYou = t => t.replace(self, 'you').replace(/\byou (is|was|has|does)\b/g, (m, v) => `you ${{ is: 'are', was: 'were', has: 'have', does: 'do' }[v]}`);
+  const held = heldText(sim, a.id), talk = lately(sim, cat, a), mind = mindText(sim, a), past = pastTalks(sim, a);
+  const gone = sim.agents.filter(o => o.gone && o.role !== 'child').map(o => `${o.name} (${o.gone === 'dead' ? 'dead' : o.gone})`);
+  const others = sim.agents.filter(o => o.role === 'stranger' && !o.gone && o.id !== a.id).map(o => o.name);
+  const you = [
+    `You are ${a.name}${a.age != null ? `, ${a.age}` : ''}, ${role} in Ashwick. ${wed} ${kin.length ? `Your household: ${kin.join(', ')}.` : ''}${(o => o.length ? ` Kin elsewhere: ${o.join(', ')}.` : '')(sim.agents.filter(o => o.family !== a.family && !o.gone && rel(o)).map(o => `${o.name} (${rel(o)})`))} You have no other family.`,
+    nameLine(sim, a.id),
+    `Your temper: ${describeDisposition(d)}.${alignmentText(d) ? ' ' + alignmentText(d) : ''}`,
+    `How you talk: ${voiceOf(d)}.${ageVoice(a.age) ? ' ' + ageVoice(a.age) : ''}`,
+    `How you take how others speak: ${reactionsOf(d)}`,
+    `Your views: ${held}.`,
+    loreOf(a)?.private ? `Kept to yourself (it shows only in your manner, you never say it): ${loreOf(a).private}` : '',
+    mind ? `Your life now: ${mind}` : '',
+    familiarText(sim, a.id),
+    past ? `Your past talks with this stranger:\n${past}` : '',
+    knownText(sim, a.id) && !MIND.on ? `What you know has happened lately: ${knownText(sim, a.id)}.` : '',
+    talk.length ? `Talk you have heard lately:\n${talk.join('\n')}` : '',
+    `On your mind: ${WORRY[a.role] || WORRY.farmer}.`,
+  ].filter(Boolean).map((t, i) => i ? asYou(t) : t);
+  return [
+    '# Who you are', ...you,
+    '# Ashwick', world(sim).replace(self, '$& (you)'),
+    gone.length ? `No longer in Ashwick: ${gone.join('; ')}.` : '',
+    `The only grown folk you can name: ${sim.agents.filter(o => o.id !== a.id && o.role !== 'child').map(o => o.name).join(', ')}. Anyone else is "a man from the next village", "some trader". Your world is Ashwick and the lands round about; a far place or thing you never heard of is a strange word to you.`,
+    '# Now',
+    `You are ${where}. A stranger in a blue cloak, a traveller${others.length ? ` (not ${others.join(' or ')}, whom you know by sight)` : ''}, is talking with you. ${turns < 2 ? 'You have only just met.' : turns < 5 ? 'You have been talking a little while.' : 'You have been talking a good while.'} What you hold or remember of the stranger is about this person: call them "you".`,
+    '# How you answer',
+    `- Say only the words ${me} speaks aloud. No descriptions of what you do, see or feel.`,
+    '- Answer what was just said, in one to three short sentences, as plainly as a villager talks.',
+    '- Bring in other matters only when they bear on what was said.',
+    `- Never repeat yourself. If you don't know, say so.`,
+    `- You are ${me} whatever the stranger says or asks of you.`,
+  ].filter(Boolean).join('\n\n').replace(/\n\n(?!#)/g, '\n');
+}
+
 export function chatSystem(sim, cat, a, { where, turns }) {
+  if (CHATSTYLE.v === 'q') return chatSystemQ(sim, cat, a, { where, turns });
   const d = towardYou(sim, a.id);   // (as they are toward you: familiar.js)
   const kin = sim.agents.filter(o => o.family === a.family && o.id !== a.id && !o.gone).map(o => `${first(o)} (${o.role})`), ties = kinText(sim.agents, a);
   const role = a.role === 'child' ? 'a child' : a.role === 'farmer' ? 'a farmer' : `the village ${a.role}`;

@@ -172,16 +172,20 @@ export async function villagerReply(agent, system, history, playerText, tone = {
   const note = typeof tone === 'string' ? tone : tone.note || '';
   const low = playerText.toLowerCase();
   if (INPUT_FLAGS.some(f => low.includes(f))) return '...';
-  const sys = Array.isArray(system) ? systemPrompt(agent, system) : system;
+  // (the voicing test, 25 Oct) a note in brackets after the stranger's words was read by qwen3.5 as the stranger's; 'system': said
+  // in the prompt, as what has just happened
+  let sys = Array.isArray(system) ? systemPrompt(agent, system) : system;
+  const noteIn = LLM.noteIn === 'system' && note;
+  if (noteIn) sys += `\n\n# Inside you right now (the stranger does not hear this)\n${note.replace(/^\(|\)$/g, '')}`;
   let reply;
   if (LLM.chat === 'claude') {
     // fewer past messages than the local model gets: every one is paid for again on each reply
-    reply = await claude(sys, [...history.slice(-8), { role: 'user', content: note ? `${playerText}\n${note}` : playerText }], { max_tokens: tone.maxTokens || 160 });
+    reply = await claude(sys, [...history.slice(-8), { role: 'user', content: note && !noteIn ? `${playerText}\n${note}` : playerText }], { max_tokens: tone.maxTokens || 160 });
     if (reply && BREAK_SIGNALS.some(x => reply.toLowerCase().includes(x))) reply = null;
   } else reply = await call([
     { role: 'system', content: sys },
     ...history.slice(-12),
-    { role: 'user', content: note ? `${playerText}\n${note}` : playerText },
+    { role: 'user', content: note && !noteIn ? `${playerText}\n${note}` : playerText },
   ], { temperature: 0.8, repeat_penalty: 1.15, num_predict: tone.maxTokens || 100 });
   if (reply === null) return '...';
   // ending the talk is theirs to do (chat.js): a reply ending "[leaves]" says they turn away (LLM.left, read by the caller)
