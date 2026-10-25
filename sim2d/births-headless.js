@@ -73,6 +73,7 @@ if (args['voice-model']) LLM.voiceModel = args['voice-model'];
 // --hunger=false: no news hunger (memes.js MEME.hunger); --own-judge: one story or two is each holder's own judgement (MEME.ownJudge, a test)
 if (args.hunger === 'false') MEME.hunger.on = false;
 if ('own-judge' in args) MEME.ownJudge = args['own-judge'] !== 'false';
+if (args.lineage === 'false') MEME.lineage.on = false;   // (memes.js lineage: family = lineage + stance, the egregore)
 // --makers-sampling=<model>: that model with its maker's recommended sampling (qwen3.5's for non-thinking use; tests/fair/PLAN.md)
 if (args['makers-sampling']) LLM.sampleFor = { [args['makers-sampling']]: { temperature: 0.7, top_p: 0.8, top_k: 20, presence_penalty: 1.5, repeat_penalty: 1.0 } };
 // --cache=FILE: model answers kept on disk across runs (llm.js LLM.cache): a rerun of the same seed, or an A/B arm, answers what

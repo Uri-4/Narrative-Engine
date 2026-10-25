@@ -25,7 +25,7 @@ import { sanityText } from './sanity.js';
 import { drinkText } from './drink.js';
 import { heftOf, isLord } from './lord.js';
 import { STAND, standingIn, youLands } from './standing.js';
-import { MEME, planCharge, pull, chargeLook, progressPull, moodPull, branchOf } from './memes.js';
+import { MEME, planCharge, pull, chargeLook, progressPull, moodPull, branchOf, lineOf } from './memes.js';
 import { CURIOUS } from './curiosity.js';
 // (curiosity.js, PROPOSED) the planner may name you, the player, as the one a talk step goes to: they come to you at a player turn
 const YOU_NAME = 'the stranger in the blue cloak', YOU = { id: 'player', name: YOU_NAME };
@@ -1184,6 +1184,8 @@ function spread(sim, cat, e, by, question, from) {
   if (!cat || !MIND.news) return;
   const c = cat.birth({ label: e.text, topic: null, newTopic: question, value: 0.7, from: from || null, origin: { kind: 'event', t: sim.t, by, with: by, move: e.kind } });
   e.claim = c.id;
+  // (memes.js lineage: friction) a harm lands on those it was done to: its story is contested between them and its doers
+  if (e.harm && from) { const did = e.by || [by]; for (const v of (e.who || []).filter(w => !did.includes(w))) for (const d of did) ((sim.landed ||= {})[v] ||= {})[d] = lineOf(cat, from).root; }
   for (const [k, how] of Object.entries(e.known)) sim.whisper(+k, c.id, how === 'saw it' || how === 'heard' ? MIND.newsWitness : MIND.newsSelf, how);
 }
 // ── marriage (the user, 19 Oct): weddings and new households are events that can happen; nothing in the code decides who

@@ -18,7 +18,12 @@
 // PLACEHOLDER: saidHalf, leadPlot, fear, and the prompt wordings.
 import { MIND, mindOf, remember, nudge, spreadEvent, standingOf, when } from './minds.js';
 import { record } from './ledger.js';
-import { familyOf } from './memes.js';
+import { familyOf, branchOf, MEME } from './memes.js';
+// (Uri, 26 Oct: "a strong branch with members is a faction", the egregore) under memes.js lineage, a faction gathers round one side
+// of one story (a branch: its claims, deeds and news, on any question), not only an ideological belief; it has no will and no call of
+// its own, only the pattern in its holders
+const lineage = () => MEME.on && MEME.lineage.on;
+const side = (cat, x) => lineage() ? branchOf(cat, x) : familyOf(cat, x);
 import { complyChance } from './authority.js';
 import { setFact, carry, knowsFact } from './facts.js';
 import { makeRng, hashSeed } from './rng.js';
@@ -43,8 +48,8 @@ const youIn = (sim, f, id) => id === 'player' && !!f.player;
 export const factionsOf = (sim, id) => live(sim).filter(f => f.members[id] || youIn(sim, f, id));
 export const fellows = (sim, a, b) => live(sim).some(f => (f.members[a] || youIn(sim, f, a)) && (f.members[b] || youIn(sim, f, b)));
 export function youHold(sim, cat, core) {
-  const c = sim.baseClaims.get(core), last = (sim.playerClaims || []).filter(x => sim.t - x.t <= FACTION.youDays * 1440 && sim.baseClaims.get(x.id)?.topic === c?.topic).at(-1);
-  return !!last && familyOf(cat, last.id) === core;
+  const c = sim.baseClaims.get(core), last = (sim.playerClaims || []).filter(x => sim.t - x.t <= FACTION.youDays * 1440 && (sim.baseClaims.get(x.id)?.topic === c?.topic || (lineage() && familyOf(cat, x.id) === familyOf(cat, core)))).at(-1);
+  return !!last && (lineage() ? side(cat, last.id) === side(cat, core) : familyOf(cat, last.id) === core);
 }
 // a claim as part of a sentence: "that the miller cheats" (a name keeps its capital)
 const labelOf = (sim, id) => (sim.baseClaims.get(id)?.label || '').replace(/\.$/, '').replace(/^(The|A|An|There|It|Some|Someone|Everyone|No one)\b/, w => w.toLowerCase());
@@ -55,6 +60,9 @@ export const factionName = (sim, f) => f.leader != null ? `${first(sim.agents[f.
 // how firmly a villager holds a claim's meme family as their main view (0 if it isn't their main view)
 function holds(sim, cat, id, claim) {
   const c = claim && sim.baseClaims.get(claim); if (!c) return 0;
+  if (lineage()) { const k = side(cat, claim); let best = 0;   // (on any question: one side of the story, wherever they hold it)
+    for (const t of sim.topics) { if (t.open) continue; const v = lensOf(sim).inst.view(id, t.id); if (v.dominant != null && side(cat, v.dominant) === k) best = Math.max(best, v.conviction || 0); }
+    return best; }
   const v = lensOf(sim).inst.view(id, c.topic);
   return v.dominant != null && (v.dominant === claim || familyOf(cat, v.dominant) === claim) ? v.conviction || 0 : 0;
 }
@@ -62,12 +70,13 @@ const believes = (sim, cat, id, claim) => holds(sim, cat, id, claim) > 0;
 
 // involvement: each telling of a faction belief in talk (births.js), fading; and leading a plot born of one
 export function noteSaid(sim, cat, by, claim) {
-  const fam = familyOf(cat, claim), m = ((sim.said ||= {})[by] ||= {}), x = m[fam];
+  const fam = side(cat, claim), m = ((sim.said ||= {})[by] ||= {}), x = m[fam];
   m[fam] = { n: (x ? x.n * 0.5 ** ((sim.t - x.t) / (FACTION.saidHalf * 1440)) : 0) + 1, t: sim.t };
 }
 const saidOf = (sim, id, fam) => { const x = sim.said?.[id]?.[fam]; return x ? x.n * 0.5 ** ((sim.t - x.t) / (FACTION.saidHalf * 1440)) : 0; };
-const plotsLed = (sim, f, id) => (sim.plots || []).filter(p => p.status !== 'over' && !p.vs && p.members[id]?.part === 'started it' && f.creed.includes(p.from)).length;
-export const involvement = (sim, f, id) => f.creed.reduce((s, c) => s + saidOf(sim, id, c), 0) + FACTION.leadPlot * plotsLed(sim, f, id);
+const ofCreed = (sim, f, x) => x != null && (lineage() ? side(sim.cat, x) === side(sim.cat, f.core) : f.creed.includes(x));
+const plotsLed = (sim, f, id) => (sim.plots || []).filter(p => p.status !== 'over' && !p.vs && p.members[id]?.part === 'started it' && ofCreed(sim, f, p.from)).length;
+export const involvement = (sim, f, id) => [...new Set(f.creed.map(c => lineage() ? side(sim.cat, c) : c))].reduce((s, c) => s + saidOf(sim, id, c), 0) + FACTION.leadPlot * plotsLed(sim, f, id);
 // the most involved (ties: who holds the core most firmly)
 const mostInvolved = (sim, f, ids) => ids.map(k => [k, involvement(sim, f, k), holds(sim, sim.cat, k, f.core)]).sort((x, y) => y[1] - x[1] || y[2] - x[2])[0]?.[0] ?? null;
 
@@ -82,7 +91,7 @@ function swayOf(sim, f, L, ids, k) {
 // view of their own on that question that isn't the leader's
 function giveOf(sim, k, claim) {
   const d = sim.dispositions[k] || {}, c = claim && sim.baseClaims.get(claim);
-  const own = c ? lensOf(sim).inst.view(k, c.topic) : null, other = own?.dominant && familyOf(sim.cat, own.dominant) !== claim ? own.conviction || 0 : 0;
+  const own = c ? lensOf(sim).inst.view(k, c.topic) : null, other = own?.dominant && (lineage() ? side(sim.cat, own.dominant) !== side(sim.cat, claim) : familyOf(sim.cat, own.dominant) !== claim) ? own.conviction || 0 : 0;
   return ((d.loyalty ?? 0.5) + (d.credulity ?? 0.5)) / 2 * (1 - other);
 }
 // how the faction stands, as a fact (facts.js): members know it at once (as a secret, those keeping it quiet); others learn it
@@ -150,9 +159,12 @@ export function factionLook(sim, opts = {}) {
   sim.factions ||= [];
   // forming: an ideological belief held by a strong thread's share, for as long as a belief takes to become communal
   const since = (sim.factionSince ||= {});
-  for (const [cid, ideal] of Object.entries(sim.ideal || {})) {
+  // (lineage: every side of every story, by the version most hold, not only the ideological; never a faction's or plot's own question)
+  const cands = lineage() ? Object.fromEntries([...new Map((cat?.list?.() || []).filter(e => { const c = sim.baseClaims.get(e.id); return c && !c.gone && !c.doubt && !c.plan; })
+      .map(e => [side(cat, e.id), e.id])).values()].map(id => [id, true])) : sim.ideal || {};
+  for (const [cid, ideal] of Object.entries(cands)) {
     const c = sim.baseClaims.get(cid);
-    if (!ideal || !c || c.gone || live(sim).some(f => f.core === cid)) { delete since[cid]; continue; }
+    if (!ideal || !c || c.gone || live(sim).some(f => f.core === cid || (lineage() && side(cat, f.core) === side(cat, cid)))) { delete since[cid]; continue; }
     const holders = people.filter(a => believes(sim, cat, a.id, cid));
     if (holders.length < MIND.hotShare * people.length) { delete since[cid]; continue; }
     since[cid] ??= sim.t;
@@ -184,7 +196,7 @@ export function factionLook(sim, opts = {}) {
     if (!ids.length) { f.status = 'faded'; f.ended = sim.t; event(sim, cat, f, 'faded', `${cap(them(sim, f))} have drifted apart`, f.leader); out.push({ faction: f.id, faded: true }); continue; }
     // the leader: deposed when most members hold that they lead astray, or stepping down when convinced of it themselves
     const q = leadQuestion(sim, cat, f);
-    if (q) for (const p of (sim.plots || []).filter(p => p.status === 'over' && !p.ended?.met && (p.ended?.t ?? 0) > (f.looked ?? f.t) && f.creed.includes(p.from)))
+    if (q) for (const p of (sim.plots || []).filter(p => p.status === 'over' && !p.ended?.met && (p.ended?.t ?? 0) > (f.looked ?? f.t) && ofCreed(sim, f, p.from)))
       for (const k of ids) sim.whisper(k, q.bad, MIND.setbackDoubt, 'learned of a setback');
     f.looked = sim.t;
     if (f.leader != null && q) {
@@ -208,6 +220,9 @@ export function factionLook(sim, opts = {}) {
       if (r !== f.core && sim.ideal?.[r] && !sim.baseClaims.get(r)?.gone) tally.set(r, (tally.get(r) || 0) + 1);
     }
     f.creed = [f.core, ...[...tally].filter(([, x]) => x / ids.length >= sim.communalShare).sort((x, y) => y[1] - x[1]).map(([r]) => r)];
+    // (lineage: its creed is its side of the story, claims, deeds and news, the ones most of its members hold first, a few)
+    if (lineage()) f.creed = [...f.creed, ...(cat?.list?.() || []).filter(e => !f.creed.includes(e.id) && side(cat, e.id) === side(cat, f.core) && !sim.baseClaims.get(e.id)?.gone)
+      .map(e => [e.id, ids.filter(k => lensOf(sim).inst.view(k, e.topic).dominant === e.id).length]).filter(([, n]) => n).sort((x, y) => y[1] - x[1]).slice(0, 4).map(([id]) => id)];
     // steering: the leader's own ideological beliefs press on each member, and their goal pulls them, by sway × give
     f.word = [];
     if (f.leader != null) {

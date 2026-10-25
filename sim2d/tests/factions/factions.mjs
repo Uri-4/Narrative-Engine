@@ -8,6 +8,7 @@ const { factionLook, factionText, fellows, coerce, factionName, noteSaid, factio
 const { know } = await import(R + 'ledger.js');
 MIND.on = true; MIND.news = true;
 let bad = 0; const check = (name, ok, more = '') => { if (!ok) bad++; console.log(ok ? 'ok' : 'XX', name, more); };
+const { MEME } = await import('../../src/memes.js');
 const fresh = () => { const s = new Sim({ seed: 5, scenario: LORE_RICH }); while (s.t < 600) s.step(); s.cat = new Catalogue(s); s.lens = 'evidence'; s.ideal = {}; return s; };
 const claim = (s, label, by, ideal) => { const e = s.cat.birth({ label, topic: null, newTopic: `${label}?`, value: 0.7, from: null, origin: { kind: 'talk', by, t: s.t } });
   s.ideal[e.id] = ideal; return e; };
@@ -27,7 +28,8 @@ check('not at once: as long as a belief takes to become communal', !(s.factions 
 days(s); hold(s, ids, C, 2); hold(s, ids, T, 2); hold(s, ids.slice(0, -1), D, 2); await look(s);
 const f = s.factions.find(x => x.core === C.id);
 check('an ideological belief held by a strong thread\'s share, for days, is a faction', !!f && Object.keys(f.members).length === ids.length, f && factionName(s, f));
-check('a matter of the day, held as widely, is not', !s.factions.some(x => x.core === T.id));
+// (Uri, 26 Oct, the egregore: "a strong branch with members is a faction", not only an ideological belief; memes.js lineage)
+check('a matter of the day, held as widely, is one too (lineage)', MEME.lineage.on ? s.factions.some(x => x.core === T.id) : !s.factions.some(x => x.core === T.id));
 check('its beliefs: the core and the other ideological ones most members share', f.creed.includes(D.id) && !f.creed.includes(T.id), f.creed.map(c => s.baseClaims.get(c).label).join('; '));
 check('a member\'s prompt carries them', /taken as true that: the lord has no right to the mill; the rent should be halved/.test(factionText(s, s.agents[ids[0]])), factionText(s, s.agents[ids[0]]));
 check('fellow members are fellows', fellows(s, ids[0], ids[1]) && !fellows(s, ids[0], rest[0].id));

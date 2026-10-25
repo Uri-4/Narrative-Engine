@@ -52,7 +52,7 @@ export class Sim {
     // (heat), instead of any topic at random; with many questions, random topics scattered talk over dead ones.
     this.salience = 0; this.openWeight = 0.5;
     this.topicRng = makeRng(hashSeed(seed, 'topics'));
-    this.chooseTopic = (a) => {
+    this.chooseTopic = (a, b) => {
       const m = this.models.find(x => x.def.id === this.lens) || this.models[0];
       const snap = this.history.at(-1)?.snap?.[m.def.id] || {};
       const w = this.topics.map(t => {
@@ -62,7 +62,7 @@ export class Sim {
         return 0.1 + this.salience * ((v.dominant ? v.conviction : 0) + 2 * heat) + (this.extraPull?.(a, t.id) || 0);   // extraPull: a goal's question (minds.js)
       });
       // (memetics, world branch: charge, novelty, attention, recency, the forefront cap: memes.js)
-      const w2 = reshape(this, this.agents[a], this.topics, w, tid => m.inst.view(a, tid));
+      const w2 = reshape(this, this.agents[a], this.topics, w, tid => m.inst.view(a, tid), b != null ? tid => m.inst.view(b, tid) : null, b);
       return this.topics[this.topicRng.weighted(w2)].id;
     };
     this.t = 0;

@@ -21,7 +21,7 @@ import { warmth } from './fondness.js';
 import { LORD, isLord } from './lord.js';
 import { DRINK } from './drink.js';
 import { MEME, childOf, chargeLook, chargeOf, pull, noteAttention, noteMet, attentionOf, moodPull, judgeOwn, settleStances } from './memes.js';
-import { youLands } from './standing.js';
+import { youLands, doersOf } from './standing.js';
 import { youAnswer } from './minds.js';
 import { MIND, tagTarget, mindText, hearMinds, mindOf, stepNow, stepMeeting, standingOf, voiceWeight, slips } from './minds.js';
 import { commonText, LEDGER, knownText } from './ledger.js';
@@ -1000,6 +1000,12 @@ async function finish(sim, cat, rec, cand, x, near, who, A, B, who_, opts) {
 
   // grew from: the closest known claim, if it's close enough to be a twist on it
   if (near.entry && near.score >= BIRTH.askOverlap) cand.from = near.entry.id;
+  // (Uri, 26 Oct: lineage) a claim of no known line, naming whoever did a harm the speaker knows of lately, is of that deed's news: a
+  // counter-reading of it ("Beorn's lot are bullies") is born into its line, and its stance read like any (memes.js settleStances)
+  if (!cand.from && MEME.on && MEME.lineage.on && typeof cand.by === 'number') {
+    const e = [...(sim.ledger || [])].reverse().find(e => e.claim && e.harm && e.known?.[cand.by] && sim.t - e.t < 3 * 1440 && doersOf(e).some(d => d !== cand.by && (d === 'player' ? /stranger|blue cloak/i : new RegExp(`\\b${sim.agents[d]?.name.split(' ')[0]}\\b`)).test(cand.label)));
+    if (e) cand.from = e.claim;
+  }
   // topic and lean: asked only now, for a claim that's genuinely new. Side stories too: they used to open a topic of
   // their own every time, so versions of one story (the traders, 3 topics) never met and couldn't compete.
   {

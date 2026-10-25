@@ -298,16 +298,26 @@ function pinned(sim, a) {
 }
 // the topic chooser's weights, reshaped (sim.js chooseTopic): charge, novelty and attention of what they hold, recency of
 // the question; then the forefront cap
-export function reshape(sim, a, topics, w, view) {
+// (memes.js lineage: friction) the stories two hold on opposite sides, and those a harm of one's landed on the other: their matter
+// comes up more between them (no outcome: only what's likely to be raised)
+function contested(sim, a, b, view, viewB) {
+  if (!(MEME.on && MEME.lineage.on) || !viewB) return null;
+  const sides = v => { const m = new Map(); for (const t of sim.topics) { if (t.open) continue; const d = v(t.id).dominant; if (!d) continue; const l = lineOf(sim.cat, d); if (l.sign != null) m.set(l.root, l.sign); } return m; };
+  const A = sides(view), B = sides(viewB), out = new Set([...A].filter(([r, s]) => B.has(r) && B.get(r) !== s).map(([r]) => r));
+  for (const r of [sim.landed?.[a.id]?.[b], sim.landed?.[b]?.[a.id]]) if (r != null) out.add(r);
+  return out.size ? out : null;
+}
+export function reshape(sim, a, topics, w, view, viewB = null, b = null) {
   if (!MEME.on) return w;
-  const cat = sim.cat, pin = pinned(sim, a);
+  const cat = sim.cat, pin = pinned(sim, a), rub = contested(sim, a, b, view, viewB);
   const out = topics.map((t, i) => {
     if (t.open) return w[i];
     const dom = view(t.id).dominant;
     let x = w[i] * recency(sim, t);
     if (dom) x *= pull(chargeOf(sim, dom)) * novelty(sim, cat, dom) * (1 + MEME.attention * Math.log1p(attentionOf(sim, cat, dom)))
       * (fromPC(sim, dom) ? youRaised(sim, a.id) : 1)
-      * (1 + MEME.hunger.raise * hungerOf(sim, a.id));   // (news hunger: a hungry villager raises what they hold more)   // (Uri, 25 Oct: your matters, raised more by those you have influence with: standing.js)
+      * (1 + MEME.hunger.raise * hungerOf(sim, a.id))   // (news hunger: a hungry villager raises what they hold more)
+      * (rub && rub.has(lineOf(cat, dom).root) ? 1 + MEME.lineage.friction : 1);   // (friction: their contested matter)   // (Uri, 25 Oct: your matters, raised more by those you have influence with: standing.js)
     return x;
   });
   // (the cap is over the questions they hold a view on and aren't pinned; one they hold nothing on carries nothing anyway)
