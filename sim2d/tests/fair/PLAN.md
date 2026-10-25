@@ -47,3 +47,18 @@ Variants A (as now), B (makers' sampling; repeat penalty off, as both makers adv
 Choice on the even cases by a fixed rule: replies that don't break character ('...'), moralise, narrate, or run past three
 sentences. The odd cases once with the chosen variant, shuffled with the model hidden, marked by hand: in character, keeps the
 stance given, answers what was said. The key is read only after marking.
+
+## Voicing, the 4B's own prompt (added 25 Oct, before any drafting: Uri, "do the 4b fair comparison rewriting the prompt and tuning from the ground up")
+
+The first voicing test gave qwen3.5 the prompt written over weeks for the 3B. Here qwen3.5:4b gets a prompt written for it.
+- **Same facts, new prompt.** The sim facts stay the ones the 3B gets (kin, temper, what they hold, lately, past talks, names). How it
+  is worded, ordered and ruled is written fresh for qwen3.5 (`chat.js` `CHATSTYLE`). Sampling is tuned with it.
+- **Tuning**: the 30 cases of the first voicing test (seed 5), which I have seen. At most 6 rounds of revise → run → read, each round's
+  prompt and replies kept in runs/fair/v2/. No held-out case is run or read during tuning.
+- **Held-out**: 24 new cases (`voices2-held.mjs`), written now, on a different village (seed 11), run once at the end.
+- **Arms on the held-out**: the 3B on its own prompt (as the game runs), qwen3.5 on its new prompt, and qwen3.5 on the 3B's prompt (to
+  show what the rewrite alone did).
+- **Marking**: shuffled, model hidden. (1) Uri, if he will: for each case, the 3B's reply against qwen3.5's new one, "which is the
+  better villager", or no difference. That decides it. (2) Claude marks every reply before reading the key: in character, keeps the
+  stance given, answers what was said, and plain speech of fitting length (no narration, no run-on, nothing dragged in from the
+  prompt unasked). Seconds per reply recorded.
