@@ -93,6 +93,7 @@ export const BIRTH = {
   // running time (2 runs: 9 and 11 contested questions vs 2-7 for 6-line talks at the same budget). The amount of voiced talk
   // is what sets how much story there is.
   lines: 4,               // lines in a voiced conversation (each one LLM call)
+  stepLines: 6,           // PLACEHOLDER: lines in a talk one of them came for (a bargain needs room: steptalk.mjs, 4 lines ended on "what work would you do?")
   side: false,            // the separate side-story extraction call
   director: false,        // story director: voice clashes between holders of different answers on hot questions
   directorBoost: 6, directorHeat: 0.15,
@@ -153,6 +154,8 @@ export const PROMPTS = {
   // one call writes the whole talk (BIRTH.turns 'one-shot'; rewritten 22 Oct, the speed audit, to carry everything the
   // turn-by-turn prompt gives each speaker): each one's own part, in their own "you", then the talk
   dialogue: (sim, A, B, topic, kind, who_) => {
+    // what A came to B for, if this talk is a step of A's plan (minds.js stepNow gives A the same, in their own part)
+    const stepOf = (sim, A, B) => { const st = MIND.on && sim.mind?.[A.id]?.goal?.step; return st?.status === 'open' && st.person === B.id ? st.text.replace(/^./, c => c.toLowerCase()).replace(/\.$/, '') : ''; };
     const part = (me, other) => [`── ${first(me)}'s own mind ("you" here is ${first(me)}) ──`, `You are ${who_(me.id)}`,
       BIRTH.thoughts ? `On your mind, privately: ${thoughts(sim, me)} Never say this outright; let it shape what you say, what you notice and whom you blame.` : '',
       BIRTH.retell ? retellText(sim, me) : '', nameLine(sim, me.id), [mindText(sim, me), stepNow(sim, me, other)].filter(Boolean).join(' '), ageVoice(me.age)].filter(Boolean).join('\n');
@@ -160,11 +163,15 @@ export const PROMPTS = {
     return [
       { role: 'system', content: `${world(sim)}\n\nYou write what two villagers say to each other, each from their own mind only. Output only the spoken lines, each as "Name: words". No narration, no stage directions.` },
       { role: 'user', content: `${part(A, B)}\n\n${part(B, A)}\n\n` + (told ? `${told} Either may take this up, add to it, twist it, or push back on it, as suits them.\n\n` : '') +
-        `${A.name} and ${B.name} meet ${PLACE[kind] || 'in the village'} and talk about ${topicWords(topic)}. ` +
-        `Write exactly ${BIRTH.lines} lines, alternating, starting with ${first(A)}. Each speaks to the other as "you", never about them in the third person, ` +
+        // (G1, 25 Oct: Wynflaed came to Hild to ask for a loan of grain and they gossiped about Aldred; the purpose was one line in her
+        // part, the talk told to be about the question) a talk one of them came for is about what they came for; what the other
+        // says back is theirs
+        (stepOf(sim, A, B) ? `${A.name} has come to ${B.name} ${PLACE[kind] || 'in the village'} to ${stepOf(sim, A, B)}. ${first(A)} opens with it, plainly; ${first(B)} answers as ${first(B)} would, and they talk it out. `
+          : `${A.name} and ${B.name} meet ${PLACE[kind] || 'in the village'} and talk about ${topicWords(topic)}. `) +
+        `Write exactly ${stepOf(sim, A, B) ? BIRTH.stepLines : BIRTH.lines} lines, alternating, starting with ${first(A)}. Each speaks to the other as "you", never about them in the third person, ` +
         `and knows only their own mind above, not the other's. Each line is one or two short sentences of plain speech, as someone of their age and temperament, ` +
-        `from what they hold, reacting to what the other just said. Talk about particular people and things: what they saw, heard or suspect of someone, not general sayings about life. ` +
-        `They may guess at a cause or blame someone, if it suits them.` + (BIRTH.nudge ? ` Neither just repeats what they already hold; if a thought of their own comes to them, they say it.` : '') },
+        `from what they hold, reacting to what the other just said. ` + (stepOf(sim, A, B) ? '' : `Talk about particular people and things: what they saw, heard or suspect of someone, not general sayings about life. ` +
+        `They may guess at a cause or blame someone, if it suits them.` + (BIRTH.nudge ? ` Neither just repeats what they already hold; if a thought of their own comes to them, they say it.` : '')) },
     ];
   },
   // turn by turn: the model is ONE villager, sees only their own temperament and beliefs, the other's name
@@ -519,11 +526,12 @@ export async function voice(sim, cat, enc) {
   // the turn-by-turn voicing, line by line, into lines
   async function turns(lines, flip = null) {
     if (under(flip, () => BIRTH.turns) === 'one-shot') {   // (one call for the whole talk: their lines, by name, alternating as written)
-      const out = await under(flip, () => ask('write the conversation', PROMPTS.dialogue(sim, A, B, topic, enc.kind, who_), { ...opts, temperature: 0.9, max: 80 * BIRTH.lines }));
+      const n = rec.stepTalk ? BIRTH.stepLines : BIRTH.lines;
+      const out = await under(flip, () => ask('write the conversation', PROMPTS.dialogue(sim, A, B, topic, enc.kind, who_), { ...opts, temperature: 0.9, max: 80 * n }));
       for (const l of (out || '').split('\n')) {
         const m = l.replace(/^\*+|\*+(?=:)/g, '').trim().match(/^([^:]{1,40}):\s*(.+)$/), me = m && [A, B].find(p => m[1].trim().toLowerCase().startsWith(first(p).toLowerCase()));
         const words = me && m[2].replace(/\([^)]*\)|\*[^*]*\*/g, ' ').replace(/^["“]|["”]$/g, '').replace(/\s+/g, ' ').trim();
-        if (words && lines.length < BIRTH.lines) lines.push(`${first(me)}: ${words}`);
+        if (words && lines.length < n) lines.push(`${first(me)}: ${words}`);
       }
       return;
     }
@@ -645,6 +653,10 @@ export async function readAgreement(sim, rec, opts = {}) {
     { format: { type: 'object', properties: { answer: { type: 'string', enum: ['yes', 'no', 'not answered'] } }, required: ['answer'] }, temperature: 0, seed: opts.seed,
       model: (BIRTH.agreeModel === 'plan' ? MIND.planModel : BIRTH.agreeModel) || undefined, urgent: rec.a === 'you' || rec.b === 'you' });
   if (ans?.answer !== 'yes') { rec.agreementUnsaid = { ...r, answer: ans?.answer }; return null; }
+  // (tests/minds/steptalk.mjs: grain lent read as gives "a house", what "a small amount of grain", 2 of 3) the thing picked must fit the
+  // reader's own words for what passes: if it doesn't and exactly one other thing does, that one (checked late, in code)
+  const fits = { coin: /\b(coins?|penn(y|ies)|silver|pay(ment)?)\b/i, grain: /\b(grain|bushels?|wheat|barley|oats|rye|food|bread|flour|meal)\b/i, land: /\b(land|acres?|strips?|fields?)\b/i, 'a house': /\b(house|home|cottage|hut|dwelling)\b/i };
+  for (const k of ['gives', 'in_return']) if (fits[r[k]] && !fits[r[k]].test(r.what || '')) { const alt = Object.keys(fits).filter(t => fits[t].test(r.what || '')); if (alt.length === 1 && alt[0] !== r[k === 'gives' ? 'in_return' : 'gives']) { (rec.agreementFixed ||= []).push(`${k}: ${r[k]} → ${alt[0]}`); r[k] = alt[0]; } }
   const giver = r.giver === A ? rec.a : rec.b, gets = giver === rec.a ? rec.b : rec.a;
   rec.agreement = { giver, gets, gives: r.gives, what: (r.what || '').trim(), in_return: r.in_return, words: `${r.offer_words.trim()} / ${r.accept_words.trim()}`, t: sim.t };
   (sim.agreements ||= []).push(rec.agreement);
