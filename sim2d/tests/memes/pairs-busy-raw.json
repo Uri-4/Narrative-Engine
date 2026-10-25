@@ -1,0 +1,302 @@
+[
+ {
+  "a": "Wulfrun plays both sides like Wulfric",
+  "b": "Wulfhere asks about struggles, suspects him",
+  "score": 0.591,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Godgifu is trying to convince the priest to help with grain.",
+  "b": "Grain prices are extremely high.",
+  "score": 0.591,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Godgifu is trying to convince the priest to help with grain.",
+  "b": "Ironwork and grain are in short supply",
+  "score": 0.567,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Statement: Wulfrun knows Edric's family is good for nothing but trouble.",
+  "b": "Edric's fields are being worked by Hereward",
+  "score": 0.566,
+  "run": "H3-s13"
+ },
+ {
+  "a": "Aelfwynn does not want to hear truth",
+  "b": "Aelfwynn's husband's cow is dead",
+  "score": 0.557,
+  "run": "H4-s13"
+ },
+ {
+  "a": "Beorn hears alewives talking oats shortage",
+  "b": "Grain prices are extremely high.",
+  "score": 0.563,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Godwin's ale should not be speculated about.",
+  "b": "Godwin and Hild laughed at alehouse",
+  "score": 0.569,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Wulfhere sent the stranger to feed the grain.",
+  "b": "Wilfrith has no ale, grain sought",
+  "score": 0.597,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Godwin is grateful for the stranger's generosity.",
+  "b": "The stranger wears this colour.",
+  "score": 0.556,
+  "run": "H3-s13"
+ },
+ {
+  "a": "Brihtric saw Wulfric's coin with seal",
+  "b": "Wulfric took grain, Godwin talks troubles",
+  "score": 0.583,
+  "run": "H4-s13"
+ },
+ {
+  "a": "Wulfric is not above taking extra coins for himself, seen when smiling alone.",
+  "b": "Wulfric helps steward",
+  "score": 0.635,
+  "run": "H4-s13"
+ },
+ {
+  "a": "Edric's family struggles at Godwin's",
+  "b": "Godgifu may try to take advantage of Godwin's kindness.",
+  "score": 0.628,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Godwin's actions will bring ruin",
+  "b": "Godwin is glad to see stranger again",
+  "score": 0.625,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Wulfhere sent the stranger to feed the grain.",
+  "b": "Eadburh's eyes well up with tears when talking of grain shortages.",
+  "score": 0.625,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Wilfrith Wanderer is a troublemaker",
+  "b": "Oswin and Wulfric talk about Wilfrith",
+  "score": 0.66,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Oswin talks of grain with Hereward",
+  "b": "Eadburh's eyes well up with tears when talking of grain shortages.",
+  "score": 0.624,
+  "run": "H2-s13"
+ },
+ {
+  "a": "The lord takes more grain than he should",
+  "b": "Aldred's son looks at grain",
+  "score": 0.651,
+  "run": "H3-s13"
+ },
+ {
+  "a": "Wulfrun is nervous about Godwin's ale.",
+  "b": "Godwin's sister Cyneburh is drunk",
+  "score": 0.634,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Wulfric poured something in the well",
+  "b": "Wulfric is soft",
+  "score": 0.647,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Wilfrith has no ale, grain sought",
+  "b": "The lack of grain for winter's food-rent is a concern for Wulfhere and others.",
+  "score": 0.669,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Godgifu talks behind backs",
+  "b": "Godgifu is suspected of cheating",
+  "score": 0.704,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Ceolwulf poured something in the well",
+  "b": "The old well is tainted iron",
+  "score": 0.685,
+  "run": "H4-s13"
+ },
+ {
+  "a": "Godwin's ale supply is from eastern traders",
+  "b": "Godwin's ale is twice Wilfrith's value",
+  "score": 0.725,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Wilfrith Wanderer is a troublemaker",
+  "b": "Godwin and Wilfrith appeared suspicious.",
+  "score": 0.67,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Wulfric of the reeve's croft is going about it the wrong way",
+  "b": "Wulfric is soft",
+  "score": 0.698,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Godwin will try to make up for his troubles with more land or credit.",
+  "b": "Godwin was indisposed.",
+  "score": 0.729,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Godwin's priest is trying to deflect attention from his own failures.",
+  "b": "Godwin has his own agenda.",
+  "score": 0.728,
+  "run": "H2-s13"
+ },
+ {
+  "a": "It was Wulfric's own men.",
+  "b": "Wulfric will not be opposed",
+  "score": 0.677,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Aldred the smith raises tolls",
+  "b": "Eadburh would say that, wouldn't she? I don't think it's that, but I did see Aldred raising his tolls, and I wonder if that's what's causing the problem. Aldred is raising his tolls, and it may be causing the problem.",
+  "score": 0.714,
+  "run": "H4-s13"
+ },
+ {
+  "a": "Godwin's ale is not selling well this year, Eadburh talks too much by the well.",
+  "b": "Godwin's ale tastes of metal",
+  "score": 0.694,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Godwin the priest is going about it the right way",
+  "b": "Godwin blesses not the well",
+  "score": 0.779,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Grain is scarce, grain is moved",
+  "b": "Ironwork and grain are in short supply",
+  "score": 0.782,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Wilfrith Wanderer drinks every night",
+  "b": "Godwin knows Wilfrith's drinking habits",
+  "score": 0.746,
+  "run": "H4-s13"
+ },
+ {
+  "a": "Godwin's ale is not as strong as it used to be.",
+  "b": "Godwin's ale has a reputation for being good, but the villagers are not thirsty enough this year.",
+  "score": 0.764,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Godwin's ale is twice Wilfrith's value",
+  "b": "Godwin's ale is too expensive.",
+  "score": 0.753,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Edric is worried about grain shipment",
+  "b": "Edric's son looks at grain.",
+  "score": 0.752,
+  "run": "H3-s13"
+ },
+ {
+  "a": "Ceolwulf is not accurately accounting for the salt shipment.",
+  "b": "The steward has argued with Wilfrith about the salt that never arrived.",
+  "score": 0.762,
+  "run": "H3-s13"
+ },
+ {
+  "a": "Godwin's ale is not selling well this year, Eadburh talks too much by the well.",
+  "b": "Godwin's ale has a reputation for being good, but the villagers are not thirsty enough this year.",
+  "score": 0.769,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Hild and Aldred's children are close to Wilfrith Wanderer.",
+  "b": "Hild and Wilfrith walking together",
+  "score": 0.779,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Hild talks to Wigmund, Wilfrith is silent",
+  "b": "Oswin and Wulfric talk about Wilfrith",
+  "score": 0.767,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Wulfric of the reeve's croft is going about it the wrong way",
+  "b": "Wulfric has his own troubles.",
+  "score": 0.842,
+  "run": "H2-s13"
+ },
+ {
+  "a": "The miller's son looks at grain",
+  "b": "Aldred's son looks at grain",
+  "score": 0.874,
+  "run": "H3-s13"
+ },
+ {
+  "a": "Wilfrith Wanderer drinks every night",
+  "b": "Godgifu heard Wilfrith drinking nightly",
+  "score": 0.827,
+  "run": "H4-s13"
+ },
+ {
+  "a": "Wulfric is taking more grain",
+  "b": "Wulfric talks of grain sales",
+  "score": 0.847,
+  "run": "H4-s13"
+ },
+ {
+  "a": "Godwin's priest is trying to deflect attention from his own failures.",
+  "b": "Godwin the priest is going about it the wrong way",
+  "score": 0.867,
+  "run": "H2-s13"
+ },
+ {
+  "a": "He has no quarrel with Wulfhere.",
+  "b": "Wulfric will not be opposed",
+  "score": 0.831,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Godwin brews ale excessively this year",
+  "b": "Godwin brews more, grain problem",
+  "score": 0.849,
+  "run": "H2-s13"
+ },
+ {
+  "a": "The village elder hoards grain",
+  "b": "Beorn of the fen hoarding grain",
+  "score": 0.797,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Godwin receives aid from east",
+  "b": "Godwin seeks to conquer",
+  "score": 0.807,
+  "run": "H2-s13"
+ },
+ {
+  "a": "Godwin's actions will bring ruin",
+  "b": "Godwin's influence is eating away at you.",
+  "score": 0.81,
+  "run": "H2-s13"
+ }
+]
