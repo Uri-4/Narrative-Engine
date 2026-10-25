@@ -92,7 +92,7 @@ async function rallies(sim, cat, people, out, ask = generate) {
   for (const [a, c, , k] of cands) {
     if (done.size >= FACTION.rallyAsk || done.has(k)) continue; done.add(k); asked[`${a.id}|${k}`] = sim.t;
     const r = await ask([{ role: 'user', content: `${a.name}, a villager of Ashwick. Temperament: ${describeDisposition(sim.dispositions[a.id] || {})}.\n${first(a)} holds that ${labelOf(sim, c.id)}.\n\n` +
-      `answer: would ${first(a)}, being who they are, go about gathering those who think as they do, to stand together over it?` }], { format: RALLY, temperature: 0 });
+      `answer: would ${first(a)}, being who they are, go about gathering those who think as they do, to stand together over it?` }], { format: RALLY, temperature: 0, model: MIND.planModel || undefined });   // (the planner, as the other asks in character)
     sim.rallyCalls = (sim.rallyCalls || 0) + 1;
     if (r?.answer !== 'yes' || live(sim).some(f => side(cat, f.core) === k)) continue;
     const o = { kind: 'plan', t: sim.t, by: a.id, with: a.id, move: 'rally' }, what = labelOf(sim, c.id);
