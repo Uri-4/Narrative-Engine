@@ -102,3 +102,5 @@ pulled for the moment: by who, by kind of moment, by meaning; top 6).
 - **The 24 held-out chat cases**: prompt length, seconds a reply, and the sim's extractor (the 3B) on each reply: claims found, and how
   many name someone of the village.
 - Small run first (3 cases each), under timeout.
+
+(Changed before running, 26 Oct, Uri: "emergence comes from decentralized agent nodes, not central code": lookup is by who and by meaning only, no table of what a kind of moment calls for. The planted cases stand; the looks now come in only by meaning.)

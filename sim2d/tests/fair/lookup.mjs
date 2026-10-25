@@ -30,7 +30,7 @@ async function reply(a, text, note, hist, look) {
   const r = look ? await recall(s, cat, a, text, { turns: hist.length / 2 }) : null;
   const sys = chatSystem(s, cat, a, { where: 'by the well', turns: hist.length / 2, recall: look ? r.text : null });
   const t0 = Date.now(), out = await villagerReply(a, sys, hist.map(x => ({ ...x })), text, { note });
-  return { reply: out, chars: sys.length, ms: Date.now() - t0, kept: r?.kept, moment: r?.moment };
+  return { reply: out, chars: sys.length, ms: Date.now() - t0, kept: r?.kept };
 }
 const out = { planted: [], held: [] };
 for (const [a, text, re, what] of planted) for (const look of [false, true]) {
@@ -49,5 +49,5 @@ const arm = look => { const p = out.planted.filter(x => x.look === look), h = ou
   return `${look ? 'lookup ' : 'as now '}: planted right ${p.filter(x => x.ok && !x.what.startsWith('control')).length}/${p.filter(x => !x.what.startsWith('control')).length}, controls clean ${p.filter(x => x.ok && x.what.startsWith('control')).length}/${p.filter(x => x.what.startsWith('control')).length} · ` +
     `prompt ${avg(h, x => x.chars).toFixed(0)} chars, ${(avg(h, x => x.ms) / 1000).toFixed(1)} s a reply · claims ${h.filter(x => x.claim).length}/${h.length}, naming someone ${h.filter(x => x.named).length}`; };
 console.log(arm(false)); console.log(arm(true));
-for (const x of out.planted) console.log(`  ${x.look ? 'L' : '-'} ${x.what.padEnd(22)} ${x.ok ? 'ok ' : 'NO '} ${x.reply.slice(0, 150)}${x.kept ? `  [${x.moment.join(',')}; ${x.kept.join(',')}]` : ''}`);
+for (const x of out.planted) console.log(`  ${x.look ? 'L' : '-'} ${x.what.padEnd(22)} ${x.ok ? 'ok ' : 'NO '} ${x.reply.slice(0, 150)}${x.kept ? `  [${x.kept.join(',')}]` : ''}`);
 writeFileSync(`runs/fair/lookup/qwen-s${SEED}${tiny ? '-tiny' : ''}.json`, JSON.stringify(out, null, 1));
