@@ -161,3 +161,6 @@ The 6 rounds above are spent and seed 13 is used twice, so: more rounds on seed 
 beside the extractor on the same lines. The score is the hand marking (it was the extractor's agreement, which hid the errors that
 matter): 30 lines a round, drawn the same way (seeded), each right / missed / wrong (wrong speaker, a guess or question made a
 fact, a pronoun swapped, a detail invented); score = right - missed - 2 × wrong. "about" right marked apart. At most 6 more rounds.
+- **Result (26 Oct):** hand scores on seed 5 (right − missed − 2 × wrong, of 30): r3 0, r8 −12, r9 −24, r10 −6. Stopped: never under ~10 wrong in 30,
+  against the extractor's 1 in 30 (seed 13). The separate extractor stays; speed is sought by tuning the 4B as extractor instead (job 2 above).
+  Marks: runs/fair/bundle/marks-s5.json, sheets beside it.
