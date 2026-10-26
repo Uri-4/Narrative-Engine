@@ -25,11 +25,18 @@ const FIELDS = { speaker: { type: 'string' }, words: { type: 'string' },
   about: { type: 'string', enum: [...aboutList, 'the lord', 'the steward', 'the village', 'no one'] },
   stance: { type: 'string', enum: ['speaks well of them', 'speaks ill of them', 'neither'] },
   sure: { type: 'string', enum: ['saw it', 'heard it', 'suspects it', 'not said'] },
-  statement: { type: 'string' } };
+  statement: { type: 'string' }, quote: { type: 'string' } };
 const ORDER = F?.order || ['speaker', 'words', 'kind', 'about', 'stance', 'sure', 'statement'];
 const formOf = (A, B) => { const f = F?.ids ? { ...FIELDS, speaker: { type: 'string', enum: [String(A.id), String(B.id)] }, ...(F.ids === 'speaker' ? {} : { about: { type: 'string', enum: [...adults.map(a => String(a.id)), 'the village', 'no one'] } }) } : FIELDS;   // (ids 'speaker': the speaker by ID, about by name)
   return { type: 'object', properties: { lines: { type: 'array', items: { type: 'object', properties: Object.fromEntries(ORDER.map(k => [k, f[k]])), required: ORDER } } }, required: ['lines'] }; };
 const idsText = (A, B) => F?.ids ? `\nThose talking, by ID: ${idText(A)}; ${idText(B)}.` + (F.ids === 'speaker' ? '' : `\nThe village, by ID: ${adults.map(idText).join('; ')}.`) : '';
+// (F.quote, round 9) the claim as the line's own words: copied by the model, checked to be in the line, put in the third person by code
+// ("I" the speaker, "you" the other), as births.js quoted puts the extractor's quotes; not in the line or "none": none
+const third = (q, who, other) => q.replace(/\bI'm\b/gi, `${who} is`).replace(/\bI've\b/gi, `${who} has`).replace(/\bI'll\b/gi, `${who} will`).replace(/\bI'd\b/gi, `${who} would`)
+  .replace(/\bI\b/g, who).replace(/\b(my|My)\b/g, `${who}'s`).replace(/\bme\b/g, who).replace(/\b(you|You)\b/g, other).replace(/\b(your|Your)\b/g, `${other}'s`);
+const norm = t => String(t || '').toLowerCase().replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ').trim();
+const fromQuote = (l, A, B) => { const q = String(l.quote || '').replace(/^["“]|["”]$/g, '').trim(), who = l.speaker, other = [A, B].map(first).find(n => n !== who) || 'the other';
+  return !q || /^none\b/i.test(q) || !norm(l.words).includes(norm(q)) ? 'none' : third(q, who, other); };
 const fromIds = l => F?.ids ? { ...l, speaker: byId[l.speaker] ? first(byId[l.speaker]) : l.speaker, speakerId: l.speaker,
   ...(F.ids === 'speaker' ? {} : { aboutId: l.about, about: byId[l.about] ? `${first(byId[l.about])} (${trade(byId[l.about])})` : l.about }) } : l;
 const FORMTEXT0 = `\n\nAnswer as JSON: "lines", one entry per line, in order. For each: "speaker" (their first name), "words" (what they say, spoken words only), ` +
@@ -54,7 +61,7 @@ for (const [k, m] of meetings.entries()) {
   t0 = Date.now();
   const b = await generate([msgs[0], { ...msgs[1], content: msgs[1].content + FORMTEXT + idsText(m.A, m.B) }], { format: formOf(m.A, m.B), temperature: 0.9, max: 220 * BIRTH.lines });
   const tb = Date.now() - t0;
-  const blines = (b?.lines || []).slice(0, 6).map(fromIds).map(l => ({ ...l, line: `${l.speaker}: ${String(l.words).replace(/\s+/g, ' ').trim()}` }));
+  const blines = (b?.lines || []).slice(0, 6).map(fromIds).map(l => F?.quote ? { ...l, statement: fromQuote(l, m.A, m.B) } : l).map(l => ({ ...l, line: `${l.speaker}: ${String(l.words).replace(/\s+/g, ' ').trim()}` }));
   const xp = plain.length ? await extract(plain) : [], xb = blines.length ? await extract(blines.map(l => l.line)) : [];
   res.push({ k, a: m.A.name, b: m.B.name, topic: m.topic.label || m.topic.question, plain, bundled: blines, xPlain: xp, xBundled: xb, msPlain: tp, msBundled: tb });
   console.log(`${k}: plain ${plain.length} lines ${xp.filter(Boolean).length} claims · bundled ${blines.length} lines ${xb.filter(Boolean).length} claims, form ${blines.filter(l => !/^none\b/i.test(l.statement)).length} statements`);

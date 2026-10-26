@@ -1,0 +1,24 @@
+{
+ "_": "round 9 (26 Oct, after r8: rewriting the claim in the talk's own call mangles it, 14 of 30): the model copies the words that state something, code checks them and puts them in the third person (the extractor's way)",
+ "order": [
+  "speaker",
+  "words",
+  "kind",
+  "sure",
+  "quote",
+  "about",
+  "stance"
+ ],
+ "aboutRoles": true,
+ "kinds": [
+  "something that happened",
+  "blame or suspicion",
+  "a plan of their own",
+  "a feeling or worry",
+  "a question",
+  "a greeting or pleasantry"
+ ],
+ "text": "\n\nAnswer as JSON: \"lines\", one entry for every line of the talk, in order, alternating speakers. For each line, in this order:\n- \"speaker\": the ID of the one speaking, of the two talking\n- \"words\": what they say, spoken words only\n- \"kind\": what sort of line it is, judged from its words\n- \"sure\": did the speaker see it, hear it from someone, or only suspect it\n- \"quote\": copy, exactly as written in \"words\", the part that states something as true (at most 15 words, with its \"I think\", \"perhaps\", \"I heard\", \"not\"); \"none\" for a question, a greeting, a prayer or a wish\n- \"about\": the one the quote is about, by name and trade from the village, or \"the village\", or \"no one\"; only someone the line names or plainly means\n- \"stance\": does the speaker speak well or ill of them",
+ "ids": "speaker",
+ "quote": true
+}
