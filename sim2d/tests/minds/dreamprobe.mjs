@@ -8,7 +8,7 @@ import { generate, LLM } from '../../src/llm.js';
 import { MIND, memText } from '../../src/minds.js';
 import { knownText } from '../../src/ledger.js';
 const d = JSON.parse(readFileSync(process.argv[2], 'utf8'));
-const sim = { t: d.days * 1440, agents: d.agents, mind: d.minds, ledger: d.ledger, secrets: d.secrets, plots: d.plots, factions: d.factions };
+const sim = { t: d.days * 1440, agents: d.agents, mind: d.minds, ledger: d.ledger, secrets: d.secrets, plots: d.plots };
 const SCHEMA = { type: 'object', properties: { ambition: { type: 'string' }, dream: { type: 'string', enum: ['the same', 'changed', 'something else'] }, because: { type: 'string' } }, required: ['ambition', 'dream', 'because'] };
 const n = x => (x || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 let taken = 0, asked = 0;

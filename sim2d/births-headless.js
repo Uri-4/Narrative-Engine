@@ -20,7 +20,6 @@ import { setupProperty } from './src/property.js';
 import { commonText, LEDGER } from './src/ledger.js';
 import { WORLD, createWorld } from './src/world/world.js';
 import { AUTH, registerAuthority, powersText } from './src/authority.js';
-import { FACTION, factionsShown } from './src/factions.js';
 import { LOOKUP } from './src/lookup.js';
 import { CHATSTYLE } from './src/chat.js';
 import { describeDisposition } from './src/dispositions.js';
@@ -79,10 +78,8 @@ if (args.hunger === 'false') MEME.hunger.on = false;
 if ('own-judge' in args) MEME.ownJudge = args['own-judge'] !== 'false';
 if (args.lineage === 'false') MEME.lineage.on = false;
 if (args['front-by']) MEME.frontBy = args['front-by'];
-if (args.rally === 'false') FACTION.rally = false;
-if (args.recruit === 'false') FACTION.recruit = false;   // --recruit=false: the rally question in place of recruit goals (factions.js)
 if (args.lookup === 'false') LOOKUP.on = false;   // --lookup=false: what they know as blocks, not looked up (lookup.js)
-if (args.personal === 'false') MIND.personal = false;   // (minds.js: the thread way, one aim per widely held belief)   // (factions.js: the share gate, not rallies)   // (memes.js lineage: family = lineage + stance, the egregore)
+if (args.personal === 'false') MIND.personal = false;   // (minds.js: the thread way, one aim per widely held belief)   // (memes.js lineage: family = lineage + stance, the egregore)
 // --makers-sampling=<model>: that model with its maker's recommended sampling (qwen3.5's for non-thinking use; tests/fair/PLAN.md)
 if (args['makers-sampling']) LLM.sampleFor = { [args['makers-sampling']]: { temperature: 0.7, top_p: 0.8, top_k: 20, presence_penalty: 1.5, repeat_penalty: 1.0 } };
 // --cache=FILE: model answers kept on disk across runs (llm.js LLM.cache): a rerun of the same seed, or an A/B arm, answers what
@@ -142,9 +139,7 @@ if (args.curious === 'false') CURIOUS.on = false;   // --curious=false: no one c
 if (args.dreams === 'false') DREAM.on = false;   // --dreams=false: no ambitions dreamed (dreams.js)
 // --auth=false: no bladepoint and no powers (authority.js; on with the world)
 if ('auth' in args) AUTH.on = args.auth !== 'false';
-// --factions=false: no factions (factions.js; on with the minds)
 if (args.acting === 'false') MIND.acting = false;   // --acting=false: no acting stage for plots (minds.js planActs)
-if ('factions' in args) FACTION.on = args.factions !== 'false';
 // --food: grain stores, eating, the food-rent, hunger (src/food.js; --martinmas=N to bring the rent day near, for testing)
 if ('food' in args) { FOOD.on = true; if (args.martinmas) FOOD.martinmas = N(args.martinmas); if (args['food-scale']) FOOD.scale = N(args['food-scale']); setupFood(sim); registerFoodDeeds(); }
 // property (src/property.js): the steward's book, coin, purses; with the food (a household's store holds its coin); --property=false: none
@@ -365,9 +360,6 @@ for (let i = 0; i < days * 1440; i++) {
     const lookT0 = Date.now(), traceAt = (LLM.trace || []).length;
     sim._told ||= new Set();
     for (const x of await updateMinds(sim, { seed, cat })) {
-      if (x.faction) {   // (factions.js)
-        log(`   ⚑ ${cat.when(sim.t)} ` + (x.formed ? `a faction forms (${x.faction}): ${x.formed}, ${x.n}` : x.faded ? `faction ${x.faction} fades` : `${name(x.who)} ` + (x.joined ? `joins faction ${x.faction}` : x.left ? `leaves faction ${x.faction}` : x.deposed ? `is deposed as leader of faction ${x.faction}` : x.steppedDown ? `steps down as leader of faction ${x.faction}` : x.split ? `⚡ breaks from faction ${x.split}, leading ${x.faction}` : x.follows != null ? `⚡ follows ${name(x.follows)} into faction ${x.faction}` : `now leads faction ${x.faction}`)));
-        continue; }
       const key = x.who + (x.nudged || x.aim || x.joined || x.against || x.left || x.split || x.follows || (x.dream ? `☾${sim.t}` : ''));
       if (sim._told.has(key)) continue; sim._told.add(key);
       // (dreams.js) ☾ what came to them in the night: new, changed, kept, faded, or not taken (it quoted nothing they'd lived)
@@ -393,9 +385,6 @@ for (let i = 0; i < days * 1440; i++) {
           (p.status === 'over' ? `ended: ${p.ended?.met ? 'met' : p.ended?.how || 'came to nothing'}` : p.vs ? `against ${p.vs}` : p.splitFrom ? `split from ${p.splitFrom}` : 'open');
       }).join('; '));
     }
-    // ═ factions day D HH:MM · f1 "Wulfric's people" (core) lead NAME · 5: A, B… · creed: …; f2 …
-    { const fs = factionsShown(sim); if (fs.length) log(`═ factions ${cat.when(sim.t)} · ` + fs.map(f => `${f.id} "${f.name}" (${f.core}) lead ${f.leader || '-'} · ${f.members.length}: ${f.members.join(', ')}` +
-      (f.quiet ? ` (${f.quiet} keep it quiet)` : '') + (f.forced ? ` (${f.forced} at bladepoint)` : '') + (f.creed.length ? ` · creed: ${f.creed.join('; ')}` : '') + (f.word.length ? ` · the leader's word: ${f.word.join('; ')}` : '') + (f.plot ? ` · from ${f.plot}` : '')).join('; ')); }
     { const tr = (LLM.trace || []).slice(traceAt), sw = tr.filter((m, i) => i && m !== tr[i - 1]).length;
       timing.lookCalls = (timing.lookCalls || 0) + tr.length; timing.lookSwitches = (timing.lookSwitches || 0) + sw;
       if ('timing' in args && tr.length) log(`   ⏱ look ${cat.when(sim.t)}: ${tr.length} calls, ${sw} model switches (${tr.filter((m, i) => !i || m !== tr[i - 1]).map(m => m.split(/[:-]/)[0]).join('→')})`); }
@@ -460,8 +449,8 @@ const lensM = sim.models.find(x => x.def.id === sim.lens) || sim.models[0], held
 for (const e of cat.list()) { const ids = sim.agents.filter(a => !a.gone && lensM.inst.view(a.id, e.topic).dominant === e.id).map(a => a.id); if (ids.length) heldBy[e.id] = ids; }
 writeFileSync(out, JSON.stringify({
   seed, days, args, BIRTH, budget: budget ? budgetReport(budget) : null, appointments: (sim.appointments || []).map(ap => ({ ...ap, place: ap.place.label })), secs: (Date.now() - t0) / 1000, llmStats: LLM.stats, cacheHits: LLM.hits, playTiming: { turns: play.turns || 0, secs: (play.ms || 0) / 1000, simMinutes: play.simMin || 0 }, topics: sim.topics,
-  playerLog, playerInfluence: Object.fromEntries(sim.agents.filter(a => !a.gone && a.role !== 'child').map(a => [a.id, +STANDING.influenceWith(sim, a.id).toFixed(3)])), stanceCalls: sim.stanceCalls || 0, stanceFails: sim.stanceFails || 0, ownJudgeCalls: sim.sameCalls || 0, rallyCalls: sim.rallyCalls || 0, recruitRaised: sim.recruitRaised || 0, recruitJoins: sim.recruitJoins || 0, harmCalls: sim.harmCalls || 0, harmFails: sim.harmFails || 0, personalCalls: sim.personalCalls || 0, personalGoals: sim.personalGoals || null, communal: sim.communal, catalogue: cat.list(), heldBy, talkFam: sim.talkFam || {}, frontBy: MEME.frontBy, lens: lensM.def.id, goneEntries: cat.goneEntries || [], rejected: cat.rejected, talks: cat.talks, holders: H, daily,
-  minds: sim.mind || null, plots: sim.plots || [], factions: sim.factions || [], ideal: sim.ideal || {}, memeCharge: Object.fromEntries(sim.memeCharge || []), attention: sim.attention || {}, tasteLog: sim.tasteLog || [], died: sim.died || 0, latent: [...sim.baseClaims.byId.values()].filter(c => c.latent || c.returned).map(c => ({ id: c.id, label: c.label, topic: c.topic, latent: !!c.latent, latentAt: c.latentAt, lift: c.lift || 0, returned: c.returned || 0 })), threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], coastLog: sim.coastLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [], ledger: sim.ledger || [], secrets: sim.secrets || {}, fond: sim.fond || {}, influence: sim.influence || {},
+  playerLog, playerInfluence: Object.fromEntries(sim.agents.filter(a => !a.gone && a.role !== 'child').map(a => [a.id, +STANDING.influenceWith(sim, a.id).toFixed(3)])), stanceCalls: sim.stanceCalls || 0, stanceFails: sim.stanceFails || 0, ownJudgeCalls: sim.sameCalls || 0, harmCalls: sim.harmCalls || 0, harmFails: sim.harmFails || 0, personalCalls: sim.personalCalls || 0, personalGoals: sim.personalGoals || null, communal: sim.communal, catalogue: cat.list(), heldBy, talkFam: sim.talkFam || {}, frontBy: MEME.frontBy, lens: lensM.def.id, goneEntries: cat.goneEntries || [], rejected: cat.rejected, talks: cat.talks, holders: H, daily,
+  minds: sim.mind || null, plots: sim.plots || [], memeCharge: Object.fromEntries(sim.memeCharge || []), attention: sim.attention || {}, tasteLog: sim.tasteLog || [], died: sim.died || 0, latent: [...sim.baseClaims.byId.values()].filter(c => c.latent || c.returned).map(c => ({ id: c.id, label: c.label, topic: c.topic, latent: !!c.latent, latentAt: c.latentAt, lift: c.lift || 0, returned: c.returned || 0 })), threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], coastLog: sim.coastLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [], ledger: sim.ledger || [], secrets: sim.secrets || {}, fond: sim.fond || {}, influence: sim.influence || {},
   dispositions: sim.dispositions, agents: sim.agents.map(a => ({ id: a.id, name: a.name, role: a.role, family: a.family, gone: a.gone || null, goneAt: a.goneAt ?? null, hp: a.hp })),
   creatures: (sim.creatures || []).map(({ foe, ...c }) => ({ ...c, foe: foe ? foe.id : null })), population: sim.population ? { ...sim.population, sick: Object.keys(sim.population.sick) } : null,
 }, null, 1));

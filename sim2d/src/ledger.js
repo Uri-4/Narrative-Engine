@@ -17,7 +17,7 @@ export const LEDGER = {
                         // relation to the intensity of a plot" (w14: Hild driven out by a plot of 8, known by 13 of 17, not in)
   // (Uri, 21 Oct, "per kind": t2, the lord driven out, known by 9 of ~30, never reached the setting) some things are public by
   // nature: each kind of entry its own bar, the lower of it and the intensity bar above. PLACEHOLDER numbers, Uri's to set
-  kindBar: { death: 0.2, drive_out: 0.25, sickness: 0.3, outcome: 0.4, power: 0.15, 'refused order': 0.4, faction: 0.6 },   // (authority.js: who carries out whose word is setting at 15%, PLACEHOLDER)
+  kindBar: { death: 0.2, drive_out: 0.25, sickness: 0.3, outcome: 0.4, power: 0.15, 'refused order': 0.4 },   // (authority.js: who carries out whose word is setting at 15%, PLACEHOLDER)
   doerSeen: 0.5,   // a killing's or an attack's doer is named in the setting only if this share of adults saw it (Uri: the intrigue). PLACEHOLDER
   tier2Bar: 0.15,  // ...and anything that befalls a tier 2 character (Uri, 21 Oct: "not the lord only: tier 2 characters, the
                    // player too"): one of tier2Roles, or the player ('player'), is in it
@@ -33,7 +33,7 @@ export const LEDGER = {
   noteRecent: 7,
   noteHalf: 1.5,   // days for an entry to count half
   noteKind: { death: 1, kill: 1, attack: 1, steal_grain: 1, drive_out: 1, threaten: 1, raid: 1, raided: 1, 'refused order': 0.9, sickness: 0.7,
-    split: 0.8, faction: 0.8, power: 0.8, 'came to nothing': 0.6, outcome: 0.6, 'gave up': 0.5, confront: 0.6, convince: 0.5, question: 0.5, command: 0.7,
+    split: 0.8, power: 0.8, 'came to nothing': 0.6, outcome: 0.6, 'gave up': 0.5, confront: 0.6, convince: 0.5, question: 0.5, command: 0.7,
     wedding: 0.6, birth: 0.4, spoil: 0.2, judge: 0.9 },   // (judge: a judgment before the village, authority.js, PROPOSED)
   noteDefault: 0.3,
   noteNear: { kin: 1, grudge: 1, fond: 0.5, plot: 0.5 },

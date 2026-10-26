@@ -12,7 +12,6 @@
 //    refused to pay"); who may rightly command stays belief. The same for villagers and the player: after the lord is driven
 //    out, anyone may start giving orders, and the village decides whether to obey.
 // Every number here is a PLACEHOLDER (Uri owns them).
-import { coerce, factionName } from './factions.js';
 import { DEEDS, MIND, mindOf, deedDone, remember, nudge, spreadEvent, when } from './minds.js';
 import { setFact, carry } from './facts.js';
 import { record, know } from './ledger.js';
@@ -163,7 +162,7 @@ export function threaten(sim, by, to, demand) {
     const from = houseOf(sim, to), into = by === 'player' ? null : houseOf(sim, by);
     if (from && from !== into) { const n = from.store * AUTH.grainShare; from.store -= n; if (into) into.store += n; text = `${X} made ${Y} hand over ${n.toFixed(0)} bushels of grain at bladepoint`; }
   }
-  if (yes && kind === 'join' && by !== 'player') { const f = coerce(sim, to, by); if (f) text = `${X} made ${Y}, at bladepoint, side with ${factionName(sim, f)}`; }
+  // (a 'join' at bladepoint put them in the threatener's faction until factions went, 26 Oct; now the deed and the grudge only)
   if (yes && kind === 'obey') {
     // a gatekeeper made to take the threatener's word on a power: the power changes hands, by force
     const pw = powerIn(demand) || (AUTH.powers[Object.keys(AUTH.powers).find(k => AUTH.powers[k].gate === sim.agents[to]?.role)] ? Object.keys(AUTH.powers).find(k => AUTH.powers[k].gate === sim.agents[to]?.role) : null);

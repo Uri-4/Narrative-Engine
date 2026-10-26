@@ -10,7 +10,6 @@ import { chatSystem, toneNote, takeOffence, leftYou, readForce, freshChat } from
 import { tellName } from './pcname.js';
 import { hearChat } from './births.js';
 import { commonText } from './ledger.js';
-import { factionsShown } from './factions.js';
 import { remember, stepWithYou, when } from './minds.js';
 import { whoComes, comeNote, noteCame } from './curiosity.js';
 import { playerForce, AUTH, holderOf } from './authority.js';
@@ -49,7 +48,7 @@ export function playState(sim, cat, n, last) {
   return { turn: n, time: `day ${Math.floor(sim.t / 1440)} ${String(Math.floor(sim.t / 60) % 24).padStart(2, '0')}:${String(sim.t % 60).padStart(2, '0')}`,
     people: sim.agents.filter(a => !a.gone && a.role !== 'child').map(a => `${a.name} (${a.role}), ${whereOf(a)}`),
     setting: commonText(sim), saying: top, plots: live.map(p => `${p.aim} (${Object.keys(p.members).length})`),
-    factions: factionsShown(sim, 'player').map(f => `${f.name}${f.leader ? '' : ' (no leader)'}: ${[f.core, ...f.creed].join('; ')} (${f.members.length})`), attention: sim.attention || {},
+    attention: sim.attention || {},
     overheard: overheard(sim, cat), yours: yourStories(sim, cat), last,
     // (Uri, 24 Oct: the Haiku run, lord of Ashwick and sons) your household and who holds the lord's powers, as anyone would know it
     you: { wife: sim.playerSpouse != null ? sim.agents[sim.playerSpouse]?.name : null, children: sim.agents.filter(a => a.parents?.includes('player') && !a.gone).map(a => `${a.name} (${sexOf(a) === 'm' ? 'son' : 'daughter'})`),

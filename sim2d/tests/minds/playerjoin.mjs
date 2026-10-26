@@ -1,8 +1,7 @@
-// The player may join plots and factions (Uri, 25 Oct). A villager who came to win you over hears your answer in what you say next;
-// a faction has you while the last of your words on its question is a version of its core.   node tests/minds/youjoin.mjs
+// The player may join plots (Uri, 25 Oct; factions went 26 Oct). A villager who came to win you over hears your answer in what you say next.   node tests/minds/youjoin.mjs
 const R = '../../src/';
 const { Sim } = await import(R + 'sim.js'); const { LORE_RICH } = await import(R + 'scenario.js');
-const { MIND, youAnswer, standingOf } = await import(R + 'minds.js'); const { factionsOf, fellows, youHold } = await import(R + 'factions.js');
+const { MIND, youAnswer, standingOf } = await import(R + 'minds.js');
 let fails = 0; const ok = (c, m) => { console.log(`  ${c ? 'ok ' : 'FAIL'}  ${m}`); if (!c) fails++; };
 MIND.on = true;
 const s = new Sim({ seed: 5, scenario: LORE_RICH }); s.lens = 'evidence';
@@ -18,14 +17,4 @@ ask(y, 'drive off the hogs');
 ok(await youAnswer(s, null, y, "No, I won't be part of that.") === 'refused' && !s.plots.some(p => p.player && p.members[y]), 'you say no: refused, not in it');
 ask(y, 'drive off the hogs'); s.t += MIND.youAskWait + 1;
 ok(await youAnswer(s, null, y, 'Aye.') === null, `after ${MIND.youAskWait} minutes the ask has lapsed`);
-// factions: what you hold is what you've said
-const t = { id: 'tf', label: 'Is the steward honest?' }; s.topics.push(t);
-const a = s.addClaim({ id: 'fa', topic: 'tf', label: 'The steward skims the grain', value: 1 }), b = s.addClaim({ id: 'fb', topic: 'tf', label: 'The steward is honest', value: -1 });
-const cat = { entries: new Map([['fa', { id: 'fa' }], ['fb', { id: 'fb' }]]) };
-s.playerClaims = [{ id: 'fa', t: s.t }];
-ok(youHold(s, cat, 'fa'), 'you said its core belief: you hold it');
-s.t += 10; s.playerClaims.push({ id: 'fb', t: s.t });
-ok(!youHold(s, cat, 'fa'), 'you said the other answer since: you no longer do');
-s.factions = [{ id: 'f1', status: 'live', core: 'fa', creed: ['fa'], members: { [x]: { t: 0 } }, player: { t: s.t } }];
-ok(factionsOf(s, 'player').length === 1 && fellows(s, 'player', x), 'a faction with you in it: yours, and its members your fellows');
 console.log(fails ? `${fails} FAILED` : 'all passed'); process.exit(fails ? 1 : 0);

@@ -14,7 +14,7 @@ for (const f of process.argv.slice(2)) {
   for (const e of d.catalogue) {
     n++; const t = resolveEntity(ents, e.label);
     if (!t) { none.push(e.label); continue; }
-    const k = t.id[0] === 'a' ? 'villager' : t.id[0] === 'h' ? 'household' : t.id[0] === 'c' ? 'creature' : t.id[0] === 'f' ? 'faction' : 'setting';
+    const k = t.id[0] === 'a' ? 'villager' : t.id[0] === 'h' ? 'household' : t.id[0] === 'c' ? 'creature' : 'setting';
     (kinds[k] ||= []).push(`${e.label}  [${t.name}]`);
   }
 }
