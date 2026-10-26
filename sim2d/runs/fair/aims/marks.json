@@ -1,0 +1,3 @@
+{"note": "aims test, marked by the rule in tests/fair/PLAN.md, blind (aimsheet.py shuffles arms; key apart). Claude, 26 Oct.",
+ "base-recorded-tune": {"asks": 60, "none": 0, "pass": [18, 34, 44, 46, 57], "passRate": 0.083,
+   "note": "listen/watch/discuss dominate; 2-3 words though 4-10 asked; never 'none' (writes '; none' after an aim); 'Report to the sheriff' (no sheriff)"}}
