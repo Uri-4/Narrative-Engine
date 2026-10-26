@@ -455,6 +455,15 @@ const TRIVIAL_OBJ = /\b(aware|knows?|told|informed|heard|learns?|understands?)\b
 export const TALK_ONLY = /^(go and |go to )?(speak|talk|have a word|chat|ask|tell|complain|mention it)\b(?!.*\b(into|to give|to stop|to pay|to leave|to return)\b)/i;   // ("talk Wulfric into giving grain" is a goal)
 // (MIND.personal) whom to ask, and what each says they mean to do about what they hold
 const PERSONAL = { type: 'object', properties: { aim: { type: 'string' }, needs_others: { type: 'boolean' } }, required: ['aim', 'needs_others'] };
+// what a personal-goal ask is made of (personalLook), as plain strings, and the planner's prompt from them (unchanged from before)
+export function personalFacts(sim, a, c) { const m = mindOf(sim, a.id), dd = sim.dispositions[a.id] || {};
+  return { name: a.name, A: first(a), temperament: describeDisposition(dd), alignment: alignmentText(dd) || '', mood: m.mood?.kind || '', memory: m.memory.length ? memText(sim, m) : '',
+    holds: c.label.replace(/\.$/, ''), people: sim.agents.filter(x => !x.gone && x.role !== 'child' && x.id !== a.id).map(x => x.name) }; }
+export function personalFrom(f) {
+  return [{ role: 'user', content: `${f.name}, a villager of Ashwick. Temperament: ${f.temperament}.${f.alignment ? ' ' + f.alignment : ''}` +
+    (f.mood ? ` Just now ${f.A} is ${f.mood}.` : '') + (f.memory ? `\nWhat has happened to ${f.A} lately: ${f.memory}` : '') +
+    `\n${f.A} holds that ${f.holds}.\n\naim: being who ${f.A} is, what, if anything, does ${f.A} mean to do about it? 4 to 10 words, starting with a verb, ` +
+    `naming whom it is about; or "none" if ${f.A} would let it be. needs_others: does it need several villagers together?` }]; }
 export async function personalLook(sim, opts = {}) {
   const lens = lensOf(sim), asked = (sim.personalAsked ||= {}), cands = [];
   for (const a of sim.agents) {
@@ -471,12 +480,10 @@ export async function personalLook(sim, opts = {}) {
   cands.sort((x, y) => y.drive - x.drive);
   const out = [], seen = new Set(), todo = [];
   for (const x of cands) { if (todo.length >= MIND.personalAsk || seen.has(x.a.id)) continue; seen.add(x.a.id); todo.push(x); asked[`${x.a.id}|${x.c.id}`] = sim.t; }
-  const got = await Promise.all(todo.map(({ a, c }) => { const m = mindOf(sim, a.id), dd = sim.dispositions[a.id] || {};
-    return (opts.generate || generate)([{ role: 'user', content: `${a.name}, a villager of Ashwick. Temperament: ${describeDisposition(dd)}.${alignmentText(dd) ? ' ' + alignmentText(dd) : ''}` +
-      (m.mood ? ` Just now ${first(a)} is ${m.mood.kind}.` : '') + (m.memory.length ? `\nWhat has happened to ${first(a)} lately: ${memText(sim, m)}` : '') +
-      `\n${first(a)} holds that ${c.label.replace(/\.$/, '')}.\n\naim: being who ${first(a)} is, what, if anything, does ${first(a)} mean to do about it? 4 to 10 words, starting with a verb, ` +
-      `naming whom it is about; or "none" if ${first(a)} would let it be. needs_others: does it need several villagers together?` }],
-      { format: PERSONAL, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined }); }));
+  // (26 Oct, the aims test, tests/fair/PLAN.md) each ask's facts, put by personalFrom; recorded with the answer under --case-log
+  const asks = todo.map(({ a, c }) => personalFacts(sim, a, c));
+  const got = await Promise.all(asks.map(f => (opts.generate || generate)(personalFrom(f), { format: PERSONAL, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined })));
+  if (sim.caseLog) asks.forEach((f, k) => sim.caseLog.push({ job: 'personal', t: sim.t, facts: f, answer: got[k] || null }));
   sim.personalCalls = (sim.personalCalls || 0) + todo.length;
   for (const [k, { a, c, t, conviction }] of todo.entries()) {
     const r = got[k], aim = r?.aim?.trim().replace(/\.$/, '').replace(/^to\s+/i, '').replace(/^[A-Z][a-z]+\b/, w => sim.agents.some(o => first(o) === w) ? w : w.toLowerCase());   // (the run: "Confront Wulfric" became "see Confront Wulfric" in setGoal)

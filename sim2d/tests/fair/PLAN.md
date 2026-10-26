@@ -164,3 +164,22 @@ fact, a pronoun swapped, a detail invented); score = right - missed - 2 × wrong
 - **Result (26 Oct):** hand scores on seed 5 (right − missed − 2 × wrong, of 30): r3 0, r8 −12, r9 −24, r10 −6. Stopped: never under ~10 wrong in 30,
   against the extractor's 1 in 30 (seed 13). The separate extractor stays; speed is sought by tuning the 4B as extractor instead (job 2 above).
   Marks: runs/fair/bundle/marks-s5.json, sheets beside it.
+
+## Aims, tested from the ground up (Uri, 26 Oct: "TEST IT BUILD THE TEST FROM THE GROUND UP"). Written before any case is drawn
+Runs give aims no one can act on or rally to: "listen to Hild", "inform Hild" asked of Hild, "discusses match with villagers",
+"inform Beorn, none", "lead the way". Personal goals (minds.js personalLook, the planner model) make most aims now.
+- **The rule, fixed here.** An aim PASSES when it is a change the villager wants in Ashwick that someone could see come about or
+  fail: someone made to do, stop, answer, pay, give back or leave; a name cleared or a wrong exposed; a thing found, got, kept or
+  given; a harm stopped; a match made. It names whom or what it is about, a real villager, household, creature or thing of the
+  village, and is a well-formed phrase of 4 to 10 words starting with a verb. It FAILS when it is only talk (listen, inform, tell,
+  discuss, advise, remind, ask, speak, mention) with no change wanted; when it is about the one who holds it alone ("trust myself");
+  when it names no one and nothing; when it is broken ("discusses match with villagers", "inform Beorn, none"); or when "none"
+  should have been the answer (the belief gives nothing to do). Uri's anchors: "go get some work done" fails; "drive wild hogs
+  away", "clear Osgyth's name" pass.
+- **Cases.** Every personal-goal ask in fresh runs (--case-log records its facts and the answer): 1 day, seeds 5 7 13 (tuning) and
+  17 21 (held-out, drawn and frozen now, not read until the end), the recruit branch as pinned, fixed voicing.
+- **Marking.** Each aim marked pass / fail by the rule, blind (which prompt made it hidden), by Claude; Uri spot-checks 15.
+  Also counted: "none" answers, and aims dropped by the sim's own filters (VAGUE_AIM, grounded).
+- **Baseline** = the current prompt on all cases. Then at most 6 rounds on the tuning cases; the chosen prompt run once on the
+  held-out cases. Score = passing aims ÷ asks, with fails of the "broken" kind reported apart.
+- **Also checked in code, not by the model:** a recruiter or planner sending "convince" to the one their aim is about.
