@@ -187,7 +187,7 @@ export const PROMPTS = {
   // (26 Oct, the 4B tuned for everything, tests/fair/PLAN.md) the talk's facts apart from how they are put: dialogueFacts gathers
   // them (plain strings, so a run can record them: sim.caseLog), dialogueFrom puts them as the 3B's prompt; prompts4b.js its own
   dialogue: (sim, A, B, topic, kind, who_) => { const f = dialogueFacts(sim, A, B, topic, kind, who_); sim.caseLog?.push({ job: 'talk', t: sim.t, facts: f });
-    return (P4B.on(LLM.model) && P4B.talk ? P4B.talk : dialogueFrom)(f); },
+    return (P4B.on(LLM.voiceModel || LLM.model) && P4B.talk ? P4B.talk : dialogueFrom)(f); },   // (the voice's own prompt)
   // turn by turn: the model is ONE villager, sees only their own temperament and beliefs, the other's name
   // and job, and the conversation so far
   turn: (sim, me, other, topic, kind, who_, sofar) => [

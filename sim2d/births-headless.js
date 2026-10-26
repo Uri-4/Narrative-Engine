@@ -6,6 +6,7 @@
 // so spread settings can be compared on identical births in seconds. Model params, e.g.
 // --evidence.sharpness=1 --mog.floor=0.3. Needs Ollama on :11434 unless replaying.
 const STANDING = await import('./src/standing.js'), MINDS_FOR_LOG = await import('./src/minds.js');
+import { P4B } from './src/prompts4b.js';
 import { fromOldIds } from './src/playerid.js';
 import { Sim, defaultParams } from './src/sim.js';
 import { SCENARIO, BLANK, EMPTY, EMPTY_RICH, LORE_RICH, LORE_SMALL } from './src/scenario.js';
@@ -70,7 +71,8 @@ if (args.side === 'false') BIRTH.side = false;
 if (args['judge-model']) LLM.judgeModel = args['judge-model'];   // e.g. qwen2.5:7b for extraction and checks
 if (args['embed-gpu']) LLM.embedCpu = false;   // embeddings on the card, the old way (llm.js)
 if (args.affinity != null) LLM.affinityS = N(args.affinity);   // 0: calls in arrival order whatever the model, the old way (llm.js)
-if (args['voice-model']) LLM.voiceModel = args['voice-model'];
+if (args['voice-model']) LLM.voiceModel = args['voice-model'];   // --voice-model=qwen3.5:4b: the talk voiced by the 4B on its own prompt and sampling (prompts4b.js); extraction stays
+if (LLM.voiceModel && P4B.on(LLM.voiceModel)) LLM.sampleFor = { ...(LLM.sampleFor || {}), [LLM.voiceModel]: P4B.talkSampling };
 if (args.model) LLM.model = args.model;   // --model=<m>: the model for all the 3B's work (voicing, extraction, the small checks); the planner stays MIND.planModel
 if (args['chat-style']) CHATSTYLE.v = args['chat-style'];   // --chat-style=q: the player-chat prompt written for qwen3.5 (chat.js)
 // --hunger=false: no news hunger (memes.js MEME.hunger); --own-judge: one story or two is each holder's own judgement (MEME.ownJudge, a test)

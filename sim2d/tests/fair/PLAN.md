@@ -212,3 +212,13 @@ extractor takes that name who did what to whom or who needs what: 3B 9/107, 4B r
   Lines as asked over 48: 3B 39, r0 39, r4 36; the 4B's misses are a line or two short or long with turns right, the 3B's
   are empty talks, "You:" speakers, stray marks. The 4B r2 repeat once copied the prompt's own words into speech ("(but part of
   them wonders whether..."): watch for it in runs. Sheets, keys and marks in runs/fair/talk4b/sheets/.
+
+## 4B voice as the default? (Uri, 26 Oct: "if 4b leads to more goals it becomes default"). Written before the runs
+- **Arms**, the recruit branch as committed, no player, fixed voicing (no --budget), the 7B planning, the 3B extracting and
+  doing the small checks in both: **3B voice** (today's default) and **4B voice** (--voice-model=qwen3.5:4b: prompts4b-talk.js,
+  the tuned round 4, its makers' sampling). Seeds 5 7 13 17 21, 2 days each, --case-log on (the cases also serve the stage-2
+  story test).
+- **Measure**: goals set (all kinds, from the run file), goals per event (chaintrace's measure), plots formed and their members;
+  and the chains read for both arms on two seeds, not scored on headlines alone.
+- **Rule**: the 4B voice becomes the default if, summed over the five seeds, it sets more goals AND its goals per event is no
+  lower; a seed-by-seed split is reported beside it. A tie or a split verdict goes to Uri.
