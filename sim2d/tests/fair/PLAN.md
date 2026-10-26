@@ -205,3 +205,10 @@ extractor takes that name who did what to whom or who needs what: 3B 9/107, 4B r
 - **At most 6 rounds**; the chosen prompt run once on the held-out talks, with the 3B there too. Laptop GPU via ashwick-gpu,
   voicing all talks first and extracting after (no model swaps between).
 - Prompts state stances, never hints ("might let it slip"); secrets stay never said outright.
+- **Result (26 Oct).** Tuning, 24 seed-5 talks, A − O: 3B 8, r0 18, r1 18 (guards missed), r2 25 (repeat: 17, guards
+  missed: one round moves about ±4 by chance), r3 guards missed (third person 5, not marked), r4 24 (O 1, guards held well).
+  Stopped at r4: rounds were inside the noise. Chosen **r4**. Held out, 48 talks (seeds 13, 21), run once, marked blind together:
+  3B A 19 / O 4 = **15**; 4B r0 39 / 9 = **30**; 4B r4 47 / 8 = **39**. Seed 21's talks give little to anyone (3B 2, r4 8).
+  Lines as asked over 48: 3B 39, r0 39, r4 36; the 4B's misses are a line or two short or long with turns right, the 3B's
+  are empty talks, "You:" speakers, stray marks. The 4B r2 repeat once copied the prompt's own words into speech ("(but part of
+  them wonders whether..."): watch for it in runs. Sheets, keys and marks in runs/fair/talk4b/sheets/.
