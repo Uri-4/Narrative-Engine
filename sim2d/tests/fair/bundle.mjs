@@ -16,6 +16,10 @@ const meetings = Array.from({ length: tiny ? 3 : 24 }, () => { const A = adults[
 const SAMPLE = /qwen3/.test(model) ? { temperature: 0.7, top_p: 0.8, top_k: 20, presence_penalty: 1.5, repeat_penalty: 1.0 } : null;
 const who_ = i => person(s, i), names = adults.map(first);
 const aboutList = F?.aboutRoles ? adults.map(a => `${first(a)} (${a.role === 'farmer' ? 'farmer' : a.role})`) : names;
+// (F.ids, Uri 26 Oct: the form is given the speaker's ID and those present, and picks an ID, not a name) speaker: one of the two
+// present; about: a villager's ID; mapped back to first names after
+const trade = a => a.role === 'farmer' ? 'farmer' : a.role, idText = a => `${a.id} = ${first(a)} (${trade(a)})`;
+const byId = Object.fromEntries(adults.map(a => [String(a.id), a]));
 const FIELDS = { speaker: { type: 'string' }, words: { type: 'string' },
   kind: { type: 'string', enum: F?.kinds || ['news of something that happened', 'an accusation or suspicion', 'a plan of their own', 'a feeling or worry', 'a question', 'nothing new'] },
   about: { type: 'string', enum: [...aboutList, 'the lord', 'the steward', 'the village', 'no one'] },
@@ -23,7 +27,11 @@ const FIELDS = { speaker: { type: 'string' }, words: { type: 'string' },
   sure: { type: 'string', enum: ['saw it', 'heard it', 'suspects it', 'not said'] },
   statement: { type: 'string' } };
 const ORDER = F?.order || ['speaker', 'words', 'kind', 'about', 'stance', 'sure', 'statement'];
-const FORM = { type: 'object', properties: { lines: { type: 'array', items: { type: 'object', properties: Object.fromEntries(ORDER.map(k => [k, FIELDS[k]])), required: ORDER } } }, required: ['lines'] };
+const formOf = (A, B) => { const f = F?.ids ? { ...FIELDS, speaker: { type: 'string', enum: [String(A.id), String(B.id)] }, about: { type: 'string', enum: [...adults.map(a => String(a.id)), 'the village', 'no one'] } } : FIELDS;
+  return { type: 'object', properties: { lines: { type: 'array', items: { type: 'object', properties: Object.fromEntries(ORDER.map(k => [k, f[k]])), required: ORDER } } }, required: ['lines'] }; };
+const idsText = (A, B) => F?.ids ? `\nThose talking, by ID: ${idText(A)}; ${idText(B)}.\nThe village, by ID: ${adults.map(idText).join('; ')}.` : '';
+const fromIds = l => F?.ids ? { ...l, speaker: byId[l.speaker] ? first(byId[l.speaker]) : l.speaker, speakerId: l.speaker, aboutId: l.about,
+  about: byId[l.about] ? `${first(byId[l.about])} (${trade(byId[l.about])})` : l.about } : l;
 const FORMTEXT0 = `\n\nAnswer as JSON: "lines", one entry per line, in order. For each: "speaker" (their first name), "words" (what they say, spoken words only), ` +
   `and the line's form: "kind" (what the line is), "about" (whom it is about, a name from the village, or "no one"), "stance" (toward them), "sure" ` +
   `(how the speaker knows it), "statement" (what the line says is true, as one short plain sentence, or "none").`;
@@ -44,9 +52,9 @@ for (const [k, m] of meetings.entries()) {
   let t0 = Date.now();
   const plain = noPlain ? [] : parse(await generate(msgs, { temperature: 0.9, max: 80 * BIRTH.lines }), m.A, m.B), tp = Date.now() - t0;
   t0 = Date.now();
-  const b = await generate([msgs[0], { ...msgs[1], content: msgs[1].content + FORMTEXT }], { format: FORM, temperature: 0.9, max: 220 * BIRTH.lines });
+  const b = await generate([msgs[0], { ...msgs[1], content: msgs[1].content + FORMTEXT + idsText(m.A, m.B) }], { format: formOf(m.A, m.B), temperature: 0.9, max: 220 * BIRTH.lines });
   const tb = Date.now() - t0;
-  const blines = (b?.lines || []).slice(0, 6).map(l => ({ ...l, line: `${l.speaker}: ${String(l.words).replace(/\s+/g, ' ').trim()}` }));
+  const blines = (b?.lines || []).slice(0, 6).map(fromIds).map(l => ({ ...l, line: `${l.speaker}: ${String(l.words).replace(/\s+/g, ' ').trim()}` }));
   const xp = plain.length ? await extract(plain) : [], xb = blines.length ? await extract(blines.map(l => l.line)) : [];
   res.push({ k, a: m.A.name, b: m.B.name, topic: m.topic.label || m.topic.question, plain, bundled: blines, xPlain: xp, xBundled: xb, msPlain: tp, msBundled: tb });
   console.log(`${k}: plain ${plain.length} lines ${xp.filter(Boolean).length} claims · bundled ${blines.length} lines ${xb.filter(Boolean).length} claims, form ${blines.filter(l => !/^none\b/i.test(l.statement)).length} statements`);
