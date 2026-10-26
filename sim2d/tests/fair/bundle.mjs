@@ -27,11 +27,11 @@ const FIELDS = { speaker: { type: 'string' }, words: { type: 'string' },
   sure: { type: 'string', enum: ['saw it', 'heard it', 'suspects it', 'not said'] },
   statement: { type: 'string' } };
 const ORDER = F?.order || ['speaker', 'words', 'kind', 'about', 'stance', 'sure', 'statement'];
-const formOf = (A, B) => { const f = F?.ids ? { ...FIELDS, speaker: { type: 'string', enum: [String(A.id), String(B.id)] }, about: { type: 'string', enum: [...adults.map(a => String(a.id)), 'the village', 'no one'] } } : FIELDS;
+const formOf = (A, B) => { const f = F?.ids ? { ...FIELDS, speaker: { type: 'string', enum: [String(A.id), String(B.id)] }, ...(F.ids === 'speaker' ? {} : { about: { type: 'string', enum: [...adults.map(a => String(a.id)), 'the village', 'no one'] } }) } : FIELDS;   // (ids 'speaker': the speaker by ID, about by name)
   return { type: 'object', properties: { lines: { type: 'array', items: { type: 'object', properties: Object.fromEntries(ORDER.map(k => [k, f[k]])), required: ORDER } } }, required: ['lines'] }; };
-const idsText = (A, B) => F?.ids ? `\nThose talking, by ID: ${idText(A)}; ${idText(B)}.\nThe village, by ID: ${adults.map(idText).join('; ')}.` : '';
-const fromIds = l => F?.ids ? { ...l, speaker: byId[l.speaker] ? first(byId[l.speaker]) : l.speaker, speakerId: l.speaker, aboutId: l.about,
-  about: byId[l.about] ? `${first(byId[l.about])} (${trade(byId[l.about])})` : l.about } : l;
+const idsText = (A, B) => F?.ids ? `\nThose talking, by ID: ${idText(A)}; ${idText(B)}.` + (F.ids === 'speaker' ? '' : `\nThe village, by ID: ${adults.map(idText).join('; ')}.`) : '';
+const fromIds = l => F?.ids ? { ...l, speaker: byId[l.speaker] ? first(byId[l.speaker]) : l.speaker, speakerId: l.speaker,
+  ...(F.ids === 'speaker' ? {} : { aboutId: l.about, about: byId[l.about] ? `${first(byId[l.about])} (${trade(byId[l.about])})` : l.about }) } : l;
 const FORMTEXT0 = `\n\nAnswer as JSON: "lines", one entry per line, in order. For each: "speaker" (their first name), "words" (what they say, spoken words only), ` +
   `and the line's form: "kind" (what the line is), "about" (whom it is about, a name from the village, or "no one"), "stance" (toward them), "sure" ` +
   `(how the speaker knows it), "statement" (what the line says is true, as one short plain sentence, or "none").`;

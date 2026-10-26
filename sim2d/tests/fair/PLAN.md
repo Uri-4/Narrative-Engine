@@ -155,3 +155,9 @@ new question, the meme family judge, helpsTarget. Player chat already has its ow
   and the 4B with the 7B planning. Goals per event (chaintrace), family-branch spread and faction sizes (branches.mjs), the top
   story's share of talk, seconds a reply; and the run records read, as the Chronicles were.
 - n = 1 a seed: a gap smaller than the spread across seeds is noise, and is reported as such.
+
+## The bundled form, more rounds (Uri, 26 Oct: "keep refining bundling"). Written before running
+The 6 rounds above are spent and seed 13 is used twice, so: more rounds on seed 5 (r8 on), held out on seed 21, run once at the end
+beside the extractor on the same lines. The score is the hand marking (it was the extractor's agreement, which hid the errors that
+matter): 30 lines a round, drawn the same way (seeded), each right / missed / wrong (wrong speaker, a guess or question made a
+fact, a pronoun swapped, a detail invented); score = right - missed - 2 × wrong. "about" right marked apart. At most 6 more rounds.
