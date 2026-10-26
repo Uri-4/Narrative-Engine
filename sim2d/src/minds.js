@@ -12,7 +12,7 @@
 // conversations toward the question their goal grew from. Each villager's part is kept in their own memory (the lines
 // thoughts() adds to their private lore); only a plotline's overall points will go into the setting, once it acts.
 // PLACEHOLDER thresholds and words: what counts as strong, how fast things fade, the mood words, are the designer's call.
-import { generate, embed } from './llm.js';
+import { generate, embed, LLM } from './llm.js';
 import { makeRng, hashSeed } from './rng.js';
 import { record, know, hearLedger, knownText } from './ledger.js';
 import { mentionsName, PCNAME } from './pcname.js';
@@ -34,6 +34,7 @@ import { dreamNight, ambitionText } from './dreams.js';
 // (a setting from the environment when run under node; none in the browser, where `process` doesn't exist: the lab didn't load from
 // 21 Oct, ba02f10, to the 22 Oct sweep)
 const env = k => typeof process !== 'undefined' ? process.env[k] : undefined;
+import { P4B } from './prompts4b.js';
 import { FACTION, factionLook, factionText, fellows, factionName, recruitFaction, sideHolders, joinRecruit } from './factions.js';
 import { factsText } from './facts.js';
 import { readMeeting } from './appointments.js';
@@ -389,7 +390,7 @@ export const READ = { type: 'object', properties: {
   wants_done: { type: 'string' },
   plainly_angry: { type: 'boolean' }, plainly_afraid: { type: 'boolean' }, plainly_grieving: { type: 'boolean' } },
   required: ['plan_quote', 'aim', 'needs_others', 'wants_done', 'plainly_angry', 'plainly_afraid', 'plainly_grieving'] };
-export const readPrompt = (name, lines) => [{ role: 'user', content: `What ${name}, a villager, said in a conversation:\n${lines.join('\n')}\n\n` +
+export const readPrompt = (name, lines) => P4B.on(LLM.model) && P4B.read ? P4B.read(name, lines) : [{ role: 'user', content: `What ${name}, a villager, said in a conversation:\n${lines.join('\n')}\n\n` +
   `plan_quote: copy the words where ${name} says what THEY will do or want to do ("I'll...", "I mean to...", "meet me...", "let's go..."), or "" if there are none. ` +
   `Telling others what they ought to think or be careful of is not a plan.\n` +
   `aim: that plan in at most 8 words, starting with a verb; "" if plan_quote is "".\n` +
@@ -980,7 +981,7 @@ function obstaclesText(sim, id) {
   }
   return out.join('; ');
 }
-export function planFreePrompt(sim, id) {
+export function planFreeFacts(sim, id) {
   const a = sim.agents[id], m = mindOf(sim, id), g = m.goal, plot = g.plot && sim.plots.find(p => p.id === g.plot);
   const lens = lensOf(sim), names = i => sim.agents[i].name, lead = plot && starterOf(plot) === id, A = first(a);
   const adults = sim.agents.filter(x => !x.gone && x.role !== 'child' && x.id !== id);
@@ -995,31 +996,44 @@ export function planFreePrompt(sim, id) {
   const member = i => `${names(i)}${doubt.includes(names(i)) ? ' (doubts how you go about it)' : ''}`;
   const nature = [alignmentText(sim.dispositions[id]), sanityText(sim, a)].filter(Boolean).join(' ');
   const mine = (m.moves || []).slice(-2), kinds = MIND.targets?.(sim) || [];
-  const line = (k, x) => x ? `- ${k}: ${x}\n` : '';
+  const L = [];   // [label, value], in order; empty values are left out when put
+  const line = (k, x) => (L.push([k, x || '']), '');
+  line('Nature', nature); line('Temperament', describeDisposition(sim.dispositions[id] || {}));
+  line('Mood', m.mood && m.mood.strength >= 0.3 ? `${m.mood.strength > 0.7 ? 'deeply ' : ''}${m.mood.kind}` : '');
+  line(lead ? 'Leads a group that wants' : 'Wants', g.aim); line('Why', whyText(g)); line('Working toward now', g.objective);
+  if (lead) line('The group, who follow your lead', withMe.map(member).join('; '));
+  else if (plot && withMe.length) { line(`In a group led by ${names(starterOf(plot))}, with`, withMe.filter(i => i !== starterOf(plot)).map(names).join(', ') || 'no one else');
+    if (plot.doubts?.[id]) line('You doubt', `how ${names(starterOf(plot))} goes about it`); }
+  if (g.group && !withMe.length) line('With you', 'no one yet; this needs others');
+  if (plot?.status === 'acting') line('Under way; done together so far', (plot.did || []).map(d => timed(`On ${when(d.t)} ${d.step.replace(/^./, c => c.toLowerCase())}, with ${d.with.map(k => first(sim.agents[k])).join(' and ')}`, sim.t)).join('; '));
+  line('Who or what could stop it, as far as you know', obstaclesText(sim, id));
+  line('Think as you do, not with you', same.join(', ')); line('Refused to join', refused.join(', '));
+  line('Asked lately, no answer yet', asked.join(', ')); line('Think otherwise', other.join(', '));
+  line('What you want from life', ambitionText(sim, a).replace(/^What you want from life: (to )?/, '').replace(/\.$/, ''));   // (dreams.js)
+  line('What has happened', memText(sim, m)); line('Also known', knownText(sim, id));
+  line('Household', sim.foodText?.(a, true)); line('Grudge', sim.authText?.(a));
+  line('Your last two steps', mine.length === 2 && mine[0] === mine[1] ? `both "${mine[0]}"` : '');
+  line('Last plan, which the village could not play out', g.unplayable);
+  return { now: nowText(sim.t), people: adults.map(x => `${x.name} (${x.role === 'farmer' ? 'farmer' : x.role})`).join('; '), animals: kinds.join(', '),
+    you: youHere(sim) ? YOU_NAME : '', gone: goneText(sim), food: hungry(sim, id) && sim.foodPublic ? sim.foodPublic() : '',
+    name: a.name, role: a.role === 'farmer' ? 'a farmer' : `the ${a.role}`, A, aim: g.aim, lead: !!lead, rows: L };
+}
+// (26 Oct, the 4B tuned for everything) the planner's facts (planFreeFacts, recorded in a run's case log) put as the 7B's prompt;
+// prompts4b.js its own
+export function planFreePrompt(sim, id) { const f = planFreeFacts(sim, id); sim.caseLog?.push({ job: 'plan', t: sim.t, who: id, facts: f });
+  return (P4B.on(MIND.planModel) && P4B.plan ? P4B.plan : planFreeFrom)(f); }
+export function planFreeFrom(f) {
+  const A = f.A, lead = f.lead, line = (k, x) => x ? `- ${k}: ${x}\n` : '';
   return [{ role: 'user', content:
     `You plan for a simulation of a medieval village. This is not a conversation: you decide what one person does, not what they say.\n\n` +
-    `THE VILLAGE\nNow: ${nowText(sim.t)}.\nAshwick. Only what is in Ashwick exists: its people, their households, grain, land and goods, and the animals about it. ` +
+    `THE VILLAGE\nNow: ${f.now}.\nAshwick. Only what is in Ashwick exists: its people, their households, grain, land and goods, and the animals about it. ` +
     `There is no town, market, court or help from outside to go to or send for.\n` +
-    `People: ${adults.map(x => `${x.name} (${x.role === 'farmer' ? 'farmer' : x.role})`).join('; ')}.\n` +
-    (kinds.length ? `Animals: ${kinds.join(', ')}.\n` : '') + (youHere(sim) ? `Also in Ashwick: ${YOU_NAME}, not of the village.\n` : '') +
-    (goneText(sim) ? `Gone from Ashwick for good: ${goneText(sim)}.\n` : '') + (hungry(sim, id) && sim.foodPublic ? `${sim.foodPublic()}\n` : '') +
-    `\n${a.name.toUpperCase()}, ${a.role === 'farmer' ? 'a farmer' : `the ${a.role}`} (written to ${A}: "you" means ${A})\n` +
-    line('Nature', nature) + line('Temperament', describeDisposition(sim.dispositions[id] || {})) +
-    line('Mood', m.mood && m.mood.strength >= 0.3 ? `${m.mood.strength > 0.7 ? 'deeply ' : ''}${m.mood.kind}` : '') +
-    line(lead ? 'Leads a group that wants' : 'Wants', g.aim) + line('Why', whyText(g)) + line('Working toward now', g.objective) +
-    (lead ? line('The group, who follow your lead', withMe.map(member).join('; ')) : plot && withMe.length ? line(`In a group led by ${names(starterOf(plot))}, with`, withMe.filter(i => i !== starterOf(plot)).map(names).join(', ') || 'no one else') +
-      (plot.doubts?.[id] ? line('You doubt', `how ${names(starterOf(plot))} goes about it`) : '') : '') +
-    (g.group && !withMe.length ? line('With you', 'no one yet; this needs others') : '') +
-    (plot?.status === 'acting' ? line('Under way; done together so far', (plot.did || []).map(d => timed(`On ${when(d.t)} ${d.step.replace(/^./, c => c.toLowerCase())}, with ${d.with.map(k => first(sim.agents[k])).join(' and ')}`, sim.t)).join('; ')) : '') +
-    line('Who or what could stop it, as far as you know', obstaclesText(sim, id)) +
-    line('Think as you do, not with you', same.join(', ')) + line('Refused to join', refused.join(', ')) +
-    line('Asked lately, no answer yet', asked.join(', ')) + line('Think otherwise', other.join(', ')) +
-    line('What you want from life', ambitionText(sim, a).replace(/^What you want from life: (to )?/, '').replace(/\.$/, '')) +   // (dreams.js)
-    line('What has happened', memText(sim, m)) + line('Also known', knownText(sim, id)) +
-    line('Household', sim.foodText?.(a, true)) + line('Grudge', sim.authText?.(a)) +
-    line('Your last two steps', mine.length === 2 && mine[0] === mine[1] ? `both "${mine[0]}"` : '') +
-    line('Last plan, which the village could not play out', g.unplayable) +
-    `\nTASK\nDecide what ${A} does next toward: ${g.aim}. It must be:\n` +   // (the aim again, where the 7B reads it: Saethryth, fed, planned on the village's shortage when she meant to clear a name)
+    `People: ${f.people}.\n` +
+    (f.animals ? `Animals: ${f.animals}.\n` : '') + (f.you ? `Also in Ashwick: ${f.you}, not of the village.\n` : '') +
+    (f.gone ? `Gone from Ashwick for good: ${f.gone}.\n` : '') + (f.food ? `${f.food}\n` : '') +
+    `\n${f.name.toUpperCase()}, ${f.role} (written to ${A}: "you" means ${A})\n` +
+    f.rows.map(([k, x]) => line(k, x)).join('') +
+    `\nTASK\nDecide what ${A} does next toward: ${f.aim}. It must be:\n` +   // (the aim again, where the 7B reads it: Saethryth, fed, planned on the village's shortage when she meant to clear a name)
     `- one plain thing ${A} can do now, in Ashwick, to or with someone or something named above;\n` +
     `- something the simulation can play out: going to someone to talk with them, or doing something to someone or something here.\n` +
     (lead ? `${A} leads the group. To have a member do something, ${A} goes to them and tells them; what they do then is theirs. ` +

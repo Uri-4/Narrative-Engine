@@ -119,6 +119,9 @@ for (const [k, v] of Object.entries(args)) {
 // --blank: no starting claims, everything has to come out of conversation
 const sim = new Sim({ seed, scenario: 'lore-small' in args ? LORE_SMALL : 'lore' in args ? LORE_RICH : 'rich' in args ? EMPTY_RICH : 'empty' in args ? EMPTY : 'blank' in args ? BLANK : SCENARIO, params, rngSalt: args.salt || '',
   pop: { households: N(args.households) || 0, adults: N(args.adults) || 0 } });   // --households=N --adults=N
+// --case-log: the facts of each talk and plan prompt (births.js dialogueFacts, minds.js planFreeFacts) to runs/<out>-cases.jsonl,
+// the cases the 4B's own prompts are tuned on (tests/fair/PLAN.md, 26 Oct)
+if ('case-log' in args) sim.caseLog = [];
 if (args.exitDays !== undefined) sim.exitDays = N(args.exitDays);   // 0 = beliefs never leave
 if ('plan-log' in args) sim.planCalls = [];   // (--plan-log: every planner call, saved with what came of it: savePlans)
 if (args.communal !== undefined) sim.communalShare = N(args.communal);   // share of villagers that makes a belief communal
@@ -449,6 +452,7 @@ function savePlans(out) {
 function save() {
 mkdirSync('runs', { recursive: true });
 savePlans(outPath());
+if (sim.caseLog) writeFileSync(outPath().replace(/\.json$/, '-cases.jsonl'), sim.caseLog.map(x => JSON.stringify(x)).join('\n') + '\n');
 const out = outPath();
 const H = cat.holders();
 // (Uri, 26 Oct: shared belief and membership per family branch) who holds each sentence, under the lens: its question's dominant

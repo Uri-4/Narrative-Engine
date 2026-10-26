@@ -14,6 +14,7 @@ import { generate, WORLD, LLM } from './llm.js';
 import { describeDisposition, alignmentText } from './dispositions.js';
 import { overlap, closestTopic, stems, Meaning, Dups } from './catalogue.js';
 import { embed } from './llm.js';
+import { P4B } from './prompts4b.js';
 import { loreOf, peopleText } from './lore.js';
 import { kinText, ageVoice, householdWord, oe } from './village.js';
 import { nameLine } from './pcname.js';
@@ -152,30 +153,42 @@ export const BIRTH = {
 // ---------- prompts ----------
 // Every prompt the pipeline sends is built here, so the bench can show the exact text before anything runs.
 export const showPrompt = messages => messages.map(m => `[${m.role}]\n${m.content}`).join('\n\n');
+// what a talk's prompt is made of (PROMPTS.dialogue), as plain strings
+export function dialogueFacts(sim, A, B, topic, kind, who_) {
+  // what A came to B for, if this talk is a step of A's plan (minds.js stepNow gives A the same, in their own part)
+  const stepOf = (sim, A, B) => { const st = MIND.on && sim.mind?.[A.id]?.goal?.step; return st?.status === 'open' && st.person === B.id ? st.text.replace(/^./, c => c.toLowerCase()).replace(/\.$/, '') : ''; };
+  const part = (me, other) => ({ name: first(me), who: who_(me.id), thoughts: BIRTH.thoughts ? thoughts(sim, me) : '', retell: BIRTH.retell ? retellText(sim, me) : '',
+    nameLine: nameLine(sim, me.id), mind: [mindText(sim, me), stepNow(sim, me, other)].filter(Boolean).join(' '), age: ageVoice(me.age) });
+  return { world: world(sim), A: part(A, B), B: part(B, A), aName: A.name, bName: B.name, told: !BIRTH.retell && BIRTH.hearsay ? hearsay(sim, topic) : '',
+    step: stepOf(sim, A, B), place: PLACE[kind] || 'in the village', topic: topicWords(topic), lines: stepOf(sim, A, B) ? BIRTH.stepLines : BIRTH.lines, nudge: !!BIRTH.nudge };
+}
+export function dialogueFrom(f) {
+  const part = p => [`── ${p.name}'s own mind ("you" here is ${p.name}) ──`, `You are ${p.who}`,
+    p.thoughts ? `On your mind, privately: ${p.thoughts} Never say this outright; let it shape what you say, what you notice and whom you blame.` : '',
+    p.retell, p.nameLine, p.mind, p.age].filter(Boolean).join('\n');
+  const A = f.A.name, B = f.B.name;
+  return [
+    { role: 'system', content: `${f.world}\n\nYou write what two villagers say to each other, each from their own mind only. Output only the spoken lines, each as "Name: words". No narration, no stage directions.` },
+    { role: 'user', content: `${part(f.A)}\n\n${part(f.B)}\n\n` + (f.told ? `${f.told} Either may take this up, add to it, twist it, or push back on it, as suits them.\n\n` : '') +
+      // (G1, 25 Oct: Wynflaed came to Hild to ask for a loan of grain and they gossiped about Aldred; the purpose was one line in her
+      // part, the talk told to be about the question) a talk one of them came for is about what they came for; what the other
+      // says back is theirs
+      (f.step ? `${f.aName} has come to ${f.bName} ${f.place} to ${f.step}. ${A} opens with it, plainly; ${B} answers as ${B} would, and they talk it out. `
+        : `${f.aName} and ${f.bName} meet ${f.place} and talk about ${f.topic}. `) +
+      `Write exactly ${f.lines} lines, alternating, starting with ${A}. Each speaks to the other as "you", never about them in the third person, ` +
+      `and knows only their own mind above, not the other's. Each line is one or two short sentences of plain speech, as someone of their age and temperament, ` +
+      `from what they hold, reacting to what the other just said. ` + (f.step ? '' : `Talk about particular people and things: what they saw, heard or suspect of someone, not general sayings about life. ` +
+      `They may guess at a cause or blame someone, if it suits them.` + (f.nudge ? ` Neither just repeats what they already hold; if a thought of their own comes to them, they say it.` : '')) },
+  ];
+}
+
 export const PROMPTS = {
   // one call writes the whole talk (BIRTH.turns 'one-shot'; rewritten 22 Oct, the speed audit, to carry everything the
   // turn-by-turn prompt gives each speaker): each one's own part, in their own "you", then the talk
-  dialogue: (sim, A, B, topic, kind, who_) => {
-    // what A came to B for, if this talk is a step of A's plan (minds.js stepNow gives A the same, in their own part)
-    const stepOf = (sim, A, B) => { const st = MIND.on && sim.mind?.[A.id]?.goal?.step; return st?.status === 'open' && st.person === B.id ? st.text.replace(/^./, c => c.toLowerCase()).replace(/\.$/, '') : ''; };
-    const part = (me, other) => [`── ${first(me)}'s own mind ("you" here is ${first(me)}) ──`, `You are ${who_(me.id)}`,
-      BIRTH.thoughts ? `On your mind, privately: ${thoughts(sim, me)} Never say this outright; let it shape what you say, what you notice and whom you blame.` : '',
-      BIRTH.retell ? retellText(sim, me) : '', nameLine(sim, me.id), [mindText(sim, me), stepNow(sim, me, other)].filter(Boolean).join(' '), ageVoice(me.age)].filter(Boolean).join('\n');
-    const told = !BIRTH.retell && BIRTH.hearsay ? hearsay(sim, topic) : '';
-    return [
-      { role: 'system', content: `${world(sim)}\n\nYou write what two villagers say to each other, each from their own mind only. Output only the spoken lines, each as "Name: words". No narration, no stage directions.` },
-      { role: 'user', content: `${part(A, B)}\n\n${part(B, A)}\n\n` + (told ? `${told} Either may take this up, add to it, twist it, or push back on it, as suits them.\n\n` : '') +
-        // (G1, 25 Oct: Wynflaed came to Hild to ask for a loan of grain and they gossiped about Aldred; the purpose was one line in her
-        // part, the talk told to be about the question) a talk one of them came for is about what they came for; what the other
-        // says back is theirs
-        (stepOf(sim, A, B) ? `${A.name} has come to ${B.name} ${PLACE[kind] || 'in the village'} to ${stepOf(sim, A, B)}. ${first(A)} opens with it, plainly; ${first(B)} answers as ${first(B)} would, and they talk it out. `
-          : `${A.name} and ${B.name} meet ${PLACE[kind] || 'in the village'} and talk about ${topicWords(topic)}. `) +
-        `Write exactly ${stepOf(sim, A, B) ? BIRTH.stepLines : BIRTH.lines} lines, alternating, starting with ${first(A)}. Each speaks to the other as "you", never about them in the third person, ` +
-        `and knows only their own mind above, not the other's. Each line is one or two short sentences of plain speech, as someone of their age and temperament, ` +
-        `from what they hold, reacting to what the other just said. ` + (stepOf(sim, A, B) ? '' : `Talk about particular people and things: what they saw, heard or suspect of someone, not general sayings about life. ` +
-        `They may guess at a cause or blame someone, if it suits them.` + (BIRTH.nudge ? ` Neither just repeats what they already hold; if a thought of their own comes to them, they say it.` : '')) },
-    ];
-  },
+  // (26 Oct, the 4B tuned for everything, tests/fair/PLAN.md) the talk's facts apart from how they are put: dialogueFacts gathers
+  // them (plain strings, so a run can record them: sim.caseLog), dialogueFrom puts them as the 3B's prompt; prompts4b.js its own
+  dialogue: (sim, A, B, topic, kind, who_) => { const f = dialogueFacts(sim, A, B, topic, kind, who_); sim.caseLog?.push({ job: 'talk', t: sim.t, facts: f });
+    return (P4B.on(LLM.model) && P4B.talk ? P4B.talk : dialogueFrom)(f); },
   // turn by turn: the model is ONE villager, sees only their own temperament and beliefs, the other's name
   // and job, and the conversation so far
   turn: (sim, me, other, topic, kind, who_, sofar) => [
@@ -214,7 +227,7 @@ export const PROMPTS = {
     `\n\nAnswer with exactly ${dialogue.split('\n').length} numbered lines, one per line of the conversation, and nothing else:\n` +
     dialogue.split('\n').map((_, i) => `${i + 1}. <statement, or none>`).join('\n') }],
   // BIRTH.quote: the same, but each statement after the words of the line that say it
-  extractQuote: dialogue => BIRTH.claimPrompt === 'plain' ? [{ role: 'user', content:
+  extractQuote: dialogue => P4B.on(LLM.model) && P4B.extract ? P4B.extract(dialogue) : BIRTH.claimPrompt === 'plain' ? [{ role: 'user', content:
     `A conversation in a medieval village, line by line:\n${dialogue.split('\n').map((l, i) => `${i + 1}. ${l}`).join('\n')}\n\n` +
     `For every line: what does it say is true? First copy the words of the line that say it, then say it as one sentence in your own words, naming who. ` +
     `If it says nothing is true, write none.\n\nAnswer with exactly ${dialogue.split('\n').length} numbered lines and nothing else:\n` +
