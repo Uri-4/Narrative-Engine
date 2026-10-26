@@ -183,3 +183,12 @@ Runs give aims no one can act on or rally to: "listen to Hild", "inform Hild" as
 - **Baseline** = the current prompt on all cases. Then at most 6 rounds on the tuning cases; the chosen prompt run once on the
   held-out cases. Score = passing aims ÷ asks, with fails of the "broken" kind reported apart.
 - **Also checked in code, not by the model:** a recruiter or planner sending "convince" to the one their aim is about.
+- **Result (26 Oct).** Right = passing aims + correct "none"s, out of asks (correct nones counted from r3 on, re-applied to every
+  round). Tuning, 60 asks: old prompt (7B) 5; r1 7B 35 / 4B 25; r2 34 / 31; r3 (read the belief first) 24 / 29; r4 (act at all?
+  "mostly no") under 15 both, nones on nearly everything; r5 (same, asked neutrally) 29 / 27; r6 (worked examples) 25 / 30, blame
+  halved but talk aims back and examples copied. Chosen: **r2**. Held-out, 39 asks, run once: old prompt 3, **r2 7B 14**, r2 4B 8.
+  Verdict: r2 is a real gain over the old prompt (about 8% to 36% held out) but not good. The 4B is not fit for this job (27 of 38
+  held-out aims blame someone for a wrong the belief never names). What is left is mostly not the prompt: no round moved unfounded
+  blame below 11/60, and many held beliefs are fragments with nothing in them to act on ("More about their lord's ways than he's
+  letting on", "Hild might know something"); both models answer "none" to almost none of them. Marks and sheets in
+  runs/fair/aims/; Uri's 15 in runs/fair/aims/spotcheck-uri.txt.

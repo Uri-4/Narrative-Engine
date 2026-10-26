@@ -1,3 +1,56 @@
-{"note": "aims test, marked by the rule in tests/fair/PLAN.md, blind (aimsheet.py shuffles arms; key apart). Claude, 26 Oct.",
- "base-recorded-tune": {"asks": 60, "none": 0, "pass": [18, 34, 44, 46, 57], "passRate": 0.083,
-   "note": "listen/watch/discuss dominate; 2-3 words though 4-10 asked; never 'none' (writes '; none' after an aim); 'Report to the sheriff' (no sheriff)"}}
+{
+ "note": "aims test, marked by the rule in tests/fair/PLAN.md, blind (aimsheet.py shuffles arms; key apart). Claude, 26 Oct.",
+ "base-recorded-tune": {
+  "asks": 60,
+  "none": 0,
+  "pass": [
+   18,
+   34,
+   44,
+   46,
+   57
+  ],
+  "passRate": 0.083,
+  "note": "listen/watch/discuss dominate; 2-3 words though 4-10 asked; never 'none' (writes '; none' after an aim); 'Report to the sheriff' (no sheriff)"
+ },
+ "r1": {
+  "note": "blind, 7B and 4B mixed; codes P pass U unfounded T talk N no-one B broken S self L long V vague; 3 words allowed (Uri anchor \"clear Osgyth's name\")",
+  "r1-7b": {
+   "asks": 60,
+   "pass": 34,
+   "U": 18,
+   "V": 2,
+   "N": 4,
+   "T": 1,
+   "none": 1
+  },
+  "r1-4b": {
+   "asks": 60,
+   "pass": 23,
+   "U": 29,
+   "B": 3,
+   "S": 1,
+   "L": 1,
+   "none": 3
+  }
+ },
+ "scoring": "right = passing aims + correct nones, out of asks (correct nones added from r3 on, applied to every round)",
+ "right": {
+  "base-7b": "5/60",
+  "r1-7b": "35/60",
+  "r1-4b": "25/60",
+  "r2-7b": "34/60",
+  "r2-4b": "31/60",
+  "r3-7b": "24/60",
+  "r3-4b": "29/60",
+  "r4": "<=15/60 both (56 and 60 nones)",
+  "r5-7b": "29/60",
+  "r5-4b": "27/60",
+  "r6-7b": "25/60",
+  "r6-4b": "30/60",
+  "held-base-7b": "3/39",
+  "held-r2-7b": "14/39",
+  "held-r2-4b": "8/39"
+ },
+ "chosen": "r2"
+}

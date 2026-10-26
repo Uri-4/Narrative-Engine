@@ -1,0 +1,61 @@
+Spot check: 15 held-out aims (seeds 17, 21), drawn at random, with my blind mark. Mark each agree / disagree.
+
+Tostig of the fen holds: Hild might be right to be concerned, but also suspects there's more to the situation than Aldred's pride
+   aim: make Aldred answer for what he has done
+   my mark: fail: blames for a wrong not held
+
+Edric of the cottages holds: Wild hogs rooted up Aldred the smith's strip of the fields
+   aim: listen to Hild
+   my mark: fail: only talk
+
+Tova of the ash farm holds: Aldred the smith has been asking Hild the alewife about Wilfrith
+   aim: make Aldred answer for his wrong
+   my mark: fail: blames for a wrong not held
+
+Aldred the smith holds: There is more to the dispute between the steward and Wilfrith Wanderer than just the salt shortage
+   aim: make the steward answer for the wrong done to Wilfrith Wanderer
+   my mark: pass
+
+Werburh of the reed-beds holds: Godgifu is suggesting that Hild might know something about the traders' situation because she has heard it from someone who has connections to the traders
+   aim: Make Hild answer
+   my mark: fail: only talk
+
+Oswin of the marsh holds: Oswin has been to the alehouse and heard Hild talking to one of the traders
+   aim: listen to Hild
+   my mark: fail: only talk
+
+Bebba Ordgar's wife holds: Bebba is suspicious that Leofrun drinks ale from traders, possibly because she can't afford it
+   aim: Watch Leofrun closely
+   my mark: fail: only talk
+
+Oswin of the marsh holds: More about their lord's ways than he's letting on
+   aim: Watch and wait
+   my mark: fail: only talk
+
+Hild the alewife holds: Hild has not heard anything specific about Wilfrith Wanderer, only that he has been in the village for a week
+   aim: listen to Aldred
+   my mark: fail: only talk
+
+Eadmund of the reed-beds holds: Aldred the smith has been asking Hild the alewife about Wilfrith
+   aim: watch Aldred
+   my mark: fail: only talk
+
+Beorn of the fen holds: One of the traders might be behind the trouble, and she's concerned about saying something that might be overheard
+   aim: listen and observe
+   my mark: fail: only talk
+
+Beorn of the fen holds: Beorn has been to the alehouse with Hild and likely heard something
+   aim: Make the priest listen.
+   my mark: fail: only talk
+
+Wynflaed Wulfstan's wife holds: Aldred the smith has been asking Hild the alewife about Wilfrith
+   aim: listen to Hild; none
+   my mark: fail: broken
+
+Wulfric of the fen holds: Wilfrith Wanderer confronted Aldred the smith about group's intentions
+   aim: listen to Hild
+   my mark: fail: only talk
+
+Leofrun Beorn's wife holds: Beorn has seen one of the lord's men with a scar on his cheek, implying that the lord's men are untrustworthy
+   aim: Confront Beorn about it; none.
+   my mark: fail: broken
