@@ -22,6 +22,7 @@ import { WORLD, createWorld } from './src/world/world.js';
 import { AUTH, registerAuthority, powersText } from './src/authority.js';
 import { FACTION, factionsShown } from './src/factions.js';
 import { LOOKUP } from './src/lookup.js';
+import { CHATSTYLE } from './src/chat.js';
 import { describeDisposition } from './src/dispositions.js';
 import { makeRng, hashSeed } from './src/rng.js';
 import { MOVE } from './src/village.js';
@@ -71,6 +72,8 @@ if (args['judge-model']) LLM.judgeModel = args['judge-model'];   // e.g. qwen2.5
 if (args['embed-gpu']) LLM.embedCpu = false;   // embeddings on the card, the old way (llm.js)
 if (args.affinity != null) LLM.affinityS = N(args.affinity);   // 0: calls in arrival order whatever the model, the old way (llm.js)
 if (args['voice-model']) LLM.voiceModel = args['voice-model'];
+if (args.model) LLM.model = args.model;   // --model=<m>: the model for all the 3B's work (voicing, extraction, the small checks); the planner stays MIND.planModel
+if (args['chat-style']) CHATSTYLE.v = args['chat-style'];   // --chat-style=q: the player-chat prompt written for qwen3.5 (chat.js)
 // --hunger=false: no news hunger (memes.js MEME.hunger); --own-judge: one story or two is each holder's own judgement (MEME.ownJudge, a test)
 if (args.hunger === 'false') MEME.hunger.on = false;
 if ('own-judge' in args) MEME.ownJudge = args['own-judge'] !== 'false';
