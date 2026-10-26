@@ -780,7 +780,7 @@ async function checkClaims(sim, cat, rec, raw, A, B, who_, opts) {
       const heard = cand.with ?? (cand.by === A.id ? B.id : A.id);
       if (BIRTH.hearSaid && cand.claim && ['born', 'duplicate', 'restated'].includes(cand.outcome) && cand.by !== 'player' && typeof heard === 'number' && sim.baseClaims.get(cand.claim))
         sim.whisper(heard, cand.claim, BIRTH.heardStrength * (cand.gossip === false ? 0.5 : 1) * (isLord(sim.agents[cand.by]) ? 1 + LORD.heft : 1)   // (the lord's word lands harder: lord.js)
-          * (MEME.on ? pull(chargeOf(sim, cand.claim)) * (1 + MEME.attention * Math.log1p(attentionOf(sim, cat, cand.claim))) * moodPull(sim, cand.by) : 1), 'heard said');   // (charge, attention, the teller's mood: memes.js)
+          * (MEME.on ? pull(chargeOf(sim, cand.claim)) * (1 + MEME.attention * Math.log1p(attentionOf(sim, cat, cand.claim))) * moodPull(sim, cand.by) : 1), 'heard said', cand.by);   // (charge, attention, the teller's mood: memes.js)
     }
   }
   // the talk's headline outcome is its best candidate's
@@ -1007,7 +1007,7 @@ export async function settleFamilies(sim, cat) {
         await finish(sim, cat, p.rec, cand, p.x, p.near, p.who, p.A, p.B, p.who_, { seed: BIRTH.seed + i }); }
       const heard = cand.with ?? (cand.by === p.A.id ? p.B.id : p.A.id);   // (the listener heard it said, as at the talk: checkClaims)
       if (BIRTH.hearSaid && cand.claim && ['born', 'duplicate', 'restated'].includes(cand.outcome) && cand.by !== 'player' && typeof heard === 'number' && sim.baseClaims.get(cand.claim))
-        sim.whisper(heard, cand.claim, BIRTH.heardStrength * (isLord(sim.agents[cand.by]) ? 1 + LORD.heft : 1) * pull(chargeOf(sim, cand.claim)), 'heard said');
+        sim.whisper(heard, cand.claim, BIRTH.heardStrength * (isLord(sim.agents[cand.by]) ? 1 + LORD.heft : 1) * pull(chargeOf(sim, cand.claim)), 'heard said', cand.by);
       out.push(cand);
     }
     await chargeLook(sim, cat);
@@ -1105,7 +1105,7 @@ async function finish(sim, cat, rec, cand, x, near, who, A, B, who_, opts) {
       origin: { kind: 'player', t: rec.t, by: 'player', with: partner.id, excerpt: theirLines } });
     if (cand.child) { e.family = cand.child.family; e.parent = cand.child.parent; e.rel = cand.child.rel; }
     tagTarget(sim, e);
-    sim.whisper(partner.id, e.id, tellStrength(sim, partner.id) * (strength ? BIRTH.dullStrength : 1), 'told by you'); (sim.playerClaims ||= []).push({ id: e.id, t: sim.t });   // (what you hold, as you've said it)
+    sim.whisper(partner.id, e.id, tellStrength(sim, partner.id) * (strength ? BIRTH.dullStrength : 1), 'told by you', 'player'); (sim.playerClaims ||= []).push({ id: e.id, t: sim.t });   // (what you hold, as you've said it)
     cand.outcome = 'born'; cand.claim = e.id;
     return cand;
   }
@@ -1144,7 +1144,7 @@ function reinvent(sim, cat, cand, entry, why) {
     // A story you tell more than once is one you're pursuing: it counts as gossip, at full strength (the user's call).
     entry.toldByYou = (entry.toldByYou || (entry.origin.by === 'player' ? 1 : 0)) + 1;
     if (entry.toldByYou >= 2) { entry.pursued = true; cand.pursued = true; }
-    sim.whisper(cand.with, entry.id, tellStrength(sim, cand.with) * (entry.pursued ? 1.5 : 1), 'told by you'); (sim.playerClaims ||= []).push({ id: entry.id, t: sim.t });
+    sim.whisper(cand.with, entry.id, tellStrength(sim, cand.with) * (entry.pursued ? 1.5 : 1), 'told by you', 'player'); (sim.playerClaims ||= []).push({ id: entry.id, t: sim.t });
     cand.outcome = 'duplicate';
     return cand;
   }

@@ -12,6 +12,7 @@
 // conversations toward the question their goal grew from. Each villager's part is kept in their own memory (the lines
 // thoughts() adds to their private lore); only a plotline's overall points will go into the setting, once it acts.
 // PLACEHOLDER thresholds and words: what counts as strong, how fast things fade, the mood words, are the designer's call.
+import { seemWith, seemAgainst, storyOf, seemText } from './heard.js';
 import { generate, embed, LLM } from './llm.js';
 import { makeRng, hashSeed } from './rng.js';
 import { record, know, hearLedger, knownText } from './ledger.js';
@@ -454,7 +455,8 @@ const PERSONAL = { type: 'object', properties: { aim: { type: 'string' }, needs_
 // what a personal-goal ask is made of (personalLook), as plain strings, and the planner's prompt from them (unchanged from before)
 export function personalFacts(sim, a, c) { const m = mindOf(sim, a.id), dd = sim.dispositions[a.id] || {};
   return { name: a.name, A: first(a), temperament: describeDisposition(dd), alignment: alignmentText(dd) || '', mood: m.mood?.kind || '', memory: m.memory.length ? memText(sim, m) : '',
-    holds: c.label.replace(/\.$/, ''), people: sim.agents.filter(x => !x.gone && x.role !== 'child' && x.id !== a.id).map(x => x.name) }; }
+    holds: c.label.replace(/\.$/, ''), people: sim.agents.filter(x => !x.gone && x.role !== 'child' && x.id !== a.id).map(x => x.name),
+    story: storyOf(sim, a.id, c.id), seem: seemText(sim, a.id, c.id, 'it') }; }   // (heard.js: how they came to it, who seems to hold it too)
 export function personalFrom(f) {
   return [{ role: 'user', content: `${f.name}, a villager of Ashwick. Temperament: ${f.temperament}.${f.alignment ? ' ' + f.alignment : ''}` +
     (f.mood ? ` Just now ${f.A} is ${f.mood}.` : '') + (f.memory ? `\nWhat has happened to ${f.A} lately: ${f.memory}` : '') +
@@ -893,8 +895,10 @@ export function planPrompt(sim, id) {
   const adults = sim.agents.filter(x => !x.gone && x.role !== 'child' && x.id !== id);
   const withMe = plot ? Object.keys(plot.members).map(Number).filter(i => i !== id) : [];
   const v = g.topic ? lens.inst.view(id, g.topic) : null;
-  const same = g.topic ? adults.filter(x => !withMe.includes(x.id) && lens.inst.view(x.id, g.topic).dominant === v?.dominant).map(x => x.name) : [];
-  const other = g.topic ? adults.filter(x => { const d = lens.inst.view(x.id, g.topic).dominant; return d && d !== v?.dominant; }).map(x => x.name) : [];
+  // (Uri, 26 Oct: learned, not known) who seems to hold as they do, and who otherwise: from what each told them (heard.js)
+  const held = g.from ?? v?.dominant, ids = new Set(adults.map(x => x.id));
+  const same = held != null ? seemWith(sim, id, held).filter(x => ids.has(x.id) && !withMe.includes(x.id)).map(x => names(x.id)) : [];
+  const other = held != null ? seemAgainst(sim, id, held).filter(x => ids.has(x.id)).map(x => names(x.id)) : [];
   const refused = plot ? Object.entries(plot.refused || {}).map(([i]) => names(+i)) : [];
   const asked = Object.entries(m.asked || {}).filter(([, t]) => sim.t - t < 1440).map(([i]) => names(+i));
   const people = adults.map(x => `${x.name} (${x.role === 'farmer' ? 'farmer' : x.role})`).join('; ');
@@ -902,11 +906,11 @@ export function planPrompt(sim, id) {
     `What you want to come about: ${g.aim}.` + (whyText(g) ? ` Why: ${whyText(g)}.` : '') + '\n' +
     (g.objective ? `What you are working toward now: ${g.objective}.\n` : '') +
     (withMe.length ? `With you: ${withMe.map(names).join(', ')}.\n` : '') +
-    (same.length ? `Think as you do, but not with you yet: ${same.join(', ')}.\n` : '') +
+    (same.length ? `Seem to think as you do, but not with you yet: ${same.join(', ')}.\n` : '') +
     (refused.length ? `Refused to join: ${refused.join(', ')}.\n` : '') +
     (plot && Object.keys(plot.doubts || {}).length ? `With you but doubting how you go about it: ${Object.keys(plot.doubts).map(i => names(+i)).join(', ')}.\n` : '') +
     (asked.length ? `Asked lately, no answer yet (leave them a while): ${asked.join(', ')}.\n` : '') +
-    (other.length ? `Think otherwise: ${other.join(', ')}.\n` : '') +
+    (other.length ? `Seem to think otherwise: ${other.join(', ')}.\n` : '') +
     (ambitionText(sim, a) ? `${ambitionText(sim, a)}\n` : '') +   // (dreams.js)
     (m.memory.length ? `What has happened so far: ${memText(sim, m)}\n` : '') +
     ((m.moves || []).slice(-2).length === 2 && m.moves.at(-1) === m.moves.at(-2) ? `Your last two steps were both "${m.moves.at(-1)}": unless it is plainly working, try another way.\n` : '') +
@@ -917,7 +921,7 @@ export function planPrompt(sim, id) {
     // (alone only: with the push at fewer than 3, the planner chose "convince" every time, even with a deed to hand)
     (g.group && withMe.length < 1 ? `This needs others, and you have no one with you: ` +
       `unless something more pressing has happened, your next step is to convince someone to join you` +
-      (same.length ? `, best one of those who think as you do` : `, someone who isn't against you and hasn't refused`) + ` (not someone already with you).\n` : '') +
+      (same.length ? `, best one of those who seem to think as you do` : `, someone who isn't against you and hasn't refused`) + ` (not someone already with you).\n` : '') +
     (Object.keys(DEEDS).length ? `Talk is not the only way: when talking has done what it can, or the matter is a deed, not a word, choose a deed.\n` : '') +
     `Choose your next step, one of:\n${Object.entries(movesNow(sim, id)).map(([k, t]) => `- ${k}: ${t}`).join('\n')}\n` +
     `person: who or what it is aimed at (a name from the villagers${youHere(sim) ? `, or ${YOU_NAME}` : ''}${(MIND.targets?.(sim) || []).length ? `, or one of: ${MIND.targets(sim).join(', ')}` : ''}, or "none"); the move must be the one the step is: ` +
@@ -966,8 +970,10 @@ export function planFreeFacts(sim, id) {
   const adults = sim.agents.filter(x => !x.gone && x.role !== 'child' && x.id !== id);
   const withMe = plot ? Object.keys(plot.members).map(Number).filter(i => i !== id && !sim.agents[i].gone) : [];
   const v = g.topic ? lens.inst.view(id, g.topic) : null;
-  const same = g.topic ? adults.filter(x => !withMe.includes(x.id) && lens.inst.view(x.id, g.topic).dominant === v?.dominant).map(x => x.name) : [];
-  const other = g.topic ? adults.filter(x => { const d = lens.inst.view(x.id, g.topic).dominant; return d && d !== v?.dominant; }).map(x => x.name) : [];
+  // (Uri, 26 Oct: learned, not known) who seems to hold as they do, and who otherwise: from what each told them (heard.js)
+  const held = g.from ?? v?.dominant, ids = new Set(adults.map(x => x.id));
+  const same = held != null ? seemWith(sim, id, held).filter(x => ids.has(x.id) && !withMe.includes(x.id)).map(x => names(x.id)) : [];
+  const other = held != null ? seemAgainst(sim, id, held).filter(x => ids.has(x.id)).map(x => names(x.id)) : [];
   const refused = plot ? Object.keys(plot.refused || {}).map(i => names(+i)) : [], doubt = plot ? Object.keys(plot.doubts || {}).map(i => names(+i)) : [];
   const asked = Object.entries(m.asked || {}).filter(([, t]) => sim.t - t < 1440).map(([i]) => names(+i));
   const member = i => `${names(i)}${doubt.includes(names(i)) ? ' (doubts how you go about it)' : ''}`;
@@ -984,8 +990,8 @@ export function planFreeFacts(sim, id) {
   if (g.group && !withMe.length) line('With you', 'no one yet; this needs others');
   if (plot?.status === 'acting') line('Under way; done together so far', (plot.did || []).map(d => timed(`On ${when(d.t)} ${d.step.replace(/^./, c => c.toLowerCase())}, with ${d.with.map(k => first(sim.agents[k])).join(' and ')}`, sim.t)).join('; '));
   line('Who or what could stop it, as far as you know', obstaclesText(sim, id));
-  line('Think as you do, not with you', same.join(', ')); line('Refused to join', refused.join(', '));
-  line('Asked lately, no answer yet', asked.join(', ')); line('Think otherwise', other.join(', '));
+  line('Seem to think as you do, not with you', same.join(', ')); line('Refused to join', refused.join(', '));
+  line('Asked lately, no answer yet', asked.join(', ')); line('Seem to think otherwise', other.join(', '));
   line('What you want from life', ambitionText(sim, a).replace(/^What you want from life: (to )?/, '').replace(/\.$/, ''));   // (dreams.js)
   line('What has happened', memText(sim, m)); line('Also known', knownText(sim, id));
   line('Household', sim.foodText?.(a, true)); line('Grudge', sim.authText?.(a));
@@ -1695,7 +1701,7 @@ export function slips(sim, rec) {
     if (!hit) continue;
     const [topic, sec] = hit, x = y === rec.a ? rec.b : rec.a, e = sim.ledger?.find(l => l.id === sec.entry);
     delete sim.secrets[y][topic];
-    if (e && sim.agents[x]) { know(e, x, 'was told', sim.t, sim); sim.whisper(x, sec.claim, MIND.newsWitness, 'was told'); }
+    if (e && sim.agents[x]) { know(e, x, 'was told', sim.t, sim); sim.whisper(x, sec.claim, MIND.newsWitness, 'was told', y); }
     remember(sim, y, `On ${when(sim.t)} you let slip to ${sim.agents[x]?.name || 'the stranger'}: ${sec.text}.`);
     if (sim.agents[x]) remember(sim, x, `On ${when(sim.t)} ${sim.agents[y].name} let slip: ${sec.text}.`);
     out.push({ who: y, to: x, secret: sec.text });

@@ -1,5 +1,6 @@
 // Ties the village (encounter stream) to every belief model at once.
 // All models consume the identical encounters, so differences between them are the model, not luck.
+import { noteTold } from './heard.js';
 import { fadeFamiliar, noteMeetings } from './familiar.js';
 import { makeRng, hashSeed } from './rng.js';
 import { parseMap } from './map.js';
@@ -133,12 +134,13 @@ export class Sim {
     return c;
   }
 
-  whisper(agentId, claimId, strength = 1, note = 'whisper') {
+  whisper(agentId, claimId, strength = 1, note = 'whisper', from = null) {
     // (news hunger) what's said to them in talk lands harder on a hungry listener, and counts as heard
     if (/said|told by/.test(note)) { strength *= 1 + MEME.hunger.uptake * hungerOf(this, agentId); noteHeard(this, agentId); }
     strength *= this.whisperBoost?.(agentId, claimId) ?? 1;   // (pcname.js: beliefs about the stranger, by name, in those who know it)
     for (const m of this.models) m.inst.seed(agentId, m.claims.get(claimId), strength);
     this.pushLog({ t: this.t, kind: note, listener: agentId, claim: claimId });
+    noteTold(this, agentId, claimId, note, from);   // (who told them what: heard.js)
     if (this.t > 0) this.marks.push({ t: this.t, claim: claimId, note });
   }
 
@@ -166,8 +168,9 @@ export class Sim {
         // a secret (minds.js keepSecret) is never passed on: its keeper doesn't speak their view on its question
         // (news hunger: what the listener heard, counted under the rule watched)
         const lens = m.def.id === (this.lens || this.models[0].def.id);
-        if (!this.secrets?.[e.speaker]?.[e.topic] && m.inst.exchange(e.speaker, e.listener, e.topic) && lens) noteHeard(this, e.listener);
-        if (e.mutual && !this.secrets?.[e.listener]?.[e.topic] && m.inst.exchange(e.listener, e.speaker, e.topic) && lens) noteHeard(this, e.speaker);
+        // (heard.js: what passed, from whom, kept for the lens's own exchange; the evidence model returns the story told)
+        if (!this.secrets?.[e.speaker]?.[e.topic]) { const r = m.inst.exchange(e.speaker, e.listener, e.topic); if (r && lens) { noteHeard(this, e.listener); if (typeof r === 'string') noteTold(this, e.listener, r, 'math', e.speaker); } }
+        if (e.mutual && !this.secrets?.[e.listener]?.[e.topic]) { const r = m.inst.exchange(e.listener, e.speaker, e.topic); if (r && lens) { noteHeard(this, e.speaker); if (typeof r === 'string') noteTold(this, e.speaker, r, 'math', e.listener); } }
       }
       this.pushLog(e);
       this.onEncounter?.(e);

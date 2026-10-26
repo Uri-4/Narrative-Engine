@@ -24,7 +24,7 @@ export function tellName(sim, cat, a, name) {
     Object.assign(P, { name, claim: e.id, told: {} });
   }
   P.told[a.id] = true;
-  sim.whisper(a.id, P.claim, 2, 'told by you');
+  sim.whisper(a.id, P.claim, 2, 'told by you', 'player');
   // beliefs naming X take hold more strongly in whoever knows X is the stranger
   sim.whisperBoost = (id, cid) => mentionsName(sim, sim.baseClaims.get(cid)?.label) && cid !== P.claim && knowsName(sim, id) ? PCNAME.strength : 1;
 }
