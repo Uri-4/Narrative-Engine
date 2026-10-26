@@ -59,7 +59,7 @@ for (const [k, m] of meetings.entries()) {
   let t0 = Date.now();
   const plain = noPlain ? [] : parse(await generate(msgs, { temperature: 0.9, max: 80 * BIRTH.lines }), m.A, m.B), tp = Date.now() - t0;
   t0 = Date.now();
-  const b = await generate([msgs[0], { ...msgs[1], content: msgs[1].content + FORMTEXT + idsText(m.A, m.B) }], { format: formOf(m.A, m.B), temperature: 0.9, max: 220 * BIRTH.lines });
+  const b = await generate([msgs[0], { ...msgs[1], content: msgs[1].content + FORMTEXT + idsText(m.A, m.B) }], { format: formOf(m.A, m.B), temperature: F?.temperature ?? 0.9, max: 220 * BIRTH.lines });
   const tb = Date.now() - t0;
   const blines = (b?.lines || []).slice(0, 6).map(fromIds).map(l => F?.quote ? { ...l, statement: fromQuote(l, m.A, m.B) } : l).map(l => ({ ...l, line: `${l.speaker}: ${String(l.words).replace(/\s+/g, ' ').trim()}` }));
   const xp = plain.length ? await extract(plain) : [], xb = blines.length ? await extract(blines.map(l => l.line)) : [];
