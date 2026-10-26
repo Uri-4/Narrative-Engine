@@ -1,0 +1,22 @@
+{
+ "_": "round 6 (last): r3 as it was, the kind chosen right after the words, before the statement (r4/r5's rewordings collapsed the kinds; 'keep every name' didn't help: 41/58, 37/56 vs 38/59)",
+ "order": [
+  "speaker",
+  "words",
+  "kind",
+  "statement",
+  "about",
+  "stance",
+  "sure"
+ ],
+ "aboutRoles": true,
+ "kinds": [
+  "something that happened",
+  "blame or suspicion",
+  "a plan of their own",
+  "a feeling or worry",
+  "a question",
+  "a greeting or pleasantry"
+ ],
+ "text": "\n\nAnswer as JSON: \"lines\", one entry for every line of the talk, in order, alternating speakers. For each line:\n- \"speaker\": their first name\n- \"words\": what they say, spoken words only\n- \"kind\": what sort of line it is, judged from its words\n- \"statement\": what the line says, in plain words close to the line's own, naming people and things as the line does (the speaker by their name, never \"the speaker\", \"she\" or \"he\"); \"none\" only for a greeting or a pleasantry\n- \"about\": the one the statement is about, from the list (a person by name and trade), or \"the village\", or \"no one\"\n- \"stance\": does the speaker speak well or ill of them\n- \"sure\": did the speaker see it, hear it, or only suspect it"
+}
