@@ -13,12 +13,13 @@ function place(id) {   // [root, side]: side +1 with the root, -1 against it, 0 
   return [e?.id ?? id, side];
 }
 const adults = (k.agents || []).filter(a => !a.gone && a.role !== 'child').length || k.agents?.length || 0;
+const grown = new Set((k.agents || []).filter(a => !a.gone && a.role !== 'child').map(a => a.id));
 const B = new Map();
 for (const e of k.catalogue) {
   const [r, s] = place(e.id), key = `${r}|${s}`;
   if (!B.has(key)) B.set(key, { root: r, side: s, ids: [], q: new Set(), who: new Set(), sum: 0, members: new Set() });
   const b = B.get(key); b.ids.push(e.id); b.q.add(e.topic);
-  for (const a of k.heldBy?.[e.id] || []) b.who.add(a);
+  for (const a of k.heldBy?.[e.id] || []) if (grown.has(a)) b.who.add(a);   // (heldBy has the children too)
   b.sum += k.holders?.[e.id]?.[k.lens || 'evidence']?.dom || 0;
 }
 const branchOfId = new Map(); for (const b of B.values()) for (const id of b.ids) branchOfId.set(id, b);
