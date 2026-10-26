@@ -126,3 +126,32 @@ held-out village is seed 13 (seed 11 has been seen), run once at the end with th
   (by name or by their role word); ties to the earlier round.
 - **Held-out**: the same counts, plus 30 bundled lines marked by hand with the form hidden (is the statement what the line says; is
   "about" right), then compared; and words a line against the plain talk.
+
+## The 4B for everything, tuned from the ground up (Uri, 26 Oct: "tune it for everything"). Written before tuning
+
+qwen3.5:4b gets its own prompt for every job it would take over, written fresh for it (not the 3B's or the 7B's with the model
+swapped), with its makers' sampling. Then the whole village decides it. Uri's order: if the 4B plans well, the 4B does everything;
+if not, the 4B with the 7B planning; if the 4B isn't better at its own jobs either, the 3B with the 7B (as now).
+
+**Jobs, in order of model time in a run** (runs/plan-s13.log --timing): (1) writing the village's talk (births.js dialogue);
+(2) extraction (extractQuote), (3) the mind read (readMind: mood, plan); (4) the planner's three calls (planObjective,
+planFreeStep, planRead); (5) personal goals and dreams; (6) the small checks: takeOffence, fondness warmth, food decides, gist,
+new question, the meme family judge, helpsTarget. Player chat already has its own prompt ('q', 22/24 held-out blind).
+
+**Fair, the same for every job**:
+- Cases from real records: tuning from seed 5 runs, held-out from seed 21 (no earlier test drew on seed 21). Held-out cases
+  are drawn and frozen before tuning starts, and not read until the end.
+- At most 6 rounds a job of revise → run on the tuning cases → read. Each round's prompt kept (tests/fair/prompts4b/<job>-rN).
+- Baseline on the same held-out cases: the model doing the job now (3B, or 7B for 4-5), on its own prompt as the sim runs it.
+- Scores fixed here, before tuning:
+  - talk: lines marked blind (model hidden): in character, on the meeting's matter, one claim a line at most, no narration;
+    and claims the sim's extractor finds in them
+  - extraction: the 30-line marking above (right / missed / wrong claim born), wrong counted twice as bad as missed
+  - mind read and small checks: agreement with labels written before running (Claude's, Uri spot-checks)
+  - planner and personal goals: plans marked blind: the move is one the sim can make, names a real villager, fits the aim and
+    the one planning, says something new from the last two steps; and the JSON parses
+  - seconds a call on the 3090 beside each score; and on the laptop's 3050 for the chosen prompts
+- Then the village (2 days, seeds 5 7 13 17 21, fixed voicing, the same pinned code): the 3B arm (as now), the 4B on every job,
+  and the 4B with the 7B planning. Goals per event (chaintrace), family-branch spread and faction sizes (branches.mjs), the top
+  story's share of talk, seconds a reply; and the run records read, as the Chronicles were.
+- n = 1 a seed: a gap smaller than the spread across seeds is noise, and is reported as such.
