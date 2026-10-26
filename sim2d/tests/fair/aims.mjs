@@ -13,8 +13,8 @@ const cases = files.flatMap(f => readFileSync(f, 'utf8').trim().split('\n').map(
 LLM.model = model; LLM.sampleFor = RD.sampling ? { [model]: RD.sampling } : null;
 const res = [];
 for (const c of cases) {
-  const t0 = Date.now(), r = round === 'recorded' ? c.answer : await generate(RD.compose(c.facts), { format: RD.format || PERSONAL, temperature: RD.sampling?.temperature ?? 0, max: 80 });
-  res.push({ run: c.run, i: c.i, who: c.facts.name, holds: c.facts.holds, change: r?.change, aim: (r?.aim || '').trim(), group: !!r?.needs_others, ms: Date.now() - t0 });
+  const t0 = Date.now(), r = round === 'recorded' ? c.answer : await generate(RD.compose(c.facts), { format: RD.format || PERSONAL, temperature: RD.sampling?.temperature ?? 0, max: RD.max || 80 });
+  res.push({ run: c.run, i: c.i, who: c.facts.name, holds: c.facts.holds, acts: r?.acts, about: r?.about, shows: r?.shows, change: r?.change, aim: (r?.aim || '').trim(), group: !!r?.needs_others, ms: Date.now() - t0 });
   if (round !== 'recorded') process.stdout.write('.');
 }
 const none = res.filter(r => /^none\b/i.test(r.aim) || !r.aim).length;
