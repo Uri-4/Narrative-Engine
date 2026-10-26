@@ -61,13 +61,13 @@ everyone in Ashwick says"; **individual beliefs**. Belief never becomes setting.
 
 ## 3. Where things are
 
-- **Branches:** `world` (worktree `~/Projects/engine-world`) is the only active branch since 19 Oct: every
-  change since then is there, not pushed. `narrative-lab` (main worktree `~/Projects/engine`) is behind it (its
-  PROJECT.md is the 19 Oct copy). `master` is the old pre-lab base. `~/Projects/engine-long` is a detached worktree
-  from the stopped long-b run (can be removed).
-- **Labs:** `python3 serve.py 8765` in `engine/sim2d` (main) and `python3 serve.py 8766` in
-  `engine-world/sim2d`. Open `http://localhost:8765`. The World switch is in Settings.
-- **Live map of test runs:** `python3 livemap.py` in `engine-world/sim2d` → `http://localhost:8791` (Tailscale too). Every
+- **Folders (moved 26 Oct):** everything lives in `~/Projects/engine___/`: `engine` (main worktree, detached),
+  `engine-plan` (worktree, branch `master`, **the active one since 24 Oct**: all new work lands here, not pushed),
+  `engine-world` (worktree, detached at the old `world` tip, where runs up to 21 Oct and the Chronicles came from),
+  `engine-archive` (old run folders), `claude_make_no_mistakes` (Uri's log viewer). Other branches (`narrative-lab`,
+  `authority-wiring`, `die-faster`, `fold`) are behind `master`; `rename-player` is merged.
+- **Labs:** `python3 serve.py 8765` in `engine-plan/sim2d`. Open `http://localhost:8765`. The World switch is in Settings.
+- **Live map of test runs:** `python3 livemap.py` in `engine-plan/sim2d` → `http://localhost:8791` (Tailscale too). Every
   headless run from any checkout shows there as it goes (they write to `~/.cache/ashwick-live`; `--live=false` for none).
 - **Headless:** `node births-headless.js --days=2 --seed=13 [flags]`. Useful flags: `--food`, `--martinmas=N`, `--plan-log`
   (each planner call to runs/<out>-plans.jsonl), `--play=DIR`, `--viable` (off), `--world`,
@@ -91,7 +91,7 @@ everyone in Ashwick says"; **individual beliefs**. Belief never becomes setting.
   for duplicates, meme families, charge and the taste; everything embedded (nomic dropped 21 Oct). On disk for tests: qwen3:4b (thinking build), qwen3:4b-instruct-2507, phi4-mini,
   gemma3:4b; qwen3-embedding:0.6b, embeddinggemma, bge-m3, snowflake-arctic-embed2. A Claude Haiku route for player chat
   is built but untested (no key on the machine).
-- **Uri's log viewer:** `~/Projects/claude_make_no_mistakes/runwatch.py` (read-only, port 8790, also on Tailscale
+- **Uri's log viewer:** `~/Projects/engine___/claude_make_no_mistakes/runwatch.py` (read-only, port 8790, also on Tailscale
   100.102.46.71:8790). It parses runs/*.txt, including the `═ plots …` line logged at every planner look.
 - **Lab report** (Claude Doc): https://claude.ai/code/artifact/57cde695-8198-4a39-b091-f297a0cd1b3b
   has findings through 16 Oct. It doesn't yet cover minds/ledger/world in depth.
@@ -598,9 +598,10 @@ prices without regard to his temper; one run never repeats another (judge by tes
 ## 8. Restarting cold
 
 ```
-cd ~/Projects/engine-world/sim2d && python3 serve.py 8766  # lab (world: the active branch)
+cd ~/Projects/engine___/engine-plan/sim2d && python3 serve.py 8765  # lab (master: the active branch)
 ollama serve   # if not already running (127.0.0.1:11434)
 node tests/minds/standing.mjs && node tests/minds/ledger.mjs && node tests/world/world.mjs
 git log --oneline -15                                       # what changed last
 ```
-Claude's memory for this project: `~/.claude/projects/-home-uri-Projects-engine/memory/`.
+Claude's memory for this project: `~/.claude/projects/-home-uri-Projects-engine/memory/` (old path), copied 26 Oct to
+`~/.claude/projects/-home-uri-Projects-engine----engine/memory/` for sessions started in `engine___/engine`.
