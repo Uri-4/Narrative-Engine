@@ -15,6 +15,7 @@ import { remember, stepWithYou, when } from './minds.js';
 import { whoComes, comeNote, noteCame } from './curiosity.js';
 import { playerForce, AUTH, holderOf } from './authority.js';
 import { sexOf } from './village.js';
+import { takeHouse, isEmpty } from './property.js';
 import { towardYou, noteChat, familiarity } from './familiar.js';
 
 const PLACES = { tavern: 'in the alehouse', chapel: 'in the chapel', manor: 'at the hall', smithy: 'at the smithy', house: 'at home' };
@@ -87,9 +88,23 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180, opts 
   }
   const cameSaid = came && a0?.id === came.id ? [{ you: '', them: came.says, left: false, claims: [], came: true }] : [];
   if (mv.quit) return { quit: true };
+  if (mv.take) {
+    const h = sim.book && sim.map.buildings.find(x => x.kind === 'house' && isEmpty(sim, x));
+    const r = h ? takeHouse(sim, 'player', h) : { yes: false, text: sim.book ? 'no house stands empty' : 'no book of houses (--food)' };
+    return { did: 'take house', result: r.yes ? 'yes' : 'no', text: r.text, said: [] };
+  }
   if (mv.pass || !mv.to) return { said: [], came };
   const a = a0;
   if (!a) return { said: [], error: `no one called ${mv.to}` };
+  // (Uri, 26 Oct: a player who acts) a blow, as in the lab (world.js playerStrikesVillager): you go up to them and strike; or you
+  // move into a house that stands empty (property.js takeHouse). Both are deeds the village sees and hears of, as the lab's
+  if (mv.strike) {
+    if (!sim.world) return { to: a.name, did: 'strike', result: 'no', text: 'no world: no bodies to strike' };
+    const you = sim.playBody ||= { x: 0, y: 0, hp: 20, maxHp: 20, name: 'the stranger in the blue cloak' };
+    you.x = a.x + 0.5; you.y = a.y; you.down = false; you.hp = Math.max(you.hp, 5); sim.world.setPlayer(you);
+    const r = sim.world.playerStrikesVillager(you);
+    return { to: a.name, did: 'strike', result: r ? (r.dead ? 'killed' : r.hit ? 'hit' : 'missed') : 'no one within reach', text: r ? `You struck at ${a.name}: ${r.dead ? 'they are dead' : r.hit ? 'a blow landed' : 'you missed'}` : 'no one within reach' };
+  }
   // (authority.js, Uri 22 Oct) the player at bladepoint, or giving an order: the same as a villager's deed
   if (mv.threaten || mv.command) {
     const r = await playerForce(sim, a.id, mv.threaten ? 'threaten' : 'command', mv.threaten || mv.command);

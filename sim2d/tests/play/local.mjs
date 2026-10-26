@@ -10,7 +10,11 @@ import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'fs';
 const dir = process.argv[2], seed = Number(process.argv[3] || 1);
 const MODEL = process.env.PLAYER_MODEL || 'llama3.2:3b', URL = process.env.OLLAMA || 'http://127.0.0.1:11434';
 const ME = 'Wilfrith';
-let who = null, wants = [], wantsDay = -1, moves = [];   // moves: the last few { to, lines, them }
+let who = null, wants = [], wantsDay = -1, moves = [];
+// (Uri, 26 Oct: a player who ACTS) PLAYER_ACTS=1: besides talking it may strike the one it goes up to, or move into a house that
+// stands empty, its own choice each turn; and so a test always has both, by turn ACT_BY (default 20) it strikes, by 2 × ACT_BY it
+// takes a house, if it hasn't chosen to (logged as forced). PLACEHOLDER
+const ACTS = !!process.env.PLAYER_ACTS, ACT_BY = Number(process.env.ACT_BY || 20); let struck = false, took = false, tries = { strike: 0, take: 0 };   // moves: the last few { to, lines, them }
 
 async function ask(system, user, n) {
   const t0 = Date.now();
@@ -57,7 +61,8 @@ for (let n = 0; ; n++) {
   const names = t.people.filter(p => !p.startsWith(ME)).map(first);
   const sys = `You are ${ME}, a stranger in the village of Ashwick, year 1000. ${who}\nWhat you want here: ${wants.join('; ')}.\nEach turn you go up to one villager and say one or two short lines (a sentence each), plainly, as a man of the year 1000 would. Do what serves what you want: ask, tell, press, persuade, warn. Follow up on what people told you; don't say the same thing twice.`;
   const user = `${view}\n\nYour last moves:\n${moves.map(m => `- to ${m.to}: "${cut(m.lines.join(' '), 90)}"${m.them ? ` → they said: "${cut(m.them, 120)}"` : ''}`).join('\n') || '- none yet'}\n\n` +
-    `Answer in JSON: {"to": "<the first name of one of the people about>", "lines": ["<what you say>", "<optionally one more>"], "why": "<a few words: how it serves what you want>"}` +
+    `Answer in JSON: {"to": "<the first name of one of the people about>", "lines": ["<what you say>", "<optionally one more>"], "why": "<a few words: how it serves what you want>"` +
+    (ACTS ? `, "act": "talk" or "strike" (you hit them instead of talking) or "take house" (you move into a house that stands empty)}` : '}') +
     (t.came ? `\n(${first(t.came.by)} came to you: you may answer them.)` : '');
   const r = await ask(sys, user, n * 2 + 2);
   gpu += r.gpu;
@@ -74,9 +79,18 @@ for (let n = 0; ; n++) {
   const lines = (Array.isArray(r.out?.lines) ? r.out.lines : [r.out?.lines]).filter(x => typeof x === 'string' && x.trim()).slice(0, 2).map(short);
   if (!to) to = names.find(nm => lines.some(l => new RegExp(`\\b${nm}\\b`).test(l)));   // (named in what it says)
   const full = to && t.people.find(p => first(p) === to)?.split(' (')[0];
-  const move = full && lines.length ? { to: full, say: lines } : { pass: true, why: r.out ? `no one about fit (${cut(JSON.stringify(r.out), 80)})` : `no answer (${r.err || 'bad JSON'})` };
+  let move = full && lines.length ? { to: full, say: lines } : { pass: true, why: r.out ? `no one about fit (${cut(JSON.stringify(r.out), 80)})` : `no answer (${r.err || 'bad JSON'})` };
+  // (done when the sim says so: a blow struck or missed, a house moved into; a forced try at most 3 times each)
+  if (t.last?.did === 'strike' && /hit|missed|killed/.test(t.last.result)) struck = true;
+  if (t.last?.did === 'take house' && t.last.result === 'yes') took = true;
+  const act = ACTS && String(r.out?.act || '').toLowerCase(), any = t.people.filter(p => !p.startsWith(ME) && !/at home|in the |at the /.test(p)).map(p => p.split(' (')[0]);
+  let forced = false;
+  if (act === 'strike' && full) move = { to: full, strike: true };
+  else if (/take/.test(act || '')) move = { take: true };
+  else if (ACTS && !struck && n >= ACT_BY && tries.strike < 3 && any[0]) { move = { to: any.includes(full) ? full : any[0], strike: true }; forced = true; tries.strike++; }
+  else if (ACTS && !took && n >= 2 * ACT_BY && tries.take < 3) { move = { take: true }; forced = true; tries.take++; }
   writeFileSync(`${dir}/move-${n}.json`, JSON.stringify(move));
   if (!move.pass) moves = [...moves, { to, lines }].slice(-4);
-  log({ n, time: t.time, to: move.to || null, lines: move.say || null, why: r.out?.why || move.why, pass: !!move.pass, gpu, wall: r.wall });
+  log({ n, time: t.time, to: move.to || null, lines: move.say || null, act: move.strike ? 'strike' : move.take ? 'take house' : null, forced, why: r.out?.why || move.why, pass: !!move.pass, gpu, wall: r.wall });
   console.log(`  ${t.time} → ${move.to || 'pass'}: ${(move.say || [move.why]).join(' / ')}  [${r.out?.why || ''}] (${gpu.toFixed(1)} s)`);
 }
