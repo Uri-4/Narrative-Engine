@@ -222,3 +222,5 @@ extractor takes that name who did what to whom or who needs what: 3B 9/107, 4B r
   and the chains read for both arms on two seeds, not scored on headlines alone.
 - **Rule**: the 4B voice becomes the default if, summed over the five seeds, it sets more goals AND its goals per event is no
   lower; a seed-by-seed split is reported beside it. A tie or a split verdict goes to Uri.
+- (26 Oct, later) The first launch ran bare defaults, minds off: no goals possible. Stopped within the hour, unread. Relaunched
+  with the comparison runs' flags (tests/pod/voice.sh FLAGS) and --dissonance=0 (the loop before that day's change).

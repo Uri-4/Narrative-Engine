@@ -80,6 +80,7 @@ if (args['chat-style']) CHATSTYLE.v = args['chat-style'];   // --chat-style=q: t
 if (args.hunger === 'false') MEME.hunger.on = false;
 if ('own-judge' in args) MEME.ownJudge = args['own-judge'] !== 'false';
 if (args.lineage === 'false') MEME.lineage.on = false;
+if (args.dissonance !== undefined) MEME.lineage.dissonance = N(args.dissonance);   // --dissonance=0: as before 26 Oct (memes.js lineage)
 if (args['front-by']) MEME.frontBy = args['front-by'];
 if (args.lookup === 'false') LOOKUP.on = false;   // --lookup=false: what they know as blocks, not looked up (lookup.js)
 if (args.personal === 'false') MIND.personal = false;   // (minds.js: the thread way, one aim per widely held belief)   // (memes.js lineage: family = lineage + stance, the egregore)
