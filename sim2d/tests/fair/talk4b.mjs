@@ -10,7 +10,7 @@ const { LLM, generate } = await import(R + 'llm.js'); const { PROMPTS, dialogueF
 const [file, model, round] = process.argv.slice(2), arg = k => process.argv.find(a => a.startsWith(`--${k}=`))?.split('=')[1];
 const n = +(arg('n') || 24), pickSeed = +(arg('seed') || 1), tag = arg('tag') || `${model.replace(/[:/]/g, '_')}-${round.split('/').pop().replace(/\.mjs$/, '')}`;
 const R4 = round === '3b' ? { compose: dialogueFrom, sampling: null } : await import(new URL(round, `file://${process.cwd()}/`).href);
-const all = readFileSync(file, 'utf8').trim().split('\n').map(l => JSON.parse(l)).filter(x => x.job === 'talk');
+const all = readFileSync(file, 'utf8').trim().split('\n').map(l => JSON.parse(l)).filter(x => x.job === 'talk').map(x => ({ ...x.facts, t: x.t }));
 // a fixed draw: every k-th talk, so the same cases each round (seeded offset)
 const step = Math.max(1, Math.floor(all.length / n)), cases = all.filter((_, i) => i % step === pickSeed % step).slice(0, n);
 const parse = (out, f) => (out || '').split('\n').map(l => l.replace(/^\*+|\*+(?=:)/g, '').trim().match(/^([^:]{1,40}):\s*(.+)$/)).filter(Boolean)
