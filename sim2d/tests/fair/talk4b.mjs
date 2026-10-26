@@ -24,16 +24,19 @@ async function extract(lines) {   // the sim's extractor, as the sim runs it (th
 const NARR = /\*|\((?![^)]*\bsaid\b)[^)]*\)|\b(she|he) (says|said|replies|nods|sighs|frowns|looks)\b/i;
 LLM.model = model; LLM.sampleFor = R4.sampling ? { [model]: R4.sampling } : null;
 const res = [];
-for (const [k, f] of cases.entries()) {
+for (const [k, f] of cases.entries()) {   // voice every talk first, then extract them all: no swapping models between (a 6 GB card)
   const t0 = Date.now(), out = await generate(R4.compose(f), { temperature: R4.sampling?.temperature ?? 0.9, max: 80 * f.lines }), ms = Date.now() - t0;
-  const ls = parse(out, f), names = [f.A.name, f.B.name];
+  res.push({ k, f, out, ms }); process.stdout.write('.');
+}
+for (const r of res) {
+  const { k, f, out, ms } = r, ls = parse(out, f), names = [f.A.name, f.B.name];
   const right = ls.length === f.lines && ls.every((l, i) => l.who.toLowerCase().startsWith(names[i % 2].toLowerCase()));
   const third = ls.filter((l, i) => new RegExp(`\\b${names[(i + 1) % 2]}\\b`).test(l.words) && !new RegExp(`^${names[(i + 1) % 2]}\\b|,\\s*${names[(i + 1) % 2]}[,.?!]`).test(l.words)).length;
   const lines = ls.map(l => `${l.who}: ${l.words}`), x = lines.length ? await extract(lines) : [];
-  res.push({ k, t: f.t, a: f.aName, b: f.bName, step: f.step, topic: f.topic, raw: out, lines, claims: x, ms,
+  Object.assign(r, { t: f.t, a: f.aName, b: f.bName, step: f.step, topic: f.topic, raw: out, lines, claims: x, ms,
     checks: { asked: right, narration: ls.filter(l => NARR.test(l.words)).length, third, words: ls.length ? ls.reduce((s, l) => s + l.words.split(/\s+/).length, 0) / ls.length : 0,
       repeated: lines.length - new Set(ls.map(l => l.words.toLowerCase())).size, claims: x.filter(Boolean).length } });
-  process.stdout.write('.');
+  delete r.f; delete r.out; process.stdout.write(',');
 }
 const sum = k => res.reduce((s, r) => s + (typeof r.checks[k] === 'boolean' ? +r.checks[k] : r.checks[k]), 0);
 console.log(`\n${tag}: ${res.length} talks · as asked ${sum('asked')}/${res.length} · narration ${sum('narration')} · third person ${sum('third')} · ` +

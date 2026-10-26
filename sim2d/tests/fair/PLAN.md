@@ -192,3 +192,16 @@ Runs give aims no one can act on or rally to: "listen to Hild", "inform Hild" as
   blame below 11/60, and many held beliefs are fragments with nothing in them to act on ("More about their lord's ways than he's
   letting on", "Hild might know something"); both models answer "none" to almost none of them. Marks and sheets in
   runs/fair/aims/; Uri's 15 in runs/fair/aims/spotcheck-uri.txt.
+
+## The 4B's talk prompt, tuned for things worth acting on (Uri, 26 Oct: "ON A TUNED PROMPT OBVIOUSLY"). Written before tuning
+Asked: does the 4B as voice give villagers more beliefs they can act on? Untuned (r0), on 24 seed-5 talks, claims the sim's
+extractor takes that name who did what to whom or who needs what: 3B 9/107, 4B r0 18/105. Now on a tuned prompt.
+- **Marks, per extracted claim, blind** (voice and round hidden, all arms of a sheet mixed): **A** actionable (names who did what to
+  whom, or who needs what: a deed, a wrong, a need, a harm, a match); **O** odd (absurd, or against the talk's own facts: "my
+  father is with child"); else neither. Score per arm = A − O over its talks.
+- **Guards** (the harness's own checks, must hold or the round fails): lines as asked ≥ 20/24, narration ≤ 2, third person ≤ 3.
+- **Cases.** Tuning: the same 24 seed-5 talks as r0 (cmp-3b-s5, --seed=1). Held out, drawn now and not read until the end: 24
+  talks each from cmp-3b-s13 and cmp-3b-s21 (--seed=1). The 3B voice is the baseline on every set.
+- **At most 6 rounds**; the chosen prompt run once on the held-out talks, with the 3B there too. Laptop GPU via ashwick-gpu,
+  voicing all talks first and extracting after (no model swaps between).
+- Prompts state stances, never hints ("might let it slip"); secrets stay never said outright.
