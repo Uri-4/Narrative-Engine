@@ -224,3 +224,27 @@ extractor takes that name who did what to whom or who needs what: 3B 9/107, 4B r
   lower; a seed-by-seed split is reported beside it. A tie or a split verdict goes to Uri.
 - (26 Oct, later) The first launch ran bare defaults, minds off: no goals possible. Stopped within the hour, unread. Relaunched
   with the comparison runs' flags (tests/pod/voice.sh FLAGS) and --dissonance=0 (the loop before that day's change).
+
+## The extractor by story function (Uri, 26 Oct, approved as a test: "we want actionable, story driving claims"). Before running
+Today's prompt (claimPrompt 'plain') asks what each line says is true, so a wish, a call to act or a question is dropped however
+much it drives the story, and a flat statement is kept however idle. Asked instead: does the line give someone in the village
+something to act on, or change how someone is seen, in whatever form it is said.
+- **Arms**, each through the sim's own guard (births.js quoted: the words must be in the line and mean what the statement says):
+  **r0** today's prompt; **s1** story function, no lists in the prompt; **s1w** the same with the fourth wall down (told it reads
+  for a simulated village's story).
+- **Cases**: the lines of talks already voiced. Tuning: talk-3b-s5 and talk-4b-r4-s5 (runs/fair/talk4b). Held out, drawn now,
+  not read until the end: held-3b-s13 and held-4b-r4-s13.
+- **Marks, blind.** Every line once, arm unseen: *worth keeping* or not (by the rule above; the marking rule may list kinds, the
+  prompt never does). Every kept claim, all arms shuffled together: *right*, or *wrong* (a guess made a fact, an invented detail,
+  a misread). Per arm: kept-right K, kept-but-not-worth KX, worth-but-dropped D, wrong W. Score K − KX − D − 2W. Seconds a call.
+- **At most 4 rounds**; the chosen prompt run once on the held-out lines. If it is worse at accuracy (W), keep today's claim read
+  and add the story-function filter only.
+- **Result (26 Oct).** Tuning, 224 lines (68 worth keeping), K / KX / D / W, score: 3B today's prompt 41/75/13/50, −147; 3B s1
+  (story function) 22/47/29/72, −198; 3B s1w (fourth wall down) 20/30/26/89, −214; 3B s2 (today's read, only the drop rule
+  changed) 36/83/12/56, −171; **4B today's prompt 49/108/6/30, −125**; 4B s1 13/35/20/105, −252. Asked what a line does for the
+  story, both models describe its effect ("which could lead villagers to...") in place of the claim: wrong claims rise on both.
+  The story-function prompt fails; the fourth wall down is worse still. Today's prompt on the 4B is the best arm. Held out, 221
+  seed-13 lines (78 worth keeping), run once: 3B 45/78/13/45, −136; **4B 53/76/9/36, −104**, 5.8 s a call against 3.3.
+  Verdict: keep today's prompt; the 4B reads it better on every count. Accuracy stays poor on both (the 4B wrong on 36 of 165
+  kept) and about half of what either keeps is idle. Re-marking today's prompt blind in a later sheet gave 41/75/13/50 against
+  41/76/13/49: the marking holds. Sheets and marks in runs/fair/extract/sheets/.
