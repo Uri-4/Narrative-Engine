@@ -1016,7 +1016,9 @@ export function planFreeFacts(sim, id) {
   line('Last plan, which the village could not play out', g.unplayable);
   return { now: nowText(sim.t), people: adults.map(x => `${x.name} (${x.role === 'farmer' ? 'farmer' : x.role})`).join('; '), animals: kinds.join(', '),
     you: youHere(sim) ? YOU_NAME : '', gone: goneText(sim), food: hungry(sim, id) && sim.foodPublic ? sim.foodPublic() : '',
-    name: a.name, role: a.role === 'farmer' ? 'a farmer' : `the ${a.role}`, A, aim: g.aim, lead: !!lead, rows: L };
+    name: a.name, role: a.role === 'farmer' ? 'a farmer' : `the ${a.role}`, A, aim: g.aim, lead: !!lead, rows: L,
+    // (not in the 7B's prompt: for reading a plan into a step, planRead, in tests/fair) the moves open now and whom a step may name
+    menu: (({ done, ...m }) => m)(movesNow(sim, id)), targets: [...new Set([...adults.map(x => x.name), ...(youHere(sim) ? [YOU_NAME] : []), ...kinds])] };
 }
 // (26 Oct, the 4B tuned for everything) the planner's facts (planFreeFacts, recorded in a run's case log) put as the 7B's prompt;
 // prompts4b.js its own
