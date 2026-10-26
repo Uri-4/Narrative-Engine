@@ -8,7 +8,7 @@ import { Claims } from './claims.js';
 import { applyLore } from './lore.js';
 import { createLord } from './lord.js';
 import { drinkLore, tickDrink } from './drink.js';
-import { reshape, noteTalk, quietDeath, MEME, chargeOf, pull, attentionOf, kin, familyOf, hungerOf, noteHeard, sameTo, branchOf } from './memes.js';
+import { reshape, noteTalk, quietDeath, MEME, chargeOf, pull, attentionOf, kin, familyOf, hungerOf, noteHeard, sameTo, branchOf, lineOf } from './memes.js';
 import { onRecord, sanityDay } from './sanity.js';
 import { noteFondness, fadeFondness, seekFondly } from './fondness.js';
 import { MODELS } from './models/index.js';
@@ -63,7 +63,10 @@ export class Sim {
       });
       // (memetics, world branch: charge, novelty, attention, recency, the forefront cap: memes.js)
       const w2 = reshape(this, this.agents[a], this.topics, w, tid => m.inst.view(a, tid), b != null ? tid => m.inst.view(b, tid) : null, b);
-      return this.topics[this.topicRng.weighted(w2)].id;
+      const tid = this.topics[this.topicRng.weighted(w2)].id, dom = m.inst.view(a, tid).dominant;
+      // (26 Oct) what talk goes to, by story (the root of its line of descent): the share the biggest takes
+      if (dom && this.cat) { const r = lineOf(this.cat, dom).root; (this.talkFam ||= {})[r] = (this.talkFam[r] || 0) + 1; }
+      return tid;
     };
     this.t = 0;
     this.log = [];

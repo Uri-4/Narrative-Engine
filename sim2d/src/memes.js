@@ -33,6 +33,10 @@ export const MEME = {
                        // back to 1, 21 Oct, with the taste: it is the selector now. Halved 19 Oct when charge ranked the marks only 62% right) a meme's pull on talk, and its strength heard said: × (1 + chargePull × (charge − 0.5))
   front: { base: 2, wit: 3, old: 60, young: 18, leader: 2, member: 1 },   // forefront size: base + wit × intelligence, −1 old / young, + plot heft
   outside: 0.15,
+  // (Uri, 26 Oct, approved: the forefront by family branch) 'question': a villager's forefront is their top few questions, as built;
+  // 'branch': their top few stories (family branches: a story told one way; its counter-branch is another), each with all its
+  // questions at full weight, the version told chosen within it by its own weight. The forefront's size as before. An arm, not the default
+  frontBy: 'question',
   halfLife: 4,         // (tuned 23-24 Oct: tests/story/memeloop.py, t8 replays then long runs L1-L4; was 2)
   recencyFloor: 0.35,
   novelty: 1,          // a newborn meme's extra pull, halving every halfLife days
@@ -326,6 +330,10 @@ export function reshape(sim, a, topics, w, view, viewB = null, b = null) {
   });
   // (the cap is over the questions they hold a view on and aren't pinned; one they hold nothing on carries nothing anyway)
   const n = frontSize(sim, a), ranked = topics.map((t, i) => [i, out[i]]).filter(([i]) => !topics[i].open && !pin.has(topics[i].id) && view(topics[i].id).dominant).sort((p, q) => q[1] - p[1]);
-  for (const [i] of ranked.slice(n)) out[i] *= MEME.outside;
+  if (MEME.frontBy === 'branch') {
+    // a story's weight is all its questions' together; the top n stories keep theirs, the rest are raised rarely
+    const by = new Map(); for (const [i, x] of ranked) { const k = branchOf(cat, view(topics[i].id).dominant); if (!by.has(k)) by.set(k, { x: 0, is: [] }); const b = by.get(k); b.x += x; b.is.push(i); }
+    for (const b of [...by.values()].sort((p, q) => q.x - p.x).slice(n)) for (const i of b.is) out[i] *= MEME.outside;
+  } else for (const [i] of ranked.slice(n)) out[i] *= MEME.outside;
   return out;
 }

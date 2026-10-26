@@ -32,3 +32,9 @@ for (const b of list.slice(0, +topN)) {
   console.log(`- ${held(b)}${k.heldBy ? ` of ${adults}` : ''} hold · ${b.ids.length} sentences, ${b.q.size} questions · ${sideW(b.side)} the root · in factions on it: ${b.members.size}` +
     `${other.length ? ` · the other side: ${other.map(held).join('+')} hold` : ''}\n    root: ${C.get(b.root)?.label?.slice(0, 110)}`);
 }
+// what talk went to, by story (sim.talkFam, saved since 26 Oct): the share the biggest stories took
+if (k.talkFam && Object.keys(k.talkFam).length) {
+  const T = Object.entries(k.talkFam).sort((x, y) => y[1] - x[1]), all = T.reduce((s, [, n]) => s + n, 0);
+  console.log(`talk by story (forefront by ${k.frontBy || 'question'}): ${all} topics chosen, ${T.length} stories; the top ones:`);
+  for (const [r, n] of T.slice(0, 3)) console.log(`  ${(100 * n / all).toFixed(0)}%  ${C.get(r)?.label?.slice(0, 100)}`);
+}
