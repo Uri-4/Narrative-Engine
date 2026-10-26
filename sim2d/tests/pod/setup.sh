@@ -1,0 +1,15 @@
+# A fresh RunPod pod ready for sim runs (26 Oct). Run ON the pod:  bash setup.sh
+# Everything lives under /workspace (the pod's volume): a stop wipes the rest, so models, code and node stay put.
+# The pod needs a volume (volumeInGb ≥ 30) for that; without one, a stop means downloading the ~10 GB of models again.
+# Ollama listens on 127.0.0.1 only (the pod's port 11434 may be public).
+set -e
+W=/workspace; mkdir -p $W/ollama $W/ash
+command -v zstd >/dev/null || { apt-get update -qq && apt-get install -y -qq zstd rsync curl >/dev/null; }
+[ -x /usr/local/bin/ollama ] || curl -fsSL https://ollama.com/install.sh | OLLAMA_VERSION=0.40.7 sh   # (the laptop's version)
+[ -x $W/node-v18.19.1-linux-x64/bin/node ] || curl -fsSL https://nodejs.org/dist/v18.19.1/node-v18.19.1-linux-x64.tar.xz | tar -xJ -C $W
+ln -sf $W/node-v18.19.1-linux-x64/bin/node /usr/local/bin/node
+pgrep -x ollama >/dev/null || (OLLAMA_MODELS=$W/ollama OLLAMA_HOST=127.0.0.1:11434 OLLAMA_NUM_PARALLEL=${PAR:-6} OLLAMA_MAX_LOADED_MODELS=4 \
+  OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0 nohup ollama serve > $W/ollama.log 2>&1 &)
+sleep 3
+for m in llama3.2:3b qwen2.5:7b mxbai-embed-large qwen3.5:4b; do ollama list | grep -q "^$m" || ollama pull $m; done
+echo "ready: code goes to $W/ash (from the laptop: git archive <commit> sim2d | ssh ... tar -x -C $W/ash)"
