@@ -47,7 +47,7 @@ export class Sim {
     });
     for (const m of this.models) m.inst.setKin?.((i, a, b) => kin(this, i, a, b), id => familyOf(this.cat, id));   // (MEME.pool)
     for (const m of this.models) m.inst.setUptake?.(i => 1 + MEME.hunger.uptake * hungerOf(this, i));   // (MEME.hunger)
-    if (MEME.on && MEME.lineage.on) for (const m of this.models) m.inst.setBranch?.(id => branchOf(this.cat, id), MEME.lineage.across);   // (memes.js lineage)
+    if (MEME.on && MEME.lineage.on) for (const m of this.models) m.inst.setBranch?.(id => branchOf(this.cat, id), MEME.lineage.across, MEME.lineage.dissonance || 0);   // (memes.js lineage)
     // Salience (15 Oct, overnight): people talk about what's on their minds. With salience > 0 a conversation's topic is
     // weighted by how strongly the speaker holds a view on it and how much of the village holds a real answer to it
     // (heat), instead of any topic at random; with many questions, random topics scattered talk over dead ones.

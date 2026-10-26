@@ -4,6 +4,8 @@ const R = '../../src/';
 const { Sim } = await import(R + 'sim.js'); const { LORE_RICH } = await import(R + 'scenario.js');
 const { MEME, reshape } = await import(R + 'memes.js');
 let fails = 0; const ok = (c, m) => { console.log(`  ${c ? 'ok ' : 'FAIL'}  ${m}`); if (!c) fails++; };
+// (the fixture holds a story and its counter-reading at once, which dissonance, 26 Oct, rules out: off here, this tests the forefront)
+MEME.lineage.dissonance = 0;
 const s = new Sim({ seed: 5, scenario: LORE_RICH }); s.lens = 'evidence';
 const ev = s.models.find(m => m.def.id === 'evidence'), [a] = s.agents.filter(x => x.role === 'farmer' && !x.gone);
 // the story: a root on q0 and four retellings on q1..q4 (with it); a counter-reading on q5 (against); two lone stories on q6, q7

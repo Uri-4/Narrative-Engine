@@ -52,7 +52,7 @@ export const EVIDENCE = {
     // voiced nor held until its family lifts it; revive() makes it an ordinary belief again
     const lift = new Map();
     // (memes.js kin, MEME.pool) how much one version of a story props up another in a villager's view; and whether two are one story
-    let kin = null, fam = null, uptake = null, branch = null, acrossW = 0;
+    let kin = null, fam = null, uptake = null, branch = null, acrossW = 0, dissW = 0;
     // (memes.js lineage) what a holder holds of each branch, over all their questions, worked out once a minute
     const lineC = new Map();
     function lineWeights(i) { const c = lineC.get(i); if (c && c.now === now) return c.m; const m = new Map();
@@ -89,7 +89,16 @@ export const EVIDENCE = {
       // ...and on their other questions: the story behind the news, its news, told one way (across)
       if (branch) { const L = lineWeights(i), here = new Map(); for (const [r, w] of byRoot) { const k = branch(r); if (k !== r) here.set(k, (here.get(k) || 0) + w); }
         if (rank === byRoot) rank = new Map(byRoot);
-        for (const [r] of byRoot) { const k = branch(r); if (k === r) continue; const other = (L.get(k) || 0) - (here.get(k) || 0); if (other > 0) rank.set(r, rank.get(r) + acrossW * other); } }
+        for (const [r] of byRoot) { const k = branch(r); if (k === r) continue; const other = (L.get(k) || 0) - (here.get(k) || 0); if (other > 0) rank.set(r, rank.get(r) + acrossW * other); }
+        // (dissonance, Uri 26 Oct: no contradictory beliefs) a version against the side they hold more firmly on the story's other
+        // questions weighs less, by how much more firmly; what is left of the question's weight is what they believe of it
+        if (dissW) { const flip = k => /[+-]$/.test(k) ? k.slice(0, -1) + (k.endsWith('+') ? '-' : '+') : null;
+          let before = 0, after = 0;
+          for (const [r, x] of rank) { before += x; const k = branch(r), f = k !== r && flip(k);
+            const gap = f ? ((L.get(f) || 0) - (here.get(f) || 0)) - ((L.get(k) || 0) - (here.get(k) || 0)) : 0;
+            const y = gap > 0 ? x / (1 + dissW * gap) : x; rank.set(r, y); after += y; }
+          if (before > 0) total *= after / before;
+          if (total < p.minVoice.value) return { lean: 0, conviction: 0, dominant: null, held: [], detail: 'heard, not believed' }; } }
       const sum = [...rank.values()].reduce((a, b) => a + b, 0);
       const held = [...rank].map(([root, w]) => ({ root, w: w / sum })).sort((a, b) => b.w - a.w);
       const lineage = new Map();
@@ -174,7 +183,7 @@ export const EVIDENCE = {
       isLatent: rootId => lift.has(rootId),
       setKin(k, f) { kin = k; fam = f; },
       setUptake(f) { uptake = f; },
-      setBranch(f, a) { branch = f; acrossW = a; },
+      setBranch(f, a, d = 0) { branch = f; acrossW = a; dissW = d; },
       // who still carries it (any slow trace left), latent or not
       carriers(rootId, topic) { const out = []; st.forEach((agent, i) => { for (const [id, e] of agent[topic] || []) if (claims.get(id).root === rootId && e.slow > 0) { out.push(i); break; } }); return out; },
       forget(rootId) {

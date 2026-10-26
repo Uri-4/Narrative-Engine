@@ -86,7 +86,10 @@ export const MEME = {
   // stance to it (with or against: settleStances, at the minds look), and a branch is the root and the sign along the way (against an
   // against is with). In a holder's mind a version draws on its branch, on this question and others (near), never on the other
   // branch; and when two who hold opposing branches meet, their contested matter comes up more (friction). PLACEHOLDER numbers
-  lineage: { on: true, near: 0.8, across: 0.5, friction: 2, stanceMax: 60 },
+  // dissonance (Uri, 26 Oct: "they should not hold contradictory memes"): a version against the side they hold more firmly on the
+  // story's other questions weighs less, 1 / (1 + dissonance × the gap); all they've heard there, and it's heard, not believed
+  // (models/evidence.js view). PLACEHOLDER; 0 is as before
+  lineage: { on: true, near: 0.8, across: 0.5, friction: 2, stanceMax: 60, dissonance: 1 },
   // (Uri, 25 Oct, his own: news hunger) the fewer memes a villager has heard lately, the more readily memes go through them: they raise
   // what they hold more (over open questions) and take up what they hear more; quiet makes them hungry, a run of news sates them. Their
   // appetite is their temper: who loves passing on what they hear (credulity), is open to others (1 - wariness) and quick (intelligence)
