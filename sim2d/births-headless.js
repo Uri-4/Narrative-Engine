@@ -6,6 +6,7 @@
 // so spread settings can be compared on identical births in seconds. Model params, e.g.
 // --evidence.sharpness=1 --mog.floor=0.3. Needs Ollama on :11434 unless replaying.
 const STANDING = await import('./src/standing.js'), MINDS_FOR_LOG = await import('./src/minds.js');
+import * as HEARD_ from './src/heard.js';
 import { P4B } from './src/prompts4b.js';
 import { fromOldIds } from './src/playerid.js';
 import { Sim, defaultParams } from './src/sim.js';
@@ -451,6 +452,10 @@ const lensM = sim.models.find(x => x.def.id === sim.lens) || sim.models[0], held
 for (const e of cat.list()) { const ids = sim.agents.filter(a => !a.gone && lensM.inst.view(a.id, e.topic).dominant === e.id).map(a => a.id); if (ids.length) heldBy[e.id] = ids; }
 writeFileSync(out, JSON.stringify({
   seed, days, args, BIRTH, budget: budget ? budgetReport(budget) : null, appointments: (sim.appointments || []).map(ap => ({ ...ap, place: ap.place.label })), secs: (Date.now() - t0) / 1000, llmStats: LLM.stats, cacheHits: LLM.hits, playTiming: { turns: play.turns || 0, secs: (play.ms || 0) / 1000, simMinutes: play.simMin || 0 }, topics: sim.topics,
+  // (heard.js) each channel's count (the math-layer audit), and what each villager has learned of who holds as they do on each of
+  // their beliefs, and who otherwise: movements are where these overlap on one branch
+  heardCount: HEARD_.heardCounts(sim), seem: Object.fromEntries(sim.agents.filter(a => !a.gone && a.role !== 'child').map(a => [a.id, Object.fromEntries(sim.topics.filter(t => !t.open)
+    .map(t => lensM.inst.view(a.id, t.id).dominant).filter(Boolean).map(c => [c, [HEARD_.seemWith(sim, a.id, c).map(x => x.id), HEARD_.seemAgainst(sim, a.id, c).map(x => x.id)]]).filter(([, [w, o]]) => w.length || o.length))])),
   playerLog, playerInfluence: Object.fromEntries(sim.agents.filter(a => !a.gone && a.role !== 'child').map(a => [a.id, +STANDING.influenceWith(sim, a.id).toFixed(3)])), stanceCalls: sim.stanceCalls || 0, stanceFails: sim.stanceFails || 0, ownJudgeCalls: sim.sameCalls || 0, harmCalls: sim.harmCalls || 0, harmFails: sim.harmFails || 0, personalCalls: sim.personalCalls || 0, personalGoals: sim.personalGoals || null, communal: sim.communal, catalogue: cat.list(), heldBy, talkFam: sim.talkFam || {}, frontBy: MEME.frontBy, lens: lensM.def.id, goneEntries: cat.goneEntries || [], rejected: cat.rejected, talks: cat.talks, holders: H, daily,
   minds: sim.mind || null, plots: sim.plots || [], memeCharge: Object.fromEntries(sim.memeCharge || []), attention: sim.attention || {}, tasteLog: sim.tasteLog || [], died: sim.died || 0, latent: [...sim.baseClaims.byId.values()].filter(c => c.latent || c.returned).map(c => ({ id: c.id, label: c.label, topic: c.topic, latent: !!c.latent, latentAt: c.latentAt, lift: c.lift || 0, returned: c.returned || 0 })), threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], coastLog: sim.coastLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [], ledger: sim.ledger || [], secrets: sim.secrets || {}, fond: sim.fond || {}, influence: sim.influence || {},
   dispositions: sim.dispositions, agents: sim.agents.map(a => ({ id: a.id, name: a.name, role: a.role, family: a.family, gone: a.gone || null, goneAt: a.goneAt ?? null, hp: a.hp })),
