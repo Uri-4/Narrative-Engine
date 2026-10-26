@@ -34,7 +34,7 @@ import { dreamNight, ambitionText } from './dreams.js';
 // (a setting from the environment when run under node; none in the browser, where `process` doesn't exist: the lab didn't load from
 // 21 Oct, ba02f10, to the 22 Oct sweep)
 const env = k => typeof process !== 'undefined' ? process.env[k] : undefined;
-import { FACTION, factionLook, factionText, fellows, factionName } from './factions.js';
+import { FACTION, factionLook, factionText, fellows, factionName, recruitFaction, sideHolders, joinRecruit } from './factions.js';
 import { factsText } from './facts.js';
 import { readMeeting } from './appointments.js';
 
@@ -911,7 +911,9 @@ export function planPrompt(sim, id) {
   const adults = sim.agents.filter(x => !x.gone && x.role !== 'child' && x.id !== id);
   const withMe = plot ? Object.keys(plot.members).map(Number).filter(i => i !== id) : [];
   const v = g.topic ? lens.inst.view(id, g.topic) : null;
-  const same = g.topic ? adults.filter(x => !withMe.includes(x.id) && lens.inst.view(x.id, g.topic).dominant === v?.dominant).map(x => x.name) : [];
+  const rf = recruitFaction(sim, g);   // (FACTION.recruit: those who hold the same side of the story, on any question, are shown as not with you yet)
+  const same = rf ? sideHolders(sim, rf, adults.map(x => x.id).filter(k => !withMe.includes(k))).map(names)
+    : g.topic ? adults.filter(x => !withMe.includes(x.id) && lens.inst.view(x.id, g.topic).dominant === v?.dominant).map(x => x.name) : [];
   const other = g.topic ? adults.filter(x => { const d = lens.inst.view(x.id, g.topic).dominant; return d && d !== v?.dominant; }).map(x => x.name) : [];
   const refused = plot ? Object.entries(plot.refused || {}).map(([i]) => names(+i)) : [];
   const asked = Object.entries(m.asked || {}).filter(([, t]) => sim.t - t < 1440).map(([i]) => names(+i));
@@ -984,7 +986,9 @@ export function planFreePrompt(sim, id) {
   const adults = sim.agents.filter(x => !x.gone && x.role !== 'child' && x.id !== id);
   const withMe = plot ? Object.keys(plot.members).map(Number).filter(i => i !== id && !sim.agents[i].gone) : [];
   const v = g.topic ? lens.inst.view(id, g.topic) : null;
-  const same = g.topic ? adults.filter(x => !withMe.includes(x.id) && lens.inst.view(x.id, g.topic).dominant === v?.dominant).map(x => x.name) : [];
+  const rf = recruitFaction(sim, g);   // (FACTION.recruit: those who hold the same side of the story, on any question, are shown as not with you yet)
+  const same = rf ? sideHolders(sim, rf, adults.map(x => x.id).filter(k => !withMe.includes(k))).map(names)
+    : g.topic ? adults.filter(x => !withMe.includes(x.id) && lens.inst.view(x.id, g.topic).dominant === v?.dominant).map(x => x.name) : [];
   const other = g.topic ? adults.filter(x => { const d = lens.inst.view(x.id, g.topic).dominant; return d && d !== v?.dominant; }).map(x => x.name) : [];
   const refused = plot ? Object.keys(plot.refused || {}).map(i => names(+i)) : [], doubt = plot ? Object.keys(plot.doubts || {}).map(i => names(+i)) : [];
   const asked = Object.entries(m.asked || {}).filter(([, t]) => sim.t - t < 1440).map(([i]) => names(+i));
@@ -1725,6 +1729,8 @@ async function stepOutcome(sim, rec, opts, cat) {
       }
       // a yes joins the asker's plot: if the asker was alone in it, the plot starts now, with them as its starter
       if (result === 'agreed') plotOf(sim, x);
+      const rf = result === 'agreed' && recruitFaction(sim, m.goal);   // (FACTION.recruit: their yes, in the talk, is joining the faction)
+      if (rf && !rf.members[y]) joinRecruit(sim, rf, y, X);
       if (result === 'agreed') await setGoal(sim, y, { aim: m.goal.aim, target: m.goal.target, group: true, topic: m.goal.topic, from: m.goal.from, strength: Math.max(0.6, m.goal.strength * 0.9), why: m.goal.why, because: m.goal.because, part: `persuaded by ${X.name}` });
       if (result !== 'agreed' && result !== 'undecided') { const plot = sim.plots?.find(p => p.id === m.goal.plot); if (plot) (plot.refused ||= {})[y] = sim.t; remember(sim, y, `On ${when(sim.t)} ${X.name} asked you to ${m.goal.aim}, and you refused.`); }
     }

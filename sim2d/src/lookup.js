@@ -4,7 +4,7 @@
 // they've heard said lately, their past talks with the stranger, and the stranger's looks. Three ways in, just before the reply:
 //   1. by who: an item tagged with someone in the talk or named in the line just said
 //   2. by meaning: the line just said, close in meaning to an item (mxbai)
-// ranked by relevance × recency × charge, the top few kept. All numbers PLACEHOLDER. Off unless LOOKUP.on.
+// ranked by relevance × recency × charge, the top few kept. All numbers PLACEHOLDER. On by default (Uri, 26 Oct); --lookup=false for the blocks.
 import { mindOf, when } from './minds.js';
 import { chargeOf } from './memes.js';
 import { Dups } from './catalogue.js';
@@ -12,7 +12,7 @@ import { timed } from './calendar.js';
 import { worldParts } from './births.js';
 
 export const LOOKUP = {
-  on: false,
+  on: true,
   keep: 8,          // items kept for one reply (25 Oct: 8, with the village's happenings and people in the store too)
   half: 3,          // days for an item's recency to count half
   meaningAt: 0.5,   // this close in meaning to the line just said to come in by meaning (25 Oct, the first test: at 0.62 nothing came in)

@@ -37,7 +37,12 @@ export const FACTION = {
   // those who think as they do (the code decides when to ask, they whether); the rally is a meme with its question, born into that
   // story's line, spread by talk; holding "for" it firmly is membership; the one who raised it leads at first. A faction is to a side
   // what a plot is to a deed. One the raiser alone still holds after rallyWait days fades. Off (false): the share gate. PLACEHOLDER
-  rally: true, rallyAsk: 3, rallyWait: 3,        // (Uri, 25 Oct: the player may join) you hold what you've said in the last this many days, unless you've said otherwise since. PLACEHOLDER
+  rally: true, rallyAsk: 3, rallyWait: 3,
+  // (Uri, 26 Oct, approved: recruit goals in place of the rally question) one whose own goal needs others (minds.js personalLook,
+  // needs_others) raises the rally at once, no separate ask; they recruit through talk: their planner is shown those who hold the
+  // same side of the story, on any question, as not with them yet, and a "convince" there is answered by the one asked, in the talk
+  // (minds.js joinVerdict); a yes is holding the rally's "for" firmly, membership. Off (false): the rally question (rallies)
+  recruit: true,        // (Uri, 25 Oct: the player may join) you hold what you've said in the last this many days, unless you've said otherwise since. PLACEHOLDER
   saidHalf: 2,       // days for a telling of its beliefs to count half (involvement)
   leadPlot: 2,       // leading a live plot born of its beliefs counts as this many tellings
   fear: 0.5,         // one made to join at bladepoint stays while the threat's sum (authority.js complyChance) is at least this
@@ -95,6 +100,12 @@ async function rallies(sim, cat, people, out, ask = generate) {
       `answer: would ${first(a)}, being who they are, go about gathering those who think as they do, to stand together over it?` }], { format: RALLY, temperature: 0, model: MIND.planModel || undefined });   // (the planner, as the other asks in character)
     sim.rallyCalls = (sim.rallyCalls || 0) + 1;
     if (r?.answer !== 'yes' || live(sim).some(f => side(cat, f.core) === k)) continue;
+    raise(sim, cat, a, c, out);
+  }
+}
+// a rally raised by a: its question born into that story's line, a faction with them alone in it, leading
+function raise(sim, cat, a, c, out) {
+  {
     const o = { kind: 'plan', t: sim.t, by: a.id, with: a.id, move: 'rally' }, what = labelOf(sim, c.id);
     const yes = cat.birth({ label: `Those who hold that ${what} should stand together, with ${a.name}`, topic: null, newTopic: `Should those who hold that ${what} stand together?`, value: 0.7, from: c.id, origin: o });
     const no = cat.birth({ label: `There is no call to band together over ${what}`, topic: yes.topic, value: -0.7, from: c.id, origin: o });
@@ -103,7 +114,31 @@ async function rallies(sim, cat, people, out, ask = generate) {
     sim.factions.push(f); sim.whisper(a.id, yes.id, MIND.newsSelf, 'raised it');
     remember(sim, a.id, `On ${when(sim.t)} you set about gathering those who hold, as you do, that ${what}.`);
     out.push({ faction: f.id, rallied: a.id, core: c.id });
+    return f;
   }
+}
+// (FACTION.recruit) one whose own goal needs others, with no faction yet on that side of the story, raises it; their goal carries it
+// ASK-AT-THRESHOLD, flagged by Uri: the code picks whom the recruiter is shown (holders of the side, held as a main view), the one
+// asked whether to join
+function recruits(sim, cat, people, out) {
+  for (const a of people) { const g = sim.mind?.[a.id]?.goal;
+    if (!g?.group || g.part !== 'their own' || g.from == null || (g.faction && live(sim).some(f => f.id === g.faction))) continue;
+    const c = sim.baseClaims.get(g.from); if (!c || c.gone) continue;
+    const k = side(cat, c.id), had = live(sim).find(f => side(cat, f.core) === k);
+    if (had) { if (had.members[a.id]) g.faction = had.id; continue; }   // (another's: theirs to be won into, by talk)
+    g.faction = raise(sim, cat, a, c, out).id;
+    sim.recruitRaised = (sim.recruitRaised || 0) + 1;
+  }
+}
+// the recruiter's faction, if their goal carries one still live
+export const recruitFaction = (sim, g) => g?.faction ? live(sim).find(f => f.id === g.faction && f.rally) || null : null;
+// who holds the faction's side of the story as a main view (any question) and isn't in it: the ones a recruiter is shown
+export const sideHolders = (sim, f, ids) => ids.filter(k => !f.members[k] && holds(sim, sim.cat, k, f.core) >= MIND.nudgeConviction);
+// a yes to a recruiter: holding the rally's "for", as firmly as one holds what they themselves said
+export function joinRecruit(sim, f, y, X) {
+  sim.whisper(y, f.rally.for, MIND.newsSelf, `joined ${X.name}`);
+  remember(sim, y, `On ${when(sim.t)} you agreed to stand with ${X.name}: ${labelOf(sim, f.core)}.`);
+  sim.recruitJoins = (sim.recruitJoins || 0) + 1;
 }
 
 // involvement: each telling of a faction belief in talk (births.js), fading; and leading a plot born of one
@@ -200,7 +235,8 @@ export async function factionLook(sim, opts = {}) {
   // (lineage: every side of every story, by the version most hold, not only the ideological; never a faction's or plot's own question)
   const cands = lineage() ? Object.fromEntries([...new Map((cat?.list?.() || []).filter(e => { const c = sim.baseClaims.get(e.id); return c && !c.gone && !c.doubt && !c.plan; })
       .map(e => [side(cat, e.id), e.id])).values()].map(id => [id, true])) : sim.ideal || {};
-  if (FACTION.rally) await rallies(sim, cat, people, out, opts.generate);
+  if (FACTION.rally && FACTION.recruit) recruits(sim, cat, people, out);
+  else if (FACTION.rally) await rallies(sim, cat, people, out, opts.generate);
   for (const [cid, ideal] of Object.entries(FACTION.rally ? {} : cands)) {
     const c = sim.baseClaims.get(cid);
     if (!ideal || !c || c.gone || live(sim).some(f => f.core === cid || (lineage() && side(cat, f.core) === side(cat, cid)))) { delete since[cid]; continue; }

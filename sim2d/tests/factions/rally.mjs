@@ -5,7 +5,7 @@ const R = '../../src/';
 const { Sim } = await import(R + 'sim.js'); const { LORE_RICH } = await import(R + 'scenario.js');
 const { Catalogue } = await import(R + 'catalogue.js'); const { MIND } = await import(R + 'minds.js'); const { factionLook, FACTION } = await import(R + 'factions.js');
 let fails = 0; const ok = (c, m) => { console.log(`  ${c ? 'ok ' : 'FAIL'}  ${m}`); if (!c) fails++; };
-MIND.on = true;
+MIND.on = true; FACTION.recruit = false;   // (the rally question: recruit goals are tests/factions/recruit.mjs)
 const s = new Sim({ seed: 5, scenario: LORE_RICH }); while (s.t < 600) s.step(); s.cat = new Catalogue(s); s.lens = 'evidence';
 const [A, B, C, D] = s.agents.filter(x => x.role === 'farmer' && !x.gone);
 const e = s.cat.birth({ label: 'The steward skims the grain', topic: null, newTopic: 'Is the steward honest?', value: 0.7, from: null, origin: { kind: 'talk', by: A.id, t: s.t } });
