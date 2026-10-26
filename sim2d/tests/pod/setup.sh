@@ -6,11 +6,11 @@ set -e
 W=/workspace; mkdir -p $W/ollama $W/ash
 command -v zstd >/dev/null || { apt-get update -qq && apt-get install -y -qq zstd rsync curl >/dev/null; }
 [ -x /usr/local/bin/ollama ] || curl -fsSL https://ollama.com/install.sh | OLLAMA_VERSION=0.40.7 sh   # (the laptop's version)
-[ -x $W/node-v18.19.1-linux-x64/bin/node ] || curl -fsSL https://nodejs.org/dist/v18.19.1/node-v18.19.1-linux-x64.tar.xz | tar -xJ -C $W
+[ -x $W/node-v18.19.1-linux-x64/bin/node ] || curl -fsSL https://nodejs.org/dist/v18.19.1/node-v18.19.1-linux-x64.tar.xz | tar -xJ --no-same-owner -C $W
 ln -sf $W/node-v18.19.1-linux-x64/bin/node /usr/local/bin/node
 pgrep -x ollama >/dev/null || (OLLAMA_MODELS=$W/ollama OLLAMA_HOST=127.0.0.1:11434 OLLAMA_CONTEXT_LENGTH=4096 OLLAMA_KEEP_ALIVE=2h OLLAMA_NUM_PARALLEL=${PAR:-6} OLLAMA_MAX_LOADED_MODELS=4 \
   OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0 nohup ollama serve > $W/ollama.log 2>&1 &)
-sleep 3
+for i in $(seq 1 30); do grep -q 'inference compute' $W/ollama.log && break; sleep 1; done   # (GPU discovery takes a few seconds)
 # (26 Oct: started before the installer had unpacked the CUDA libraries, it ran on the CPU all along: check, and say so)
 grep -q "library=CUDA" $W/ollama.log || { echo "Ollama found no GPU: see $W/ollama.log"; exit 1; }
 for m in llama3.2:3b qwen2.5:7b mxbai-embed-large qwen3.5:4b; do ollama list | grep -q "^$m" || ollama pull $m; done
