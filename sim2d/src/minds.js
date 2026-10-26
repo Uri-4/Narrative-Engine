@@ -478,7 +478,7 @@ export async function personalLook(sim, opts = {}) {
       { format: PERSONAL, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined }); }));
   sim.personalCalls = (sim.personalCalls || 0) + todo.length;
   for (const [k, { a, c, t, conviction }] of todo.entries()) {
-    const r = got[k], aim = r?.aim?.trim().replace(/\.$/, '').replace(/^to\s+/i, '');
+    const r = got[k], aim = r?.aim?.trim().replace(/\.$/, '').replace(/^to\s+/i, '').replace(/^[A-Z][a-z]+\b/, w => sim.agents.some(o => first(o) === w) ? w : w.toLowerCase());   // (the run: "Confront Wulfric" became "see Confront Wulfric" in setGoal)
     if (!aim || /^none\b/i.test(aim) || VAGUE_AIM.test(aim) || aboutSelf(a, aim) || !grounded(sim, aim, { topic: t.id, claim: c.label })) continue;
     if (await setGoal(sim, a.id, { aim, group: !!r.needs_others, topic: t.id, from: c.id, strength: conviction, why: c.label, part: 'their own' })) {
       (sim.personalGoals ||= { solo: 0, group: 0 })[r.needs_others ? 'group' : 'solo']++;
