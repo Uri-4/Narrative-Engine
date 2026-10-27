@@ -248,3 +248,8 @@ something to act on, or change how someone is seen, in whatever form it is said.
   Verdict: keep today's prompt; the 4B reads it better on every count. Accuracy stays poor on both (the 4B wrong on 36 of 165
   kept) and about half of what either keeps is idle. Re-marking today's prompt blind in a later sheet gave 41/75/13/50 against
   41/76/13/49: the marking holds. Sheets and marks in runs/fair/extract/sheets/.
+- **Result (27 Oct).** Five seeds, 2 days, both arms to the end (third launch: the second ran out of a 5 h limit, unsaved).
+  Goals set (held at the end + finished): 3B **147**, 4B 114. Goals per event (chaintrace, pooled): 3B **0.36** (128/352), 4B 0.25
+  (82/329); per seed 3B 0.53 0.22 0.24 0.45 0.30, 4B 0.15 0.25 0.26 0.22 0.37. Personal goals 124 / 121. **The rule fails: the 3B
+  voice stays the default.** The split under it: the 4B's talk gathers people, plots 32 → 52 and villagers in plots 82 → 145,
+  while the 3B's sets more of them going on their own. Not read in the chains yet.
