@@ -41,3 +41,9 @@ villager on one side of a story, but it cannot make one. Two levers follow, both
 relation (who you hear it from), and let a story's charge meet the listener's temperament. Either could make the unvoiced layer
 sort villagers into sides on its own. Both are to be run as arms, with dissonance, measured by holders on both sides of a story
 (sides.mjs), dominant-view splits per question, and goals per event.
+
+## Dissonance on runs (27 Oct, one run a side, a first read)
+Holders on both sides of a story, day 1: seed 5 off 14 of 122 (top story 14 of 39), on 11 of 115 (top 4 of 35); seed 7 off 17 of
+128 (top 16 of 40), on 4 of 161 (top 1 of 39). Stories with two camps of 3+ holding one side only: 0 and 0 off, 0 and 2 on: the
+stories were one-sided before it and are after. It removes most contradiction at no cost seen yet; whether minds still change is
+not measured. Different runs grow different stories, so this is suggestive, not settled.

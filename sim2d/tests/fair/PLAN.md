@@ -253,3 +253,20 @@ something to act on, or change how someone is seen, in whatever form it is said.
   (82/329); per seed 3B 0.53 0.22 0.24 0.45 0.30, 4B 0.15 0.25 0.26 0.22 0.37. Personal goals 124 / 121. **The rule fails: the 3B
   voice stays the default.** The split under it: the 4B's talk gathers people, plots 32 → 52 and villagers in plots 82 → 145,
   while the 3B's sets more of them going on their own. Not read in the chains yet.
+
+## Stage 2, the story behind the belief (Uri, 26 Oct, the priority: in prose, no lists). Written before running
+- **Arms**, the planner model (7B), temperature 0: **r2**, the aims test's chosen prompt (the bare "X holds that Y", a list of
+  kinds of aim); **s1** (prompts-stage2/s1.mjs): the villager and their belief as one account in prose with heard.js's story (whom
+  they had it from and when, who told them otherwise) and who seems to believe it, the list put as a principle.
+- **Cases**: every personal-goal ask of the voice test's 3B arm (personalFacts now carries story and seem). Tuning: seeds 5 7 13.
+  Held out, not read until the end: seeds 17 21.
+- **Marks**: the aims test's rule, blind, both arms mixed; right = passing aims + correct nones. At most 4 rounds; the chosen
+  prompt run once on the held-out cases, r2 beside it.
+- **Result (27 Oct).** Tuning, 129 asks, passing (+ right nones) · unfounded · talk: **r2 44-46** · 48-51 · 18; s1 (story, no
+  list) 31-33 · 23-24 · 46; s2 (s1, a sharper rule against talk) 30 · 28 · 49; s3 (no story, no list) 30 · 17 · 42. Marking
+  steady (r2 44 → 46, s1 31 → 29 on blind re-marks). The story is not what sends them asking: **dropping r2's list of kinds of aim
+  is**. The list holds talk aims down and primes "make X pay"; without it blame falls by two thirds and talk aims nearly triple.
+  Held out, 71 asks (seeds 17 21), run once: r2 14 right (blame 33, talk 12), s1 13 (blame 10, talk 32). Level, and both poor
+  (under one in five). A fork for Uri: the list against his rule of no lists. Beside it, the cases themselves: most beliefs asked
+  about are who-asked-whom ("Hereward has been asking Godwin about a loan of grain") or broken ("You are talking to someone who
+  overheard..."), with nothing in them to act on; the extractor and what talk is about decide more than the aim prompt can.
