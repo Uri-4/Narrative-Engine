@@ -306,3 +306,11 @@ alone before any wiring: a **reader** of the step's talk, not in character.
   rules against it in round 3 made it worse. **What passes:** the other one's words, copied, are their own on 79 of 82 and 73 of
   74 (code-checked); convince's yes or no agrees with my read on 10 of 12 tuning talks, where today's phrase lists agree on 3
   (they say "undecided" on 8). Sheets, keys and marks in runs/fair/talkevents/sheets/.
+
+## The deed menu: what the planner meant that the sim could not play out (the lab's item 9, 30 Oct, the voice test's 816 plans)
+The step reader (planRead) answered "none" once in 816 ("Forges another sickle, ignoring Edric's presence"): it does not refuse,
+it bends. 496 of the 816 were read as confront, 233 as ask, 67 convince; 9 were deeds (3 steal grain, 1 drive out, 1 hunt). Of
+the 496 read as confront, by their wording: 266 confront, demand or accuse; 102 a visit to discuss or meet; 20 watch, follow,
+tail or stalk someone; 13 reassure, warn or help; 6 gather people or go somewhere as a group; 5 search or inspect; 84 other. So
+the moves missing are watching someone, a meeting of several, and searching a place, and a friendly visit is played as a
+confrontation, which colours its talk and its news ("X confronted Y"). Most plans are talk because the planner chooses talk.
