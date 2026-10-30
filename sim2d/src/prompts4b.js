@@ -12,3 +12,15 @@ export const P4B = {
   extract: null,     // (dialogue) → messages, births.js extractQuote
   read: null,        // (name, lines) → messages, minds.js readPrompt
 };
+
+// the voice, 3B or 4B, each on its own tuned prompt (Uri, 30 Oct: easy to switch in the lab). '4b': the talk voiced by qwen3.5:4b on
+// P4B.talk with its makers' sampling, the whole talk in one call (its prompt is written for that); '3b': the 3B on its own prompt.
+// Extraction and the checks stay on LLM.model either way. Used by the lab (main.js) and births-headless (--voice-model).
+export const VOICES = { '3b': 'llama3.2:3b, its own prompt', '4b': 'qwen3.5:4b, its own tuned prompt' };
+export function setVoice(LLM, BIRTH, which) {
+  const m = 'qwen3.5:4b', s = { ...(LLM.sampleFor || {}) }; delete s[m];
+  if (which === '4b') { LLM.voiceModel = m; s[m] = P4B.talkSampling; if (BIRTH) BIRTH.turns = 'one-shot'; }
+  else LLM.voiceModel = null;
+  LLM.sampleFor = Object.keys(s).length ? s : null;
+  return which === '4b' ? '4b' : '3b';
+}

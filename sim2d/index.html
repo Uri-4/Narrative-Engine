@@ -154,6 +154,8 @@
           <option value="loreSmall">Half the village (4 households) with its own character lore (sets the village size)</option>
         </select></label>
       <div id="params"></div>
+      <label class="field"><span>Who voices the villagers' talk <i class="tech-inline">each on its own tuned prompt; the 4B writes a talk in one go</i></span>
+        <select id="voice"><option value="3b">the 3B (llama3.2:3b)</option><option value="4b">the 4B (qwen3.5:4b)</option></select></label>
       <label class="field">Dialogue model (Ollama)<input id="llm-model" type="text"></label>
       <label class="field"><span>Who voices villagers when you talk to them <i class="tech-inline">Claude needs an API key in ~/.config/anthropic/key on the laptop; replies capped at 160 tokens</i></span>
         <select id="llm-chat"><option value="ollama">the local model (free, offline)</option><option value="claude">Claude Haiku (paid, online)</option></select></label>

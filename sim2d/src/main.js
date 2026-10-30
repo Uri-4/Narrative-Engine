@@ -8,6 +8,7 @@ import { TILE } from './map.js';
 import { buildBackground, drawFrame, drawNames, drawBuildings, drawHousehold, pick, CLAIM_COLORS } from './render.js';
 import { drawChart, hoverIndex } from './chart.js';
 import { LLM, villagerReply } from './llm.js';
+import { setVoice } from './prompts4b.js';
 import { tellName } from './pcname.js';
 import { chatSystem, toneNote, takeOffence, leftYou, GRUDGE, grudgeOf, walkOffAt, readForce, freshChat } from './chat.js';
 import { Catalogue } from './catalogue.js';
@@ -101,6 +102,8 @@ const isDormant = id => dormant.has(id);
 SPEEDS.forEach((s, i) => $('#speed').add(new Option(s.label, i, i === speed, i === speed)));
 MODELS.forEach(M => $('#rule').add(new Option(M.name, M.id, M.id === rule, M.id === rule)));
 $('#rule').addEventListener('change', e => { rule = e.target.value; store.set('rule', rule); reset(); });
+{ const v = setVoice(LLM, BIRTH, store.get('voice') || '3b'); $('#voice').value = v;   // (prompts4b.js: 3B or 4B, each on its own prompt)
+  $('#voice').addEventListener('change', e => { store.set('voice', setVoice(LLM, BIRTH, e.target.value)); $('#turns').disabled = e.target.value === '4b'; $('#turns').value = BIRTH.turns = e.target.value === '4b' ? 'one-shot' : (store.get('turns') || BIRTH.turns); }); }
 $('#llm-model').value = LLM.model;
 $('#llm-model').addEventListener('change', e => { LLM.model = e.target.value.trim(); });
 try { LLM.chat = localStorage.getItem('chat') === 'claude' ? 'claude' : 'ollama'; } catch {}
@@ -1442,6 +1445,7 @@ const q = new URLSearchParams(location.search);
 if (q.get('seed')) $('#seed').value = q.get('seed');
 $('#budget-day').value = store.get('budgetDay') || BUDGET.perDay;
 $('#turns').value = BIRTH.turns = store.get('turns') || BIRTH.turns;
+if (LLM.voiceModel) { $('#turns').value = BIRTH.turns = 'one-shot'; $('#turns').disabled = true; }   // (the 4B's tuned prompt writes the talk in one go)
 // storyline engine switches (remembered in this browser). Defaults = the overnight version (16 Oct): everything on.
 // (24 Oct: minds, world and food on by default, as the long runs that tested the memetic loop: PROJECT.md §5)
 const STORY_DEFAULTS = { salience: true, hearsay: true, thoughts: true, hearSaid: true, director: true, gossipCheck: false, gistStyle: 'plain', minds: true, world: true, food: true, pcWeight: 1, aggression: 1, burial: true };
