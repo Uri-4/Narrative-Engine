@@ -270,3 +270,39 @@ something to act on, or change how someone is seen, in whatever form it is said.
   (under one in five). A fork for Uri: the list against his rule of no lists. Beside it, the cases themselves: most beliefs asked
   about are who-asked-whom ("Hereward has been asking Godwin about a loan of grain") or broken ("You are talking to someone who
   overheard..."), with nothing in them to act on; the extractor and what talk is about decide more than the aim prompt can.
+
+## Talk events: the outcome reader (Uri, 26 Oct: "make talk events basically", approved as a test). Written before running
+A talk step (confront, ask, tell, question, order, convince) judges nothing today but convince's yes/no by phrase lists; its news
+is a fixed form with no outcome ("Aldred confronted Wulfric about Wigmund"), and nobody can act on it. The first piece, tested
+alone before any wiring: a **reader** of the step's talk, not in character.
+- **In**: who went to whom, the goal it served, the lines. **Out**: what came of it, one short sentence; the other one's own
+  words that show it (copied, checked in code against their lines, as the extractor's guard); whether it brought the goal closer,
+  further, or neither; for convince, yes or no in the end; any threat said, with its words (checked the same way). No list of
+  outcomes in the prompt: the principle only.
+- **Arms**: **o1** on the 3B; **o1** on the 4B (its own sampling, thinking off); **o1w** the fourth wall down ("you read a
+  simulated village's talk") on whichever model does better.
+- **Cases** (tests/fair/talkevents/cases.py): the step talks of the voice test's runs, both voices. Tuning: seeds 5 and 7 (82: 36
+  confront, 33 ask, 12 convince, 1 tell). Held out, not read until the end: seed 13 (74).
+- **Marks, blind**, arms shuffled together, model unseen. Per answer: the sentence *right* (says what the lines show came of it),
+  *empty* (nothing said: "they talked about X", when something did come of it), or *wrong* (invented, misread, who-did-what
+  swapped); the direction right or wrong; a threat *real*, *invented*, or *missed*. The quote guard is code. Score per arm:
+  right − empty − 2·wrong − 2·invented threats − missed threats; direction accuracy beside it; for convince, agreement with my own
+  yes/no read and with today's phrase lists. Seconds a call.
+- **At most 4 rounds** of the prompt on tuning; the chosen arm run once on the held-out cases. Passing bar: wrong on fewer than 1
+  in 6 and no more invented threats than real ones found; otherwise reported as failing, and the wiring waits.
+- **Then the wiring** (the lab's items 2-5), each on the test runs: a ledger event per talk step with its outcome in the news; the
+  target gets it as something done to them (their memory in prose, the personal-goal stage, harm judging); a threat goes to the
+  grudge of authority.js; the doer's next plan starts from the outcome. Measured on runs against today: goals per event
+  (chaintrace), talk events that lead to a goal in the target, deeds that follow talk.
+- **Result (30 Oct). It fails; the wiring waits.** Marked blind, a different stretch of the tuning cases each round, arms mixed.
+  Round 1 (#0-24): the 3B 1 right, 16 empty ("nothing came of it"), 8 wrong, 13 invented threats: unfit. The 4B 20 right, 5
+  wrong. Round 2 (o2, a condition kept a condition; o2w the fourth wall down): the three 4B arms read nearly word for word alike,
+  the fourth wall changes nothing. Round 3 (#45-63): o2 13 right 6 wrong; o3 (round 2's errors put as rules) 10 / 9; the 7B on
+  o3 6 right 8 wrong 5 empty (it copies a line as the outcome). Round 4 (#64-81): o2 13 right 4 wrong 1 empty; o4 (the words
+  chosen first) 9 / 9. **Chosen: o2 on the 4B**, 26 right 10 wrong of 37 on tuning, 2.2 s a call. **Held out** (seed 13, #0-29,
+  run once): **17 right, 13 wrong** (43%); threats 1 real, 3 invented, 1 missed. Not the voice's fault: wrong on 24% / 25% of
+  3B- and 4B-voiced tuning talks, 37% / 55% held out. The errors are one kind: the reader makes the talk end more firmly than it
+  did ("refused" for a doubt or a dodge, "left to confront Godgifu" for "I'll go talk to her", a condition no one set), and the
+  rules against it in round 3 made it worse. **What passes:** the other one's words, copied, are their own on 79 of 82 and 73 of
+  74 (code-checked); convince's yes or no agrees with my read on 10 of 12 tuning talks, where today's phrase lists agree on 3
+  (they say "undecided" on 8). Sheets, keys and marks in runs/fair/talkevents/sheets/.
