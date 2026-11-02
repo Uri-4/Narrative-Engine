@@ -8,6 +8,7 @@
 const STANDING = await import('./src/standing.js'), MINDS_FOR_LOG = await import('./src/minds.js');
 import * as HEARD_ from './src/heard.js';
 import { P4B, setVoice } from './src/prompts4b.js';
+import { TALK } from './src/talkevents.js';
 import { fromOldIds } from './src/playerid.js';
 import { Sim, defaultParams } from './src/sim.js';
 import { SCENARIO, BLANK, EMPTY, EMPTY_RICH, LORE_RICH, LORE_SMALL } from './src/scenario.js';
@@ -82,6 +83,12 @@ if ('own-judge' in args) MEME.ownJudge = args['own-judge'] !== 'false';
 if (args.lineage === 'false') MEME.lineage.on = false;
 if (args.dissonance !== undefined) MEME.lineage.dissonance = N(args.dissonance);   // --dissonance=0: as before 26 Oct (memes.js lineage)
 if (args['front-by']) MEME.frontBy = args['front-by'];
+// talk events (talkevents.js): --talk-news=words|sentence (what a talk step's news carries), --talk-join (convince's yes/no by the reader),
+// --talk-target (the one a step was aimed at asked what they mean to do about it); --talk-events=words: all three, the news as words
+if (args['talk-events']) { TALK.news = args['talk-events'] === 'true' ? 'words' : args['talk-events']; TALK.join = TALK.toTarget = true; }
+if (args['talk-news']) TALK.news = args['talk-news'] === 'false' ? null : args['talk-news'];
+if ('talk-join' in args) TALK.join = args['talk-join'] !== 'false';
+if ('talk-target' in args) TALK.toTarget = args['talk-target'] !== 'false';
 if (args.lookup === 'false') LOOKUP.on = false;   // --lookup=false: what they know as blocks, not looked up (lookup.js)
 if (args.personal === 'false') MIND.personal = false;   // (minds.js: the thread way, one aim per widely held belief)   // (memes.js lineage: family = lineage + stance, the egregore)
 // --makers-sampling=<model>: that model with its maker's recommended sampling (qwen3.5's for non-thinking use; tests/fair/PLAN.md)
@@ -457,7 +464,7 @@ writeFileSync(out, JSON.stringify({
   // their beliefs, and who otherwise: movements are where these overlap on one branch
   heardCount: HEARD_.heardCounts(sim), seem: Object.fromEntries(sim.agents.filter(a => !a.gone && a.role !== 'child').map(a => [a.id, Object.fromEntries(sim.topics.filter(t => !t.open)
     .map(t => lensM.inst.view(a.id, t.id).dominant).filter(Boolean).map(c => [c, [HEARD_.seemWith(sim, a.id, c).map(x => x.id), HEARD_.seemAgainst(sim, a.id, c).map(x => x.id)]]).filter(([, [w, o]]) => w.length || o.length))])),
-  playerLog, playerInfluence: Object.fromEntries(sim.agents.filter(a => !a.gone && a.role !== 'child').map(a => [a.id, +STANDING.influenceWith(sim, a.id).toFixed(3)])), stanceCalls: sim.stanceCalls || 0, stanceFails: sim.stanceFails || 0, ownJudgeCalls: sim.sameCalls || 0, harmCalls: sim.harmCalls || 0, harmFails: sim.harmFails || 0, personalCalls: sim.personalCalls || 0, personalGoals: sim.personalGoals || null, communal: sim.communal, catalogue: cat.list(), heldBy, talkFam: sim.talkFam || {}, frontBy: MEME.frontBy, lens: lensM.def.id, goneEntries: cat.goneEntries || [], rejected: cat.rejected, talks: cat.talks, holders: H, daily,
+  playerLog, playerInfluence: Object.fromEntries(sim.agents.filter(a => !a.gone && a.role !== 'child').map(a => [a.id, +STANDING.influenceWith(sim, a.id).toFixed(3)])), stanceCalls: sim.stanceCalls || 0, stanceFails: sim.stanceFails || 0, ownJudgeCalls: sim.sameCalls || 0, harmCalls: sim.harmCalls || 0, harmFails: sim.harmFails || 0, personalCalls: sim.personalCalls || 0, talkReads: sim.talkReads || 0, talkEvents: { ...TALK }, personalGoals: sim.personalGoals || null, communal: sim.communal, catalogue: cat.list(), heldBy, talkFam: sim.talkFam || {}, frontBy: MEME.frontBy, lens: lensM.def.id, goneEntries: cat.goneEntries || [], rejected: cat.rejected, talks: cat.talks, holders: H, daily,
   minds: sim.mind || null, plots: sim.plots || [], memeCharge: Object.fromEntries(sim.memeCharge || []), attention: sim.attention || {}, tasteLog: sim.tasteLog || [], died: sim.died || 0, latent: [...sim.baseClaims.byId.values()].filter(c => c.latent || c.returned).map(c => ({ id: c.id, label: c.label, topic: c.topic, latent: !!c.latent, latentAt: c.latentAt, lift: c.lift || 0, returned: c.returned || 0 })), threadGoals: sim.threadGoals || {}, planLog: sim.planLog || [], coastLog: sim.coastLog || [], unactionable: sim.unactionable || [], goalsDone: sim.goalsDone || [], ledger: sim.ledger || [], secrets: sim.secrets || {}, fond: sim.fond || {}, influence: sim.influence || {},
   dispositions: sim.dispositions, agents: sim.agents.map(a => ({ id: a.id, name: a.name, role: a.role, family: a.family, gone: a.gone || null, goneAt: a.goneAt ?? null, hp: a.hp })),
   creatures: (sim.creatures || []).map(({ foe, ...c }) => ({ ...c, foe: foe ? foe.id : null })), population: sim.population ? { ...sim.population, sick: Object.keys(sim.population.sick) } : null,

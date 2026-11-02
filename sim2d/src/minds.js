@@ -38,6 +38,7 @@ const env = k => typeof process !== 'undefined' ? process.env[k] : undefined;
 import { P4B } from './prompts4b.js';
 import { factsText } from './facts.js';
 import { readMeeting } from './appointments.js';
+import { TALK, talkEventsOn, readOutcome, newsTail } from './talkevents.js';
 
 export const MIND = {
   on: false,
@@ -465,6 +466,11 @@ export function personalFrom(f) {
 export async function personalLook(sim, opts = {}) {
   const lens = lensOf(sim), asked = (sim.personalAsked ||= {}), cands = [];
   for (const a of sim.agents) {
+    // (TALK.toTarget, talkevents.js) a talk step was aimed at them: asked about its news first, goal or no goal, whatever their
+    // conviction (ASK-AT-THRESHOLD: being the one it was done to); their answer is theirs, and setGoal keeps the stronger goal
+    const due = sim.personalDue?.[a.id]; if (due) delete sim.personalDue[a.id];
+    const dc = due && !a.gone && a.role !== 'child' && sim.baseClaims.get(due.claim), dt = dc && !dc.gone && !asked[`${a.id}|${dc.id}`] && sim.topics.find(t => t.id === dc.topic);
+    if (dt) { cands.push({ a, c: dc, t: dt, conviction: Math.max(MIND.nudgeConviction, lens.inst.view(a.id, dt.id).conviction || 0), drive: Infinity, due: true }); continue; }
     if (a.gone || a.role === 'child' || mindOf(sim, a.id).goal) continue;
     const d = sim.dispositions[a.id] || {}, mood = mindOf(sim, a.id).mood;
     for (const t of sim.topics) { if (t.open) continue;
@@ -1715,8 +1721,11 @@ async function stepOutcome(sim, rec, opts, cat) {
     const X = sim.agents[x], Y = sim.agents[y];
     st.status = 'done'; st.done = sim.t; X.seek = null;
     let result = '';
+    // (talkevents.js) what came of it, read once for the news, the yes or no, and the one it was done to
+    const out = talkEventsOn() ? await readOutcome({ by: first(X), to: first(Y), step: st.text, aim: m.goal.aim, move: st.move, dialogue: rec.dialogue }, opts) : null;
+    if (out) { (rec.outcomes ||= []).push({ who: x, with: y, move: st.move, ...out }); sim.talkReads = (sim.talkReads || 0) + 1; }
     if (st.move === 'convince') {
-      result = await joinVerdict(rec.dialogue, first(X), first(Y), m.goal.aim, opts);
+      result = TALK.join && out?.answer ? out.answer : await joinVerdict(rec.dialogue, first(X), first(Y), m.goal.aim, opts);
       // (their standing is in the asked one's prompt, "has a following now": the answer is theirs, not tipped by a roll)
       (m.asked ||= {})[y] = sim.t;
       // each yes makes the goal stronger, each no weaker; enough refusals and they give it up
@@ -1734,16 +1743,16 @@ async function stepOutcome(sim, rec, opts, cat) {
     // what they said back, so the next plan knows what was learned
     const reply = rec.dialogue.split('\n').filter(l => l.toLowerCase().startsWith(first(Y).toLowerCase() + ':')).map(l => l.slice(l.indexOf(':') + 1).trim());
     const words = reply.length ? ` ${first(Y)} said: "${reply.join(' ').split(/\s+/).slice(0, 30).join(' ')}${reply.join(' ').split(/\s+/).length > 30 ? '...' : ''}"` : '';
-    remember(sim, x, `On ${when(sim.t)} you ${st.text.replace(/^./, c => c.toLowerCase())}${result ? `: ${first(Y)} ${result}` : ''}.${words}`);
+    remember(sim, x, `On ${when(sim.t)} you ${st.text.replace(/^./, c => c.toLowerCase())}${result ? `: ${first(Y)} ${result}` : TALK.news === 'sentence' && out?.happened ? `: ${out.happened}` : ''}.${words}`);
     // (what they let slip, if anything, is read after extraction: slips; their words are in the memory below)
     if (st.move === 'order') {   // (what the leader said, as they said it: what the one told does with it is theirs, planned like any step)
       const said = rec.dialogue.split('\n').filter(l => l.toLowerCase().startsWith(first(X).toLowerCase() + ':')).map(l => l.slice(l.indexOf(':') + 1).trim()).join(' ').split(/\s+/).slice(0, 40).join(' ');
       remember(sim, y, `On ${when(sim.t)} ${X.name}, who leads you in this, came to tell you what to do${said ? `: "${said}"` : ''}.`);
       if (mindOf(sim, y).goal?.plot && mindOf(sim, y).goal.plot === m.goal.plot) needPlan(sim, y, `${first(X)} told them what to do`);
-    } else if (st.move !== 'convince') remember(sim, y, `On ${when(sim.t)} ${X.name} came to you: ${st.move === 'confront' ? 'confronted you' : st.move === 'ask' ? 'asked what you knew' : st.move === 'question' ? 'questioned you hard' : 'told you'} about ${st.about || m.goal.aim}.`);
+    } else if (st.move !== 'convince') remember(sim, y, `On ${when(sim.t)} ${X.name} came to you: ${st.move === 'confront' ? 'confronted you' : st.move === 'ask' ? 'asked what you knew' : st.move === 'question' ? 'questioned you hard' : 'told you'} about ${st.about || m.goal.aim}.${TALK.toTarget && out?.words ? ` You said: "${out.words}"` : ''}`);
     rec.minds.push({ who: x, step: st.text, move: st.move, with: y, result });
     cameAlong(sim, x, st, `${result ? `${first(Y)} ${result}.` : ''}${words}`.trim());
-    if (cat) for (const w of (await news(sim, cat, rec, x, y, st, result, m.goal, opts)) || []) {
+    if (cat) for (const w of (await news(sim, cat, rec, x, y, st, result, m.goal, opts, out)) || []) {
       const r = await react(sim, w, goalShot(sim, x, m.goal), w === y ? `${X.name} came to you to ${m.goal.aim}` : `saw ${X.name} ${MOVE_SEEN[st.move]} ${Y.name}`);
       if (r) rec.minds.push({ ...r, reacted: true });
     }
@@ -1761,7 +1770,7 @@ export function witnesses(sim, x, y) {
   return sim.agents.filter(o => o.id !== x && o.id !== y &&
     (a.inside ? o.inside === a.inside : !o.inside && Math.hypot(o.x - a.x, o.y - a.y) <= MIND.witnessRadius)).map(o => o.id);
 }
-async function news(sim, cat, rec, x, y, st, result, goal, opts = {}) {
+async function news(sim, cat, rec, x, y, st, result, goal, opts = {}, out = null) {
   if (!MIND.news) return;
   // (f5: "asking Aldred about what he knows about what he knows": the planner's words said twice over, said once)
   const X = sim.agents[x].name, Y = sim.agents[y].name, about = (st.about || goal.aim).replace(/^(about|over|regarding|concerning)\s+/i, '').replace(/\b(\w+(?: \w+){2,})(?: about)? \1\b/gi, '$1');
@@ -1774,19 +1783,23 @@ async function news(sim, cat, rec, x, y, st, result, goal, opts = {}) {
     : result === 'agreed' ? [`${Y} has joined ${X} to ${goal.aim}`, `What are ${first(sim.agents[x])} and ${first(sim.agents[y])} planning?`]
     : result === 'refused' ? [`${Y} refused to join ${X} to ${goal.aim}`, `Why did ${first(sim.agents[y])} turn ${first(sim.agents[x])} down?`]
     : [`${X} tried to get ${Y} to ${goal.aim}`, `What is ${first(sim.agents[x])} after?`];
+  // (talkevents.js, TALK.news) what came of it, after the move: the other one's words or the reader's sentence
+  const tail = newsTail(out, first(sim.agents[y])), told = label + tail;
   // the same move between the same two again is the same news, told again: Tom confronting Beatrix three times made three
   // questions on run v22-news-a
-  const key = `${st.move}|${result === 'agreed' || result === 'refused' ? result : ''}|${x}|${y}`;
+  const key = `${st.move}|${result === 'agreed' || result === 'refused' ? result : ''}|${x}|${y}${tail ? `|${tail}` : ''}`;   // (a new outcome is new news)
   const known = (sim.newsKeys ||= {})[key], e = known && cat.entries.get(known) && !sim.baseClaims.get(known)?.gone ? cat.entries.get(known)
-    : cat.birth({ label, topic: null, newTopic: question, value: 0.7, from: goal.from || null, origin: { kind: 'event', t: rec.t, by: x, with: y, move: st.move } });
+    : cat.birth({ label: told, topic: null, newTopic: question, value: 0.7, from: goal.from || null, origin: { kind: 'event', t: rec.t, by: x, with: y, move: st.move } });
   sim.newsKeys[key] = e.id;
   sim.whisper(x, e.id, MIND.newsSelf, 'was there'); sim.whisper(y, e.id, MIND.newsSelf, 'was there');
   const seen = witnesses(sim, x, y);
   for (const w of seen) sim.whisper(w, e.id, MIND.newsWitness, 'saw it');
   // the ledger: what happened, and who knows it so far (more will, by hearing, as the news claim spreads)
-  const le = record(sim, { kind: st.move, level: 'step', text: label, who: [x, y], claim: e.id, goal: goalShot(sim, x, goal), cause: causeOf(sim, x), after: goal.last || null,
+  const le = record(sim, { kind: st.move, level: 'step', text: told, outcome: out ? { words: out.words, happened: out.happened, goal: out.goal, threat: out.threat } : undefined, who: [x, y], claim: e.id, goal: goalShot(sim, x, goal), cause: causeOf(sim, x), after: goal.last || null,
     known: { [x]: 'did it', [y]: 'was there', ...Object.fromEntries(seen.map(w => [w, 'saw it'])) } });
   goal.last = le.id;
+  // (TALK.toTarget) the one it was aimed at is asked, at the next look, what they mean to do about it (personalLook)
+  if (TALK.toTarget && out) (sim.personalDue ||= {})[y] = { claim: e.id, t: sim.t, by: x };
   for (const k of [x, y, ...seen]) await keepSecret(sim, k, le, x, y, goal);
   (rec.news ||= []).push({ claim: e.id, label: e.label, again: !!known, witnesses: seen });
   return [y, ...seen];
