@@ -39,6 +39,7 @@ import { P4B } from './prompts4b.js';
 import { factsText } from './facts.js';
 import { readMeeting } from './appointments.js';
 import { TALK, talkEventsOn, readOutcome, newsTail } from './talkevents.js';
+import { AIM_PROMPTS, AIM_FORMAT } from './prompts-aims.js';
 
 export const MIND = {
   on: false,
@@ -124,6 +125,7 @@ export const MIND = {
   // picks whom to ask (no goal, a view held at nudgeConviction, drive at nudgeDrive, the firmest first, personalAsk a look, each view
   // once), the villager whether. Off: the thread way. PLACEHOLDER numbers
   personal: true, personalAsk: 6,
+  aimPrompt: null,     // the personal-goal ask's prompt: null the old one, 'r2' or 's1' (prompts-aims.js; which is the default is Uri's fork)
   youAskWait: 60,      // game minutes the player has to answer one who came to win them over (youAnswer). PLACEHOLDER
   // (ASK-AT-THRESHOLD, flagged by Uri, in plots too: holding a plan's 'for' at joinConviction is joining it (planLook); one asked to join answers in the talk
   // (joinVerdict); whether a plan helps the one it names is asked once a plot (helpsTarget))
@@ -486,7 +488,8 @@ export async function personalLook(sim, opts = {}) {
   for (const x of cands) { if (todo.length >= MIND.personalAsk || seen.has(x.a.id)) continue; seen.add(x.a.id); todo.push(x); asked[`${x.a.id}|${x.c.id}`] = sim.t; }
   // (26 Oct, the aims test, tests/fair/PLAN.md) each ask's facts, put by personalFrom; recorded with the answer under --case-log
   const asks = todo.map(({ a, c }) => personalFacts(sim, a, c));
-  const got = await Promise.all(asks.map(f => (opts.generate || generate)(personalFrom(f), { format: PERSONAL, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined })));
+  const ap = AIM_PROMPTS[MIND.aimPrompt];   // (prompts-aims.js: r2 or s1, the tests' chosen prompts; null the old one)
+  const got = await Promise.all(asks.map(f => (opts.generate || generate)(ap ? ap(f) : personalFrom(f), { format: ap ? AIM_FORMAT : PERSONAL, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined })));
   if (sim.caseLog) asks.forEach((f, k) => sim.caseLog.push({ job: 'personal', t: sim.t, facts: f, answer: got[k] || null }));
   sim.personalCalls = (sim.personalCalls || 0) + todo.length;
   for (const [k, { a, c, t, conviction }] of todo.entries()) {
