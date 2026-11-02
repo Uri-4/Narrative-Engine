@@ -314,3 +314,17 @@ the 496 read as confront, by their wording: 266 confront, demand or accuse; 102 
 tail or stalk someone; 13 reassure, warn or help; 6 gather people or go somewhere as a group; 5 search or inspect; 84 other. So
 the moves missing are watching someone, a meeting of several, and searching a place, and a friendly visit is played as a
 confrontation, which colours its talk and its news ("X confronted Y"). Most plans are talk because the planner chooses talk.
+
+## Talk events and the aim prompt on runs (2 Nov, a first read: seeds 5 and 7, 1 day each, the laptop, the voice test's flags)
+Wired behind switches, defaults unchanged: talkevents.js (--talk-events=words: the news carries the other one's words, convince's
+yes or no by the reader, the one it was aimed at asked what they mean to do) and the aim prompt (--aim-prompt=r2, prompts-aims.js).
+Goals per event (chaintrace, pooled over the two seeds) and the personal-goal asks' aims (40 an arm), talk-only = listen, watch,
+inform, discuss and the like:
+- base: 0.16 (6 of 38) · 19 acting aims, 21 talk-only · 6 plots
+- words: 0.39 (16 of 41) · 13 acting, 27 talk-only · 6 plots
+- r2: 0.40 (23 of 57) · 40 acting, 0 talk-only · 7 plots
+- words + r2: 0.27 (12 of 45) · 39 acting, 1 none · 11 plots
+Two seeds of one day each: the goals-per-event numbers are noise-sized and split by seed (words-r2 0.14 on seed 5, 0.39 on 7). What
+is not noise: under the old prompt half of all personal aims are talk ("listen to Edric"), and r2 ends them on every ask. The
+acting aims are not marked here (held out, r2 passed 36%: much of the rest blames someone for a wrong the belief never names).
+With words on, the news a target is asked about carries their own reply, so it tells them nothing done to them they did not say.
