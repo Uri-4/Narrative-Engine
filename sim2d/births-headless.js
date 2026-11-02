@@ -371,12 +371,12 @@ for (let i = 0; i < days * 1440; i++) {
     const lookT0 = Date.now(), traceAt = (LLM.trace || []).length;
     sim._told ||= new Set();
     for (const x of await updateMinds(sim, { seed, cat })) {
-      const key = x.who + (x.nudged || x.aim || x.joined || x.against || x.left || x.split || x.follows || (x.dream ? `☾${sim.t}` : ''));
+      const key = x.who + (x.nudged || x.aim || x.goal || x.joined || x.against || x.left || x.split || x.follows || (x.dream ? `☾${sim.t}` : ''));
       if (sim._told.has(key)) continue; sim._told.add(key);
       // (dreams.js) ☾ what came to them in the night: new, changed, kept, faded, or not taken (it quoted nothing they'd lived)
     if (x.dream) { const d = x.dream; log(`   ☾ ${cat.when(sim.t)} ${name(x.who)} ${d.how === 'faded' ? `no longer dreams of: ${d.ambition}` : d.how === 'not taken' ? `dreamed, but of nothing they had lived (${d.ambition || '-'})` : `dreamed${d.how === 'kept' ? ' again' : ''}: wants to ${d.ambition}${d.how === 'changed' ? ` (was: ${d.from})` : ''}`}${d.because && d.how !== 'faded' ? `  ← "${d.because}"` : ''}`); continue; }
     log(`   ✦ ${cat.when(sim.t)} ${name(x.who)} ` + (x.nudged ? `is nudged: ${x.nudged}` : x.joined ? `came to be for plotline ${x.joined}, joins` : x.against ? `came to be against plotline ${x.against}` :
-        x.left ? `no longer for plotline ${x.left}, leaves` : x.split ? `⚡ broke away from ${name(x.from)}'s plotline` : x.follows != null ? `⚡ follows ${name(x.follows)}` : x.heard ? `${x.how}: hears of the plan (${x.heard})` : `resolves to ${x.aim}`));
+        x.left ? `no longer for plotline ${x.left}, leaves` : x.split ? `⚡ broke away from ${name(x.from)}'s plotline` : x.follows != null ? `⚡ follows ${name(x.follows)}` : x.heard ? `${x.how}: hears of the plan (${x.heard})` : `resolves to ${x.aim || x.goal}${x.own ? ' (their own)' : ''}`));
     }
     // claims waiting in a meme family, settled while the bigger model is loaded for planning (memes.js)
     const lookT1 = Date.now();
