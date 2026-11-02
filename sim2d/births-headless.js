@@ -35,6 +35,7 @@ import { playTurn, yourStories } from './src/play.js';
 import { CURIOUS } from './src/curiosity.js';
 import { DREAM } from './src/dreams.js';
 import { readFileSync, writeFileSync, mkdirSync, appendFileSync, renameSync } from 'fs';
+import { execSync } from 'child_process';
 import { homedir } from 'os';
 import { basename, resolve } from 'path';
 
@@ -72,6 +73,10 @@ if (args.lines) BIRTH.lines = N(args.lines);
 if (args.side === 'false') BIRTH.side = false;
 if (args['judge-model']) LLM.judgeModel = args['judge-model'];   // e.g. qwen2.5:7b for extraction and checks
 if (args['embed-gpu']) LLM.embedCpu = false;   // embeddings on the card, the old way (llm.js)
+// (2 Nov) 'auto' puts embeddings on the CPU whenever another model is loaded, to spare a 6 GB card; on a pod's 24 GB card that made
+// every embedding ~25 s (the voice test's 2 days took 8 h). A card of 12 GB or more keeps them on the card. --embed-cpu forces the CPU
+if ('embed-cpu' in args) LLM.embedCpu = true;
+else if (LLM.embedCpu === 'auto') { try { const mb = Math.max(...execSync('nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits', { timeout: 5000 }).toString().trim().split('\n').map(Number)); if (mb >= 12000) LLM.embedCpu = false; } catch {} }
 if (args.affinity != null) LLM.affinityS = N(args.affinity);   // 0: calls in arrival order whatever the model, the old way (llm.js)
 if (args['voice-model']) LLM.voiceModel = args['voice-model'];   // --voice-model=qwen3.5:4b: the talk voiced by the 4B on its own prompt and sampling (prompts4b.js); extraction stays
 if (LLM.voiceModel && P4B.on(LLM.voiceModel)) setVoice(LLM, BIRTH, '4b');   // (the same switch as the lab's)
