@@ -349,3 +349,9 @@ hall, and Aelfwynn is starving in hers").
   Aldred"). Round 2, d2 (each line cut where a second matter starts, for reading only), 4B, 4B-voiced talk, marked alone (not
   blind): 55/10/15 of 80. Welds halve (20 to 10), right rises (10 to 55), wrong rises by count (11 to 15), falls by share (27% to
   19%). By the letter of the rule (wrong must not rise) it fails; Uri's call. Not yet held out.
+- **E, the planner (3 Nov).** Cases from the talk-events arms' case logs (seed 5 tuning, seed 7 held out: no seed-21 case log
+  exists), 24 plans each, tests/fair/plan4b.mjs, marked G/B blind (tests/fair/esheet.py; sheets in runs/fair/plan4b/sheet-*).
+  Tuning: 7B on its prompt 20 G, 4B on the 7B's prompt 12, 4B on its own (prompts4b/plan-r0) 18 (the 7B's answers were known to
+  the marker on that second sheet: re-marked 20 again). Held out, blind: 7B 17, 4B r0 16; 2.8 and 2.2 s a plan. The 4B plans
+  on its own prompt (src/prompts4b-plan.js). Not tested apart: the 4B on the mind read, the objective and step read, the family
+  judge, agreements, dreams; they run on the 3B's and 7B's prompts in the village arm, which decides.
