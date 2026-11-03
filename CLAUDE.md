@@ -10,7 +10,8 @@ Read these before every decision. They outrank speed and convenience. Background
 - **The core is the chain:** a sentence said in talk → retold and spread → taken up as a goal → a plot gathers, splits, meets counter-plots → its acts become news → the news is argued over in new talk. Judge setups by tracing that chain in the run records, not by scorer headlines.
 - **Defeated beliefs never just vanish.** They persist as latent pressure.
 - **"The restraints favour design."** When something is slow, put fewer and better-placed model calls first. More hardware is never the default answer.
-- **The end goal:** "a true open world agentic non-deterministic RPG." Ashwick's story engine is its core. Current roadmap: a playable lab, then a tester zip, on a 6 GB GPU minimum.
+- **The end goal:** "a true open world where you can be or cause to be whatever you wish that is within the bounds of the physics of the game" (Uri, 3 Nov; before: "a true open world agentic non-deterministic RPG"). Ashwick's story engine is its core. Current roadmap: a playable lab, then a tester zip, on a 6 GB GPU minimum.
+- **The only bounds are the game's physics.** Physics is what the world can carry out: going somewhere, talking, giving, taking, making, harming, hiding, seeing. What anyone (villager or player) means by an act, and what they want from it, is theirs and unbounded. No menu of intentions or social moves stands between a wish and an act the physics allows. Whatever is in bounds can be done, and its consequences follow from the same rules.
 
 ## Who decides what
 - **Uri owns meaning:** what a belief, faction, god or threshold *is*; narrative weight; what the player is told; win and end conditions; who in the setting holds what.
