@@ -328,3 +328,16 @@ Two seeds of one day each: the goals-per-event numbers are noise-sized and split
 is not noise: under the old prompt half of all personal aims are talk ("listen to Edric"), and r2 ends them on every ask. The
 acting aims are not marked here (held out, r2 passed 36%: much of the rest blames someone for a wrong the belief never names).
 With words on, the news a target is asked about carries their own reply, so it tells them nothing done to them they did not say.
+
+## Two-part beliefs and one model (Uri, 3 Nov: D "yes", E "yes"; A, the deed menu replaced by one talk act, and B, asking more
+## villagers for goals, flagged, not built). Written before any case is drawn
+The 6-day run (runs/long-local-crashed/v4b-s5) had 4 models swapping on the 6 GB card: the 4B was loaded 638 times in 667 calls,
+about a third of all model time. And about 5 of 8 beliefs read from talk weld two unrelated things ("Wynflaed is hiding grain in his
+hall, and Aelfwynn is starving in hers").
+- **D, a two-part belief read as two.** The extraction marking above (30 lines, right / missed / wrong, wrong twice as bad), plus
+  one score: welded, a claim joining two matters that either could stand alone. Tuning on seed 5 talk, held out on seed 21, drawn
+  and frozen first. Baseline: today's extractor on its own prompt. Passes if welded falls by half and wrong doesn't rise.
+- **E, one model on the card.** The 4B on every job but the embedder (P4B.extract, .read, .plan, which fall back to the 3B's and
+  7B's prompts today), each on its own prompt, by the fair rules of "The 4B for everything" above, the extraction job with D's
+  scores. Then the village: 6 days, seeds 5 and 13, the one-model arm beside the 3B arm's run, new goals and events a day, model
+  loads, seconds a game day.
