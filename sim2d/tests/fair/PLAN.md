@@ -341,3 +341,11 @@ hall, and Aelfwynn is starving in hers").
   7B's prompts today), each on its own prompt, by the fair rules of "The 4B for everything" above, the extraction job with D's
   scores. Then the village: 6 days, seeds 5 and 13, the one-model arm beside the 3B arm's run, new goals and events a day, model
   loads, seconds a game day.
+- **D, tuning (3 Nov).** 12 talks (48 lines) each from the 3B- and 4B-voiced seed-5 runs; right / welded / wrong per claim kept
+  (tests/fair/dsheet.py, dscore.py; sheets and marks in runs/fair/extract/sheets/d-*). Round 1 marked blind, 4 arms mixed:
+  3B-voiced talk: 4B today's 16/7/11, 4B d1 30/6/9, 3B today's 23/4/11, 3B d1 20/11/8. 4B-voiced talk: 4B today's 10/20/11,
+  4B d1 19/20/9, 3B today's 18/8/15, 3B d1 32/9/12. d1 (one answer for each thing a line says) leaves welds as they were. The welds
+  are mostly the 4B voice's own: its lines say two things joined by "while" ("You let Wulfrun hide her hunger while I warn
+  Aldred"). Round 2, d2 (each line cut where a second matter starts, for reading only), 4B, 4B-voiced talk, marked alone (not
+  blind): 55/10/15 of 80. Welds halve (20 to 10), right rises (10 to 55), wrong rises by count (11 to 15), falls by share (27% to
+  19%). By the letter of the rule (wrong must not rise) it fails; Uri's call. Not yet held out.
