@@ -122,9 +122,12 @@ export const MIND = {
   // (Uri, 25 Oct, approved, his own: personal goals) a villager may take up a goal from any meme they hold firmly, however few share
   // it: asked in character (temperament, memory, mood), the aim theirs or none, and whether it needs others (a plot: a rally). No share
   // gate, no one aim per thread (threadAim retired). ASK-AT-THRESHOLD, flagged by Uri ("OK, but flag it. I'm not so sure"): the code
-  // picks whom to ask (no goal, a view held at nudgeConviction, drive at nudgeDrive, the firmest first, personalAsk a look, each view
+  // picks whom to ask (no goal, or see personalBusy below; a view held at nudgeConviction, drive at nudgeDrive, the firmest first, personalAsk a look, each view
   // once), the villager whether. Off: the thread way. PLACEHOLDER numbers
-  personal: true, personalAsk: 6,
+  // (Uri, 3 Nov, B, yes: "need better goalmaking"; 116 asks in 6 days for 39 people) everyone who holds a view firmly is asked
+  // (personalAsk Infinity; 6 a look before), and one with a goal too, about a view held firmer than their goal by switchMargin
+  // (personalBusy; before, only those with no goal)
+  personal: true, personalAsk: Infinity, personalBusy: true,
   aimPrompt: null,     // the personal-goal ask's prompt: null the old one, 'r2' or 's1' (prompts-aims.js; which is the default is Uri's fork)
   youAskWait: 60,      // game minutes the player has to answer one who came to win them over (youAnswer). PLACEHOLDER
   // (ASK-AT-THRESHOLD, flagged by Uri, in plots too: holding a plan's 'for' at joinConviction is joining it (planLook); one asked to join answers in the talk
@@ -473,13 +476,14 @@ export async function personalLook(sim, opts = {}) {
     const due = sim.personalDue?.[a.id]; if (due) delete sim.personalDue[a.id];
     const dc = due && !a.gone && a.role !== 'child' && sim.baseClaims.get(due.claim), dt = dc && !dc.gone && !asked[`${a.id}|${dc.id}`] && sim.topics.find(t => t.id === dc.topic);
     if (dt) { cands.push({ a, c: dc, t: dt, conviction: Math.max(MIND.nudgeConviction, lens.inst.view(a.id, dt.id).conviction || 0), drive: Infinity, due: true }); continue; }
-    if (a.gone || a.role === 'child' || mindOf(sim, a.id).goal) continue;
+    const goal = mindOf(sim, a.id).goal;
+    if (a.gone || a.role === 'child' || goal && !MIND.personalBusy) continue;
     const d = sim.dispositions[a.id] || {}, mood = mindOf(sim, a.id).mood;
     for (const t of sim.topics) { if (t.open) continue;
       const v = lens.inst.view(a.id, t.id), c = v.dominant && sim.baseClaims.get(v.dominant);
       if (!c || c.doubt || c.dull || c.gone || c.plan || asked[`${a.id}|${c.id}`] || sim.goalOver?.[c.id]?.[a.id] != null) continue;
       // ASK-AT-THRESHOLD, flagged by Uri: held firmly and driven enough
-      if (v.conviction < MIND.nudgeConviction) continue;
+      if (v.conviction < MIND.nudgeConviction || goal && (c.id === goal.from || v.conviction < (goal.strength ?? 0) + MIND.switchMargin)) continue;
       const drive = driveOf(v.conviction, d, mood); if (drive < MIND.nudgeDrive) continue;
       cands.push({ a, c, t, conviction: v.conviction, drive });
     } }
