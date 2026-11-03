@@ -1944,6 +1944,9 @@ export async function planLook(sim, opts = {}) {
     for (const a of sim.agents.filter(a => !a.gone && a.role !== 'child' && !plot.members[a.id])) {
       const m = mindOf(sim, a.id), v = lens.inst.view(a.id, q.join);
       if (!v.dominant || v.conviction < MIND.joinConviction || m.goal?.plot === plot.id) continue;
+      // (3 Nov, the 6-day run: Hereward left "resolve debts" for his own aim, was pulled back the same minute, and his own plot was
+      // left empty) one who left it for a goal they took up after is not pulled back while that goal lives: the leaving was theirs
+      if (m.goal && plot.left?.[a.id] && m.goal.t >= plot.left[a.id].t) continue;
       const isTarget = named(a, plot.target) || aboutSelf(a, plot.aim);
       if (v.dominant === q.for && (!isTarget || plot.helps === true) && plot.refused?.[a.id] == null) {
         if (await setGoal(sim, a.id, { joinPlot: plot.id, aim: plot.aim, target: plot.target, group: true, topic: plot.topic, from: plot.from, strength: v.conviction, why: 'came to be for it', part: `came to be for ${L.name}'s plan` })) {
