@@ -96,6 +96,7 @@ if ('talk-join' in args) TALK.join = args['talk-join'] !== 'false';
 if ('talk-target' in args) TALK.toTarget = args['talk-target'] !== 'false';
 if (args.lookup === 'false') LOOKUP.on = false;   // --lookup=false: what they know as blocks, not looked up (lookup.js)
 if (args['aim-prompt']) MIND.aimPrompt = args['aim-prompt'] === 'old' ? null : args['aim-prompt'];   // --aim-prompt=r2|s1|old (prompts-aims.js)
+if (args['ask-all'] === 'false') { MIND.personalAsk = 6; MIND.personalBusy = false; }   // --ask-all=false: the personal-goal ask as before B (6 a look, only those with no goal)
 if (args.personal === 'false') MIND.personal = false;   // (minds.js: the thread way, one aim per widely held belief)   // (memes.js lineage: family = lineage + stance, the egregore)
 // --makers-sampling=<model>: that model with its maker's recommended sampling (qwen3.5's for non-thinking use; tests/fair/PLAN.md)
 if (args['makers-sampling']) LLM.sampleFor = { [args['makers-sampling']]: { temperature: 0.7, top_p: 0.8, top_k: 20, presence_penalty: 1.5, repeat_penalty: 1.0 } };

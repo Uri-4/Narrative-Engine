@@ -308,7 +308,7 @@ async function ask(step, messages, opts = {}) {
   const voicing = /^line \d|^write the conversation/.test(step);
   const t0 = Date.now();
   const meta = opts.trace ? {} : undefined;
-  const out = await generate(messages, { ...opts, meta, model: (voicing ? LLM.voiceModel : LLM.judgeModel) || undefined });
+  const out = await generate(messages, { ...opts, meta, model: (voicing ? LLM.voiceModel : LLM.judgeModel) || undefined, sample: voicing ? LLM.voiceSample || undefined : undefined });
   opts.trace?.push({ kind: 'llm', step, prompt: showPrompt(messages), format: opts.format, output: out, ms: Date.now() - t0, ...meta });
   return out;
 }

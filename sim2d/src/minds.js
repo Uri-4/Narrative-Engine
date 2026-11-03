@@ -1163,7 +1163,8 @@ export async function planStep(sim, id, opts = {}) {
 async function planFreeStep(sim, id, msgs, extras, deep, big, opts) {
   const fmt = freeSchema(deep);
   for (const x of extras) { Object.assign(fmt.properties, x.props); fmt.required.push(...Object.keys(x.props)); }
-  const r = await generate(msgs, { format: fmt, temperature: 0.3, seed: opts.seed, model: big ? MIND.planModel || undefined : undefined, max: deep ? 500 : 200 });
+  const r = await generate(msgs, { format: fmt, temperature: 0.3, seed: opts.seed, model: big ? MIND.planModel || undefined : undefined, max: deep ? 500 : 200,
+    sample: big && P4B.on(MIND.planModel) && P4B.plan ? P4B.planSampling : undefined });
   for (const x of extras) x.apply(sim, id, r || {});
   if (sim.planCalls) sim.planCalls.push({ t: sim.t, who: id, aim: mindOf(sim, id).goal?.aim, from: mindOf(sim, id).goal?.from ?? null, model: big ? MIND.planModel : 'small', deep, free: true, prompt: msgs.map(m => m.content).join('\n'), answer: r || null });
   const g = mindOf(sim, id).goal, action = (r?.action || '').trim();

@@ -11,7 +11,7 @@ export const LLM = {
   chat: 'ollama', usage: { calls: 0, input: 0, output: 0 },
   // background jobs can use another model: voice = villagers' lines in overheard talks; judge = extracting, shortening,
   // sorting and checking claims (null: LLM.model). Overnight test: a 7B for judging, the 3B for voices.
-  voiceModel: null, judgeModel: null,
+  voiceModel: null, judgeModel: null, voiceSample: null,
   // a model call gives up after this long and counts as failed (22 Oct sweep: one that never came back held its place in the
   // queue for good, and the run waited on it). Far above any real call, model reloads and a busy card included
   timeoutS: 600,
@@ -277,17 +277,17 @@ export function readFree(text, format) {
   }
   return out;
 }
-export async function generate(messages, { format, temperature = 0.7, seed, model, max, meta, urgent = false } = {}) {
+export async function generate(messages, { format, temperature = 0.7, seed, model, max, meta, urgent = false, sample } = {}) {
   const t0 = Date.now(), who = caller();
   if (LLM.free && format) { const f = format; format = undefined;
     messages = [...messages.slice(0, -1), { ...messages.at(-1), content: messages.at(-1).content + freeLines(f) }];
-    const text = await generate(messages, { temperature, seed, model, max: max || 300, meta, urgent });
+    const text = await generate(messages, { temperature, seed, model, max: max || 300, meta, urgent, sample });
     return text == null ? null : readFree(text, f); }
   if (LLM.prefix) messages = [{ ...messages[0], content: LLM.prefix + messages[0].content }, ...messages.slice(1)];   // (once: the free answer comes back through here)
   try {
     // (a thinking model, qwen3: thinking off, or every answer writes its reasoning first, slow and outside the format)
     const m = model || LLM.model;
-    const r = await post({ model: m, stream: false, messages, format, ...noThink(m), options: { temperature, seed, ...(max ? { num_predict: max } : {}), ...(LLM.sample || {}), ...(LLM.sampleFor?.[m] || {}) } }, urgent);
+    const r = await post({ model: m, stream: false, messages, format, ...noThink(m), options: { temperature, seed, ...(max ? { num_predict: max } : {}), ...(LLM.sample || {}), ...(LLM.sampleFor?.[m] || {}), ...(sample || {}) } }, urgent);   // (sample: this call's own, e.g. the voice's: E, 3 Nov)
     if (!r.cached) count(`${(model || LLM.model).split(':')[0]} ${who}`, Date.now() - t0, r);
     if (meta) Object.assign(meta, { inTok: r.prompt_eval_count || 0, outTok: r.eval_count || 0, readMs: (r.prompt_eval_duration || 0) / 1e6, writeMs: (r.eval_duration || 0) / 1e6, loadMs: (r.load_duration || 0) / 1e6 });
     const text = r.message.content.trim();
