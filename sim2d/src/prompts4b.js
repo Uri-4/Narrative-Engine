@@ -3,6 +3,7 @@
 // they are for (the model doing the 3B's work, LLM.model, or the planner's, MIND.planModel).
 import { compose as talk4b, sampling as talk4bSampling } from './prompts4b-talk.js';
 import { compose as plan4b, sampling as plan4bSampling } from './prompts4b-plan.js';
+import * as group4b from './prompts4b-group.js';
 export const P4B = {
   model: /qwen3\.5/,
   on(m) { return P4B.use && P4B.model.test(m || ''); },
@@ -14,7 +15,9 @@ export const P4B = {
   planSampling: plan4bSampling,
   extract: null,     // (dialogue) → messages, births.js extractQuote
   read: null,        // (name, lines) → messages, minds.js readPrompt
-  personal: null,    // { compose, format, group }, minds.js personalLook (prompts4b-group.js; a TEST, births-headless --group-ask=g1)
+  personal: group4b, // { compose, format, group }, minds.js personalLook (prompts4b-group.js, 6 Nov: on today's question the 4B marked almost
+                     // no aim as needing others and one-model runs gathered 1 join in 6 days; on this one 41 joins in 4 days, plots of 7
+                     // to 17, splits and counter-plots: runs/g6). births-headless --group-ask=none: today's question
 };
 
 // the voice, 3B or 4B, each on its own tuned prompt (Uri, 30 Oct: easy to switch in the lab). '4b': the talk voiced by qwen3.5:4b on
