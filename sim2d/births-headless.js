@@ -97,6 +97,7 @@ if ('talk-target' in args) TALK.toTarget = args['talk-target'] !== 'false';
 if (args.lookup === 'false') LOOKUP.on = false;   // --lookup=false: what they know as blocks, not looked up (lookup.js)
 if (args['aim-prompt']) MIND.aimPrompt = args['aim-prompt'] === 'old' ? null : args['aim-prompt'];   // --aim-prompt=r2|s1|old (prompts-aims.js)
 if (args['group-ask'] === 'none') P4B.personal = null;   // the 4B's own personal-goal ask (prompts4b-group.js) off: the sim's question
+if (args['held-max']) BIRTH.heldMax = N(args['held-max']);   // (a TEST) at most this many views of each villager in a talk prompt
 if (args['talk-over-own']) MIND.talkOverOwn = true;   // (a TEST, Uri's fork (a)) a group aim said aloud takes no margin over an aim of one's own
 if (args['ask-all'] === 'false') { MIND.personalAsk = 6; MIND.personalBusy = false; }   // --ask-all=false: the personal-goal ask as before B (6 a look, only those with no goal)
 if (args.personal === 'false') MIND.personal = false;   // (minds.js: the thread way, one aim per widely held belief)   // (memes.js lineage: family = lineage + stance, the egregore)

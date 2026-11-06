@@ -59,6 +59,10 @@ function thoughts(sim, a) {
 
 // Mechanism knobs.
 export const BIRTH = {
+  // (6 Nov, a TEST, off: null) at most this many of a villager's views go into a talk prompt: one per question they hold a view on,
+  // so the prompt grew with every question raised (14,900 letters a 4B talk prompt on seed 5, 5,700 of them the two lists of views,
+  // the talk the card's largest job). Kept: those held most firmly, newer questions first among equals. PLACEHOLDER
+  heldMax: null,
   agreements: true,     // (Uri, 24 Oct) what the two agreed between themselves, read from each voiced talk with fixed choices: readAgreement
   agreeBefore: 4,       // PLACEHOLDER: exchanges with the stranger before this turn the agreement reader also sees (an offer made then, a yes now)
   agreeModel: 'plan',   // the model that reads it: 'plan', the planner's (the 7B: 5/7 and no false ones on 40 recorded talks; the 3B and the
@@ -318,9 +322,12 @@ export const first = a => a.name.split(' ')[0];
 
 function lensOf(sim) { return (sim.models.find(m => m.def.id === BIRTH.lens) || sim.models[0]).inst; }
 
-export function heldText(sim, i) {
+export function heldText(sim, i, max = null) {
   const lens = lensOf(sim), out = [];
-  for (const t of sim.topics) {
+  let ts = sim.topics;
+  if (max) { const n = ts.length, rank = new Map(ts.map((t, k) => { const v = lens.view(i, t.id); return [t, v.dominant ? v.conviction + 0.5 * k / n : -1]; }));
+    const keep = new Set([...ts].filter(t => rank.get(t) >= 0).sort((a, b) => rank.get(b) - rank.get(a)).slice(0, max)); ts = ts.filter(t => keep.has(t)); }
+  for (const t of ts) {
     const v = lens.view(i, t.id);
     if (!v.dominant) continue;
     // a question's built-in "nothing to it" answer only makes sense next to the question
@@ -338,7 +345,7 @@ function person(sim, i) {
   const role = a.role === 'child' ? 'a child' : a.role === 'farmer' ? 'a farmer' : `the village ${a.role}`;
   const kin = kinText(sim.agents, a);
   return `${a.name}, ${a.age != null ? `${a.age} years old, ` : ''}${role} of the household ${householdWord(a)}${kin ? ` (${kin})` : ''}. ` +
-    `Temperament: ${describeDisposition(sim.dispositions[i])}.${alignmentText(sim.dispositions[i]) ? ' ' + alignmentText(sim.dispositions[i]) : ''} Currently ${heldText(sim, i)}.`;
+    `Temperament: ${describeDisposition(sim.dispositions[i])}.${alignmentText(sim.dispositions[i]) ? ' ' + alignmentText(sim.dispositions[i]) : ''} Currently ${heldText(sim, i, BIRTH.heldMax)}.`;
 }
 
 // Topics only, no claims: given the claim list, the small extractor copied its newest entry verbatim.
