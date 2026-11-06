@@ -500,7 +500,10 @@ export async function personalLook(sim, opts = {}) {
   if (sim.caseLog) asks.forEach((f, k) => sim.caseLog.push({ job: 'personal', t: sim.t, facts: f, answer: got[k] || null }));
   sim.personalCalls = (sim.personalCalls || 0) + todo.length;
   for (const [k, { a, c, t, conviction }] of todo.entries()) {
-    const r = got[k], aim = r?.aim?.trim().replace(/\.$/, '').replace(/^to\s+/i, '').replace(/^[A-Z][a-z]+\b/, w => sim.agents.some(o => first(o) === w) ? w : w.toLowerCase());   // (the run: "Confront Wulfric" became "see Confront Wulfric" in setGoal)
+    // (6 Nov, runs/g6: the 4B wrote 34 aims as sentences, "she will burn Saethryth's books", "she seeks to burn the merchant books",
+    // and the village told them so: "set about the plan to she will burn") the aim is the deed: a leading she/he will, seeks to... cut
+    const r = got[k], aim = r?.aim?.trim().replace(/\.$/, '').replace(/^(?:she|he|they|i|we)\s+(?:will|would|shall|must|(?:means?|seeks?|plans?|wants?|intends?|aims?)\s+to)\s+/i, '')
+      .replace(/^(?:she|he)\s+([a-z]+?)(?:(?<=sh|ch|x|ss|o)es|s)\b/i, '$1').replace(/^to\s+/i, '').replace(/^[A-Z][a-z]+\b/, w => sim.agents.some(o => first(o) === w) ? w : w.toLowerCase());   // (the run: "Confront Wulfric" became "see Confront Wulfric" in setGoal)
     if (!aim || /^none\b/i.test(aim) || VAGUE_AIM.test(aim) || aboutSelf(a, aim) || !grounded(sim, aim, { topic: t.id, claim: c.label })) continue;
     if (await setGoal(sim, a.id, { aim, group: !!r.needs_others, topic: t.id, from: c.id, strength: conviction, why: c.label, part: 'their own' })) {
       (sim.personalGoals ||= { solo: 0, group: 0 })[r.needs_others ? 'group' : 'solo']++;
