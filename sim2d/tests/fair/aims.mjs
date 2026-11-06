@@ -11,6 +11,7 @@ const RD = round === 'base' || round === 'recorded' ? { compose: personalFrom, s
 const PERSONAL = { type: 'object', properties: { aim: { type: 'string' }, needs_others: { type: 'boolean' } }, required: ['aim', 'needs_others'] };
 const cases = files.flatMap(f => readFileSync(f, 'utf8').trim().split('\n').map(l => JSON.parse(l)).filter(x => x.job === 'personal').map((x, i) => ({ ...x, run: f.split('/').pop().replace('-cases.jsonl', ''), i })));
 if (process.env.LLM_URL) LLM.url = process.env.LLM_URL;   // (another model server)
+if (process.env.LLAMA) LLM.llama = process.env.LLAMA;   // (a llama-server: llm.js LLM.llama)
 LLM.model = model; LLM.sampleFor = RD.sampling ? { [model]: RD.sampling } : null;
 const res = [];
 for (const c of cases) {

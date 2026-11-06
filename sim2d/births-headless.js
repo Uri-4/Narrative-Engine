@@ -114,6 +114,7 @@ else if (args.cache) {
 }
 if (args['llm-parallel']) LLM.parallel = N(args['llm-parallel']);   // calls in flight at once (for an Ollama with OLLAMA_NUM_PARALLEL > 1)
 if (args['llm-url']) LLM.url = args['llm-url'];
+if (args.llama) LLM.llama = args.llama;   // (6 Nov: model calls to a llama-server, which writes several answers at once; embeddings stay on Ollama: llm.js LLM.llama)
 if (args['embed-url']) LLM.embedUrl = args['embed-url'];   // (the embedder on another server: several model servers on one pod card)   // another model server (tests: a stand-in)
 // (to compare against the old checks: --gossip-check=true --same-judge=true --dup-embed=none)
 if (args['gossip-check'] !== undefined) BIRTH.gossipCheck = args['gossip-check'] !== 'false';

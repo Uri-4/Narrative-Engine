@@ -106,6 +106,24 @@ const meter = { n: 0, since: 0, total: 0 };
 export const gpuBusySecs = () => (meter.total + (meter.n ? Date.now() - meter.since : 0)) / 1000;
 const busyOn = () => { if (!meter.n++) meter.since = Date.now(); };
 const busyOff = () => { if (!--meter.n) meter.total += Date.now() - meter.since; };
+// (6 Nov night, speed) Ollama 0.40.7 serves qwen3.5 one request at a time, through the llama-server it carries
+// (/usr/local/lib/ollama/llama-server, run with -np 1); that same server, started with -np 8, writes several answers at once:
+// 8 replies of 200 tokens in 12 s on the laptop card against 34 s one by one. LLM.llama: that server's address
+// (http://host:port), or null for Ollama. The request is put as Ollama puts it: the qwen3.5 renderer's chatml with an empty
+// think block (thinking off; Ollama's 115 letters for a 22-token test prompt), the model's own sampling (its modelfile:
+// top_k 20, top_p 0.95, presence_penalty 1.5) under the call's, the schema as a grammar; the answer comes back in Ollama's
+// shape. Checked against Ollama call for call: tests/pod/llamasame.mjs
+LLM.llama = null;
+// what Ollama sends llama-server for qwen3.5:4b (read off the wire, 6 Nov: its modelfile's top_k, top_p, presence_penalty and
+// Ollama's own defaults for the rest); the call's temperature, seed and length go on top
+LLM.llamaSample = { top_k: 20, top_p: 0.95, min_p: 0, repeat_penalty: 1, repeat_last_n: 64, frequency_penalty: 0, presence_penalty: 1.5, typical_p: 1, n_keep: 4 };
+const chatml = (messages, think) => messages.map(m => `<|im_start|>${m.role}\n${m.content}<|im_end|>\n`).join('') + '<|im_start|>assistant\n' + (think === false ? '<think>\n\n</think>\n\n' : '');
+const toLlama = b => ({ prompt: chatml(b.messages, b.think), n_predict: b.options?.num_predict ?? -1, cache_prompt: true, preserved_tokens: ['<think>', '</think>', '<tool_call>', '</tool_call>'],
+  ...LLM.llamaSample, ...Object.fromEntries(Object.entries(b.options || {}).filter(([k]) => !['num_predict', 'num_ctx', 'num_thread'].includes(k))),
+  ...(b.format ? { json_schema: b.format === 'json' ? {} : b.format } : {}) });
+const fromLlama = r => r?.content == null ? { error: r?.error?.message || 'llama-server' } : { message: { role: 'assistant', content: r.content },
+  prompt_eval_count: r.tokens_evaluated ?? r.timings?.prompt_n ?? 0, eval_count: r.tokens_predicted ?? r.timings?.predicted_n ?? 0,   // (the whole prompt, as Ollama counts it, not only what its cache lacked)
+  prompt_eval_duration: (r.timings?.prompt_ms || 0) * 1e6, eval_duration: (r.timings?.predicted_ms || 0) * 1e6 };
 function pump() {
   while (running < (LLM.parallel || 1)) {
     const job = next();
@@ -113,8 +131,9 @@ function pump() {
     running++; inflight[job.model] = (inflight[job.model] || 0) + 1; note(job.model);   // (noted as sent, the order the card sees)
     busyOn(); if (job.urgent) urgentRunning++;
     LLM.calls = (LLM.calls || 0) + 1;   // load, for the world version's population governor (world/world.js)
-    fetch(LLM.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(job.body), signal: limit(LLM.timeoutS) })
-      .then(res => res.json()).then(job.resolve, job.reject)
+    const ll = LLM.llama && job.body.messages;
+    fetch(ll ? LLM.llama + '/completion' : LLM.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(ll ? toLlama(job.body) : job.body), signal: limit(LLM.timeoutS) })
+      .then(res => res.json()).then(ll ? fromLlama : x => x).then(job.resolve, job.reject)
       .finally(() => { running--; inflight[job.model]--; busyOff(); if (job.urgent) urgentRunning--; pump(); });
   }
 }
