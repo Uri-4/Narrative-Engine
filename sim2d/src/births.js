@@ -834,6 +834,11 @@ export async function gistStep(cand, opts = {}) {
     }
   }
 }
+// (6 Nov, l10: 567 of 3,886 claims began "True the miller…") the 4B, asked what a line says is true, answers "Hild says it is true
+// that the miller…" or "Hild states the fact that…": the question's echo, with or without the speaker's frame, goes first, as a whole.
+// Left to the rules below, "Hild says" went and the cleft rule ("it was X that…") turned "it is true that" into "True"
+export const unecho = (text, names) => text.replace(new RegExp(`^(?:(?:${names.join('|')})(?:\\s+\\w+)?\\s+(?:says|said|declares|states|asserts|claims|confirms|notes|insists|admits|reports)\\s+)?` +
+  `(?:(?:it is|it's)\\s+(?:true|a fact|the case)\\s+that|(?:the fact|as a fact)\\s+that|true\\b(?:\\s+that\\b)?[,:]?)\\s+(?!love|friends?|believers?\\b)`, 'i'), '');
 async function assess(sim, cat, rec, x, A, B, who_, opts) {
   // Credit whoever's own lines share the most words with the claim; the small model often mixes up who said what.
   const linesOf = p => rec.dialogue.split('\n').filter(l => l.toLowerCase().startsWith(first(p).toLowerCase())).join(' ');
@@ -845,7 +850,7 @@ async function assess(sim, cat, rec, x, A, B, who_, opts) {
   const who = x.by !== undefined ? [A, B].find(p => p.id === x.by) : sa > sb ? A : sb > sa ? B : named || A;
   // Reported speech ("She thinks Lord Garen wrongs us") is unwrapped first; it's the claim inside that counts.
   const names = [A, B].map(p => first(p)).join('|');
-  let text = x.claim.trim().replace(/^["']|["']$/g, '')
+  let text = unecho(x.claim.trim().replace(/^["']|["']$/g, ''), sim.agents.map(a => a.name.split(' ')[0]))
     .replace(/^(he|she|they|i|we)\s+(thinks?|believes?|says?|reckons?|suspects?|knows?|is sure)\s+(that\s+)?/i, '')
     // "Piers believes that…" → the claim itself; "I've seen…" / "Piers sees…" → "Piers has seen…" (a sighting is a claim)
     .replace(new RegExp(`^(${names})\\s+(thinks|believes|says|claims|reckons|suspects|knows|fears|is sure|is certain)\\s+(that\\s+)?(?!\\S+(\\s+\\S+)?\\s+of\\s)`, 'i'), '')
