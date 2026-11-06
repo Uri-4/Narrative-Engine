@@ -29,3 +29,18 @@ seeds: 48 tokens out against 130 and 0.76 s against 2.05 s a talk, but 57 statem
 "not what the words say" check against 8, and 11 whose first words were in no line. The 3B copied the line's opening words, not
 the clause's, and the statements went vague ("Oswin wants something", cut off mid-sentence). Not taken: the full quote stays.
 (`runs/locator-bench.txt`)
+
+## The short answer again, on the 4B (`locator4b.mjs`, 6 Nov night, pod speed)
+
+Writing is ~3/4 of the card's time and the claim reader writes the most (232-253 tokens a talk, half of it the line copied
+back). Today's plain prompt, the words asked for cut to the first five; code finds them in the line (word by word: the 22 Oct
+bench's index into a squeezed copy cut long lines astray) and takes the clause. Both answers through `quoted`. Talks are the
+4B's own from l10 (`talks4b.json`).
+- three words, tune (20 talks): 150 tokens against 232, 69 claims kept against 78, 6 not found. Lost lines were real
+  accusations ("Oswin forged the tally…").
+- five words, tune: 162 against 232, 79 kept against 78, 0 not found; 2 lines only the quote kept, 3 only the short answer.
+- five words, held out (a-s13, 20 talks × 2 seeds): 157 tokens against 253, 3.64 s against 5.88 s a talk, 158 claims against
+  163; 11 lines only the quote kept, 6 only the short answer. The quote's extras are the sharp ones ("I saw a lord's cart on
+  the road that night", "killed by a man… not wild hogs"), the short answer's the soft ones ("her prayer does not feed her
+  children"); 6 of the 11 are one talk the short answer lost whole.
+Not adopted: ~38% off the claim reader (perhaps a tenth of a run) against fewer of the news the chain runs on. Uri's call.

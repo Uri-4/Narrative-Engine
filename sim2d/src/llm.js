@@ -280,8 +280,8 @@ export function readFree(text, format) {
   }
   return out;
 }
-export async function generate(messages, { format, temperature = 0.7, seed, model, max, meta, urgent = false, sample } = {}) {
-  const t0 = Date.now(), who = caller();
+export async function generate(messages, { format, temperature = 0.7, seed, model, max, meta, urgent = false, sample, step } = {}) {
+  const t0 = Date.now(), who = caller() + (step ? ` · ${step}` : '');   // (step: births.js ask's name for the call, so the timing table splits its prompts)
   if (LLM.free && format) { const f = format; format = undefined;
     messages = [...messages.slice(0, -1), { ...messages.at(-1), content: messages.at(-1).content + freeLines(f) }];
     const text = await generate(messages, { temperature, seed, model, max: max || 300, meta, urgent, sample });
