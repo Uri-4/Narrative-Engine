@@ -325,7 +325,7 @@ function lensOf(sim) { return (sim.models.find(m => m.def.id === BIRTH.lens) || 
 export function heldText(sim, i, max = null) {
   const lens = lensOf(sim), out = [];
   let ts = sim.topics;
-  if (max) { const n = ts.length, rank = new Map(ts.map((t, k) => { const v = lens.view(i, t.id); return [t, v.dominant ? v.conviction + 0.5 * k / n : -1]; }));
+  if (max) { const n = ts.length, rank = new Map(ts.map((t, k) => { const v = lens.view(i, t.id); return [t, v.dominant ? v.conviction + 0.1 * k / n : -1]; }));   // (newness only tips near-equals)
     const keep = new Set([...ts].filter(t => rank.get(t) >= 0).sort((a, b) => rank.get(b) - rank.get(a)).slice(0, max)); ts = ts.filter(t => keep.has(t)); }
   for (const t of ts) {
     const v = lens.view(i, t.id);
