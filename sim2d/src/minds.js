@@ -127,7 +127,7 @@ export const MIND = {
   // (Uri, 3 Nov, B, yes: "need better goalmaking"; 116 asks in 6 days for 39 people) everyone who holds a view firmly is asked
   // (personalAsk Infinity; 6 a look before), and one with a goal too, about a view held firmer than their goal by switchMargin
   // (personalBusy; before, only those with no goal)
-  personal: true, personalAsk: Infinity, personalBusy: true,
+  personal: true, personalAsk: Infinity, personalBusy: true, talkOverOwn: false,
   aimPrompt: null,     // the personal-goal ask's prompt: null the old one, 'r2' or 's1' (prompts-aims.js; which is the default is Uri's fork)
   youAskWait: 60,      // game minutes the player has to answer one who came to win them over (youAnswer). PLACEHOLDER
   // (ASK-AT-THRESHOLD, flagged by Uri, in plots too: holding a plan's 'for' at joinConviction is joining it (planLook); one asked to join answers in the talk
@@ -493,7 +493,10 @@ export async function personalLook(sim, opts = {}) {
   // (26 Oct, the aims test, tests/fair/PLAN.md) each ask's facts, put by personalFrom; recorded with the answer under --case-log
   const asks = todo.map(({ a, c }) => personalFacts(sim, a, c));
   const ap = AIM_PROMPTS[MIND.aimPrompt];   // (prompts-aims.js: r2 or s1, the tests' chosen prompts; null the old one)
-  const got = await Promise.all(asks.map(f => (opts.generate || generate)(ap ? ap(f) : personalFrom(f), { format: ap ? AIM_FORMAT : PERSONAL, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined })));
+  // (P4B.personal, 6 Nov: the 4B on the planner's jobs marked almost no aim as needing others, and nothing gathered) its own ask
+  const p4 = !ap && P4B.on(MIND.planModel) && P4B.personal;
+  const got = await Promise.all(asks.map(f => (opts.generate || generate)(ap ? ap(f) : p4 ? p4.compose(f) : personalFrom(f), { format: ap ? AIM_FORMAT : p4 ? p4.format : PERSONAL, temperature: 0, seed: opts.seed, model: MIND.planModel || undefined })))
+    .then(rs => p4 ? rs.map(r => r && { ...r, needs_others: p4.group(r) }) : rs);
   if (sim.caseLog) asks.forEach((f, k) => sim.caseLog.push({ job: 'personal', t: sim.t, facts: f, answer: got[k] || null }));
   sim.personalCalls = (sim.personalCalls || 0) + todo.length;
   for (const [k, { a, c, t, conviction }] of todo.entries()) {
@@ -512,7 +515,9 @@ export async function setGoal(sim, id, g) {
   if (/^[A-Z]/.test(g.aim || '')) g = { ...g, aim: `see ${g.aim}` };
   // no courting someone of one's own sex (the user, 19 Oct: no same-sex relationships in this setting)
   if (g.match ? sexOf(sim.agents[g.match.a]) === sexOf(sim.agents[g.match.b]) : MATCH.test(g.aim) && sim.agents.some(o => o.id !== id && sexOf(o) === sexOf(sim.agents[id]) && new RegExp(`\\b${first(o)}\\b`).test(g.aim))) return false;
-  if (m.goal && m.goal.aim !== g.aim && g.strength < m.goal.strength + (g.part ? 0 : MIND.switchMargin)) return false;   // (won over in talk: no margin)
+  if (m.goal && m.goal.aim !== g.aim && g.strength < m.goal.strength + (g.part || MIND.talkOverOwn && g.group && g.why === 'said it' && m.goal.part === 'their own' ? 0 : MIND.switchMargin)) return false;   // (won over in talk: no margin)
+  // (MIND.talkOverOwn, a TEST for Uri's fork (a), 6 Nov: with B everyone holds an aim of their own, and a group aim said aloud in
+  // talk lost to it by the margin, so no plot began in talk) a group aim said aloud takes no margin over an aim of one's own
   // a refresh keeps what the goal has been through (step, repeats, said): rebuilt bare every 6 hours, its repeat count
   // never reached the limit and Isolde asked Wat the same thing 6 times (run v21-seek-g)
   const same = m.goal?.aim === g.aim;

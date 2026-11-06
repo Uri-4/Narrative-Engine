@@ -13,5 +13,5 @@ pgrep -x ollama >/dev/null || (OLLAMA_MODELS=$W/ollama OLLAMA_HOST=127.0.0.1:114
 for i in $(seq 1 30); do grep -q 'inference compute' $W/ollama.log && break; sleep 1; done   # (GPU discovery takes a few seconds)
 # (26 Oct: started before the installer had unpacked the CUDA libraries, it ran on the CPU all along: check, and say so)
 grep -q "library=CUDA" $W/ollama.log || { echo "Ollama found no GPU: see $W/ollama.log"; exit 1; }
-for m in llama3.2:3b qwen2.5:7b mxbai-embed-large qwen3.5:4b; do ollama list | grep -q "^$m" || ollama pull $m; done
+for m in ${MODELS:-llama3.2:3b qwen2.5:7b mxbai-embed-large qwen3.5:4b}; do ollama list | grep -q "^$m" || ollama pull $m; done
 echo "ready: code goes to $W/ash (from the laptop: git archive <commit> sim2d | ssh ... tar -x -C $W/ash)"

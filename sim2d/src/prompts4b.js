@@ -14,6 +14,7 @@ export const P4B = {
   planSampling: plan4bSampling,
   extract: null,     // (dialogue) → messages, births.js extractQuote
   read: null,        // (name, lines) → messages, minds.js readPrompt
+  personal: null,    // { compose, format, group }, minds.js personalLook (prompts4b-group.js; a TEST, births-headless --group-ask=g1)
 };
 
 // the voice, 3B or 4B, each on its own tuned prompt (Uri, 30 Oct: easy to switch in the lab). '4b': the talk voiced by qwen3.5:4b on

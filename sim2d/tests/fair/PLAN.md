@@ -355,3 +355,29 @@ hall, and Aelfwynn is starving in hers").
   the marker on that second sheet: re-marked 20 again). Held out, blind: 7B 17, 4B r0 16; 2.8 and 2.2 s a plan. The 4B plans
   on its own prompt (src/prompts4b-plan.js). Not tested apart: the 4B on the mind read, the objective and step read, the family
   judge, agreements, dreams; they run on the 3B's and 7B's prompts in the village arm, which decides.
+- **E, the village (3 Nov, runs/onemodel, seed 5, 6 days).** One model, B off: new goals 62 (3B arm 39), deeds 125 (79), plots 3
+  (about 12), joins 17 (55), 34 min a game day (25). B on: goals 86, plots 1, joins 1. Plots stopped gathering.
+
+## Who needs others: the 4B's needs_others (6 Nov). Written before any case is drawn
+A plot starts only from a goal marked needs_others (minds.js setGoal: g.group); most goals come from the personal-goal ask. On the
+aims test's own cases the 4B marks it on 1 to 6 of 60 aims in every round, the 7B on 14 to 37 (runs/fair/aims/*.json): one model on
+the card, nothing gathers.
+- **The rule, fixed here.** An aim NEEDS OTHERS when the villager's own deeds can't bring it about: it presses the lord, the steward
+  or a household into doing, paying or giving back; drives someone out or stands guard against them; clears or blackens a name
+  before the village; rallies, unites or petitions; or is plainly beyond one pair of hands (drive the hogs off the fields, bring in
+  the harvest). It does NOT when one villager can carry it: ask, confront, steal, take, give, find, warn, hide, help one person,
+  harm one person.
+- **Cases.** The aims test's personal asks (runs/pod/aims/aims-s{5,7,13}-cases.jsonl, 60, tuning; s17, s21, 39, held out, not
+  read until the end). Each arm's own aims (the flag goes with the aim it was given for).
+- **Marking.** Every aim, all arms shuffled, the flag and arm hidden: needs others yes / no by the rule, by Claude. Score: agreement
+  with the marks, and yes-recall (needed others and flagged) apart, since a missed group goal is what starves plots.
+- **Arms**, all on the sim's prompt (minds.js personalFrom) but the last field: 7B and 4B as today; g1, the field asked as "alone or
+  with others"; g2, a string, who in Ashwick the villager would want beside them ("no one" or names), group if any are named. At most
+  4 rounds; the chosen one on the held-out cases once.
+- **Result (6 Nov).** Tuning, 60 asks, against the blind marks (needs others caught / missed / wrongly flagged): the 7B as the runs
+  asked it 1/0/24 (its aims were mostly talk; 24 of its 25 flags on aims that need no one, and these flags made the 3B arm's plots);
+  4B today's 7/10/0; g1 18/1/25; g2 11/9/21; g3 (alone unless it can't come about without others) 8/6/7; g4 (how first) 10/10/6.
+  Held out, 39 asks, run once: 4B today's 0/2/2, g1 6/0/20, g3 0/2/7. No round both catches and spares: today's is the most
+  accurate and starves plots, g1 catches all and flags half of what needs no one, as the 7B did. g1 put behind a flag
+  (P4B.personal, --group-ask=g1, src/prompts4b-group.js) for the village to decide; scripts tests/fair/groupsheet.py, groupscore.py;
+  marks in runs/fair/group/.

@@ -14,7 +14,7 @@ LLM.model = model; LLM.sampleFor = RD.sampling ? { [model]: RD.sampling } : null
 const res = [];
 for (const c of cases) {
   const t0 = Date.now(), r = round === 'recorded' ? c.answer : await generate(RD.compose(c.facts), { format: RD.format || PERSONAL, temperature: RD.sampling?.temperature ?? 0, max: RD.max || 80 });
-  res.push({ run: c.run, i: c.i, who: c.facts.name, holds: c.facts.holds, acts: r?.acts, about: r?.about, shows: r?.shows, change: r?.change, aim: (r?.aim || '').trim(), group: !!r?.needs_others, ms: Date.now() - t0 });
+  res.push({ run: c.run, i: c.i, who: c.facts.name, holds: c.facts.holds, acts: r?.acts, about: r?.about, shows: r?.shows, change: r?.change, aim: (r?.aim || '').trim(), group: RD.group ? RD.group(r) : !!r?.needs_others, with: r?.with_whom ?? r?.alone_or_with_others, ms: Date.now() - t0 });
   if (round !== 'recorded') process.stdout.write('.');
 }
 const none = res.filter(r => /^none\b/i.test(r.aim) || !r.aim).length;
