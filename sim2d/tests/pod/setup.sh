@@ -14,4 +14,7 @@ for i in $(seq 1 30); do grep -q 'inference compute' $W/ollama.log && break; sle
 # (26 Oct: started before the installer had unpacked the CUDA libraries, it ran on the CPU all along: check, and say so)
 grep -q "library=CUDA" $W/ollama.log || { echo "Ollama found no GPU: see $W/ollama.log"; exit 1; }
 for m in ${MODELS:-llama3.2:3b qwen2.5:7b mxbai-embed-large qwen3.5:4b}; do ollama list | grep -q "^$m" || ollama pull $m; done
-echo "ready: code goes to $W/ash (from the laptop: git archive <commit> sim2d | ssh ... tar -x -C $W/ash)"
+# (6 Nov, a 3090 pod: 256 host cores, 31 allowed) the runner took 128 threads, was throttled, and the 4B ran 2-4 s a call with the
+# GPU at 11%: each model is given 8 threads (0.4 s a call). qwen3.5 runs one request at a time whatever OLLAMA_NUM_PARALLEL says.
+for m in ${MODELS:-llama3.2:3b qwen2.5:7b mxbai-embed-large qwen3.5:4b}; do ollama show $m --modelfile | grep -q num_thread || { ollama show $m --modelfile > /tmp/mf; echo "PARAMETER num_thread ${THREADS:-8}" >> /tmp/mf; ollama create $m -f /tmp/mf >/dev/null; }; done
+echo "ready (threads set): code goes to $W/ash (from the laptop: git archive <commit> sim2d | ssh ... tar -x -C $W/ash)"
