@@ -226,9 +226,12 @@ function caller() {
   const m = fr.match(/at (?:async )?([\w.$<>]+) \(.*\/([\w-]+\.m?js):\d+/) || fr.match(/\/([\w-]+\.m?js):(\d+)/);
   return m ? (m[2] && isNaN(m[2]) ? `${m[2]}:${m[1]}` : `${m[1]}`) : '?';
 }
-function count(key, ms, r) {
-  const x = (LLM.stats[key] ||= { calls: 0, secs: 0, loads: 0, loadSecs: 0, outTok: 0 });
+function count(key, ms, r, chars = 0) {
+  const x = (LLM.stats[key] ||= { calls: 0, secs: 0, loads: 0, loadSecs: 0, outTok: 0, inTok: 0, inMax: 0 });
   x.calls++; x.secs += ms / 1000; x.outTok += r?.eval_count || 0;
+  // (6 Nov: prompts of 8 to 12 thousand tokens were cut to the last 2,050 by Ollama, unseen) prompt tokens, all and the largest
+  x.inTok += r?.prompt_eval_count || 0; x.inMax = Math.max(x.inMax, r?.prompt_eval_count || 0);
+  x.charMax = Math.max(x.charMax || 0, chars);   // (the prompt as sent, in letters: about 4 to a token, before any cut)
   if ((r?.load_duration || 0) > 5e8) { x.loads++; x.loadSecs += r.load_duration / 1e9; }   // (over half a second: a model was (re)loaded)
 }
 const onCpu = () => LLM.embedCpu === true || (LLM.embedCpu === 'auto' && !!loaded && loaded !== LLM.model);
@@ -248,7 +251,7 @@ export async function embed(texts, model = 'mxbai-embed-large') {
 async function embedAsk(texts, model) {
   const t0 = Date.now(), who = caller(), gpu = !onCpu();
   try {
-    const url = LLM.url.replace(/api\/chat$/, 'api/embed');
+    const url = LLM.embedUrl || LLM.url.replace(/api\/chat$/, 'api/embed');   // (embedUrl: one embedder for several model servers, a pod)
     if (gpu) { note(model); busyOn(); }
     LLM.busy++;
     const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -288,7 +291,7 @@ export async function generate(messages, { format, temperature = 0.7, seed, mode
     // (a thinking model, qwen3: thinking off, or every answer writes its reasoning first, slow and outside the format)
     const m = model || LLM.model;
     const r = await post({ model: m, stream: false, messages, format, ...noThink(m), options: { temperature, seed, ...(max ? { num_predict: max } : {}), ...(LLM.sample || {}), ...(LLM.sampleFor?.[m] || {}), ...(sample || {}) } }, urgent);   // (sample: this call's own, e.g. the voice's: E, 3 Nov)
-    if (!r.cached) count(`${(model || LLM.model).split(':')[0]} ${who}`, Date.now() - t0, r);
+    if (!r.cached) count(`${(model || LLM.model).split(':')[0]} ${who}`, Date.now() - t0, r, messages.reduce((n, x) => n + (x.content?.length || 0), 0));
     if (meta) Object.assign(meta, { inTok: r.prompt_eval_count || 0, outTok: r.eval_count || 0, readMs: (r.prompt_eval_duration || 0) / 1e6, writeMs: (r.eval_duration || 0) / 1e6, loadMs: (r.load_duration || 0) / 1e6 });
     const text = r.message.content.trim();
     return format ? JSON.parse(text) : text;

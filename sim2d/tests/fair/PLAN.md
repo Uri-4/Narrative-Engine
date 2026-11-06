@@ -381,3 +381,17 @@ the card, nothing gathers.
   accurate and starves plots, g1 catches all and flags half of what needs no one, as the 7B did. g1 put behind a flag
   (P4B.personal, --group-ask=g1, src/prompts4b-group.js) for the village to decide; scripts tests/fair/groupsheet.py, groupscore.py;
   marks in runs/fair/group/.
+
+## The step read: deeds made violent (6 Nov). Written before marking
+In the one-model runs a third of all deeds are threats (runs/onemodel: 145 of 441 plans read as threaten). The planner's free action
+is read as one of the sim's steps by the 4B (minds.js planRead, the 3B's prompt): "marches to the forge to demand answers" and "goes
+to Dunstan to talk" (the aim: threaten Ordgar) came back as knifepoint.
+- **The rule.** A read is right when its move is what the action's words do, aimed at whom they name: a threat only with a blade
+  or force in the words; a demand without one is confronting; going to talk is asking; telling one with authority is tell; none
+  where no step does it (offering, bargaining, handing over). Marked from the actions alone (tests/fair/stepcases.py sheets),
+  before any read was looked at; scored by tests/fair/stepscore.py. "Made violent": read as threaten or attack when not.
+- **Cases.** 48 distinct actions from the seed-5 one-model runs (tuning); 48 from the seed-13 g6 runs, drawn after tuning (held out).
+- **Result.** Tuning: the 4B as the runs read 30 right, 11 made violent; again today 31/11; the 3B 30/4; s1 (the deed first, the
+  want after it only as why) 35/4; s2 (s1, a blade or blow is force) 33/5; s3 (s1 without the want) 33/5. Held out, once: the 4B
+  today 33/8, s1 30/6. s1 does not hold up; nothing adopted. What is left is mostly the menu itself: no step for offering,
+  bargaining, handing over or taking a thing, so those deeds are read as something else or lost (Uri's A, flagged).

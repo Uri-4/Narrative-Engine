@@ -133,7 +133,11 @@ export function createWorld(sim, opts = {}) {
     return [id, ...mates.sort((a, b) => dist(sim.agents[a], sim.agents[id]) - dist(sim.agents[b], sim.agents[id])).slice(0, n - 1)];
   }
   function begin(name, id, st) {
-    const d = WORLD.deeds[name], kind = st.kind ? Object.keys(WORLD.kinds).find(k => `the ${WORLD.kinds[k].many}` === st.kind) : null;
+    const d = WORLD.deeds[name];
+    let kind = st.kind ? Object.keys(WORLD.kinds).find(k => `the ${WORLD.kinds[k].many}` === st.kind) : null;
+    // (6 Nov, run g6/a-g1-s5: "gather Werburh, Eadburh and Wigmund to hunt Hild" was read as a hunt with a person for its quarry, and
+    // the sim fell over at its end) a hunt is of a kind of creature: the one about, or none and no hunt
+    if (d.target === 'kind' && !kind) { kind = Object.keys(WORLD.kinds).find(k => sim.creatures.some(c => c.kind === k && !c.dead)); if (!kind) return; }
     const act = { deed: name, lead: id, target: st.person, kind, until: sim.t + d.hours * 60, party: party(id, d.party), kills: 0, started: sim.t, fought: new Set() };
     for (const k of act.party) { sim.agents[k].act = act; sim.agents[k].wasOn = act; }   // (wasOn: who fled from it and died is still told with it)
   }

@@ -112,7 +112,8 @@ else if (args.cache) {
   LLM.onKeep = (k, v) => appendFileSync(f, JSON.stringify({ k, ...enc(v) }) + '\n');
 }
 if (args['llm-parallel']) LLM.parallel = N(args['llm-parallel']);   // calls in flight at once (for an Ollama with OLLAMA_NUM_PARALLEL > 1)
-if (args['llm-url']) LLM.url = args['llm-url'];   // another model server (tests: a stand-in)
+if (args['llm-url']) LLM.url = args['llm-url'];
+if (args['embed-url']) LLM.embedUrl = args['embed-url'];   // (the embedder on another server: several model servers on one pod card)   // another model server (tests: a stand-in)
 // (to compare against the old checks: --gossip-check=true --same-judge=true --dup-embed=none)
 if (args['gossip-check'] !== undefined) BIRTH.gossipCheck = args['gossip-check'] !== 'false';
 if (args['same-judge'] !== undefined) BIRTH.sameJudge = args['same-judge'] !== 'false';
@@ -418,7 +419,7 @@ if (timing.talks) {
   console.log(`\ntiming: ${timing.talks} talks, ${(timing.total / timing.talks / 1000).toFixed(1)} s each`);
   // (the speed audit) every model call by the code that made it, the costliest first
   console.log('\nmodel calls by caller (calls · seconds · model loads · tokens out):');
-  for (const [k, x] of Object.entries(LLM.stats).sort((a, b) => b[1].secs - a[1].secs)) console.log(`  ${k.padEnd(44)} ${String(x.calls).padStart(5)} · ${x.secs.toFixed(0).padStart(5)} s · ${x.loads} loads (${x.loadSecs.toFixed(0)} s) · ${x.outTok} tok`);
+  for (const [k, x] of Object.entries(LLM.stats).sort((a, b) => b[1].secs - a[1].secs)) console.log(`  ${k.padEnd(44)} ${String(x.calls).padStart(5)} · ${x.secs.toFixed(0).padStart(5)} s · ${x.loads} loads (${x.loadSecs.toFixed(0)} s) · ${x.outTok} tok · in ${x.calls ? Math.round(x.inTok / x.calls) : 0} a call, at most ${x.inMax || 0} (sent ${x.charMax || 0} letters)`);
   console.log(`answered from the cache (llm.js; embeddings counted text by text): ${LLM.hits}${LLM.cache ? `, ${LLM.cache.size} kept` : ''}`);
   if (timing.lookN) console.log(`minds looks (moods, nudges, family settling, planning): ${timing.lookN}, ${(timing.looks / 1000).toFixed(0)} s in all, ${(timing.looks / timing.lookN / 1000).toFixed(1)} s each (minds ${(timing.lookParts[0] / 1000).toFixed(0)} s, family settling ${(timing.lookParts[1] / 1000).toFixed(0)} s, planning ${(timing.lookParts[2] / 1000).toFixed(0)} s) · wall ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   const llm = Object.values(timing.steps).reduce((s, [ms]) => s + ms, 0);

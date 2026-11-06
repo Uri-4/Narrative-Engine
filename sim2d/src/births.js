@@ -696,7 +696,10 @@ function quotePairs(out) {
     parts.at(-1)?.bits.push(text);
   }
   return parts.map(({ n, bits }) => { const all = bits.join(' => ').split(/\s*=>\s*/);
-    return { n, q: (all[0] || '').replace(/^["'“]|["'”]$/g, '').trim(), s: (all.slice(1).join(' ') || '').trim() }; })
+    // (6 Nov, the one-model runs: the 4B, asked "what does it say is true?", began statements with it: "True Wulfhere hides grain
+    // secretly", "True the people discussed...") a leading "true" or "it is true that" is the question's echo, not the claim
+    const st = (all.slice(1).join(' ') || '').trim().replace(/^(?:it is )?true(?: that\b)?[,:]?\s+(?!love|friends?|believers?\b)/i, '');
+    return { n, q: (all[0] || '').replace(/^["'“]|["'”]$/g, '').trim(), s: st.charAt(0).toUpperCase() + st.slice(1) }; })
     .filter(x => x.q && x.s && !/^none\.?$/i.test(x.s) && !/^none\.?$/i.test(x.q));
 }
 const QSTOP = new Set('the a an and or but of to in on at by for with from as is are was were be been has have had do does did will would that this it he she they his her their him them i we you our us my your there what who'.split(' '));
