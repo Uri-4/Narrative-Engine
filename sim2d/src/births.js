@@ -65,8 +65,9 @@ export const BIRTH = {
   heldMax: null,
   agreements: true,
   // (7 Nov, pod speed) the agreement read answers {"agreed": false} and stops when there is none, not every field for nothing
-  // (most talks have none; the full read wrote ~99 tokens a call): tests/extractor/agreelean.mjs
-  agreeLean: false,     // (Uri, 24 Oct) what the two agreed between themselves, read from each voiced talk with fixed choices: readAgreement
+  // (most talks have none; the full read wrote ~99 tokens a call): tests/extractor/agreelean.mjs, the 4B on a pod (7 Nov): 22 tokens
+  // a call against 91, 0.5 s against 2.9; written 5/7 both (the same two wrong), recorded talks (talks4b) 0 of 40 both. On.
+  agreeLean: true,     // (Uri, 24 Oct) what the two agreed between themselves, read from each voiced talk with fixed choices: readAgreement
   agreeBefore: 4,       // PLACEHOLDER: exchanges with the stranger before this turn the agreement reader also sees (an offer made then, a yes now)
   agreeModel: 'plan',   // the model that reads it: 'plan', the planner's (the 7B: 5/7 and no false ones on 40 recorded talks; the 3B and the
                         // 4Bs 2-4/7, the 3B 2 false, gemma3 7: tests/extractor/agreements.mjs, 24 Oct); null: the dialogue model
