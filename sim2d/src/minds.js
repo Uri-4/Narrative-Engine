@@ -111,7 +111,9 @@ export const MIND = {
   // the mind read in short field names, the three feelings as one (7 Nov, pod speed: an empty read wrote 47 tokens, all field names).
   // tests/minds/readcompact.mjs, the 4B: 33 tokens a read against 54 (-39%); feelings 21/27 against 23/27 (two "I fear for..." lost),
   // means to act 17/27 both; plans 78/104 both, but other errors: 6/28 plans read against 2/28 (its quote keeps the "I'll", which
-  // the long one drops), 4/76 aims where there's none against 0. Off: feelings drive moods, so not traded away unasked.
+  // the long one drops), 4/76 aims where there's none against 0 (that plans run had 1 call lost to the laptop running out of memory).
+  // 'names': the short names, feelings still one by one: 46 tokens (-15%), feelings 22/27, act 18/27 (its plans run void: Ollama
+  // killed for memory). Off: feelings drive moods, so not traded away unasked; plans for 'names' to rerun on a pod.
   readCompact: false,
   acting: true,        // (Uri, 23 Oct) a plot is under way once its leader has done something with members beside them (planActs)
   // (Uri, 23 Oct: "give actions emotional intensifiers that can be read off model output via code and applied. if that doesn't work
@@ -416,17 +418,22 @@ const READ_TOWARD = { ...READ, properties: { ...READ.properties, kind: { type: '
 // MIND.readCompact: the same questions in short names; the answer is put back in the long ones
 const READ_C = { type: 'object', properties: { quote: { type: 'string' }, aim: { type: 'string' }, together: { type: 'boolean' }, want: { type: 'string' },
   feeling: { type: 'string', enum: ['none', 'angry', 'afraid', 'grieving'] } }, required: ['quote', 'aim', 'together', 'want', 'feeling'] };
+// (readCompact 'names': the short names only, the three feelings still asked one by one)
+const READ_N = { type: 'object', properties: { quote: { type: 'string' }, aim: { type: 'string' }, together: { type: 'boolean' }, want: { type: 'string' },
+  angry: { type: 'boolean' }, afraid: { type: 'boolean' }, grieving: { type: 'boolean' } }, required: ['quote', 'aim', 'together', 'want', 'angry', 'afraid', 'grieving'] };
+const READ_N_TOWARD = { ...READ_N, properties: { ...READ_N.properties, kind: { type: 'boolean' }, hurtful: { type: 'boolean' } }, required: [...READ_N.required, 'kind', 'hurtful'] };
 const READ_C_TOWARD = { ...READ_C, properties: { ...READ_C.properties, kind: { type: 'boolean' }, hurtful: { type: 'boolean' } }, required: [...READ_C.required, 'kind', 'hurtful'] };
 export const compactRead = (name, m) => [{ ...m[0], content: m[0].content.replace(/\bplan_quote\b/g, 'quote').replace('needs_others:', 'together:').replace('wants_done:', 'want:')
   .replace(/plainly_angry \/ plainly_afraid \/ plainly_grieving: does (.+?) show that feeling openly, in their own words \((.+?)\)\? Most people in most lines show none of these: answer false unless it is plain\. "I fear that\.\.\." meaning "I think that\.\.\." is false\./,
-    (_, who, eg) => `feeling: angry, afraid or grieving if ${who} shows that feeling openly, in their own words (${eg}). Most people in most lines show none of these: answer none unless it is plain. "I fear that..." meaning "I think that..." is none.`) }];
+    (_, who, eg) => MIND.readCompact === 'names' ? `angry / afraid / grieving: does ${who} show that feeling openly, in their own words (${eg})? Most people in most lines show none of these: answer false unless it is plain. "I fear that..." meaning "I think that..." is false.`
+      : `feeling: angry, afraid or grieving if ${who} shows that feeling openly, in their own words (${eg}). Most people in most lines show none of these: answer none unless it is plain. "I fear that..." meaning "I think that..." is none.`) }];
 export async function readMind(name, lines, opts = {}) {
   const c = MIND.readCompact, msgs = c ? compactRead(name, readPrompt(name, lines)) : readPrompt(name, lines);
   if (opts.toward) msgs[0].content += `\nkind: is ${name} kind, warm or thoughtful toward ${opts.toward}?\nhurtful: is ${name} unkind, cold or hurtful toward ${opts.toward}?`;
-  const r0 = await generate(msgs, { format: opts.toward ? (c ? READ_C_TOWARD : READ_TOWARD) : c ? READ_C : READ, temperature: 0, seed: opts.seed });
+  const r0 = await generate(msgs, { format: c === 'names' ? (opts.toward ? READ_N_TOWARD : READ_N) : opts.toward ? (c ? READ_C_TOWARD : READ_TOWARD) : c ? READ_C : READ, temperature: 0, seed: opts.seed });
   if (!r0) return null;
   const r = !c ? r0 : { ...r0, plan_quote: r0.quote, needs_others: r0.together, wants_done: r0.want,
-    plainly_angry: r0.feeling === 'angry', plainly_afraid: r0.feeling === 'afraid', plainly_grieving: r0.feeling === 'grieving' };
+    plainly_angry: r0.angry ?? r0.feeling === 'angry', plainly_afraid: r0.afraid ?? r0.feeling === 'afraid', plainly_grieving: r0.grieving ?? r0.feeling === 'grieving' };
   const feeling = r.plainly_angry ? 'angry' : r.plainly_grieving ? 'sad' : r.plainly_afraid ? 'afraid' : null;
   // a plan only counts if the speaker said one in plain words: the quote is really in their lines and carries a plan phrase
   // (DECLARE). On a 4-day run without these the model wrote aims like "Take", "no", "warns" for lines with no plan in them.
