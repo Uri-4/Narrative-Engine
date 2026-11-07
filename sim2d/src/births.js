@@ -63,7 +63,10 @@ export const BIRTH = {
   // so the prompt grew with every question raised (14,900 letters a 4B talk prompt on seed 5, 5,700 of them the two lists of views,
   // the talk the card's largest job). Kept: those held most firmly, newer questions first among equals. PLACEHOLDER
   heldMax: null,
-  agreements: true,     // (Uri, 24 Oct) what the two agreed between themselves, read from each voiced talk with fixed choices: readAgreement
+  agreements: true,
+  // (7 Nov, pod speed) the agreement read answers {"agreed": false} and stops when there is none, not every field for nothing
+  // (most talks have none; the full read wrote ~99 tokens a call): tests/extractor/agreelean.mjs
+  agreeLean: false,     // (Uri, 24 Oct) what the two agreed between themselves, read from each voiced talk with fixed choices: readAgreement
   agreeBefore: 4,       // PLACEHOLDER: exchanges with the stranger before this turn the agreement reader also sees (an offer made then, a yes now)
   agreeModel: 'plan',   // the model that reads it: 'plan', the planner's (the 7B: 5/7 and no false ones on 40 recorded talks; the 3B and the
                         // 4Bs 2-4/7, the 3B 2 false, gemma3 7: tests/extractor/agreements.mjs, 24 Oct); null: the dialogue model
@@ -669,12 +672,14 @@ export async function readAgreement(sim, rec, opts = {}) {
   const fmt = { type: 'object', properties: { agreed: { type: 'boolean' }, offered_by: { type: 'string', enum: [A, B] }, offer_words: { type: 'string' },
     accept_words: { type: 'string' }, giver: { type: 'string', enum: [A, B] }, gives: { type: 'string', enum: THINGS }, what: { type: 'string' },
     in_return: { type: 'string', enum: THINGS } }, required: ['agreed', 'offered_by', 'offer_words', 'accept_words', 'giver', 'gives', 'what', 'in_return'] };
+  const fmt_ = !BIRTH.agreeLean ? fmt : { anyOf: [{ type: 'object', properties: { agreed: { const: false } }, required: ['agreed'], additionalProperties: false },
+    { ...fmt, properties: { ...fmt.properties, agreed: { const: true } }, additionalProperties: false }] };
   const r = await generate([{ role: 'user', content: `A talk in a medieval village:\n${text}\n\n` +
     `agreed: did ${A} and ${B} make an agreement between themselves in this talk: one offering or asking to give or do something, and the ` +
     `other saying yes to it${said?.before ? ' after "--- now ---"' : ''}? Agreeing with an opinion, or a plan of one's own, is no.\n` +
     `offered_by: who offered or asked. offer_words: copy their exact words of the offer. accept_words: copy the other one's exact words saying yes ` +
     `(or "" if no one said yes).\ngiver: who gives or does the thing. gives: what. what: it in a few words (how much, which house, what task). ` +
-    `in_return: what the other gives back (or nothing).` }], { format: fmt, temperature: 0, seed: opts.seed, model: (BIRTH.agreeModel === 'plan' ? MIND.planModel : BIRTH.agreeModel) || undefined, urgent: rec.a === 'player' || rec.b === 'player' });
+    `in_return: what the other gives back (or nothing).` + (BIRTH.agreeLean ? ' If agreed is false, write only agreed.' : '') }], { format: fmt_, temperature: 0, seed: opts.seed, model: (BIRTH.agreeModel === 'plan' ? MIND.planModel : BIRTH.agreeModel) || undefined, urgent: rec.a === 'player' || rec.b === 'player' });
   if (!r?.agreed || r.gives === 'nothing') return null;
   const norm = x => (x || '').toLowerCase().replace(/[^a-z' ]+/g, ' ').replace(/\s+/g, ' ').trim();
   const linesOf = (who, from = text) => norm(from.split('\n').filter(l => l.split(':')[0].trim().split(' ')[0] === who).map(l => l.replace(/^[^:]+:/, '')).join(' / '));
