@@ -8,7 +8,8 @@
 #   (MPS=1: the CUDA sharing daemon runs, so the servers' work shares the card at once rather than taking turns)
 #   ollama  Ollama's 4 servers, one sim each, 2 in flight, as l10 ran
 # (LT: threads a llama-server, llama4 arm)
-# 6 Nov night, A5000, 40 min: llama 259 talks, ollama 335. 7 Nov, A5000, 20 min: llama 178, llama4 224, ollama 193.   Run ON the pod after setup.sh:  bash simbench.sh [MIN=40]
+# 6 Nov night, A5000, 40 min: llama 259 talks, ollama 335. 7 Nov, A5000, 20 min: llama 178, llama2 208, llama4 224-230, llama4p8 215,
+# ollama 193; MPS=1: llama4 269, 288, llama4p8 270.   Run ON the pod after setup.sh:  bash simbench.sh [MIN=40]
 cd /workspace/ash4/sim2d; MIN=${1:-40}; mkdir -p runs/simbench
 F="--adults=3 --lore --hearsay --thoughts --hear-said --director --salience=2 --minds --world --food --plan-log --timing --live=false --dissonance=0 --model=qwen3.5:4b --voice-model=qwen3.5:4b --embed-url=http://localhost:11434/api/embed --wall=$MIN"
 arms=("b-s5 5 " "b-s13 13 " "a-s5 5 --talk-over-own" "a-s13 13 --talk-over-own")
