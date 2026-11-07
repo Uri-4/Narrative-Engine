@@ -115,6 +115,11 @@ export const MIND = {
   // 'names': the short names, feelings still one by one: 46 tokens (-15%), feelings 22/27, act 18/27 (its plans run void: Ollama
   // killed for memory). Off: feelings drive moods, so not traded away unasked; plans for 'names' to rerun on a pod.
   readCompact: false,
+  // the objective step writes only what the code reads (7 Nov, pod speed): with no objective yet, no evidence and objective_now (the
+  // code knows: 'none'); with one still open, "" for next_objective, not the objective again (the code keeps the old one then).
+  // l10 b-s5: ~8 of ~368 looks settled one, so nearly every call copied ~15 tokens back for nothing. madeup.mjs passes (LEAN=1);
+  // the model test (evidence.mjs, a sim's settle rate) still to run: off till then
+  objLean: false,
   acting: true,        // (Uri, 23 Oct) a plot is under way once its leader has done something with members beside them (planActs)
   // (Uri, 23 Oct: "give actions emotional intensifiers that can be read off model output via code and applied. if that doesn't work
   // extend reader") how hot a step is: read in code (mxbai, nearer a furious demand than a gentle request) it ranked 20 hand-rated
@@ -1108,6 +1113,8 @@ const planSchema = (sim, deep, id) => ({ type: 'object', properties: {
 const OBJ = { type: 'object', properties: { evidence: { type: 'string' }, objective_now: { type: 'string', enum: ['got it', 'lost it', 'still open'] },
   outcome_evidence: { type: 'string' }, outcome_come_about: { type: 'boolean' }, what_happened: { type: 'string' }, next_objective: { type: 'string' } },
   required: ['evidence', 'objective_now', 'outcome_evidence', 'outcome_come_about', 'what_happened', 'next_objective'] };
+const OBJ_FIRST = { ...OBJ, properties: Object.fromEntries(Object.entries(OBJ.properties).filter(([k]) => k !== 'evidence' && k !== 'objective_now')),
+  required: OBJ.required.filter(k => k !== 'evidence' && k !== 'objective_now') };   // (MIND.objLean, no objective yet)
 // who plans with the bigger model: everyone, or with MIND.planSmall only leaders of standing and the lord
 // (and the hungry: on food, the small model only asked who might have grain, 4 of 4; the bigger asked for it, 4 of 4)
 const hungry = (sim, id) => !!sim.foodUrgent?.(id);
@@ -1123,9 +1130,9 @@ export async function planObjective(sim, id, opts = {}) {
     (mem ? `What has happened to ${first(a)}: ${mem}\n` : '') +
     (knew ? `What else ${first(a)} knows has happened: ${knew}.\n` : '') +
     (gone ? `No longer in Ashwick: ${gone}. They are gone for good and can do nothing more in Ashwick: whatever needed them gone, stopped or silenced has come about; whatever needed them here can't.\n` : '') + '\n' +
-    (g.objective ? `evidence: copy the words above that show "${g.objective}" has come true or can't, or "" if none do.\n` : `evidence: "".\n`) +
+    (g.objective ? `evidence: copy the words above that show "${g.objective}" has come true or can't, or "" if none do.\n` : MIND.objLean ? '' : `evidence: "".\n`) +
     (g.objective ? `objective_now: going only by the evidence, has "${g.objective}" come true (got it), become impossible or been ` +
-      `refused for good (lost it), or neither yet (still open)?\n` : `objective_now: "still open".\n`) +
+      `refused for good (lost it), or neither yet (still open)?\n` : MIND.objLean ? '' : `objective_now: "still open".\n`) +
     `outcome_evidence: copy the words above (including who is no longer in Ashwick) that show "${g.aim}" has itself fully come about (not just a step toward it), or "" if none do.\n` +
     `outcome_come_about: going only by the outcome evidence, has it come about? ${MIND.outcomeBar}\n` +
     `what_happened: if the objective was got or lost, or the outcome came about: one plain sentence in the past tense, as the village ` +
@@ -1135,9 +1142,9 @@ export async function planObjective(sim, id, opts = {}) {
     `who believes something, who has taken a side, who has been made to answer, what has been found out, what has been done), at most 12 words, ` +
     `and something that can come true in Ashwick itself, among its people: there is no town, market or anyone from outside to turn to. ` +
     (Object.keys((sim.plots || []).find(p => p.id === g.plot)?.members || {}).length >= 3 ? `There are already enough with ${first(a)}: not another person won over.` : '') +
-    (g.objective ? `If objective_now is "still open", repeat the objective.` : '');
+    (g.objective ? MIND.objLean ? `If objective_now is "still open", write "" for next_objective.` : `If objective_now is "still open", repeat the objective.` : '');
   const r = await generate([{ role: 'user', content: prompt }],
-    { format: OBJ, temperature: 0.3, seed: opts.seed, model: bigPlanner(sim, id) ? MIND.planModel || undefined : undefined });   // (the 7B for leaders and the lord only, as the step: planSmall)
+    { format: MIND.objLean && !g.objective ? OBJ_FIRST : OBJ, temperature: 0.3, seed: opts.seed, model: bigPlanner(sim, id) ? MIND.planModel || undefined : undefined });   // (the 7B for leaders and the lord only, as the step: planSmall)
   if (!r) return null;
   // (met needs the evidence quoted: asked bare, Beatrix "found out who took the salt cart" from one sighting, tests/minds plan)
   // (20 Oct, p9: Wulfrun "cleared Osgyth's name" at her first look, before any step: the evidence was made up) the evidence

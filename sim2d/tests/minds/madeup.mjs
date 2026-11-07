@@ -10,7 +10,7 @@ let answer;
 const srv = http.createServer((q, r) => { q.resume(); q.on('end', () => r.end(JSON.stringify({ message: { content: JSON.stringify(answer) } }))); });
 await new Promise(ok => srv.listen(0, '127.0.0.1', ok));
 LLM.url = `http://127.0.0.1:${srv.address().port}/api/chat`;
-MIND.on = true;
+MIND.on = true; if (process.env.LEAN) MIND.objLean = true;
 async function trial(memory, evidence) {
   const s = new Sim({ seed: 5, scenario: LORE_RICH }); while (s.t < 600) s.step();
   const ad = s.agents.filter(a => a.role !== 'child'), A = ad[0], W = ad[3].name.split(' ')[0];
