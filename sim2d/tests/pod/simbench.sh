@@ -15,7 +15,9 @@
 # ollama 193; MPS=1: llama4 269, 288, 279, llama4p8 270, llama4kv16 252 (each server 4.6 GB); another A5000 host: llama5 226
 # (five villages, card 64% busy) against llama4 214 (78%): a fifth village barely adds. 7 Nov late, a third A5000 host:
 # llamas 279 (card 89%) against llamasR 270 (97%): the launcher runs end to end; the planner without its reason sentence
-# does as many talks for less card (within the 269-288 spread of llama4 under MPS, so the gain is headroom, not talks).   Run ON the pod after setup.sh:  bash simbench.sh [MIN=40]
+# does as many talks for less card (within the 269-288 spread of llama4 under MPS, so the gain is headroom, not talks).
+# Same host, later: llamas with MIND.readCompact 'names' and MIND.objLean on, 297 talks (card 90%), 78 news lines (◆) against
+# 57, goals or objectives come about 14 against 7: as fast, and more of the chain from aim to news in the same 20 minutes.   Run ON the pod after setup.sh:  bash simbench.sh [MIN=40]
 cd /workspace/ash4/sim2d; MIN=${1:-40}; mkdir -p runs/simbench
 F="--adults=3 --lore --hearsay --thoughts --hear-said --director --salience=2 --minds --world --food --plan-log --timing --live=false --dissonance=0 --model=qwen3.5:4b --voice-model=qwen3.5:4b --embed-url=http://localhost:11434/api/embed --wall=$MIN"
 four=("b-s5 5 " "b-s13 13 " "a-s5 5 --talk-over-own" "a-s13 13 --talk-over-own")
