@@ -9,7 +9,8 @@
 // particular words that must survive (keep) and known turnings of the meaning (bad). Faithfulness beyond that is read by hand from
 // the printout. Needs Ollama (the 3B and mxbai).  node tests/extractor/variants.mjs [--few] [--only=abcd]
 const { PROMPTS, BIRTH, quoted, gistStep } = await import('../../src/births.js');
-const { generate } = await import('../../src/llm.js');
+const { generate, LLM } = await import('../../src/llm.js');
+const M = process.argv.find(x => x.startsWith('--model='))?.split('=')[1]; if (M) LLM.model = LLM.judgeModel = M;
 const T = [
   { d: `Edric: You think Aldred's debt to Wynflaed is a good reason to reduce his grain, don't you?
 Oswin: You know Aldred's always been good for a free pint, so I reckon it's time he paid up.
@@ -66,15 +67,20 @@ const V = {
   c: { prompt: plain, gist: true, per: 120 },
   d: { prompt: plain, gist: false, per: 120 },
   e: { prompt: told, gist: false, per: 120 },
+  // f (7 Nov, pod speed: the copied words are 40% of what the extractor writes, ~12% of all the model writes): d, copying fewer words.
+  // qwen3.5:4b: d 235 tokens a talk, 6.6 s, f 194, 5.0 s; claims 13/21 vs 15/21, details 9 vs 10, but trivial lines left none 9/10 vs
+  // 5/10, and read by hand f's gains are the code's checks going blind: three questions (6.1, 6.3, 7.1) and three lost or added nots
+  // (5.3, 5.6, 7.3) the full quote let quoted() catch got through as claims. The copied words are the guard. Not adopted.
+  f: { prompt: d => [{ role: 'user', content: plain(d)[0].content.replace('First copy the words of the line that say it', 'First copy the few words of the line that say it (at most 8)') }], gist: false, per: 120 },
 };
 if (V.b.prompt(T[0].d)[0].content.includes('an accusation')) throw new Error('b: the kinds list is still in');
 const only = process.argv.find(x => x.startsWith('--only='))?.split('=')[1] || 'abcd', talks = process.argv.includes('--few') ? T.slice(0, 3) : T;
 const S = {}, rows = [];
 for (const k of only) {
-  const v = V[k], s = S[k] = { none: 0, noneN: 0, kept: 0, keepN: 0, bad: 0, claims: 0, ms: 0 }; BIRTH.gist = v.gist;
+  const v = V[k], s = S[k] = { none: 0, noneN: 0, kept: 0, keepN: 0, bad: 0, claims: 0, ms: 0, tok: 0 }; BIRTH.gist = v.gist;
   for (const [ti, t] of talks.entries()) {
     const names = [...new Set(t.d.split('\n').map(l => l.split(':')[0].trim()))], sim = { agents: names.map((name, id) => ({ id, name })), t: 0 };
-    const t0 = Date.now(), out = await generate(v.prompt(t.d), { temperature: 0.1, max: v.per * t.d.split('\n').length, seed: 1 });
+    const t0 = Date.now(), meta = {}, out = await generate(v.prompt(t.d), { temperature: 0.1, max: v.per * t.d.split('\n').length, seed: 1, meta }); s.tok += meta.outTok || 0;
     const unsaid = [], x = await quoted(sim, { dialogue: t.d }, out, unsaid);
     const got = {};
     for (const c of x.lines.filter(c => c.claim && !/^none\.?$/i.test(c.claim.trim()))) { const cand = { label: c.claim.trim() }; await gistStep(cand, { seed: 1 }); (got[c.line] ||= []).push(cand.label); }
@@ -89,5 +95,5 @@ for (const k of only) {
 }
 const byLine = {}; for (const r of rows) (byLine[r.line] ||= {})[r.k] = r.said;
 for (const [line, v] of Object.entries(byLine)) { console.log(line); for (const k of only) console.log(`   ${k}: ${v[k]}`); }
-console.log(`\nvariant  claims on claim lines  details kept  known turnings  trivial lines left none  s a talk`);
-for (const k of only) { const s = S[k]; console.log(`   ${k}     ${s.claims}/${s.keepN}`.padEnd(30) + `${s.kept}/${s.keepN}`.padEnd(14) + `${s.bad}`.padEnd(16) + `${s.none}/${s.noneN}`.padEnd(25) + (s.ms / talks.length / 1000).toFixed(1)); }
+console.log(`\nvariant  claims on claim lines  details kept  known turnings  trivial lines left none  s a talk  tokens out a talk`);
+for (const k of only) { const s = S[k]; console.log(`   ${k}     ${s.claims}/${s.keepN}`.padEnd(30) + `${s.kept}/${s.keepN}`.padEnd(14) + `${s.bad}`.padEnd(16) + `${s.none}/${s.noneN}`.padEnd(25) + (s.ms / talks.length / 1000).toFixed(1).padEnd(9) + Math.round(s.tok / talks.length)); }
