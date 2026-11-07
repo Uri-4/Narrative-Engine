@@ -113,13 +113,17 @@ export const MIND = {
   // means to act 17/27 both; plans 78/104 both, but other errors: 6/28 plans read against 2/28 (its quote keeps the "I'll", which
   // the long one drops), 4/76 aims where there's none against 0 (that plans run had 1 call lost to the laptop running out of memory).
   // 'names': the short names, feelings still one by one: 46 tokens (-15%), feelings 22/27, act 18/27 (its plans run void: Ollama
-  // killed for memory). Off: feelings drive moods, so not traded away unasked; plans for 'names' to rerun on a pod.
-  readCompact: false,
+  // killed for memory). On a pod (A5000, 7 Nov): long 54 / 52 tokens (reads / plans), names 45 / 46; reads 23/17/8 against
+  // 22/18/7 (feeling, act, group); plans 78/104 against 80/104 (plans read 2/28 against 6/28, aims where there's none 0 against 2/76).
+  // As good, fewer tokens: 'names' on. (true, the feelings as one, loses two "I fear for..."; false: the long names)
+  readCompact: 'names',
   // the objective step writes only what the code reads (7 Nov, pod speed): with no objective yet, no evidence and objective_now (the
   // code knows: 'none'); with one still open, "" for next_objective, not the objective again (the code keeps the old one then).
   // l10 b-s5: ~8 of ~368 looks settled one, so nearly every call copied ~15 tokens back for nothing. madeup.mjs passes (LEAN=1);
-  // the model test (evidence.mjs, a sim's settle rate) still to run: off till then
-  objLean: false,
+  // On a pod (A5000, 7 Nov, tests/minds/objlean.mjs): no tokens saved (69.3 against 69.5 a call: the 4B wrote "" there already), but
+  // evidence.mjs 34/36 against 22/36: an outcome they were told of was met 16/18 against 4/18 (the "evidence: \"\"" and
+  // "objective_now: \"still open\"" lines put it off), fresh goals met 0 both, objectives 12/12 both. On.
+  objLean: true,
   acting: true,        // (Uri, 23 Oct) a plot is under way once its leader has done something with members beside them (planActs)
   // (Uri, 23 Oct: "give actions emotional intensifiers that can be read off model output via code and applied. if that doesn't work
   // extend reader") how hot a step is: read in code (mxbai, nearer a furious demand than a gentle request) it ranked 20 hand-rated
