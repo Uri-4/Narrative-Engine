@@ -104,6 +104,10 @@ export const MIND = {
   // told they lead it; to have a member do something they go and tell them (the step 'order'), and what the member does with it is
   // the member's to plan. false: the menu of moves, the old way
   planFree: true,
+  // (7 Nov, speed: tests/minds/noreason.mjs) the free planner's "reason" sentence before its action: never read, and without it the
+  // 4B writes 55% fewer tokens; its actions change no more than a new seed changes them, and a blind read found them no worse.
+  // true: the sentence back (births-headless --plan-reason)
+  planReason: false,
   acting: true,        // (Uri, 23 Oct) a plot is under way once its leader has done something with members beside them (planActs)
   // (Uri, 23 Oct: "give actions emotional intensifiers that can be read off model output via code and applied. if that doesn't work
   // extend reader") how hot a step is: read in code (mxbai, nearer a furious demand than a gentle request) it ranked 20 hand-rated
@@ -1027,7 +1031,8 @@ export function planFreeFacts(sim, id) {
 // (26 Oct, the 4B tuned for everything) the planner's facts (planFreeFacts, recorded in a run's case log) put as the 7B's prompt;
 // prompts4b.js its own
 export function planFreePrompt(sim, id) { const f = planFreeFacts(sim, id); sim.caseLog?.push({ job: 'plan', t: sim.t, who: id, facts: f });
-  return (P4B.on(MIND.planModel) && P4B.plan ? P4B.plan : planFreeFrom)(f); }
+  const msgs = (P4B.on(MIND.planModel) && P4B.plan ? P4B.plan : planFreeFrom)(f);
+  return MIND.planReason ? msgs : msgs.map(m => ({ ...m, content: m.content.replace(/\n?reason: one sentence: what stands in the way[^\n]*\n/, '\n') })); }
 export function planFreeFrom(f) {
   const A = f.A, lead = f.lead, line = (k, x) => x ? `- ${k}: ${x}\n` : '';
   return [{ role: 'user', content:
@@ -1048,8 +1053,8 @@ export function planFreeFrom(f) {
     `\nreason: one sentence: what stands in the way of it coming about, and what would get past it.\n` +
     `action: what ${A} does there (not only where ${A} goes), in at most 15 words, naming who or what it is aimed at` + (lead ? ` and any members who come along` : '') + `; "stop" if there is nothing more to be done.\n` }];
 }
-const freeSchema = deep => ({ type: 'object', properties: { ...(deep ? { thinking: { type: 'string' } } : { reason: { type: 'string' } }), action: { type: 'string' } },
-  required: [deep ? 'thinking' : 'reason', 'action'] });
+const freeSchema = deep => { const why = deep ? 'thinking' : MIND.planReason ? 'reason' : null;
+  return { type: 'object', properties: { ...(why ? { [why]: { type: 'string' } } : {}), action: { type: 'string' } }, required: [...(why ? [why] : []), 'action'] }; };
 // leading a plot with someone in it besides them
 const leads = (sim, id) => { const g = id != null && sim?.mind?.[id]?.goal, plot = g?.plot && sim.plots?.find(p => p.id === g.plot);
   return !!plot && starterOf(plot) === id && Object.keys(plot.members).some(k => +k !== id && !sim.agents[+k].gone); };
