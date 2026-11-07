@@ -2,7 +2,7 @@
 # process: q8_0 cache, flash attention, -b/-ub 512, the vision part, chatml) but with many slots, so it writes many answers at
 # once (Ollama gives qwen3.5 one). Sims reach it with births-headless --llama=http://127.0.0.1:<port>; the embedder stays on
 # Ollama (11434). Run ON the pod after setup.sh:  bash llama.sh [slots=16] [context a slot=16384] [port=11440]
-W=/workspace; NP=${1:-16}; CTX=${2:-16384}; P=${3:-11440}; L=/usr/local/lib/ollama; M=$W/ollama/manifests/registry.ollama.ai/library/qwen3.5/4b
+W=/workspace; NP=${1:-16}; CTX=${2:-16384}; P=${3:-11440}; L=/usr/local/lib/ollama; M=$(ls $W/ollama/manifests-v2/ollama.com/library/qwen3.5/4b $W/ollama/manifests/registry.ollama.ai/library/qwen3.5/4b 2>/dev/null | head -1)   # (Ollama 0.40 keeps them in manifests-v2)
 # (the projector by its own name when the manifest lost it: setup.sh's ollama create, for num_thread, keeps only the model layer)
 blob() { python3 -c "import json,sys;m=json.load(open('$M'));d=[l['digest'] for l in m['layers'] if l['mediaType'].endswith('$1')];print(d[0].replace(':','-') if d else 'sha256-e56a899b1540860385465756dd308c84417410b94dbc1c380adffd20a921ca60')"; }
 CU=$(ls -d $L/cuda_v13 2>/dev/null || ls -d $L/cuda_v12)
