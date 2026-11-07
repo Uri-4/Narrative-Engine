@@ -17,7 +17,9 @@
 # llamas 279 (card 89%) against llamasR 270 (97%): the launcher runs end to end; the planner without its reason sentence
 # does as many talks for less card (within the 269-288 spread of llama4 under MPS, so the gain is headroom, not talks).
 # Same host, later: llamas with MIND.readCompact 'names' and MIND.objLean on, 297 talks (card 90%), 78 news lines (◆) against
-# 57, goals or objectives come about 14 against 7: as fast, and more of the chain from aim to news in the same 20 minutes.   Run ON the pod after setup.sh:  bash simbench.sh [MIN=40]
+# 57, goals or objectives come about 14 against 7: as fast, and more of the chain from aim to news in the same 20 minutes.
+# With MIND.readLean and BIRTH.agreeLean on too (the other A5000 host, bxci): 290 talks, card 90%, news 67, come about 19; that
+# host's earlier llama4 214 had a stray fifth sim beside it, so no clean same-host figure there.   Run ON the pod after setup.sh:  bash simbench.sh [MIN=40]
 cd /workspace/ash4/sim2d; MIN=${1:-40}; mkdir -p runs/simbench
 F="--adults=3 --lore --hearsay --thoughts --hear-said --director --salience=2 --minds --world --food --plan-log --timing --live=false --dissonance=0 --model=qwen3.5:4b --voice-model=qwen3.5:4b --embed-url=http://localhost:11434/api/embed --wall=$MIN"
 four=("b-s5 5 " "b-s13 13 " "a-s5 5 --talk-over-own" "a-s13 13 --talk-over-own")
