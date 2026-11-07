@@ -117,6 +117,8 @@ export const MIND = {
   // 22/18/7 (feeling, act, group); plans 78/104 against 80/104 (plans read 2/28 against 6/28, aims where there's none 0 against 2/76).
   // As good, fewer tokens: 'names' on. (true, the feelings as one, loses two "I fear for..."; false: the long names)
   readCompact: 'names',
+  // (7 Nov, pod speed) with readCompact 'names': no aim and together when the quote is "" (two shapes, as BIRTH.agreeLean)
+  readLean: false,
   // the objective step writes only what the code reads (7 Nov, pod speed): with no objective yet, no evidence and objective_now (the
   // code knows: 'none'); with one still open, "" for next_objective, not the objective again (the code keeps the old one then).
   // l10 b-s5: ~8 of ~368 looks settled one, so nearly every call copied ~15 tokens back for nothing. madeup.mjs passes (LEAN=1);
@@ -430,6 +432,10 @@ const READ_C = { type: 'object', properties: { quote: { type: 'string' }, aim: {
 // (readCompact 'names': the short names only, the three feelings still asked one by one)
 const READ_N = { type: 'object', properties: { quote: { type: 'string' }, aim: { type: 'string' }, together: { type: 'boolean' }, want: { type: 'string' },
   angry: { type: 'boolean' }, afraid: { type: 'boolean' }, grieving: { type: 'boolean' } }, required: ['quote', 'aim', 'together', 'want', 'angry', 'afraid', 'grieving'] };
+// (MIND.readLean) the plan's fields only when a plan is quoted
+const leanOf = f => { const { aim, together, ...rest } = f.properties; return { anyOf: [
+  { type: 'object', properties: { ...rest, quote: { const: '' } }, required: f.required.filter(k => k !== 'aim' && k !== 'together'), additionalProperties: false },
+  { ...f, properties: { ...f.properties, quote: { type: 'string', minLength: 1 } }, additionalProperties: false }] }; };
 const READ_N_TOWARD = { ...READ_N, properties: { ...READ_N.properties, kind: { type: 'boolean' }, hurtful: { type: 'boolean' } }, required: [...READ_N.required, 'kind', 'hurtful'] };
 const READ_C_TOWARD = { ...READ_C, properties: { ...READ_C.properties, kind: { type: 'boolean' }, hurtful: { type: 'boolean' } }, required: [...READ_C.required, 'kind', 'hurtful'] };
 export const compactRead = (name, m) => [{ ...m[0], content: m[0].content.replace(/\bplan_quote\b/g, 'quote').replace('needs_others:', 'together:').replace('wants_done:', 'want:')
@@ -439,7 +445,7 @@ export const compactRead = (name, m) => [{ ...m[0], content: m[0].content.replac
 export async function readMind(name, lines, opts = {}) {
   const c = MIND.readCompact, msgs = c ? compactRead(name, readPrompt(name, lines)) : readPrompt(name, lines);
   if (opts.toward) msgs[0].content += `\nkind: is ${name} kind, warm or thoughtful toward ${opts.toward}?\nhurtful: is ${name} unkind, cold or hurtful toward ${opts.toward}?`;
-  const r0 = await generate(msgs, { format: c === 'names' ? (opts.toward ? READ_N_TOWARD : READ_N) : opts.toward ? (c ? READ_C_TOWARD : READ_TOWARD) : c ? READ_C : READ, temperature: 0, seed: opts.seed });
+  const r0 = await generate(msgs, { format: c === 'names' ? (MIND.readLean ? leanOf(opts.toward ? READ_N_TOWARD : READ_N) : opts.toward ? READ_N_TOWARD : READ_N) : opts.toward ? (c ? READ_C_TOWARD : READ_TOWARD) : c ? READ_C : READ, temperature: 0, seed: opts.seed });
   if (!r0) return null;
   const r = !c ? r0 : { ...r0, plan_quote: r0.quote, needs_others: r0.together, wants_done: r0.want,
     plainly_angry: r0.angry ?? r0.feeling === 'angry', plainly_afraid: r0.afraid ?? r0.feeling === 'afraid', plainly_grieving: r0.grieving ?? r0.feeling === 'grieving' };
