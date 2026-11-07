@@ -5,15 +5,17 @@
 #   llama4  four llama-servers, 4 slots each, one per sim (one server's loop as the bottleneck, apart from batching)
 #   llama4p8  four llama-servers, 8 slots each, each sim 8 calls in flight
 #   llama4kv16  llama4 with the attention cache in f16 (Ollama's q8_0 saves memory, costs work a token)
+#   llama5  five villages (b-s21 added), five servers of 4 slots
 #   llama2  two llama-servers, 8 slots each, two sims on each, 4 calls in flight a sim
 #   (MPS=1: the CUDA sharing daemon runs, so the servers' work shares the card at once rather than taking turns)
 #   ollama  Ollama's 4 servers, one sim each, 2 in flight, as l10 ran
 # (LT: threads a llama-server, llama4 arm)
 # 6 Nov night, A5000, 40 min: llama 259 talks, ollama 335. 7 Nov, A5000, 20 min: llama 178, llama2 208, llama4 224-230, llama4p8 215,
-# ollama 193; MPS=1: llama4 269, 288, 279, llama4p8 270, llama4kv16 252 (each server 4.6 GB).   Run ON the pod after setup.sh:  bash simbench.sh [MIN=40]
+# ollama 193; MPS=1: llama4 269, 288, 279, llama4p8 270, llama4kv16 252 (each server 4.6 GB); another A5000 host: llama5 226
+# (five villages, card 64% busy) against llama4 214 (78%): a fifth village barely adds.   Run ON the pod after setup.sh:  bash simbench.sh [MIN=40]
 cd /workspace/ash4/sim2d; MIN=${1:-40}; mkdir -p runs/simbench
 F="--adults=3 --lore --hearsay --thoughts --hear-said --director --salience=2 --minds --world --food --plan-log --timing --live=false --dissonance=0 --model=qwen3.5:4b --voice-model=qwen3.5:4b --embed-url=http://localhost:11434/api/embed --wall=$MIN"
-arms=("b-s5 5 " "b-s13 13 " "a-s5 5 --talk-over-own" "a-s13 13 --talk-over-own")
+four=("b-s5 5 " "b-s13 13 " "a-s5 5 --talk-over-own" "a-s13 13 --talk-over-own")
 # (only ours: Ollama runs its own llama-server under it, for the embedder)
 down() { for p in $(pgrep -x llama-server); do tr '\0' ' ' < /proc/$p/cmdline | grep -q -- "--port 1144" && kill $p; done
   for P in 11435 11436 11437 11438; do for p in $(pgrep -x ollama); do grep -qa "127.0.0.1:$P" /proc/$p/environ 2>/dev/null && kill $p; done; done; sleep 5; }
@@ -25,7 +27,7 @@ sims() { local i=0 ps=(); for a in "${arms[@]}"; do set -- $a; local name=$1 see
 curl -s -m 2 localhost:11434/api/version > /dev/null || MODELS="mxbai-embed-large qwen3.5:4b" THREADS=2 bash tests/pod/setup.sh > /dev/null || exit 1
 if [ -n "$MPS" ]; then export CUDA_MPS_PIPE_DIRECTORY=/tmp/mps CUDA_MPS_LOG_DIRECTORY=/tmp/mps-log; mkdir -p $CUDA_MPS_PIPE_DIRECTORY $CUDA_MPS_LOG_DIRECTORY
   nvidia-cuda-mps-control -d && sleep 2 && echo get_server_list | nvidia-cuda-mps-control > /dev/null && echo "MPS on" || { echo "MPS failed"; exit 1; }; fi
-for ARM in ${ARMS:-llama llama4 ollama}; do down; case $ARM in
+for ARM in ${ARMS:-llama llama4 ollama}; do down; arms=("${four[@]}"); case $ARM in   # (each arm its own list: llama5 adds one)
   llama)  bash tests/pod/llama.sh 16 16384 11440 > /tmp/ll.out || { tail -3 /tmp/ll.out; exit 1; }
           url() { echo "--llama=http://127.0.0.1:11440 --llm-parallel=4"; } ;;
   llama4) for k in 1 2 3 4; do THREADS=${LT:-2} bash tests/pod/llama.sh 4 8192 $((11440+k)) > /tmp/ll.out || { tail -3 /tmp/ll.out; exit 1; }; done
@@ -33,6 +35,9 @@ for ARM in ${ARMS:-llama llama4 ollama}; do down; case $ARM in
   llama4p8) for k in 1 2 3 4; do THREADS=2 bash tests/pod/llama.sh 8 8192 $((11440+k)) > /tmp/ll.out || { tail -3 /tmp/ll.out; exit 1; }; done
           url() { echo "--llama=http://127.0.0.1:$((11440+$1)) --llm-parallel=8"; } ;;
   llama4kv16) for k in 1 2 3 4; do LLAMA_EXTRA="--cache-type-k f16 --cache-type-v f16" THREADS=${LT:-2} bash tests/pod/llama.sh 4 8192 $((11440+k)) > /tmp/ll.out || { tail -3 /tmp/ll.out; exit 1; }; done
+          url() { echo "--llama=http://127.0.0.1:$((11440+$1)) --llm-parallel=4"; } ;;
+  llama5) arms+=("b-s21 21 ")   # (a fifth village on the same card: does the pod do more in all, or only share the same)
+          for k in 1 2 3 4 5; do THREADS=${LT:-1} bash tests/pod/llama.sh 4 8192 $((11440+k)) > /tmp/ll.out || { tail -3 /tmp/ll.out; exit 1; }; done
           url() { echo "--llama=http://127.0.0.1:$((11440+$1)) --llm-parallel=4"; } ;;
   llama2) for k in 1 2; do THREADS=${LT:-2} bash tests/pod/llama.sh 8 8192 $((11440+k)) > /tmp/ll.out || { tail -3 /tmp/ll.out; exit 1; }; done
           url() { echo "--llama=http://127.0.0.1:$((11440+($1+1)/2)) --llm-parallel=4"; } ;;
