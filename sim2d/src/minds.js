@@ -117,8 +117,9 @@ export const MIND = {
   // 22/18/7 (feeling, act, group); plans 78/104 against 80/104 (plans read 2/28 against 6/28, aims where there's none 0 against 2/76).
   // As good, fewer tokens: 'names' on. (true, the feelings as one, loses two "I fear for..."; false: the long names)
   readCompact: 'names',
-  // (7 Nov, pod speed) with readCompact 'names': no aim and together when the quote is "" (two shapes, as BIRTH.agreeLean)
-  readLean: false,
+  // (7 Nov, pod speed) with readCompact 'names': no aim and together when the quote is "" (two shapes, as BIRTH.agreeLean).
+  // Pod, the 4B: 39 / 41 tokens (reads / plans) against 45 / 46, every score the same (22/18/7, 80/104). On.
+  readLean: true,
   // the objective step writes only what the code reads (7 Nov, pod speed): with no objective yet, no evidence and objective_now (the
   // code knows: 'none'); with one still open, "" for next_objective, not the objective again (the code keeps the old one then).
   // l10 b-s5: ~8 of ~368 looks settled one, so nearly every call copied ~15 tokens back for nothing. madeup.mjs passes (LEAN=1);
