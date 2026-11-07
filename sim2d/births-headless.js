@@ -302,7 +302,10 @@ function playerHour() {
   const inPlot = (sim.plots || []).filter(p => p.status !== 'over' && p.player).map(p => Object.keys(p.members).length - 1);
   playerLog.push({ t: sim.t, median: xs[xs.length >> 1] ?? 0, max: xs.at(-1) ?? 0, raised: raised.length, goalsAboutYou: goals.length, withYouInPlots: inPlot.reduce((a, b) => a + b, 0) });
 }
+// --wall=MIN: stop after MIN minutes of wall time, as a finished run (the timing table printed), for speed benches
+const wallEnd = args.wall ? t0 + N(args.wall) * 60e3 : Infinity;
 for (let i = 0; i < days * 1440; i++) {
+  if (sim.t % 60 === 0 && Date.now() > wallEnd) break;
   sim.step();
   if (sim.t % 60 === 0) playerHour();
   if (replay) replayAt(sim.t);
