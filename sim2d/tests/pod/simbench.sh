@@ -4,12 +4,13 @@
 #   llama   one llama-server with 16 slots, each sim 4 calls in flight
 #   llama4  four llama-servers, 4 slots each, one per sim (one server's loop as the bottleneck, apart from batching)
 #   llama4p8  four llama-servers, 8 slots each, each sim 8 calls in flight
+#   llama4kv16  llama4 with the attention cache in f16 (Ollama's q8_0 saves memory, costs work a token)
 #   llama2  two llama-servers, 8 slots each, two sims on each, 4 calls in flight a sim
 #   (MPS=1: the CUDA sharing daemon runs, so the servers' work shares the card at once rather than taking turns)
 #   ollama  Ollama's 4 servers, one sim each, 2 in flight, as l10 ran
 # (LT: threads a llama-server, llama4 arm)
 # 6 Nov night, A5000, 40 min: llama 259 talks, ollama 335. 7 Nov, A5000, 20 min: llama 178, llama2 208, llama4 224-230, llama4p8 215,
-# ollama 193; MPS=1: llama4 269, 288, llama4p8 270.   Run ON the pod after setup.sh:  bash simbench.sh [MIN=40]
+# ollama 193; MPS=1: llama4 269, 288, 279, llama4p8 270, llama4kv16 252 (each server 4.6 GB).   Run ON the pod after setup.sh:  bash simbench.sh [MIN=40]
 cd /workspace/ash4/sim2d; MIN=${1:-40}; mkdir -p runs/simbench
 F="--adults=3 --lore --hearsay --thoughts --hear-said --director --salience=2 --minds --world --food --plan-log --timing --live=false --dissonance=0 --model=qwen3.5:4b --voice-model=qwen3.5:4b --embed-url=http://localhost:11434/api/embed --wall=$MIN"
 arms=("b-s5 5 " "b-s13 13 " "a-s5 5 --talk-over-own" "a-s13 13 --talk-over-own")
@@ -31,6 +32,8 @@ for ARM in ${ARMS:-llama llama4 ollama}; do down; case $ARM in
           url() { echo "--llama=http://127.0.0.1:$((11440+$1)) --llm-parallel=4"; } ;;
   llama4p8) for k in 1 2 3 4; do THREADS=2 bash tests/pod/llama.sh 8 8192 $((11440+k)) > /tmp/ll.out || { tail -3 /tmp/ll.out; exit 1; }; done
           url() { echo "--llama=http://127.0.0.1:$((11440+$1)) --llm-parallel=8"; } ;;
+  llama4kv16) for k in 1 2 3 4; do LLAMA_EXTRA="--cache-type-k f16 --cache-type-v f16" THREADS=${LT:-2} bash tests/pod/llama.sh 4 8192 $((11440+k)) > /tmp/ll.out || { tail -3 /tmp/ll.out; exit 1; }; done
+          url() { echo "--llama=http://127.0.0.1:$((11440+$1)) --llm-parallel=4"; } ;;
   llama2) for k in 1 2; do THREADS=${LT:-2} bash tests/pod/llama.sh 8 8192 $((11440+k)) > /tmp/ll.out || { tail -3 /tmp/ll.out; exit 1; }; done
           url() { echo "--llama=http://127.0.0.1:$((11440+($1+1)/2)) --llm-parallel=4"; } ;;
   ollama) bash tests/pod/servers.sh 4 > /dev/null
@@ -39,5 +42,6 @@ esac
   # the card's and the CPUs' use, sampled every 30 s while the sims run
   (while sleep 30; do echo "$(nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits) $(cut -d' ' -f1 /proc/loadavg)"; done > runs/simbench/use-$ARM.txt) & U=$!
   (sleep 600; top -b -n1 -w 160 | head -30 > runs/simbench/top-$ARM.txt) &
+  nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader > runs/simbench/mem-$ARM.txt
   sims; kill $U; echo "$ARM card $(awk '{g+=$1; l+=$2} END {printf "%.0f%% busy, load %.1f", g/NR, l/NR}' runs/simbench/use-$ARM.txt)"; done
 down; [ -n "$MPS" ] && echo quit | nvidia-cuda-mps-control; echo done
