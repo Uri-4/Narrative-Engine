@@ -4,6 +4,8 @@
 #   llama   one llama-server with 16 slots, each sim 4 calls in flight
 #   llama4  four llama-servers, 4 slots each, one per sim (one server's loop as the bottleneck, apart from batching)
 #   llama4p8  four llama-servers, 8 slots each, each sim 8 calls in flight
+#   llama2  two llama-servers, 8 slots each, two sims on each, 4 calls in flight a sim
+#   (MPS=1: the CUDA sharing daemon runs, so the servers' work shares the card at once rather than taking turns)
 #   ollama  Ollama's 4 servers, one sim each, 2 in flight, as l10 ran
 # (LT: threads a llama-server, llama4 arm)
 # 6 Nov night, A5000, 40 min: llama 259 talks, ollama 335. 7 Nov, A5000, 20 min: llama 178, llama4 224, ollama 193.   Run ON the pod after setup.sh:  bash simbench.sh [MIN=40]
@@ -19,6 +21,8 @@ sims() { local i=0 ps=(); for a in "${arms[@]}"; do set -- $a; local name=$1 see
   PLANNER=qwen3.5:4b timeout $((MIN*60+900)) nice node births-headless.js --seed=$seed --days=10 --out=simbench/$name-$ARM $F "$@" $(url $i) > runs/simbench/$name-$ARM.log 2>&1 & ps+=($!); done; wait "${ps[@]}"; report; }   # (only the sims: the use sampler runs on)
 # (the embedder, setup.sh's Ollama on 11434, for every arm)
 curl -s -m 2 localhost:11434/api/version > /dev/null || MODELS="mxbai-embed-large qwen3.5:4b" THREADS=2 bash tests/pod/setup.sh > /dev/null || exit 1
+if [ -n "$MPS" ]; then export CUDA_MPS_PIPE_DIRECTORY=/tmp/mps CUDA_MPS_LOG_DIRECTORY=/tmp/mps-log; mkdir -p $CUDA_MPS_PIPE_DIRECTORY $CUDA_MPS_LOG_DIRECTORY
+  nvidia-cuda-mps-control -d && sleep 2 && echo get_server_list | nvidia-cuda-mps-control > /dev/null && echo "MPS on" || { echo "MPS failed"; exit 1; }; fi
 for ARM in ${ARMS:-llama llama4 ollama}; do down; case $ARM in
   llama)  bash tests/pod/llama.sh 16 16384 11440 > /tmp/ll.out || { tail -3 /tmp/ll.out; exit 1; }
           url() { echo "--llama=http://127.0.0.1:11440 --llm-parallel=4"; } ;;
@@ -26,6 +30,8 @@ for ARM in ${ARMS:-llama llama4 ollama}; do down; case $ARM in
           url() { echo "--llama=http://127.0.0.1:$((11440+$1)) --llm-parallel=4"; } ;;
   llama4p8) for k in 1 2 3 4; do THREADS=2 bash tests/pod/llama.sh 8 8192 $((11440+k)) > /tmp/ll.out || { tail -3 /tmp/ll.out; exit 1; }; done
           url() { echo "--llama=http://127.0.0.1:$((11440+$1)) --llm-parallel=8"; } ;;
+  llama2) for k in 1 2; do THREADS=${LT:-2} bash tests/pod/llama.sh 8 8192 $((11440+k)) > /tmp/ll.out || { tail -3 /tmp/ll.out; exit 1; }; done
+          url() { echo "--llama=http://127.0.0.1:$((11440+($1+1)/2)) --llm-parallel=4"; } ;;
   ollama) bash tests/pod/servers.sh 4 > /dev/null
           url() { echo "--llm-url=http://localhost:$((11434+$1))/api/chat"; } ;;
 esac
@@ -33,4 +39,4 @@ esac
   (while sleep 30; do echo "$(nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits) $(cut -d' ' -f1 /proc/loadavg)"; done > runs/simbench/use-$ARM.txt) & U=$!
   (sleep 600; top -b -n1 -w 160 | head -30 > runs/simbench/top-$ARM.txt) &
   sims; kill $U; echo "$ARM card $(awk '{g+=$1; l+=$2} END {printf "%.0f%% busy, load %.1f", g/NR, l/NR}' runs/simbench/use-$ARM.txt)"; done
-down; echo done
+down; [ -n "$MPS" ] && echo quit | nvidia-cuda-mps-control; echo done
