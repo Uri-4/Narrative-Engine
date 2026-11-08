@@ -100,6 +100,7 @@ if (args['aim-prompt']) MIND.aimPrompt = args['aim-prompt'] === 'old' ? null : a
 if (args['group-ask'] === 'none') P4B.personal = null;   // the 4B's own personal-goal ask (prompts4b-group.js) off: the sim's question
 if (args['held-max']) BIRTH.heldMax = N(args['held-max']);   // (a TEST) at most this many views of each villager in a talk prompt
 if ('plan-reason' in args) MIND.planReason = true;   // (minds.js: the free planner's reason sentence, off since 7 Nov for speed)
+if ('obj-compact' in args) MIND.objCompact = args['obj-compact'] !== 'false';   // (minds.js: planObjective under short field names, off by default)
 if (args['talk-over-own']) MIND.talkOverOwn = true;   // (a TEST, Uri's fork (a)) a group aim said aloud takes no margin over an aim of one's own
 if (args['ask-all'] === 'false') { MIND.personalAsk = 6; MIND.personalBusy = false; }   // --ask-all=false: the personal-goal ask as before B (6 a look, only those with no goal)
 if (args.personal === 'false') MIND.personal = false;   // (minds.js: the thread way, one aim per widely held belief)   // (memes.js lineage: family = lineage + stance, the egregore)

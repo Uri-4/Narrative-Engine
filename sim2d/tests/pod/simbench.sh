@@ -7,6 +7,7 @@
 #   llama4kv16  llama4 with the attention cache in f16 (Ollama's q8_0 saves memory, costs work a token)
 #   llama5  five villages (b-s21 added), five servers of 4 slots
 #   llamas  tests/pod/llamas.sh as it stands (MPS, 4 x 4); llamasR the same with the planner's reason sentence back (--plan-reason)
+#   llamasW  llamas with BIRTH.claimPrompt 'whole' and MIND.objCompact on (8 Nov: the extractor -45% time on llama-server, objective -21% tokens)
 #   llama2  two llama-servers, 8 slots each, two sims on each, 4 calls in flight a sim
 #   (MPS=1: the CUDA sharing daemon runs, so the servers' work shares the card at once rather than taking turns)
 #   ollama  Ollama's 4 servers, one sim each, 2 in flight, as l10 ran
@@ -46,8 +47,8 @@ for ARM in ${ARMS:-llama llama4 ollama}; do down; arms=("${four[@]}"); case $ARM
   llama5) arms+=("b-s21 21 ")   # (a fifth village on the same card: does the pod do more in all, or only share the same)
           for k in 1 2 3 4 5; do THREADS=${LT:-1} bash tests/pod/llama.sh 4 8192 $((11440+k)) > /tmp/ll.out || { tail -3 /tmp/ll.out; exit 1; }; done
           url() { echo "--llama=http://127.0.0.1:$((11440+$1)) --llm-parallel=4"; } ;;
-  llamas|llamasR) bash tests/pod/llamas.sh > /tmp/ll.out || { tail -3 /tmp/ll.out; exit 1; }   # (the launcher itself, MPS and all)
-          R=$([ $ARM = llamasR ] && echo --plan-reason); url() { echo "--llama=http://127.0.0.1:$((11440+$1)) --llm-parallel=4 $R"; } ;;
+  llamas|llamasR|llamasW) bash tests/pod/llamas.sh > /tmp/ll.out || { tail -3 /tmp/ll.out; exit 1; }   # (the launcher itself, MPS and all)
+          R=$([ $ARM = llamasR ] && echo --plan-reason; [ $ARM = llamasW ] && echo --claim-prompt=whole --obj-compact); url() { echo "--llama=http://127.0.0.1:$((11440+$1)) --llm-parallel=4 $R"; } ;;
   llama2) for k in 1 2; do THREADS=${LT:-2} bash tests/pod/llama.sh 8 8192 $((11440+k)) > /tmp/ll.out || { tail -3 /tmp/ll.out; exit 1; }; done
           url() { echo "--llama=http://127.0.0.1:$((11440+($1+1)/2)) --llm-parallel=4"; } ;;
   ollama) bash tests/pod/servers.sh 4 > /dev/null
