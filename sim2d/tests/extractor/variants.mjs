@@ -80,6 +80,14 @@ const V = {
   // be hiding" → "is concealing"), a stranger's wish through as a claim (5.3) and lost the poor harvest (5.5). Neither adopted.
   g: { prompt: d => [{ role: 'user', content: plain(d)[0].content.replaceAll('=> <statement>', '=> <what is true>') }], gist: false, per: 120 },
   h: { prompt: d => [{ role: 'user', content: plain(d)[0].content.replace('then say it as one sentence in your own words, naming who', 'then say that thing itself as one sentence in your own words, naming who it is about') }], gist: false, per: 120 },
+  // i (8 Nov, pod speed: the copied words are ~40% of what the extractor writes): the statement alone; the code gives the whole
+  // line as the copied words, so quoted()'s checks see the line itself (strict, not blind as f's short copies were)
+  i: { prompt: d => [{ role: 'user', content: `A conversation in a medieval village, line by line:\n${numbered(d)}\n\n` +
+    `For every line: what does it say is true? Say it as one sentence in your own words, naming who. If it says nothing is true, write none.` +
+    `\n\nAnswer with exactly ${d.split('\n').length} numbered lines and nothing else:\n` + d.split('\n').map((_, i) => `${i + 1}. <statement>   (or: ${i + 1}. none)`).join('\n') }],
+    gist: false, per: 80, whole: true },
+  // j: i, keeping the line's doubt (i made "I have asked myself if the miller cheats" into "the miller cheats")
+  j: { prompt: d => [{ role: 'user', content: V.i.prompt(d)[0].content.replace('naming who.', 'naming who. If the line only wonders or asks itself, say that it wonders.') }], gist: false, per: 80, whole: true },
 };
 if (V.b.prompt(T[0].d)[0].content.includes('an accusation')) throw new Error('b: the kinds list is still in');
 const only = process.argv.find(x => x.startsWith('--only='))?.split('=')[1] || 'abcd', talks = process.argv.includes('--few') ? T.slice(0, 3) : T;
@@ -88,7 +96,8 @@ for (const k of only) {
   const v = V[k], s = S[k] = { none: 0, noneN: 0, kept: 0, keepN: 0, bad: 0, claims: 0, ms: 0, tok: 0 }; BIRTH.gist = v.gist;
   for (const [ti, t] of talks.entries()) {
     const names = [...new Set(t.d.split('\n').map(l => l.split(':')[0].trim()))], sim = { agents: names.map((name, id) => ({ id, name })), t: 0 };
-    const t0 = Date.now(), meta = {}, out = await generate(v.prompt(t.d), { temperature: 0.1, max: v.per * t.d.split('\n').length, seed: 1, meta }); s.tok += meta.outTok || 0;
+    const t0 = Date.now(), meta = {}, out0 = await generate(v.prompt(t.d), { temperature: 0.1, max: v.per * t.d.split('\n').length, seed: 1, meta }); s.tok += meta.outTok || 0;
+    const lines = t.d.split('\n'), out = !v.whole ? out0 : (out0 || '').split('\n').map(l => { const m = l.match(/^\s*(\d+)[.)]\s*(.*)$/); return !m || /^none\.?$/i.test(m[2].trim()) || !lines[+m[1] - 1] ? l : `${m[1]}. "${lines[+m[1] - 1].replace(/^[^:]*:\s*/, '')}" => ${m[2].trim()}`; }).join('\n');
     const unsaid = [], x = await quoted(sim, { dialogue: t.d }, out, unsaid);
     for (const m of (out || '').matchAll(/=>\s*(.*)/g)) { framed[k] ||= [0, 0]; framed[k][1]++; if (unecho(m[1], names.map(n => n.split(' ')[0])).length < m[1].length) framed[k][0]++; }
     const got = {};

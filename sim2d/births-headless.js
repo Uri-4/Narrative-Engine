@@ -60,6 +60,7 @@ if ('hearsay' in args) BIRTH.hearsay = true;
 if ('thoughts' in args) BIRTH.thoughts = true;
 if ('hear-said' in args) BIRTH.hearSaid = true;
 if ('quote' in args) BIRTH.quote = args.quote !== 'false';   // the extractor quotes the words, code checks the claim against them
+if (args['claim-prompt']) BIRTH.claimPrompt = args['claim-prompt'];   // 'plain' (default), 'whole' (statements only, checked against the whole line), 'capped'
 // --noteworthy: the most noteworthy events a villager knows go in their prompt, not the newest (ledger.js); --ab: each talk voiced
 // again the other way, beside it (births.js BIRTH.ab; tests/talk/ab.py reads them)
 if ('noteworthy' in args) LEDGER.noteworthy = args.noteworthy !== 'false';

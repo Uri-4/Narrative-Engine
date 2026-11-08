@@ -135,6 +135,8 @@ export const BIRTH = {
   quote: true,
   claimPrompt: 'plain',   // the extractor's request (with quote): 'plain', "what does this line say is true?" with no word caps (Uri, 25 Oct,
                           // variants.mjs d: 13/21 details kept, about 17/20 faithful); 'capped', the kinds list and the 15-word clause (9/21, about 8/20)
+                          // 'whole': the statements only, each checked against its whole line (8 Nov, variants.mjs j: 101 tokens a talk against
+                          // 235, claims 15/21 against 13/21, details 12 against 9, no known turnings). OFF: it drops the model's copying, Uri's guard
   quoteSame: 0.6,         // claim and quoted words at least this close in meaning (mxbai); tuned on 75 claims (PLACEHOLDER)
   dullStrength: 0.5,      // how firmly a claim the gossip check found dull is held at its birth (and what you tell, then, by this share)
   reinventStrength: 2,    // someone who reaches a known claim on their own holds it this firmly (a hearing is 1)
@@ -234,7 +236,13 @@ export const PROMPTS = {
     `\n\nAnswer with exactly ${dialogue.split('\n').length} numbered lines, one per line of the conversation, and nothing else:\n` +
     dialogue.split('\n').map((_, i) => `${i + 1}. <statement, or none>`).join('\n') }],
   // BIRTH.quote: the same, but each statement after the words of the line that say it
-  extractQuote: dialogue => P4B.on(LLM.model) && P4B.extract ? P4B.extract(dialogue) : BIRTH.claimPrompt === 'plain' ? [{ role: 'user', content:
+  // 'whole' (8 Nov, pod speed: the copied words were ~45% of what the 4B wrote here; tests/extractor/variants.mjs j): the statements
+  // alone, and quoted() gives each its whole line as the copied words
+  extractQuote: dialogue => P4B.on(LLM.model) && P4B.extract ? P4B.extract(dialogue) : BIRTH.claimPrompt === 'whole' ? [{ role: 'user', content:
+    `A conversation in a medieval village, line by line:\n${dialogue.split('\n').map((l, i) => `${i + 1}. ${l}`).join('\n')}\n\n` +
+    `For every line: what does it say is true? Say it as one sentence in your own words, naming who. If the line only wonders or asks itself, ` +
+    `say that it wonders. If it says nothing is true, write none.\n\nAnswer with exactly ${dialogue.split('\n').length} numbered lines and nothing else:\n` +
+    dialogue.split('\n').map((_, i) => `${i + 1}. <statement>   (or: ${i + 1}. none)`).join('\n') }] : BIRTH.claimPrompt === 'plain' ? [{ role: 'user', content:
     `A conversation in a medieval village, line by line:\n${dialogue.split('\n').map((l, i) => `${i + 1}. ${l}`).join('\n')}\n\n` +
     `For every line: what does it say is true? First copy the words of the line that say it, then say it as one sentence in your own words, naming who. ` +
     `If it says nothing is true, write none.\n\nAnswer with exactly ${dialogue.split('\n').length} numbered lines and nothing else:\n` +
@@ -752,7 +760,9 @@ export function unsaidWhy(sim, quote, claim, speaker, line = quote) {
 }
 export async function quoted(sim, rec, out, unsaid) {   // (exported for tests/extractor/variants.mjs)
   const lines = rec.dialogue.split('\n'), text = l => l.replace(/^[^:]+:\s*/, ''), lines_ = [];
-  const pairs = quotePairs(out);
+  // (claimPrompt 'whole') the model wrote only the statements: each one's copied words are its whole line
+  const pairs = quotePairs(BIRTH.claimPrompt !== 'whole' ? out : (out || '').split('\n').map(l => { const m = l.match(/^\s*(\d+)[.)]\s*(.*)$/);
+    return !m || /^none\.?$/i.test(m[2].trim()) || /=>/.test(m[2]) || !lines[+m[1] - 1] ? l : `${m[1]}. "${text(lines[+m[1] - 1])}" => ${m[2].trim()}`; }).join('\n'));
   // the words as the claim would say them: "I've been working hard" → "Wulfric has been working hard" (q1: 0.54 as copied)
   const other = who => lines.map(l => l.split(':')[0].trim()).find(n => n !== who);
   const third = (p, who) => (!who || who === 'Stranger' ? p.q : p.q.replace(/\bI'm\b/gi, `${who} is`).replace(/\bI've\b/gi, `${who} has`)
