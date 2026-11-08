@@ -138,7 +138,9 @@ export const BIRTH = {
                           // 'whole': the statements only, each checked against its whole line (8 Nov, variants.mjs j: 101 tokens a talk against
                           // 235, claims 15/21 against 13/21, details 12 against 9, no known turnings). Held out (tests/extractor/whole.mjs, 20
                           // talks the 4B wrote, marked blind): 128 tokens a talk against 252, 69 faithful claims kept against 58, bad 13 (16%)
-                          // against 25 (30%). OFF for Uri's yes: it drops the model's copying, his guard; headless --claim-prompt=whole
+                          // against 25 (30%). The other 20 (tune, also blind): 126 tokens against 233, 64 faithful against 50, bad 15 (19%) against
+                          // 30 (38%); many of plain's bad ones are its line numbers drifting (a claim filed under the next line). All 40: faithful
+                          // 133 against 108, bad 17% against 34%. OFF for Uri's yes: it drops the model's copying, his guard; --claim-prompt=whole
   quoteSame: 0.6,         // claim and quoted words at least this close in meaning (mxbai); tuned on 75 claims (PLACEHOLDER)
   dullStrength: 0.5,      // how firmly a claim the gossip check found dull is held at its birth (and what you tell, then, by this share)
   reinventStrength: 2,    // someone who reaches a known claim on their own holds it this firmly (a hearing is 1)
