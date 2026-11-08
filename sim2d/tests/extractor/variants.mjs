@@ -8,7 +8,7 @@
 // On 32 lines of 7 recorded talks (L6p2-s17), labelled by hand: lines that say nothing worth passing on (none), and for the rest the
 // particular words that must survive (keep) and known turnings of the meaning (bad). Faithfulness beyond that is read by hand from
 // the printout. Needs Ollama (the 3B and mxbai).  node tests/extractor/variants.mjs [--few] [--only=abcd]
-const { PROMPTS, BIRTH, quoted, gistStep } = await import('../../src/births.js');
+const { PROMPTS, BIRTH, quoted, gistStep, unecho } = await import('../../src/births.js');
 const { generate, LLM } = await import('../../src/llm.js');
 const M = process.argv.find(x => x.startsWith('--model='))?.split('=')[1]; if (M) LLM.model = LLM.judgeModel = M;
 const T = [
@@ -72,16 +72,25 @@ const V = {
   // 5/10, and read by hand f's gains are the code's checks going blind: three questions (6.1, 6.3, 7.1) and three lost or added nots
   // (5.3, 5.6, 7.3) the full quote let quoted() catch got through as claims. The copied words are the guard. Not adopted.
   f: { prompt: d => [{ role: 'user', content: plain(d)[0].content.replace('First copy the words of the line that say it', 'First copy the few words of the line that say it (at most 8)') }], gist: false, per: 120 },
+  // g, h (8 Nov, pod speed: 43 of 98 of the 4B's statements open "Wulfhere says it is true that…", which births.js unecho cuts
+  // off again, 6% of what the extractor writes): g names the answer's slot "what is true", h asks for the thing itself and whom
+  // it is about. The question (Uri's, 25 Oct) is d's.
+  // qwen3.5:4b, 7 talks: tokens a talk d 235, g 226, h 219; statements with a frame unecho cuts d 12/32, g 12/32, h 1/32, but h's
+  // frames only moved ("Sigeric states that…", which assess cuts the same), and by hand h let a doubt be made certain (2.4 "might
+  // be hiding" → "is concealing"), a stranger's wish through as a claim (5.3) and lost the poor harvest (5.5). Neither adopted.
+  g: { prompt: d => [{ role: 'user', content: plain(d)[0].content.replaceAll('=> <statement>', '=> <what is true>') }], gist: false, per: 120 },
+  h: { prompt: d => [{ role: 'user', content: plain(d)[0].content.replace('then say it as one sentence in your own words, naming who', 'then say that thing itself as one sentence in your own words, naming who it is about') }], gist: false, per: 120 },
 };
 if (V.b.prompt(T[0].d)[0].content.includes('an accusation')) throw new Error('b: the kinds list is still in');
 const only = process.argv.find(x => x.startsWith('--only='))?.split('=')[1] || 'abcd', talks = process.argv.includes('--few') ? T.slice(0, 3) : T;
-const S = {}, rows = [];
+const S = {}, rows = [], framed = {};
 for (const k of only) {
   const v = V[k], s = S[k] = { none: 0, noneN: 0, kept: 0, keepN: 0, bad: 0, claims: 0, ms: 0, tok: 0 }; BIRTH.gist = v.gist;
   for (const [ti, t] of talks.entries()) {
     const names = [...new Set(t.d.split('\n').map(l => l.split(':')[0].trim()))], sim = { agents: names.map((name, id) => ({ id, name })), t: 0 };
     const t0 = Date.now(), meta = {}, out = await generate(v.prompt(t.d), { temperature: 0.1, max: v.per * t.d.split('\n').length, seed: 1, meta }); s.tok += meta.outTok || 0;
     const unsaid = [], x = await quoted(sim, { dialogue: t.d }, out, unsaid);
+    for (const m of (out || '').matchAll(/=>\s*(.*)/g)) { framed[k] ||= [0, 0]; framed[k][1]++; if (unecho(m[1], names.map(n => n.split(' ')[0])).length < m[1].length) framed[k][0]++; }
     const got = {};
     for (const c of x.lines.filter(c => c.claim && !/^none\.?$/i.test(c.claim.trim()))) { const cand = { label: c.claim.trim() }; await gistStep(cand, { seed: 1 }); (got[c.line] ||= []).push(cand.label); }
     s.ms += Date.now() - t0;
@@ -97,3 +106,4 @@ const byLine = {}; for (const r of rows) (byLine[r.line] ||= {})[r.k] = r.said;
 for (const [line, v] of Object.entries(byLine)) { console.log(line); for (const k of only) console.log(`   ${k}: ${v[k]}`); }
 console.log(`\nvariant  claims on claim lines  details kept  known turnings  trivial lines left none  s a talk  tokens out a talk`);
 for (const k of only) { const s = S[k]; console.log(`   ${k}     ${s.claims}/${s.keepN}`.padEnd(30) + `${s.kept}/${s.keepN}`.padEnd(14) + `${s.bad}`.padEnd(16) + `${s.none}/${s.noneN}`.padEnd(25) + (s.ms / talks.length / 1000).toFixed(1).padEnd(9) + Math.round(s.tok / talks.length)); }
+console.log('statements with a frame unecho cuts: ' + only.split('').map(k => `${k} ${(framed[k] || [0, 0]).join('/')}`).join(', '));
