@@ -127,6 +127,9 @@ export const MIND = {
   // evidence.mjs 34/36 against 22/36: an outcome they were told of was met 16/18 against 4/18 (the "evidence: \"\"" and
   // "objective_now: \"still open\"" lines put it off), fresh goals met 0 both, objectives 12/12 both. On.
   objLean: true,
+  objCompact: false,      // (8 Nov, pod speed) planObjective under short field names (status, proof, done, news, next), as readCompact. objlean.mjs
+                          // on the 4B (laptop), LEAN=1: 54.2 tokens a call against 68.3 (-21%); evidence 30/36 against 32/36 (told and met 12/18 against
+                          // 14/18, fresh met 0 both), objectives 12/12 against 10/12: 42/48 both. Off until a pod run (temperature 0.3, small samples)
   acting: true,        // (Uri, 23 Oct) a plot is under way once its leader has done something with members beside them (planActs)
   // (Uri, 23 Oct: "give actions emotional intensifiers that can be read off model output via code and applied. if that doesn't work
   // extend reader") how hot a step is: read in code (mxbai, nearer a furious demand than a gentle request) it ranked 20 hand-rated
@@ -1126,6 +1129,11 @@ const OBJ = { type: 'object', properties: { evidence: { type: 'string' }, object
   required: ['evidence', 'objective_now', 'outcome_evidence', 'outcome_come_about', 'what_happened', 'next_objective'] };
 const OBJ_FIRST = { ...OBJ, properties: Object.fromEntries(Object.entries(OBJ.properties).filter(([k]) => k !== 'evidence' && k !== 'objective_now')),
   required: OBJ.required.filter(k => k !== 'evidence' && k !== 'objective_now') };   // (MIND.objLean, no objective yet)
+// MIND.objCompact (8 Nov, pod speed, as readCompact): the same questions under short names, the answer put back in the long ones
+const OBJ_SHORT = { objective_now: 'status', outcome_evidence: 'proof', outcome_come_about: 'done', what_happened: 'news', next_objective: 'next' };
+const OBJ_LONG = Object.fromEntries(Object.entries(OBJ_SHORT).map(([k, v]) => [v, k]));
+const objShort = t => Object.entries(OBJ_SHORT).reduce((x, [k, v]) => x.replace(new RegExp(`\\b${k}\\b`, 'g'), v), t);
+const objShortFmt = f => ({ ...f, properties: Object.fromEntries(Object.entries(f.properties).map(([k, v]) => [OBJ_SHORT[k] || k, v])), required: f.required.map(k => OBJ_SHORT[k] || k) });
 // who plans with the bigger model: everyone, or with MIND.planSmall only leaders of standing and the lord
 // (and the hungry: on food, the small model only asked who might have grain, 4 of 4; the bigger asked for it, 4 of 4)
 const hungry = (sim, id) => !!sim.foodUrgent?.(id);
@@ -1154,9 +1162,11 @@ export async function planObjective(sim, id, opts = {}) {
     `and something that can come true in Ashwick itself, among its people: there is no town, market or anyone from outside to turn to. ` +
     (Object.keys((sim.plots || []).find(p => p.id === g.plot)?.members || {}).length >= 3 ? `There are already enough with ${first(a)}: not another person won over.` : '') +
     (g.objective ? MIND.objLean ? `If objective_now is "still open", write "" for next_objective.` : `If objective_now is "still open", repeat the objective.` : '');
-  const r = await generate([{ role: 'user', content: prompt }],
-    { format: MIND.objLean && !g.objective ? OBJ_FIRST : OBJ, temperature: 0.3, seed: opts.seed, model: bigPlanner(sim, id) ? MIND.planModel || undefined : undefined });   // (the 7B for leaders and the lord only, as the step: planSmall)
-  if (!r) return null;
+  const fmt = MIND.objLean && !g.objective ? OBJ_FIRST : OBJ, C = MIND.objCompact;
+  const r0 = await generate([{ role: 'user', content: C ? objShort(prompt) : prompt }],
+    { format: C ? objShortFmt(fmt) : fmt, temperature: 0.3, seed: opts.seed, model: bigPlanner(sim, id) ? MIND.planModel || undefined : undefined });   // (the 7B for leaders and the lord only, as the step: planSmall)
+  if (!r0) return null;
+  const r = C ? Object.fromEntries(Object.entries(r0).map(([k, v]) => [OBJ_LONG[k] || k, v])) : r0;
   // (met needs the evidence quoted: asked bare, Beatrix "found out who took the salt cart" from one sighting, tests/minds plan)
   // (20 Oct, p9: Wulfrun "cleared Osgyth's name" at her first look, before any step: the evidence was made up) the evidence
   // must be words from what they know (with the aim and objective cut out: quoting the aim back passed), most of its words
