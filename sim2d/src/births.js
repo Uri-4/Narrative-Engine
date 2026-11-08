@@ -136,7 +136,9 @@ export const BIRTH = {
   claimPrompt: 'plain',   // the extractor's request (with quote): 'plain', "what does this line say is true?" with no word caps (Uri, 25 Oct,
                           // variants.mjs d: 13/21 details kept, about 17/20 faithful); 'capped', the kinds list and the 15-word clause (9/21, about 8/20)
                           // 'whole': the statements only, each checked against its whole line (8 Nov, variants.mjs j: 101 tokens a talk against
-                          // 235, claims 15/21 against 13/21, details 12 against 9, no known turnings). OFF: it drops the model's copying, Uri's guard
+                          // 235, claims 15/21 against 13/21, details 12 against 9, no known turnings). Held out (tests/extractor/whole.mjs, 20
+                          // talks the 4B wrote, marked blind): 128 tokens a talk against 252, 69 faithful claims kept against 58, bad 13 (16%)
+                          // against 25 (30%). OFF for Uri's yes: it drops the model's copying, his guard; headless --claim-prompt=whole
   quoteSame: 0.6,         // claim and quoted words at least this close in meaning (mxbai); tuned on 75 claims (PLACEHOLDER)
   dullStrength: 0.5,      // how firmly a claim the gossip check found dull is held at its birth (and what you tell, then, by this share)
   reinventStrength: 2,    // someone who reaches a known claim on their own holds it this firmly (a hearing is 1)
