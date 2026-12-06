@@ -242,3 +242,29 @@ input[type=range] { padding: 0; }
 
 /* asleep at the alehouse (main.js sleepAtInn): the village goes on under a dark sky */
 #stage.asleep canvas { filter: brightness(0.45) saturate(0.6); transition: filter 0.6s; }
+
+/* ── play mode (Uri, 27 Oct: "get the graphics playable"): the village as a game. The map fills the window, the camera follows
+   you (main.js camera), the lab's panels are away; the playmode button brings the lab back */
+#playmode { position: absolute; top: 6px; right: 116px; line-height: normal; font-size: 12px; opacity: 0.75; }
+#playmode:hover { opacity: 1; }
+#hud-clock { color: var(--text-2); font-weight: 600; min-width: 9.5em; }
+#prompts { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 8px; line-height: normal; pointer-events: none; }
+#prompts span { background: rgba(12, 12, 10, 0.82); border: 1px solid rgba(255, 224, 102, 0.45); border-radius: 6px; padding: 4px 10px; font-size: 13px; white-space: nowrap; }
+#prompts kbd { color: #ffe066; font: 700 13px ui-monospace, Menlo, monospace; margin-right: 6px; }
+body:not(.play) #prompts { display: none; }
+body.play #panel, body.play #resizer, body.play #ticker, body.play #hint, body.play #you-hint, body.play #focus-bar { display: none; }
+body.play #stage { padding: 0; background: #000; justify-content: center; }
+body.play #map { border: 0; cursor: default; }
+body.play #hud .lab-only { display: none; }
+body.play #game-chat ~ #prompts, body.play #game-chat:not([hidden]) ~ #prompts { bottom: auto; top: 44px; }
+body:not(.play) #hud-clock { display: none; }
+
+#gc-give button { font: inherit; font-size: 11px; padding: 1px 6px; margin-left: 4px; cursor: pointer; }
+
+#call-gather { position: absolute; left: 8px; bottom: 34px; z-index: 5; font-size: 11px; padding: 3px 6px; background: rgba(0,0,0,0.6); color: #ddd; border-radius: 4px; }
+#call-gather select, #call-gather input, #call-gather button { font: inherit; }
+
+#inventory { position: fixed; right: 12px; top: 44px; z-index: 60; min-width: 220px; font-size: 12px; padding: 8px 10px; background: rgba(12,12,14,0.92); color: #e6e6e6; border: 1px solid #444; border-radius: 6px; }
+#inventory table { border-collapse: collapse; margin: 4px 0 8px; }
+#inventory td { padding: 1px 10px 1px 0; }
+#inventory td:first-child { color: #9aa; }

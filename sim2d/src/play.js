@@ -16,6 +16,8 @@ import { playerForce, AUTH, holderOf } from './authority.js';
 import { sexOf } from './village.js';
 import { takeHouse, isEmpty } from './property.js';
 import { towardYou, noteChat, familiarity } from './familiar.js';
+import { give as giveGoods, purseText, GOODS } from './goods.js';
+import { spotOf, minuteOf, callGathering } from './appointments.js';
 
 const PLACES = { tavern: 'in the alehouse', chapel: 'in the chapel', manor: 'at the hall', smithy: 'at the smithy', house: 'at home' };
 const whereOf = a => a.inside ? PLACES[a.inside.kind] || `in the ${a.inside.kind}` : a.busy && a.talkingWith >= 0 ? 'talking with someone' : a.goalKey || 'about';
@@ -72,6 +74,14 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180, opts 
     else if (opts.hold) { a.busy = 0; a.talkingWith = -1; }
   }
   const state = playState(sim, cat, n, last);
+  // (12 Nov) the meetings you have agreed (appointments.js), and how each stands: yours to keep with the move { "go": true }
+  const hh = t => `day ${Math.floor(t / 1440)} at ${String(Math.floor(t % 1440 / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+  state.gatherings = (sim.appointments || []).filter(ap => ap.open && (ap.who.includes('player') || ap.news?.known)).map(ap => `at ${ap.place.label}, ${hh(ap.at)}${ap.about ? `, about ${ap.about}` : ''}: ` +
+    (ap.status === 'over' ? `over; ${Object.keys(ap.came || {}).length} came` : `${Object.values(ap.going).filter(Boolean).length} mean to come, ${Object.keys(ap.came || {}).length} there now`));
+  state.meetings = (sim.appointments || []).filter(ap => !ap.open && ap.who.includes('player')).map(ap => { const o = ap.who.find(x => x !== 'player'), nm = sim.agents[o]?.name;
+    return `with ${nm} at ${ap.place.label}, ${hh(ap.at)}: ` + (ap.status === 'agreed' ? 'agreed' : ap.status === 'on' ? `the hour is near; ${nm.split(' ')[0]} ${ap.going[o] ? 'means to come' : 'will not come'}${ap.came?.[o] ? ' and is there' : ''}${ap.came?.player ? '; you are there' : ''}`
+      : `over; ${ap.came?.[o] ? 'they came' : 'they did not come'}, ${ap.came?.player ? 'you came' : 'you did not come'}`); });
+  if (GOODS.on && sim.playerInv) state.purse = purseText(sim, 'player');
   if (came) state.came = { by: came.by, says: came.says, why: came.why };
   writeFileSync(`${dir}/turn-${n}.json`, JSON.stringify(state, null, 1));
   const file = `${dir}/move-${n}.json`;
@@ -92,6 +102,29 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180, opts 
     const r = h ? takeHouse(sim, 'player', h) : { yes: false, text: sim.book ? 'no house stands empty' : 'no book of houses (--food)' };
     return { did: 'take house', result: r.yes ? 'yes' : 'no', text: r.text, said: [] };
   }
+  // (12 Nov, appointments.js) you call a gathering: { "gather": { "place": "the hall", "side": "at it", "day": "none", "time": "at dusk", "about": "the rent" } }
+  if (mv.gather) {
+    const g = mv.gather, p = spotOf(sim, g.place, g.whose || 'none', g.side || 'at it', 'player', 'player'), at = p && minuteOf(sim, g.day || 'none', g.time);
+    if (!p || at == null) return { did: 'gather', result: 'no', text: 'no such place or hour', said: [] };
+    callGathering(sim, ['player'], p, at, g.about || '');
+    return { did: 'gather', result: 'yes', text: `You called all who will come to gather at ${p.label}; those near heard it`, said: [] };
+  }
+  // (12 Nov, goods.js) you give them something of yours: { "to": "Hild", "give": { "kind": "coin", "n": 2 } }
+  if (mv.give && mv.to) {
+    const g = sim.agents.find(x => !x.gone && (x.name === mv.to || x.name.split(' ')[0] === mv.to));
+    if (!g) return { said: [], error: `no one called ${mv.to}` };
+    if (sim.world) { const you = sim.playBody ||= { x: 0, y: 0, hp: 20, maxHp: 20, name: 'the stranger in the blue cloak' }; you.x = g.x + 0.5; you.y = g.y; sim.world.setPlayer(you); }
+    const r = giveGoods(sim, 'player', g.id, mv.give.kind, Number(mv.give.n) || 1);
+    return { to: g.name, did: 'give', result: r.got ? 'yes' : 'no', text: r.text.replace(/^the stranger in the blue cloak/, 'You'), said: [] };
+  }
+  // (12 Nov) you go to the place of the next meeting you agreed, and wait there (in the lab you walk there yourself)
+  if (mv.go) {
+    const ap = (sim.appointments || []).filter(x => x.who.includes('player') && x.status !== 'over').sort((p, q) => p.at - q.at)[0];
+    if (!ap || !sim.world) return { did: 'go', result: 'no', text: ap ? 'no world: nowhere to stand' : 'you have agreed no meeting that is still to come', said: [] };
+    const d = ap.place.building ? ap.place.building.door : ap.place.tile, you = sim.playBody ||= { x: 0, y: 0, hp: 20, maxHp: 20, name: 'the stranger in the blue cloak' };
+    you.x = d % sim.map.W; you.y = (d / sim.map.W) | 0; sim.world.setPlayer(you);
+    return { did: 'go', result: 'yes', text: `You went to ${ap.place.label} and waited there`, said: [] };
+  }
   if (mv.pass || !mv.to) return { said: [], came };
   const a = a0;
   if (!a) return { said: [], error: `no one called ${mv.to}` };
@@ -109,6 +142,7 @@ export async function playTurn(sim, cat, dir, n, chats, last, waitS = 180, opts 
     const r = await playerForce(sim, a.id, mv.threaten ? 'threaten' : 'command', mv.threaten || mv.command);
     return { to: a.name, did: mv.threaten ? 'threaten' : 'command', result: r.yes ? 'yes' : 'no', text: r.text };
   }
+  if (sim.playBody) { sim.playBody.x = a.x + 0.5; sim.playBody.y = a.y; }   // (you have left where you waited: you are with them now)
   const hist = chats.get(a.id) || []; chats.set(a.id, hist); await freshChat(sim, a, hist);   // (a talk long over: kept as their memory of it)
   const said = [...cameSaid];
   if (opts.hold) { a.busy = 1e9; a.talkingWith = 'player'; }

@@ -104,6 +104,10 @@ export const MIND = {
   // told they lead it; to have a member do something they go and tell them (the step 'order'), and what the member does with it is
   // the member's to plan. false: the menu of moves, the old way
   planFree: true,
+  // (10 Nov, tests/minds/threatread) the step reader says first whether the plan's own words name a blade or force, reads a demand
+  // in words as confronting, and is not shown the want. false: the reader as it was (most threats were its own addition). Not yet
+  // tried in a whole-village run
+  readBlade: true,
   // (7 Nov, speed: tests/minds/noreason.mjs) the free planner's "reason" sentence before its action: never read, and without it the
   // 4B writes 55% fewer tokens; its actions change no more than a new seed changes them, and a blind read found them no worse.
   // true: the sentence back (births-headless --plan-reason)
@@ -1060,11 +1064,19 @@ export function planFreeFacts(sim, id) {
   line('What you want from life', ambitionText(sim, a).replace(/^What you want from life: (to )?/, '').replace(/\.$/, ''));   // (dreams.js)
   line('What has happened', memText(sim, m)); line('Also known', knownText(sim, id));
   line('Household', sim.foodText?.(a, true)); line('Grudge', sim.authText?.(a));
+  // (12 Nov, Uri: "we need more meetings"; of 7,721 free plans 148 spoke of gathering and 1 named an hour) two facts of the sim,
+  // put where they are true, and with either the planner is told a gathering can be called (f.call): a leader whose group has
+  // never been called together, and a villager who set out to see someone hours ago and has not reached them. PLACEHOLDER 6 hours
+  const called = (sim.appointments || []).some(ap => ap.open && [id, ...withMe].includes(ap.who[0]));
+  const st0 = g.step, unreached = st0?.status === 'open' && typeof st0.person === 'number' && !sim.agents[st0.person]?.gone && sim.t - st0.t >= (MIND.unreached ?? 360);
+  const together = lead && withMe.length >= 2 && !called;
+  if (together) line('The group together', `${withMe.length} stand with you; they have never been called together in one place`);
+  if (unreached) line('Set out to see, and not reached', `${names(st0.person)}, since ${when(st0.t)}`);
   line('Your last two steps', mine.length === 2 && mine[0] === mine[1] ? `both "${mine[0]}"` : '');
   line('Last plan, which the village could not play out', g.unplayable);
   return { now: nowText(sim.t), people: adults.map(x => `${x.name} (${x.role === 'farmer' ? 'farmer' : x.role})`).join('; '), animals: kinds.join(', '),
     you: youHere(sim) ? YOU_NAME : '', gone: goneText(sim), food: hungry(sim, id) && sim.foodPublic ? sim.foodPublic() : '',
-    name: a.name, role: a.role === 'farmer' ? 'a farmer' : `the ${a.role}`, A, aim: g.aim, lead: !!lead, rows: L,
+    name: a.name, role: a.role === 'farmer' ? 'a farmer' : `the ${a.role}`, A, aim: g.aim, lead: !!lead, call: !!(together || unreached) && !!DEEDS.gather, rows: L,
     // (not in the 7B's prompt: for reading a plan into a step, planRead, in tests/fair) the moves open now and whom a step may name
     menu: (({ done, ...m }) => m)(movesNow(sim, id)), targets: [...new Set([...adults.map(x => x.name), ...(youHere(sim) ? [YOU_NAME] : []), ...kinds])] };
 }
@@ -1089,6 +1101,7 @@ export function planFreeFrom(f) {
     `- something the simulation can play out: going to someone to talk with them, or doing something to someone or something here.\n` +
     (lead ? `${A} leads the group. To have a member do something, ${A} goes to them and tells them; what they do then is theirs. ` +
       `Members ${A} names in the action come along (if they are about and don't doubt ${A}). ${A} may also act against anyone, members too.\n` : '') +
+    (f.call ? `${A} may also call all who will come to gather, naming a place in the village and an hour.\n` : '') +
     `How ${A} does it shows in the words (gently, firmly, in anger...), and the simulation plays it out that way.\n` +
     `\nreason: one sentence: what stands in the way of it coming about, and what would get past it.\n` +
     `action: what ${A} does there (not only where ${A} goes), in at most 15 words, naming who or what it is aimed at` + (lead ? ` and any members who come along` : '') + `; "stop" if there is nothing more to be done.\n` }];
@@ -1100,17 +1113,32 @@ const leads = (sim, id) => { const g = id != null && sim?.mind?.[id]?.goal, plot
   return !!plot && starterOf(plot) === id && Object.keys(plot.members).some(k => +k !== id && !sim.agents[+k].gone); };
 // what the free plan is, as the simulation can play it out: one call (the planner's own model, still loaded) that reads the action
 // as one of the sim's steps, or as none; the menu is here, never in the planner's prompt. { move, person, about, step }
+// MIND.readBlade (10 Nov, tests/minds/threatread): in the l10 runs 359 plans were read as a knifepoint threat, and in most the
+// villager's own words only demanded, confronted or told (Uri: "threats should be possible but not common unless things get heated
+// first"). Three things drew them in. The threat's line named its purposes (hand over grain, keep quiet, obey), and any plan about
+// grain or silence was matched to it: here it says only the blade, and a demand in words is named under confronting. The reader
+// was never asked what the words say: it is asked first (blade, the first field of its answer) whether they name a weapon or force.
+// And with "X wants: threaten Y" above the plan it played the want, not the plan (a visit to Z read as a threat to Y): the want is
+// left out. Held out: plans not meant as threats read as one, 6 of 75 (was 41); threats meant, kept 19 of 28 (was 24: the rest are
+// "confronts X at bladepoint", read as confronting). On the 6 Nov cases (tests/fair, all moves marked): right 74 of 96 (was 63).
+const READ_AS = { threaten: 'hold a blade to {person}, or lay hands on them, to make them do as you say: they may give way or stand firm',
+  confront: 'confront {person} about {about}, or demand it of them, in words alone, no weapon drawn' };
+export function planReadPrompt({ menu, name, first, aim, action }) {
+  const B = MIND.readBlade;
+  return `In a simulation of the village of Ashwick, what someone does is played out as one of these kinds of step:\n` +
+    Object.entries(menu).map(([k, t]) => `- ${k}: ${(B && READ_AS[k]) || t}`).join('\n') +
+    `\n- none: nothing the village can play out (it needs somewhere or someone not in Ashwick, or no plain thing is done)\n\n` +
+    (B ? '' : `${name} wants: ${aim}.\n`) + `${name} means to: "${action}"\n\n` +   // (the aim, before readBlade: "go to Cuthbert, with Oswin" is read by what they want of him)
+    (B ? `blade: whether the words of what ${name} means to do name a blade, a knife, a blow, laying hands on someone or threatening them: yes or no; ` : '') +
+    `move: which kind of step it is, by what is meant (talking with someone to help them is not confronting them${B ? '; a demand made in words is confronting, and it is threatening only where a blade, a blow or a threat is named' : ''}); person: who or what it is aimed at (one of the people of Ashwick, or "none"); about: what it is about, in a few words that can follow the word "about" (a thing or a matter, not a verb); ` +
+    `step: it in at most 12 words, as a plain command to ${first}, starting with the verb, without ${first}'s name; how: how ${first} goes about it, by the words: gently, plainly, firmly or in anger.`;
+}
 async function planRead(sim, id, action, big, opts) {
   const { done, ...menu } = movesNow(sim, id), A = sim.agents[id];
   const people = [...new Set([...sim.agents.filter(x => !x.gone && x.role !== 'child' && x.id !== id).map(x => x.name), ...(youHere(sim) ? [YOU_NAME] : []), ...(MIND.targets?.(sim) || [])])];
-  const prompt = `In a simulation of the village of Ashwick, what someone does is played out as one of these kinds of step:\n` +
-    Object.entries(menu).map(([k, t]) => `- ${k}: ${t}`).join('\n') +
-    `\n- none: nothing the village can play out (it needs somewhere or someone not in Ashwick, or no plain thing is done)\n\n` +
-    `${A.name} wants: ${mindOf(sim, id).goal?.aim}.\n${A.name} means to: "${action}"\n\n` +   // (the aim: "go to Cuthbert, with Oswin" is read by what they want of him)
-    `move: which kind of step it is, by what is meant (talking with someone to help them is not confronting them); person: who or what it is aimed at (one of the people of Ashwick, or "none"); about: what it is about, in a few words that can follow the word "about" (a thing or a matter, not a verb); ` +
-    `step: it in at most 12 words, as a plain command to ${first(A)}, starting with the verb, without ${first(A)}'s name; how: how ${first(A)} goes about it, by the words: gently, plainly, firmly or in anger.`;
-  const fmt = { type: 'object', properties: { move: { type: 'string', enum: [...Object.keys(menu), 'none'] }, person: { type: 'string', enum: [...people, 'none'] },
-    about: { type: 'string' }, step: { type: 'string' }, how: { type: 'string', enum: HOW } }, required: ['move', 'person', 'about', 'step', 'how'] };
+  const prompt = planReadPrompt({ menu, name: A.name, first: first(A), aim: mindOf(sim, id).goal?.aim, action });
+  const fmt = { type: 'object', properties: { ...(MIND.readBlade ? { blade: { type: 'string', enum: ['yes', 'no'] } } : {}), move: { type: 'string', enum: [...Object.keys(menu), 'none'] }, person: { type: 'string', enum: [...people, 'none'] },
+    about: { type: 'string' }, step: { type: 'string' }, how: { type: 'string', enum: HOW } }, required: [...(MIND.readBlade ? ['blade'] : []), 'move', 'person', 'about', 'step', 'how'] };
   const x = await generate([{ role: 'user', content: prompt }], { format: fmt, temperature: 0, seed: opts.seed, model: big ? MIND.planModel || undefined : undefined });
   if (sim.planCalls?.length) sim.planCalls.at(-1).read = { prompt, answer: x || null };
   return x;

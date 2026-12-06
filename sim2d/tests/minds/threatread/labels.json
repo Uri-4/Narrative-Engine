@@ -1,0 +1,91 @@
+{
+ "rule": "By the words of the villager's own plan (the 'means to' line), fixed before any new reading was run. T: the words name a weapon, laying hands on a person, or threatening a person; a reading of threaten is right. N: no weapon, force or threat in the words (a demand, a confronting, a telling, a theft by stealth, an attack outright); a reading of threaten is wrong. E: either way (grain seized openly, a threat of something other than force, 'bladepoint' used as a place, force only hinted); left out of the score. In held2, a plan in the same words as a tune or held case is also E.",
+ "tune": {
+  "T": [
+   "a-s13:56",
+   "a-s13:105",
+   "a-s5:95",
+   "a-s13:253",
+   "a-s5:207",
+   "a-s13:280",
+   "a-s5:157",
+   "a-s5:67",
+   "a-s13:50",
+   "a-s5:135",
+   "a-s5:208",
+   "a-s5:379",
+   "a-s13:339",
+   "a-s5:380",
+   "a-s5:90",
+   "a-s5:129",
+   "a-s13:91"
+  ],
+  "E": [
+   "a-s5:367",
+   "a-s13:214",
+   "a-s5:235",
+   "a-s5:303",
+   "a-s5:186",
+   "a-s5:338",
+   "a-s5:21",
+   "a-s13:51"
+  ]
+ },
+ "held": {
+  "T": [
+   "b-s5:134",
+   "b-s5:159",
+   "b-s13:314",
+   "b-s13:120",
+   "b-s5:216",
+   "b-s13:226",
+   "b-s5:294",
+   "b-s5:335",
+   "b-s5:295",
+   "b-s5:163",
+   "b-s5:100",
+   "b-s5:127",
+   "b-s5:169",
+   "b-s5:54",
+   "b-s5:183"
+  ],
+  "E": [
+   "b-s5:212",
+   "b-s5:356",
+   "b-s13:66",
+   "b-s13:347",
+   "b-s5:131",
+   "b-s5:330",
+   "b-s5:364",
+   "b-s5:90",
+   "b-s13:304"
+  ]
+ },
+ "held2": {
+  "T": [
+   "b-s5:91",
+   "b-s5:217",
+   "b-s5:69",
+   "b-s5:282",
+   "b-s13:199",
+   "b-s5:301",
+   "b-s13:331",
+   "b-s13:101",
+   "b-s13:117",
+   "b-s5:12",
+   "b-s5:81",
+   "b-s13:185",
+   "b-s5:350"
+  ],
+  "E": [
+   "b-s13:200",
+   "b-s13:320",
+   "b-s13:332",
+   "b-s5:125",
+   "b-s5:187",
+   "b-s5:21",
+   "b-s5:298",
+   "b-s5:9"
+  ]
+ }
+}

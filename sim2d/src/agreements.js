@@ -11,6 +11,7 @@ import { unwed } from './fondness.js';
 import { ownerOf, isEmpty, houseLabel } from './property.js';
 import { takeWord, holderOf } from './authority.js';
 import { FOOD, houseOf, housesOf, needOf } from './food.js';
+import { pass as passGoods } from './goods.js';
 
 const nameOf = (sim, id) => id === 'player' ? 'the stranger in the blue cloak' : sim.agents[id]?.name;
 const first = (sim, id) => id === 'player' ? 'the stranger' : sim.agents[id]?.name.split(' ')[0];
@@ -38,6 +39,7 @@ function give(sim, from, to, kind, n) {   // from the purse, then the household'
 }
 // one side's part of the bargain: what giver gives gets
 async function part(sim, giver, gets, thing, what, opts) {
+  if (thing === 'meat') { const got = passGoods(sim, giver, gets, 'meat', amount(what) || 1); return got ? `${first(sim, giver)} gave ${first(sim, gets)} ${got} cuts of boar meat` : `${first(sim, giver)} had no meat to give`; }   // (goods.js)
   if (thing === 'coin' || thing === 'grain') { const want = amount(what) || (thing === 'grain' ? grainFor(sim, giver, gets) : 0); if (!want) return thing === 'grain' ? `${first(sim, giver)} had no grain to spare` : `no amount of ${thing} was named`; const got = give(sim, giver, gets, thing, want);
     return got ? `${first(sim, giver)} gave ${first(sim, gets)} ${got} ${thing === 'coin' ? 'coin' : 'bushels of grain'}` : `${first(sim, giver)} had no ${thing} to give`; }
   // land: acres from one household's fields to the other's; "a strip" as FOOD.sellAcres; never a household's last

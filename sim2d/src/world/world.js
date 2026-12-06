@@ -188,6 +188,7 @@ export function createWorld(sim, opts = {}) {
     const killer = by && !by.kind && by !== player ? by : null, what = by?.kind ? `${WORLD.kinds[by.kind].many}` : by?.name;
     if (b.kind) {
       b.dead = true; b.diedAt = sim.t;
+      sim.onKill?.(b, by === player ? 'player' : killer);   // (goods.js: its meat)
       if (by === player) {   // the stranger killed one: village news, from whoever saw it
         const saw = witnessesAt(b, 8), text = `The stranger in the blue cloak killed a ${WORLD.kinds[b.kind].one}`;
         if (saw.length) { const e = record(sim, { kind: 'kill', level: 'step', text, who: [], by: ['player'], known: Object.fromEntries(saw.map(k => [k, 'saw it'])) });

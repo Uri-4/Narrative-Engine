@@ -395,3 +395,62 @@ to Dunstan to talk" (the aim: threaten Ordgar) came back as knifepoint.
   want after it only as why) 35/4; s2 (s1, a blade or blow is force) 33/5; s3 (s1 without the want) 33/5. Held out, once: the 4B
   today 33/8, s1 30/6. s1 does not hold up; nothing adopted. What is left is mostly the menu itself: no step for offering,
   bargaining, handing over or taking a thing, so those deeds are read as something else or lost (Uri's A, flagged).
+
+## The step read again: threats the reader added (10 Nov). Labels set before any new read
+Uri, 10 Nov: "threats should be possible but not common unless things get heated first." In the four l10 runs (5 days each) 359
+plans were read as a knifepoint threat, 48 to 86 a run among 39 adults. The planner's own words named a blade, force or a threat in
+127 of them; 162 only demanded, told or confronted.
+- **The rule** (the 6 Nov rule, on threats alone; tests/minds/threatread/labels.json). By the words of the plan: T, they name a
+  weapon, laying hands on someone or threatening them; N, they do not; E, either way, not scored.
+- **Cases** (tests/minds/threatread/harvest.mjs). From the l10 plan logs, 40 plans the reader made a threat and 20 it did not, a
+  set: tune (the a runs), held (the b runs), held2 (the b runs again, drawn when a wording was changed after seeing held), and
+  wide (80 more of the a runs' other plans, unlabelled, to see what else a wording changes).
+- **Why the reader did it** (from its steps on the tuning cases). The threat's line names its purposes (hand over grain, keep
+  quiet, obey), and any plan about grain or silence was matched to it: "goes to Wulfhere to beg for silence" became "hold a blade
+  to Wulfhere to make him keep quiet". With "X wants: threaten Y" above the plan it played the want, not the plan: a visit to
+  Wynflaed became a threat to Hereward. And it was never asked what the words say.
+- **Wordings, tuning** (N read as a threat of 35 · T kept of 17): today's 22 · 15; the threat as a blade held, a demand named under
+  confronting, 13 · 13; without the threat's purposes 12 · 13; asked first whether the words name a blade or force (the first field
+  of the answer) 6 · 13; the want after the plan ('after') 3 · 14; no want ('alone') 2 · 13. Two more tried and dropped: naming "at
+  bladepoint" in the question (4 · 13), and "confronting at bladepoint is threatening" (14 · 17: one clause and the demands are
+  threats again; the 4B's reading here turns on single phrases).
+- **Held out.** held, 'alone' run once (N of 36 · T of 15): today's 20 · 15, alone 0 · 8, after 5 · 9. held2, once (of 39 · of 13):
+  today's 21 · 9, alone 6 · 11, after 3 · 9. Together: plans not meant as threats read as one, 41 of 75 → 6 (alone), 8 (after);
+  threats meant and kept, 24 of 28 → 19, 18. The threats lost are "confronts X at bladepoint", read as confronting, firmly.
+- **On the 6 Nov cases** (all moves marked, never used today; rounds s4 = after, s5 = alone): tuning, right of 48 · made violent:
+  today's 30 · 11, s4 34 · 1, s5 37 · 2. Held out: today's 33 · 8, s4 32 · 3, s5 37 · 2.
+- **Adopted: 'alone'**, as MIND.readBlade (minds.js planReadPrompt; tests/minds/threatread/prompt.mjs holds the sim's prompt to
+  the tested wording). The better of the two on the 6 Nov marks, and its errors are not a blade held to someone the plan never named.
+- **Not shown.** No whole-village run has measured it (--read-blade=false is the old reader). The labels are the builder's, by a
+  rule on the words. Whether the threats that remain follow anger and grudges is not tested here.
+
+## 12 Nov: meetings, gatherings, goods, and the threatened one's choice
+
+**Why meetings never happened.** Three causes, each measured.
+- Villagers seldom want one and almost never name an hour. Of 7,721 free-worded plans in 63 saved runs, 148 (2%) spoke of gathering, assembling or meeting, and 1 named a time. The planner's menu had no such step ("meet" was written and left off), and for two people none is needed: a talk step sends one to find the other at once.
+- Voiced talk books none. Of 80 sampled talks (40 the first reader had booked a meeting after, 40 with meeting words), none agrees a meeting of the two at a set place and time, by its words. The 422 "meetings" in old runs were the reader's own: read by the 3B, typically "my house, tomorrow at dawn" from nothing. The 4B books 1 of those 80.
+- With the stranger, villagers are wary until known (familiar.js: wariness eases with each exchange). In the lab and a Haiku play run, 11 asks of settled villagers within one to four exchanges got no yes; the one yes was Wilfrith, the other outsider.
+
+**The meeting reader** (appointments.js, APPT.wide; tests/minds/meetread, tests/minds/meetwide.mjs). The place in parts (a landmark, whose house, a side of it) and the time in parts (a day, an hour or how soon), turned by code into a tile and a minute. Held-out, judged once: agreed meetings booked right 13 of 15 (first reader 2 of 15); booked where none was agreed 0 of 49 (first reader 1). Asking in the same call whether others are to come cost the place its reading (13 down to 10 of the same 15), so that is asked apart, after a booking. It is not yet read: 0 of 4 written talks that call a gathering are booked as one. The held-out set was looked at three times in settling this, so it is a tuning set now; the next change needs new cases.
+
+**Gatherings** (appointments.js callGathering; tests/world/goods.mjs). A meeting open to others: the call is news on the ledger, known to the caller and those within earshot, passing on in talk; when the hour nears each who knows of it is asked, in character, whether they go; who came is news. Called by a villager's step (the deed "gather"; the place and hour read from the step's words) or by the stranger (the lab's bar, the play move). Not yet by talk, as above.
+
+**Goods** (goods.js). Meat beside coin and grain: a hog killed leaves 6 cuts with its killer, a household eats meat before grain. Giving is an act: it needs no bargain, both remember it, those near see it, it is on the ledger. A villager gives by a step (the deed "give"), the stranger by the talk box's buttons or the play move. No rule turns a gift into goodwill: it is in the memory the one given to speaks and chooses from.
+
+**At bladepoint** (authority.js giveWay; tests/authority/giveway.mjs). Whether one threatened gives way was a chance from force against nerve. It is their choice now, asked in character, with the math said to them as facts of the moment (who looks the stronger, who stands near, their own hurts). Still decided by chance, and against the thesis: obeying an order under a power not the lord's (obeys), refusing the rent to such a holder (food.js), whether stealing is offered to someone that day (boldness), and a threat made to the stranger or a child.
+
+**Live, 12 Nov** (seed 5, the standard flags, 45 minutes each, two village days). Run goods-s5: 3 gifts (the first, Edric's 2 bushels to the reeve, argued over in five talks within the hour); 2 gatherings called and neither held, "named no place or hour" (one was "at the ash farm"). After that a household's name is its house, and a caller whose words leave out the where or the when is asked for it, in character. Run goods2-s5: 2 gifts; 1 gathering, called by Leofrun at her house for midday about Edric's grain: 10 came to know of it, 7 were asked before it ended, 7 said they would go, 7 came. At bladepoint, asked in character: 0 of 16 gave way across the two runs. A probe of 12 villagers (the same demand, the facts turned round): 1 of 12 gave way to a hurt threatener when sound themselves, 3 of 12 to a sound one when hurt. So the answer moves with the facts, and is mostly no.
+
+## 12 Nov, later: two encouragements toward gatherings (Uri: "we need more meetings")
+
+The planner's prompt never said a gathering could be called (the deed was only in the reader's menu), so a plan had to stumble on
+it: 1 gathering in run goods2-s5. Now `planFreeFacts` adds two facts where they are true, and with either one the prompt says
+"may also call all who will come to gather, naming a place in the village and an hour" (`f.call`, both planner prompts):
+
+- a leader with two or more followers whose group has never been called together: "N stand with you; they have never been
+  called together in one place";
+- a villager whose open step names someone and is six hours old (PLACEHOLDER, `MIND.unreached`): "Set out to see, and not
+  reached: X, since ...".
+
+Nobody else's prompt changes. Test: `tests/minds/callfact.mjs` (8 checks, offline). Run goods3-s5 (seed 5, 45 min) is the
+comparison with goods2-s5; one run each, so a difference of one or two gatherings proves nothing.

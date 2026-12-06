@@ -240,6 +240,30 @@ LLM.stats = {};
 // made talks slower than the reloads it saved: 3.6 to 6.4 s of embedding a talk). 'auto': on the CPU only then; true:
 // always; false (headless --embed-gpu): the card, the old way
 LLM.embedCpu = 'auto';
+// (12 Nov) a failed call still answers null, as before, but is no longer silent: counted by what went wrong (LLM.errors), told to
+// LLM.onError, and LLM.failRun is how many have failed in a row (the headless runner stops a run whose model server is gone: a
+// run went on for three sim days of talks marked FAILED after the server's runner was killed for memory, and exited 0)
+LLM.errors = {}; LLM.failRun = 0; LLM.onError = null;
+function failed(who, e) {
+  const k = `${e?.cause?.code || e?.name === 'TimeoutError' && 'timed out' || e?.message || e}`.slice(0, 140);
+  const x = (LLM.errors[k] ||= { n: 0, first: who }); x.n++; LLM.failRun++;
+  LLM.onError?.(k, x.n, who);
+}
+// the model server gone or restarting (the connection refused or dropped, or its own "error" answer, as when its runner dies):
+// the call waits and asks again, LLM.retryS seconds apart, about a minute in all, so a restart is a pause in the run and not a
+// stretch of failed talks. A call that timed out, or an answer in the wrong shape, is not asked again. [] : no retries
+LLM.retryS = [2, 4, 8, 16, 30];
+const GONE = /^(ECONNREFUSED|ECONNRESET|EPIPE|UND_ERR_SOCKET|UND_ERR_CONNECT_TIMEOUT)$/;
+async function again(ask) {
+  for (let i = 0; ; i++) {
+    let r, err;
+    try { r = await ask(); } catch (e) { err = e; }
+    const gone = err ? GONE.test(err.cause?.code || '') : !!r?.error && !r.message && !r.embeddings;
+    if (!gone || i >= LLM.retryS.length) { if (err) throw err; return r; }
+    LLM.onRetry?.(err?.cause?.code || r.error, LLM.retryS[i]);
+    await new Promise(ok => setTimeout(ok, LLM.retryS[i] * 1000));
+  }
+}
 function caller() {
   const fr = (new Error().stack || '').split('\n').slice(3).find(l => !/llm\.js|node:internal/.test(l)) || '';
   const m = fr.match(/at (?:async )?([\w.$<>]+) \(.*\/([\w-]+\.m?js):\d+/) || fr.match(/\/([\w-]+\.m?js):(\d+)/);
@@ -273,11 +297,14 @@ async function embedAsk(texts, model) {
     const url = LLM.embedUrl || LLM.url.replace(/api\/chat$/, 'api/embed');   // (embedUrl: one embedder for several model servers, a pod)
     if (gpu) { note(model); busyOn(); }
     LLM.busy++;
-    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model, input: model.startsWith('nomic') ? texts.map(t => 'clustering: ' + t) : texts, ...(onCpu() ? { options: { num_gpu: 0 } } : {}) }), signal: limit(LLM.timeoutS) }).then(r => r.json()).finally(() => { LLM.busy--; });
+    const r = await again(() => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model, input: model.startsWith('nomic') ? texts.map(t => 'clustering: ' + t) : texts, ...(onCpu() ? { options: { num_gpu: 0 } } : {}) }), signal: limit(LLM.timeoutS) }).then(r => r.json())).finally(() => { LLM.busy--; });
     count(`embed ${who}`, Date.now() - t0, r);
+    if (r.error || !Array.isArray(r.embeddings)) throw new Error(`model server: ${r.error || 'no embeddings'}`);
+    LLM.failRun = 0;
     return r.embeddings;
   } catch (e) {
+    failed(`embed ${who}`, e);
     return null;
   } finally { if (gpu) busyOff(); }
 }
@@ -309,12 +336,16 @@ export async function generate(messages, { format, temperature = 0.7, seed, mode
   try {
     // (a thinking model, qwen3: thinking off, or every answer writes its reasoning first, slow and outside the format)
     const m = model || LLM.model;
-    const r = await post({ model: m, stream: false, messages, format, ...noThink(m), options: { temperature, seed, ...(max ? { num_predict: max } : {}), ...(LLM.sample || {}), ...(LLM.sampleFor?.[m] || {}), ...(sample || {}) } }, urgent);   // (sample: this call's own, e.g. the voice's: E, 3 Nov)
+    const r = await again(() => post({ model: m, stream: false, messages, format, ...noThink(m), options: { temperature, seed, ...(max ? { num_predict: max } : {}), ...(LLM.sample || {}), ...(LLM.sampleFor?.[m] || {}), ...(sample || {}) } }, urgent));   // (sample: this call's own, e.g. the voice's: E, 3 Nov)
     if (!r.cached) count(`${(model || LLM.model).split(':')[0]} ${who}`, Date.now() - t0, r, messages.reduce((n, x) => n + (x.content?.length || 0), 0));
     if (meta) Object.assign(meta, { inTok: r.prompt_eval_count || 0, outTok: r.eval_count || 0, readMs: (r.prompt_eval_duration || 0) / 1e6, writeMs: (r.eval_duration || 0) / 1e6, loadMs: (r.load_duration || 0) / 1e6 });
+    if (r.error || typeof r.message?.content !== 'string') throw new Error(`model server: ${r.error || 'an answer with no message'}`);
     const text = r.message.content.trim();
-    return format ? JSON.parse(text) : text;
+    let out = text; if (format) try { out = JSON.parse(text); } catch { throw new Error('answer not in the format asked (cut short?)'); }
+    LLM.failRun = 0;
+    return out;
   } catch (e) {
+    failed(who, e);
     return null;
   }
 }

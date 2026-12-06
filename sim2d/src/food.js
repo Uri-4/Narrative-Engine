@@ -109,7 +109,7 @@ export function foodDay(sim) {
         did: members.map(a => a.id), saw: sim.agents.filter(a => !a.gone && ['steward', 'lord'].includes(a.role)).map(a => a.id), level: 'goal', result: 'short',
         question: `What will the lord do about the ${f} household's food-rent?` });
     }
-    const need = needOf(members), eat = Math.min(need, h.store), fed = need ? eat / need : 1;
+    const need = needOf(members), meat = sim.eatMeat ? sim.eatMeat(h, need) : 0, eat = Math.min(need - meat, h.store), fed = need ? (eat + meat) / need : 1;   // (goods.js: meat first)
     h.store -= eat;
     for (const a of members) {
       const x = Math.max(0, (F.hunger[a.id] || 0) + (fed < 1 ? FOOD.hungerUp * (1 - fed) * frailty(a) : -FOOD.hungerDown));

@@ -1,1 +1,10 @@
-{ "name": "ashwick-2d", "private": true, "type": "module" }
+{
+  "name": "ashwick-2d",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18.19" },
+  "scripts": {
+    "test": "node tests/run.mjs",
+    "lab": "python3 serve.py"
+  }
+}

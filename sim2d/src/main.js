@@ -16,7 +16,8 @@ import { BIRTH, voice, voiceOdds, capture, hearChat, settleFamilies } from './bi
 import { BUDGET, makeBudget, offer, draw, due as drawDue, estimate } from './budget.js';
 import { timed } from './calendar.js';
 import { MIND, mindOf, goalPull, updateMinds, runPlans, standingOf, stepWithYou } from './minds.js';
-import { appointmentLook } from './appointments.js';
+import { appointmentLook, registerGatherDeed, spotOf, minuteOf, callGathering, WIDE } from './appointments.js';
+import { setupGoods, registerGoodsDeeds, give as giveGoods, held, purseText } from './goods.js';
 import { whoComes, comeNote, noteCame } from './curiosity.js';
 import { isCommon } from './ledger.js';
 import { WORLD, createWorld } from './world/world.js';
@@ -27,6 +28,8 @@ import { snapshot, restore } from './snapshot.js';
 import { registerAuthority } from './authority.js';
 import { describeDisposition } from './dispositions.js';
 import { makeRng, hashSeed } from './rng.js';
+import { statusOf, statusColor } from './status.js';
+const tagOf = a => { const t = statusOf(sim, a); return t ? { text: t, color: statusColor(t) } : null; };   // (12 Nov: the tag over a head)
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -55,6 +58,11 @@ let rule = MODELS.some(M => M.id === store.get('rule')) ? store.get('rule') : 'e
 const canvas = $('#map'), ctx = canvas.getContext('2d');
 const buf = document.createElement('canvas'), bctx = buf.getContext('2d');   // native-resolution pixel frame
 let sim, bg, displayScale = 1;
+// play mode (Uri, 27 Oct: "get the graphics playable"): the village as a game. The map fills the window at a fixed zoom and the
+// camera follows you; names only for those near you; what you can do here shown over the map. ?game opens in it (?play already starts the clock); the button keeps it
+let playMode = new URLSearchParams(location.search).has('game') || store.get('playMode') === '1';
+const PLAY = { tilesWide: 30, nameReach: 7 };   // PLACEHOLDER: how much of the village you see across, how near a villager is named
+const cam = { x: 0, y: 0 };   // the view's top-left, in native pixels (0, 0 in the lab: the whole map)
 const lens = { model: 0, topic: SCENARIO.topics[0].id, selected: -1, pinned: new Set(), focus: null };
 let playing = false, speed = 0, acc = 0, hover = null, chartsDirty = true, showNames = true;
 let buildingCycle = { building: null, index: -1 };
@@ -143,7 +151,7 @@ function reset(days = 390 / 1440) {
   sim.hasPlayer = true; coming = null; lastComeLook = -1e9;   // (curiosity.js: villagers may come up to you)
   if (WORLD.on) { sim.world = createWorld(sim); sim.world.setPlayer(you); you.hp = you.maxHp; you.down = false; } updateHud();   // creatures, the stranger, bodies: placed at the start; you can fight them
   // (as births-headless: grain stores and the food-rent, then the steward's and lord's powers, with the world; same order)
-  if (FOOD.on) { setupFood(sim); if (!foodDeeds) { registerFoodDeeds(); foodDeeds = true; } setupProperty(sim); }   // (property needs the food stores: coin sits beside the grain)
+  if (FOOD.on) { setupFood(sim); if (!foodDeeds) { registerFoodDeeds(); registerGoodsDeeds(); registerGatherDeed(); foodDeeds = true; } setupProperty(sim); setupGoods(sim); }   // (property needs the food stores: coin sits beside the grain)
   updateHud();
   if (WORLD.on) registerAuthority(sim);
   dawnSnap = null; dawnDay = null;   // (kept once the start is set up: the frame loop's first look)
@@ -173,6 +181,14 @@ function reset(days = 390 / 1440) {
 
 function fitCanvas() {
   const stage = $('#stage');
+  if (playMode) {   // the window, at a whole-number zoom showing about PLAY.tilesWide tiles across
+    const dpr = window.devicePixelRatio || 1, W = window.innerWidth, H = window.innerHeight;
+    const s = Math.max(2, Math.floor(Math.min(W / (PLAY.tilesWide * TILE), H / (PLAY.tilesWide * 0.6 * TILE))));
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    displayScale = s * dpr;
+    return;
+  }
   const full = document.fullscreenElement === stage || stage.classList.contains('full');
   const availW = stage.clientWidth - (full ? 8 : 32), availH = full ? window.innerHeight - 8 : window.innerHeight - 80 - ($('#ticker')?.offsetHeight || 0);
   let s = Math.min(availW / buf.width, availH / buf.height);
@@ -620,7 +636,7 @@ function updateCards() {
 // ---------- map clicks ----------
 canvas.addEventListener('click', e => {
   const r = canvas.getBoundingClientRect();
-  const hit = pick(sim, (e.clientX - r.left) * buf.width / r.width, (e.clientY - r.top) * buf.height / r.height, Math.min(1, acc));
+  const hit = pick(sim, cam.x + (e.clientX - r.left) * canvas.width / r.width / displayScale, cam.y + (e.clientY - r.top) * canvas.height / r.height / displayScale, Math.min(1, acc));
   if (hit?.agent) { buildingCycle = { building: null, index: -1 }; select(hit.agent.id); return; }
   lens.household = null;
   if (hit?.building?.kind === 'house') {   // a house: its household lit up on the map, and who is where (the user, 17 Oct)
@@ -1073,6 +1089,48 @@ function moveYou(dt) {
   you.step += dt * 8;
   return true;
 }
+// ── play mode: the camera, who is named, what you can do here
+// the view follows you, kept inside the map (a map smaller than the window sits in its middle)
+function placeCamera() {
+  if (!playMode) { cam.x = 0; cam.y = 0; return; }
+  const vw = canvas.width / displayScale, vh = canvas.height / displayScale;
+  const fx = you.x * TILE + TILE / 2, fy = you.y * TILE + TILE / 2;
+  const fit = (f, v, size) => size <= v ? (size - v) / 2 : Math.max(0, Math.min(size - v, f - v / 2));
+  cam.x = Math.round(fit(fx, vw, buf.width)); cam.y = Math.round(fit(fy, vh, buf.height));
+}
+// named in play mode: whoever is within PLAY.nameReach tiles of you, the one you're talking to, the one selected
+const nameable = a => a.id === you.talking || a.id === lens.selected || Math.hypot(a.x - you.x, a.y - you.y) <= PLAY.nameReach;
+// what you can do right here, shown over the map instead of the lab's line of keys
+function playPrompts() {
+  const k = (key, what) => `<span><kbd>${key}</kbd>${esc(what)}</span>`, out = [];
+  const { day, hour, minute, weekday } = sim.clock;
+  $('#hud-clock').textContent = `Day ${day}, ${WEEKDAYS[weekday]} ${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+  if (you.asleep) out.push(k('Esc', 'wake up'));
+  else if (document.activeElement?.id === 'game-chat-input') out.push(k('Enter', 'speak'), k('Esc', 'stop typing'));
+  else {
+    if (!playing) out.push(k('Space', 'let time run'));
+    if (you.near && you.talking !== you.near.id) out.push(k('E', `talk to ${you.near.name.split(' ')[0]}`));
+    const hit = sim.world?.near(you) || sim.world?.nearPerson?.(you);
+    if (hit) out.push(k('F', hit.name ? `strike ${hit.name.split(' ')[0]}` : 'strike it'));
+    if (emptyDoor()) out.push(k('H', 'move into this house'));
+    const bed = bedDoor();
+    if (nearDoor(bed)) out.push(k('Z', sim.playerHome != null && bed.b.id === sim.playerHome ? 'sleep at home' : 'take a bed and sleep'));
+    if (!out.length) out.push(k('WASD', 'walk'));
+  }
+  const html = out.join('');
+  if ($('#prompts').innerHTML !== html) $('#prompts').innerHTML = html;
+  $('#prompts').style.bottom = $('#game-chat').hidden ? '' : 'auto';
+  $('#prompts').style.top = $('#game-chat').hidden ? '' : '44px';
+}
+function setPlayMode(on) {
+  playMode = on; store.set('playMode', on ? '1' : '0');
+  document.body.classList.toggle('play', on);
+  document.title = on ? 'Ashwick' : 'Ashwick Belief Lab';
+  $('#playmode').textContent = on ? 'lab' : 'play mode';
+  $('#playmode').title = on ? 'Back to the lab: its panels, the whole map' : $('#playmode').title;
+  fitCanvas(); needsDraw = true;
+}
+$('#playmode').addEventListener('click', () => { setPlayMode(!playMode); $('#playmode').blur(); });
 function nearestToYou() {
   let best = null, bd = YOU_REACH;
   for (const a of sim.agents) if (!a.inside) { const d = Math.hypot(a.x - you.x, a.y - you.y); if (d < bd) { bd = d; best = a; } }
@@ -1186,7 +1244,7 @@ function dieAndRestart() {
 function updateHud() {
   const el = $('#hud-hp'); if (!el) return;
   el.hidden = !sim.world && !sim.playerInv;
-  el.textContent = [sim.world && `♥ ${Math.max(0, you.hp)}/${you.maxHp}`, sim.playerInv && `${sim.playerInv.coin} coin`, sim.playerHome != null && `home: ${houseLabel(sim, sim.map.buildings.find(b => b.id === sim.playerHome))}`].filter(Boolean).join(' · ');
+  el.textContent = [sim.world && `♥ ${Math.max(0, you.hp)}/${you.maxHp}`, sim.playerInv && purseText(sim, 'player'), sim.playerHome != null && `home: ${houseLabel(sim, sim.map.buildings.find(b => b.id === sim.playerHome))}`].filter(Boolean).join(' · ');
   el.style.color = you.hp <= you.maxHp * 0.3 ? '#ff6b5b' : '';
 }
 function talkTo(a) {
@@ -1209,6 +1267,7 @@ function openGameChat(a) {
   $('#game-chat-log').innerHTML = gameChatLines(a) || `<p class="muted">${esc(a.name.split(' ')[0])} stops to hear you out.</p>`;
   $('#game-chat-log').scrollTop = 1e9;
   setTimeout(() => $('#game-chat-input').focus(), 30);
+  giveButtons();
 }
 function closeGameChat() { $('#game-chat').hidden = true; leaveTalk(); }
 // the window stays until you close it (the user, 17 Oct); walking off only ends the talk: they go back to their day
@@ -1305,6 +1364,48 @@ $('#game-chat-input').addEventListener('keydown', async e => {
     log.scrollTop = 1e9;
   });
   updateCards();
+});
+// (12 Nov, appointments.js) calling a gathering: a place and an hour picked from what the village has, and what it is about.
+// Those within earshot hear the call; the rest hear of it as news passes
+{ const el = document.createElement('div'); el.id = 'call-gather';
+  const opt = xs => xs.map(x => `<option>${x}</option>`).join('');
+  el.innerHTML = `<b>Call a gathering</b> at <select id="cg-place">${opt([...Object.keys(WIDE.KINDS), ...WIDE.SPOTS])}</select> <select id="cg-day">${opt(['none', ...Object.keys(WIDE.DAYS_FROM), ...WIDE.WEEK])}</select> <select id="cg-time">${opt([...Object.keys(WIDE.SOON), ...Object.keys(WIDE.HOURS)])}</select> about <input id="cg-about" size="14" placeholder="what"> <button id="cg-go">Call</button> <span id="cg-note" class="muted"></span>`;
+  ($('#stage') || document.body).appendChild(el);
+  $('#cg-day').options[0].textContent = 'the next'; $('#cg-day').options[0].value = 'none';
+  $('#cg-go').addEventListener('click', () => {
+    const p = spotOf(sim, $('#cg-place').value, 'none', 'at it', 'player', 'player'), at = p && minuteOf(sim, $('#cg-day').value, $('#cg-time').value);
+    if (!p || at == null || !sim.world) { $('#cg-note').textContent = 'no such place or hour'; return; }
+    const ap = callGathering(sim, ['player'], p, at, $('#cg-about').value.trim());
+    $('#cg-note').textContent = `called: ${Object.keys(ap.news?.known || {}).length} heard you`; needsDraw = true;
+  });
+  for (const ev of ['keydown', 'keyup']) el.addEventListener(ev, e => e.stopPropagation());   // (typing here doesn't walk you)
+}
+// (12 Nov) what you have: key I, or the purse in the top bar. Your coin, grain and meat, the things you hold (a deed to a house),
+// your home, and the meetings and gatherings you are part of or have heard called
+{ const el = document.createElement('div'); el.id = 'inventory'; el.hidden = true; ($('#stage') || document.body).appendChild(el);
+  const hhmm = t => `day ${Math.floor(t / 1440)}, ${String(Math.floor(t % 1440 / 60)).padStart(2, '0')}:00`;
+  window.showInventory = on => {
+    el.hidden = on === undefined ? !el.hidden : !on; if (el.hidden || !sim) return;
+    const inv = sim.playerInv, row = (k, v) => `<tr><td>${k}</td><td>${v}</td></tr>`;
+    const aps = (sim.appointments || []).filter(ap => ap.status !== 'over' && (ap.who.includes('player') || ap.open));
+    el.innerHTML = `<b>What you have</b> <span class="muted">(I closes)</span><table>` + (inv ? row('coin', Math.floor(inv.coin || 0)) + row('grain', `${Math.floor(inv.grain || 0)} bushels`) + row('boar meat', `${Math.floor(inv.meat || 0)} cuts`)
+      + (inv.items || []).map(i => row(i.kind, i.kind === 'deed' ? `to ${houseLabel(sim, sim.map.buildings[i.house])}` : '')).join('') : row('', 'nothing: this village has no goods (turn on food in Settings)'))
+      + row('home', sim.playerHome != null ? houseLabel(sim, sim.map.buildings[sim.playerHome]) : 'none') + `</table>`
+      + `<b>Meetings and gatherings</b><table>${aps.map(ap => row(ap.open ? 'gathering' : `with ${sim.agents[ap.who.find(x => x !== 'player')]?.name.split(' ')[0]}`, `${esc(ap.place.label)}, ${hhmm(ap.at)}${ap.about ? `, about ${esc(ap.about)}` : ''}`)).join('') || row('', 'none')}</table>`;
+  };
+  document.addEventListener('keydown', e => { if (e.key.toLowerCase() === 'i' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) window.showInventory(); });
+  setInterval(() => { if (!el.hidden) window.showInventory(true); }, 1000);
+}
+// (12 Nov, goods.js) giving: a button for each thing you hold, while you talk with someone. One of it passes to them at a press
+function giveButtons() {
+  const el = $('#gc-give'), a = sim.agents[you.talking]; if (!el) return;
+  el.innerHTML = a && sim.playerInv ? ['coin', 'grain', 'meat'].filter(k => held(sim, 'player', k) >= 1).map(k => `<button data-give="${k}">give 1 ${k}</button>`).join(' ') : '';
+}
+$('#gc-give').addEventListener('click', e => {
+  const k = e.target.dataset?.give, a = sim.agents[you.talking]; if (!k || !a) return;
+  const r = giveGoods(sim, 'player', a.id, k, 1);
+  $('#game-chat-log').insertAdjacentHTML('beforeend', `<p class="muted"><i>${esc(r.text.replace(/^the stranger in the blue cloak/, 'You'))}.</i></p>`); $('#game-chat-log').scrollTop = 1e9;
+  giveButtons(); updateHud();
 });
 $('#game-chat-close').addEventListener('click', closeGameChat);
 addEventListener('keyup', e => you.keys.delete(e.key.toLowerCase()));
@@ -1405,7 +1506,7 @@ function frame(now) {
     if (talkQueue.length || mindsDue) voiceQueue();   // (also resumed here after a pause)
   }
   const alpha = playing ? Math.min(1, acc) : 1;
-  { const c = `${sim.playerInv?.coin}|${sim.playerHome}`; if (c !== you.seenPurse) { you.seenPurse = c; updateHud(); } }   // (coin changes in talk: a sale, a bribe)
+  { const c = `${sim.playerInv?.coin}|${sim.playerInv?.grain}|${sim.playerInv?.meat}|${sim.playerHome}`; if (c !== you.seenPurse) { you.seenPurse = c; updateHud(); } }   // (coin changes in talk: a sale, a bribe)
   if (sim.world && you.hurtAt !== you.seenHurt) { you.seenHurt = you.hurtAt; you.hurtFlash = performance.now() + 250; updateHud(); needsDraw = true; }
   if (you.down) dieAndRestart();
   if (sim.world && you.hp < you.maxHp && sim.t - (you.hurtAt ?? -1e9) > 120 && sim.t % 60 === 0 && you.healedAt !== sim.t) { you.healedAt = sim.t; you.hp++; updateHud(); }   // wounds mend, a point an hour
@@ -1423,13 +1524,19 @@ function frame(now) {
     drawFrame(bctx, bg, sim, lens, alpha);
     drawYou(bctx);
     ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(buf, 0, 0, canvas.width, canvas.height);
+    placeCamera();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (playMode) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+    ctx.translate(-cam.x * displayScale, -cam.y * displayScale);
+    ctx.drawImage(buf, 0, 0, buf.width * displayScale, buf.height * displayScale);
     drawBuildings(ctx, sim, displayScale);
     drawHousehold(ctx, sim, lens.household, alpha, displayScale);
-    if (showNames) drawNames(ctx, sim, lens, alpha, displayScale);
+    if (showNames) drawNames(ctx, sim, lens, alpha, displayScale, playMode ? nameable : null, tagOf);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
   }
   if (now - lastUi > 200) {
     lastUi = now;
+    if (playMode) playPrompts();
     mindsTabLabel(Object.values(sim.mind || {}).filter(m => m.goal).length, (sim.plots || []).filter(p => p.status !== 'over').length);
     const { day, hour, minute, weekday } = sim.clock;
     $('#clock').textContent = `Day ${day}, ${WEEKDAYS[weekday]}, ${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
@@ -1444,6 +1551,10 @@ requestAnimationFrame(frame);
 const q = new URLSearchParams(location.search);
 if (q.get('seed')) $('#seed').value = q.get('seed');
 $('#budget-day').value = store.get('budgetDay') || BUDGET.perDay;
+// ?model=qwen3.5:4b (12 Nov): every model job on the named model for this page load, not remembered. With the 4B it takes the 4B's
+// voice prompt too. For a machine that has only the one model pulled: the page's own default is the 3B (llama3.2:3b).
+if (q.get('model')) { LLM.model = q.get('model'); $('#llm-model').value = LLM.model;
+  if (LLM.model === 'qwen3.5:4b') $('#voice').value = setVoice(LLM, BIRTH, '4b'); }
 $('#turns').value = BIRTH.turns = store.get('turns') || BIRTH.turns;
 if (LLM.voiceModel) { $('#turns').value = BIRTH.turns = 'one-shot'; $('#turns').disabled = true; }   // (the 4B's tuned prompt writes the talk in one go)
 // storyline engine switches (remembered in this browser). Defaults = the overnight version (16 Oct): everything on.
@@ -1491,4 +1602,5 @@ if (q.has('debug')) window.lab = { you, get sim() { return sim; }, get cat() { r
 if (q.get('pin')) { q.get('pin').split(',').map(Number).forEach(id => lens.pinned.add(id)); renderCards(); }
 if (q.get('select')) select(Number(q.get('select')));
 setPlaying(q.has('play'));   // starts paused (press Play or Space); ?play starts it running
+if (playMode) setPlayMode(true);
 requestAnimationFrame(frame);

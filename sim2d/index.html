@@ -12,15 +12,18 @@
     <div id="map-wrap">
       <canvas id="map"></canvas>
       <button id="fullscreen" title="The map alone, full screen (Esc leaves)">⛶ fullscreen</button>
+      <button id="playmode" title="Play mode: the village as a game, the camera on you, the lab's panels away (the lab comes back with this button)">play mode</button>
+      <div id="prompts"></div>
       <div id="hud">
         <button id="hud-play" title="Play / pause (Space)">▶</button>
+        <b id="hud-clock"></b>
         <label title="How fast time passes">Time <input id="hud-sim" type="range" min="0" step="1"> <span id="hud-sim-val"></span></label>
         <b id="hud-hp" title="Your health: hogs can hurt you (F strikes one next to you)" hidden></b>
-        <label title="How fast you walk">Walk <input id="hud-walk" type="range" min="1" max="12" step="1"> <span id="hud-walk-val"></span></label>
-        <label title="How fast villagers and creatures walk (how far they get in a game minute)">Their pace <input id="hud-pace" type="range" min="1" max="6" step="0.5"> <span id="hud-pace-val"></span></label>
+        <label class="lab-only" title="How fast you walk">Walk <input id="hud-walk" type="range" min="1" max="12" step="1"> <span id="hud-walk-val"></span></label>
+        <label class="lab-only" title="How fast villagers and creatures walk (how far they get in a game minute)">Their pace <input id="hud-pace" type="range" min="1" max="6" step="0.5"> <span id="hud-pace-val"></span></label>
       </div>
       <div id="game-chat" hidden>
-        <div class="gc-head" title="Drag to move"><b id="game-chat-who"></b> <button id="game-chat-close" title="Close">×</button></div>
+        <div class="gc-head" title="Drag to move"><b id="game-chat-who"></b> <span id="gc-give" title="Give them something of yours"></span> <button id="game-chat-close" title="Close">×</button></div>
         <div id="game-chat-log"></div>
         <input id="game-chat-input" type="text" placeholder="Say something… Enter to speak · Esc frees your keys · walk off or × to end the talk" autocomplete="off">
       </div>

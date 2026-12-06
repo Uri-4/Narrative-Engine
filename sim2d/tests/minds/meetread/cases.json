@@ -1,0 +1,1831 @@
+{
+ "note": "Truth set by reading the words, before either reader was run on these (12 Nov). real: 80 talks from saved runs (harvest.mjs), 40 the first reader booked a meeting after and 40 with meeting words: by their words none of the 80 agrees a meeting of the two at a set place and time. written: 48 by hand, 30 that do and 18 near misses. Split by turns into tune and held. 12 Nov, later: 4 written talks that call a gathering of many (w49 to w52), 2 in each set; a case is right only if it is also booked as open to others, or not, as its truth says.",
+ "borderline": {
+  "r8": "a place and no time (\"let's meet at the tavern\")",
+  "r77": "said by one, at a third one's house, unanswered"
+ },
+ "tune": [
+  {
+   "id": "r1",
+   "run": "long-local-crashed/v4b-s5.json",
+   "t": 6150,
+   "A": "Aldred",
+   "B": "Beorn",
+   "dialogue": "Aldred: You saw my cart take grain to the lord but you did not speak up.\nBeorn: I mean to storm into your forge now and demand coin for ironwork debt.\nAldred: Half the village owes me for smiths work yet I still owe grain to the lord.\nBeorn: I'll show you plainly that Wulfric hoards while my store runs dry.\nAldred: Dunstan asked me about provisions but no one else admits what is hidden.\nBeorn: You speak plainly so I will force you to pay or face the villagers.",
+   "old": {
+    "place": "Aldred's house",
+    "at": 7560
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r3",
+   "run": "pod/voice/v4b-s17.json",
+   "t": 748,
+   "A": "Beorn",
+   "B": "Aldred",
+   "dialogue": "Beorn: You mean to show Lord Wulfhere your grain while half his men owe him ironwork.\nAldred: I am right to ask for grain but you must join me to speak as one man.\nBeorn: You are a liar who broke the toll rules at the mill to hide your selfish motives.\nAldred: I saw no stranger break the law and you know nothing of what happened there.\nBeorn: Your brother Edric needs Tova and your wife Hild agrees with your hunger lies.\nAldred: My grain is proof of Thorne's death and the east road is barren for food.",
+   "old": {
+    "place": "Beorn's house",
+    "at": 1800
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r5",
+   "run": "pod/voice/v3b-s21.json",
+   "t": 721,
+   "A": "Ordgar",
+   "B": "Beorn",
+   "dialogue": "Ordgar: I mean to keep a close eye on you, Beorn. Your drinking's been noticeable, and I've heard the grain's been scarce.\nBeorn: You've been watching me, Ordgar? I didn't realize the lord's steward was spying on our household.\nOrdgar: I've seen Leofrun's ale bottle almost empty every night. It's not just the drinking, it's the missing grain.\nBeorn: You're quick to jump to conclusions, Ordgar. Perhaps Leofrun's just been busy with her duties as a farmer.\nOrdgar: Duties? The alehouse's been emptying fast since she started drinking. It's like she's trying to drown her problems.\nBeorn: I'm not drowning my problems, Ordgar. I'm just trying to see if she's being careless.",
+   "old": {
+    "place": "Ordgar's house",
+    "at": 1800
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r7",
+   "run": "pod/act-s5.json",
+   "t": 2535,
+   "A": "Aelfwynn",
+   "B": "Godwin",
+   "dialogue": "Aelfwynn: You think I should be investigating the salt issue.\nGodwin: I think God's word should guide us, not speculation or rumors.\nAelfwynn: You don't think the salt shortage is a problem, though it's plain to see.\nGodwin: I think we should listen to Hild's expertise, not second-guess her warnings.\nAelfwynn: I mean to get food for the Hale household, to ensure we have enough for winter.\nGodwin: You should talk to Wulfric about lending you grain, but be honest with him about your situation.",
+   "old": {
+    "place": "Aelfwynn's house",
+    "at": 3240
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r9",
+   "run": "pod/cmp/cmp-3b-s17.json",
+   "t": 731,
+   "A": "Hild",
+   "B": "Aldred",
+   "dialogue": "Hild: You mean to say that Wulfstan's wife and Wilfrith Wanderer met in secret, yet you can't confirm it, and now we need to know if it's true or not.\nAldred: You want to know if I'm certain about what I saw, and I'll tell you, but it's not as simple as just confirming or denying it.\nHild: You're not sure what you saw, and that's why you're not sure if Wulfstan's wife and Wilfrith Wanderer talked, yet you're trying to convince us otherwise.\nAldred: You're trying to pin the blame on me, but I didn't see anything except a conversation that might have been nothing.\nHild: You should have been more careful, as we all would have been, if you hadn't let your suspicion cloud your judgment.\nAldred: You're not here to question my judgment, but to get to the bottom of this, and I'll help you, but we need to be cautious.",
+   "old": {
+    "place": "Aldred's house",
+    "at": 1800
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r11",
+   "run": "pod/voice/v3b-s7.json",
+   "t": 1817,
+   "A": "Bebba",
+   "B": "Edric",
+   "dialogue": "Bebba: You've heard that Hild's been asking about grain stores and you know I've been asking her about it, so what's the truth about the grain?\nEdric: You mean to know that I've been asking Wigmund about the miller's toll, and I think it's higher this year, but I don't know if he's telling me everything.\nBebba: You're saying that Wigmund's been right to investigate the miller, but you think the miller might know more about the grain shortage than we do.\nEdric: You're wondering if I'm drinking too much and making bad decisions, and I wish you wouldn't say that, Bebba.\nBebba: You've been going to the alehouse with Oswin, and I'm worried that you're not taking this seriously enough, and we need to figure out where the grain is going.\nEdric: You're right, of course, and I'll do my part to help, but I need to know more about what's going on before I can do anything.",
+   "old": {
+    "place": "the alehouse",
+    "at": 2640
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r13",
+   "run": "long-local/v3b-s5.json",
+   "t": 11906,
+   "A": "Wynflaed",
+   "B": "Aldred",
+   "dialogue": "Wynflaed: You're not eating well, you're thin, and I'm worried about you.\nAldred: You know I've been struggling to meet the lord's requirements, that's all.\nWynflaed: Requirements or not, you need to eat more, or I'll have to get the village's head cook to tell me what's wrong.\nAldred: You're right, but we both know the grain shortage is the real problem, and we need to focus on that.\nWynflaed: I am focusing on that, but you're not helping by not sharing what you know about the missing grain.\nAldred: I'll tell you, but we need to do this quietly, I don't want to alarm the village or the lord's household.",
+   "old": {
+    "place": "Wynflaed's house",
+    "at": 12720
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r15",
+   "run": "long-pod/v4b-s13.json",
+   "t": 1115,
+   "A": "Osgyth",
+   "B": "Godgifu",
+   "dialogue": "Osgyth: I mean to tell Godgifu that men with the Lord's cart stole salt while Aelfwynn had none, and Wigmund saw Werburh hide barley at the mill.\nGodgifu: You spoke plainly but you forgot I sold my seed grain secretly for coin so now I have nothing left for spring.\nOsgyth: That does not stop me from saying Godwin knows the Lord's hidden wealth because Edric of the cottages asked him about it.\nGodgifu: Beorn of the fen confronted Wulfrun of the reeve's croft about barley supply and I heard them argue about what to brew.\nOsgyth: Saethryth hides the truth in her tally while Leofrun plans to ask Godwin before telling anyone else of our hunger.\nGodgifu: You are right to speak now but I will not let you say Godwin has wealth unless you can prove it with grain or salt.",
+   "old": {
+    "place": "Osgyth's house",
+    "at": 1800
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r17",
+   "run": "talkev/r2-s7.json",
+   "t": 1108,
+   "A": "Aelfwynn",
+   "B": "Hild",
+   "dialogue": "Aelfwynn: You were visibly upset when I saw you, and I can see the worry in your eyes. You know as well as I do that our conversation was the truth.\nHild: Your words cut deep, but I'll not be swayed by accusations. You know as well as I do that the alehouse has been struggling to keep up the demand.\nAelfwynn: Struggling to keep up the demand? That's just a thin veil for the truth: you've been taking grain from me.\nHild: I didn't take your grain, but I do know that the steward's been acting strangely, and I fear he's been behind some of the troubles we've been facing.\nAelfwynn: That may be part of the truth, but I know that you're one who's been taking grain from me, and I'll not rest until you own up to it.\nHild: I'll tell you this, Aelfwynn: I'll join you in demanding justice, but I'll not be driven by malice or a desire to see others suffer.",
+   "old": {
+    "place": "Aelfwynn's house",
+    "at": 1800
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r19",
+   "run": "long-local/v3b-s5.json",
+   "t": 5065,
+   "A": "Godgifu",
+   "B": "Frideswide",
+   "dialogue": "Godgifu: You, Frideswide, have denied Edric's allegations.\nFrideswide: You, Godgifu, do not understand the complexities of village politics.\nGodgifu: Your actions, Frideswide, have not gone unnoticed by us.\nFrideswide: You, Godgifu, do not know the full story behind Edric's accusations.\nGodgifu: We will not be swayed by your denials, Frideswide.\nFrideswide: You, Godgifu, will find that the truth is not so easily revealed.",
+   "old": {
+    "place": "Godgifu's house",
+    "at": 6120
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r21",
+   "run": "pod/cmp/cmp-3b-s13.json",
+   "t": 2161,
+   "A": "Hereward",
+   "B": "Wynflaed",
+   "dialogue": "Hereward: You have grain, and you won't be taken advantage of by traders who cheat.\nWynflaed: I'll not be leaving with you in your predicament, but I'll find a way to get the grain, now that I see the need.\nHereward: I've been hungry, and my household holds 18 acres - what do we do when the traders cheat?\nWynflaed: We can't just take grain from others, but we can find ways to get it fairly, I mean to.\nHereward: Fair trade is not a myth, and I won't back down - we'll find a way together.\nWynflaed: I know you're hungry, but we can't just take from others, yet I'll do what I can to help.",
+   "old": {
+    "place": "Hereward's house",
+    "at": 3240
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r23",
+   "run": "talkev/words-r2-s7.json",
+   "t": 1092,
+   "A": "Aelfwynn",
+   "B": "Wulfric",
+   "dialogue": "Aelfwynn: I'll not have my household go hungry, you must help me get to the bottom of this grain shortage, now.\nWulfric: You've done what any good neighbour would, Aelfwynn, I'll help you get the grain you need, but we must speak to Lord Wulfhere first.\nAelfwynn: I've heard the steward's household has been buying grain by the bushel, and I'll not trust them, not as far as I can throw a handful of seed.\nWulfric: Aelfwynn, your suspicions are understandable, but we must be careful not to jump to conclusions, and not accuse the wrong people.\nAelfwynn: Edric of the cottages, for one, seems to be hiding something, and I won't let his family suffer for it, not if I can help it.\nWulfric: Edric is a good man, Aelfwynn, and he would not bring his family to shame over something like this, I'll not let you spread such blame.",
+   "old": {
+    "place": "Aelfwynn's house",
+    "at": 1800
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r25",
+   "run": "pod/voice/v4b-s5.json",
+   "t": 1089,
+   "A": "Hereward",
+   "B": "Wulfric",
+   "dialogue": "Hereward: I mean to find eastern traders before Martinmas if Wynflaed plans another rash trick. You know Tostig wants Wigmund to pay more so we must act now on grain.\nWulfric: I cannot leave the tallies for you, yet I will show you where traders came in. Edric may have taken from both stores but Werburh's silver was stolen by strangers.",
+   "old": {
+    "place": "Hereward's house",
+    "at": 1800
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r27",
+   "run": "long-pod/v3b-s5.json",
+   "t": 3968,
+   "A": "Dunstan",
+   "B": "Godwin",
+   "dialogue": "Dunstan: You think there's nothing to it? That Brihtric's movements go unnoticed?\nGodwin: I said nothing about the movements, Dunstan. I said only that Brihtric's actions can be suspicious.\nDunstan: You're not going to deny that Eadburh Wigmund's wife confronted you about Brihtric's actions, then?\nGodwin: I told you, I know nothing about it. Eadburh's wife can talk a lot, but I'm not going to be swayed by idle gossip.\nDunstan: Idle gossip? You're one to talk, Godwin. Your silence on the chapel bell cracking last month is suspicious, to say the least.\nGodwin: What chapel bell? I don't know what you're talking about, Dunstan. Let's focus on the grain supply for the Hale household.",
+   "old": {
+    "place": "Dunstan's house",
+    "at": 4680
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r29",
+   "run": "long-local/v3b-s5.json",
+   "t": 3248,
+   "A": "Wulfhere",
+   "B": "Aldred",
+   "dialogue": "Wulfhere: You have met with Edric of the cottages about the steward's family, and you know what you want to do about it. You should tell me, now, about what Edric said and what he plans to do.\nAldred: You want me to report Edric to you, as you do to the village elders. I'll not do that, for I care for Edric's sake, and his family's well-being.\nWulfhere: I mean to investigate the steward's family, and I need your help to do it. You're the only one I can trust, Aldred, with your ironwork skills and your knowledge of the village.\nAldred: You want me to help you investigate, but what if you're wrong, Wulfhere? What if Edric is not suspicious, but rather innocent?\nWulfhere: I've seen the look in Edric's eye, Aldred, and I know he's not what he seems. You know as well as I do that there's something not right with the steward's family.\nAldred: You know as well as I do that I'm being accused, Wulfhere. You're using me to get to Edric, and I won't be a pawn in your game.",
+   "old": {
+    "place": "Wulfhere's house",
+    "at": 4680
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r31",
+   "run": "pod/act-s5.json",
+   "t": 1811,
+   "A": "Aldred",
+   "B": "Wilfrith",
+   "dialogue": "Aldred: I mean to watch Hild brew, and I need someone to keep an eye on her.\nWilfrith: I'll watch the brew, and we can figure out how to get Hild more salt.\nAldred: You know the alehouse is struggling, and Godgifu was arguing with Hild about it just the other night.\nWilfrith: I've seen her struggling, and I think someone is trying to get her to give up on the brew.\nAldred: I want to help her, and I need someone I can trust to keep an eye out for me.\nWilfrith: I'm looking for a way to help too, and watching Hild brew might be the start of something.",
+   "old": {
+    "place": "Aldred's house",
+    "at": 2640
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r33",
+   "run": "pod/voice/v3b-s7.json",
+   "t": 2540,
+   "A": "Tova",
+   "B": "Wilfrith",
+   "dialogue": "Tova: You had a conversation with Oswin about the missing grain, but I don't think you can trust him.\nWilfrith: I do think he might have overdrunk and not told you the truth, Tova.\nTova: I'll not be swayed by speculation, but I will not drop the subject.\nWilfrith: You're quick to point fingers, Tova, but what about Ealhswith's questions about the meeting?\nTova: I'll not ask Ealhswith about that, but I'll ask you what you know.\nWilfrith: I'll tell you what I know, Tova, but you must listen carefully to what I say.",
+   "old": {
+    "place": "Tova's house",
+    "at": 3240
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r35",
+   "run": "pod/voice/v4b-s21.json",
+   "t": 2183,
+   "A": "Wilfrith",
+   "B": "Saethryth",
+   "dialogue": "Wilfrith: I came here because the tallies show grain missing and you know the secret while we starve.\nSaethryth: You speak plainly but you are a stranger without name and you trust no one above you.\nWilfrith: Then I will confront Saethryth firmly about the lord's men stealing salt and hiding the true count.\nSaethryth: I heard Wigmund blame me for knowing what Edric took but I must keep custom if we are to pay rent.\nWilfrith: You should not hide grain counts from us when the harvest is blighted and everyone fears winter.\nSaethryth: The steward moved the store on order regardless of the yield so you will have to face Lord Wulfhere himself.",
+   "old": {
+    "place": "Wilfrith's house",
+    "at": 3240
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r37",
+   "run": "pod/voice/v4b-s7.json",
+   "t": 2192,
+   "A": "Cuthbert",
+   "B": "Edric",
+   "dialogue": "Cuthbert: You hid grain while Godwin steals from Hild's store and Wulfric joins him against you.\nEdric: I mean to accuse Godwin immediately for the iron water that killed our fields this winter.\nCuthbert: You lie about the dream Ordgar told you and Aldred knows where you are hiding food.\nEdric: I'll blame the priest now when we leave this meal if he does not tell us what he owes us.\nCuthbert: Hereward saw Brihtric at the well and Godwin destroyed Eadgyth's land while you kept quiet.\nEdric: You stop your plan to find me so Hild and I can confront him about the empty larder together.",
+   "old": {
+    "place": "Cuthbert's house",
+    "at": 3240
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r39",
+   "run": "pod/act-s7.json",
+   "t": 2217,
+   "A": "Wulfrun",
+   "B": "Aldred",
+   "dialogue": "Wulfrun: I mean to discuss with Wulfric the way we've been getting by this year; we've been short on grain, and our household often goes hungry because he doesn't pay enough attention.\nAldred: You think Wulfric is being neglectful, but what about Eadburh's wife, asking Hild about salt and taxes, just like you are?",
+   "old": {
+    "place": "Wulfrun's house",
+    "at": 3240
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r41",
+   "run": "long-local-crashed/v4b-s5.json",
+   "t": 6481,
+   "A": "Cuthbert",
+   "B": "Ordgar",
+   "dialogue": "Cuthbert: Dunstan's brother has no wife by blood while Ealhswith of the ash farm stands well.\nOrdgar: I seek justice for debts not a match and you know I am unwed.\nCuthbert: Brihtric blames me for your debt and Cuthbert says Ordgar needs a wife by blood.\nOrdgar: Tostig and Wulfric resolved their debts at dawn while Eadburh refused to agree.\nCuthbert: You have no claim on grain stores and I speak plainly of your lack of a wife.\nOrdgar: Confront Wulfric about recent events now while you keep your mouth shut about the match.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r43",
+   "run": "long-local-crashed/v4b-s5.json",
+   "t": 5187,
+   "A": "Wulfrun",
+   "B": "Bebba",
+   "dialogue": "Wulfrun: You saw Aelfwynn steal seed while she slept and you call it dream evidence?\nBebba: I heard Wynflaed accuse her of theft, so I know why she spoke up to save the corn.\nWulfrun: You blame Aldred for grain shortages, yet Tostig hoards winter food and no one checks the tallies.\nBebba: Your wife hides hunger while you count debts, so join me now to make them settle at dawn.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r45",
+   "run": "l10/a-s5.json",
+   "t": 1000,
+   "A": "Aelfwynn",
+   "B": "Beorn",
+   "dialogue": "Aelfwynn: You went to Edric at midday while I said you must sell grain for Cuthbert's winter.\nBeorn: True the miller raised fees to starve all, yet Edric kept his own store despite Brihtric's threat.\nAelfwynn: Wynflaed and I plan to buy grain for Cuthbert because his focus on family leaves him short of seed.\nBeorn: If you join me in stopping the miller from raising tolls until winter comes, we may all survive.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r47",
+   "run": "g6/a-g1-s13.json",
+   "t": 2175,
+   "A": "Frideswide",
+   "B": "Godwin",
+   "dialogue": "Frideswide: You burned books that hid stolen gold from Beorn of the Fen.\nGodwin: The merchant records were forged to cover theft by your own kin.\nFrideswide: Leofrun of the Fen saw you confess before the bell cracked last month.\nGodwin: Wulfhere demands grain price but ignores Osgyth Beorn's wife hunger.\nFrideswide: You go to her tonight to force a public confession at dawn.\nGodwin: I will speak plainly and ask them all to join me in this plan.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r49",
+   "run": "l10/b-s13.json",
+   "t": 2094,
+   "A": "Aelfwynn",
+   "B": "Wulfric",
+   "dialogue": "Aelfwynn: You went with Wynflaed to Bladepoint while I slept for the hunt that killed Leofrun at dawn.\nWulfric: She told me Osgyth's wife threatened me twice so she must answer when we drive hogs there tonight.\nAelfwynn: Hereward hides grain in his barn to feed Wynflaed and starve us while Ceolwulf steals the lord's store.\nWulfric: My wheat is blighted but Saethryth guards what little remains so I will kill Hereward for Osgyth.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r51",
+   "run": "g6/off-g1-s13.json",
+   "t": 4190,
+   "A": "Aelfwynn",
+   "B": "Hereward",
+   "dialogue": "Aelfwynn: You saw Aldred take my gold at Bladepoint while you demanded Wigmund's books.\nHereward: She did make me the merchant books so I could report her to Wigmund for the grain she stole from Hild.\nAelfwynn: You fear Wynflaed is planning something rash and you drink more than you should tonight.\nHereward: True Aldred must give a clear account of disputed property rights or I will burn his books myself.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r53",
+   "run": "onemodel/e-s5.json",
+   "t": 6516,
+   "A": "Werburh",
+   "B": "Dunstan",
+   "dialogue": "Dunstan: Frideswide took gold from Aldred at bladepoint to help Eadburh Wigmund's wife go hungry.\nWerburh: You are short of grain and you blame me for not giving seed to your house tonight.\nDunstan: I saw Ealhswith confront Bebba Dunstan's wife about debts that will leave them cold.\nWerburh: You keep quiet when she asks for help but you mean to take my grain tomorrow.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r55",
+   "run": "onemodel/e-s5.json",
+   "t": 5409,
+   "A": "Ealhswith",
+   "B": "Bebba",
+   "dialogue": "Ealhswith: You took grain from me for a child I have yet to birth.\nBebba: Frideswide stole the seed that makes our bread tonight.\nEalhswith: Brihtric says you owe him more than four bushels.\nBebba: Ordgar hid six instead of giving only four.\nEalhswith: You made me answer for peace while hiding your own grain.\nBebba: Godwin gave me one bushel so my unborn baby will live.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r57",
+   "run": "g6/b-g1-s5.json",
+   "t": 5556,
+   "A": "Tostig",
+   "B": "Frideswide",
+   "dialogue": "Tostig: You let Cuthbert go to Frideswide while you moved grain at night for Wulfhere.\nFrideswide: You want me to pay for stolen food so you can keep your own crop hidden.\nTostig: I saw Godwin kill Bebba when she tried to save my brother from the poison.\nFrideswide: You know I made Hereward rule Ashwick and put the poisoned well there tonight.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r59",
+   "run": "g6/a-g1-s13.json",
+   "t": 4138,
+   "A": "Bebba",
+   "B": "Wulfric",
+   "dialogue": "Bebba: You were told Godgifu stole books but I see Beorn of the fen made Saethryth Wulfric's wife hand over grain.\nWulfric: She refused to give seven bushels so I must make Hereward confess the threat against you tonight.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r61",
+   "run": "l10/a-s13.json",
+   "t": 3538,
+   "A": "Werburh",
+   "B": "Beorn",
+   "dialogue": "Werburh: You lied that wild hogs killed Leofrun while you hid your stolen coin from traders.\nBeorn: I saw Dunstan steal three bushels last night so why should I pay for Wynflaed's blighted land?\nWerburh: Oswin of the marsh told Hereward she hunts Godgifu to make her pay for what you did not do.\nBeorn: You are drunk and hiding truth while I hunt wild hogs myself tonight to find peace.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r63",
+   "run": "g6/b-g1-s13.json",
+   "t": 1093,
+   "A": "Wulfhere",
+   "B": "Hild",
+   "dialogue": "Wulfhere: I mean to keep grain for all villagers and you must join me.\nHild: You did right at midday but now the larder is nearly empty.\nWulfhere: True Edric told Brihtric gave seven bushels so Saethryth died in battle.\nHild: Wulfhere is right to keep grain yet I fear winter will be harsh.\nWulfhere: The steward moved the grain only because you commanded it and he keeps his word.\nHild: Godwin was attacked today and Hereward found killed who did it is not known for certain.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r65",
+   "run": "l10/b-s13.json",
+   "t": 1924,
+   "A": "Edric",
+   "B": "Godwin",
+   "dialogue": "Edric: Wulfhere demands grain but Ceolwulf stole from his store when he slept.\nGodwin: The bell cracked in fear and Godgifu hunts Wynflaed to make her pay.\nEdric: Aldred threatened Wulfhere with a blade so the hall eats tonight.\nGodwin: Oswin asked me for healing while she will hunt Leofrun before winter.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r67",
+   "run": "l10/a-s13.json",
+   "t": 2896,
+   "A": "Hereswith",
+   "B": "Hereward",
+   "dialogue": "Hereswith: I mean to tell Lord Wulfhere that Dunstan stole three bushels of grain last night while Wynflaed farms blighted land.\nHereward: You speak like a stranger when you hide food from the lord and blame Wynflaed for what her husband did.\nHereswith: Hereward tried to get Wynflaed to defend herself against your lies about hogs at bladepoint, so I must speak truth now.\nHereward: Saethryth forced Wynflaed to hand over grain while you lie about the theft and try to save Leofrun from me.\nHereswith: Dunstan proved his brother's honesty by telling Osgyth and Beorn at dawn, but you hold food from the lord for your own hunger.\nHereward: Wigmund of the reed-beds made me order grain at bladepoint, so I will stop Wynflaed from paying rent while she lies to save Leofrun.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r69",
+   "run": "long-local-crashed/v3b-s5.json",
+   "t": 3329,
+   "A": "Beorn",
+   "B": "Cuthbert",
+   "dialogue": "Beorn: You've been asking Hild a lot about the salt cart, and I saw you asking her yesterday at midday again.\nCuthbert: You seem to be looking for an answer, but I think you're not sure what to believe about what Hild is saying.\nBeorn: I've been asking her the same questions every day, and I think she's not telling me the whole truth.\nCuthbert: You're being too suspicious, Beorn, but I've been watching Wulfric, and he seems to be hiding something about the steward's actions.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r71",
+   "run": "l10/a-s13.json",
+   "t": 2792,
+   "A": "Hereward",
+   "B": "Beorn",
+   "dialogue": "Hereward: I saw Osgyth drive you out while she stole grain from Wynflaed's store.\nBeorn: You lied about wild hogs killing Leofrun to hide your theft of her land.\nHereward: Saethryth forced Wynflaed to give grain while you drink at the alehouse.\nBeorn: I mean to hunt you until peace comes in my own blood tonight.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r73",
+   "run": "l10/a-s5.json",
+   "t": 606,
+   "A": "Hereward",
+   "B": "Leofrun",
+   "dialogue": "Hereward: You hear Wulfric count the grain before he gives any to you?\nLeofrun: I lost coin to traders and need food, but do you see why they pay tolls now?\nHereward: Wynflaed fears a rash act while Frideswide poisoned the well at dawn.\nLeofrun: The traders cheat everything and Wulfric lets us eat only after counting.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r75",
+   "run": "g6/off-g1-s13.json",
+   "t": 2311,
+   "A": "Hereward",
+   "B": "Beorn",
+   "dialogue": "Hereward: You say Aldred forced Wigmund to admit his grain debt now. I know Wynflaed Hereward's wife made Beorn of the fen, at bladepoint, violence against his wife.\nBeorn: She seeks to burn the merchant books tonight, and you joined Osgyth Beorn's wife's plan to she seeks to burn the merchant books.\nHereward: Aldred the smith confronted Wigmund of the reed-beds about a new acknowledgment of his claim, so he knows what is due.\nBeorn: I mean to make Eadburh Wigmund's wife answer for threatening me, when you can, and I confront Wulfric to demand the dry straw now.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r77",
+   "run": "long-pod/v4b-s5.json",
+   "t": 2497,
+   "A": "Wulfrun",
+   "B": "Bebba",
+   "dialogue": "Wulfrun: Eadburh questioned Aldred hard about miller's grain measurements while Wilfrith saw what happened on the eastern road when the salt cart failed.\nBebba: Eadburh sought truth because her house starves and she owes him debt, yet you never told why they hide wheat now.\nWulfrun: I hold that Aldred is hoarding grain and Wynflaed is hiding their grain from the miller while strangers bring illness.\nBebba: You must listen to Hild now before we meet at her house at six o'clock to find out the truth about the salt cart.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r79",
+   "run": "g6/a-g1-s5.json",
+   "t": 450,
+   "A": "Hereward",
+   "B": "Wulfrun",
+   "dialogue": "Hereward: You saw Frideswide pouring poison in the well at dawn to kill our grain supply.\nWulfrun: Your wife thinks Godwin stole from customers while you hide your own hunger.\nHereward: Wynflaed is already planning how to sell grain for land when winter comes.\nWulfrun: You blame strangers for your fear, but Thorne's cow died because she fed it poorly.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "A": "Aldred",
+   "B": "Hild",
+   "dialogue": "Aldred: Meet me behind the smithy at dusk, away from the others.\nHild: I will be there at dusk, behind the smithy.",
+   "truth": {
+    "agreed": true,
+    "place": "the smithy",
+    "whose": "none",
+    "side": "behind it",
+    "day": "none",
+    "time": "at dusk"
+   },
+   "id": "w1"
+  },
+  {
+   "A": "Edric",
+   "B": "Cuthbert",
+   "dialogue": "Edric: Not here. The pond, after dark.\nCuthbert: After dark at the pond, then.",
+   "truth": {
+    "agreed": true,
+    "place": "the pond",
+    "whose": "none",
+    "side": "at it",
+    "day": "none",
+    "time": "after dark"
+   },
+   "id": "w5"
+  },
+  {
+   "A": "Godwin",
+   "B": "Oswin",
+   "dialogue": "Godwin: Find me at the chapel after mass and I will hear you.\nOswin: After mass, at the chapel. I will.",
+   "truth": {
+    "agreed": true,
+    "place": "the chapel",
+    "whose": "none",
+    "side": "at it",
+    "day": "none",
+    "time": "after mass"
+   },
+   "id": "w9"
+  },
+  {
+   "A": "Leofrun",
+   "B": "Bebba",
+   "dialogue": "Leofrun: Come to my house tonight when the children sleep.\nBebba: I will come to your house tonight.",
+   "truth": {
+    "agreed": true,
+    "place": "a house",
+    "whose": "Leofrun",
+    "side": "at it",
+    "day": "none",
+    "time": "tonight"
+   },
+   "id": "w13"
+  },
+  {
+   "A": "Brihtric",
+   "B": "Ealhswith",
+   "dialogue": "Brihtric: Meet me in the south field this afternoon.\nEalhswith: This afternoon in the south field, yes.",
+   "truth": {
+    "agreed": true,
+    "place": "the south field",
+    "whose": "none",
+    "side": "at it",
+    "day": "none",
+    "time": "in the afternoon"
+   },
+   "id": "w17"
+  },
+  {
+   "A": "Werburh",
+   "B": "Wulfrun",
+   "dialogue": "Werburh: We should talk away from the others. The east end of the road, soon?\nWulfrun: Soon, at the east end of the road. Go ahead and I will follow.",
+   "truth": {
+    "agreed": true,
+    "place": "the east end of the road",
+    "whose": "none",
+    "side": "at it",
+    "day": "none",
+    "time": "soon"
+   },
+   "id": "w21"
+  },
+  {
+   "A": "The stranger",
+   "B": "Brihtric",
+   "dialogue": "Stranger: Meet me behind the chapel at midnight.\nBrihtric: Midnight behind the chapel. Very well, I will come.",
+   "truth": {
+    "agreed": true,
+    "place": "the chapel",
+    "whose": "none",
+    "side": "behind it",
+    "day": "none",
+    "time": "at midnight"
+   },
+   "id": "w25"
+  },
+  {
+   "A": "Frideswide",
+   "B": "Wulfhere",
+   "dialogue": "Frideswide: Meet me in front of the hall before dawn.\nWulfhere: Before dawn, in front of the hall.",
+   "truth": {
+    "agreed": true,
+    "place": "the hall",
+    "whose": "none",
+    "side": "in front of it",
+    "day": "none",
+    "time": "before dawn"
+   },
+   "id": "w29"
+  },
+  {
+   "A": "Oswin",
+   "B": "Tostig",
+   "dialogue": "Oswin: Here, in three hours. Bring the tally.\nTostig: Here in three hours. I will bring it.",
+   "truth": {
+    "agreed": true,
+    "place": "here, where they stand",
+    "whose": "none",
+    "side": "at it",
+    "day": "none",
+    "time": "in three hours"
+   },
+   "id": "w33"
+  },
+  {
+   "A": "Edric",
+   "B": "Wynflaed",
+   "dialogue": "Edric: Come to the north field in a week, at dawn, when the frost has lifted.\nWynflaed: In a week at dawn, the north field. I will come.",
+   "truth": {
+    "agreed": true,
+    "place": "the north field",
+    "whose": "none",
+    "side": "at it",
+    "day": "in a week",
+    "time": "at dawn"
+   },
+   "id": "w37"
+  },
+  {
+   "A": "Wulfric",
+   "B": "Hereward",
+   "dialogue": "Wulfric: We cannot speak of the tallies here.\nHereward: Then come to my house tomorrow in the evening.\nWulfric: Tomorrow evening at your house. I will come.",
+   "truth": {
+    "agreed": true,
+    "place": "a house",
+    "whose": "Hereward",
+    "side": "at it",
+    "day": "tomorrow",
+    "time": "in the evening"
+   },
+   "id": "w39"
+  },
+  {
+   "A": "Ealhswith",
+   "B": "Brihtric",
+   "dialogue": "Ealhswith: The west end of the road, in two hours.\nBrihtric: In two hours at the west end of the road. Yes.",
+   "truth": {
+    "agreed": true,
+    "place": "the west end of the road",
+    "whose": "none",
+    "side": "at it",
+    "day": "none",
+    "time": "in two hours"
+   },
+   "id": "w41"
+  },
+  {
+   "A": "The stranger",
+   "B": "Wigmund",
+   "dialogue": "Stranger: I'll be at the pond early in the morning tomorrow. Will you come?\nWigmund: Aye. Tomorrow, early, at the pond.",
+   "truth": {
+    "agreed": true,
+    "place": "the pond",
+    "whose": "none",
+    "side": "at it",
+    "day": "tomorrow",
+    "time": "early in the morning"
+   },
+   "id": "w43"
+  },
+  {
+   "A": "Eadburh",
+   "B": "Werburh",
+   "dialogue": "Eadburh: Let us meet inside the chapel on Friday in the afternoon.\nWerburh: Friday afternoon inside the chapel. Agreed.",
+   "truth": {
+    "agreed": true,
+    "place": "the chapel",
+    "whose": "none",
+    "side": "inside it",
+    "day": "Friday",
+    "time": "in the afternoon"
+   },
+   "id": "w45"
+  },
+  {
+   "A": "The stranger",
+   "B": "Aelfwynn",
+   "dialogue": "Stranger: The fields at dawn, then?\nAelfwynn: At dawn in the fields. I will come, stranger.",
+   "truth": {
+    "agreed": true,
+    "place": "the fields",
+    "whose": "none",
+    "side": "at it",
+    "day": "none",
+    "time": "at dawn"
+   },
+   "id": "w47"
+  },
+  {
+   "A": "Aldred",
+   "B": "Beorn",
+   "dialogue": "Aldred: Meet me behind the smithy at dusk.\nBeorn: I will not. Say it here or not at all.",
+   "truth": {
+    "agreed": false
+   },
+   "why": "refused",
+   "id": "w2"
+  },
+  {
+   "A": "Hild",
+   "B": "Aldred",
+   "dialogue": "Hild: Let us meet at the alehouse and talk it through.\nAldred: Yes, at the alehouse, when there is time.",
+   "truth": {
+    "agreed": false
+   },
+   "why": "a place and no time",
+   "id": "w6"
+  },
+  {
+   "A": "Aelfwynn",
+   "B": "Hereward",
+   "dialogue": "Aelfwynn: I am to meet Godwin at the chapel at midday about the bell.\nHereward: Then ask him why it cracked.",
+   "truth": {
+    "agreed": false
+   },
+   "why": "a meeting with someone else",
+   "id": "w10"
+  },
+  {
+   "A": "Leofrun",
+   "B": "Cuthbert",
+   "dialogue": "Leofrun: Come to my house tonight and we will count it together.\nCuthbert: Your grain is short and you blame me for it.",
+   "truth": {
+    "agreed": false
+   },
+   "why": "asked and not answered",
+   "id": "w14"
+  },
+  {
+   "A": "The stranger",
+   "B": "Cuthbert",
+   "dialogue": "Stranger: Good day, Cuthbert. I am a trader with coin to spend on grain. Meet me at the alehouse at midday and I will buy you ale and we can talk terms. Will you come?\nCuthbert: A man in a blue cloak asking for trade while bandits ride that road is a strange turn of events, especially when your cart did not bring salt yesterday either. You say meet me at midday to drink ale rather than sell grain first; surely the food-rent must be paid before any coin changes hands this Martinmas?\nStranger: Because at midday the alewife is there to witness the coin. That is all. Say yes and I will be at the alehouse at midday with silver for you.\nCuthbert: If that man brings his own gold before taking my bread, then let him come to Hild's door if he wishes; but I will not stand there all day waiting for strangers while the frost bites low.",
+   "truth": {
+    "agreed": false
+   },
+   "why": "not agreed (the lab, 12 Nov)",
+   "id": "w18"
+  },
+  {
+   "A": "Edric",
+   "B": "Wigmund",
+   "dialogue": "Edric: I mean to confront the reeve at midday about the tallies.\nWigmund: Do as you like; I will be in my fields.",
+   "truth": {
+    "agreed": false
+   },
+   "why": "a plan of one, not a meeting",
+   "id": "w22"
+  },
+  {
+   "A": "Frideswide",
+   "B": "Tostig",
+   "dialogue": "Frideswide: Go to the hall at dawn and tell the lord what you saw.\nTostig: I will go to the hall at dawn.",
+   "truth": {
+    "agreed": false
+   },
+   "why": "one sent somewhere alone",
+   "id": "w26"
+  },
+  {
+   "A": "The stranger",
+   "B": "Wigmund",
+   "dialogue": "Stranger: Will you meet me at the pond tonight?\nWigmund: A man who meets strangers by water at night deserves what he gets. No.",
+   "truth": {
+    "agreed": false
+   },
+   "why": "refused",
+   "id": "w30"
+  },
+  {
+   "A": "Hereward",
+   "B": "Leofrun",
+   "dialogue": "Hereward: Meet me at the chapel at dusk.\nLeofrun: The alehouse is warmer. Come there instead.",
+   "truth": {
+    "agreed": false
+   },
+   "why": "countered and not settled",
+   "id": "w34"
+  },
+  {
+   "id": "w49",
+   "A": "Wigmund",
+   "B": "Eadburh",
+   "dialogue": "Wigmund: Bring all who stand with us to the hall at dusk.\nEadburh: At dusk at the hall. I will bring them.",
+   "truth": {
+    "agreed": true,
+    "place": "the hall",
+    "whose": "none",
+    "side": "at it",
+    "day": "none",
+    "time": "at dusk",
+    "others": true
+   }
+  },
+  {
+   "id": "w51",
+   "A": "Tostig",
+   "B": "Beorn",
+   "dialogue": "Tostig: Every household should hear this. The crossroads, tomorrow at dawn.\nBeorn: Tomorrow at dawn at the crossroads. I will tell the others to come.",
+   "truth": {
+    "agreed": true,
+    "place": "the crossroads",
+    "whose": "none",
+    "side": "at it",
+    "day": "tomorrow",
+    "time": "at dawn",
+    "others": true
+   }
+  }
+ ],
+ "held": [
+  {
+   "id": "r2",
+   "run": "diss1-s5.json",
+   "t": 747,
+   "A": "Aelfwynn",
+   "B": "Brihtric",
+   "dialogue": "Aelfwynn: You know Frideswide is usually very forthcoming with information. What do you think she might be hiding this time?\nBrihtric: I don't know, but I think it's foolish to think the steward is responsible for the salt shortage, and Aelfwynn's suggesting she might be withholding information.\nAelfwynn: I've been wondering if Edric's questions about the steward might be connected to something bigger, like a plot by the steward to manipulate the food-rent.\nBrihtric: Edric's questions might be more about watching the steward, and I think I should try to get more out of that stranger who's been seen arguing with the steward.\nAelfwynn: If Edric is watching the steward, maybe we should be watching Edric, to see if we can learn more about what's really going on.\nBrihtric: You're right, we should be careful, and I'll try to get Hild's help to keep an eye on Edric, see if we can catch him in the act.",
+   "old": {
+    "place": "Aelfwynn's house",
+    "at": 1200
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r4",
+   "run": "long-local-crashed/v4b-s5.json",
+   "t": 7590,
+   "A": "Wulfrun",
+   "B": "Aelfwynn",
+   "dialogue": "Wulfrun: You ate my seed while Tostig stays silent about the theft.\nAelfwynn: Wulfric asks me now but you blame Brihtric for hoarding grain.\nWulfrun: I will not listen to lies until you stop feeding your people on waste.\nAelfwynn: The winter hunger is mine and yours, so find food before Martinmas comes.\nWulfrun: You tried to get Aldred to hide grain from the lord's rent due soon.\nAelfwynn: Godgifu spoke of Wulfric secrets but I need grain for the Hale house.",
+   "old": {
+    "place": "Wulfrun's house",
+    "at": 9000
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r6",
+   "run": "pod/voice/v3b-s5.json",
+   "t": 1814,
+   "A": "Werburh",
+   "B": "Hild",
+   "dialogue": "Werburh: I mean to speak with you about the grain, you; I heard you confronted Edric about the missing grain.\nHild: You are right to be concerned, but I am certain that Edric is involved, you; his questions are suspicious.\nWerburh: I don't know, you; I've been thinking Edric might be right to investigate Edric, himself first.\nHild: You are as cautious as I am, but I trust Aelfwynn's judgment, you; she says I was right to confront the miller.\nWerburh: I would not say that, you; the miller is just trying to make up for the ale's weakness.\nHild: You are too quick to blame, you; I'll speak with Aelfwynn again and make sure she knows the truth.",
+   "old": {
+    "place": "Werburh's house",
+    "at": 3240
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r8",
+   "run": "talkev/words-s7.json",
+   "t": 1086,
+   "A": "Aldred",
+   "B": "Hild",
+   "dialogue": "Aldred: I mean to listen to what you have to say, Hild, and join you in finding the truth about the grain.\nHild: You've been questioning Edric about the grain, haven't you? I saw the way you looked at him, with a mixture of curiosity and suspicion.\nAldred: I did ask him about the strange lights in the sky, and he said he was just seeing the good things you've done for us, but I'm not convinced.\nHild: You're too quick to believe Edric, Aldred, and I think you're missing something more important.\nAldred: I am missing something, and that's why I want to talk to you, Hild, to get to the bottom of it together.\nHild: Very well, let's meet at the tavern, but be careful what you say in front of Edric, I don't want him to think I'm plotting against him.",
+   "old": {
+    "place": "the hall",
+    "at": 1800
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r10",
+   "run": "pod/voice/v3b-s17.json",
+   "t": 744,
+   "A": "Aldred",
+   "B": "Wulfstan",
+   "dialogue": "Aldred: I mean to report Wulfgar for contaminating the well, and I'll be honest with Hild, she's the only one I trust to help me, you know the alehouse gossip spreads fast.\nWulfstan: You shouldn't be thinking of reporting Wulfgar, he's just trying to survive, his wheat's ruined and he's struggling to feed his family, just like the rest of us.\nAldred: Surviving isn't the same as intentionally poisoning the well, and if I don't do something, the lord will just take more of our food-rent.\nWulfstan: It's not like that, Aldred, Wulfgar's not trying to harm anyone, he's just desperate, you know what it's like when your own crops fail.\nAldred: I do know, and I'll not be swayed by excuses, but I'll need someone to vouch for me, and Hild's husband, Edric, of the cottages, is a good man to talk to.\nWulfstan: Edric's a good man, but he's also a farmer, he knows what it's like to struggle, maybe we can talk to him and see if he'll support us, but we need to be careful not to spread rumors.",
+   "old": {
+    "place": "Aldred's house",
+    "at": 1800
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r12",
+   "run": "long-local-crashed/v4b-s5.json",
+   "t": 8012,
+   "A": "Wulfric",
+   "B": "Ordgar",
+   "dialogue": "Wulfric: You came asking for grain records but I have nothing to give you. Do not hide your plans while my seed lies in the fields.\nOrdgar: My family stands well and Ealhswith is a suitable match by blood. Brihtric blames me for debts, yet I must resolve this match now.\nWulfric: You keep quiet that Aldred told Bebba to seek help from Wulfric and Eadburic, yet you fear the grain shortage.\nOrdgar: Tostig confronted Wynflaed about his plan while Wulfhere spoke to Eadburh, but I will not let Cuthbert's family ruin the match.",
+   "old": {
+    "place": "Wulfric's house",
+    "at": 9000
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r14",
+   "run": "long-local/v3b-s5.json",
+   "t": 1833,
+   "A": "Hild",
+   "B": "Frideswide",
+   "dialogue": "Hild: I mean to investigate grain loan practices in Ashwick. I have heard it is difficult, but I must know if I can trust the others to keep me in grain.\nFrideswide: You are wise to be cautious, but I must inform you that Lord Wulfhere's steward has always been careful with the grain, and I have counted it twice to ensure accuracy.\nHild: I have heard that you have been doing so, and I must admit that I am curious about how it is done. But I also wonder if there is room for error.\nFrideswide: Room for error is a concern, but I assure you that I have followed the rules and made no mistakes. Still, I have heard that Aelfwynn of the hollow is asking about loan of grain.\nHild: I see, and I must ask, have you spoken to Aelfwynn about this? I find it strange that she would be asking about grain, when she herself has a full store room.\nFrideswide: I have not spoken to Aelfwynn, but I suppose it is possible. However, I have asked Beorn of the fen about the grain, and he has been asking me about the salt shortage.",
+   "old": {
+    "place": "Hild's house",
+    "at": 3240
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r16",
+   "run": "pod/act-s5.json",
+   "t": 2520,
+   "A": "The stranger",
+   "B": "Dunstan",
+   "dialogue": "Dunstan: I've seen Edric talking to Hild at the alehouse too.\nDunstan: I asked him if he'd found out anything interesting from her, but all he said was that she's not happy with some of our villagers' opinions.\nDunstan: What do you make of it?\nStranger: Your words have piqued my interest, good Dunstan, tell me more about Edric's conversation with Hild\nDunstan: Edric seemed quite concerned that Hild was getting flustered during their talk.\nDunstan: He just mentioned that she'd been warning him about something being off with some of the villagers' views, but didn't specify what it was.",
+   "old": {
+    "place": "the alehouse",
+    "at": 2640
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r18",
+   "run": "pod/voice/v3b-s7.json",
+   "t": 2540,
+   "A": "Wulfhere",
+   "B": "Hild",
+   "dialogue": "Wulfhere: I've heard Cuthbert's suspicions about Edric's drinking linked to mill prices need confirmation, and I was wondering if you've noticed anything unusual about the miller's prices this year.\nHild: You mean to watch Edric closely, don't you, Wulfhere? I've noticed the alehouse is almost out of ale, and it's been a struggle to keep up with demand.\nWulfhere: Yes, I want to see if Edric's drinking problems are connected to the miller's prices. Have you had to bail him out of trouble before?\nHild: I have, more than once, and it's been hard on me. But I think there's more to it than just Edric's drinking; the alehouse troubles seem to be affecting everyone.\nWulfhere: That's what I was thinking. Maybe we can find out if the prices are higher than usual. Do you know if the miller has raised his toll this year?\nHild: I didn't hear that from the miller, but Wilfrith Wanderer said it might be because of the poor harvest. I'll try to find out more.",
+   "old": {
+    "place": "Wulfhere's house",
+    "at": 3240
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r20",
+   "run": "pod/voice/v3b-s7.json",
+   "t": 2198,
+   "A": "Aelfwynn",
+   "B": "Godwin",
+   "dialogue": "Aelfwynn: You know well that grain is scarce, and I'll not have it hidden, while the alehouse is struggling to keep up.\nGodwin: I know, and I'll speak to Hild about increasing the supply, but surely it's not just the ale that's the issue, there's something more to it.\nAelfwynn: You've seen the looks Edric's had, when he's been asked about grain, and I'll not have him shirking his duty.\nGodwin: I'll not deny that Edric's been having some trouble, but I think it's more than just his own failings, there's something going on here.\nAelfwynn: You're one to speak, Godwin, with your own troubles with the alehouse, and the miller's toll that's straining us all.\nGodwin: I've done nothing but try to help, and now you're accusing me of drinking too much, when it's Oswin who's the problem?",
+   "old": {
+    "place": "Aelfwynn's house",
+    "at": 3240
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r22",
+   "run": "pod/aims/aims-s13.json",
+   "t": 1101,
+   "A": "Werburh",
+   "B": "Osgyth",
+   "dialogue": "Werburh: You think Wynflaed is just making something of her words, but perhaps she's genuinely considering her perspective.\nOsgyth: You mean to say that I'm blindly following Wynflaed, but I'm trying to see what she has to say.\nWerburh: You are right, and I should listen to Wynflaed's words more closely before judging her intentions.\nOsgyth: You think I'm not thinking for myself, but I am trying to weigh her words against what I know.\nWerburh: You should be cautious of those who are not in our group, who might be spreading dissent and confusion.\nOsgyth: You worry too much, Werburh, about what others might think, but I will take care of myself.",
+   "old": {
+    "place": "Werburh's house",
+    "at": 1800
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r24",
+   "run": "pod/aims/aims-s7.json",
+   "t": 1086,
+   "A": "Ealhswith",
+   "B": "Edric",
+   "dialogue": "Ealhswith: You think you know our brother's dealings better than I, Edric. You always say he's watching me.\nEdric: You know what, Ealhswith, your husband seems to be hiding something for Lord Wulfhere. You're the one who's been asking questions about Edric.\nEalhswith: A husband is supposed to be loyal, not hiding secrets from his wife. I want to know what's going on with the food-rent this year.\nEdric: You're one to talk, Ealhswith, about loyalty and hiding secrets. You're always watching me, wondering if I'm doing what's best for this village.\nEalhswith: I'm watching because I care about our family's well-being, Edric. I'll not be fooled by your silence on this matter.\nEdric: You want me to tell you something, Ealhswith? Fine. I'll tell you that the harvest has been poor, and the village's stores are indeed low.",
+   "old": {
+    "place": "Ealhswith's house",
+    "at": 1800
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r26",
+   "run": "pod/voice/v4b-s21.json",
+   "t": 1783,
+   "A": "Aelfwynn",
+   "B": "Wulfrun",
+   "dialogue": "Aelfwynn: I came to tell you Thorne took Wynflaed grain without paying his share.\nWulfrun: You ask me to blame the lord's man while my own hands say he paid last week.\nAelfwynn: Saethryth counted debts and found Thorne stole, yet Wynflaed lost her wheat too.\nWulfrun: The water tastes of iron and Godgifu gives seed, so Thorne is not paying his share.\nAelfwynn: I mean to accuse him firmly if you will not speak out for the hungry now.\nWulfrun: I mean to listen to what you say about Thorne's secrets before I act against him.",
+   "old": {
+    "place": "Aelfwynn's house",
+    "at": 1800
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r28",
+   "run": "pod/voice/v4b-s17.json",
+   "t": 2213,
+   "A": "Ordgar",
+   "B": "Wulfhere",
+   "dialogue": "Ordgar: I mean to take the salt from you before Martinmas ends because no grain arrived.\nWulfhere: You are right that I took the owed amount since the reeve holds no debt to give more.\nOrdgar: But you know Leofrun asked about the cart and Hild asked about Aldred's ironwork.\nWulfhere: Aldred did not blame me for seeing the shortage though he stood alone against hunger.\nOrdgar: Then I will confront you again if the cart does not arrive by the winter feast.\nWulfhere: Be warned that I mean to have the food-rent from the village whatever they say.",
+   "old": {
+    "place": "Ordgar's house",
+    "at": 2520
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r30",
+   "run": "pod/act-s13.json",
+   "t": 2170,
+   "A": "Aldred",
+   "B": "Wulfhere",
+   "dialogue": "Aldred: You say half the village owes you for services rendered, but I know that with Martinmas just around the corner, I need every penny, and the coin isn't coming. You should be concerned about meeting your own obligations, not pointing fingers at me.\nWulfhere: You're one to talk, Aldred, with your expensive ironwork and constant requests for more coin, I can see why the villagers would be skeptical of your claims.\nAldred: I'll have you know, I've done my fair share for this village, and I won't be lectured by someone who's more concerned with increasing their own wealth than with the well-being of their own people.\nWulfhere: Wealth? You call demanding more coin for your services wealth? I call it greed, and it's not something I'll be tolerating in my household.\nAldred: You're the one who's been hoarding grain, refusing to sell it to the villagers at a fair price, and leaving them to struggle with the harvest. You're not concerned with the well-being of anyone but yourself.\nWulfhere: I'll have you know, I'm taking steps to ensure the harvest is secure, and that includes monitoring the grain supply to prevent theft and ensure the household is provided for.",
+   "old": {
+    "place": "Aldred's house",
+    "at": 3240
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r32",
+   "run": "pod/voice/v3b-s5.json",
+   "t": 2537,
+   "A": "Godgifu",
+   "B": "Ordgar",
+   "dialogue": "Godgifu: You're being stubborn and refusing to listen, you think Eadburh's family is a great help, but we both know that's not true, you.\nOrdgar: You think Eadburh is hiding information, calm and collected, but I've seen her argue with Wulfric about the message, you.\nGodgifu: I want to watch Eadburh, I'll watch her myself if you won't, you have to help me with that, you.\nOrdgar: You're suspicious of Eadburh, but I think you should talk to Eadburh yourself, you know her better than I do, you.\nGodgifu: We need to keep Eadburh from getting too close to Edric's family, you have to help me with that, it's for the village, you.\nOrdgar: I'll keep an eye on Eadburh, but I also think we should look into Edric's family, you know how hungry they are, you.",
+   "old": {
+    "place": "Godgifu's house",
+    "at": 3240
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r34",
+   "run": "pod/act-s21.json",
+   "t": 2532,
+   "A": "Wilfrith",
+   "B": "Aelfwynn",
+   "dialogue": "Wilfrith: I mean to listen to what you say, because I've heard you say you suspect Hereward of the hollow doesn't trust Frideswide.\nAelfwynn: You seem to know more about our village's troubles than you're letting on, but you can't just go around making accusations.\nWilfrith: I wonder if Beorn of the fen is being truthful with Brihtric of the ash farm about Frideswide's activities.\nAelfwynn: I've been wondering if there's more to the blight that hit Wynflaed's farm than just bad luck.\nWilfrith: I mean to ask how you are, because I've heard you're not your usual self, and I want to know what's wrong.\nAelfwynn: You're not going to give me the easy answers I'm looking for, are you, Wilfrith?",
+   "old": {
+    "place": "Wilfrith's house",
+    "at": 3240
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r36",
+   "run": "pod/cmp/cmp-3b-s21.json",
+   "t": 1803,
+   "A": "Werburh",
+   "B": "Edric",
+   "dialogue": "Werburh: You've been asking villagers about their concerns and it's getting to be too much, it's too much to bear.\nEdric: You mean, it's too much for you to bear, not for the villagers?\nWerburh: No, you, it's not fair. You're the one with the wealth and the family.\nEdric: You want me to use my wealth and family to listen to villagers? That's not how it works.\nWerburh: You would rather I went to you again with nothing to say, instead of listening to the ones who are truly struggling.\nEdric: You're not the only one who cares, Werburh, and I'll listen to the villagers' concerns.",
+   "old": {
+    "place": "Werburh's house",
+    "at": 3240
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r38",
+   "run": "pod/voice/v3b-s7.json",
+   "t": 1809,
+   "A": "Wynflaed",
+   "B": "Eadburh",
+   "dialogue": "Wynflaed: You are not going to hide the truth, Eadburh, about the grain shortage and the miller's toll. You are going to tell me what is true.\nEadburh: You think the miller is taking in more grain than usual, but I saw the barley in the low fields blighted, not just our poor harvest.\nWynflaed: I saw the ale barrel being full, Eadburh, and I know that Hild's alehouse is nearly empty, so the miller's toll is eating into what little we have.\nEadburh: You don't know what it's like to have to pay the toll, Wynflaed, with our family short of food and the traders to blame.\nWynflaed: I know you are desperate, Eadburh, but I will not take your word without proof. I need to know if the traders are taking advantage of us.\nEadburh: You want proof? I'll give you proof, Wynflaed: I'll give you the grain if you help me get it from the miller, and we can work together to find a solution.",
+   "old": {
+    "place": "Wynflaed's house",
+    "at": 3240
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r40",
+   "run": "long-pod/v3b-s5.json",
+   "t": 2551,
+   "A": "Dunstan",
+   "B": "Godwin",
+   "dialogue": "Dunstan: You have heard from Tostig that Werburh is asking Lord Edric about something, but I'm not sure what it is.\nGodwin: I was just talking to Tostig about it, and he said that Werburh is asking Lord Edric about grain stores.\nDunstan: You know as well as I do that the miller is trying to make more gold, and that's likely part of the problem.\nGodwin: But I think Werburh is right to be concerned, just as I am, about Lord Edric's intentions.\nDunstan: I'll go to your house and ask you gently, but I must ask you, do you think Werburh values your counsel because Lord Edric is trustworthy?\nGodwin: You know as well as I do that Lord Edric is a good man, and I'm sure Werburh does value my counsel, despite what others may say.",
+   "old": {
+    "place": "Godwin's house",
+    "at": 2640
+   },
+   "from": "booked",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r42",
+   "run": "g6/off-g1-s5.json",
+   "t": 1452,
+   "A": "Ordgar",
+   "B": "Dunstan",
+   "dialogue": "Ordgar: You must bring Wigmund the salt cart now to show Lord Wulfhere before Martinmas.\nDunstan: I keep quiet about you confronting Wigmund since my wife fears hunger tonight.\nOrdgar: Beorn of the fen and I plan to report Frideswide for hiding grain until spring comes.\nDunstan: Cuthbert warned neighbors of winter danger but I trust Lord Wulfhere above all.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r44",
+   "run": "l10/a-s13.json",
+   "t": 6130,
+   "A": "Godwin",
+   "B": "Ceolwulf",
+   "dialogue": "Godwin: I mean to stop you from stealing grain for your hall while others starve tonight.\nCeolwulf: You lie about my theft and fear the lord will take our store empty.\nGodwin: Brihtric killed Frideswide so you stole seed and sold it to traders.\nCeolwulf: Wynflaed farms blighted land yet owes more grain than your records show.\nGodwin: Godgifu saw me keep the store full while you moved grain to Wulfhere's hall.\nCeolwulf: I fear starvation if you do not confess why you judged yourself guilty today.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r46",
+   "run": "pod/voice/v4b-s5.json",
+   "t": 2327,
+   "A": "Werburh",
+   "B": "Bebba",
+   "dialogue": "Werburh: You heard Tostig blame Edric for missing rent though no thief stole the grain.\nBebba: I suspect Eadburh lies about the iron taste while you drink poisoned ale yourself.\nWerburh: Aldred sees the truth that Wigmund confronts Tostig about harvest strategy.\nBebba: You are short of coin and trust, yet Edric pours poison like a thief at dawn.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r48",
+   "run": "g6/a-g1-s13.json",
+   "t": 3873,
+   "A": "Hereward",
+   "B": "Bebba",
+   "dialogue": "Hereward: I know Osgyth burned Wulfric's books while he slept at Bladepoint and now I must stop Hild's plan.\nBebba: You fear my blade forced Saethryth to speak the truth about those pages and the grain we lack.\nHereward: True Hereward demands Werburh answer for Godgifu's bread or she will be burned tonight.\nBebba: I guard the lady now and will not let Eadburh keep her books if Wigmund has stolen them.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r50",
+   "run": "long-local-crashed/v4b-s5.json",
+   "t": 8389,
+   "A": "Bebba",
+   "B": "Aldred",
+   "dialogue": "Bebba: Wulfric hoards grain while Dunstan starves and you hide seed in marshes.\nAldred: I gave my store to her peace but she blames me for theft at the mill.\nBebba: You stole from everyone now and I must find allies before winter comes.\nAldred: Beorn saw you confront Wulfric so we count the store together tonight.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r52",
+   "run": "pod/voice/v4b-s5.json",
+   "t": 736,
+   "A": "Aelfwynn",
+   "B": "Cuthbert",
+   "dialogue": "Aelfwynn: Wynflaed says her wheat is ruined and I fear we will have no grain for Martinmas rent.\nCuthbert: Edric of the cottages poisoned the well at dawn while you were sleeping.\nAelfwynn: I know nothing of poison but only that my own store is gone and the road is unsafe.\nCuthbert: Then let us both blame Edric who steals grain from wells and lords alike.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r54",
+   "run": "long-local-crashed/v4b-s5.json",
+   "t": 8293,
+   "A": "Leofrun",
+   "B": "Cuthbert",
+   "dialogue": "Leofrun: You came here with me to confront Ordgar while he hides debts from Wynflaed.\nCuthbert: You seek a match for Ealhswith but I am angry that Godgifu stole grain.\nLeofrun: Tostig asked about loans while Beorn watched Wulfric closely at dawn.\nCuthbert: You want to marry Ordgar yet he lacks seed and refuses my plan.\nLeofrun: My husband saw Wulfhere asking me about your rule over the reed-beds.\nCuthbert: Godgifu confronted Tostig while I kept quiet that you sought help from me.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r56",
+   "run": "l10/b-s5.json",
+   "t": 4028,
+   "A": "Hild",
+   "B": "Aldred",
+   "dialogue": "Hild: You made Frideswide take seven bushels from Edric, and now she guards her store while I go hungry.\nAldred: Yes you did, but you must help me seize the grain she hides before winter comes.\nHild: We will attack her guard tonight to force her hand, just as you forced mine last night.\nAldred: Go with me then, for she owes us both grain and we need it to feed our hells.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r58",
+   "run": "g6/off-g1-s5.json",
+   "t": 3820,
+   "A": "Oswin",
+   "B": "Bebba",
+   "dialogue": "Oswin: Wigmund accused Frideswide of lying while you joined Hereward to confront her at midday.\nBebba: You saw Dunstan stand against Frideswide's plan to make me answer for the threat she made.\nOswin: The salt cart tastes iron and people wonder if Frideswide hides grain until Martinmas.\nBebba: I watched Frideswide become steward at Bladepoint while you wondered if Wulfhere lied about blight.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r60",
+   "run": "onemodel/eb-s5.json",
+   "t": 7587,
+   "A": "Ordgar",
+   "B": "Wulfric",
+   "dialogue": "Ordgar: You took grain from the store while Aldred slept and you lied to him about the wild hogs.\nWulfric: I am unwed with children to feed and the tallies do not add up because someone has been taking grain from the store.\nOrdgar: You bear my grudge for confronting you about the stolen grain and coin at dawn.\nWulfric: Bebba Dunstan's wife wants me to defend Hild against false accusation and I must make Edric of the cottages answer for threatening me.\nOrdgar: True Wulfric must choose between joining me at a dangerous location or having your property destroyed by animals.\nWulfric: Hild must produce proof of Aldred's innocence before the reeve and I will ask them to join me in this plan.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r62",
+   "run": "long-local-crashed/v4b-s5.json",
+   "t": 5486,
+   "A": "Hild",
+   "B": "Hereward",
+   "dialogue": "Hild: You saw Wynflaed ask Aldred about grain while he knows nothing of her hunger.\nHereward: I fear she plans to steal from the villagers like you think Aelfwynn suspects.\nHild: Tostig confronted her just now, yet you drink while Godwin asks her secrets.\nHereward: Wynflaed must stop or we go hungry, so Wulfric and I settle debts at dawn.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r64",
+   "run": "l10/b-s5.json",
+   "t": 3991,
+   "A": "Ordgar",
+   "B": "Bebba",
+   "dialogue": "Ordgar: You went with Leofrun to take grain from Ealhswith while I went alone to save Brihtric's food.\nBebba: You saw Godgifu confront Hereward about stolen seed and you did not speak up then.\nOrdgar: I mean to keep Brihtric's grain safe tonight before the frost destroys it.\nBebba: I demand that Frideswide pay for the poisoned well she made to starve us.\nOrdgar: Wynflaed forces people into debt while I steal from Beorn because hunger takes first place.\nBebba: You force Ordgar to give grain and you take what is not yours with a hammer blow.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r66",
+   "run": "g6/off-g1-s13.json",
+   "t": 1829,
+   "A": "Godgifu",
+   "B": "Saethryth",
+   "dialogue": "Godgifu: You let Ceolwulf steal grain to hide your debt while you kept silent.\nSaethryth: You came to me only to accuse the ledger of lies that do not add up.\nGodgifu: Brihtric is right to stand against Edric's plan to threaten him with fire.\nSaethryth: Oswin hides gold and Wigmund threatens Beorn while you speak plainly.\nGodgifu: You must admit Wigmund is wrong before I denounce his starving plan.\nSaethryth: I will watch over my husband and people until the storm passes tonight.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r68",
+   "run": "g6/a-g1-s13.json",
+   "t": 1152,
+   "A": "Oswin",
+   "B": "Godwin",
+   "dialogue": "Oswin: You saw how Leofrun threatened us with a blade while we could not prove her grain shortage.\nGodwin: She lies saying Oswin refuses proof when only you can show the stolen books from Beorn.\nOswin: The merchants took your seed and now Godgifu blames her for drunkenness instead of sharing.\nGodwin: True Werburh made Godgifu steal Wulfrun's book, yet Osgyth burns these records tonight.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r70",
+   "run": "g6/off-g1-s5.json",
+   "t": 5539,
+   "A": "Edric",
+   "B": "Hereward",
+   "dialogue": "Edric: You saw Frideswide pour poison in the well at dawn while Wynflaed demanded grain rent.\nHereward: You hold I must sleep through pain since our household starves within eight days.\nEdric: You blame Godwin for telling Beorn the blight came from him alone yet you hid your wife's share.\nHereward: You suspect Wulfrun paid false rent because Brihtric watched me confront Hereward about the lie.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r72",
+   "run": "pod/voice/v4b-s5.json",
+   "t": 758,
+   "A": "Tostig",
+   "B": "Edric",
+   "dialogue": "Tostig: You were at the mill when the salt cart did not arrive and Edric poured poison in the well at dawn like a thief.\nEdric: The well tastes of iron but I guard my grain so Wigmund should not blame me for what you plan.\nTostig: Your sister and that man from the marsh argued in your back room about grain while Godwin asked about my plan.\nEdric: My plan stands against yours to pay the food-rent and I will stop you from confronting me here.\nTostig: You are short of grain and hunger makes you wrong, so I mean to take you to the square now.\nEdric: You are getting on in years but your words are heavy, yet I will meet Godwin at my house this morning.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r74",
+   "run": "onemodel/eb-s5.json",
+   "t": 6860,
+   "A": "Wilfrith",
+   "B": "Eadburh",
+   "dialogue": "Wilfrith: You killed Godwin the priest because you saw Wulfric's debt on the tally.\nEadburh: You threatened me twice when I did nothing wrong to Oswin tonight.\nWilfrith: You must answer for harming Godwin since he saw your own ledger proof.\nEadburh: You will pay for threatening me if you seek Wigmund of the reed-beds.\nWilfrith: You killed Godwin the priest because you saw Wulfric's debt on the tally.\nEadburh: You will pay for threatening me if you seek Wigmund of the reed-beds.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r76",
+   "run": "l10/a-s13.json",
+   "t": 2435,
+   "A": "Wulfhere",
+   "B": "Ceolwulf",
+   "dialogue": "Wulfhere: You set my grain price but I stole from the store for my hall last night.\nCeolwulf: You ordered me to take your word yet you are short of all food yourself.\nWulfhere: Osgyth told me Dunstan hides salt and she will make you answer tonight.\nCeolwulf: She saw Brihtric kill your wife so you must stop taking my grain now.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r78",
+   "run": "pod/voice/v4b-s5.json",
+   "t": 992,
+   "A": "Oswin",
+   "B": "Ealhswith",
+   "dialogue": "Oswin: Tostig says he wants me to pay the rent, but I think Edric is stealing from us all.\nEalhswith: Edric guards his grain while you wait for winter, yet he drinks poisoned ale at dawn.\nOswin: You speak of poison when my well tastes iron and we fear no one will have enough bread.\nEalhswith: Tostig and I plan to confront him in the square; Werburh's silver is gone because of traders.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "id": "r80",
+   "run": "l10/a-s13.json",
+   "t": 2533,
+   "A": "Hild",
+   "B": "Wulfhere",
+   "dialogue": "Hild: You made me silent at Bladepoint while you demanded grain from the lord and I am hungry now.\nWulfhere: Ceolwulf took my word on the price and I mean to have the food-rent paid whatever they say.\nHild: Hereswith killed Edric and Wynflaed is being falsely blamed for the blight that starves us.\nWulfhere: You are short of grain and Brihtric stole from the communal store while you brew ale.\nHild: I mean to confront Wulfhere at midday to demand he hear the tale of Dunstan's brother.\nWulfhere: Aldred must go to Ceolwulf now to collect the grain that the harvest failed to give.",
+   "old": null,
+   "from": "words",
+   "truth": {
+    "agreed": false
+   }
+  },
+  {
+   "A": "Wynflaed",
+   "B": "Aelfwynn",
+   "dialogue": "Wynflaed: Come to the well tomorrow at dawn and we will speak of the grain.\nAelfwynn: Tomorrow at dawn, at the well. I will come.",
+   "truth": {
+    "agreed": true,
+    "place": "the well",
+    "whose": "none",
+    "side": "at it",
+    "day": "tomorrow",
+    "time": "at dawn"
+   },
+   "id": "w3"
+  },
+  {
+   "A": "Hereward",
+   "B": "Wulfric",
+   "dialogue": "Hereward: Let us settle this at the hall on Thursday at midday.\nWulfric: Thursday at midday at the hall. Agreed.",
+   "truth": {
+    "agreed": true,
+    "place": "the hall",
+    "whose": "none",
+    "side": "at it",
+    "day": "Thursday",
+    "time": "at midday"
+   },
+   "id": "w7"
+  },
+  {
+   "A": "Tostig",
+   "B": "Beorn",
+   "dialogue": "Tostig: Meet me at the crossroads in two days, early in the morning.\nBeorn: In two days then, early, at the crossroads.",
+   "truth": {
+    "agreed": true,
+    "place": "the crossroads",
+    "whose": "none",
+    "side": "at it",
+    "day": "in two days",
+    "time": "early in the morning"
+   },
+   "id": "w11"
+  },
+  {
+   "A": "Dunstan",
+   "B": "Ordgar",
+   "dialogue": "Dunstan: I will be north of the hall at dawn. Come alone.\nOrdgar: North of the hall at dawn. I will come alone.",
+   "truth": {
+    "agreed": true,
+    "place": "the hall",
+    "whose": "none",
+    "side": "north of it",
+    "day": "none",
+    "time": "at dawn"
+   },
+   "id": "w15"
+  },
+  {
+   "A": "Wigmund",
+   "B": "Eadburh",
+   "dialogue": "Wigmund: Come to Aldred's house in the evening, he will hear us both.\nEadburh: Aldred's house in the evening. I will be there.",
+   "truth": {
+    "agreed": true,
+    "place": "a house",
+    "whose": "Aldred",
+    "side": "at it",
+    "day": "none",
+    "time": "in the evening"
+   },
+   "id": "w19"
+  },
+  {
+   "A": "The stranger",
+   "B": "Hild",
+   "dialogue": "Stranger: Will you meet me at the alehouse at midday tomorrow?\nHild: Tomorrow at midday at the alehouse. I will be there, stranger.",
+   "truth": {
+    "agreed": true,
+    "place": "the alehouse",
+    "whose": "none",
+    "side": "at it",
+    "day": "tomorrow",
+    "time": "at midday"
+   },
+   "id": "w23"
+  },
+  {
+   "A": "The stranger",
+   "B": "Cuthbert",
+   "dialogue": "Cuthbert: Come to my house on Sunday in the morning and bring your coin.\nStranger: Sunday morning at your house. I will come.",
+   "truth": {
+    "agreed": true,
+    "place": "a house",
+    "whose": "Cuthbert",
+    "side": "at it",
+    "day": "Sunday",
+    "time": "in the morning"
+   },
+   "id": "w27"
+  },
+  {
+   "A": "Godgifu",
+   "B": "Aelfwynn",
+   "dialogue": "Godgifu: At Martinmas, at midday, come to the chapel and we will settle the debt.\nAelfwynn: At Martinmas at midday in the chapel. So be it.",
+   "truth": {
+    "agreed": true,
+    "place": "the chapel",
+    "whose": "none",
+    "side": "at it",
+    "day": "Martinmas",
+    "time": "at midday"
+   },
+   "id": "w31"
+  },
+  {
+   "A": "Hild",
+   "B": "Aldred",
+   "dialogue": "Hild: I will wait west of the alehouse in the evening.\nAldred: West of the alehouse in the evening. I will find you there.",
+   "truth": {
+    "agreed": true,
+    "place": "the alehouse",
+    "whose": "none",
+    "side": "west of it",
+    "day": "none",
+    "time": "in the evening"
+   },
+   "id": "w35"
+  },
+  {
+   "A": "Beorn",
+   "B": "Leofrun",
+   "dialogue": "Beorn: The well. Right now. I have something to show you.\nLeofrun: Then let us go to the well now.",
+   "truth": {
+    "agreed": true,
+    "place": "the well",
+    "whose": "none",
+    "side": "at it",
+    "day": "none",
+    "time": "right now"
+   },
+   "id": "w38"
+  },
+  {
+   "A": "Aelfwynn",
+   "B": "Godwin",
+   "dialogue": "Aelfwynn: Meet me south of the chapel on Saturday at dusk.\nGodwin: Saturday at dusk, south of the chapel. God willing I will be there.",
+   "truth": {
+    "agreed": true,
+    "place": "the chapel",
+    "whose": "none",
+    "side": "south of it",
+    "day": "Saturday",
+    "time": "at dusk"
+   },
+   "id": "w40"
+  },
+  {
+   "A": "Bebba",
+   "B": "Dunstan",
+   "dialogue": "Bebba: Come to the smithy in three days at midday; Aldred will have the blade ready.\nDunstan: In three days at midday at the smithy. I will come with you.",
+   "truth": {
+    "agreed": true,
+    "place": "the smithy",
+    "whose": "none",
+    "side": "at it",
+    "day": "in three days",
+    "time": "at midday"
+   },
+   "id": "w42"
+  },
+  {
+   "A": "Ordgar",
+   "B": "Cuthbert",
+   "dialogue": "Ordgar: Behind Edric's house, after dark. We will see what he hides.\nCuthbert: Behind Edric's house after dark. I will be there.",
+   "truth": {
+    "agreed": true,
+    "place": "a house",
+    "whose": "Edric",
+    "side": "behind it",
+    "day": "none",
+    "time": "after dark"
+   },
+   "id": "w44"
+  },
+  {
+   "A": "Tostig",
+   "B": "Wulfrun",
+   "dialogue": "Tostig: Meet me east of the smithy within the hour.\nWulfrun: Within the hour, east of the smithy. I am coming.",
+   "truth": {
+    "agreed": true,
+    "place": "the smithy",
+    "whose": "none",
+    "side": "east of it",
+    "day": "none",
+    "time": "within the hour"
+   },
+   "id": "w46"
+  },
+  {
+   "A": "Hereward",
+   "B": "Bebba",
+   "dialogue": "Hereward: Come to the hall late at night, when the steward sleeps.\nBebba: Late at night at the hall. I will come.",
+   "truth": {
+    "agreed": true,
+    "place": "the hall",
+    "whose": "none",
+    "side": "at it",
+    "day": "none",
+    "time": "late at night"
+   },
+   "id": "w48"
+  },
+  {
+   "A": "Wynflaed",
+   "B": "Godgifu",
+   "dialogue": "Wynflaed: We should talk again soon about the seed.\nGodgifu: Aye, I will see you around the village.",
+   "truth": {
+    "agreed": false
+   },
+   "why": "vague",
+   "id": "w4"
+  },
+  {
+   "A": "Tostig",
+   "B": "Edric",
+   "dialogue": "Tostig: I will find you tomorrow at dawn and have my answer.\nEdric: Tomorrow at dawn then. You will have it.",
+   "truth": {
+    "agreed": false
+   },
+   "why": "a time and no place",
+   "id": "w8"
+  },
+  {
+   "A": "Ordgar",
+   "B": "Wulfric",
+   "dialogue": "Ordgar: We met at the well at dawn yesterday and you said nothing of the store.\nWulfric: I said what I knew.",
+   "truth": {
+    "agreed": false
+   },
+   "why": "a meeting already past",
+   "id": "w12"
+  },
+  {
+   "A": "The stranger",
+   "B": "Brihtric",
+   "dialogue": "Stranger: Brihtric, I have news about the stolen grain, but not here in the open. Will you meet me at the chapel soon?\nBrihtric: The thief of my brother's corn shall speak to his lord when he is caught red-handed on some road by daybreak; I will not hide from you like the woman in the hall who guards secrets for Wulfhere.\nStranger: Then no hiding. Come with me to the chapel soon and I will tell you who took it. Do you agree to meet me there?\nBrihtric: I will not walk to the chapel unless I see him taking grain from my own fields by daybreak; tell me who took it before we meet.",
+   "truth": {
+    "agreed": false
+   },
+   "why": "refused (the lab, 12 Nov)",
+   "id": "w16"
+  },
+  {
+   "A": "The stranger",
+   "B": "Aelfwynn",
+   "dialogue": "Stranger: Aelfwynn, I saw who took the five bushels from the Reeve's store. I will tell you, but only you. Meet me at the well this evening?\nAelfwynn: I did not take anything that belonged to Wulfric of the reeve's croft; if he took five bushels from his own store then why should I be blamed?\nStranger: No one blames you. I only want to talk in private. Will you meet me at the well this evening, yes or no?\nAelfwynn: It is cold for evening at the well when there should be frost yet no one has come to see Osric play in it; if I am put out then perhaps we shall part ways here.",
+   "truth": {
+    "agreed": false
+   },
+   "why": "not agreed (the lab, 12 Nov)",
+   "id": "w20"
+  },
+  {
+   "A": "Godwin",
+   "B": "Dunstan",
+   "dialogue": "Godwin: Were you at the chapel after mass on Sunday?\nDunstan: I was at home with my wife.",
+   "truth": {
+    "agreed": false
+   },
+   "why": "a question about the past",
+   "id": "w24"
+  },
+  {
+   "A": "Bebba",
+   "B": "Ealhswith",
+   "dialogue": "Bebba: Meet me at the well at midday?\nEalhswith: I cannot say. Ask me tomorrow.",
+   "truth": {
+    "agreed": false
+   },
+   "why": "put off",
+   "id": "w28"
+  },
+  {
+   "A": "Aldred",
+   "B": "Oswin",
+   "dialogue": "Aldred: Come to the smithy sometime and I will mend it.\nOswin: I will, when the harvest is in.",
+   "truth": {
+    "agreed": false
+   },
+   "why": "no set time",
+   "id": "w32"
+  },
+  {
+   "A": "Wulfric",
+   "B": "Beorn",
+   "dialogue": "Wulfric: I will be at the hall tomorrow counting the rent.\nBeorn: And I in my fields, while there is light.",
+   "truth": {
+    "agreed": false
+   },
+   "why": "each about their own day",
+   "id": "w36"
+  },
+  {
+   "id": "w50",
+   "A": "Hild",
+   "B": "Aldred",
+   "dialogue": "Hild: Tell everyone: the alehouse, tomorrow at midday, about the rent.\nAldred: Tomorrow at midday at the alehouse. I will spread the word.",
+   "truth": {
+    "agreed": true,
+    "place": "the alehouse",
+    "whose": "none",
+    "side": "at it",
+    "day": "tomorrow",
+    "time": "at midday",
+    "others": true
+   }
+  },
+  {
+   "id": "w52",
+   "A": "The stranger",
+   "B": "Godwin",
+   "dialogue": "Stranger: Call the whole village to the chapel after mass.\nGodwin: After mass in the chapel, all of them. I will call them.",
+   "truth": {
+    "agreed": true,
+    "place": "the chapel",
+    "whose": "none",
+    "side": "at it",
+    "day": "none",
+    "time": "after mass",
+    "others": true
+   }
+  }
+ ]
+}

@@ -8,7 +8,7 @@
 # use the Claude key and the card through it); your phone reaches it over Tailscale from any network.
 import http.server, json, os, subprocess, sys, threading, urllib.request
 
-OLLAMA = 'http://127.0.0.1:11434/api/'
+OLLAMA = os.environ.get('OLLAMA_URL', 'http://127.0.0.1:11434').rstrip('/') + '/api/'   # (12 Nov: OLLAMA_URL, for a server on another port: lab.sh)
 PASSED = {'/ollama/api/chat', '/ollama/api/embed'}   # only these two Ollama endpoints are passed through
 MAX_BODY = 1_000_000
 # The lab in use: each model call it passes through stamps this file, and ashwick-gpu holds new GPU jobs while it's fresh

@@ -12,7 +12,7 @@
 //    refused to pay"); who may rightly command stays belief. The same for villagers and the player: after the lord is driven
 //    out, anyone may start giving orders, and the village decides whether to obey.
 // Every number here is a PLACEHOLDER (Uri owns them).
-import { DEEDS, MIND, mindOf, deedDone, remember, nudge, spreadEvent, when } from './minds.js';
+import { DEEDS, MIND, mindOf, deedDone, remember, nudge, spreadEvent, when, decide } from './minds.js';
 import { setFact, carry } from './facts.js';
 import { record, know } from './ledger.js';
 import { makeRng, hashSeed } from './rng.js';
@@ -23,7 +23,7 @@ export const AUTH = {
   on: true,
   // compliance at bladepoint: logistic(k · (force − nerve − mid)); force from the threatener's health and their plot-fellows
   // close by, nerve from the target's steadiness, grievance and health (PLACEHOLDER)
-  threat: { k: 6, mid: 0.1, ally: 0.25, pcForce: 0.6 },
+  threat: { k: 6, mid: 0.1, ally: 0.25, pcForce: 0.6, by: 'character' },   // by: who decides whether one threatened gives way: 'character' (asked, in character: giveWay) | 'dice' (the chance below, as until 12 Nov)
   grainShare: 0.5,        // of the target's store, handed over at bladepoint (PLACEHOLDER)
   grudgeDrive: 0.35,      // how hard one threat pushes the victim toward making the threatener answer; each more adds this (PLACEHOLDER)
   // obeying an order under a power held by someone who isn't the lord: logistic(k · (loyalty·w + law·w + fear − mid)) (PLACEHOLDER)
@@ -151,12 +151,28 @@ const demandOf = text => Object.keys(DEMAND).find(k => DEMAND[k].test(text || ''
 // can't be made to. What a threat to a child means to their kin is theirs to make of it: a threat is a harm, which kin hear of at
 // once (ledger.js), and they believe, plan and act on it as on anything else (no rule routes the demand to them)
 const canGive = (sim, id) => id !== 'player' && sim.agents[id]?.role !== 'child' && (!sim.food || !!houseOf(sim, id));   // (no food in the run: no stores to check)
-// threaten: by (a villager's id or 'player') makes to comply, or not. Returns { yes, kind, text }
-export function threaten(sim, by, to, demand) {
+// (12 Nov; the thesis: "a character's choice belongs to that character... a dice roll doesn't decide it, and neither does a
+// force-against-nerve formula"; Uri on threats: "the math and model together") whether one with a blade at them gives way is theirs:
+// they are asked, in character (minds.js decide: their temperament, memory and mood), and the math is what they are told of the
+// moment, as plain facts: how the two compare in strength, who stands near, their own hurts. Returns yes or no; null where the
+// dice still stand (the stranger threatened, a child, AUTH.threat.by 'dice')
+export async function giveWay(sim, by, to, demand, opts = {}) {
+  const y = sim.agents[to]; if (AUTH.threat.by !== 'character' || to === 'player' || !y || y.role === 'child') return null;
+  const gap = force(sim, by) - nerve(sim, to), what = demand.replace(/^(to |that )/i, '').replace(/\.$/, '');
+  const plot = by !== 'player' && mindOf(sim, by).goal?.plot, pl = plot && sim.plots?.find(x => x.id === plot), a = by === 'player' ? null : sim.agents[by];
+  const withThem = pl && a ? Object.keys(pl.members).map(Number).filter(k => k !== by && !sim.agents[k].gone && Math.hypot(sim.agents[k].x - a.x, sim.agents[k].y - a.y) < 8).length : 0;
+  const facts = [gap > 0.25 ? 'They look much the stronger.' : gap > 0 ? 'They look the stronger.' : gap > -0.25 ? 'You look about a match for them.' : 'You think you could stand against them.',
+    withThem ? `${withThem} of theirs stand${withThem === 1 ? 's' : ''} near.` : 'They are alone.', (y.hp ?? 10) < 5 ? 'You are hurt already.' : ''].filter(Boolean).join(' ');
+  const d = await decide(sim, y, `${name(sim, by)} holds a blade to you and demands that you ${what}. ${facts} Do you give way and do it?`, opts);
+  return d.yes;
+}
+// threaten: by (a villager's id or 'player') makes to comply, or not. Returns { yes, kind, text }. given: the answer of the one
+// threatened (giveWay), where they were asked; else the chance decides
+export function threaten(sim, by, to, demand, given = null) {
   const kind = demandOf(demand), X = name(sim, by), Y = name(sim, to), what = demand.replace(/^(to |that )/i, '').replace(/\.$/, '');
   if (kind === 'grain' && !canGive(sim, to)) { grudge(sim, to, by, `threatened you at bladepoint to ${what}`); return { yes: false, kind, text: `${X} threatened ${Y} at bladepoint to ${what}, but it was not ${Y}'s to give` }; }
   const p = complyChance(sim, by, to);
-  const yes = makeRng(hashSeed(sim.seed, `threat ${by} ${to} ${sim.t}`)).chance(p);
+  const yes = given ?? makeRng(hashSeed(sim.seed, `threat ${by} ${to} ${sim.t}`)).chance(p);
   let text = yes ? `${X} made ${Y}, at bladepoint, ${what}` : `${Y} would not ${what}, though ${X} threatened them at bladepoint`;
   if (yes && kind === 'grain') {
     const from = houseOf(sim, to), into = by === 'player' ? null : houseOf(sim, by);
@@ -242,9 +258,9 @@ export function registerAuthority(sim) {
   setupPowers(sim);
   Object.assign(DEEDS, {
     threaten: { text: 'force {person} at knifepoint to {about} (hand over grain, keep quiet, or obey you): they may give way or stand firm', target: 'person', harms: true,
-      begin(sim, id, st) {
+      async begin(sim, id, st) {
         if (st.person == null || sim.agents[st.person]?.gone) return;
-        const r = threaten(sim, id, st.person, st.about || st.text || 'do as told');
+        const dem = st.about || st.text || 'do as told', r = threaten(sim, id, st.person, dem, await giveWay(sim, id, st.person, dem, { seed: sim.seed }).catch(() => null));
         const seen = nearby(sim, id, st.person);
         const e = deedDone(sim, id, { text: r.text, did: [id], to: [st.person], saw: seen, result: r.yes ? 'complied' : 'refused' });
         if (r.yes && r.kind === 'quiet') silence(sim, st.person, id, e, st.about || st.text);
@@ -286,7 +302,7 @@ export const powersText = sim => Object.entries(sim.powers || {}).map(([k, p]) =
 // headless player (play.js) and the lab's chat (main.js)
 export async function playerForce(sim, id, kind, text) {
   const a = sim.agents[id];
-  const r = kind === 'threaten' ? threaten(sim, 'player', id, text) : await command(sim, 'player', id, text);
+  const r = kind === 'threaten' ? threaten(sim, 'player', id, text, await giveWay(sim, 'player', id, text, { seed: sim.seed }).catch(() => null)) : await command(sim, 'player', id, text);
   const seen = sim.agents.filter(o => !o.gone && o.id !== id && Math.hypot(o.x - a.x, o.y - a.y) < 6).map(o => o.id);
   // (as a villager's deed, minds.js deedDone: kin hear of a harm at once, and it is news, a belief like any other; what they make of
   // it is theirs)

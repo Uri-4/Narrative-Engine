@@ -674,7 +674,7 @@ export async function voice(sim, cat, enc) {
 // what the two in a talk agreed between themselves, as fixed choices (who gives, who gets, what, what in return), the words where
 // it was agreed copied and checked in code. Noted only here (rec.agreement, sim.agreements); the world takes it up elsewhere.
 // (A free-text line in the claims extraction got who gave and who got backwards, and made up promises: tests/extractor/agreements.mjs)
-export const THINGS = ['coin', 'grain', 'land', 'a house', "writing a house in the steward's book", 'marriage', 'easing a debt or a rent', "carrying out one of the lord's powers at someone's word", 'keeping quiet', 'a task or a favour', 'nothing'];   // (easing a rent: read as 'a house' in the Haiku run)
+export const THINGS = ['coin', 'grain', 'meat', 'land', 'a house', "writing a house in the steward's book", 'marriage', 'easing a debt or a rent', "carrying out one of the lord's powers at someone's word", 'keeping quiet', 'a task or a favour', 'nothing'];   // (easing a rent: read as 'a house' in the Haiku run)
 export async function readAgreement(sim, rec, opts = {}) {
   const said = rec.agreeText, now = said?.now ?? rec.dialogue, text = said?.before ? `${said.before}\n--- now ---\n${now}` : now;
   if (!BIRTH.agreements || !now) return null;
@@ -706,7 +706,7 @@ export async function readAgreement(sim, rec, opts = {}) {
   if (ans?.answer !== 'yes') { rec.agreementUnsaid = { ...r, answer: ans?.answer }; return null; }
   // (tests/minds/steptalk.mjs: grain lent read as gives "a house", what "a small amount of grain", 2 of 3) the thing picked must fit the
   // reader's own words for what passes: if it doesn't and exactly one other thing does, that one (checked late, in code)
-  const fits = { coin: /\b(coins?|penn(y|ies)|silver|pay(ment)?)\b/i, grain: /\b(grain|bushels?|wheat|barley|oats|rye|food|bread|flour|meal)\b/i, land: /\b(land|acres?|strips?|fields?)\b/i, 'a house': /\b(house|home|cottage|hut|dwelling)\b/i };
+  const fits = { coin: /\b(coins?|penn(y|ies)|silver|pay(ment)?)\b/i, grain: /\b(grain|bushels?|wheat|barley|oats|rye|food|bread|flour|meal)\b/i, meat: /\b(meat|boar|pork|hog|flesh|bacon|ham)\b/i, land: /\b(land|acres?|strips?|fields?)\b/i, 'a house': /\b(house|home|cottage|hut|dwelling)\b/i };
   for (const k of ['gives', 'in_return']) if (fits[r[k]] && !fits[r[k]].test(r.what || '')) { const alt = Object.keys(fits).filter(t => fits[t].test(r.what || '')); if (alt.length === 1 && alt[0] !== r[k === 'gives' ? 'in_return' : 'gives']) { (rec.agreementFixed ||= []).push(`${k}: ${r[k]} → ${alt[0]}`); r[k] = alt[0]; } }
   const giver = r.giver === A ? rec.a : rec.b, gets = giver === rec.a ? rec.b : rec.a;
   rec.agreement = { giver, gets, gives: r.gives, what: (r.what || '').trim(), in_return: r.in_return, words: `${r.offer_words.trim()} / ${r.accept_words.trim()}`, t: sim.t };

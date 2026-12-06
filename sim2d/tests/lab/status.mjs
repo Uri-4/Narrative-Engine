@@ -1,0 +1,26 @@
+// The tag over a villager's head (src/status.js): one word from what the sim holds, and nothing when nothing holds.
+import assert from 'node:assert';
+import { statusOf, STATUS } from '../../src/status.js';
+const a = { id: 3 }, sim = { t: 1000, mind: {}, food: { fed: {}, hunger: {} }, population: { sick: {} } };
+let n = 0; const is = (got, want, what) => { assert.strictEqual(got, want, what); n++; };
+is(statusOf(sim, a), null, 'nothing holds: no tag');
+sim.food.fed[3] = 0.6; is(statusOf(sim, a), 'Hungry', 'went short today');
+sim.food.fed[3] = 1; sim.food.hunger[3] = 0.05; is(statusOf(sim, a), null, 'a little hunger is not hungry');
+sim.food.hunger[3] = 0.2; is(statusOf(sim, a), 'Hungry', 'hunger built up');
+sim.population.sick[3] = true; is(statusOf(sim, a), 'Sick', 'sick shows before hungry');
+sim.mind[3] = { goal: { step: { move: 'convince', status: 'open', t: 900 } } }; is(statusOf(sim, a), 'Convincing', 'an open step shows before sick');
+a.seek = { target: 5 }; is(statusOf(sim, a), 'Finding', 'on the way to the one the step is with');
+a.busy = 30; is(statusOf(sim, a), 'Convincing', 'in talk: the step itself');
+a.busy = 0; a.seek = null;
+sim.mind[3].goal.step = { move: 'convince', status: 'done', done: 990 }; is(statusOf(sim, a), 'Sick', 'a talk step done no longer shows');
+sim.mind[3].goal.step = { move: 'steal_grain', deed: true, status: 'done', done: 990 }; is(statusOf(sim, a), 'Stealing', 'a deed just done still shows');
+sim.t = 990 + STATUS.after + 1; is(statusOf(sim, a), 'Sick', 'and stops showing after a while');
+sim.mind[3].goal.step = { move: 'done', status: 'open' }; is(statusOf(sim, a), 'Sick', 'the stop move is no tag');
+sim.mind[3].goal.step = { move: 'burn_barn', status: 'open' }; is(statusOf(sim, a), 'Burn barn', 'a move with no word of its own is shown plainly');
+a.seek = { target: 9, follow: true }; sim.mind[3].goal.step = null; is(statusOf(sim, a), 'Finding', 'one who comes along on another\'s step'); a.seek = null;
+a.steer = { key: 'flee' }; is(statusOf(sim, a), 'Fleeing', 'fleeing before a step');
+a.fight = {}; is(statusOf(sim, a), 'Fighting', 'fighting first');
+is(statusOf(sim, { id: 3, gone: 'dead', fight: {} }), null, 'the gone have no tag');
+is(statusOf({ t: 0 }, { id: 1 }), null, 'a sim with no minds, food or world: no tag');
+STATUS.on = false; is(statusOf(sim, a), null, 'switched off'); STATUS.on = true;
+console.log(`status: ${n} checks pass`);

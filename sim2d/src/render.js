@@ -233,26 +233,30 @@ export function drawBuildings(g, sim, scale) {
     g.strokeText(label, x, y); g.fillText(label, x, y);
   }
 }
-export function drawNames(g, sim, lens, alpha, scale) {
+export function drawNames(g, sim, lens, alpha, scale, only = null, tagOf = null) {   // only: who may be named (play mode: those near you); tagOf: a => their tag (status.js) or null
   const size = Math.round(Math.max(10, Math.min(14, scale / (window.devicePixelRatio || 1) * 3.4)) * (window.devicePixelRatio || 1));
   g.font = `600 ${size}px system-ui, sans-serif`;
   g.textAlign = 'center'; g.textBaseline = 'bottom';
   g.lineJoin = 'round'; g.lineWidth = Math.max(2, size / 4);
   g.strokeStyle = 'rgba(0,0,0,0.85)';
   // selected first, then pinned, then everyone else; a name that would overlap one already drawn is skipped
-  const rank = a => a.id === lens.selected ? 0 : lens.pinned.has(a.id) ? 1 : 2;
-  const outdoor = sim.agents.filter(a => !a.inside && !a.gone).sort((a, b) => rank(a) - rank(b));
+  // (12 Nov) then those with a tag, before the plain names: in a crowd the tagged are the ones named
+  const tags = new Map(); if (tagOf) for (const a of sim.agents) if (!a.inside && !a.gone) { const t = tagOf(a); if (t) tags.set(a.id, t); }
+  const rank = a => a.id === lens.selected ? 0 : lens.pinned.has(a.id) ? 1 : tags.has(a.id) ? 2 : 3;
+  const outdoor = sim.agents.filter(a => !a.inside && !a.gone && (!only || only(a))).sort((a, b) => rank(a) - rank(b));
   const drawn = [], pad = size * 0.15;
   for (const a of outdoor) {
     const { cx, cy } = agentScreenPos(a, alpha);
     const x = cx * scale, y = (spriteTop(a, cy) - 6) * scale;
     const name = a.name.split(' ')[0];
-    const w = g.measureText(name).width;
-    const box = { l: x - w / 2 - pad, r: x + w / 2 + pad, t: y - size - pad, b: y + pad };
-    if (rank(a) === 2 && drawn.some(d => box.l < d.r && box.r > d.l && box.t < d.b && box.b > d.t)) continue;
+    const tag = tags.get(a.id), tagText = tag ? `[${tag.text}]` : '';
+    const w = Math.max(g.measureText(name).width, tag ? g.measureText(tagText).width : 0);
+    const box = { l: x - w / 2 - pad, r: x + w / 2 + pad, t: y - size * (tag ? 2 : 1) - pad, b: y + pad };
+    if (rank(a) >= 2 && drawn.some(d => box.l < d.r && box.r > d.l && box.t < d.b && box.b > d.t)) continue;
     drawn.push(box);
     g.fillStyle = a.id === lens.selected ? '#ffe066' : lens.pinned.has(a.id) ? '#ffffff' : 'rgba(255,255,255,0.78)';
     g.strokeText(name, x, y);
     g.fillText(name, x, y);
+    if (tag) { g.fillStyle = tag.color; g.strokeText(tagText, x, y - size); g.fillText(tagText, x, y - size); }   // the tag, a line above the name
   }
 }

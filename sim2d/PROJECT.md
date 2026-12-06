@@ -92,7 +92,7 @@ everyone in Ashwick says"; **individual beliefs**. Belief never becomes setting.
   gemma3:4b; qwen3-embedding:0.6b, embeddinggemma, bge-m3, snowflake-arctic-embed2. A Claude Haiku route for player chat
   is built but untested (no key on the machine).
 - **Uri's log viewer:** `~/Projects/engine___/claude_make_no_mistakes/runwatch.py` (read-only, port 8790, also on Tailscale
-  100.102.46.71:8790). It parses runs/*.txt, including the `═ plots …` line logged at every planner look.
+  <tailscale address>:8790). It parses runs/*.txt, including the `═ plots …` line logged at every planner look.
 - **Lab report** (Claude Doc): https://claude.ai/code/artifact/57cde695-8198-4a39-b091-f297a0cd1b3b
   has findings through 16 Oct. It doesn't yet cover minds/ledger/world in depth.
 - **Gossip marking page:** https://claude.ai/artifact/DHitKS4R5KZRgwF2xbXRxK

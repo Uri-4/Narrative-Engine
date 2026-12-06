@@ -15,7 +15,8 @@ import { SCENARIO, BLANK, EMPTY, EMPTY_RICH, LORE_RICH, LORE_SMALL } from './src
 import { Catalogue } from './src/catalogue.js';
 import { BIRTH, aboutSelf, voice, wantsVoice, voiceOdds, capture, settleFamilies } from './src/births.js';
 import { makeBudget, offer, draw, due as drawDue, report as budgetReport } from './src/budget.js';
-import { appointmentLook } from './src/appointments.js';
+import { appointmentLook, registerGatherDeed } from './src/appointments.js';
+import { GOODS, setupGoods, registerGoodsDeeds } from './src/goods.js';
 import { MIND, updateMinds, goalPull, runPlans } from './src/minds.js';
 import { MEME } from './src/memes.js';
 import { FOOD, setupFood, registerFoodDeeds, villageMeter } from './src/food.js';
@@ -100,6 +101,7 @@ if (args['aim-prompt']) MIND.aimPrompt = args['aim-prompt'] === 'old' ? null : a
 if (args['group-ask'] === 'none') P4B.personal = null;   // the 4B's own personal-goal ask (prompts4b-group.js) off: the sim's question
 if (args['held-max']) BIRTH.heldMax = N(args['held-max']);   // (a TEST) at most this many views of each villager in a talk prompt
 if ('plan-reason' in args) MIND.planReason = true;   // (minds.js: the free planner's reason sentence, off since 7 Nov for speed)
+if (args['read-blade'] === 'false') MIND.readBlade = false;   // (minds.js: the step reader as it was before 10 Nov, for comparing)
 if ('obj-compact' in args) MIND.objCompact = args['obj-compact'] !== 'false';   // (minds.js: planObjective under short field names, off by default)
 if (args['talk-over-own']) MIND.talkOverOwn = true;   // (a TEST, Uri's fork (a)) a group aim said aloud takes no margin over an aim of one's own
 if (args['ask-all'] === 'false') { MIND.personalAsk = 6; MIND.personalBusy = false; }   // --ask-all=false: the personal-goal ask as before B (6 a look, only those with no goal)
@@ -170,6 +172,7 @@ if (args.acting === 'false') MIND.acting = false;   // --acting=false: no acting
 if ('food' in args) { FOOD.on = true; if (args.martinmas) FOOD.martinmas = N(args.martinmas); if (args['food-scale']) FOOD.scale = N(args['food-scale']); setupFood(sim); registerFoodDeeds(); }
 // property (src/property.js): the steward's book, coin, purses; with the food (a household's store holds its coin); --property=false: none
 if ('food' in args && args.property !== 'false') setupProperty(sim);
+if ('food' in args && args.goods !== 'false') { setupGoods(sim); registerGoodsDeeds(); registerGatherDeed(); } else GOODS.on = false;   // (12 Nov, goods.js: meat, giving; appointments.js: a gathering called. --goods=false: neither)
 if (WORLD.on) registerAuthority(sim);
 sim.cat = cat;   // (deeds and deaths are news: minds.js deedDone, world.js)
 let ledgerSeen = 0;
@@ -307,8 +310,15 @@ function playerHour() {
 }
 // --wall=MIN: stop after MIN minutes of wall time, as a finished run (the timing table printed), for speed benches
 const wallEnd = args.wall ? t0 + N(args.wall) * 60e3 : Infinity;
+// (12 Nov) a model call that fails is said in the log, the first of each kind and every 25th after; FAIL_RUN in a row with none
+// answered between and the model server is taken as gone: the run stops there, saved, and exits 3 (it used to run on, every
+// talk FAILED, and exit 0)
+const FAIL_RUN = 12; let serverGone = false;
+let lastRetry = 0; LLM.onRetry = (what, s) => { if (Date.now() - lastRetry > 5000) { lastRetry = Date.now(); log(`   … model server not answering (${String(what).slice(0, 80)}): asking again in ${s} s`); } };
+LLM.onError = (what, n, who) => { if (n === 1 || n % 25 === 0) log(`   ✗ model call failed (${n}× this way; ${who}): ${what}`); };
 for (let i = 0; i < days * 1440; i++) {
   if (sim.t % 60 === 0 && Date.now() > wallEnd) break;
+  if (LLM.failRun >= FAIL_RUN) { serverGone = true; log(`\n✗ stopped at ${cat.when(sim.t)}: ${LLM.failRun} model calls failed in a row. Is the model server up, and has it memory? (node doctor.mjs)\n`); break; }
   sim.step();
   if (sim.t % 60 === 0) playerHour();
   if (replay) replayAt(sim.t);
@@ -492,3 +502,6 @@ return out;
 const out = outPath();
 console.log(`→ ${out}  (${((Date.now() - t0) / 1000).toFixed(0)}s, ${cat.talks.length} voiced, ` +
   `${cat.list().filter(c => c.origin.kind !== 'scenario').length} born)`);
+const errs = Object.entries(LLM.errors);
+if (errs.length) console.log(`model calls that failed: ${errs.map(([k, x]) => `${x.n}× ${k}`).join('; ')}`);
+if (serverGone) process.exit(3);
