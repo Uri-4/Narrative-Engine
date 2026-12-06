@@ -36,17 +36,29 @@ const plain = p => sub(after(p), '- confront: confront {person} about {about}, o
 const words = p => sub(alone(p), 'name a blade, a knife, a blow, laying hands on someone or threatening them', 'name a blade or a knife (drawn, or "at bladepoint", "at knifepoint"), a blow, laying hands on someone, or threatening them');
 // words2: "confronts X at bladepoint" was still read as a confronting (tune 2, wide 3): said in the line on what is meant
 const words2 = p => sub(words(p), 'a demand made in words is confronting, and it is threatening only where a blade, a blow or a threat is named', 'demanding or confronting in words is confronting; the same at bladepoint or with a blade drawn is threatening');
-const WORDINGS = { base: p => p, deed, meant, both: p => meant(deed(p)), bare, blade, noaim, aimafter, alone, after, plain, words, words2 };
+// (6 Dec) live: noaim with the menu's two lines added 12 Nov (give, gather), placed as the sim places them; split: live, with the blade
+// asked alone first, of the plan's words only, and threaten taken off the menu where the answer is no (tests/minds/threatread/menu.mjs)
+const GIVE = '\n- give: give {person} something of yours, freely: coin, grain or meat ({about}: what, and how much)\n- gather: call a gathering of all who will come, naming a place in the village and an hour for it, about {about}';
+const live = p => { const q = noaim(p); return q.replace(/(\n- (?:take_house|steal_grain): [^\n]*)(?![\s\S]*\n- (?:take_house|steal_grain): )/, '$1' + GIVE); };
+const split = live;
+const WORDINGS = { base: p => p, deed, meant, both: p => meant(deed(p)), bare, blade, noaim, aimafter, alone, after, plain, words, words2, live, split, split2: live, split3: live };
 const only = (arg('only') || Object.keys(WORDINGS).join(',')).split(',');
 const fmt = { type: 'object', properties: { blade: { type: 'string', enum: ['yes', 'no'] }, move: { type: 'string' }, person: { type: 'string' }, about: { type: 'string' }, step: { type: 'string' },
   how: { type: 'string', enum: ['gently', 'plainly', 'firmly', 'in anger'] } }, required: ['move', 'person', 'about', 'step', 'how'] };
-const out = {}, HAS = w => ['blade', 'noaim', 'aimafter', 'alone', 'after', 'plain', 'words', 'words2'].includes(w);
+const out = {}, HAS = w => ['live', 'split', 'split2', 'split3', 'blade', 'noaim', 'aimafter', 'alone', 'after', 'plain', 'words', 'words2'].includes(w);
 for (const w of only) {
   const rows = [];
   for (const c of cases) {
-    const p = WORDINGS[w](c.prompt), moves = [...p.matchAll(/^- (\w+):/gm)].map(m => m[1]);
+    let p = WORDINGS[w](c.prompt), knife = null;
+    if (w === 'split' || w === 'split2' || w === 'split3') { const b = await generate([{ role: 'user', content: `"${c.action}"\n\nweapon_or_threat: does this name a weapon${w === 'split3' ? ' (a blade, a knife, an axe, "at bladepoint")' : ''}, a blow, laying hands on someone, or threatening them? yes or no.` }],
+        { format: { type: 'object', properties: { answer: { type: 'string' } }, required: ['answer'] }, temperature: 0, seed: 1 }).catch(() => null);
+      knife = /^\s*yes/i.test(b?.answer || ''); if (!knife) p = p.replace(/\n- threaten: [^\n]*/, ''); if (w !== 'split2' || !knife) p = p.replace(/blade: whether [^;]*; /, ''); }
+    const moves = [...p.matchAll(/^- (\w+):/gm)].map(m => m[1]);
     const { blade: B, ...props } = fmt.properties, f = { type: 'object', properties: { ...(HAS(w) ? { blade: B } : {}), ...props, move: { type: 'string', enum: moves } }, required: [...(HAS(w) ? ['blade'] : []), ...fmt.required] };
-    const x = await generate([{ role: 'user', content: p }], { format: f, temperature: 0, seed: 1 }).catch(() => null);
+    let x = await generate([{ role: 'user', content: p }], { format: w === 'split' || ((w === 'split2' || w === 'split3') && !knife) ? { ...f, properties: (({ blade, ...q }) => q)(f.properties), required: f.required.filter(k => k !== 'blade') }
+      : w === 'split2' ? { ...f, properties: { ...f.properties, blade: { type: 'string', enum: ['yes'] } } }
+      : w === 'split3' ? { ...f, properties: (({ blade, ...q }) => ({ ...q, move: { type: 'string', enum: knife ? moves.filter(m => ['threaten', 'attack', 'drive_out'].includes(m)) : moves } }))(f.properties), required: f.required.filter(k => k !== 'blade') } : f, temperature: 0, seed: 1 }).catch(() => null);
+    if (['split', 'split2', 'split3'].includes(w) && x) x = { ...x, blade: knife ? 'yes' : 'no' };
     rows.push({ id: c.id, label: lab(c), action: c.action, was: c.was, move: x?.move || null, blade: x?.blade, how: x?.how, step: x?.step, person: x?.person });
     process.stderr.write('.');
   }

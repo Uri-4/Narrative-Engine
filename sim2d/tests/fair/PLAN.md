@@ -454,3 +454,22 @@ it: 1 gathering in run goods2-s5. Now `planFreeFacts` adds two facts where they 
 
 Nobody else's prompt changes. Test: `tests/minds/callfact.mjs` (8 checks, offline). Run goods3-s5 (seed 5, 45 min) is the
 comparison with goods2-s5; one run each, so a difference of one or two gatherings proves nothing.
+
+## 6 Dec: memes, a sweep (Uri: "test memes with different settings, find optimal"), rule set before any arm is run
+
+Problem (run goods2-s5): one story took 439 of 574 topic choices (76%); of 143 claim families born of talk 140 never reached a
+fifth of the village. Every term of the topic chooser rewards what is already big (heat, attention, recency, the forefront cap)
+and small stories die in a day. Two of Uri's own, built today: the size cap by the day a story was born (MEME.cap: 15% / 45% /
+60% / 65%; at the cap not raised in talk, still believable; one whose goal or plot is on it still raises it) and fatigue
+(MEME.fatigue: pull halves every 40 raisings since the story last led to a goal or a deed). Tests: tests/memes/cap.mjs,
+fatigue.mjs. Measure: tests/fitness.mjs (chain stage per claim family, no model).
+
+- **Arms**, seed 5, 45 min each, the demo flags, threat wording fix in all: **base** (cap and fatigue off), **cap**, **fatigue**;
+  then cap and fatigue on, with the pull's weights swept (Uri, 6 Dec: "add heat attention and novelty to sweep"): heat 0 / 1 / 2,
+  attention 0 / 0.25 / 0.5, novelty 1 / 2 / 4, nine of the 27 combinations, each level of each weight meeting each level of each
+  other once (h2a05n1 is today's weights, so it is "both"). 12 arms, about 9 hours. dieDays stays 1.
+- **Score**, fixed now: first, claim families that reached "a deed" or further (more is better); second, the biggest story's
+  share of meetings (lower is better), which only breaks a tie of one or less on the first. Families "said" are not counted
+  (more talk is not better). Read beside it: the chains of the top families, by hand.
+- One seed, one run an arm: the winner is a candidate, not a verdict. If two arms are within 1 on the first count, both are
+  reported and Uri chooses. The winner then runs on seed 13 against base before it becomes the default.

@@ -260,7 +260,9 @@ export function registerAuthority(sim) {
     threaten: { text: 'force {person} at knifepoint to {about} (hand over grain, keep quiet, or obey you): they may give way or stand firm', target: 'person', harms: true,
       async begin(sim, id, st) {
         if (st.person == null || sim.agents[st.person]?.gone) return;
-        const dem = st.about || st.text || 'do as told', r = threaten(sim, id, st.person, dem, await giveWay(sim, id, st.person, dem, { seed: sim.seed }).catch(() => null));
+        // (6 Dec: the reader's {about} is a thing, not a verb: "demands that you the grain he holds" was put to the one threatened,
+        // and "Tostig would not his rent" was the news, run goods2-s5)
+        const dem = st.about ? `do as told about ${st.about}` : 'do as told', r = threaten(sim, id, st.person, dem, await giveWay(sim, id, st.person, dem, { seed: sim.seed }).catch(() => null));
         const seen = nearby(sim, id, st.person);
         const e = deedDone(sim, id, { text: r.text, did: [id], to: [st.person], saw: seen, result: r.yes ? 'complied' : 'refused' });
         if (r.yes && r.kind === 'quiet') silence(sim, st.person, id, e, st.about || st.text);

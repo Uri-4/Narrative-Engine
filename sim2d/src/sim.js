@@ -60,13 +60,13 @@ export class Sim {
         if (t.open) return this.openWeight;
         const v = m.inst.view(a, t.id);
         const heat = Object.entries(snap[t.id]?.dom || {}).filter(([id]) => id !== t.doubt).reduce((s, [, x]) => s + x, 0);
-        return 0.1 + this.salience * ((v.dominant ? v.conviction : 0) + 2 * heat) + (this.extraPull?.(a, t.id) || 0);   // extraPull: a goal's question (minds.js)
+        return 0.1 + this.salience * ((v.dominant ? v.conviction : 0) + MEME.heat * heat) + (this.extraPull?.(a, t.id) || 0);   // extraPull: a goal's question (minds.js)
       });
       // (memetics, world branch: charge, novelty, attention, recency, the forefront cap: memes.js)
       const w2 = reshape(this, this.agents[a], this.topics, w, tid => m.inst.view(a, tid), b != null && b >= 0 ? tid => m.inst.view(b, tid) : null, b);   // (b -1: a sermon, no one listener)
       const tid = this.topics[this.topicRng.weighted(w2)].id, dom = m.inst.view(a, tid).dominant;
       // (26 Oct) what talk goes to, by story (the root of its line of descent): the share the biggest takes
-      if (dom && this.cat) { const r = lineOf(this.cat, dom).root; (this.talkFam ||= {})[r] = (this.talkFam[r] || 0) + 1; }
+      if (dom && this.cat) { const r = lineOf(this.cat, dom).root; (this.talkFam ||= {})[r] = (this.talkFam[r] || 0) + 1; (this.famQuiet ||= {})[r] = (this.famQuiet[r] || 0) + 1; }
       return tid;
     };
     this.t = 0;

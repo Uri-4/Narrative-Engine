@@ -69,3 +69,5 @@ tests/minds/meetwide.mjs
 tests/world/goods.mjs
 tests/authority/giveway.mjs
 tests/minds/callfact.mjs
+tests/memes/cap.mjs
+tests/memes/fatigue.mjs

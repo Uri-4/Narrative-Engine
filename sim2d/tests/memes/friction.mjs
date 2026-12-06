@@ -11,7 +11,7 @@ s.cat = { entries: new Map([['st', { id: 'st', topic: 'q1', label: st.label }], 
 const ev = s.models.find(m => m.def.id === 'evidence'), [a, b, c] = s.agents.filter(x => x.role === 'farmer' && !x.gone);
 ev.inst.seed(a.id, st, 5); ev.inst.seed(a.id, wl, 5); ev.inst.seed(b.id, co, 5); ev.inst.seed(c.id, st, 5);
 const topics = [t1, t2], w = [1, 1], v = id => tid => ev.inst.view(id, tid);
-MEME.hunger.on = false;
+MEME.hunger.on = false; MEME.cap.on = false;   // (the size cap, memes.js, is its own test: tests/memes/cap.mjs)
 const vsOpp = reshape(s, a, topics, w, v(a.id), v(b.id), b.id), vsSame = reshape(s, a, topics, w, v(a.id), v(c.id), c.id);
 ok(vsOpp[0] / vsOpp[1] > vsSame[0] / vsSame[1], `with one on the other side, the contested story comes up more: ${(vsOpp[0] / vsOpp[1]).toFixed(2)} against ${(vsSame[0] / vsSame[1]).toFixed(2)} with one on the same side`);
 MEME.lineage.on = false; const off = reshape(s, a, topics, w, v(a.id), v(b.id), b.id); MEME.lineage.on = true;

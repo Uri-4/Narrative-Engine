@@ -37,9 +37,20 @@ export const MEME = {
   // 'branch': their top few stories (family branches: a story told one way; its counter-branch is another), each with all its
   // questions at full weight, the version told chosen within it by its own weight. The forefront's size as before. An arm, not the default
   frontBy: 'question',
+  // (Uri, 6 Dec, his own: "sliding scale for how big an idea is allowed to get", by the day the story was born; at its cap it
+  // stops being raised in talk, though anyone told can still hold it) a story (a family, by its root) born on the first day is
+  // raised no more once 15% of the grown village hold it, forever; born the second day 45%, the third 60%,
+  // later 65%. Those whose own goal or plot is on its question still raise it (the chain: a plot recruits by talk). over: the
+  // weight left at the cap. PLACEHOLDER: over, and pinned ones exempt (Claude's reading; Uri's numbers are his)
+  cap: { on: true, byDay: [0.15, 0.45, 0.60], after: 0.65, over: 0, every: 60 },
+  // (Uri, 6 Dec, his own: "add fatigue for ideas that don't lead to much") each time a story is raised and nothing comes of it, it
+  // tires: its pull halves every `half` raisings (any meeting in the village, voiced or not) since it last led to something, a goal
+  // taken up from it or a deed done for it; that resets it. PLACEHOLDER numbers
+  fatigue: { on: true, half: 40, floor: 0.05 },
   halfLife: 4,         // (tuned 23-24 Oct: tests/story/memeloop.py, t8 replays then long runs L1-L4; was 2)
   recencyFloor: 0.35,
   novelty: 1,          // a newborn meme's extra pull, halving every halfLife days
+  heat: 2,            // the topic chooser's weight on how widely the village holds a view on a question (sim.js chooseTopic; was a fixed 2)
   attention: 0.5,      // pull per log(1 + engagements with its meme family)
   metPin: 0,           // days a villager keeps what they talked of with the stranger in their forefront. Off: no effect seen (20 Oct, spread test,
                        // 2 seeds: the grain-theft story reached 9 and 13 at day's end without it, 8 with; it spreads in the alehouse of an evening)
@@ -317,9 +328,24 @@ function contested(sim, a, b, view, viewB) {
   for (const r of [sim.landed?.[a.id]?.[b], sim.landed?.[b]?.[a.id]]) if (r != null) out.add(r);
   return out.size ? out : null;
 }
+// a story's share of the grown village (held as anyone's main view on any of its questions), counted once an hour (MEME.cap)
+export function storyShares(sim, view) {
+  const C = MEME.cap; if (sim._shares && sim.t - sim._shares.t < C.every) return sim._shares.by;
+  const grown = sim.agents.filter(x => !x.gone && x.role !== 'child'), by = new Map();
+  for (const x of grown) { const mine = new Set();
+    for (const t of sim.topics) { if (t.open) continue; const d = view(x.id, t.id).dominant; if (d && sim.cat?.entries?.has(d)) mine.add(lineOf(sim.cat, d).root); }
+    for (const r of mine) by.set(r, (by.get(r) || 0) + 1 / (grown.length || 1)); }
+  sim._shares = { t: sim.t, by }; return by;
+}
+// a story led somewhere (a goal from it, a deed for it): its fatigue starts over (MEME.fatigue)
+export function noteYield(sim, id) { if (!id || !sim.cat?.entries?.has(id)) return; (sim.famQuiet ||= {})[lineOf(sim.cat, id).root] = 0; }
+export const fatigueOf = (sim, root) => !MEME.fatigue.on ? 1 : Math.max(MEME.fatigue.floor, 0.5 ** ((sim.famQuiet?.[root] || 0) / MEME.fatigue.half));
+export function capOf(sim, root) { const C = MEME.cap, t = sim.cat?.entries?.get(root)?.origin?.t ?? 0, day = Math.floor(t / 1440);
+  return day < C.byDay.length ? C.byDay[day] : C.after; }
 export function reshape(sim, a, topics, w, view, viewB = null, b = null) {
   if (!MEME.on) return w;
   const cat = sim.cat, pin = pinned(sim, a), rub = contested(sim, a, b, view, viewB);
+  const C = MEME.cap, lens = C.on && cat && (sim.models.find(x => x.def.id === sim.lens) || sim.models[0]), shares = lens ? storyShares(sim, (i, t) => lens.inst.view(i, t)) : null;
   const out = topics.map((t, i) => {
     if (t.open) return w[i];
     const dom = view(t.id).dominant;
@@ -328,6 +354,8 @@ export function reshape(sim, a, topics, w, view, viewB = null, b = null) {
       * (fromPC(sim, dom) ? youRaised(sim, a.id) : 1)
       * (1 + MEME.hunger.raise * hungerOf(sim, a.id))   // (news hunger: a hungry villager raises what they hold more)
       * (rub && rub.has(lineOf(cat, dom).root) ? 1 + MEME.lineage.friction : 1);   // (friction: their contested matter)   // (Uri, 25 Oct: your matters, raised more by those you have influence with: standing.js)
+    if (dom && cat) x *= fatigueOf(sim, lineOf(cat, dom).root);   // (fatigue)
+    if (dom && shares && !pin.has(t.id)) { const r = lineOf(cat, dom).root; if ((shares.get(r) || 0) >= capOf(sim, r)) x *= C.over; }   // (the cap)
     return x;
   });
   // (the cap is over the questions they hold a view on and aren't pinned; one they hold nothing on carries nothing anyway)

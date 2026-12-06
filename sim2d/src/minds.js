@@ -26,7 +26,7 @@ import { sanityText } from './sanity.js';
 import { drinkText } from './drink.js';
 import { heftOf, isLord } from './lord.js';
 import { STAND, standingIn, youLands } from './standing.js';
-import { MEME, planCharge, pull, chargeLook, progressPull, moodPull, branchOf, lineOf } from './memes.js';
+import { MEME, planCharge, pull, chargeLook, progressPull, moodPull, branchOf, lineOf, noteYield } from './memes.js';
 import { CURIOUS } from './curiosity.js';
 // (curiosity.js, PROPOSED) the planner may name you, the player, as the one a talk step goes to: they come to you at a player turn
 const YOU_NAME = 'the stranger in the blue cloak', YOU = { id: 'player', name: YOU_NAME };
@@ -108,6 +108,7 @@ export const MIND = {
   // in words as confronting, and is not shown the want. false: the reader as it was (most threats were its own addition). Not yet
   // tried in a whole-village run
   readBlade: true,
+  readKnife: true,    // the blade asked alone, before the read (planRead)
   // (7 Nov, speed: tests/minds/noreason.mjs) the free planner's "reason" sentence before its action: never read, and without it the
   // 4B writes 55% fewer tokens; its actions change no more than a new seed changes them, and a blind read found them no worse.
   // true: the sentence back (births-headless --plan-reason)
@@ -574,6 +575,7 @@ export async function setGoal(sim, id, g) {
   const same = m.goal?.aim === g.aim;
   if (!same && m.goal?.plot) leavePlot(sim, id, m.goal.plot, `took up: ${g.aim}`);
   m.goal = same ? { ...m.goal, ...g, t: m.goal.t, plot: m.goal.plot } : { ...g, t: sim.t, plot: null, step: null };
+  if (!same) noteYield(sim, g.from);   // (a goal taken up from a story: it led somewhere, memes.js fatigue)
   if (!same) remember(sim, id, `On ${when(sim.t)} you resolved to ${g.aim}${g.why === 'said it' ? ', and said so' : ''}.`);
   if (g.group && !m.goal.plot) {
     sim.plots ||= [];
@@ -1123,24 +1125,38 @@ const leads = (sim, id) => { const g = id != null && sim?.mind?.[id]?.goal, plot
 // "confronts X at bladepoint", read as confronting). On the 6 Nov cases (tests/fair, all moves marked): right 74 of 96 (was 63).
 const READ_AS = { threaten: 'hold a blade to {person}, or lay hands on them, to make them do as you say: they may give way or stand firm',
   confront: 'confront {person} about {about}, or demand it of them, in words alone, no weapon drawn' };
-export function planReadPrompt({ menu, name, first, aim, action }) {
-  const B = MIND.readBlade;
+export function planReadPrompt({ menu, name, first, aim, action, knife = null }) {
+  const B = MIND.readBlade;   // knife: asked apart (MIND.readKnife), so no blade field here
   return `In a simulation of the village of Ashwick, what someone does is played out as one of these kinds of step:\n` +
     Object.entries(menu).map(([k, t]) => `- ${k}: ${(B && READ_AS[k]) || t}`).join('\n') +
     `\n- none: nothing the village can play out (it needs somewhere or someone not in Ashwick, or no plain thing is done)\n\n` +
     (B ? '' : `${name} wants: ${aim}.\n`) + `${name} means to: "${action}"\n\n` +   // (the aim, before readBlade: "go to Cuthbert, with Oswin" is read by what they want of him)
-    (B ? `blade: whether the words of what ${name} means to do name a blade, a knife, a blow, laying hands on someone or threatening them: yes or no; ` : '') +
+    (B && knife == null ? `blade: whether the words of what ${name} means to do name a blade, a knife, a blow, laying hands on someone or threatening them: yes or no; ` : '') +
     `move: which kind of step it is, by what is meant (talking with someone to help them is not confronting them${B ? '; a demand made in words is confronting, and it is threatening only where a blade, a blow or a threat is named' : ''}); person: who or what it is aimed at (one of the people of Ashwick, or "none"); about: what it is about, in a few words that can follow the word "about" (a thing or a matter, not a verb); ` +
     `step: it in at most 12 words, as a plain command to ${first}, starting with the verb, without ${first}'s name; how: how ${first} goes about it, by the words: gently, plainly, firmly or in anger.`;
 }
+// MIND.readKnife (6 Dec, tests/minds/threatread menu.mjs, read.mjs split3): the blade field, asked inside the read, followed whatever
+// else was on the menu: with give and gather added (12 Nov) plain demands were read as knifepoint threats again (goods2-s5: 18 of 82
+// plans, about 4 meant). Asked alone, of the plan's words only, it holds: held out (75 not meant, 28 meant) threats not meant 0
+// (live 8), meant read as a threat 17 and as an attack 2 (live 16); fresh, run goods3-s5 (labelled by a word rule set first: 74 not
+// meant, 12 meant) 0 against 12, meant read as a harm 10 of 12 both. A yes leaves only the harms to read it as; a no, no threat
+const HARMS = ['threaten', 'attack', 'drive_out'];
 async function planRead(sim, id, action, big, opts) {
-  const { done, ...menu } = movesNow(sim, id), A = sim.agents[id];
+  const { done, ...menu } = movesNow(sim, id), A = sim.agents[id], model = big ? MIND.planModel || undefined : undefined;
   const people = [...new Set([...sim.agents.filter(x => !x.gone && x.role !== 'child' && x.id !== id).map(x => x.name), ...(youHere(sim) ? [YOU_NAME] : []), ...(MIND.targets?.(sim) || [])])];
-  const prompt = planReadPrompt({ menu, name: A.name, first: first(A), aim: mindOf(sim, id).goal?.aim, action });
-  const fmt = { type: 'object', properties: { ...(MIND.readBlade ? { blade: { type: 'string', enum: ['yes', 'no'] } } : {}), move: { type: 'string', enum: [...Object.keys(menu), 'none'] }, person: { type: 'string', enum: [...people, 'none'] },
-    about: { type: 'string' }, step: { type: 'string' }, how: { type: 'string', enum: HOW } }, required: [...(MIND.readBlade ? ['blade'] : []), 'move', 'person', 'about', 'step', 'how'] };
-  const x = await generate([{ role: 'user', content: prompt }], { format: fmt, temperature: 0, seed: opts.seed, model: big ? MIND.planModel || undefined : undefined });
-  if (sim.planCalls?.length) sim.planCalls.at(-1).read = { prompt, answer: x || null };
+  let knife = null;
+  if (MIND.readBlade && MIND.readKnife) {
+    const k = await generate([{ role: 'user', content: `"${action}"\n\nweapon_or_threat: does this name a weapon (a blade, a knife, an axe, "at bladepoint"), a blow, laying hands on someone, or threatening them? yes or no.` }],
+      { format: { type: 'object', properties: { answer: { type: 'string' } }, required: ['answer'] }, temperature: 0, seed: opts.seed, model, max: 8 });   // (free words: an enum of yes/no said no to "threaten him for grain")
+    knife = /^\s*yes/i.test(k?.answer || '');
+    if (!knife) delete menu.threaten;
+  }
+  const prompt = planReadPrompt({ menu, name: A.name, first: first(A), aim: mindOf(sim, id).goal?.aim, action, knife });
+  const harms = knife ? Object.keys(menu).filter(m => HARMS.includes(m)) : [], blade = MIND.readBlade && knife == null;
+  const fmt = { type: 'object', properties: { ...(blade ? { blade: { type: 'string', enum: ['yes', 'no'] } } : {}), move: { type: 'string', enum: harms.length ? harms : [...Object.keys(menu), 'none'] }, person: { type: 'string', enum: [...people, 'none'] },
+    about: { type: 'string' }, step: { type: 'string' }, how: { type: 'string', enum: HOW } }, required: [...(blade ? ['blade'] : []), 'move', 'person', 'about', 'step', 'how'] };
+  const x = await generate([{ role: 'user', content: prompt }], { format: fmt, temperature: 0, seed: opts.seed, model });
+  if (sim.planCalls?.length) sim.planCalls.at(-1).read = { prompt, answer: x || null, knife };
   return x;
 }
 const planSchema = (sim, deep, id) => ({ type: 'object', properties: {
@@ -1701,6 +1717,7 @@ export async function joinVerdict(dialogue, asker, asked, aim, opts = {}) {
 export function deedDone(sim, id, { result = '', text, did = [id], to = [], saw = [], level = 'step', question }) {
   const m = mindOf(sim, id), g = m.goal, st = g?.step;
   if (st?.deed) { st.status = 'done'; st.done = sim.t; st.result = result; }
+  noteYield(sim, g?.from ?? sim.plots?.find(p => p.id === g?.plot)?.from);   // (a deed done for a story, memes.js fatigue)
   remember(sim, id, `On ${when(sim.t)} ${text.replace(new RegExp(`^${sim.agents[id].name}\\b`), 'you')}.`);
   // the kin of whoever it was done to hear of a harm at once, as of a death (the user, 17 Oct: in w14 Hild's husband never
   // heard she had been driven out)

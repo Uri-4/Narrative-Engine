@@ -86,6 +86,10 @@ if (args.model) LLM.model = args.model;   // --model=<m>: the model for all the 
 if (args['chat-style']) CHATSTYLE.v = args['chat-style'];   // --chat-style=q: the player-chat prompt written for qwen3.5 (chat.js)
 // --hunger=false: no news hunger (memes.js MEME.hunger); --own-judge: one story or two is each holder's own judgement (MEME.ownJudge, a test)
 if (args.hunger === 'false') MEME.hunger.on = false;
+if (args["story-cap"] === "false") MEME.cap.on = false;   // --story-cap=false: no size cap on a story by the day it was born (memes.js MEME.cap, Uri 6 Dec)
+if (args.fatigue === "false") MEME.fatigue.on = false;   // --fatigue=false: no fatigue for stories that lead to nothing (memes.js MEME.fatigue, Uri 6 Dec)
+// --meme=attention:0.25,novelty:2,dieDays:2,fatigue.half:20: set memes.js MEME values for an arm of a sweep (numbers only)
+if (args.meme) for (const kv of String(args.meme).split(",")) { const [k, v] = kv.split(":"), path = k.split("."), last = path.pop(), o = path.reduce((x, p) => x[p], MEME); if (typeof o[last] !== "number") throw new Error("--meme: no number MEME." + k); o[last] = Number(v); }
 if ('own-judge' in args) MEME.ownJudge = args['own-judge'] !== 'false';
 if (args.lineage === 'false') MEME.lineage.on = false;
 if (args.dissonance !== undefined) MEME.lineage.dissonance = N(args.dissonance);   // --dissonance=0: as before 26 Oct (memes.js lineage)
@@ -102,6 +106,7 @@ if (args['group-ask'] === 'none') P4B.personal = null;   // the 4B's own persona
 if (args['held-max']) BIRTH.heldMax = N(args['held-max']);   // (a TEST) at most this many views of each villager in a talk prompt
 if ('plan-reason' in args) MIND.planReason = true;   // (minds.js: the free planner's reason sentence, off since 7 Nov for speed)
 if (args['read-blade'] === 'false') MIND.readBlade = false;   // (minds.js: the step reader as it was before 10 Nov, for comparing)
+if (args["read-knife"] === "false") MIND.readKnife = false;   // (minds.js: the blade asked inside the read, as before 6 Dec)
 if ('obj-compact' in args) MIND.objCompact = args['obj-compact'] !== 'false';   // (minds.js: planObjective under short field names, off by default)
 if (args['talk-over-own']) MIND.talkOverOwn = true;   // (a TEST, Uri's fork (a)) a group aim said aloud takes no margin over an aim of one's own
 if (args['ask-all'] === 'false') { MIND.personalAsk = 6; MIND.personalBusy = false; }   // --ask-all=false: the personal-goal ask as before B (6 a look, only those with no goal)
