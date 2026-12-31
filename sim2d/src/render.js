@@ -111,6 +111,19 @@ export function drawFrame(g, bg, sim, lens, alpha) {
     px(x - 3, y - 1, '#4a3424', 6, 3); px(x + 3, y, '#5e4430', 1, 2); px(x - 2, y + 2, '#2e2016', 1, 1); px(x + 1, y + 2, '#2e2016', 1, 1);
     if (c.state === 'angry') px(x, y - 4, '#e03030', 2, 2);
   }
+  // bodies (world.js, 14 Dec): the dead lying where they fell, until buried, hidden, eaten or rotted away; their clothes fade and
+  // darken as they rot (the colour goes brown toward bones). Inside a building or hidden: not drawn
+  for (const b of sim.bodies || []) {
+    if (b.inside || b.hidden) continue;
+    const f = Math.min(1, (sim.t - b.at) / 1440), x = b.x * TILE + TILE / 2, y = b.y * TILE + TILE / 2;
+    const fade = (hex, to) => { const n = parseInt((hex || '#777777').slice(1), 16), t = parseInt(to.slice(1), 16), m = (a, b) => Math.round(a + (b - a) * f);
+      return `rgb(${m(n >> 16, t >> 16)},${m((n >> 8) & 255, (t >> 8) & 255)},${m(n & 255, t & 255)})`; };
+    px(x - 4, y + 2, 'rgba(0,0,0,0.3)', 9, 1);
+    px(x - 4, y, fade(b.skin, '#d8d0b8'), 2, 2);          // head
+    px(x - 2, y, fade(b.shirt, '#5a4a32'), 4, 2);         // body
+    px(x + 2, y, fade('#3a2a20', '#d8d0b8'), 2, 1);       // legs
+    if (f > 0.25 && f < 0.6) px(x, y - 2, '#4a5a2a', 1, 1);   // flies
+  }
   const outdoor = sim.agents.filter(a => !a.inside && !a.gone).sort((a, b) => a.y - b.y);
   for (const a of outdoor) {
     const { cx, cy } = agentScreenPos(a, alpha);

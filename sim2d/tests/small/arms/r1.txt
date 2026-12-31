@@ -1,0 +1,3 @@
+# round 1: does the laptop hold 2 at once, and does a fresh meme's extra pull (novelty) get more events talked of?
+base-s7     7
+nov4-s7     7  --meme=novelty:4

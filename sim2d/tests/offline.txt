@@ -67,6 +67,7 @@ tests/world/snapshot.mjs
 tests/world/world.mjs
 tests/minds/meetwide.mjs
 tests/world/goods.mjs
+tests/world/bodies.mjs
 tests/authority/giveway.mjs
 tests/minds/callfact.mjs
 tests/memes/cap.mjs

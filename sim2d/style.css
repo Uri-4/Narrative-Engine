@@ -247,7 +247,7 @@ input[type=range] { padding: 0; }
    you (main.js camera), the lab's panels are away; the playmode button brings the lab back */
 #playmode { position: absolute; top: 6px; right: 116px; line-height: normal; font-size: 12px; opacity: 0.75; }
 #playmode:hover { opacity: 1; }
-#hud-clock { color: var(--text-2); font-weight: 600; min-width: 9.5em; }
+#hud-clock { color: var(--text); font-weight: 700; font-size: 14px; min-width: 11em; font-variant-numeric: tabular-nums; }
 #prompts { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 8px; line-height: normal; pointer-events: none; }
 #prompts span { background: rgba(12, 12, 10, 0.82); border: 1px solid rgba(255, 224, 102, 0.45); border-radius: 6px; padding: 4px 10px; font-size: 13px; white-space: nowrap; }
 #prompts kbd { color: #ffe066; font: 700 13px ui-monospace, Menlo, monospace; margin-right: 6px; }
@@ -257,7 +257,7 @@ body.play #stage { padding: 0; background: #000; justify-content: center; }
 body.play #map { border: 0; cursor: default; }
 body.play #hud .lab-only { display: none; }
 body.play #game-chat ~ #prompts, body.play #game-chat:not([hidden]) ~ #prompts { bottom: auto; top: 44px; }
-body:not(.play) #hud-clock { display: none; }
+/* (14 Dec, Uri: "put a clock on sim screen": shown in the lab too, not only in play mode) */
 
 #gc-give button { font: inherit; font-size: 11px; padding: 1px 6px; margin-left: 4px; cursor: pointer; }
 
@@ -268,3 +268,6 @@ body:not(.play) #hud-clock { display: none; }
 #inventory table { border-collapse: collapse; margin: 4px 0 8px; }
 #inventory td { padding: 1px 10px 1px 0; }
 #inventory td:first-child { color: #9aa; }
+
+/* a test sim's window (?name=, 14 Dec): the map to watch, not to play: no player controls, health, play-mode button or key hints */
+body.watch #hud-hp, body.watch #hud .lab-only, body.watch #playmode, body.watch #you-hint, body.watch #hint, body.watch .ticker-head .muted:not(#ticker-count) { display: none !important; }

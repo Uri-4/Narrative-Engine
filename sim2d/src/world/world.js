@@ -43,7 +43,12 @@ export const WORLD = {
       gang: 2 },           // at most this many of them on one person
   },
   start: { boar: 4 },
-  people: { hp: 10, damage: [1, 3], reach: 1.3, flee: 0.5, rally: 7, burial: 9 },   // burial: the hour the morning after a death when the village buries them and all learn of it (null: by gossip only; the user, 17 Oct: deaths never reached the setting). PLACEHOLDER   // flee: run at half health (0.35: hogs killed 3 on day 1 of w3)   // rally: tiles from which kin and plot-mates come
+  people: { hp: 10, damage: [1, 3], reach: 1.3, flee: 0.5, rally: 7, burial: 9 },
+  // Bodies (Uri, 14 Dec: "make a body a thing that decomposes over one day"). The first thing in the world besides people and
+  // creatures that can be acted on. NOTE (Uri): other forms of object physics come later (things made, carried, broken, hidden,
+  // spoiled); bodies are the first, and the rest should follow the same shape: a thing lies somewhere, decays or lasts, and the
+  // deeds the physics allows can be done to it. What anyone means by doing them is theirs.
+  bodies: { on: true, lasts: 1440, meat: 8 },   // lasts: sim minutes until only bones are left (gone); meat: cuts from a fresh body, fewer as it rots. PLACEHOLDERS   // burial: the hour the morning after a death when the village buries them and all learn of it (null: by gossip only; the user, 17 Oct: deaths never reached the setting). PLACEHOLDER   // flee: run at half health (0.35: hogs killed 3 on day 1 of w3)   // rally: tiles from which kin and plot-mates come
   deeds: {
     hunt:      { text: 'hunt {kind} with whoever will come', target: 'kind', party: 4, hours: 5 },
     attack:    { text: 'attack {person}, with whoever is with you', target: 'person', harms: true, party: 3, hours: 4 },
@@ -124,7 +129,16 @@ export function createWorld(sim, opts = {}) {
   // ── the deeds the planner may choose (minds.js), carried out here
   for (const [name, d] of Object.entries(WORLD.deeds)) DEEDS[name] = { ...d, begin: (s, id, st) => begin(name, id, st) };
   MIND.targetAlso = t => Object.values(WORLD.kinds).find(k => `the ${k.many}` === t)?.also || [];   // (the names they go by: minds.js entitiesOf)
-  MIND.targets = s => Object.keys(WORLD.kinds).filter(k => s.creatures.some(c => c.kind === k && !c.dead)).map(k => `the ${WORLD.kinds[k].many}`);
+  MIND.creatureTargets = s => Object.keys(WORLD.kinds).filter(k => s.creatures.some(c => c.kind === k && !c.dead)).map(k => `the ${WORLD.kinds[k].many}`);
+  // a body lying somewhere (not hidden) can be named as what a step is aimed at: "the body of Osric the priest"
+  MIND.bodyTargets = s => (s.bodies || []).filter(b => !b.hidden).map(b => b.label);
+  MIND.targets = s => [...MIND.creatureTargets(s), ...MIND.bodyTargets(s)];
+  // what can be done to a body: the physics carries it out; why is the doer's. (Offered only while a body lies about: minds.js movesNow)
+  if (WORLD.bodies.on) Object.assign(DEEDS, {
+    eat_body: { text: 'butcher and eat from {body}, and take the flesh home', target: 'body', begin: (s, id, st) => onBody('eat', id, st) },
+    bury_body: { text: 'bury {body}', target: 'body', begin: (s, id, st) => onBody('bury', id, st) },
+    hide_body: { text: 'carry off {body} and hide it where no one will find it', target: 'body', begin: (s, id, st) => onBody('hide', id, st) },
+  });
 
   // the party for a deed: the doer, and those of their plotline who are about (awake, not busy with a deed of their own)
   function party(id, n) {
@@ -202,6 +216,8 @@ export function createWorld(sim, opts = {}) {
         who: killer ? [killer.id] : [], known: Object.fromEntries(witnessesAt(b, 8).map(k => [k, 'saw it'])) });
       return;
     }
+    if (WORLD.bodies.on) (sim.bodies ||= []).push({ of: b.id, name: b.name, label: `the body of ${b.name}`, x: b.x, y: b.y, inside: b.inside || null,
+      shirt: b.shirt, hair: b.hair, skin: b.skin, at: sim.t, eaten: 0 });
     sim.removeAgent(b.id, 'dead');
     for (const o of sim.agents) if (o.fight === b) o.fight = null;
     // (Uri, 25 Oct: hunters dying "should influence future hunt planning") who fell on a deed is told with it: in the deed's news, the
@@ -235,10 +251,40 @@ export function createWorld(sim, opts = {}) {
     for (const e of sim.ledger || []) {
       if (e.kind !== 'death' || e.buried || t - e.t < 6 * 60) continue;   // (died in the small hours: buried the next day)
       e.buried = true;
+      if (sim.bodies) sim.bodies = sim.bodies.filter(b => b.hidden || !e.who?.includes(b.of));   // (the village buries a body still lying where it fell; one hidden away, it can't)
       // (a killing's news names the killer: the burial shows the death, not who did it, so no rumour is handed out with it)
       const killing = / was killed by /.test(e.text);
       for (const a of present()) if (a.role !== 'child' && know(e, a.id, 'at the burial', t) && e.claim && !killing) sim.whisper(a.id, e.claim, MIND.newsWitness ?? 1, 'at the burial');
     }
+  }
+  // bodies: rot away over WORLD.bodies.lasts; the village's burial (above) takes any still lying where they fell
+  function bodies(t) {
+    for (const b of sim.bodies || []) if (!b.gone && t - b.at >= WORLD.bodies.lasts) b.gone = 'rotted away';
+    if (sim.bodies?.some(b => b.gone)) sim.bodies = sim.bodies.filter(b => !b.gone);
+  }
+  const bodyAge = b => Math.min(1, (sim.t - b.at) / WORLD.bodies.lasts);
+  const rot = b => { const f = bodyAge(b); return f < 0.25 ? 'fresh' : f < 0.6 ? 'rotting' : 'little more than bones'; };
+  function onBody(what, id, st) {
+    const a = sim.agents[id], name = a.name;
+    const b = (sim.bodies || []).find(x => x.label === st.kind) || (sim.bodies || []).find(x => st.kind && st.kind.includes(x.name.split(' ')[0]))
+      || (sim.bodies?.length === 1 ? sim.bodies[0] : null);
+    if (!b || (b.hidden && b.hidden !== id)) return deedDone(sim, id, { text: `${name} went to find ${st.kind || 'the body'}, but it was not there`, saw: [], result: 'not there' });
+    a.steer = { key: `body${b.of}`, tile: { x: Math.round(b.x), y: Math.round(b.y) } };   // (they go there; the deed is done now, as the other deeds are. PLACEHOLDER: done on arrival)
+    const saw = [...new Set([...witnessesAt(b, 8), ...witnessesAt(a, 6)])].filter(k => k !== id && sim.agents[k].role !== 'child');
+    const state = rot(b);
+    if (what === 'eat') {
+      const cuts = Math.max(0, Math.round(WORLD.bodies.meat * (1 - bodyAge(b)) - b.eaten));
+      b.eaten += cuts; if (cuts && sim.gainMeat) sim.gainMeat(id, cuts);
+      if (b.eaten >= WORLD.bodies.meat * 0.75 || !cuts) b.gone = 'eaten';
+      deedDone(sim, id, { text: `${name} butchered the body of ${b.name}, ${state}, and took ${cuts ? `${cuts} cuts of its flesh` : 'nothing worth eating'}`, saw, result: cuts ? 'ate' : 'nothing left' });
+    } else if (what === 'bury') {
+      b.gone = 'buried';
+      deedDone(sim, id, { text: `${name} buried the body of ${b.name}`, saw, result: 'buried' });
+    } else {
+      b.hidden = id; b.x = a.x; b.y = a.y;
+      deedDone(sim, id, { text: `${name} carried off the body of ${b.name} and hid it`, saw, result: saw.length ? 'seen' : 'unseen' });
+    }
+    if (sim.bodies?.some(x => x.gone)) sim.bodies = sim.bodies.filter(x => !x.gone);
   }
   function strike(a, foe, reach, dmg) {
     if (dist(a, foe) > reach || (foe.inside && foe.inside !== a.inside)) return false;
@@ -596,7 +642,7 @@ export function createWorld(sim, opts = {}) {
     save: () => ({ rng, player }), load: v => { player = v.player; },   // (snapshot.js: what the closure holds, kept and put back)
     tick(t) {
       if (!WORLD.on) return;
-      creatures(t); people(t); leavers(); population(t); burials(t);
+      creatures(t); people(t); leavers(); population(t); burials(t); bodies(t);
     },
     spawn, plague, raid, expel, die,
     // the player: set who they are; strike the nearest creature within reach (true if one was there)

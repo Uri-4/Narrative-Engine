@@ -75,6 +75,9 @@ export function setupGoods(sim) {
     const h = house(sim, id); if (h) h.meat = (h.meat || 0) + n; else if (purse(sim, id)) purse(sim, id).meat = (purse(sim, id).meat || 0) + n; else return;
     if (id !== 'player') remember(sim, id, `On ${when(sim.t)} you took ${amountText('meat', n)} from the hog you killed.`);
   };
+  // flesh taken from a body (world.js bodies, 14 Dec): to the taker's house, as a hog's meat is
+  sim.gainMeat = (id, n) => { const h = house(sim, id); if (h) h.meat = (h.meat || 0) + n; else if (purse(sim, id)) purse(sim, id).meat = (purse(sim, id).meat || 0) + n;
+    remember(sim, id, `On ${when(sim.t)} you took ${n} cuts of flesh home from a body.`); };
   // a household eats its meat before its grain (food.js, the day's eating): how much of the need the meat meets, taken from the store
   sim.eatMeat = (h, need) => { const cuts = Math.min(h.meat || 0, need / GOODS.meatFeeds); h.meat = (h.meat || 0) - cuts; return cuts * GOODS.meatFeeds; };
 }

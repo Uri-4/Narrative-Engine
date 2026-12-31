@@ -1,0 +1,5 @@
+# round 2: no children (6 adults + lord + stranger). Round 1's bottleneck: only 5% of meetings are voiced, so 12-17 talks
+# against 20 deeds: events outran talk. Does voicing more of them get more events talked of? Also: does the laptop hold 3?
+k0-base-s7    7  --kids=0
+k0-v30-s7     7  --kids=0 --chance=0.3
+k0-v100-s7    7  --kids=0 --chance=1

@@ -32,7 +32,28 @@ def claude_key():
         with open(os.path.expanduser('~/.config/anthropic/key')) as f: return f.read().strip()
     except OSError: return None
 
+import livemap   # the live test sims (14 Dec, Uri: "open the lab and go to specific live sims from there"): read-only
+
 class Lab(http.server.SimpleHTTPRequestHandler):
+    # /runs and /run/<file>: the live headless runs, as livemap.py serves them, so live.html works from the lab's own address
+    def do_GET(self):
+        path = self.path.split('?')[0]
+        if path in ('/runs', '/live/runs'):
+            data = json.dumps(livemap.runs()).encode()
+        elif path.startswith('/run/'):
+            f = path[5:]
+            if '/' in f or '..' in f or not f.endswith('.json'): return self.send_error(404)
+            try:
+                with open(os.path.join(livemap.LIVE_DIR, f), 'rb') as h: data = h.read()
+            except OSError: return self.send_error(404)
+        else:
+            return super().do_GET()
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/json')
+        self.send_header('Content-Length', str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store')
         super().end_headers()
@@ -52,6 +73,8 @@ class Lab(http.server.SimpleHTTPRequestHandler):
             return
         if self.path == '/claude/messages':
             return self.claude()
+        if self.path == '/small/save':
+            return self.small_save()
         if self.path not in PASSED:
             self.send_error(404)
             return
@@ -72,6 +95,20 @@ class Lab(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(data)
         except Exception as e:
             self.send_error(502, f'Ollama unreachable: {e}')
+
+    # a lab test sim's run (main.js, ?name=), saved where tests/small/score.mjs reads it: runs/small/lab-<name>.json
+    def small_save(self):
+        size = int(self.headers.get('Content-Length') or 0)
+        if size <= 0 or size > 50_000_000: return self.send_error(413)
+        try:
+            d = json.loads(self.rfile.read(size)); name = ''.join(c for c in str(d['name']) if c.isalnum() or c in '_.-')[:80]
+            if not name: raise ValueError('no name')
+            out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'runs', 'small', f'lab-{name}.json')
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            with open(out + '.tmp', 'w') as f: json.dump(d['run'], f)
+            os.replace(out + '.tmp', out)
+        except Exception as e: return self.send_error(400, str(e))
+        self.send_response(204); self.end_headers()
 
     def claude(self):
         key = claude_key()

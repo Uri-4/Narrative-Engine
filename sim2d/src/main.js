@@ -29,6 +29,7 @@ import { registerAuthority } from './authority.js';
 import { describeDisposition } from './dispositions.js';
 import { makeRng, hashSeed } from './rng.js';
 import { statusOf, statusColor } from './status.js';
+import { MEME } from './memes.js';   // (small-sim tweaks from the address: ?meme= ?cap= ?fatigue=)
 const tagOf = a => { const t = statusOf(sim, a); return t ? { text: t, color: statusColor(t) } : null; };   // (12 Nov: the tag over a head)
 
 const $ = s => document.querySelector(s);
@@ -47,7 +48,11 @@ const PLACES = { house: 'at home', tavern: 'in the alehouse', chapel: 'in the ch
 const DOING = { sleep: 'asleep', mass: 'going to church', tavern: 'going to the alehouse', evening: 'heading home',
   well: 'at the well', play: 'playing', work: 'working', steerraid: 'raiding the houses', steercamp: "at the raiders' camp by the road", steerfight: 'fighting', steerflee: 'running for home', steerleave: 'leaving Ashwick' };
 
-const store = {
+// a test sim's window (?name=, 14 Dec) starts from the defaults every time, the same as the headless runs, and never reads or
+// changes what this browser remembers of Uri's own lab (rule, start, village text, story switches): those made the first
+// lab rounds a different village from the headless ones
+const TEST_SIM = new URLSearchParams(location.search).has('name'), testStore = new Map();
+const store = TEST_SIM ? { get: k => testStore.get(k) ?? null, set: (k, v) => testStore.set(k, String(v)) } : {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch {} },
 };
@@ -121,7 +126,9 @@ setInterval(() => { const u = LLM.usage; $('#llm-usage').textContent = u.calls ?
 $('#show-names').addEventListener('change', e => { showNames = e.target.checked; });
 
 // how many villagers (the user, 17 Oct): households × adults each, plus 1-2 children per house; applies on Restart
-const popChoice = () => ({ households: Math.max(1, Math.min(8, Number($('#pop-households').value) || 8)), adults: Math.max(1, Math.min(6, Number($('#pop-adults').value) || 3)) });
+const popQ = new URLSearchParams(location.search);   // ?households=3&adults=2&kids=0 (14 Dec, small sims in the lab): for this page load, not remembered
+const popChoice = () => ({ households: Math.max(1, Math.min(8, Number(popQ.get('households') ?? $('#pop-households').value) || 8)), adults: Math.max(1, Math.min(6, Number(popQ.get('adults') ?? $('#pop-adults').value) || 3)),
+  ...(popQ.has('kids') ? { kids: Math.max(0, Math.min(4, Number(popQ.get('kids')) || 0)) } : {}) });
 function popEstimate() { const p = popChoice(); $('#pop-estimate').textContent = `≈ ${p.households * (p.adults + 1)}–${p.households * (p.adults + 2)} villagers (+1, the stranger, with the world on)`; }
 // (adults 3: as the long runs, --adults=3)
 $('#pop-households').value = store.get('popHouseholds') || 8; $('#pop-adults').value = store.get('popAdults') || 3; popEstimate();
@@ -129,6 +136,7 @@ for (const [id, k] of [['#pop-households', 'popHouseholds'], ['#pop-adults', 'po
 // starts at 06:30 by default: at midnight everyone is asleep indoors and the map looks dead
 let foodDeeds = false;   // (food.js adds its deeds to the planner's list once)
 function reset(days = 390 / 1440) {
+  syncFrom = null;
   const scenario = STARTS[$('#start').value] || EMPTY_RICH;
   sim = new Sim({ seed: Number($('#seed').value) || 1, scenario, params, only: [rule], pop: popChoice() });
   lastApptLook = -1e9;   // (a new sim's clock starts again at 0)
@@ -843,6 +851,20 @@ function talkDetail(r) {
 // ---------- village catalogue (belief births) ----------
 $('#births-on').addEventListener('change', e => { birthsOn = e.target.checked; if (!birthsOn) talkQueue = []; catDirty = true; birthsStatus(); });
 
+// Talk in step with the map (14 Dec, Uri: "fix synchronicity"): a meeting picked to be put into words holds its two where they
+// stand, talking (the bubble over them), until its words are written and shown, then they go on; at most HOLD_TALK sim minutes,
+// then they part whether or not the words are in. Only a pair still together when picked (a meeting already over isn't
+// called back). PLACEHOLDER 60
+const HOLD_TALK = 60, SYNC_LAG = 20;
+let syncFrom = null;
+function holdTalkers(talks) {
+  for (const e of talks) { const a = sim.agents[e.speaker], b = sim.agents[e.listener];
+    if (a && b && !a.gone && !b.gone && a.talkingWith === b.id && b.talkingWith === a.id) { a.busy = Math.max(a.busy, HOLD_TALK); b.busy = Math.max(b.busy, HOLD_TALK); e.held = true; } }
+}
+function releaseTalkers(e) {
+  if (!e?.held) return;
+  for (const id of [e.speaker, e.listener]) { const x = sim.agents[id]; if (x && x.talkingWith === (id === e.speaker ? e.listener : e.speaker) && x.busy > 1) x.busy = 1; }
+}
 async function voiceQueue() {
   if (voicing) return;
   voicing = true;
@@ -863,7 +885,7 @@ async function voiceQueue() {
     const r = await voice(sim, cat, e);
     if (mine !== epoch) break;
     if (r.outcome === 'born' && tab !== 'beliefs') $('#beliefs-dot').hidden = false;
-    talkQueue.shift();
+    talkQueue.shift(); releaseTalkers(e);
     catDirty = true; chartsDirty = true;
   }
   voicing = false;
@@ -1490,12 +1512,17 @@ function frame(now) {
   if (playing) {
     acc += dt * (you.asleep ? SLEEP.tps : SPEEDS[speed].tps * clockScale);
     let n = 0;
+    // (14 Dec, Uri: "fix synchronicity") the clock waits while the words of a meeting picked to be voiced are more than SYNC_LAG sim
+    // minutes behind it (the model can't keep up at a fast clock: at 1 day per 16 min the talk shown was 12 hours old), so what is
+    // said is said while it happens on the map. PLACEHOLDER 20
+    syncFrom ??= sim.t;   // (talk from before the clock first ran, the night replayed at a reset, doesn't hold it)
+    if (talkQueue.length && (talkQueue[0].t ?? sim.t) >= syncFrom && sim.t - talkQueue[0].t > SYNC_LAG) acc = 0;
     while (acc >= 1 && n < 3000) { sim.step(); acc -= 1; n++; }
     if (acc >= 1) acc = 0;   // fell behind: drop time rather than spiral
     if (dayOf(sim.t) !== dawnDay) keepDawn();   // (after the steps, never mid-step; a whole night slept through keeps the new day)
     // the draw (budget.js): what must be voiced, then the rest by lottery while the bucket has room. If what must be voiced alone
     // outruns it, the clock slows a little (never below half, never stopping) and comes back up as it catches up
-    if (budget && birthsOn && drawDue(budget, sim.t)) { const r = draw(budget, sim.t, voiceRng); talkQueue.push(...r.talks); clockScale = r.valve ? Math.max(0.5, clockScale * 0.95) : Math.min(1, clockScale * 1.02); }
+    if (budget && birthsOn && drawDue(budget, sim.t)) { const r = draw(budget, sim.t, voiceRng); holdTalkers(r.talks); talkQueue.push(...r.talks); clockScale = r.valve ? Math.max(0.5, clockScale * 0.95) : Math.min(1, clockScale * 1.02); }
     if (MIND.on && sim.t >= nextMinds) { mindsDue = true; nextMinds = (Math.floor(sim.t / MIND.every) + 1) * MIND.every; }
     // appointments (appointments.js): every 10 sim minutes, those with a meeting coming up decide whether to go (a 3B call each);
     // the village sends those who go. Not awaited: one look at a time, the clock runs on
@@ -1540,16 +1567,26 @@ function frame(now) {
     mindsTabLabel(Object.values(sim.mind || {}).filter(m => m.goal).length, (sim.plots || []).filter(p => p.status !== 'over').length);
     const { day, hour, minute, weekday } = sim.clock;
     $('#clock').textContent = `Day ${day}, ${WEEKDAYS[weekday]}, ${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+    $('#hud-clock').textContent = `Day ${day} · ${WEEKDAYS[weekday]} · ${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;   // (14 Dec, Uri: a clock on the map, always)
     if (sim.history.length !== lastHistory) { lastHistory = sim.history.length; chartsDirty = true; }
     keepScroll(uiUpdate);
   }
   window.labStarted = true;
-requestAnimationFrame(frame);
+  schedule();
 }
+let framePending = false;   // (one animation frame queued at a time: the test-sim ticker below calls frame() too)
+function schedule() { if (framePending) return; framePending = true; requestAnimationFrame(t => { framePending = false; frame(t); }); }
 
 // URL options for quick iteration: ?seed=4&days=12&select=7&pin=3,9&play&lab=900
 const q = new URLSearchParams(location.search);
 if (q.get('seed')) $('#seed').value = q.get('seed');
+// small-sim tweaks (14 Dec, Uri: "just run it in the lab"), the same as the headless flags, for this page load only:
+//   ?chance=0.3 (share of meetings voiced)  ?meme=novelty:4,heat:1 (numeric MEME settings)  ?cap=false  ?fatigue=false
+if (q.get('chance')) BIRTH.chance = Number(q.get('chance'));
+if (q.get('meme')) for (const kv of q.get('meme').split(',')) { const [k, v] = kv.split(':'), path = k.split('.'), last = path.pop(), o = path.reduce((x, p) => x?.[p], MEME); if (o && typeof o[last] === 'number') o[last] = Number(v); }
+if (q.get('cap') === 'false') MEME.cap.on = false;
+if (TEST_SIM) MEME.lineage.dissonance = q.has('dissonance') ? Number(q.get('dissonance')) : 0;   // (as the headless runs: --dissonance=0)
+if (q.get('fatigue') === 'false') MEME.fatigue.on = false;
 $('#budget-day').value = store.get('budgetDay') || BUDGET.perDay;
 // ?model=qwen3.5:4b (12 Nov): every model job on the named model for this page load, not remembered. With the 4B it takes the 4B's
 // voice prompt too. For a machine that has only the one model pulled: the page's own default is the 3B (llama3.2:3b).
@@ -1560,7 +1597,7 @@ if (LLM.voiceModel) { $('#turns').value = BIRTH.turns = 'one-shot'; $('#turns').
 // storyline engine switches (remembered in this browser). Defaults = the overnight version (16 Oct): everything on.
 // (24 Oct: minds, world and food on by default, as the long runs that tested the memetic loop: PROJECT.md §5)
 const STORY_DEFAULTS = { salience: true, hearsay: true, thoughts: true, hearSaid: true, director: true, gossipCheck: false, gistStyle: 'plain', minds: true, world: true, food: true, pcWeight: 1, aggression: 1, burial: true };
-{ const read = () => { try { return JSON.parse(localStorage.getItem('storyOpts') || '{}'); } catch { return {}; } };
+{ const read = () => { if (TEST_SIM) return {}; try { return JSON.parse(localStorage.getItem('storyOpts') || '{}'); } catch { return {}; } };
   const apply = o => {
     o = { ...STORY_DEFAULTS, ...o };
     BIRTH.hearsay = !!o.hearsay; BIRTH.thoughts = !!o.thoughts; BIRTH.hearSaid = !!o.hearSaid; BIRTH.director = !!o.director;
@@ -1580,7 +1617,7 @@ const STORY_DEFAULTS = { salience: true, hearsay: true, thoughts: true, hearSaid
   document.querySelectorAll('#story-opts [data-opt]').forEach(el => {
     const k = el.dataset.opt, v = o[k] ?? STORY_DEFAULTS[k] ?? (el.type === 'checkbox' ? false : '');
     if (el.type === 'checkbox') el.checked = !!v; else el.value = v;
-    el.addEventListener('change', () => { const n = read(); n[k] = el.type === 'checkbox' ? el.checked : el.value; try { localStorage.setItem('storyOpts', JSON.stringify(n)); } catch {} apply(n); });
+    el.addEventListener('change', () => { const n = read(); n[k] = el.type === 'checkbox' ? el.checked : el.value; if (!TEST_SIM) try { localStorage.setItem('storyOpts', JSON.stringify(n)); } catch {} apply(n); });
   });
   apply(o);
   window.storyOpts = () => apply(read());   // re-applied on Restart (salience lives on the sim)
@@ -1603,4 +1640,51 @@ if (q.get('pin')) { q.get('pin').split(',').map(Number).forEach(id => lens.pinne
 if (q.get('select')) select(Number(q.get('select')));
 setPlaying(q.has('play'));   // starts paused (press Play or Space); ?play starts it running
 if (playMode) setPlayMode(true);
-requestAnimationFrame(frame);
+schedule();
+
+// Test sims in the lab (14 Dec, Uri: "a real fully live sim running that i can look at using all of the labs settings"; chose:
+// the test sims run in the lab itself). ?name=<run> makes this window one test sim:
+//  - it keeps running when the window is hidden or behind others (a worker's timer drives the loop; animation frames stop there)
+//  - every minute it saves the run to runs/small/lab-<name>.json, the fields tests/small/score.mjs reads, so it is scored like the rest
+//  - it tells the other lab windows it is running; their "Live sims" list shows it, and picking it brings this window forward
+const testName = q.get('name')?.replace(/[^\w.-]/g, '_') || null;
+const sims = new Map(), bc = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('ashwick-sims') : null;
+if (testName) {
+  document.title = `${testName} · Ashwick`; window.name = testName; document.body.classList.add('watch');   // (watch: the map without the player's controls and key hints)
+  const w = new Worker(URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 100)'], { type: 'text/javascript' })));
+  w.onmessage = () => { if (document.hidden) frame(performance.now()); };
+  const t0 = Date.now(), args = Object.fromEntries(q);
+  const save = () => {
+    try {
+      const body = JSON.stringify({ name: testName, run: { seed: sim.seed, args, secs: (Date.now() - t0) / 1000, lab: true, BIRTH: { chance: BIRTH.chance },
+        agents: sim.agents.map(a => ({ id: a.id, name: a.name, role: a.role, gone: a.gone || null })), catalogue: cat.list(), talks: cat.talks, ledger: sim.ledger || [],
+        plots: sim.plots || [], minds: sim.mind || null, talkFam: sim.talkFam || {}, t: sim.t } });
+      fetch('/small/save', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }).catch(() => {});
+    } catch (e) { console.error('test-sim save', e); }
+  };
+  setInterval(save, 60000); addEventListener('pagehide', save);
+  const beat = () => { const { day, hour, minute } = sim.clock; bc?.postMessage({ name: testName, day, hour, minute, url: location.href, at: Date.now() }); };
+  setInterval(beat, 2000); beat();
+  bc?.addEventListener('message', e => { if (e.data?.focus === testName) { window.focus(); const t = document.title; document.title = '▶▶ ' + t; setTimeout(() => document.title = t, 3000); } });
+}
+bc?.addEventListener('message', e => { if (e.data?.name) sims.set(e.data.name, e.data); });
+{ const sel = $('#live-runs');
+  const hh = r => `day ${r.day} ${String(r.hour).padStart(2, '0')}:${String(r.minute).padStart(2, '0')}`;
+  const fill = async () => {
+    const lab = [...sims.values()].filter(r => Date.now() - r.at < 10000 && r.name !== testName);
+    let bg = [];
+    try { bg = (await (await fetch('/runs', { cache: 'no-store' })).json()).filter(r => r.going); } catch {}
+    const keep = sel.value;
+    sel.innerHTML = `<option value="">Live sims (${lab.length + bg.length + (testName ? 1 : 0)} running)…</option>` +
+      (testName ? `<option value="" disabled>this window: ${testName}</option>` : '') +
+      (lab.length ? `<optgroup label="In the lab (full view)">${lab.map(r => `<option value="lab:${r.name}">${r.name} · ${hh(r)}</option>`).join('')}</optgroup>` : '') +
+      (bg.length ? `<optgroup label="In the background (map only)">${bg.map(r => `<option value="bg:${r.file}">${r.run} · ${hh(r)}</option>`).join('')}</optgroup>` : '');
+    sel.value = keep;
+  };
+  sel.addEventListener('focus', fill); fill(); setInterval(fill, 3000);
+  sel.addEventListener('change', () => {
+    const v = sel.value; sel.value = '';
+    if (v.startsWith('lab:')) { const r = sims.get(v.slice(4)); const win = window.open('', v.slice(4)); if (win && win.location.href === 'about:blank') { win.location = r.url; } bc?.postMessage({ focus: v.slice(4) }); }
+    else if (v.startsWith('bg:')) window.open(`/live.html?run=${encodeURIComponent(v.slice(3))}`, '_blank', 'width=900,height=700');
+  });
+}

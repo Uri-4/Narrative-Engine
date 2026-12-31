@@ -148,7 +148,7 @@ for (const [k, v] of Object.entries(args)) {
 
 // --blank: no starting claims, everything has to come out of conversation
 const sim = new Sim({ seed, scenario: 'lore-small' in args ? LORE_SMALL : 'lore' in args ? LORE_RICH : 'rich' in args ? EMPTY_RICH : 'empty' in args ? EMPTY : 'blank' in args ? BLANK : SCENARIO, params, rngSalt: args.salt || '',
-  pop: { households: N(args.households) || 0, adults: N(args.adults) || 0 } });   // --households=N --adults=N
+  pop: { households: N(args.households) || 0, adults: N(args.adults) || 0, ...(args.kids !== undefined ? { kids: N(args.kids) } : {}) } });   // --kids=0: no children (small sims)   // --households=N --adults=N
 // --case-log: the facts of each talk and plan prompt (births.js dialogueFacts, minds.js planFreeFacts) to runs/<out>-cases.jsonl,
 // the cases the 4B's own prompts are tuned on (tests/fair/PLAN.md, 26 Oct)
 if ('case-log' in args) sim.caseLog = [];

@@ -30,6 +30,7 @@ Read these before every decision. They outrank speed and convenience. Background
 ## House rules
 - **Only this session works on the sim** and the `~/Projects/engine*` repos.
 - **One sim or test at a time.** Every GPU job goes through `ashwick-gpu run <who> "<what>" -- <cmd>`; `ashwick-gpu status` shows who holds the GPU.
+  - **Exception (Uri, 14 Dec: "repeal one sim rule for small model only runs"):** small sims on the 4b model only (`tests/small/`) may run several at once, sharing one model server, as one batch under one `ashwick-gpu run`. Big-village runs and other tests stay one at a time.
 - **Long jobs** run under `nice`, `ionice -c3` and `timeout`. Every wait has a time limit; if something is stuck, exit and report.
 - **No self-matching `pkill -f` or `pgrep -f`.** Use PIDs.
 - **Never push.** Uri's uncommitted edits are his.

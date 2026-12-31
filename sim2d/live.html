@@ -44,7 +44,9 @@ const buf = document.createElement('canvas'); buf.width = bg.width; buf.height =
 const bctx = buf.getContext('2d');
 const nobody = { inst: { view: () => ({ dominant: null, held: [] }) } };   // (no belief colours: the run's beliefs aren't sent)
 const lens = { model: 'x', topic: null, selected: -1, pinned: new Set(), focus: null };
-let sim = null, got = 0, lastAt = 0, scale = 1, list = [], chosen = '';   // chosen: a run's file, or '' for the newest
+let sim = null, got = 0, lastAt = 0, scale = 1, list = [], chosen = new URLSearchParams(location.search).get('run') || '';   // chosen: a run's file, or '' for the newest
+// ?run=<file> pins this window to one run (Uri, 14 Dec: "stack runs on my monitor": one window per run, side by side);
+// picking a run in the list puts it in the address, so the window can be copied or reopened as it is.
 const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
 
 function fit() {
@@ -57,7 +59,9 @@ function fit() {
 addEventListener('resize', fit); fit();
 
 const clock = r => `day ${r.day} ${String(r.hour).padStart(2, '0')}:${String(r.minute).padStart(2, '0')}`;
-$('#pick').onchange = e => { chosen = e.target.value; sim = null; lastAt = 0; };
+$('#pick').onchange = e => { chosen = e.target.value; sim = null; lastAt = 0;
+  const u = new URL(location.href); chosen ? u.searchParams.set('run', chosen) : u.searchParams.delete('run'); history.replaceState(null, '', u); document.title = chosen ? `Ashwick · ${chosen.replace(/\.json$/, '')}` : 'Ashwick live'; };
+if (chosen) document.title = `Ashwick · ${chosen.replace(/\.json$/, '')}`;
 async function listRuns() {
   try {
     list = await (await fetch('runs', { cache: 'no-store' })).json();

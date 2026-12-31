@@ -112,7 +112,7 @@ export function createVillage(map, seed, pop = {}) {
   const specialRoles = ['priest', 'steward', 'smith', 'tavernkeeper'];
   houses.forEach((house, h) => {
     const family = FAMILY_NAMES[h % FAMILY_NAMES.length];
-    const adults = pop.adults || 2, size = adults + 1 + rng.int(2);
+    const adults = pop.adults || 2, k = 1 + rng.int(2), size = adults + (pop.kids ?? k);   // pop.kids (14 Dec, small sims): children per house, else 1-2 (the draw kept, so seeds hold)
     const shirt = SHIRTS[h % SHIRTS.length];
     for (let k = 0; k < size; k++) {
       const child = k >= adults;

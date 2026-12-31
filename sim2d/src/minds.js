@@ -874,7 +874,7 @@ export function resolveEntity(ents, ...texts) {
 // what an aim may name: villagers' first names, households, the kinds of creature about (MIND.targets: "the wild hogs" → hog/hogs)
 export function namesIn(sim, aim) {
   const people = sim.agents.filter(a => !a.gone).map(a => a.name.split(' ')[0]), houses = [...new Set(sim.agents.map(a => a.family).filter(Boolean))];
-  const kinds = (MIND.targets?.(sim) || []).map(t => t.replace(/^the /, '').split(' ').at(-1).replace(/s$/, ''));
+  const kinds = ((MIND.creatureTargets || MIND.targets)?.(sim) || []).map(t => t.replace(/^the /, '').split(' ').at(-1).replace(/s$/, ''));
   const ent = resolveEntity(entitiesOf(sim), aim);   // (and anything else named in code: the bandits, the miller)
   return [...(ent ? [ent.name] : []), ...people.filter(n => new RegExp(`\\b${n}\\b`).test(aim)), ...houses.filter(f => new RegExp(`\\b${f}s?\\b`).test(aim)),
     ...kinds.filter(k => new RegExp(`\\b${k}s?\\b`, 'i').test(aim))];
@@ -945,11 +945,13 @@ const TALK_MOVES = new Set(['convince', 'ask', 'confront', 'tell', 'question', '
 // creature: "the wild hogs"). The world carries a deed out and reports back with deedDone().
 export const DEEDS = {};
 // (a deed at a kind names what's there: "hunt {person}" read as hunting a villager, and the planner never chose it)
-export const movesNow = (sim, id) => { const { done, order, ...rest } = MOVES, kinds = (sim && MIND.targets?.(sim)) || [];   // (id: a deed only some may do, lord.js decree)
+export const movesNow = (sim, id) => { const { done, order, ...rest } = MOVES, kinds = (sim && (MIND.creatureTargets || MIND.targets)?.(sim)) || [];   // (id: a deed only some may do, lord.js decree)
+  const bodies = (sim && MIND.bodyTargets?.(sim)) || [];   // (world.js: bodies lying about, 14 Dec)
   const talk = leads(sim, id) ? { ...rest, order } : rest;   // (order: only one leading a group with someone in it)
   // (deeds first: listed after the talk moves, Qwen took "convince" every time, tests 16 Oct)
-  return { ...Object.fromEntries(Object.entries(DEEDS).filter(([, d]) => (d.target !== 'kind' || kinds.length) && (!d.who || (id != null && d.who(sim, id))))
-    .map(([k, d]) => [k, (d.target === 'kind' ? d.text.replace('{kind}', `${kinds.join(' or ')} (person: ${kinds.join(' / ')})`) : d.text) + (d.urgent?.(sim, id) ? ` (${d.urgent(sim, id)})` : '')])), ...talk, done }; };   // (urgent: food.js, the hungry)
+  return { ...Object.fromEntries(Object.entries(DEEDS).filter(([, d]) => (d.target !== 'kind' || kinds.length) && (d.target !== 'body' || bodies.length) && (!d.who || (id != null && d.who(sim, id))))
+    .map(([k, d]) => [k, (d.target === 'kind' ? d.text.replace('{kind}', `${kinds.join(' or ')} (person: ${kinds.join(' / ')})`)
+      : d.target === 'body' ? d.text.replace('{body}', `${bodies.join(' or ')} (person: ${bodies.join(' / ')})`) : d.text) + (d.urgent?.(sim, id) ? ` (${d.urgent(sim, id)})` : '')])), ...talk, done }; };   // (urgent: food.js, the hungry)
 const PLACES = ['the alehouse', 'the chapel', 'the hall', 'the smithy', 'the old well', 'the mill', 'the low fields', 'the eastern road', 'home'];
 // who has left the village for good: run w14, the plotters drove Hild out and went on planning to drive her out, and the
 // outcome check never saw that "stop Hild's interference" had come about
@@ -1049,7 +1051,7 @@ export function planFreeFacts(sim, id) {
   const asked = Object.entries(m.asked || {}).filter(([, t]) => sim.t - t < 1440).map(([i]) => names(+i));
   const member = i => `${names(i)}${doubt.includes(names(i)) ? ' (doubts how you go about it)' : ''}`;
   const nature = [alignmentText(sim.dispositions[id]), sanityText(sim, a)].filter(Boolean).join(' ');
-  const mine = (m.moves || []).slice(-2), kinds = MIND.targets?.(sim) || [];
+  const mine = (m.moves || []).slice(-2), kinds = (MIND.creatureTargets || MIND.targets)?.(sim) || [], bodies = (sim.bodies || []).filter(b => !b.hidden || b.hidden === id);
   const L = [];   // [label, value], in order; empty values are left out when put
   const line = (k, x) => (L.push([k, x || '']), '');
   line('Nature', nature); line('Temperament', describeDisposition(sim.dispositions[id] || {}));
@@ -1074,13 +1076,20 @@ export function planFreeFacts(sim, id) {
   const together = lead && withMe.length >= 2 && !called;
   if (together) line('The group together', `${withMe.length} stand with you; they have never been called together in one place`);
   if (unreached) line('Set out to see, and not reached', `${names(st0.person)}, since ${when(st0.t)}`);
+  // (14 Dec: in the lab, Aldred called "a gathering about the hogs in Hild's fields" 8 times and Wulfhere one about the well 4,
+  // each time alone: the planner never saw how the last ones went) the gatherings this one called, and who came, as facts
+  const mineCalled = (sim.appointments || []).filter(ap => ap.open && ap.who.includes(id) && ap.status === 'over').slice(-2);
+  if (mineCalled.length) line('Gatherings you called', mineCalled.map(ap => { const came = Object.keys(ap.came || {}).filter(k => +k !== id);
+    return `${when(ap.at)} at ${ap.place.label}${ap.about ? `, about ${ap.about}` : ''}: ${came.length ? `${came.length} came (${came.map(k => k === 'player' ? YOU_NAME : names(+k)).join(', ')})` : 'no one came but you'}`; }).join('; '));
+  // (14 Dec, Uri: bodies, a thing in the world) the dead not yet buried, where they lie and how far gone: what they do about it is theirs
+  if (bodies.length) line('Lying unburied', bodies.map(b => `${b.label}${b.hidden === id ? ', hidden by you' : ''}, dead since ${when(b.at)} (${sim.t - b.at < 360 ? 'fresh' : sim.t - b.at < 860 ? 'rotting' : 'little more than bones'})`).join('; '));
   line('Your last two steps', mine.length === 2 && mine[0] === mine[1] ? `both "${mine[0]}"` : '');
   line('Last plan, which the village could not play out', g.unplayable);
   return { now: nowText(sim.t), people: adults.map(x => `${x.name} (${x.role === 'farmer' ? 'farmer' : x.role})`).join('; '), animals: kinds.join(', '),
     you: youHere(sim) ? YOU_NAME : '', gone: goneText(sim), food: hungry(sim, id) && sim.foodPublic ? sim.foodPublic() : '',
     name: a.name, role: a.role === 'farmer' ? 'a farmer' : `the ${a.role}`, A, aim: g.aim, lead: !!lead, call: !!(together || unreached) && !!DEEDS.gather, rows: L,
     // (not in the 7B's prompt: for reading a plan into a step, planRead, in tests/fair) the moves open now and whom a step may name
-    menu: (({ done, ...m }) => m)(movesNow(sim, id)), targets: [...new Set([...adults.map(x => x.name), ...(youHere(sim) ? [YOU_NAME] : []), ...kinds])] };
+    menu: (({ done, ...m }) => m)(movesNow(sim, id)), targets: [...new Set([...adults.map(x => x.name), ...(youHere(sim) ? [YOU_NAME] : []), ...kinds, ...bodies.map(b => b.label)])] };
 }
 // (26 Oct, the 4B tuned for everything) the planner's facts (planFreeFacts, recorded in a run's case log) put as the 7B's prompt;
 // prompts4b.js its own
