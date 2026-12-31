@@ -14,7 +14,7 @@ listed at the end rather than hidden.
 **1. The tests (10 seconds, needs only node 18.19+).** No model, no network, no dependencies to install.
 
     node doctor.mjs      # says what this machine has and lacks
-    npm test             # 70 test scripts, each in its own process, with the network cut off
+    npm test             # 73 test scripts, each in its own process, with the network cut off
 
 **2. The lab page (needs python3).** The village on a map, with the belief models charted side by side.
 
