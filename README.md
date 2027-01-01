@@ -22,16 +22,15 @@ python3 serve.py          # open http://localhost:8765/?seed=4&days=3
 ```
 
 That gives you the village on a map, with no model needed. To hear the villagers talk, install
-[Ollama](https://ollama.com) and the two models (about 4 GB; a 6 GB graphics card is ideal):
+[Ollama](https://ollama.com) and the two models (about 4 GB; it was built on a 6 GB graphics card):
 
 ```sh
 ollama pull qwen3.5:4b && ollama pull mxbai-embed-large
 ./lab.sh                  # prints the address to open
 ```
 
-No graphics card? Read a recorded run. [`sim2d/sample/s13.log`](sim2d/sample/s13.log) is the best so far: a scolding
-before dawn becomes a plot, an attack and a wish for revenge within two days. The
-[guide](sim2d/README.md#a-run-worth-reading) shows where to look.
+No graphics card? Read a recorded run: [`sim2d/sample/s13.log`](sim2d/sample/s13.log). The
+[guide](sim2d/README.md#a-longer-sample-run) shows where to look.
 
 The full guide, with controls, how it works and what's still rough, is in **[`sim2d/README.md`](sim2d/README.md)**.
 

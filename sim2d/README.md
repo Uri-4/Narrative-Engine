@@ -14,8 +14,8 @@ something said in talk  →  repeated and spread  →  someone takes it up as a 
   →  others join or oppose them  →  they act  →  the act becomes news  →  the news is argued over
 ```
 
-This is a working prototype, built by one designer with an AI assistant. The ideas and the measurements are what
-matter here. The rough edges are listed openly [at the end](#known-limitations).
+This is a working prototype, built by one designer with an AI assistant. Known limitations are listed
+[at the end](#known-limitations).
 
 ## What it looks like
 
@@ -38,20 +38,18 @@ Every run writes a log of the village as it happens. Here is a stretch from the 
 - `⇒` is what the village took away from the talk: a claim that now exists and can be passed on.
 
 Two hours earlier, Hereward told Leofrun that Wynflaed had poisoned the well. By noon the rumour has become a reason
-to hide grain and to watch a neighbour. No rule in the code says any of that.
+to hide grain and to watch a neighbour.
 
-### A run worth reading
+### A longer sample run
 
-[`sample/s13.log`](sample/s13.log) is the best run so far: seed 13, about two sim days, 147 voiced talks. One story
-goes all the way round the chain. It starts with a single scolding and ends with plots, an attack and a wish for
-revenge:
+[`sample/s13.log`](sample/s13.log): seed 13, about two sim days, 147 voiced talks. One thread to follow in it:
 
 - **Line 4.** Before dawn, Leofrun tells Beorn he drank at the alehouse when he should have been praying.
 - **By noon** the village is talking about it. Leofrun calls people to her house to pray for Beorn. Godgifu gathers
   four others and a plan of her own, and 18 villagers side with her.
 - **Line 128.** Godgifu attacks Leofrun, who gets away. Thirteen people know within minutes.
-- **That evening,** Hereward, who had joined the plan, turns on it and goes to confront Godgifu. The attack is
-  argued over in talk after talk.
+- **That evening,** Hereward, who had joined the plan, turns on it and goes to confront Godgifu. The attack comes
+  up in later talks.
 - **Day 1.** The villagers' dreams turn to it. Aelfwynn wants revenge on Leofrun for failing to protect Beorn (line
   400), and by evening she is calling people to Leofrun's house "to plan revenge" (line 1362).
 
@@ -78,8 +76,8 @@ Then choose how far to go:
 | **3. Play** | Villagers who talk to each other and to you | Ollama + models (below) | `./lab.sh`, then open the address it prints |
 | **4. A full run** | A 15-minute village run with no browser, written to a log | Ollama + models | `./demo.sh`, then `tail -f runs/demo/s5.log` |
 
-For steps 3 and 4, install [Ollama](https://ollama.com) and pull the two models (about 4 GB in total). A 6 GB graphics
-card is ideal. It runs without one, just slowly.
+For steps 3 and 4, install [Ollama](https://ollama.com) and pull the two models (about 4 GB in total). It was built on a
+6 GB graphics card. It runs without one, but slowly.
 
 ```sh
 ollama pull qwen3.5:4b && ollama pull mxbai-embed-large
@@ -116,7 +114,7 @@ Two tips:
 
 ## How it works
 
-The split is deliberate. **Rules decide what can happen and what follows from it. The model only speaks, chooses and
+**Rules decide what can happen and what follows from it. The model only speaks, chooses and
 reads, always in character.**
 
 - **The village** (`village.js`, `map.js`, `calendar.js`) gives everyone a home, work and a daily round, and decides
@@ -170,7 +168,7 @@ about 0.7 GB.
   cases. The answers are marked by a rule fixed before anyone sees them, tuned on one set, then judged once on a set
   kept aside. [`tests/fair/PLAN.md`](tests/fair/PLAN.md) records every round, including the ones that failed. These
   need the model and are run by hand.
-- **Whole-village runs** are the only real test of the chain. They are slow, at 15 to 50 minutes per sim day on a
+- **Whole-village runs** are what test the whole chain. They are slow, at 15 to 50 minutes per sim day on a
   6 GB card, so there are few of them. Most comparisons rest on one or two runs.
 
 ## Known limitations
@@ -179,7 +177,7 @@ about 0.7 GB.
   going over weeks.
 - **One story can take over.** The first big story tends to dominate the village's talk. Two fixes are in: stories
   that lead nowhere fade, and a story's share of the village is capped by the day it was born. The second spreads
-  talk well but slows the sim, and that is still being investigated.
+  talk across more stories but slows the sim, and that is still being investigated.
 - **The small model slips.** It sometimes speaks as the wrong person, calls the listener by their own name, or garbles
   a sentence. This happens often enough to be counted, but nobody yet measures whether a talk makes sense to a reader.
 - **Reading plans into deeds.** A plan written in free words is turned into a deed by a second model call. It used to
