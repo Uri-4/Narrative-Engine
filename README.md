@@ -27,6 +27,5 @@ Needs Node 18.19+ and Python 3. Every model call is local.
 
 ## The rest of this folder
 
-The files at the top level (`engine.html`, `core.js`, `world.js`, `examples/` and the rest) are an earlier 3D
-prototype, kept for reference. `NARRATIVE_LAYER_BRIEF.md` is the design brief the village grew from, and
-`CLAUDE.md` holds the design principles the work follows.
+`NARRATIVE_LAYER_BRIEF.md` is the design brief the village grew from, and `CLAUDE.md` holds the design principles
+the work follows. An earlier 3D prototype lived here; it is in the history before January 2027.
