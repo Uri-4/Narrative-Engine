@@ -40,6 +40,25 @@ Every run writes a log of the village as it happens. Here is a stretch from the 
 Two hours earlier, Hereward told Leofrun that Wynflaed had poisoned the well. By noon the rumour has become a reason
 to hide grain and to watch a neighbour. No rule in the code says any of that.
 
+### A run worth reading
+
+[`sample/s13.log`](sample/s13.log) is the best run so far: seed 13, about two sim days, 147 voiced talks. One story
+goes all the way round the chain. It starts with a single scolding and ends with plots, an attack and a wish for
+revenge:
+
+- **Line 4.** Before dawn, Leofrun tells Beorn he drank at the alehouse when he should have been praying.
+- **By noon** the village is talking about it. Leofrun calls people to her house to pray for Beorn. Godgifu gathers
+  four others and a plan of her own, and 18 villagers side with her.
+- **Line 128.** Godgifu attacks Leofrun, who gets away. Thirteen people know within minutes.
+- **That evening,** Hereward, who had joined the plan, turns on it and goes to confront Godgifu. The attack is
+  argued over in talk after talk.
+- **Day 1.** The villagers' dreams turn to it. Aelfwynn wants revenge on Leofrun for failing to protect Beorn (line
+  400), and by evening she is calling people to Leofrun's house "to plan revenge" (line 1362).
+
+The small model slips along the way. Beorn's goal on line 532, for example, gets who attacked whom backwards. The
+run's other files are next to it: `s13.json` holds the whole run, and `s13-plans.jsonl` holds every plan the model
+wrote. To see how far each story got, run `node tests/fitness.mjs sample/s13`.
+
 ## Getting started
 
 You need [Node 18.19+](https://nodejs.org) and Python 3. There is nothing to install: no packages and no build step.

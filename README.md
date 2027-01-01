@@ -29,7 +29,9 @@ ollama pull qwen3.5:4b && ollama pull mxbai-embed-large
 ./lab.sh                  # prints the address to open
 ```
 
-No graphics card? Read a recorded run: [`sim2d/sample/s5.log`](sim2d/sample/s5.log).
+No graphics card? Read a recorded run. [`sim2d/sample/s13.log`](sim2d/sample/s13.log) is the best so far: a scolding
+before dawn becomes a plot, an attack and a wish for revenge within two days. The
+[guide](sim2d/README.md#a-run-worth-reading) shows where to look.
 
 The full guide, with controls, how it works and what's still rough, is in **[`sim2d/README.md`](sim2d/README.md)**.
 
